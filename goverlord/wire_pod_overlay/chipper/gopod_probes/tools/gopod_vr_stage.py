@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """GOPOD's virtual stage - an app on the VR/AR core (gopod_vr_core.py). Each Brobot is spotted by
 his marker (Brobot 1 red, Brobot 2 yellow, vr_markers). His spot on stage (vr_stage): either side
-of the cube when it's near the centre spot, else either side of the centre spot with room for the
-cube between. --go: each in turn, off his charger and driven there, the air hockey's way (short legs,
+of the cube when it's near the centre spot (from the ruler, the one fixed reference), else either
+side of the centre spot with room for the cube between - his own side, no crossing: the one on the
+right-hand charger takes the right spot (not both seen: Brobot 1 right). --go: each in turn, off his charger and driven there, the air hockey's way (short legs,
 small turns, looking again); his facing is the way his marker moves."""
 import argparse
 import math
@@ -40,13 +41,18 @@ def find_cube(img, bar, centre, near):
     return best[1] if best else None
 
 
-def spots(img, bar):
-    """Each Brobot's spot on stage (mm), and the cube (or None)."""
+def spots(img, bar, seen):
+    """Each Brobot's spot on stage (mm), and the cube (or None). No crossing: whoever is further
+    right now (on the right-hand charger) takes the right spot; not both seen, vr_stage.sides."""
     st = core.settings("vr_stage")
     centre = tuple(st.get("centre_mm", [0, 150]))
     cube = find_cube(img, bar, centre, st.get("cube_near_mm", 120))
     mid = cube or centre
-    return {name: (mid[0] + side * st.get("side_mm", 75), mid[1]) for name, side in st.get("sides", {}).items()}, cube
+    sides = dict(st.get("sides", {}))
+    if len(sides) == 2 and all(n in seen for n in sides):
+        left, right = sorted(sides, key=lambda n: seen[n][0])
+        sides = {left: -1, right: 1}
+    return {name: (mid[0] + side * st.get("side_mm", 75), mid[1]) for name, side in sides.items()}, cube
 
 
 class Camera:
@@ -71,14 +77,19 @@ class Camera:
 
 def follower(cam, bar, name):
     """frame_pos for the air hockey's drive_path: his marker's spot from the newest frame; his facing
-    (seen["heading"]) the way it last moved, up the table to start (on his charger he faces up)."""
+    (seen["heading"]) from his blue piece, else the way his marker last moved (up the table to start:
+    on his charger he faces up)."""
     seen = {"heading": math.pi / 2, "pos": None}
 
     def frame_pos():
-        p = core.find_markers(cam.img, bar).get(name)
+        img = cam.img
+        p = core.find_markers(img, bar).get(name)
         if p is None:
             return seen["pos"]
-        if seen["pos"] is None:
+        facing = core.find_facing(img, bar, p)
+        if facing is not None:  # his blue piece: his facing, standing still too
+            seen["heading"], seen["pos"] = facing, p
+        elif seen["pos"] is None:
             seen["pos"] = p
         elif math.hypot(p[0] - seen["pos"][0], p[1] - seen["pos"][1]) >= MOVED_MM:
             going = math.atan2(p[1] - seen["pos"][1], p[0] - seen["pos"][0])
@@ -134,7 +145,7 @@ def main():
         print("no ruler bar in view - clear anything dark off it")
         return 1
     seen = core.find_markers(img, bar)
-    places, cube = spots(img, bar)
+    places, cube = spots(img, bar, seen)
     print("the cube: %s" % ("%.0f, %.0f mm" % cube if cube else "not near the centre spot - room left for it"))
     for name, p in places.items():
         at = seen.get(name)
