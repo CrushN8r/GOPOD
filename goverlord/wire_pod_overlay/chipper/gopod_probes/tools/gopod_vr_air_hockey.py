@@ -281,7 +281,7 @@ class Robot:
                       % (time.time() - t0, after[0], after[1], k + 1, " back" if back else "", math.degrees(err), leg, moved))
             still = 0 if moved > 8 else still + 1
             if still >= 3:  # told to drive, he hasn't moved: the wrong Brobot, or stuck
-                print("drive: he isn't moving - is the pink square on %s?" % self.name)
+                print("drive: he isn't moving - is his own piece on %s?" % self.name)
                 break
             pos = after
         self.wheels(0)

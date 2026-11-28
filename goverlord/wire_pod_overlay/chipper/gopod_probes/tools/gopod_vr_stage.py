@@ -192,13 +192,8 @@ def main():
                 robot = StageRobot(name)
                 robot.frame_pos = follower(cam, bar, name)
                 robot.hold()
-                robot.charger("off")
-                now = core.find_markers(cam.img, bar).get(name)
-                if now is None or math.hypot(now[0] - seen[name][0], now[1] - seen[name][1]) < 30.0:
-                    print("%s: off his charger, but his %s piece didn't move - the pieces are on the wrong robots? Stopped."
-                          % (name, core.settings("vr_markers")["brobots"][name]["colour"]))
-                    robot.let_go()
-                    break
+                robot.charger("off")  # wherever he is: on his charger he drives off it, off it nothing happens
+                now = core.find_markers(cam.img, bar).get(name) or seen[name]
                 robot.sign = turn_sign(cam, bar, robot, name)
                 ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))
                 robot.let_go()
