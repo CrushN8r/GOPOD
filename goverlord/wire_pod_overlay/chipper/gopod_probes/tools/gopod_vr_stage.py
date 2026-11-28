@@ -110,35 +110,33 @@ def follower(cam, bar, name):
 
 
 class StageRobot(hockey.Robot):
-    """The air hockey's Brobot; a turn goes the way the camera sees it (vr_stage.turn_sign, measured
-    with --turn), and also turns the facing he's followed by until it's read again."""
+    """The air hockey's Brobot; a turn goes the way the camera sees it (sign, measured off his
+    charger), and also turns the facing he's followed by until it's read again."""
+
+    sign = 1
 
     def turn(self, err):
-        super().turn(core.settings("vr_stage").get("turn_sign", 1) * err)
+        super().turn(self.sign * err)
         self.frame_pos.seen["heading"] += (err + math.pi) % (2 * math.pi) - math.pi
 
 
-def measure_turn(cam, bar, name):
-    """One short left turn (his left wheel back, his right forward, 1 s): his facing before and after,
-    from his blue piece - which way the camera sees a left turn, and how far."""
-    robot = StageRobot(name)
-    before = core.find_facing(cam.img, bar, core.find_markers(cam.img, bar).get(name))
-    if before is None:
-        print("%s: his blue piece isn't seen - nothing measured" % name)
-        return
-    robot.hold()
-    try:
-        robot.wheels(-hockey.TURN_SPEED, hockey.TURN_SPEED)
-        time.sleep(1.0)
-    finally:
-        robot.let_go()
-    time.sleep(0.8)
-    after = core.find_facing(cam.img, bar, core.find_markers(cam.img, bar).get(name))
-    if after is None:
-        print("%s: his blue piece was lost after the turn" % name)
-        return
+def turn_sign(cam, bar, robot, name):
+    """Off his charger: a short left turn, his facing read before and after (his blue piece) - which
+    way the camera sees a left turn: +1 counter-clockwise, -1 clockwise; vr_stage.turn_sign when
+    it can't tell."""
+    fallback = core.settings("vr_stage").get("turn_sign", 1)
+    look = lambda: core.find_facing(cam.img, bar, core.find_markers(cam.img, bar).get(name))
+    before = look()
+    robot.wheels(-hockey.TURN_SPEED, hockey.TURN_SPEED)
+    time.sleep(0.5)
+    robot.wheels(0)
+    time.sleep(0.6)
+    after = look()
+    if before is None or after is None:
+        return fallback
     d = math.degrees((after - before + math.pi) % (2 * math.pi) - math.pi)
-    print("%s: a left turn of 1 s read %+.0f deg (camera: + is counter-clockwise) - turn_sign %d" % (name, d, 1 if d > 0 else -1))
+    print("%s: a left turn read %+.0f deg" % (name, d))
+    return fallback if abs(d) < 8 else (1 if d > 0 else -1)
 
 
 def draw(img, bar, seen, places, cube):
@@ -160,7 +158,6 @@ def main():
     ap.add_argument("--photo", default="", help="a saved overhead picture instead of the camera (tests)")
     ap.add_argument("--out", default="", help="save the marked picture here")
     ap.add_argument("--go", action="store_true", help="each Brobot off his charger and onto his spot - drives the robots")
-    ap.add_argument("--turn", default="", choices=["", "Brobot 1", "Brobot 2"], help="measure one short left turn - turns the robot")
     args = ap.parse_args()
     cam = None
     if args.photo:
@@ -187,8 +184,6 @@ def main():
         print("marked: " + args.out)
     robot = None
     try:
-        if args.turn and cam:
-            measure_turn(cam, bar, args.turn)
         if args.go and cam:
             for name, place in places.items():
                 if name not in seen:
@@ -204,6 +199,7 @@ def main():
                           % (name, core.settings("vr_markers")["brobots"][name]["colour"]))
                     robot.let_go()
                     break
+                robot.sign = turn_sign(cam, bar, robot, name)
                 ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))
                 robot.let_go()
                 robot = None
