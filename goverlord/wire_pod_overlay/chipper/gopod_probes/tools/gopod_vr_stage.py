@@ -102,12 +102,35 @@ def follower(cam, bar, name):
 
 
 class StageRobot(hockey.Robot):
-    """The air hockey's Brobot; a turn also turns the facing he's followed by, until his marker
-    moves again."""
+    """The air hockey's Brobot; a turn goes the way the camera sees it (vr_stage.turn_sign, measured
+    with --turn), and also turns the facing he's followed by until it's read again."""
 
     def turn(self, err):
-        super().turn(err)
+        super().turn(core.settings("vr_stage").get("turn_sign", 1) * err)
         self.frame_pos.seen["heading"] += (err + math.pi) % (2 * math.pi) - math.pi
+
+
+def measure_turn(cam, bar, name):
+    """One short left turn (his left wheel back, his right forward, 1 s): his facing before and after,
+    from his blue piece - which way the camera sees a left turn, and how far."""
+    robot = StageRobot(name)
+    before = core.find_facing(cam.img, bar, core.find_markers(cam.img, bar).get(name))
+    if before is None:
+        print("%s: his blue piece isn't seen - nothing measured" % name)
+        return
+    robot.hold()
+    try:
+        robot.wheels(-hockey.TURN_SPEED, hockey.TURN_SPEED)
+        time.sleep(1.0)
+    finally:
+        robot.let_go()
+    time.sleep(0.8)
+    after = core.find_facing(cam.img, bar, core.find_markers(cam.img, bar).get(name))
+    if after is None:
+        print("%s: his blue piece was lost after the turn" % name)
+        return
+    d = math.degrees((after - before + math.pi) % (2 * math.pi) - math.pi)
+    print("%s: a left turn of 1 s read %+.0f deg (camera: + is counter-clockwise) - turn_sign %d" % (name, d, 1 if d > 0 else -1))
 
 
 def draw(img, bar, seen, places, cube):
@@ -129,6 +152,7 @@ def main():
     ap.add_argument("--photo", default="", help="a saved overhead picture instead of the camera (tests)")
     ap.add_argument("--out", default="", help="save the marked picture here")
     ap.add_argument("--go", action="store_true", help="each Brobot off his charger and onto his spot - drives the robots")
+    ap.add_argument("--turn", default="", choices=["", "Brobot 1", "Brobot 2"], help="measure one short left turn - turns the robot")
     args = ap.parse_args()
     cam = None
     if args.photo:
@@ -153,20 +177,36 @@ def main():
     if args.out:
         cv2.imwrite(args.out, draw(img, bar, seen, places, cube))
         print("marked: " + args.out)
-    if args.go and cam:
-        for name, place in places.items():
-            if name not in seen:
-                print("%s: not seen - skipped" % name)
-                continue
-            robot = StageRobot(name)
-            robot.frame_pos = follower(cam, bar, name)
-            robot.hold()
-            robot.charger("off")
-            ok = robot.drive_path(robot.frame_pos, [place])
-            robot.let_go()
-            print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
-    if cam:
-        cam.close()
+    robot = None
+    try:
+        if args.turn and cam:
+            measure_turn(cam, bar, args.turn)
+        if args.go and cam:
+            for name, place in places.items():
+                if name not in seen:
+                    print("%s: not seen - skipped" % name)
+                    continue
+                robot = StageRobot(name)
+                robot.frame_pos = follower(cam, bar, name)
+                robot.hold()
+                robot.charger("off")
+                now = core.find_markers(cam.img, bar).get(name)
+                if now is None or math.hypot(now[0] - seen[name][0], now[1] - seen[name][1]) < 30.0:
+                    print("%s: off his charger, but his %s piece didn't move - the pieces are on the wrong robots? Stopped."
+                          % (name, core.settings("vr_markers")["brobots"][name]["colour"]))
+                    robot.let_go()
+                    break
+                ok = robot.drive_path(robot.frame_pos, [place])
+                robot.let_go()
+                robot = None
+                print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
+    except KeyboardInterrupt:
+        print("stopped")
+    finally:
+        if robot:
+            robot.let_go()  # Ctrl-C: his wheels stopped, let go
+        if cam:
+            cam.close()
     return 0
 
 

@@ -17,7 +17,8 @@
 4. gohockey, the whole game in a window: [2] (Brobot 2 plays) - wakes and drives the robots
 5. gohockey-rec, the whole game saved to a video in gopod_notes/stage/: [2] - wakes and drives the robots
 6. gostage-see, each Brobot by his marker (Brobot 1 red, Brobot 2 yellow lego) and his spot on stage, a marked picture saved to gopod_notes/stage/ - no robot touched
-7. gostage, each Brobot off his charger and onto his spot: either side of the cube near the centre spot, or either side of the centre spot with room for the cube - wakes and drives the robots
+7. gostage-turn, measure one short left turn, his facing before and after from his blue piece: 1|2 - turns the robot (off his charger)
+8. gostage, each Brobot off his charger and onto his spot: either side of the cube near the centre spot, or either side of the centre spot with room for the cube - wakes and drives the robots
 
 ## From the chat
 1. gosnap, typed as “system-alias gosnap ...”
