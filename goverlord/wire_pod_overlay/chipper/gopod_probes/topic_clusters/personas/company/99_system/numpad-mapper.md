@@ -13,7 +13,7 @@
 3. redirect_text: That's {owner}'s job - {owner}, over to you!
 
 ## The * key's name - the picker, the header and the key all say it (numpad_ptt)
-1. all_label: All Brobots
+1. all_label: Brobots
 
 ## The keyboard picker's words (numpad_ptt.picker)
 1. all_first: {all} 1,2

@@ -1537,7 +1537,8 @@
         var text0 = keyShown(via || "Operator") + " to " + toShown;
         if (systemCmd) { return makeHead(sender, text0, [HEAD_SYSTEM], true, via); }
         var receivers = to === "Brobots" ? ["Brobot 1", "Brobot 2"] : [to];
-        if (to === "Brobots" && (BROBOT2_FIRST.test(String(text || "")) || firstNamedBrobot(text) === "Brobot 2" || ((allSecondFirst[String(text || "")] || (/^KP/.test(String(via || "")) && allFirstSelect && allFirstSelect.value === "-*")) && firstNamedBrobot(text) !== "Brobot 1"))) { receivers.reverse(); }
+        if (to === "Brobots" && (BROBOT2_FIRST.test(String(text || "")) || firstNamedBrobot(text) === "Brobot 2" || ((allSecondFirst[String(text || "")] || ((/^KP/.test(String(via || "")) || via === "Keyboard") && allFirstSelect && allFirstSelect.value === "-*")) && firstNamedBrobot(text) !== "Brobot 1"))) { receivers.reverse(); }
+        if (to === "Brobots") { text0 += receivers[0] === "Brobot 2" ? " 2,1" : " 1,2"; } // the order they answer in, as the picker says
         if (receivers.length === 1 && brobotTo[to]) { receivers = [brobotTo[to]]; }
         return makeHead(sender, text0, receivers, true, via);
       }
@@ -3359,7 +3360,11 @@
         var mine = Array.prototype.filter.call(el.querySelectorAll(".brobot-say"), function (x) {
           return voiceLineWords(x.textContent) === t && !x.classList.contains("spoken");
         })[0];
-        if (mine) { return mine; }
+        if (mine) {
+          // already its line (the operator's own bubble): its voice still shows Generating + the hourglass
+          if (waits && !mine._wait && !mine.classList.contains("speaking") && !skippingReporters) { voiceWaitOn(bubble, mine, file); }
+          return mine;
+        }
         var say = voiceLineSpan(el, t);
         if (!say && trust && !el.querySelector(".brobot-say") && voiceLineKey(el.textContent) === voiceLineKey(t)) {
           say = document.createElement("span");
