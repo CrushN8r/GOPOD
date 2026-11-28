@@ -55,6 +55,14 @@ def spots(img, bar, seen):
     return {name: (mid[0] + side * st.get("side_mm", 75), mid[1]) for name, side in sides.items()}, cube
 
 
+def tween(a, b):
+    """The path from A (where he is now) to B (his spot): points between them, one every
+    vr_stage.tween_mm, B last."""
+    step = core.settings("vr_stage").get("tween_mm", 60.0)
+    n = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / step)))
+    return [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(1, n + 1)]
+
+
 class Camera:
     """The newest frame, read all the time in the background."""
 
@@ -196,7 +204,7 @@ def main():
                           % (name, core.settings("vr_markers")["brobots"][name]["colour"]))
                     robot.let_go()
                     break
-                ok = robot.drive_path(robot.frame_pos, [place])
+                ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))
                 robot.let_go()
                 robot = None
                 print("%s: %s" % (name, "on his spot" if ok else "near his spot"))

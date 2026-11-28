@@ -54,7 +54,7 @@
     "size_mm": [12, 60], "fill_min": 0.45,
     "facing": {"about": "the small blue piece by his lego, at his back: his front is away from it", "hsv": [[[85, 60, 90], [125, 255, 255]]], "near_mm": 40, "min_px": 40, "max_px": 400}},
   "vr_stage": {"about": "the virtual stage (gopod_vr_stage.py): a centre spot up the table from the ruler's middle; with the cube near it, each Brobot goes to its side, else to either side of the spot with room for the cube between",
-    "centre_mm": [0, 150], "cube_near_mm": 120, "side_mm": 75, "sides": {"Brobot 2": -1, "Brobot 1": 1}},
+    "centre_mm": [0, 150], "cube_near_mm": 120, "side_mm": 75, "tween_mm": 60, "sides": {"Brobot 2": -1, "Brobot 1": 1}},
   "line_queue": {"on": true, "answer_max_seconds": 180, "idle_seconds": 30, "page_max_seconds": 90, "max_waiting": 5},
   "comm_check": {
     "song": "brobots_comm_check",
