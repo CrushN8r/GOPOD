@@ -193,6 +193,10 @@ def main():
                 robot.frame_pos = follower(cam, bar, name)
                 robot.hold()
                 robot.charger("off")  # wherever he is: on his charger he drives off it, off it nothing happens
+                robot.wheels(-hockey.PATH_SPEED)  # back up first (the air hockey's live-proven start): off a wall, a turn takes
+                time.sleep(0.8)
+                robot.wheels(0)
+                time.sleep(0.3)
                 now = core.find_markers(cam.img, bar).get(name) or seen[name]
                 robot.sign = turn_sign(cam, bar, robot, name)
                 ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))

@@ -70,12 +70,46 @@ def find_bar(img):
     return {"x": int(x), "y": int(y), "w": int(bw), "h": int(bh), "cx": int(x + bw / 2), "cy": int(y + bh / 2)}
 
 
+def find_bar_edge(img, near):
+    """The ruler's bar where it was last saved (near), moved a little: its long top edge - the light
+    table above, its dark bar below - found column by column, so something dark against it (the
+    speaker) doesn't hide it and the lens's curve doesn't break it."""
+    g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (5, 5), 0).astype(np.int16)
+    x0, x1 = max(0, near["x"] - 80), min(g.shape[1], near["x"] + near["w"] + 80)
+    y0, y1 = max(0, near["y"] - 80), min(g.shape[0] - 8, near["y"] + 40)
+    drop = g[y0 + 8:y1 + 8, x0:x1] - g[y0:y1, x0:x1]
+    drop[g[y0:y1, x0:x1] <= 140] = 0  # the edge's top is the light table
+    rows = np.argmin(drop, axis=0).astype(np.uint8)
+    ok = cv2.medianBlur((drop.min(axis=0) < -25).astype(np.uint8).reshape(1, -1) * 255, 21).ravel() > 0
+    rows = y0 + cv2.medianBlur(rows.reshape(1, -1), 21).ravel().astype(int)  # a stray column doesn't break it
+    best, a = None, None
+    for x in range(len(rows) + 1):
+        good = x < len(rows) and ok[x] and (a is None or abs(int(rows[x]) - int(rows[x - 1])) <= 3)
+        if good and a is None:
+            a = x
+        elif not good and a is not None:
+            if best is None or x - a > best[1] - best[0]:
+                best = (a, x)
+            a = x if x < len(rows) and ok[x] else None
+    if best is None or best[1] - best[0] < 0.8 * near["w"]:
+        return None
+    a, b = best
+    y = int(np.median(rows[a:b]))
+    return {"x": int(x0 + a), "y": y + 6, "w": int(b - a), "h": near["h"], "cx": int(x0 + (a + b) / 2), "cy": int(y + 6 + near["h"] / 2)}
+
+
 def arena(img, recalibrate=False):
-    """The locked arena (the ruler bar), found in img when there's none or when asked."""
+    """The arena: the ruler bar found in this frame - the one stable reference (its edge when the
+    speaker sits against it) - with the saved arena's other parts; the saved one only when it isn't found."""
     anchor = os.path.expanduser(ANCHOR_FILE)
-    if not recalibrate and os.path.exists(anchor):
-        return json.load(open(anchor))
-    return find_bar(img)
+    saved = json.load(open(anchor)) if os.path.exists(anchor) and not recalibrate else {}
+    if not saved:
+        return find_bar(img)
+    edge = find_bar_edge(img, saved)
+    bar = dict(saved)
+    if edge:  # the ruler's height in the frame, live; its length and middle as saved (the edge catches only part of it)
+        bar["y"], bar["cy"] = edge["y"], edge["y"] + saved["h"] // 2
+    return bar
 
 
 def to_mm(bar, px, py):
