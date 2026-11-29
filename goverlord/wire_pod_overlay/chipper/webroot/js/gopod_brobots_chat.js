@@ -2583,13 +2583,12 @@
         var box = boxes.length ? boxes[boxes.length - 1] : null;
         if (box && box._show) { box._show(); }
       }
-      function weatherSoundLoad(sound) {
-        if (!sound) { return null; }
-        var audio = new Audio(normSrc(weatherCard.folder + "/sounds/" + sound + ".mp3"));
-        audio.preload = "auto";
-        audio.addEventListener("ended", function () { audio._playedOnce = true; });
-        try { audio.load(); } catch (err) { /* no audio */ }
-        return audio;
+      function soundPlayed(what) {
+        // the journal gets "GOPOD_PAGE sound <what>" when a sound really starts - to check afterwards
+        var body = new URLSearchParams();
+        body.set("sound", what);
+        body.set("page", pageId);
+        fetch("/api-sdk/gopod_page_played", { method: "POST", body: body }).catch(function () { /* Wire-Pod gone */ });
       }
       function weatherSoundOnShow(bubble, sound) {
         if (restoringChat || !sound) { return null; }
@@ -2599,7 +2598,7 @@
         try { audio.load(); } catch (err) { /* no audio */ }
         whenShown(bubble, function () {
           audio.volume = chatLevel(volumeShare(weatherCard.volume));
-          audio.play().catch(function () { audio._playedOnce = true; /* the page hasn't been clicked yet */ });
+          audio.play().then(function () { soundPlayed("weather " + sound); }).catch(function () { audio._playedOnce = true; /* the page hasn't been clicked yet */ });
         }, 60000);
         return audio;
       }
@@ -2615,7 +2614,7 @@
         try { audio.load(); } catch (err) { /* no audio */ }
         function play() {
           audio.volume = chatLevel(volumeShare(weatherCard.volume));
-          audio.play().catch(function () { /* the page hasn't been clicked yet */ });
+          audio.play().then(function () { soundPlayed("weather " + sound); }).catch(function () { /* the page hasn't been clicked yet */ });
         }
         if (piece.classList.contains("speaking")) { play(); return audio; }
         var watch = new MutationObserver(function () {

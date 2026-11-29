@@ -19,9 +19,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/app/gopod_icon_192.png">
   <link rel="apple-touch-icon" href="/app/gopod_icon_192.png">
   <link rel="stylesheet" type="text/css" href="css/style.css" />
-  <link rel="stylesheet" type="text/css" href="css/gopod_chat_bubbles.css" />
-  <link rel="stylesheet" type="text/css" href="css/gopod_char_highlight.css" />
-  <link rel="stylesheet" type="text/css" href="css/gopod_responsive.css" />
+  <!-- GOPOD's own files load fresh every time (?v=): a cached old copy beside new settings showed old labels -->
+  <script>document.write('<link rel="stylesheet" type="text/css" href="css/gopod_chat_bubbles.css?v=' + Date.now() + '" />');</script>
+  <script>document.write('<link rel="stylesheet" type="text/css" href="css/gopod_char_highlight.css?v=' + Date.now() + '" />');</script>
+  <script>document.write('<link rel="stylesheet" type="text/css" href="css/gopod_responsive.css?v=' + Date.now() + '" />');</script>
   <link rel="stylesheet" type="text/css" href="lib/katex/katex.min.css" />
   <script src="lib/katex/katex.min.js"></script>
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
@@ -38,7 +39,7 @@
     </div>
   </div>
 <script src="js/gopod_char_highlight.js"></script>
-<script src="js/gopod_brobots_chat.js"></script>
+<script>document.write('<script src="js/gopod_brobots_chat.js?v=' + Date.now() + '"><\/script>');</script>
 </body>
 
 </html>

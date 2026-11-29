@@ -2564,7 +2564,7 @@ func TestVisitorGetsTheChatPage(t *testing.T) {
 		t.Errorf("the admin didn't get Wire-Pod's own page")
 	}
 	page, _ := os.ReadFile(filepath.Join(os.Getenv("GOPOD_OVERLAY_CHIPPER"), "webroot/gopod_visitor.html"))
-	for _, want := range []string{`id="brobot-chat-bubbles-container"`, `src="js/gopod_brobots_chat.js"`, `href="/app/gopod_manifest.json"`} {
+	for _, want := range []string{`id="brobot-chat-bubbles-container"`, `src="js/gopod_brobots_chat.js?v=`, `href="/app/gopod_manifest.json"`} {
 		if !strings.Contains(string(page), want) {
 			t.Errorf("the visitor page lost %s", want)
 		}

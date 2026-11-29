@@ -171,6 +171,13 @@ func gopodPagePlayedHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "POST only", http.StatusMethodNotAllowed)
 		return
 	}
+	if sound := r.FormValue("sound"); sound != "" { // a sound the page started (the weather's), for checking afterwards
+		if page := r.FormValue("page"); wirepod_ttr.GopodIsMainPage(page) {
+			logger.Println("GOPOD_PAGE sound " + sound)
+		}
+		w.Write([]byte("ok"))
+		return
+	}
 	boot, _ := strconv.ParseInt(r.FormValue("boot"), 10, 64)
 	id, _ := strconv.Atoi(r.FormValue("id"))
 	if !wirepod_ttr.GopodIsMainPage(r.FormValue("page")) {
