@@ -51,6 +51,9 @@ your crowd, and the GOPOD sites ([LIVESTREAM.md](LIVESTREAM.md#where-it-lands)).
 
 ---
 
+> 📷 **Photo placeholder - what you're building:** two Vectors, the shared chat on a screen, the
+> rig behind them. Your own build will look different. Coming.
+
 ## Before you start
 
 ### What can run it
@@ -233,6 +236,10 @@ Open Wire-Pod's web page and click **Log**. The Brobots chat opens. Type "who ar
 **Done when:** his answer comes back as a bubble that lights up word by word as he says it.
 That's GOPOD. You're in.
 
+Three things to try next: ask both Brobots the same question; `start bingo test`; change one line
+of a persona or a song, `wpr 2`, and hear it. Then [BOOT_AND_STARTUP.md](BOOT_AND_STARTUP.md):
+your boot loop and a session's start, step by step.
+
 ### Step 9: The way back
 
 Changed your mind? Copy the backup binary from `chipper_backups/` over `~/wire-pod/chipper/chipper`,
@@ -332,7 +339,7 @@ Paste this into the AI that's helping you (Claude, ChatGPT, anything that can re
 
 ```text
 Help me set up GOPOD (https://github.com/CrushN8r/GOPOD) on my machine.
-Read GOPOD_YOURSELF.md first and follow its steps in order, 0 to 8.
+Read GOPOD_YOURSELF.md first and follow its steps in order, 0 to 8 (step 9 is the way back, only if something breaks).
 Don't skip a step's "Done when" check; stop and tell me if one fails.
 My machine: <Jetson / Linux PC / Raspberry Pi / other>, <OS and version>.
 My robots: <how many> Vectors, already on Wire-Pod: <yes/no>.

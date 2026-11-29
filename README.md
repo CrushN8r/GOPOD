@@ -29,7 +29,7 @@ Now that you're here, you can GOPOD Yourself! Lol
 
 ## Pick your door
 
-| | |
+| Door | Where it goes |
 |---|---|
 | **Watch it** | The livestream and its contest, *AI Wordplay! Explain the MAth!* - and the clips. [LIVESTREAM.md](LIVESTREAM.md) · [SOCIAL_MEDIA.md](SOCIAL_MEDIA.md) |
 | **Book it** | Two real robots at your bingo night, birthday, classroom, bar or BBQ - live or scripted. [BOOKING.md](BOOKING.md) |
