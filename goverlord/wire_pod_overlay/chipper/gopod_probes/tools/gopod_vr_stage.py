@@ -170,8 +170,7 @@ def main():
     def stop_now(signum=None, frame=None):
         """Any stop (Ctrl-C, the window closed, killed): his wheels stopped and let go first."""
         if robot:
-            robot.wheels(0)
-            robot.let_go()
+            robot.wheels(0)  # stopped, still held: let go, his own personality would roam
         raise KeyboardInterrupt
 
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -195,14 +194,14 @@ def main():
                 now = core.find_markers(cam.img, bar).get(name) or seen[name]
                 robot.sign = core.settings("vr_stage").get("turn_sign", 1)  # which way his turns go, seen from the camera
                 ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))
-                robot.let_go()
+                robot.wheels(0)  # he stays on his spot, held - let go, his own personality would roam
                 robot = None
                 print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
     except KeyboardInterrupt:
         print("stopped")
     finally:
         if robot:
-            robot.let_go()  # Ctrl-C: his wheels stopped, let go
+            robot.wheels(0)  # Ctrl-C: his wheels stopped, still held
         if cam:
             cam.close()
     return 0
