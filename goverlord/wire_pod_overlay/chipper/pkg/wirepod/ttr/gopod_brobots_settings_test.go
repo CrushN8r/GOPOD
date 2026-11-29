@@ -1533,7 +1533,7 @@ func TestPhoneLayoutHolds(t *testing.T) {
 		}
 	}
 	index, _ := os.ReadFile(filepath.Join(root, "webroot/index.html"))
-	if !strings.Contains(string(index), `href="css/gopod_responsive.css"`) {
+	if !strings.Contains(string(index), `href="css/gopod_responsive.css?v=`) {
 		t.Error("the page no longer loads gopod_responsive.css")
 	}
 	for _, f := range []string{"index.html", "settings.html"} {
