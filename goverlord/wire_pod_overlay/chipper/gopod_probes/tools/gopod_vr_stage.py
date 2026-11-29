@@ -8,6 +8,7 @@ small turns, looking again); his facing is the way his marker moves."""
 import argparse
 import math
 import os
+import signal
 import sys
 import threading
 import time
@@ -165,6 +166,16 @@ def main():
         cv2.imwrite(args.out, draw(img, bar, seen, places, cube))
         print("marked: " + args.out)
     robot = None
+
+    def stop_now(signum=None, frame=None):
+        """Any stop (Ctrl-C, the window closed, killed): his wheels stopped and let go first."""
+        if robot:
+            robot.wheels(0)
+            robot.let_go()
+        raise KeyboardInterrupt
+
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, stop_now)
     try:
         if args.go and cam:
             for name, place in places.items():
