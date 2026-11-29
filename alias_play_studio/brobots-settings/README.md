@@ -1,7 +1,7 @@
 # Brobots settings
 - **words:** gofps, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper
 - **ask:** What are the Brobots settings aliases?
-- **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2)
+- **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2); a Brobot on WireOS says so and is skipped
 ---
 
 ## Tour

@@ -9,11 +9,23 @@ Now that you're here, you can GOPOD Yourself! Lol
 
 **Two rescued Vector robots, Brobot 1 and Brobot 2, talking out loud with a local AI. No cloud.**
 
-![Under construction](goverlord/wire_pod_overlay/chipper/webroot/pictures/under-construction.jpg)
+> 🎬 **Video placeholder:** the two Brobots talking with the room, the chat on the big screen
+> beside them (30-60 s). Coming.
 
 <p align="center"><img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/app/llm_ready_01.jpg" width="100%" alt="The Brobots chat on a big screen and the same chat in the app on a phone, above two Vector robots on their chargers and a LEGO party stage"></p>
 
 <p align="center"><em>LLM Ready. The chat on the big screen, the same chat in the app on a phone - and the Brobots, waiting for you.</em></p>
+
+## Working today / In progress / Planned
+
+| Working today | In progress | Planned |
+|---|---|---|
+| Two Vectors in one live chat with a local AI, offline | The virtual stage: each Brobot drives off his charger to his spot on stage | Two-Brobot air hockey |
+| Scripted runs: Bingo test, Baby Brobots, fart joke | Air hockey: one Brobot plays, the other keeps score | Robot bodies for the voice-only cast (Cozmo, Moorebot Scout) |
+| The numpad cast: a dozen voices, push-to-talk | The livestream and its contest | The GOPOD app for everyone |
+| The crowd chatting from their phones | The websites | |
+| The system window, the comm check, the system audit | | |
+| One Vector or two | | |
 
 ## Pick your door
 
@@ -37,6 +49,48 @@ Now that you're here, you can GOPOD Yourself! Lol
   manager: each a voice, each a key.
 - **Change settings in the GOPOD system window.** One menu on the chat page: every setting, song, voice and test.
 - **Free and open.** MIT licensed, built on Wire-Pod, and Wire-Pod itself stays untouched.
+
+## What GOPOD really is
+
+**A platform, with an example game engine.** It started as a demo of a demo of a demo. That led to one question:
+*how do I show everyone everything about GOPOD?* The answer was a game - a 20-Questions-style
+engine where the room asks, the Brobots answer one point at a time, and every answer scores. That
+grew into one templated GOPOD engine: chapters, topics, songs and personas, all built from the same
+templates.
+
+The game in this repo is the test bench: it's how live and scripted Brobot chat gets engaged and
+tested. It isn't *the* game to play. It's an example of how a game and chat platform got made -
+for the community to take further.
+
+## How to play, not what to play
+
+GOPOD's game isn't *what* to play. It's *how* to play - that's the teaching tool: "This is how I
+thought it through. So you can too." Teach not what to think, but how to think: how to approach,
+how to engage, how to interact, how to gracefully exit.
+
+> Be a good surfer on the ocean waves of life and you'll do fine. Explain the Math!
+
+That's why it's a treasure hunt: GOPOD has value worth chasing. The chase - learning from all of
+it - is the gift back.
+
+## Your first five minutes
+
+What to type on the chat page, and what happens. With one Vector, he's Brobot 1 and answers
+everything himself; with two, they share it.
+
+| Type this | One Vector | Two Vectors |
+|---|---|---|
+| `who are you?` | Brobot 1 says who he is | Each says who he is, in turn |
+| `are you dizzy?` | His power level, and how he's feeling | Each gives his own |
+| `what's the weather?` | The weather where you are, said his way (needs Internet) | The same, one hands over to the other |
+| `start bingo test` | The Bingo test song: lines on screen, his voice and moves | Both play their parts |
+| `start baby brobots` | A lyric video in the chat while he acts it out | Both act it out |
+| `stop run` | Stops the run at a safe spot | The same |
+| **GOPOD Yourself** (the wake phrase) | He points you to the newsletter | Brobot 1 to the newsletter, Brobot 2 to crushn8r.ca |
+
+> 📷 **Photo placeholder:** the chat page with a first question and both answers. Coming.
+
+What to ask, topic by topic: [BROBOT_ASKS.md](BROBOT_ASKS.md).
 
 ## Meet the cast
 
@@ -91,40 +145,6 @@ The rest of the cast - each one a voice in the chat, on a numpad key. Reveal the
 
 </details>
 
-## What GOPOD really is
-
-**A platform, with an example game engine.** It started as a demo of a demo of a demo. That led to one question:
-*how do I show everyone everything about GOPOD?* The answer was a game - a 20-Questions-style
-engine where the room asks, the Brobots answer one point at a time, and every answer scores. That
-grew into one templated GOPOD engine: chapters, topics, songs and personas, all built from the same
-templates.
-
-The game in this repo is the test bench: it's how live and scripted Brobot chat gets engaged and
-tested. It isn't *the* game to play. It's an example of how a game and chat platform got made -
-for the community to take further.
-
-## How to play, not what to play
-
-GOPOD's game isn't *what* to play. It's *how* to play - that's the teaching tool: "This is how I
-thought it through. So you can too." Teach not what to think, but how to think: how to approach,
-how to engage, how to interact, how to gracefully exit.
-
-> Be a good surfer on the ocean waves of life and you'll do fine. Explain the Math!
-
-That's why it's a treasure hunt: GOPOD has value worth chasing. The chase - learning from all of
-it - is the gift back.
-
-## Try these
-
-- Ask either Brobot anything. They share one chat, remember it, and each knows which brother he is.
-- `start bingo test` - the Bingo test song.
-- `start baby brobots` - a lyric video in the chat while the Brobots act it out.
-- `start fart joke` - the fart joke.
-- `stop run` - stops any of them at a safe spot.
-- Say the wake phrase, **GOPOD Yourself**: Brobot 1 points you to the newsletter, Brobot 2 to crushn8r.ca.
-
-What to ask, topic by topic: [BROBOT_ASKS.md](BROBOT_ASKS.md).
-
 ## The rig
 
 ![Both crates on the dolly](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_side.jpg)
@@ -158,9 +178,10 @@ the Wire-Pod community comes in. Open lanes, ready for you:
 | **Bodies for the voice-only cast** - the Cozmo interns, the Moorebot Scout guards | not wired yet: wide open |
 | **More robots on stage** - GOPOD casts two Vectors today | [GOPOD_YOURSELF.md, how many robots](GOPOD_YOURSELF.md#how-many-robots) |
 | **Other machines** - a PC, a Pi, a TV box | not tested yet: tell us what works |
-| **Bugs and template tweaks** | the list in [WIRED-POD.md, "Where this stands"](WIRED-POD.md#6-where-this-stands) |
+| **Bugs and template tweaks** | the list in [WIRED-POD.md, "Where this stands"](WIRED-POD.md#7-where-this-stands) |
 
-Made something? Fork it, send a pull request, or tell me about it: contact@crushn8r.ca.
+Made something? Fork it, send a pull request, or tell me about it: contact@crushn8r.ca. Where to
+start, easy to advanced: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **One Vector works too.** Most Wire-Pod owners have one robot: he's Brobot 1, solo, and the show
 adapts. Three or more? Pick two to be the Brobots; the rest stay ordinary Wire-Pod Vectors.
@@ -181,7 +202,9 @@ for yours:
 ## Privacy and safety
 
 - **Local first.** The AI, speech-to-text and the voices all run on the Jetson. Only the live
-  weather goes online; offline, the Brobots say so.
+  weather (and web search, when it's on) goes online; offline, the Brobots say so. The first
+  set-up downloads the models and voices once; after that, no Internet is needed. The crowd's
+  phones join the rig's own Wi-Fi, which needs no Internet either.
 - **Nothing private in this repo.** No API keys, robot tokens or certificates, and no
   conversation logs or recordings. Those stay on the machine.
 - **A clean act.** The room is adult, the material isn't: no drinking, no swearing, and
@@ -189,10 +212,8 @@ for yours:
 
 ## Where it stands
 
-Live-tested: the Brobots chat, the scripted runs, the Bingo test song, numpad push-to-talk and the
-whole numpad cast. Not yet, said plainly: "Where this stands" in
-[WIRED-POD.md](WIRED-POD.md#6-where-this-stands). The websites are under construction; some work
-well enough to demo.
+The table at the top says what works today. The details, said plainly: "Where this stands" in
+[WIRED-POD.md](WIRED-POD.md#7-where-this-stands).
 
 **GOPOD isn't tested on other devices or set-ups. Back up your stuff and try it at your own risk.**
 
@@ -200,6 +221,8 @@ well enough to demo.
 
 - [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) - the whole set-up, start to finish, one check per step.
   Written so you can hand it to your AI helper too.
+- [BOOT_AND_STARTUP.md](BOOT_AND_STARTUP.md) - power-on to "CrushN8r is Ready", step by step, and
+  how to check each one.
 - [WIRED-POD.md](WIRED-POD.md) - the Take Out: what GOPOD adds on top of Wire-Pod, in three parts
   (the alias play studio, the chat page, the offline AI), and how to take it home.
 - [ALIAS-PLAY-STUDIO.md](ALIAS-PLAY-STUDIO.md) - how songs are built, note by note, and every rule.

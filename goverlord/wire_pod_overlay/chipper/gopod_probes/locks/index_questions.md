@@ -3,7 +3,9 @@
 Tell me about accessmath | ACCESSMATH.md
 Tell me about alias play studio | ALIAS-PLAY-STUDIO.md
 Tell me about booking | BOOKING.md
+Tell me about boot and startup | BOOT_AND_STARTUP.md
 Tell me about brobot asks | BROBOT_ASKS.md
+Tell me about contributing | CONTRIBUTING.md
 Tell me about gopod system scrolls | GOPOD_SYSTEM_SCROLLS.md
 Tell me about gopod yourself | GOPOD_YOURSELF.md
 Tell me about livestream | LIVESTREAM.md

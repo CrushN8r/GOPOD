@@ -29,6 +29,14 @@
 - BBQs
 - The game knows it
 
+## BOOT_AND_STARTUP.md
+- Boot and startup
+- 1. The Brobots boot
+- 2. The session starts: goinit
+- 3. Wire-Pod starts: the opener
+- 4. While the session runs
+- 5. Check it
+
 ## BROBOT_ASKS.md
 - Brobot Asks
 - Three ways to ask
@@ -46,6 +54,13 @@
 - Accessmath: GOPOD for everyone
 - Booking
 - Legacy and wrap-up
+
+## CONTRIBUTING.md
+- Contributing to GOPOD
+- Easy: no code
+- Intermediate: a card or a song
+- Advanced: code and hardware
+- Before a pull request
 
 ## GOPOD_SYSTEM_SCROLLS.md
 - GOPOD SYSTEM SCROLLS
@@ -117,13 +132,14 @@
 
 ## README.md
 - GOPOD
+- Working today / In progress / Planned
 - Pick your door
 - I want this!
-- Meet the cast
-- the rest of the cast
 - What GOPOD really is
 - How to play, not what to play
-- Try these
+- Your first five minutes
+- Meet the cast
+- the rest of the cast
 - The rig
 - Build it with me
 - Where it leads
@@ -167,7 +183,7 @@
 - Part 2: the chat page
 - Part 3: the offline LLM
 - our local brain
-- 6. The Brobots on 1.6-rebuild
+- 6. The Brobots on WireOS
 - 7. Where this stands
 
 ## alias_play_studio/02_SONGS.md

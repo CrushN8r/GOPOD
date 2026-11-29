@@ -26,7 +26,7 @@ whole way, in order.
 3. [Build, deploy and test](#3-build-deploy-and-test)
 4. [Voice commands](#4-voice-commands-customintentsjson)
 5. [Take Out: set it up at home](#5-take-out-set-it-up-at-home)
-6. [The Brobots on 1.6-rebuild](#6-the-brobots-on-16-rebuild)
+6. [The Brobots on WireOS](#6-the-brobots-on-wireos)
 7. [Where this stands](#7-where-this-stands)
 
 ---
@@ -267,49 +267,28 @@ If you're asked about no cloud, no wifi or no monthly bill, reveal these, in ord
 
 </details>
 
-## 6. The Brobots on 1.6-rebuild
+## 6. The Brobots on WireOS
 
-Both Brobots run 1.6-rebuild (vicos 1.6.1.9) since, the livelier classic 1.6 base
-with fixes backported, and stay on Wire-Pod.
+Both Brobots run [WireOS](https://github.com/os-vector/wire-os) (3.0.2), a maintained Vector OS,
+and stay on Wire-Pod. Updates come as an OTA; after one, a Brobot may need pairing again in
+Wire-Pod's Bot Setup.
 
-**What it adds** (from the 1.6-rebuild notes; not all of it tried on ours yet):
-- **Eyes:** Rainbow Eyes ("change eye color to Rainbow Eyes"), Rebuild Eyes (the default,
-  cycling like the PS3 menu: "change eye color to Cross Media Bar"), Mystery Eyes (a new colour
-  every boot), 60 fps screen and boot animation.
-- **Games:** rock-paper-scissors (with point stats), Snake ("what's your snake high score?"),
-  blackjack, keepaway, cube drive, a fist bump that looks for faces, Dance to the Beat.
-- **Voice:** a custom name and pronouns ("what's your name?"), "what is the date?", mute,
-  power off and reboot by voice.
-- **Robot menu:** double-click the back button, then raise and lower the arms: 60/30 fps,
-  performance profiles, back-light styles, sleep settings.
-- **The robot's own page:** `http://<robot-ip>:8080`: performance profile, wake word,
-  sensitivity, time zone, units, faces.
+**The GOPOD boot loop.** While a Brobot boots, his face loops four cards: Brobot Booting |
+Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation
+`/anki/data/assets/cozmo_resources/config/engine/animations/boot_anim_20.raw` (160x80, the
+Vector 2.0 screen): raw frames the robot loops at 24 fps until he's up. Made by
+`gopod/make_boot_anim.py` in GOPOD's fork of [wire-os-victor](https://github.com/os-vector/wire-os-victor)
+(branch `gopod-branding`), copied onto each Brobot over SSH (the system made writable for the
+copy, his original kept beside it as `.stock`). An OTA replaces it: copy it again after one.
 
-**How a production Vector on 1.6-rebuild joins Wire-Pod** (the way ours did; Wire-Pod's
-normal pairing can't log it in):
-1. Unlock it at [unlock-prod.skittle.dev](https://unlock-prod.skittle.dev/), on the charger
-   the whole time. This installs an unlock update.
-2. Put 1.6-rebuild back on: [websetup.skittle.dev](https://websetup.skittle.dev), Custom
-   Firmware, with WiFi.
-3. In Wire-Pod's Bot Setup, "Configure an OSKR/dev-unlocked robot": the robot's address and the
-   unlock site's SSH key. It puts Wire-Pod's server settings and a fresh robot key on him;
-   faces and photos stay.
-4. Back in Bot Setup's top box: connect over Bluetooth and Activate.
-
-**How ours are set for a show:** 30 fps and the balanced profile (729 MHz). Out of the box
-they ran 60 fps and hot (81-85 C), working flat out; at 30 fps they run cooler and calmer.
-- `gofps 30|60 [1|2]`: the frame rate. 1.6-rebuild runs at 30 fps when the empty file
-  `/data/data/rebuild/using-30-fps` is on the robot (set over SSH with the unlock key);
-  the Brobot needs a reboot for it.
-- `gopower normal|balanced|high [1|2]`: the profile, through the robot's own page
-  (`/api/mods/FreqChange/set?freq=0|1|2`). Normal is 533 MHz, high 1.26 GHz. No reboot.
-- `goinit`: a session's start in one go: the repo, balanced power, the frame rate shown,
-  Wire-Pod restarted.
+**Show settings.** `goinit` starts a session: the repo, Wire-Pod restarted. It reads each
+Brobot's OS; the 1.6-rebuild switches (`gofps` for the frame rate, `gopower` for the
+performance profile) only apply there, and on WireOS they say so and skip.
 
 **A full Brobot on his charger reads about 3.6 V** and stops charging, with his own level
 FULL. GOPOD's battery watch and the security sweep treat that as powered.
 
-**Gotcha:** anything else on port 8080 (a web server used to host the update, for example)
+**Gotcha:** anything else on port 8080 (a web server used to host an update, for example)
 stops Wire-Pod from starting. Stop it first.
 
 ## 7. Where this stands
@@ -322,9 +301,8 @@ spoken line, the numpad's voice personas, and Record Session's untick path.
 - Call-by-name is tested in code, not yet live.
 - Record Session's "Thanks Brobots" keep-or-delete ending is tested in code, not yet end to
   end live.
-- The highlight can light the wrong words on a few replies (28 of 838 checked), where a
-  respelled word starts a piece. The fix is planned: cut the bubble once and respell each
-  piece for speech.
+- The virtual stage (`gostage`) has driven Brobot 2 from his charger to his spot; both in one
+  run, not yet.
 - "GOPOD Yourself" is the wake phrase for the GOPOD layer, which isn't built yet. Until then,
   each Brobot answers it with his own call to action.
 - The Cozmo and Moorebot Scout personas are voice-only scaffolds: no robot bodies wired yet,

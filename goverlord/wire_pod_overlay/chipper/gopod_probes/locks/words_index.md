@@ -9,8 +9,14 @@
 ## BOOKING.md
 - words: booking, book the brobots, booking us, rooms we play, birthdays bbqs printables and affiliates, printables and affiliates, bbqs, book, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings, session, sessions, bookings, assignment, bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor, book a cameo, birthday video, happy birthday video, birthday message, personal video, video for my, shout out, shoutout, video ad, video ads, an ad, make an ad, commercial, printable, printables, print at home, word search, sudoku, print shop, affiliate, affiliates, merch to print, party supplies, balloons, bakery, local businesses, bbq, barbecue, barbecues, cookout, cookouts, burger, burgers, hot dog, hot dogs, wiener, wieners
 
+## BOOT_AND_STARTUP.md
+- words: boot and startup, brobots boot, session starts goinit, wire pod starts the opener, while the session runs, check it
+
 ## BROBOT_ASKS.md
 - words: brobot asks, three ways to ask, topics, warm up, brobot 0 and the comeback, gopod is, doc and pip teach, brain and the rig, show and tell, bingo and foodmath, websites, social media, accessmath gopod for everyone, booking, legacy and wrap up, gig, gigs, session, sessions, bookings, assignment
+
+## CONTRIBUTING.md
+- words: contributing, contributing to gopod, easy no code, advanced code and hardware, before a pull request
 
 ## GOPOD_SYSTEM_SCROLLS.md
 - words: gopod system scrolls, scriptures, tests, runs, looks
@@ -25,7 +31,7 @@
 - words: mobile gear, gopod mobile, travels with gopod, rig, three networking modes, where it deploys, gopod layer, power modes, one deployment produces, offline first doctrine, running offline, vehicle as a staging area, current state, gopod yahmm, no internet, offline, battery, power, outdoors, park, basement, in a car, where can you go, anywhere, gear, crate, crates, dolly, jetson, power station, hardware, setup, mobile, gig, gigs, equipment, junk, session, sessions, booking, bookings, assignment
 
 ## README.md
-- words: gopod, pick your door, i want this, meet the cast, rest of the cast, gopod really is, try these, rig, build it with me, where it leads, privacy and safety, where it stands, builders, credits, other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, gear, equipment, junk
+- words: gopod, working today in progress planned, pick your door, i want this, gopod really is, first five minutes, meet the cast, rest of the cast, rig, build it with me, where it leads, privacy and safety, where it stands, builders, credits, other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, gear, equipment, junk
 
 ## SOCIAL_MEDIA.md
 - words: social media, channel, socials, one platform one job, niche pillars, help wanted, call for help, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle, niche pillar, content pillars, pinterest, niche content, need help, looking for help, hiring, social media help, livestream help, volunteer, join the team, work with you
@@ -34,7 +40,7 @@
 - words: third party licenses, wire pod, vectorx, vector go sdk, katex, vector weather pictures and sounds, kokoro
 
 ## WIRED-POD.md
-- words: wired pod, contents, this chat works, nine native files gopod changes, build deploy and test, part 2 the chat page, part 3 the offline llm, local brain, brobots on 1 6 rebuild, where this stands, cloud, internet, brain, your brain, ai, local, offline, what brain, run on, who built you, who made you, under the hood, wifi, wi-fi, wi fi, no cloud, monthly, monthly bill, bill, plug, plugged in, how does this work, how does the chat work, how do you work, how does it work, chat window, bubbles, highlight, numpad, push to talk, touch you, interrupt, memory, remember, how do you hear, how do you talk, this chat, chat work, how this works
+- words: wired pod, contents, this chat works, nine native files gopod changes, build deploy and test, part 2 the chat page, part 3 the offline llm, local brain, brobots on wireos, where this stands, cloud, internet, brain, your brain, ai, local, offline, what brain, run on, who built you, who made you, under the hood, wifi, wi-fi, wi fi, no cloud, monthly, monthly bill, bill, plug, plugged in, how does this work, how does the chat work, how do you work, how does it work, chat window, bubbles, highlight, numpad, push to talk, touch you, interrupt, memory, remember, how do you hear, how do you talk, this chat, chat work, how this works
 
 ## alias_play_studio/02_SONGS.md
 - words: songs, making a song, song is a folder, editing a song, making a new song, llm warm song, timing that works, check, make a song, song folder, knobs json, song engine
