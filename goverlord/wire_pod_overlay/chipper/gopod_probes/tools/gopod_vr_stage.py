@@ -120,25 +120,6 @@ class StageRobot(hockey.Robot):
         self.frame_pos.seen["heading"] += (err + math.pi) % (2 * math.pi) - math.pi
 
 
-def turn_sign(cam, bar, robot, name):
-    """Off his charger: a short left turn, his facing read before and after (his blue piece) - which
-    way the camera sees a left turn: +1 counter-clockwise, -1 clockwise; vr_stage.turn_sign when
-    it can't tell."""
-    fallback = core.settings("vr_stage").get("turn_sign", 1)
-    look = lambda: core.find_facing(cam.img, bar, core.find_markers(cam.img, bar).get(name))
-    before = look()
-    robot.wheels(-hockey.TURN_SPEED, hockey.TURN_SPEED)
-    time.sleep(0.5)
-    robot.wheels(0)
-    time.sleep(0.6)
-    after = look()
-    if before is None or after is None:
-        return fallback
-    d = math.degrees((after - before + math.pi) % (2 * math.pi) - math.pi)
-    print("%s: a left turn read %+.0f deg" % (name, d))
-    return fallback if abs(d) < 8 else (1 if d > 0 else -1)
-
-
 def draw(img, bar, seen, places, cube):
     mm_px = core.BAR_MM / bar["w"]
     px = lambda p: (int(bar["cx"] + p[0] / mm_px), int(bar["cy"] - p[1] / mm_px))
@@ -158,6 +139,7 @@ def main():
     ap.add_argument("--photo", default="", help="a saved overhead picture instead of the camera (tests)")
     ap.add_argument("--out", default="", help="save the marked picture here")
     ap.add_argument("--go", action="store_true", help="each Brobot off his charger and onto his spot - drives the robots")
+    ap.add_argument("--only", default="", choices=["", "Brobot 1", "Brobot 2"], help="drive this Brobot alone")
     args = ap.parse_args()
     cam = None
     if args.photo:
@@ -186,6 +168,8 @@ def main():
     try:
         if args.go and cam:
             for name, place in places.items():
+                if args.only and name != args.only:
+                    continue
                 if name not in seen:
                     print("%s: not seen - skipped" % name)
                     continue
@@ -198,7 +182,7 @@ def main():
                 robot.wheels(0)
                 time.sleep(0.3)
                 now = core.find_markers(cam.img, bar).get(name) or seen[name]
-                robot.sign = turn_sign(cam, bar, robot, name)
+                robot.sign = core.settings("vr_stage").get("turn_sign", 1)  # which way his turns go, seen from the camera
                 ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))
                 robot.let_go()
                 robot = None

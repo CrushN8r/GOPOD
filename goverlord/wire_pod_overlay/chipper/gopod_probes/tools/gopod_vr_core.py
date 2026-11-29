@@ -51,16 +51,20 @@ def one_frame(cap, frames=15):
 
 
 def find_bar(img):
-    """The ruler's black bar: the longest dark, thin, level bar low in the frame."""
+    """The ruler's dark band: darker than the table just above it and the ruler's light body just
+    below it (whatever the light across the frame) - the longest such level band low in the frame."""
     h, w = img.shape[:2]
-    dark = cv2.inRange(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), 0, BAR_DARK)
-    dark[: h // 3, :] = 0
-    dark = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((1, max(20, int(0.06 * w))), np.uint8))  # long level runs only
-    dark = cv2.morphologyEx(dark, cv2.MORPH_CLOSE, np.ones((2, 12), np.uint8))
+    g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (3, 3), 0).astype(np.int16)
+    up, down = np.zeros_like(g), np.zeros_like(g)
+    up[20:], down[:-20] = g[:-20], g[20:]
+    band = ((up - g > 25) & (down - g > 15)).astype(np.uint8) * 255
+    band[: h // 3, :] = 0
+    band = cv2.morphologyEx(band, cv2.MORPH_CLOSE, np.ones((3, 15), np.uint8))
+    band = cv2.morphologyEx(band, cv2.MORPH_OPEN, np.ones((1, max(20, int(0.06 * w))), np.uint8))  # long level runs only
     best = None
-    for c in cv2.findContours(dark, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+    for c in cv2.findContours(band, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
         x, y, bw, bh = cv2.boundingRect(c)
-        if bw < w * 0.12 or bh == 0 or bw / bh < 12 or cv2.contourArea(c) < 0.5 * bw * bh:
+        if bw < w * 0.12 or bh == 0 or bw / bh < 8:
             continue
         if best is None or bw > best[2]:
             best = (x, y, bw, bh)
@@ -99,15 +103,18 @@ def find_bar_edge(img, near):
 
 
 def arena(img, recalibrate=False):
-    """The arena: the ruler bar found in this frame - the one stable reference (its edge when the
-    speaker sits against it) - with the saved arena's other parts; the saved one only when it isn't found."""
+    """The arena: always the ruler, found in this very frame - the one stable reference. Only when it
+    can't be seen: the saved arena (its edge searched near where it was)."""
+    live = find_bar(img)
+    if live is not None:
+        return live
     anchor = os.path.expanduser(ANCHOR_FILE)
     saved = json.load(open(anchor)) if os.path.exists(anchor) and not recalibrate else {}
     if not saved:
-        return find_bar(img)
+        return None
     edge = find_bar_edge(img, saved)
     bar = dict(saved)
-    if edge:  # the ruler's height in the frame, live; its length and middle as saved (the edge catches only part of it)
+    if edge:
         bar["y"], bar["cy"] = edge["y"], edge["y"] + saved["h"] // 2
     return bar
 
@@ -127,6 +134,26 @@ def track_near(img):
     return cv2.dilate(big.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
 
 
+def stage_area(img, bar):
+    """The stage: row by row, between the track's left and right sides (carried down to the ruler,
+    where the track stops) - a mask."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    wall = (sum(cv2.inRange(hsv, np.array(lo), np.array(hi)) for lo, hi in TRACK_HSV) > 0).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(wall)
+    wall = np.isin(labels, [k for k in range(1, n) if stats[k, cv2.CC_STAT_AREA] > 3000])  # the track's long runs, not a red piece
+    h, w = wall.shape
+    area = np.zeros((h, w), bool)
+    left, right = None, None
+    for y in range(h):
+        xs = np.nonzero(wall[y])[0]
+        l, r = xs[xs < bar["cx"]], xs[xs > bar["cx"]]
+        if len(l) and len(r):
+            left, right = l.max(), r.min()
+        if left is not None and y > 0:
+            area[y, left:right] = True
+    return area
+
+
 def find_markers(img, bar, markers=None):
     """Each Brobot's marker (vr_markers: his colour's hsv ranges, a compact piece of size_mm):
     {name: (x_mm, y_mm)} for each one seen."""
@@ -137,6 +164,7 @@ def find_markers(img, bar, markers=None):
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     seen = {}
     track = track_near(img)
+    stage = stage_area(img, bar)
     for name, m in cfg.get("brobots", {}).items():
         mask = np.zeros(hsv.shape[:2], np.uint8)
         for lo, hi in m["hsv"]:
@@ -149,10 +177,14 @@ def find_markers(img, bar, markers=None):
             fill = cv2.contourArea(c) / max(1.0, rw * rh)
             if not (lo_mm <= long_mm <= hi_mm and short_mm >= lo_mm / 2 and fill >= fill_min):
                 continue  # a strip of the track, a speck: not his piece
+            if not stage[int(cy), int(cx)]:
+                continue  # outside the track's two sides: off the stage
             if track[int(cy), int(cx)]:
                 continue  # part of the track (its red corners are his red)
             if "top_mm" in bar and to_mm(bar, cx, cy)[1] > bar["top_mm"] + cfg.get("past_top_mm", 40.0):
                 continue  # beyond the table's far edge: the room
+            if to_mm(bar, cx, cy)[1] < -cfg.get("below_ruler_mm", 80.0):
+                continue  # below the chargers (beside the ruler): off the stage
             if best is None or cv2.contourArea(c) > best[0]:
                 best = (cv2.contourArea(c), cx, cy)
         if best:
