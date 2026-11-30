@@ -3,8 +3,8 @@
 What happens from power-on to "CrushN8r is Ready", in order, and how to check each step.
 
 ## 1. The Brobots boot
-Power a Brobot on: while he boots, his face loops the GOPOD boot loop (Brobot Booting |
-Remember to | GOPOD Yourself | a QR to crushn8r.ca) until he's up. How it's made and put on:
+Power a Brobot on: while he boots, his face loops the GOPOD boot loop (BROBOT 1 BOOTING or
+BROBOT 2 BOOTING | Remember to | GOPOD Yourself | a QR to crushn8r.ca) until he's up. How it's made and put on:
 [WIRED-POD.md, the Brobots on WireOS](WIRED-POD.md#6-the-brobots-on-wireos).
 
 ## 2. The session starts: `goinit`

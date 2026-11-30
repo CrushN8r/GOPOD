@@ -273,11 +273,11 @@ Both Brobots run [WireOS](https://github.com/os-vector/wire-os) (3.0.2), a maint
 and stay on Wire-Pod. Updates come as an OTA; after one, a Brobot may need pairing again in
 Wire-Pod's Bot Setup.
 
-**The GOPOD boot loop.** While a Brobot boots, his face loops four cards: Brobot Booting |
-Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation
+**The GOPOD boot loop.** While a Brobot boots, his face loops four cards: his own (BROBOT 1
+BOOTING, BROBOT 2 BOOTING) | Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation
 `/anki/data/assets/cozmo_resources/config/engine/animations/boot_anim_20.raw` (160x80, the
 Vector 2.0 screen): raw frames the robot loops at 24 fps until he's up. Made by
-`gopod/make_boot_anim.py` in GOPOD's fork of [wire-os-victor](https://github.com/os-vector/wire-os-victor)
+`gopod/make_boot_anim.py --brobot N` in GOPOD's fork of [wire-os-victor](https://github.com/os-vector/wire-os-victor)
 (branch `gopod-branding`), copied onto each Brobot over SSH (the system made writable for the
 copy, his original kept beside it as `.stock`). An OTA replaces it: copy it again after one.
 
