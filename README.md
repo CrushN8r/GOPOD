@@ -25,7 +25,7 @@ Now that you're here, you can GOPOD Yourself! Lol
 | The numpad cast: a dozen voices, push-to-talk | The livestream and its contest | The GOPOD app for everyone |
 | The crowd chatting from their phones | The websites | |
 | The system window, the comm check, the system audit | | |
-| One Vector or two | | |
+| Two Vectors | One Vector: built, not live-tested yet | |
 
 ## Pick your door
 
@@ -77,6 +77,7 @@ it - is the gift back.
 
 What to type on the chat page, and what happens. With one Vector, he's Brobot 1 and answers
 everything himself; with two, they share it.
+The one-Vector column is how it's built, not live-tested yet.
 
 | Type this | One Vector | Two Vectors |
 |---|---|---|

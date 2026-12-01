@@ -277,8 +277,9 @@ Wire-Pod's Bot Setup.
 BOOTING, BROBOT 2 BOOTING) | Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation
 `/anki/data/assets/cozmo_resources/config/engine/animations/boot_anim_20.raw` (160x80, the
 Vector 2.0 screen): raw frames the robot loops at 24 fps until he's up. Made by
-`gopod/make_boot_anim.py --brobot N` in GOPOD's fork of [wire-os-victor](https://github.com/os-vector/wire-os-victor)
-(branch `gopod-branding`), copied onto each Brobot over SSH (the system made writable for the
+`make_boot_anim.py --brobot N`, kept on the author's rig in a working copy of
+[wire-os-victor](https://github.com/os-vector/wire-os-victor) (not published yet), and
+copied onto each Brobot over SSH (the system made writable for the
 copy, his original kept beside it as `.stock`). An OTA replaces it: copy it again after one.
 
 **Show settings.** `goinit` starts a session: the repo, Wire-Pod restarted. It reads each
