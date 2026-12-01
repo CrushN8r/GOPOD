@@ -60,12 +60,16 @@ your crowd, and the GOPOD sites ([LIVESTREAM.md](LIVESTREAM.md#where-it-lands)).
 
 GOPOD rides on top of Wire-Pod, so it runs where Wire-Pod is **built from source on Linux**.
 
+**The easiest path today:** a spare Linux box or an old laptop with Ubuntu. It costs nothing new,
+and everything in this guide works there. A laptop can also be the show's screen on location: the
+chat page in its browser.
+
 | Machine | Status |
 |---|---|
 | NVIDIA Jetson Orin NX 16GB, Ubuntu | **Tested.** The author's rig. |
 | A Linux PC or mini-PC (x86_64) | Not tested. Should work: everything GOPOD uses runs there. |
 | Raspberry Pi 4/5, ARM TV boxes running Linux (a T95 with Armbian, say) | Not tested. Wire-Pod fits; the LLM may not. With under 8 GB of memory, run Ollama on a second machine on the same network and point Wire-Pod at it. |
-| Windows, macOS, Wire-Pod's Android app | No. GOPOD's build and scripts need Linux (bash, systemd, Go). |
+| Windows, macOS, Wire-Pod's Android app | No, not yet. GOPOD's build and scripts need Linux (bash, systemd, Go); a Docker path for the core (the robots, the chat, the local AI) is planned. Phones join as clients already: the chat page. |
 
 Rough sizes: Ollama with `gemma2:2b` needs about 3 GB of free memory; the Kokoro voices about 1 GB
 more. On the Jetson, a Brobot starts talking about 8 to 10 seconds after a question; the numpad
