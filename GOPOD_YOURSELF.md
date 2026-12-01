@@ -67,7 +67,7 @@ chat page in its browser.
 | Machine | Status |
 |---|---|
 | NVIDIA Jetson Orin NX 16GB, Ubuntu | **Tested.** The author's rig. |
-| A Linux PC or mini-PC (x86_64) | Not tested. Should work: everything GOPOD uses runs there. |
+| A Linux PC or mini-PC (x86_64) | **Builds and passes GOPOD's tests** on a 2016 ThinkPad T560 (i5, 8 GB, Ubuntu 22.04). Not run with robots yet. |
 | Raspberry Pi 4/5, ARM TV boxes running Linux (a T95 with Armbian, say) | Not tested. Wire-Pod fits; the LLM may not. With under 8 GB of memory, run Ollama on a second machine on the same network and point Wire-Pod at it. |
 | Windows, macOS, Wire-Pod's Android app | No, not yet. GOPOD's build and scripts need Linux (bash, systemd, Go); a Docker path for the core (the robots, the chat, the local AI) is planned. Phones join as clients already: the chat page. |
 
@@ -100,6 +100,16 @@ If you already run Wire-Pod: copy `~/wire-pod/chipper/apiConfig.json` and the `j
 **Done when:** you could put your current Wire-Pod back if tonight goes sideways.
 
 ### Step 1: Wire-Pod, the version GOPOD is built on
+
+On Ubuntu or Debian, the packages first:
+
+```bash
+sudo apt install -y git curl build-essential pkg-config libsox-dev libopus-dev libopusfile-dev libasound2-dev libsodium-dev cmake lld ffmpeg sox espeak-ng wamerican python3-venv python3-pip
+```
+
+**Already have a Wire-Pod running?** Don't run a second one on the same network: both answer as
+`escapepod.local`, and your robots may go to the wrong one. Building and testing is fine; stop the
+first before you start the second.
 
 GOPOD's copies of Wire-Pod's files follow Wire-Pod commit `dc6ae0c` (`chipper/v1.5.10`).
 Clone it into your home folder, as yourself (not root), so GOPOD's build can reach it:
@@ -213,6 +223,13 @@ export GOPOD_VOSK_LIB=/root/.vosk/libvosk GOPOD_VOSK_INC=/root/.vosk/libvosk
 ```
 
 Also set `GOPOD_WIREPOD_DIR` if your Wire-Pod isn't at `~/wire-pod`.
+
+Go and the Vosk library don't need admin rights. Unpacked in your home folder, point the build at
+them (Go 1.25 is what GOPOD is tested with):
+
+```bash
+export GOPOD_GO=~/go-sdk/go/bin/go GOPOD_VOSK_LIB=~/.vosk/libvosk GOPOD_VOSK_INC=~/.vosk/libvosk
+```
 
 **Done when:** `libvosk.so` and `vosk_api.h` are where the build is told to look.
 

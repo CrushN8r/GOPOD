@@ -21,6 +21,16 @@ func TestMain(m *testing.M) {
 	os.WriteFile(gopodPrivateESNsPath, []byte(`{"ESN01": "own00001", "ESN02": "own00002"}`), 0o644)
 	gopodBrobotsSettings.DocBS.Share = 0
 	gopodBrobotsSettings.LineQueue.On = false
+	// The rig's own mic and numpad aren't on every machine: without them, any USB device here stands
+	// in, so the opener tests check the opener and not the desk.
+	if list, err := gopodUSBDevicesErr(); err == nil && len(list) > 0 {
+		np := &gopodBrobotsSettings.NumpadPTT
+		for _, ids := range []*[]string{&np.MicUSBIDs, &np.NumpadUSBIDs} {
+			if found, err := gopodUSBAnyOf(*ids); err == nil && !found {
+				*ids = []string{list[0].ID}
+			}
+		}
+	}
 	code := m.Run()
 	os.RemoveAll(dir)
 	os.Exit(code)

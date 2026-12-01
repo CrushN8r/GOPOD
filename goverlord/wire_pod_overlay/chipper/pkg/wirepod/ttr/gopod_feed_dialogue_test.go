@@ -2,6 +2,7 @@
 package wirepod_ttr
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -211,8 +212,12 @@ func TestSystemCheck(t *testing.T) {
 		t.Log(p)
 	}
 	t.Logf("SYSTEM_CHECK %d checked, %d to fix", checked, len(problems))
-	if gopodCheckFind("no_such_picture_zz.png") || !gopodCheckFind("dJent3b.wav") || !gopodCheckFind("/weather/sounds/weather_rain.mp3") {
+	if gopodCheckFind("no_such_picture_zz.png") || !gopodCheckFind("/weather/sounds/weather_rain.mp3") {
 		t.Error("the file finder is wrong")
+	}
+	sting := filepath.Join(gopodChipperRoot(), "webroot/gopod_reporter_audio/dJent3b.wav")
+	if _, err := os.Stat(sting); err == nil && !gopodCheckFind("dJent3b.wav") {
+		t.Error("the file finder misses a sound that's here")
 	}
 }
 

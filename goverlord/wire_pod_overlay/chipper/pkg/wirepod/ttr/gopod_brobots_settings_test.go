@@ -100,6 +100,16 @@ func TestScriptedSnippetChoiceAndStitch(t *testing.T) {
 	}
 }
 
+// gopodTestDictionariesHere: every merged_words word list is on this machine.
+func gopodTestDictionariesHere() bool {
+	for _, f := range gopodBrobotsSettings.MergedWords.Dictionaries {
+		if _, err := os.Stat(gopodHomePath(f)); err != nil {
+			return false
+		}
+	}
+	return true
+}
+
 // Merged words are spoken split (merged_words, gopod_pronunciation.go).
 func TestSplitMergedWords(t *testing.T) {
 	if gopodDictionaryWords == nil {
@@ -116,6 +126,9 @@ func TestSplitMergedWords(t *testing.T) {
 		"gigglefest storytelling": "giggle-fest storytelling",
 		"robotically somethin":    "robotically somethin",
 	} {
+		if strings.Contains(in, "storytelling") && !gopodTestDictionariesHere() {
+			continue // only the larger word list knows "storytelling"
+		}
 		if got := gopodSplitMergedWords(in); got != want {
 			t.Errorf("%q -> %q, want %q", in, got, want)
 		}
