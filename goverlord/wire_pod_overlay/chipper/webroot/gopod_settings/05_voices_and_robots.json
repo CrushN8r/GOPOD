@@ -741,12 +741,10 @@
     "system_voice": "bm_george",
     "operator_voice": "",
     "unassigned_voice_host": "CAMEO",
-    "operator_keep_days": 3,
-    "scripted_keep_days": 3,
+    "operator_keep_days": 0,
+    "scripted_keep_days": 0,
     "live_keep_days": 3,
-    "live_once_keep_days": 1,
-    "popular_uses": 4,
-    "popular_keep_days": 3,
+    "live_min_plays": 2,
     "system_stings": {
       "default": {"file": "dJent3b.wav", "volume": ""}
     },

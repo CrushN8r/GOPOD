@@ -36,8 +36,9 @@ Voices and sound. Reveal these, in order, in your own words:
 ## Voice files: made once, played many times
 - At each Wire-Pod start every scripted line is made once, in the voice that says it, and kept,
   named by its voice and speed - a new voice never overwrites.
-- Voices not used for their kind's keep days move to `sessions/archives/voices/`; nothing is
-  auto-deleted.
+- Scripted and system voices are made once and kept for good (keep days 0). A live voice stays
+  only while it's in use: at every start, one played fewer than `live_min_plays` (2) times in the
+  last `live_keep_days` (3) days is deleted.
 - `system-voices-rebuild` checks every file first, then sets every voice aside for a fresh make at
   the next `wpr 2`.
 - A numpad line plays the mic's own recording, evened and timed like a made voice.

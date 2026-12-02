@@ -11,7 +11,9 @@
 if [ "$(id -u)" = "0" ]; then
     exec runuser -u goverlord -- "$0" "$@"
 fi
-source /home/goverlord/.gopod_alias_lib/local_config.sh
+# This machine's own values if set (local_config.sh); otherwise its own Wire-Pod.
+[ -f /home/goverlord/.gopod_alias_lib/local_config.sh ] && source /home/goverlord/.gopod_alias_lib/local_config.sh
+export GOPOD_WIREPOD_BASE_URL="${GOPOD_WIREPOD_BASE_URL:-http://127.0.0.1:8080}"
 export GOPOD_WIREPOD_BASE_URL
 export GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1
 # The spoken "start rapid fire" is the run's opening chat bubble.

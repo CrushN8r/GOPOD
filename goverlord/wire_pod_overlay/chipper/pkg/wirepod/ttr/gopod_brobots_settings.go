@@ -309,9 +309,7 @@ type gopodBrobotsSettingsFile struct {
 		FinishWaitSeconds float64           `json:"finish_wait_seconds"`
 		ScriptedKeepDays  float64           `json:"scripted_keep_days"`
 		LiveKeepDays      float64           `json:"live_keep_days"`
-		LiveOnceKeepDays  float64           `json:"live_once_keep_days"`
-		PopularUses       int               `json:"popular_uses"`
-		PopularKeepDays   float64           `json:"popular_keep_days"`
+		LiveMinPlays      int               `json:"live_min_plays"`
 		SystemStings      map[string]struct {
 			File   string          `json:"file"`
 			Volume json.RawMessage `json:"volume"`

@@ -225,15 +225,20 @@ func gopodVoiceUsed(name string) {
 	gopodVoiceProfilesSaveSoon()
 }
 
-// gopodVoiceProfileUses: each file's plays, for the archive's popular rule.
-func gopodVoiceProfileUses() map[string]int {
+// gopodVoiceProfileRecentPlays: each file's plays in the last days days (today counts).
+func gopodVoiceProfileRecentPlays(days int) map[string]int {
+	from := time.Now().AddDate(0, 0, -days+1).Format("2006-01-02")
 	p := &gopodVoiceProfiles
 	p.Lock()
 	defer p.Unlock()
 	gopodVoiceProfilesLoadLocked()
 	out := map[string]int{}
 	for name, prof := range p.files {
-		out[name] = prof.Uses
+		for d, n := range prof.UsedDays {
+			if d >= from {
+				out[name] += n
+			}
+		}
 	}
 	return out
 }

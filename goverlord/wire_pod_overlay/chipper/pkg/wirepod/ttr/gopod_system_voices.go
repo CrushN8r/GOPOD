@@ -147,8 +147,8 @@ func gopodVoicesArchive() {
 	}
 	gopodReporterInUse.Unlock()
 	kinds := gopodVoiceProfileKinds()
-	uses := gopodVoiceProfileUses()
 	lastUsed := gopodVoiceProfileLastUsed()
+	recent := gopodVoiceProfileRecentPlays(int(rv.LiveKeepDays + 0.999))
 	keep := map[string]float64{"system": rv.OperatorKeepDays, "scripted": rv.ScriptedKeepDays, "live": rv.LiveKeepDays}
 	moved := 0
 	for _, e := range entries {
@@ -168,11 +168,18 @@ func gopodVoicesArchive() {
 			}
 		}
 		days := keep[kind]
-		if kind == "live" && rv.LiveOnceKeepDays > 0 && uses[name] < 2 {
-			days = rv.LiveOnceKeepDays
-		}
-		if rv.PopularUses > 0 && uses[name] >= rv.PopularUses && rv.PopularKeepDays > days {
-			days = rv.PopularKeepDays
+		if kind == "live" && days > 0 {
+			// A live voice stays only while it's in use: played more than once in the last
+			// live_keep_days days, checked at every start.
+			if recent[name] >= rv.LiveMinPlays {
+				continue
+			}
+			if os.Remove(filepath.Join(dir, name)) == nil {
+				moved++
+				gopodVoiceArchived(name)
+				os.Remove(filepath.Join(dir, strings.TrimSuffix(name, ".wav")+".words.json"))
+			}
+			continue
 		}
 		info, err := e.Info()
 		last := info.ModTime()

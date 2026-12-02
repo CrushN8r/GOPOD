@@ -80,7 +80,6 @@ menu (🔊), and turns it off and closes it (🔇).
 - **`system-voices-report [3d | week | month | year]`**: report only, nothing moves - files and
   MB on disk, made and played in the window, per kind, played 1x / 2-3x / 4-9x / 10x+, the 10 most
   played live and mic lines, not played and older, and files in a voice no one speaks with now.
-  Popular files (`popular_uses`, 4 plays or more) keep `popular_keep_days` - from the report's jump at 4 plays; retune once a month of plays is in.
   `TestVoiceProfilesUseTakeOverReport`.
 - **CHALK BORED & PLAYHEAD ZUMINTU, heard and said**: `gopod_name_spellings.json` "chock" -> CHALK, "play head" -> PLAYHEAD, now
   applied to every numpad line (a Gomad's too, `GopodNumpadPTTStop`); the reporters' lingo
