@@ -1097,3 +1097,25 @@ gohockey-rec() {
   local out="$_GOPOD_STAGE_DIR/hockey_$(date +%Y%m%d_%H%M%S).mp4"
   "$_GOPOD_HOCKEY_PY" "$_GOPOD_HOCKEY" --player "$who" --out "$out" && echo "saved: $out"
 }
+
+# gohost - which machine runs the show's Wire-Pod: jetson | laptop; no word shows which runs now (one Wire-Pod per network)
+GOPOD_LAPTOP_SSH="${GOPOD_LAPTOP_SSH:-gopod-laptop}"
+gohost() {
+  case "$1" in
+    laptop)
+      sudo systemctl disable --now wire-pod || return 1
+      echo laptop > ~/.gopod_host
+      ssh -t "$GOPOD_LAPTOP_SSH" 'sudo systemctl enable --now wire-pod' || { echo "the laptop didn't start - gohost jetson puts the show back here"; return 1; }
+      ;;
+    jetson)
+      ssh -t "$GOPOD_LAPTOP_SSH" 'sudo systemctl disable --now wire-pod' || echo "the laptop wasn't reached - check it's off before going on"
+      rm -f ~/.gopod_host
+      sudo systemctl enable --now wire-pod || return 1
+      ;;
+    "") ;;
+    *) echo "usage: gohost [jetson|laptop]"; return 1 ;;
+  esac
+  echo "Jetson Wire-Pod: $(systemctl is-active wire-pod)"
+  local l; l="$(ssh -o ConnectTimeout=8 "$GOPOD_LAPTOP_SSH" 'systemctl is-active wire-pod; true' 2>/dev/null)"
+  echo "Laptop Wire-Pod: ${l:-not reached}"
+}

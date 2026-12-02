@@ -20,6 +20,7 @@ print(f'WPR_RESULT status={result.get(\"status\", \"UNKNOWN\")} service_state={r
   echo "wire-pod checked $(date '+%F %T')"
 }
 _wpr_force() {
+  if [ -f ~/.gopod_host ]; then echo "the show runs on the $(cat ~/.gopod_host) - gohost jetson brings it back here"; return 1; fi
   echo "WPR_FORCE_RESTART requesting sudo..."
   sudo -k
   sudo systemctl restart wire-pod
@@ -52,6 +53,7 @@ wpr() {
 }
 
 _wps_check() {
+  if [ -f ~/.gopod_host ]; then echo "the show runs on the $(cat ~/.gopod_host) - gohost jetson brings it back here"; return 1; fi
   python3 -c "
 import importlib.util
 import os
