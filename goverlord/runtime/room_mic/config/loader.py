@@ -10,7 +10,10 @@ from jsonschema import Draft7Validator
 
 CONFIG_DIR = Path(__file__).resolve().parent
 
+# This machine's own endpoints.json, else the example: Wire-Pod and Ollama on this machine.
 ENDPOINTS_PATH = CONFIG_DIR / "endpoints.json"
+if not ENDPOINTS_PATH.exists():
+    ENDPOINTS_PATH = CONFIG_DIR / "endpoints.example.json"
 PATHS_PATH = CONFIG_DIR / "paths.json"
 AUDIO_PATH = CONFIG_DIR / "audio.json"
 CHAT_ENVELOPE_SCHEMA_PATH = CONFIG_DIR / "chat_envelope_schema.json"

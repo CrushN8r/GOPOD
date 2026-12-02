@@ -67,7 +67,7 @@ chat page in its browser.
 | Machine | Status |
 |---|---|
 | NVIDIA Jetson Orin NX 16GB, Ubuntu | **Tested.** The author's rig. |
-| A Linux PC or mini-PC (x86_64) | **Builds and passes GOPOD's tests** on a 2016 ThinkPad T560 (i5, 8 GB, Ubuntu 22.04). Not run with robots yet. |
+| A Linux PC or mini-PC (x86_64) | **Deploys, thinks, speaks and listens** on a 2016 ThinkPad T560 (i5, 8 GB, Ubuntu 22.04): the AI answers, the voices speak, its own mic and camera work, and it reaches both robots. The first full chat from it isn't done yet. 8 GB is tight: close other apps. |
 | Raspberry Pi 4/5, ARM TV boxes running Linux (a T95 with Armbian, say) | Not tested. Wire-Pod fits; the LLM may not. With under 8 GB of memory, run Ollama on a second machine on the same network and point Wire-Pod at it. |
 | Windows, macOS, Wire-Pod's Android app | No, not yet. GOPOD's build and scripts need Linux (bash, systemd, Go); a Docker path for the core (the robots, the chat, the local AI) is planned. Phones join as clients already: the chat page. |
 

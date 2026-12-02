@@ -193,9 +193,10 @@ when).
   phcal, score, gobingo, gofps, gopower, goinit) - the one file to load.
 - **Change:** run `goverlord/gopod_paths.sh --apply` first (Part 2), then copy
   `phcal_config.example.json` to `phcal_config.json`,
-  `gopod_audio_config.example.sh` to your own, and
-  `goverlord/runtime/room_mic/config/endpoints.example.json` to `endpoints.json`; put in
-  your robots' serials, your Wire-Pod address and your paths.
+  `gopod_audio_config.example.sh` to your own; put in your robots' serials and your paths.
+  Wire-Pod or Ollama on another machine: copy
+  `goverlord/runtime/room_mic/config/endpoints.example.json` to `endpoints.json` and put in
+  their addresses.
 - **Works when:** in a new terminal, `pha0b` lists the songs (Bingo test, Bingo game, nap).
 
 ### Part 2: the chat page
