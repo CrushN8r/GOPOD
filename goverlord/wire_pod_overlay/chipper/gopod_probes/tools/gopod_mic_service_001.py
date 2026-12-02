@@ -36,6 +36,27 @@ def pulse_mic(sd):
             return index, "pulse (" + src + ")"
     return None, ""
 
+
+def system_mic() -> str:
+    """No USB mic: the system's default mic, by PulseAudio's name; "" when the default isn't a real mic (a monitor, a remote desktop's, a camera's: audio.json's system_mic_exclude_terms)."""
+    try:
+        src = subprocess.run(["pactl", "get-default-source"], capture_output=True, text=True, timeout=3).stdout.strip()
+        terms = json.loads((GOLDEN_WRITER_DIR / "config/audio.json").read_text()).get("system_mic_exclude_terms", [])
+    except Exception:  # noqa: BLE001
+        return ""
+    return "" if any(t.lower() in src.lower() for t in terms) else src
+
+
+def system_mic_device(sd):
+    """The system mic's device: PortAudio's "pulse", which records PulseAudio's default source."""
+    src = system_mic()
+    if src:
+        for index, device in enumerate(sd.query_devices()):
+            if device.get("max_input_channels", 0) > 0 and str(device.get("name", "")).lower() == "pulse":
+                log(f"SYSTEM_MIC no USB mic - recording through the system's own ({src})")
+                return index, "pulse (" + src + ")"
+    return None, ""
+
 VOSK_MODEL_PATH = golden.DEFAULT_VOSK_MODEL_PATH  # the golden writer's own (its root fixed)
 TARGET_RATE = golden.ARCHIVE_TARGET_SAMPLE_RATE  # 48000
 CHAT_RATE = golden.CHAT_TARGET_SAMPLE_RATE  # 16000
@@ -84,6 +105,8 @@ class Mic:
             )
             if index is None:
                 index, name = pulse_mic(sd)
+            if index is None:
+                index, name = system_mic_device(sd)
             if index is None:
                 return "no_mic"
             log(f"RESCAN found {name!r}")
@@ -228,6 +251,9 @@ def main() -> int:
                 out = mic.ptt_start(str(msg.get("key", "")), str(msg.get("dir", "")))
             elif cmd == "ptt_stop":
                 out = mic.ptt_stop()
+            elif cmd == "system_mic":
+                name = system_mic()
+                out = {"ok": bool(name), "name": name, "error": "" if name else "no_mic"}
             else:
                 out = {"ok": False, "error": f"unknown command {cmd!r}"}
         except Exception as exc:  # noqa: BLE001 - one bad command must not end the service

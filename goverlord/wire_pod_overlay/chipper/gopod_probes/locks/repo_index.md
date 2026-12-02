@@ -530,6 +530,7 @@
 
 ## goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 - Soundtrack attribution — brobots_baby_robots_sleep
+- Get the audio
 - Chosen track
 - License/attribution text
 - Pixabay Content License Summary (general platform policy)
@@ -1073,7 +1074,7 @@
 - Lingo
 - Where my settings live
 - My settings (managers.personas.GEMMA)
-- My eyes - the C920, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
+- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
 - My eyes' camera, the first one found (gemma_eyes.device)
 - My intro guide
 

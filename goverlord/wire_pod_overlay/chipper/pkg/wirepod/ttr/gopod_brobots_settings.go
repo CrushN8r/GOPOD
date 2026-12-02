@@ -97,6 +97,7 @@ type gopodBrobotsSettingsFile struct {
 		Layout             string            `json:"layout"`
 		MicUSBIDs          []string          `json:"mic_usb_ids"`
 		MicMissingText     string            `json:"mic_missing_text"`
+		MicSystemText      string            `json:"mic_system_text"`
 		NumpadUSBIDs       []string          `json:"numpad_usb_ids"`
 		USBWatchSeconds    float64           `json:"usb_watch_seconds"`
 		MicFoundText       string            `json:"mic_found_text"`

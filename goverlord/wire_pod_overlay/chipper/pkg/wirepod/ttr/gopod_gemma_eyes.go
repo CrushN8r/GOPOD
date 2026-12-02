@@ -46,10 +46,10 @@ func gopodGemmaEyesCapture() ([]byte, string, error) {
 		if err := cmd.Run(); err == nil {
 			if data, err := os.ReadFile(out); err == nil && len(data) > 0 {
 				os.Remove(out)
-				return data, "C920", nil
+				return data, gopodGemmaEyesName(dev), nil
 			}
 		} else {
-			logger.Println("GOPOD_GEMMA_EYES C920: " + err.Error())
+			logger.Println("GOPOD_GEMMA_EYES " + gopodGemmaEyesName(dev) + ": " + err.Error())
 		}
 	}
 	for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
@@ -69,7 +69,15 @@ func gopodGemmaEyesCapture() ([]byte, string, error) {
 	return nil, "", errors.New("no camera took a photo (C920, Brobot 1, Brobot 2)")
 }
 
-// gopodGemmaEyesDevice: the C920's video device (gemma_eyes.device, a glob).
+// gopodGemmaEyesName: the camera's name, by its device.
+func gopodGemmaEyesName(dev string) string {
+	if strings.Contains(dev, "C920") {
+		return "C920"
+	}
+	return "camera"
+}
+
+// gopodGemmaEyesDevice: the C920's video device, else a laptop's own camera (gemma_eyes.device, a glob).
 func gopodGemmaEyesDevice() string {
 	for _, pattern := range gopodBrobotsSettings.GemmaEyes.Device {
 		if m, _ := filepath.Glob(strings.TrimSpace(pattern)); len(m) > 0 {

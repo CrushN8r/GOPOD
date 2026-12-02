@@ -55,11 +55,15 @@ if ! file "$TMP_OUT" | grep -q "ELF 64-bit"; then
   exit 1
 fi
 
+if [ -f "$LIVE_BIN" ]; then
 echo "DEPLOY_STEP backing up live binary -> $BACKUP"
 cp -p "$LIVE_BIN" "$BACKUP"
 # 2026-11-16 (operator: "clean up stale files ... no archive backup bullshit"):
 # one rollback binary only - the one just made; older ones go.
 find "${OVERLAY_DIR}/chipper_backups" -maxdepth 1 -type f -name 'chipper.bak_*' ! -path "$BACKUP" -delete
+else
+  echo "DEPLOY_STEP no Wire-Pod binary yet - nothing to back up"
+fi
 
 echo "DEPLOY_STEP swapping new binary into place"
 mv "$TMP_OUT" "$LIVE_BIN"

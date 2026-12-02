@@ -413,10 +413,13 @@ const gopodNumlockOffSuffix = "off"
 var gopodMicMissing atomic.Bool
 
 // gopodMicCheck: the mic (any of numpad_ptt.mic_usb_ids in lsusb) is there, or Goverlord says
-// mic_missing_text (with its bubble) and the numpad works dry.
+// mic_missing_text (with its bubble) and the numpad works dry. No USB mic but a system mic: the
+// numpad uses that one (mic_system_text).
 func gopodMicCheck() {
 	if !gopodMicLook() {
 		gopodSystemShowSay(gopodBrobotsSettings.NumpadPTT.MicMissingText)
+	} else if gopodMicSystem.Load() {
+		gopodSystemShowSay(gopodBrobotsSettings.NumpadPTT.MicSystemText)
 	}
 	gopodUSBWatchStart()
 }
@@ -429,13 +432,33 @@ func gopodMicLook() bool {
 		gopodMicMissing.Store(false)
 		return true
 	}
-	gopodMicMissing.Store(!found)
-	if found {
+	found = gopodMicFound(found)
+	switch {
+	case gopodMicSystem.Load():
+		logger.Println("GOPOD_MIC no USB mic - the system's own is used")
+	case found:
 		logger.Println("GOPOD_MIC found")
-	} else {
+	default:
 		logger.Println("GOPOD_MIC missing - numpad works dry")
 	}
 	return found
+}
+
+// gopodMicSystem: no USB mic, the system's own is used.
+var gopodMicSystem atomic.Bool
+
+// gopodSystemMic: true when the mic service finds a real system mic.
+var gopodSystemMic = func() bool {
+	r, err := gopodMicCall(map[string]any{"cmd": "system_mic"}, 6*time.Second)
+	return err == nil && gopodMicReplyError(r) == ""
+}
+
+// gopodMicFound: the one place a mic counts as there - the USB mic, else the system's.
+func gopodMicFound(usb bool) bool {
+	system := !usb && gopodSystemMic()
+	gopodMicSystem.Store(system)
+	gopodMicMissing.Store(!usb && !system)
+	return usb || system
 }
 
 // GopodNumpadPTTStart: a live key went down - the mic starts keeping the audio.

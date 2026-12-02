@@ -958,7 +958,7 @@ gobingo() {
 gohockey() {
   local who="Brobot 1"
   [ "$1" = "2" ] && who="Brobot 2"
-  ~/miniforge3/envs/gopod-coral39/bin/python ~/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py --player "$who"
+  ~/miniforge3/envs/gopod-coral39/bin/python /home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py --player "$who"
 }
 
 _gopod_robot_ip() {
@@ -979,12 +979,23 @@ _gopod_robot_ssh() {
         -i "$HOME/.ssh/vector_unlock/ssh_root_key" "root@$1" "$2"
 }
 
+# _gopod_robot_os - which OS a Brobot runs, by /etc/os-version: rebuild (1.x, the 1.6 rebuild), wireos (later), or "" (not reached)
+_gopod_robot_os() {
+    case "$(_gopod_robot_ssh "$1" 'cat /etc/os-version' 2>/dev/null)" in
+        1.*) echo rebuild ;; "") echo "" ;; *) echo wireos ;;
+    esac
+}
+
 # gofps - the face's frame rate: 30|60 [1|2] (after a reboot)
 gofps() {
     local want="$1" which="${2:-1 2}" n ip
     for n in $which; do
         ip="$(_gopod_robot_ip "$n")"
         if [ -z "$ip" ]; then echo "Brobot $n: not in Wire-Pod's robot list"; continue; fi
+        case "$(_gopod_robot_os "$ip")" in
+            wireos) echo "Brobot $n: WireOS - frame rate is a 1.6 rebuild setting, skipped"; continue ;;
+            "") echo "Brobot $n: not reached"; continue ;;
+        esac
         case "$want" in
             30) _gopod_robot_ssh "$ip" 'touch /data/data/rebuild/using-30-fps' && echo "Brobot $n: set to 30 fps - reboot Brobot $n now for it to take effect" ;;
             60) _gopod_robot_ssh "$ip" 'rm -f /data/data/rebuild/using-30-fps' && echo "Brobot $n: set to 60 fps - reboot Brobot $n now for it to take effect" ;;
@@ -1001,6 +1012,10 @@ gopower() {
     for n in $which; do
         ip="$(_gopod_robot_ip "$n")"
         if [ -z "$ip" ]; then echo "Brobot $n: not in Wire-Pod's robot list"; continue; fi
+        case "$(_gopod_robot_os "$ip")" in
+            wireos) echo "Brobot $n: WireOS - the power profile is a 1.6 rebuild setting, skipped"; continue ;;
+            "") echo "Brobot $n: not reached"; continue ;;
+        esac
         if [ -n "$f" ]; then curl -s -m 20 -o /dev/null "http://$ip:8080/api/mods/FreqChange/set?freq=$f"; fi
         case "$(curl -s -m 8 "http://$ip:8080/api/mods/FreqChange/get")" in
             0) echo "Brobot $n: normal (533 MHz)" ;; 1) echo "Brobot $n: balanced (729 MHz)" ;; 2) echo "Brobot $n: high (1.26 GHz)" ;; *) echo "Brobot $n: no answer" ;;
@@ -1011,31 +1026,54 @@ gopower() {
 
 # goinit - a session's start: gorepo, gopower balanced, gofps, wpr 2
 goinit() {
-    cd ~/crushn8r_git/GOPOD || return 1
+    cd /home/goverlord/crushn8r_git/GOPOD || return 1
     gopower balanced
     gofps
     wpr 2
 }
 
 _GOPOD_HOCKEY_PY=~/miniforge3/envs/gopod-coral39/bin/python
-_GOPOD_HOCKEY=~/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py
+_GOPOD_HOCKEY=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py
 _GOPOD_STAGE_DIR=~/crushn8r_git/gopod_notes/stage
+_GOPOD_VR_CORE=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_core.py
+_GOPOD_VR_STAGE=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_stage.py
 
 # gosnap - one overhead picture of the stage
 gosnap() {
   mkdir -p "$_GOPOD_STAGE_DIR"
   local out="$_GOPOD_STAGE_DIR/snap_$(date +%Y%m%d_%H%M%S).jpg"
-  "$_GOPOD_HOCKEY_PY" -I - "$_GOPOD_HOCKEY" "$out" 2>/dev/null <<'PYEOF'
+  "$_GOPOD_HOCKEY_PY" -I - "$_GOPOD_VR_CORE" "$out" 2>/dev/null <<'PYEOF'
 import importlib.util, sys, cv2
-spec = importlib.util.spec_from_file_location("hockey", sys.argv[1])
+spec = importlib.util.spec_from_file_location("core", sys.argv[1])
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 cap = m.open_camera()
-ok, img = False, None
-for _ in range(15):  # the first frames come before the exposure settles
-    ok, img = cap.read()
+img = m.one_frame(cap)
 cap.release()
-print("stage snapshot: " + sys.argv[2] if ok and cv2.imwrite(sys.argv[2], img) else "no picture - is the RunCam plugged in?")
+print("stage snapshot: " + sys.argv[2] if img is not None and cv2.imwrite(sys.argv[2], img) else "no picture - is the RunCam plugged in?")
 PYEOF
+}
+
+# gostage-cam - the RunCam's live picture in a window, to aim the camera (q closes it)
+gostage-cam() {
+  local cam
+  cam=$(ls /dev/v4l/by-id/usb-Wasintek_Wasintek_camera_*-video-index0 2>/dev/null | head -1)
+  [ -z "$cam" ] && { echo "no RunCam found"; return 1; }
+  ffplay -loglevel quiet -window_title "GOPOD stage camera" -f v4l2 -input_format mjpeg -video_size 1920x1080 -vf scale=960:540 "$cam"
+}
+
+# gostage - each Brobot off his charger and onto his spot on stage (either side of the cube, or of the centre spot): [1|2] one alone - drives the robots
+gostage() {
+  case "$1" in
+    1) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --go --only "Brobot 1" ;;
+    2) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --go --only "Brobot 2" ;;
+    *) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --go ;;
+  esac
+}
+
+# gostage-see - each Brobot by his marker (Brobot 1 red, Brobot 2 yellow), and his spot on stage - no robot touched
+gostage-see() {
+  mkdir -p "$_GOPOD_STAGE_DIR"
+  "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --out "$_GOPOD_STAGE_DIR/see_$(date +%Y%m%d_%H%M%S).jpg"
 }
 
 # gohockey-cal - find the ruler and the track again, then stop

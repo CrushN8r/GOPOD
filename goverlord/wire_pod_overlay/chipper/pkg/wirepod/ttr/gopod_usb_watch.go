@@ -60,7 +60,7 @@ func gopodUSBWatchStart() {
 	}
 	gopodUSBWatchOnce.Do(func() {
 		watched := []gopodUSBWatched{
-			{"mic", np.MicUSBIDs, np.MicMissingText, np.MicFoundText, func(found bool) { gopodMicMissing.Store(!found) }},
+			{"mic", np.MicUSBIDs, np.MicMissingText, np.MicFoundText, func(found bool) { gopodMicFound(found) }},
 			{"numpad", np.NumpadUSBIDs, np.NumpadMissingText, np.NumpadFoundText, nil},
 		}
 		go gopodUSBWatch(watched, gopodSecondsToDuration(np.USBWatchSeconds))
@@ -95,7 +95,11 @@ func gopodUSBWatch(watched []gopodUSBWatched, every time.Duration) {
 				gopodSystemShowSay(w.foundText)
 			} else {
 				logger.Println("GOPOD_USB " + w.name + " missing")
-				gopodSystemShowSay(w.missingText)
+				if w.name == "mic" && gopodMicSystem.Load() {
+					gopodSystemShowSay(gopodBrobotsSettings.NumpadPTT.MicSystemText)
+				} else {
+					gopodSystemShowSay(w.missingText)
+				}
 			}
 		}
 		first = false

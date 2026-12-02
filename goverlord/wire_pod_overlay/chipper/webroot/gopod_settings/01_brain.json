@@ -15,7 +15,7 @@
   "merged_words": {
     "dictionaries": [
       "/usr/share/dict/american-english",
-      "/home/goverlord/gopod_tts/word_lists/aspell_en_expanded.txt"
+      "/home/goverlord/crushn8r_git/GOPOD/goverlord/word_lists/aspell_en_expanded.txt"
     ],
     "min_letters": 8,
     "min_part": 4,

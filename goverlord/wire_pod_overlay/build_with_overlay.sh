@@ -40,7 +40,7 @@ CGO_ENABLED=1 \
 CGO_CFLAGS="-I${VOSK_INC}" \
 CGO_CPPFLAGS="-I${VOSK_INC}" \
 CGO_LDFLAGS="-L${VOSK_LIB} -lvosk -ldl -lpthread" \
-LD_LIBRARY_PATH="${VOSK_LIB}:$LD_LIBRARY_PATH" \
+LD_LIBRARY_PATH="${VOSK_LIB}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
 "$GO_BIN" build -tags "$GOTAGS" -ldflags="${GOLDFLAGS}" \
   -overlay="${OVERLAY_DIR}/overlay.json" \
   -o "$OUT" cmd/vosk/main.go

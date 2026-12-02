@@ -1,5 +1,11 @@
 # Soundtrack attribution — brobots_baby_robots_sleep
 
+## Get the audio
+
+The soundtrack isn't in GOPOD: Pixabay's licence doesn't allow sharing the track as a file. Download
+"Sky Wind" free from its page, https://pixabay.com/music/beats-sky-wind-140223/, and save it as
+`baby_brobots/baby_brobots_audio.wav` in this folder. The song and its video play it from there.
+
 ## Chosen track
 
 - **Title:** "Sky Wind"

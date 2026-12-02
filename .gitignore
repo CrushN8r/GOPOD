@@ -55,7 +55,8 @@ goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/bingo_display_probe
 CLAUDE.md
 AGENTS.md
 
-goverlord/runtime/songs/101_brobots_nap/baby_brobots/
+goverlord/runtime/songs/101_brobots_nap/baby_brobots/*
+!goverlord/runtime/songs/101_brobots_nap/baby_brobots/Baby Robots SRT.srt
 
 ALIAS-PLAY-STUDIO.local.md
 

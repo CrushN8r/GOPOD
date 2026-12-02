@@ -69,9 +69,10 @@
 
 ## USB device lines (numpad_ptt)
 1. mic_missing_text: Master CrushN8r, the USB mic is missing. The numpad still works, without the mic, until it's plugged back in.
-2. mic_found_text: Master CrushN8r, the USB mic is detected and wired in.
-3. numpad_missing_text: Master CrushN8r, the USB numpad is missing.
-4. numpad_found_text: Master CrushN8r, the USB numpad is detected and wired in.
+2. mic_system_text: Master CrushN8r, the USB mic is missing. The system mic is on instead.
+3. mic_found_text: Master CrushN8r, the USB mic is detected and wired in.
+4. numpad_missing_text: Master CrushN8r, the USB numpad is missing.
+5. numpad_found_text: Master CrushN8r, the USB numpad is detected and wired in.
 
 ## Numpad lines (numpad_ptt.texts)
 1. exit: Goverlord has released the numpad.

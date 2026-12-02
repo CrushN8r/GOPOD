@@ -104,7 +104,7 @@ If you already run Wire-Pod: copy `~/wire-pod/chipper/apiConfig.json` and the `j
 On Ubuntu or Debian, the packages first:
 
 ```bash
-sudo apt install -y git curl build-essential pkg-config libsox-dev libopus-dev libopusfile-dev libasound2-dev libsodium-dev cmake lld ffmpeg sox espeak-ng wamerican python3-venv python3-pip
+sudo apt install -y git curl build-essential pkg-config libsox-dev libopus-dev libopusfile-dev libasound2-dev libportaudio2 libsodium-dev cmake lld ffmpeg sox espeak-ng wamerican python3-venv python3-pip
 ```
 
 **Already have a Wire-Pod running?** Don't run a second one on the same network: both answer as
@@ -135,6 +135,12 @@ Install [Ollama](https://ollama.com), then:
 
 ```bash
 ollama pull gemma2:2b
+```
+
+For photos and GEMMA's eyes (optional):
+
+```bash
+ollama pull moondream
 ```
 
 In Wire-Pod's web page, under the knowledge graph settings: provider `custom`, endpoint
@@ -194,14 +200,22 @@ the rest still runs.
 | **Vosk library and headers** | Building Wire-Pod (its speech-to-text). Wire-Pod's own setup usually puts them in `/root/.vosk/libvosk`. | Yes |
 | **Python 3.10 to 3.12** (not 3.13: GOPOD uses `audioop`) | The room mic, the songs, the studio. | Yes |
 | `pip install vosk sounddevice numpy scipy evdev` | Numpad push-to-talk and the room mic. | For the mic |
+| A mic | No USB mic? GOPOD uses the system's default one. No mic at all: the numpad works dry, and you type. | Optional |
+| A camera | GEMMA's eyes: a C920, else a laptop's own camera, else a Brobot's. | Optional |
 | **Vosk model** `vosk-model-small-en-us-0.15` from [alphacephei.com/vosk/models](https://alphacephei.com/vosk/models), unzipped into `goverlord/runtime/models/vosk/` | The room mic's speech-to-text. | For the mic |
 | **Kokoro voices**: a Python venv at `~/gopod_tts/engines/kokoro_82m_001/venv` with `pip install kokoro soundfile`, plus `espeak-ng` from your package manager | The reporters, Goverlord and the numpad cast's voices. Voices download from Hugging Face on first use. Put the venv elsewhere and change `reporter_voices.python` in `05_voices_and_robots.json`. | For the voices |
 | `sox` | Pitching two cast members on one voice apart. | Optional |
-| `wamerican` (the `/usr/share/dict` word list) | Better splitting of made-up merged words. A missing list is skipped. | Optional |
+| `wamerican` (the `/usr/share/dict` word list) | Better splitting of made-up merged words (GOPOD's own second list is in `goverlord/word_lists/`). A missing list is skipped. | Optional |
 | The Wire-Pod Vector Python SDK ([kercre123/wirepod-vector-python-sdk](https://github.com/kercre123/wirepod-vector-python-sdk)) | The studio's robot tuning (`phcal`) and the Bingo reactor. | For the studio |
 | The vectorx SDK | The live Bingo game (`gobingo`). The tracked `vectorx-gobingo` binary is ARM64 (Jetson, Pi); on a PC, rebuild it from `cmd/main.go` - not tested. | Bingo game only |
-| Coral USB Edge TPU, `libedgetpu1-max`, `pycoral` | Object boxes on the camera feeds. See [models/README.md](goverlord/runtime/models/README.md). | Optional |
+| Coral USB Edge TPU, `libedgetpu1-max`, `pycoral` | Object boxes on the camera feeds; without one, GOPOD skips them. See [models/README.md](goverlord/runtime/models/README.md). | Optional |
 | SearXNG in Docker (`goverlord/wire_pod_overlay/searxng/`) | GOPOD's own web search. | Optional |
+
+**Their own set-up, not part of this one:** air hockey and the virtual stage (an overhead camera on
+a tripod, the ruler, the track and the lego markers): [air-hockey/](alias_play_studio/air-hockey/README.md).
+
+**Terminal commands** (`goinit`, `wpr` and the rest) are in `goverlord/alias_lib_overlay/`: its
+README says how to load them. The chat works without them.
 
 **Done when:** step 3's `MISSING` list holds only the things you chose to skip.
 
