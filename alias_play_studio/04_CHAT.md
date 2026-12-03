@@ -165,6 +165,14 @@ after an edit. The face photo as a prize is not built yet. `system-faces` lists 
 
 ### 7.7 Who answers: addressing and All
 
+- **One route to KEYS for every command.** `system-comm-check` and `start bingo test` also work in
+  plain words, typed or said: "Hey KEYS, do a comm check", "bingo test please". A line is a command
+  only when it is the command's name and nothing else but filler words (`keys_command.filler`);
+  anything more ("I love the bingo test") stays chat. Said to anyone else, a command of two words
+  or more goes to KEYS, with a Terminal note ("Brobots → KEYS: start bingo test",
+  `keys_command.redirect_text`); a one-word command ("tour", "status") only when said to KEYS. The
+  old forms work as before. `TestKeysPlainWordsCommands`.
+
 - **The picker, the key and the header match.** A command line ("start fart joke", "stop run")
   sent with KEYS picked shows "Keyboard to KEYS" - the header names whoever the numpad map puts on
   that key, never a hard-coded "Brobots" (`TestCommandLineNamesTheKey`). The * key's one name

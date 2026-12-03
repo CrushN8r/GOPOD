@@ -26,6 +26,12 @@ func GopodTypedInput(esn, text string) error {
 		return nil
 	}
 	defer gopodTurnOwn(0)()
+	if cmd := gopodKeysCommandFor(gopodTypedLineTarget(esn), text); cmd != "" {
+		if strings.EqualFold(strings.TrimSpace(esn), gopodTypedSystem) && strings.HasPrefix(cmd, "system-") {
+			return gopodGoverlordCall(cmd, "Typed text") // -0: Goverlord answers, as typed
+		}
+		return gopodKeysCommandRun(cmd, "Typed text")
+	}
 	if strings.EqualFold(strings.TrimSpace(esn), gopodTypedSystem) {
 		return gopodGoverlordCall(text, "Typed text")
 	}
@@ -49,6 +55,20 @@ func GopodTypedInput(esn, text string) error {
 		return gopodTypedToKey(key, text, "Typed text")
 	}
 	return gopodOperatorLine(esn, text, "Typed text")
+}
+
+// gopodTypedLineTarget: a typed line's numpad target - the system, a key's, or the Brobot(s) it's to.
+func gopodTypedLineTarget(esn string) string {
+	if strings.EqualFold(strings.TrimSpace(esn), gopodTypedSystem) {
+		return gopodTypedSystem
+	}
+	if key, ok := gopodTypedKey(esn); ok {
+		if _, target, err := gopodNumpadBrobot(key); err == nil {
+			return target
+		}
+		return ""
+	}
+	return esn
 }
 
 // gopodTypedTo: who a typed line is shown to - a Brobot, or All (a persona key's line shows as to

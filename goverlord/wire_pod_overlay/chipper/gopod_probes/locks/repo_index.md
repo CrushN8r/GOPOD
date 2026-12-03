@@ -1295,6 +1295,7 @@
 - Goverlord's system words
 - numpad_ptt texts (numpad_ptt.texts)
 - Page sync (page_sync)
+- A command in plain words, said to someone else (keys_command)
 - Line queue (line_queue)
 - Record session (record_session)
 - System menu (system_menu)

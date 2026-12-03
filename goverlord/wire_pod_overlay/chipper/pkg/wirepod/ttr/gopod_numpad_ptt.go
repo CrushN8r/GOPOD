@@ -533,6 +533,12 @@ func GopodNumpadPTTStop(key string) map[string]any {
 			gopodMicVoiceRemember(text, master)
 		}
 		go func() {
+			if cmd := gopodKeysCommandFor(esn, text); cmd != "" {
+				if err := gopodKeysCommandRun(cmd, "Numpad text"); err != nil {
+					logger.Println("GOPOD_NUMPAD_PTT " + err.Error())
+				}
+				return
+			}
 			if err := gopodKeyLine(esn, text, "Numpad text"); err != nil {
 				logger.Println("GOPOD_NUMPAD_PTT " + err.Error())
 			}

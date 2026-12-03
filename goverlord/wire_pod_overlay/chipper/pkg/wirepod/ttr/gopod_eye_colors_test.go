@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/kercre123/wire-pod/chipper/pkg/vars"
 )
 
 // TestEyeColorHex: the same colour Python's colorsys gave the interview runner.
@@ -180,6 +182,42 @@ func TestKP0OffIsGoverlord(t *testing.T) {
 func TestKeysTakesSystemCommands(t *testing.T) {
 	if k, ok := gopodTypedKey("kp:0"); !ok || k != "KP0" || !gopodSystemCommandMatch("system-comm-check") {
 		t.Fatalf("kp:0 -> %q %v", k, ok)
+	}
+}
+
+// LOCKED: one route to KEYS - a command in plain words is the command ("Hey KEYS, do a comm
+// check", "bingo test please"); a line with more than the command's name and filler stays chat; to
+// anyone else only a command of two words or more goes, and the old forms are left as they are.
+func TestKeysPlainWordsCommands(t *testing.T) {
+	oldIntents, oldExist := vars.CustomIntents, vars.CustomIntentsExist
+	defer func() { vars.CustomIntents, vars.CustomIntentsExist = oldIntents, oldExist }()
+	vars.CustomIntents = []vars.CustomIntent{{Name: "START_BINGO_TEST", Utterances: []string{"start bingo test", "start the bingo test"}, Exec: "/bin/true"}}
+	vars.CustomIntentsExist = true
+	keys := gopodKeysTarget()
+	for line, want := range map[string]string{
+		"Hey KEYS, do a comm check":   "system-comm-check",
+		"comm check":                  "system-comm-check",
+		"bingo test please":           "start bingo test",
+		"KEYS, start the tour":        "system-tour",
+		"status":                      "system-status",
+		"I love the bingo test":       "",
+		"how was the comm check":      "",
+		"system-comm-check":           "",
+		"start bingo test":            "",
+		"what's the weather in Tokyo": "",
+	} {
+		if got, _ := gopodKeysCommand(line); got != want {
+			t.Errorf("%q -> %q, want %q", line, got, want)
+		}
+		if got := gopodKeysCommandFor(keys, line); got != want {
+			t.Errorf("to KEYS %q -> %q, want %q", line, got, want)
+		}
+	}
+	if got := gopodKeysCommandFor(gopodTypedAll, "status"); got != "" {
+		t.Errorf("a one-word command to the Brobots ran: %q", got)
+	}
+	if got := gopodKeysCommandFor(gopodTypedAll, "bingo test please"); got != "start bingo test" {
+		t.Errorf("a command to the Brobots didn't go to KEYS: %q", got)
 	}
 }
 

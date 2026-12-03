@@ -49,7 +49,11 @@ type gopodBrobotsSettingsFile struct {
 	AnimationLeadIn      string            `json:"animation_lead_in"`
 	StageDirectionEmojis []string          `json:"stage_direction_emojis"`
 	EmojiSwaps           map[string]string `json:"emoji_swaps"`
-	SpokenSymbols        struct {
+	KeysCommand          struct {
+		Filler       []string `json:"filler"`
+		RedirectText string   `json:"redirect_text"`
+	} `json:"keys_command"`
+	SpokenSymbols struct {
 		RepeatingWord string            `json:"repeating_word"`
 		HmmSaid       string            `json:"hmm_said"`
 		ShowAsSaid    []string          `json:"show_as_said"`

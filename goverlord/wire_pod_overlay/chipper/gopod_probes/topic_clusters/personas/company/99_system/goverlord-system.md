@@ -22,6 +22,9 @@
 ## Page sync (page_sync)
 1. second_admin_text: Another admin page is open - this one only watches. Keep one admin page.
 
+## A command in plain words, said to someone else (keys_command)
+1. redirect_text: {who} → {keys}: {command}
+
 ## Line queue (line_queue)
 1. waiting_text: ⏳ Waiting: {line} - after: {now}
 
