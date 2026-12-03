@@ -22,6 +22,9 @@
 ## Page sync (page_sync)
 1. second_admin_text: Another admin page is open - this one only watches. Keep one admin page.
 
+## Line queue (line_queue)
+1. waiting_text: ⏳ Waiting: {line} - after: {now}
+
 ## Record session (record_session)
 1. ask_text: Session over. Keep the session recording, or delete the session recording?
 2. deleted_text: Session recording deleted.

@@ -812,6 +812,17 @@ func gopodThoughtGap() string {
 	return " "
 }
 
+// gopodEmojiSwap: an emoji many screens can't draw (a box instead) swapped for one they can
+// (emoji_swaps).
+func gopodEmojiSwap(text string) string {
+	for from, to := range gopodBrobotsSettings.EmojiSwaps {
+		if from != "" {
+			text = strings.ReplaceAll(text, from, to)
+		}
+	}
+	return text
+}
+
 // gopodThoughtBreaks: a new line after an emoji that closes a thought - one followed by a new
 // sentence (a capital or a quote).
 var gopodThoughtEmojiRe = regexp.MustCompile(`((?:[\x{1FA00}-\x{1FAFF}\x{1F600}-\x{1F64F}\x{1F300}-\x{1F5FF}\x{1F680}-\x{1F6FF}\x{1F900}-\x{1F9FF}\x{2600}-\x{26FF}\x{2700}-\x{27BF}\x{2B50}\x{FE0F}\x{200D}])+)[ \t]+(\p{Lu}|["'\x{201C}])`)

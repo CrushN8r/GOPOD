@@ -38,11 +38,22 @@ func gopodWaitHeard(most time.Duration) bool {
 		gopodSayHeard.Unlock()
 	}()
 	GopodChatFeedAdd(rv.Role, rv.HeardMarker+token)
-	select {
-	case <-heard:
-		return true
-	case <-time.After(most):
-		return false
+	// a stop run drops the page's waiting lines, this marker with them - the wait ends with it
+	stopSeq := gopodStopSeq.Load()
+	tick := time.NewTicker(250 * time.Millisecond)
+	defer tick.Stop()
+	timeout := time.After(most)
+	for {
+		select {
+		case <-heard:
+			return true
+		case <-timeout:
+			return false
+		case <-tick.C:
+			if gopodStopSeq.Load() != stopSeq {
+				return false
+			}
+		}
 	}
 }
 

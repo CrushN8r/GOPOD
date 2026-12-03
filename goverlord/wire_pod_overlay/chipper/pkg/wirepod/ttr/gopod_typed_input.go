@@ -593,7 +593,33 @@ func gopodStartNotFound(text string, readOut func()) bool {
 
 // gopodRunFromZero: the next run command came on 0 (KEYS) - the only key that runs one; taken once
 // by the line it came with.
-var gopodRunFromZero atomic.Bool
+var gopodRunFromZero gopodRunPermits
+
+// gopodRunPermits: one per run line that came on 0, so two typed close together both run (one
+// flag let the second fall through to chat).
+type gopodRunPermits struct{ n atomic.Int32 }
+
+func (p *gopodRunPermits) Store(on bool) {
+	if on {
+		p.n.Add(1)
+	} else {
+		p.n.Store(0)
+	}
+}
+
+func (p *gopodRunPermits) Load() bool { return p.n.Load() > 0 }
+
+func (p *gopodRunPermits) take() bool {
+	for {
+		v := p.n.Load()
+		if v <= 0 {
+			return false
+		}
+		if p.n.CompareAndSwap(v, v-1) {
+			return true
+		}
+	}
+}
 
 // gopodRunCommandLine: a run command or a "start ..." line.
 func gopodRunCommandLine(text string) bool {
@@ -605,7 +631,7 @@ func gopodRunAllowed(text string) bool {
 	if !gopodRunCommandLine(text) {
 		return false
 	}
-	if gopodRunFromZero.CompareAndSwap(true, false) {
+	if gopodRunFromZero.take() {
 		return true
 	}
 	logger.Println("GOPOD_TYPED run command off 0 - talk: " + text)

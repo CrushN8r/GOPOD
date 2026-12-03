@@ -1230,7 +1230,7 @@
               var p = settings.managers.personas[k] || {};
               personaVoiceOf[k] = p.voice_of || "";
             });
-            if (settings.numpad_ptt) { numpad.cfg = settings.numpad_ptt; }
+            if (settings.numpad_ptt) { numpad.cfg = settings.numpad_ptt; if (numpad.map) { relabelPicker(); } }
             if (settings.comm_check && settings.comm_check.record_seconds) { commCheckRecordSeconds = settings.comm_check.record_seconds; }
             if (settings.system_menu) { systemMenuData = settings.system_menu.groups || []; systemMenuIntro = settings.system_menu.intro || ""; systemMenuLook = settings.system_menu.look || {}; systemMenuCopy = settings.system_menu.copy || systemMenuCopy; }
             var runCards = (settings.game && settings.game.runs) || [];

@@ -46,8 +46,9 @@ type gopodBrobotsSettingsFile struct {
 	ScriptedSnippets struct {
 		Lines []gopodSnippetLine `json:"lines"`
 	} `json:"scripted_snippets"`
-	AnimationLeadIn      string   `json:"animation_lead_in"`
-	StageDirectionEmojis []string `json:"stage_direction_emojis"`
+	AnimationLeadIn      string            `json:"animation_lead_in"`
+	StageDirectionEmojis []string          `json:"stage_direction_emojis"`
+	EmojiSwaps           map[string]string `json:"emoji_swaps"`
 	SpokenSymbols        struct {
 		RepeatingWord string            `json:"repeating_word"`
 		HmmSaid       string            `json:"hmm_said"`
@@ -502,6 +503,7 @@ type gopodBrobotsSettingsFile struct {
 		IdleSeconds      float64 `json:"idle_seconds"`
 		PageMaxSeconds   float64 `json:"page_max_seconds"`
 		MaxWaiting       int     `json:"max_waiting"`
+		WaitingText      string  `json:"waiting_text"`
 	} `json:"line_queue"`
 	DocBS struct {
 		Folder         string            `json:"folder"`

@@ -29,6 +29,9 @@ var gopodTurn = struct {
 // finishes first (at most line_queue.answer_max_seconds).
 func gopodTurnBegin(kind string, holds bool) int64 {
 	end := time.Now().Add(gopodSecondsToDuration(gopodBrobotsSettings.LineQueue.AnswerMaxSeconds))
+	if gopodLineBusy.Load() {
+		gopodWaitingNote(gopodTurnKindName(kind), gopodGoingNow())
+	}
 	for gopodLineBusy.Load() && time.Now().Before(end) {
 		time.Sleep(200 * time.Millisecond)
 	}
@@ -60,6 +63,28 @@ func gopodTurnBeginOwn(kind string, holds bool) func() {
 		release()
 		gopodTurnEnd(id)
 	}
+}
+
+// gopodRunLane: the tour and the comm check go one at a time - typed one after the other, the
+// second waits for the first to finish (a stop run meanwhile drops it).
+var gopodRunLane sync.Mutex
+var gopodRunLaneKind atomic.Value
+
+// gopodRunLaneTake: true with the lane held (release with gopodRunLane.Unlock); false when stopped
+// while waiting.
+func gopodRunLaneTake(kind string, stop *atomic.Bool) bool {
+	if !gopodRunLane.TryLock() {
+		held, _ := gopodRunLaneKind.Load().(string)
+		gopodWaitingNote(gopodTurnKindName(kind), gopodTurnKindName(held))
+		gopodRunLane.Lock()
+	}
+	if stop.Load() {
+		gopodRunLane.Unlock()
+		logger.Println("GOPOD_TURN " + kind + " dropped while waiting (stop run)")
+		return false
+	}
+	gopodRunLaneKind.Store(kind)
+	return true
 }
 
 // gopodTurnEnd closes the turn (only that one - a later turn is left alone).

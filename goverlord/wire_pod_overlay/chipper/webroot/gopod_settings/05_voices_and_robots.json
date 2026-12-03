@@ -18,7 +18,7 @@
   "song_stop": {
     "request_file": "gopod_song_stop_request",
     "wait_seconds": 45,
-    "stop_words": ["stop run"],
+    "stop_words": ["stop run", "stop all"],
     "safe_script": "gopod_probes/tools/stop-bingo-test-safe.sh"
   },
   "native": {

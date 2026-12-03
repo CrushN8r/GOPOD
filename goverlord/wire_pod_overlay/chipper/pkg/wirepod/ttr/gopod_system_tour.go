@@ -39,6 +39,10 @@ func gopodSystemTour() string {
 	gopodTourStop.Store(false)
 	go func() {
 		defer gopodTourRunning.Store(false)
+		if !gopodRunLaneTake("tour", &gopodTourStop) {
+			return
+		}
+		defer gopodRunLane.Unlock()
 		defer gopodTurnBeginOwn("tour", true)()
 		say := func(text string) bool {
 			if gopodTourStop.Load() || gopodRunActive() {

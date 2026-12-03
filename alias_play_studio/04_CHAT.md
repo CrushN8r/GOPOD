@@ -582,7 +582,10 @@ line:
   check's - takes its turn in the order they came; the next starts only when this one is complete: a
   line from each one asked (his answer), then the page has played it all (when a page is here).
   Commands (system-, stop run, thanks, skip, start ...) never wait. A new line clears only the opened
-  bubble of whoever it's to, so a reply still on its way keeps its own. `TestLineQueue`. The page replay
+  bubble of whoever it's to, so a reply still on its way keeps its own. `TestLineQueue`.
+  A line that has to wait says so at once in a Terminal bubble (`line_queue.waiting_text`: "⏳
+  Waiting: {line} - after: {now}"), never silent. The tour and the comm check go one at a time: typed
+  one after the other, the second waits for the first to finish. The page replay
   lists each bubble kind with its parts in order - one kind built more than one way shows up there
   (BUBBLE TEMPLATE CHECK).
 - **The skip gate** (`skip_gate`): every skip (Esc, numpad /, the menu, typed or
@@ -595,8 +598,9 @@ line:
   and the opening not over yet = open.
   The gate stays open once opened - every skip works, not only the first. A skip shows every
   waiting voiced line whole (not the Brobots' own), Goverlord's lines included, and ends once the
-  page's queue is empty. `stop run` is global: it stops a run, the tour and the comm check, clears
-  the line queue and skips the page.
+  page's queue is empty. `stop run` (or `stop all runs`) is global: it stops a run, the tour and
+  the comm check (one waiting its turn too), clears the line queue - a question already held or
+  being answered included - ends any wait for a line to be heard, and skips the page.
 - **GOLDEN voice start**: every made voice plays the same way - its bubble shown,
   then its length and its word times (`.words.json`) loaded (up to `VOICE_READY_MAX_MS`),
   then it plays and lights - never before its word times arrive.

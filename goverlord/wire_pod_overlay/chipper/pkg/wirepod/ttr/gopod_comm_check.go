@@ -311,12 +311,16 @@ func gopodSystemCommCheck() string {
 		return gopodSystemText("comm_check.system_comm_check_already_running")
 	}
 	lines := gopodCommCheckLines()
+	gopodCommCheckStop.Store(false)
 	go func() {
 		defer gopodCommCheckRunning.Store(false)
+		if !gopodRunLaneTake("comm_check", &gopodCommCheckStop) {
+			return
+		}
+		defer gopodRunLane.Unlock()
 		defer gopodTurnBeginOwn("comm_check", false)()
 		quiet := gopodSecondsToDuration(cc.QuietSeconds)
 		max := gopodSecondsToDuration(cc.LineMaxSeconds)
-		gopodCommCheckStop.Store(false)
 		gopodIntroHeardReset()
 		if gopodVoicesAtStart.Load() {
 			logger.Println("GOPOD_COMM_CHECK waiting for the voice library to be ready")

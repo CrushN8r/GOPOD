@@ -78,6 +78,7 @@
     "📣",
     "🎬"
   ],
+  "emoji_swaps": {"🪩": "🎉"},
   "llm": {
     "opener_song_id": "brobots_llm_warming",
     "warmup_check_seconds": 3,

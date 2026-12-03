@@ -611,7 +611,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 					if line := gopodNonsenseLine(transcribedText); line != "" {
 						rawRespText = line
 					}
-					rawRespText = gopodThoughtBreaks(rawRespText)
+					rawRespText = gopodThoughtBreaks(gopodEmojiSwap(rawRespText))
 					gopodRememberOwnWords(esn, rawRespText)
 					if mathOn {
 						extra := ""
