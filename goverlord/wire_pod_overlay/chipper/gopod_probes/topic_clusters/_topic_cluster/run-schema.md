@@ -1,5 +1,6 @@
 # Run schema
 
+- **summary:** What a run card holds: its name, its title, and the rest of its fields.
 
 ---
 

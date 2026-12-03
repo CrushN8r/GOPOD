@@ -1,5 +1,9 @@
 # Topic cluster template
 
+- **summary:** A topic cluster is one chapter of the GOPOD game: a folder with a `chapter.md` and one topic file per topic - readable markdown files, the same format everywhere.
+
+---
+
 A topic cluster is one chapter of the GOPOD game: a folder with a `chapter.md` and one topic
 file per topic - readable markdown files, the same format everywhere. The game's topics drive the repo: each topic tells one thing GOPOD presents,
 names the repo file that tells it in full, and shows up on [BROBOT_ASKS.md](../../../../../../BROBOT_ASKS.md).

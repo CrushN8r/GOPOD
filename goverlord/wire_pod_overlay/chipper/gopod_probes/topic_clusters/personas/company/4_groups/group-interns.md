@@ -1,4 +1,7 @@
 # The Interns
+
+- **summary:** The interns: the CRUSHN8R CREW'd news station's interns in training - Cozmo students.
+
 ---
 
 ## Our group

@@ -1,5 +1,9 @@
 # song tools
 
+- **summary:** The song tools: the engine that plays the songs, and its helpers.
+
+---
+
 | File | What it does |
 |---|---|
 | `run_golden_song_001.py` | The engine: plays a song live or dry. `pha0b` and `start bingo test` run it. |

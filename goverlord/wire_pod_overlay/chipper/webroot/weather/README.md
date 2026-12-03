@@ -1,5 +1,9 @@
 # Vector weather kit
 
+- **summary:** Vector's own weather pictures and sounds, for GOPOD's weather card bubbles.
+
+---
+
 Vector's own weather pictures and sounds, for GOPOD's weather card bubbles.
 
 - `faces/` - the seven weather faces (sunny, cloudy, rain, snow, thunderstorms, windy,

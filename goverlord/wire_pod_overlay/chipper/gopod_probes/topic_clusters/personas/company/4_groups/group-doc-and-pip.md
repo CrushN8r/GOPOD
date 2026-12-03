@@ -1,4 +1,7 @@
 # Doc and Pip
+
+- **summary:** {DOC.call} and {PIP.call}: GOPOD's host and his sidekick - DocBS and PipTA, the dial at 100%.
+
 ---
 
 ## Our group

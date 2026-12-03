@@ -180,7 +180,7 @@ func gopodCommCheckCrewLines(host string) []string {
 	hostFile := filepath.Clean(gopodPersonaProfileFileIn(gopodBrobotsSettings.PersonaProfiles.Folder, host))
 	byDir := map[string][]card{}
 	_ = filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".md") || strings.HasPrefix(d.Name(), "group-") || strings.Contains(d.Name(), "schema") {
+		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".md") || strings.HasPrefix(d.Name(), "group-") || strings.Contains(d.Name(), "schema") || gopodIsHeadCard(d.Name()) {
 			return nil
 		}
 		rel, err := filepath.Rel(dir, filepath.Dir(p))

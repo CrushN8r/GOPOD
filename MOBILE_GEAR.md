@@ -1,5 +1,9 @@
 # GOPOD Mobile
 
+- **summary:** A complete AI robotics session platform on a 2-wheel dolly.
+
+---
+
 > A complete AI robotics session platform on a 2-wheel dolly.  
 > Roll in. Power on. Run a session.
 

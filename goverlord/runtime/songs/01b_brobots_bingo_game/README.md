@@ -1,5 +1,9 @@
 # Brobots Bingo game (work in progress)
 
+- **summary:** Chocolate Bingo, hosted live by Brobot 1.
+
+---
+
 Chocolate Bingo, hosted live by Brobot 1. Not the scripted Bingo test song (that's
 `01a_brobots_bingo_test/`).
 

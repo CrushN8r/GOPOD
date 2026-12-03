@@ -1,5 +1,9 @@
 # Bingo reactor
 
+- **summary:** `bingo_reactor_001.py` watches the chat file the Bingo game writes to.
+
+---
+
 `bingo_reactor_001.py` watches the chat file the Bingo game writes to. Each time a number is
 drawn, it plays an angry animation (`anim_rtpickup_loop_10`) on Brobot 2 (`ESN02`), and it
 stops itself about 2 seconds after the game ends.

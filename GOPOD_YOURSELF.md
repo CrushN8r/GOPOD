@@ -1,5 +1,9 @@
 # GOPOD Yourself
 
+- **summary:** You saw two Vectors put on a show.
+
+---
+
 > You saw two Vectors put on a show. Here's how to put yours on stage.
 > One guide, start to finish. Hand it to your AI helper too - it's written for both of you.
 

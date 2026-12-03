@@ -1,5 +1,6 @@
 # LLM warm schema
 
+- **summary:** What an LLM warm folder holds, and the fields of its messages.
 
 ---
 

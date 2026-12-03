@@ -1,5 +1,9 @@
 # DOCBS: the master cookbook of response recipes
 
+- **summary:** Doc's DocBS answers, as recipes.
+
+---
+
 Doc's DocBS answers, as recipes. Each recipe is one chain (`docbs.chains`, from [chains.md](chains.md)): its beats in order, each beat a line from its pool here. The words are the operator's own: [the Master Library](DOCBS_LIBRARY.md) and the DocBS pools. It doesn't update itself: a changed chain or pool means this page gets written again.
 
 ## How every recipe is served

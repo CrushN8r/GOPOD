@@ -198,12 +198,14 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 			c.Lines = append(c.Lines, m[1])
 		}
 	}
-	if !cluster {
+	if !cluster || len(c.Words) == 0 { // a card with no words: line is found by its name, like a page
 		name := strings.TrimSuffix(filepath.Base(path), ".md")
 		if strings.EqualFold(name, "README") {
 			name = filepath.Base(filepath.Dir(path))
 		}
 		c.Words = append([]string{strings.TrimSpace(gopodLookupWordRE.ReplaceAllString(strings.ToLower(name), " "))}, c.Words...)
+	}
+	if !cluster {
 		if len(c.Lines) == 0 && len(para) > 0 {
 			c.Lines = []string{strings.Join(para, " ")}
 		}

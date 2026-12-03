@@ -30,7 +30,7 @@ func gopodRepoIndexText() string {
 	cards := gopodLookupCards()
 	sort.Slice(cards, func(i, j int) bool { return gopodCardRel(cards[i].Path) < gopodCardRel(cards[j].Path) })
 	var b strings.Builder
-	b.WriteString("# Repo index 2 - the repo's own words (written from the repo; GOPOD_WRITE_INDEX=1 relocks it)\n")
+	b.WriteString("# Repo index 2\n" + gopodCardHead("", "The repo's own words: every card, its headings and sections, written from the repo (GOPOD_WRITE_INDEX=1 relocks it)."))
 	for _, c := range cards {
 		b.WriteString("\n## " + gopodCardRel(c.Path) + "\n")
 		for _, h := range c.Headings {
@@ -96,7 +96,7 @@ func gopodWordsIndexText() string {
 		}
 	}
 	var b strings.Builder
-	b.WriteString("# Index 1 - the words people say (written from repo index 2 and the gold topic words; GOPOD_WRITE_INDEX=1 writes it again)\n")
+	b.WriteString("# Index 1\n" + gopodCardHead("", "The words people say, per card, written from repo index 2 and the gold topic words (GOPOD_WRITE_INDEX=1 writes it again)."))
 	for _, c := range cards {
 		rel := gopodCardRel(c.Path)
 		seen := map[string]bool{}
@@ -171,7 +171,7 @@ func gopodIndexQuestionsText() string {
 	}
 	sort.Strings(rels)
 	var b strings.Builder
-	b.WriteString("# Index questions - one per card, from index 1 (GOPOD_WRITE_INDEX=1 writes them again)\n# question | the card it should find\n")
+	b.WriteString("# Index questions\n" + gopodCardHead("", "One question per card, from index 1, then the card it should find (GOPOD_WRITE_INDEX=1 writes them again)."))
 	for _, rel := range rels {
 		ws := words[rel]
 		if len(ws) == 0 {

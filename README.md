@@ -1,5 +1,9 @@
 # GOPOD
 
+- **summary:** Now that you're here, you can GOPOD Yourself!
+
+---
+
 Now that you're here, you can GOPOD Yourself! Lol
 
 > **AI Wordplay! Explain the MAth!**

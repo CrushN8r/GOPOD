@@ -1,4 +1,7 @@
 # The Gomads
+
+- **summary:** The Gomads: Goverlord's managers at the CRUSHN8R CREW'd news station - we go mad doing our jobs.
+
 ---
 
 ## Our group

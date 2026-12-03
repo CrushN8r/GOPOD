@@ -1,5 +1,10 @@
 # GOPOD SYSTEM SCROLLS
 
+- **words:** scrolls, system scrolls, scriptures, commandments, system window, commands
+- **summary:** Goverlord's Scrolls | every scripture of the system window and its commands | every test, every run
+
+---
+
 > Goverlord's Scrolls: In the beginning there was a great restart.
 
 The master reference for GOPOD's system window: every scripture (the window's groups), every commandment (its

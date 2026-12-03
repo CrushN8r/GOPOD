@@ -1,5 +1,9 @@
 # Alias library (copy)
 
+- **summary:** A copy of GOPOD's terminal alias library.
+
+---
+
 A copy of GOPOD's terminal alias library. The live one is `~/.gopod_alias_lib/`, loaded from
 `~/.bash_aliases`. Each alias has its card in [alias_play_studio/](../../alias_play_studio/).
 

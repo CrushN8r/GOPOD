@@ -1,5 +1,9 @@
 # Accessmath: GOPOD for everyone
 
+- **summary:** Clarity through Confusion.
+
+---
+
 > Clarity through Confusion. Focus through Distraction. Bravery through Fear. Success through Failure.
 > Two brobots. One room. Something shifts.
 

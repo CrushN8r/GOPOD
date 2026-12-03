@@ -1,5 +1,9 @@
 # Template 1: speech data
 
+- **summary:** Two data blocks the code reads.
+
+---
+
 Two data blocks the code reads. Nothing else lives here.
 
 - `SPEECH_PRONUNCIATION_REGISTRY_001`: how the robots say GOPOD's names (GOPOD -> "Gowp-awd").

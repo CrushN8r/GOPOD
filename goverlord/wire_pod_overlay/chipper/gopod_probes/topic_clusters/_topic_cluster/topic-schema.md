@@ -1,5 +1,7 @@
 # Topic schema
 
+- **summary:** What a topic card holds: its required and optional fields.
+
 ---
 
 ## Required

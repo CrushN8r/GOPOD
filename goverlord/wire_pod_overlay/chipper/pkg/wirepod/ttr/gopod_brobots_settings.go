@@ -27,6 +27,8 @@ type gopodBrobotsSettingsFile struct {
 		PostDefault   string   `json:"post_default"`
 		SummaryNotice string   `json:"summary_notice"`
 		SummaryFacts  string   `json:"summary_facts"`
+		PageWords     string   `json:"page_words"`
+		PageSummary   []string `json:"page_summary"`
 	} `json:"topic_asks"`
 	WebLinks struct {
 		KeepWith string `json:"keep_with"`
@@ -494,12 +496,14 @@ type gopodBrobotsSettingsFile struct {
 		AllWhat    string `json:"all_what"`
 	} `json:"readme_cast"`
 	Torah struct {
-		Opening     string `json:"opening"`
-		IntroTitle  string `json:"intro_title"` // scripture 0's title
-		Scripture   string `json:"scripture"`
-		Commandment string `json:"commandment"`
-		NextFrom    string `json:"next_from"`
-		NextTo      string `json:"next_to"`
+		Opening     string   `json:"opening"`
+		IntroTitle  string   `json:"intro_title"` // scripture 0's title
+		Scripture   string   `json:"scripture"`
+		Commandment string   `json:"commandment"`
+		NextFrom    string   `json:"next_from"`
+		NextTo      string   `json:"next_to"`
+		PageWords   string   `json:"page_words"`
+		PageSummary []string `json:"page_summary"`
 	} `json:"torah"`
 	LineQueue struct {
 		On               bool    `json:"on"`
@@ -966,8 +970,9 @@ type gopodBrobotsSettingsFile struct {
 		VoiceGenders map[string]string `json:"voice_genders"`
 	} `json:"here_now"`
 	TopicClusters struct {
-		Folder   string   `json:"folder"`
-		RootDocs []string `json:"root_docs"`
+		Folder    string   `json:"folder"`
+		RootDocs  []string `json:"root_docs"`
+		HeadCards []string `json:"head_cards"`
 	} `json:"topic_clusters"`
 	NumpadMap     json.RawMessage            `json:"numpad_map"`
 	NumpadMaps    map[string]json.RawMessage `json:"numpad_maps"`
@@ -1037,6 +1042,7 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	if err := json.Unmarshal(data, &s); err != nil {
 		panic("GOPOD Brobots settings unreadable at " + gopodSettingsDir + ": " + err.Error())
 	}
+	gopodHeadCards = s.TopicClusters.HeadCards
 	gopodApplyChaptersFolder(&s)
 	gopodApplyCommCheckSong(&s)
 	gopodApplyGameRuns(&s)

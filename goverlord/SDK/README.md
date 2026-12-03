@@ -1,5 +1,9 @@
 # SDK
 
+- **summary:** The robot SDKs GOPOD builds on.
+
+---
+
 The robot SDKs GOPOD builds on. They're big and they're other people's code, so they aren't in
 this repo: clone each one into `~/crushn8r_git/SDK/sources/<name>/`, where GOPOD looks for them.
 

@@ -1,6 +1,9 @@
 # New Song
 
 **Status:** WIP
+- **summary:** Copy this folder to `<number>_<name>/` to start a song.
+
+---
 
 Copy this folder to `<number>_<name>/` to start a song. The standard is
 [ALIAS-PLAY-STUDIO.md](../../../../ALIAS-PLAY-STUDIO.md): the notes, the fields, the golden rules.

@@ -1,5 +1,9 @@
 # goverlord
 
+- **summary:** GOPOD's working parts - everything that runs the show.
+
+---
+
 GOPOD's working parts - everything that runs the show.
 
 | Folder | What's in it |

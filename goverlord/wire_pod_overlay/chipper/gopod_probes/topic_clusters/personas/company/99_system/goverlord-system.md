@@ -61,6 +61,8 @@
 2. opening: Goverlord's Scrolls: In the beginning there was a great restart.
 3. scripture: Scripture {n}, {title}
 4. intro_title: In the beginning
+5. page_words: scrolls, system scrolls, scriptures, commandments, system window, commands
+6. page_summary: Goverlord's Scrolls | every scripture of the system window and its commands | every test, every run
 
 ## Visitors (visitors)
 1. waiting_text: Waiting for approval

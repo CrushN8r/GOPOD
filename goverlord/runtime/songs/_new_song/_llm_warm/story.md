@@ -1,6 +1,9 @@
 # LLM Warm Template
 
 **Status:** WIP
+- **summary:** The master opener LLM warm template.
+
+---
 
 The master opener LLM warm template. Copy this folder to `<number>_<name>/` and give its
 knobs.json its own `song_id`. The standard is

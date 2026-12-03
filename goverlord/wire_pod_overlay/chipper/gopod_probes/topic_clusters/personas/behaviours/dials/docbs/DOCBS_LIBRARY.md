@@ -1,5 +1,9 @@
 # Doctrine Spewer (DocBS) Master Library
 
+- **summary:** Single source of truth for the Math Aftermath persona.
+
+---
+
 **Single source of truth for the Math Aftermath persona.**  
 (Public copy: expletives starred. The uncensored one is the private `zDOCBS_LIBRARY.md`, used when it's there.)  
 Locked profile, response pipeline, catchphrase bank, system prompts, and 50 formulaic chains of thought for unhinged comedian math takes.

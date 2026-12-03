@@ -125,7 +125,7 @@ func gopodReadTopicFiles(dir, chapter string) []gopodTopicFile {
 	type file struct{ name, path string }
 	var files []file
 	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), gopodTopicExt) || e.Name() == gopodChapterFile {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), gopodTopicExt) || e.Name() == gopodChapterFile || gopodIsHeadCard(e.Name()) {
 			continue
 		}
 		files = append(files, file{e.Name(), filepath.Join(dir, e.Name())})

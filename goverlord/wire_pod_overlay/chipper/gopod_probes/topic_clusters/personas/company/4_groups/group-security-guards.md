@@ -1,4 +1,7 @@
 # The Security Guards
+
+- **summary:** The security guards: GOPOD's guards, on the same shift - Here and There.
+
 ---
 
 ## Our group

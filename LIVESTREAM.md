@@ -1,5 +1,9 @@
 # Livestream: AI Wordplay! Explain the MAth!
 
+- **summary:** Talking to an AI is already wordplay.
+
+---
+
 > Talking to an AI is already wordplay. You pick the words, you shape the ask, you get a result
 > back - that's the whole move, every time. "AI Wordplay! Explain the MAth!" turns that move into
 > a show: throw a confusing number or claim at the room, and watch people fight to explain it.

@@ -1,5 +1,9 @@
 # Book the Brobots
 
+- **summary:** Two real robots, live in your room.
+
+---
+
 **Two real robots, live in your room.** Brobot 1 and Brobot 2 talk with your crowd, roast each
 other, and play the GOPOD game on the topics your room cares about. Live or scripted. No internet
 needed.

@@ -1,5 +1,9 @@
 # models/
 
+- **summary:** Downloaded model binaries.
+
+---
+
 Downloaded model binaries. Gitignored in full except this file — see
 `../README.md` for why. Nothing here is GOPOD-authored.
 

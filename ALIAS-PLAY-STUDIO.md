@@ -1,5 +1,9 @@
 # ALIAS-PLAY-STUDIO
 
+- **summary:** The reference manual for GOPOD's show: how two Vectors learn a song, how a session and its runs work, and how the Brobots chat page behaves, rule by rule.
+
+---
+
 > The reference manual for GOPOD's show: how two Vectors learn a song, how a session and its
 > runs work, and how the Brobots chat page behaves, rule by rule. Take Out part 1 in
 > [WIRED-POD.md](WIRED-POD.md).

@@ -144,7 +144,8 @@ func gopodTorahPage() string {
 		}
 	}
 	tw := s.Torah
-	w("# GOPOD SYSTEM SCROLLS", "", "> "+tw.Opening, "",
+	b.WriteString("# GOPOD SYSTEM SCROLLS\n" + gopodCardHead(tw.PageWords, strings.Join(tw.PageSummary, " | ")))
+	w("> "+tw.Opening, "",
 		"The master reference for GOPOD's system window: every scripture (the window's groups), every commandment (its",
 		"commands), every test, every run. A fun take, not a religious one. GOPOD writes these scrolls itself from its",
 		"running settings, so they always match the system as it grows - `system-check` says when they've fallen behind,",

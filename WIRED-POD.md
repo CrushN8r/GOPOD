@@ -1,5 +1,9 @@
 # WIRED-POD
 
+- **summary:** Wire-Pod gets one robot talking.
+
+---
+
 > Wire-Pod gets one robot talking. This is what GOPOD adds on top of it, and how to take it home.
 
 **What this is.** A reference for Wire-Pod owners: what GOPOD changes in Wire-Pod, how it stays

@@ -1,5 +1,9 @@
 # DocBS - Doc's brain wiring
 
+- **summary:** Doc's answer shape for every line he says at the DocBS dial's 100% - his brain wiring.
+
+---
+
 Doc's answer shape for every line he says at the DocBS dial's 100% - his brain wiring.
 
 One file per beat, one entry per line - shuffled, never repeated until the deck runs out (gopod_docbs.go).

@@ -1,6 +1,9 @@
 # Comm Check
 
 **Status:** WIP
+- **summary:** The comm check before the show: `system-comm-check` plays it.
+
+---
 
 The comm check before the show: `system-comm-check` plays it. Goverlord hands it to his butler,
 Keys, to get the party started; Keys introduces himself, then runs the round robin - he calls each

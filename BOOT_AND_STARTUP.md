@@ -1,5 +1,9 @@
 # Boot and startup
 
+- **summary:** What happens from power-on to "CrushN8r is Ready", in order, and how to check each step.
+
+---
+
 What happens from power-on to "CrushN8r is Ready", in order, and how to check each step.
 
 ## 1. The Brobots boot

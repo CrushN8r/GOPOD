@@ -1,5 +1,9 @@
 # Persona chains - every participant's thought chains
 
+- **summary:** DocBS's template (`gopod_probes/topic_clusters/personas/behaviours/dials/docbs/`) for every chat participant: the Brobots, CHALK, PLAYHEAD, the interns, Cameo (settings `persona_chains`, `gopod_persona_chains.go`).
+
+---
+
 DocBS's template (`gopod_probes/topic_clusters/personas/behaviours/dials/docbs/`) for every chat participant: the Brobots, CHALK, PLAYHEAD,
 the interns, Cameo (settings `persona_chains`, `gopod_persona_chains.go`).
 

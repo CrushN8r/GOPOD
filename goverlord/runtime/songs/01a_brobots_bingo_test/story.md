@@ -1,6 +1,9 @@
 # Brobots Bingo Test
 
 **Status:** GOLDEN
+- **summary:** The Bingo test song: two Brobots trade banter, then call three Bingo balls.
+
+---
 
 The Bingo test song: two Brobots trade banter, then call three Bingo balls. Ready to record.
 Play it with `start bingo test` in the Brobots chat, or with

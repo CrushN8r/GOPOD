@@ -1,5 +1,7 @@
 # Chapter schema
 
+- **summary:** What a chapter card holds: its label and its summary.
+
 ---
 
 ## Required

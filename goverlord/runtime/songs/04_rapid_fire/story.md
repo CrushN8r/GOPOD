@@ -1,6 +1,9 @@
 # Rapid Fire
 
 **Status:** WIP
+- **summary:** The rapid fire exchanges test: two long lines, both started at once, their own `" "` commas timing the gaps, so the "what?"s and "what do you mean what?"s land in each other's silences - a rapid-fire exchange from two lines.
+
+---
 
 The rapid fire exchanges test: two long lines, both started at once, their own `" "` commas timing
 the gaps, so the "what?"s and "what do you mean what?"s land in each other's silences - a rapid-fire

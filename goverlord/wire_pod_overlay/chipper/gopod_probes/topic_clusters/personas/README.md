@@ -1,5 +1,9 @@
 # Personas
 
+- **summary:** One card per chat participant.
+
+---
+
 One card per chat participant. The file name is the persona's full name in small letters with
 dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name wherever it sits.
 

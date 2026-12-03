@@ -1,6 +1,9 @@
 # LLM Warming
 
 **Status:** WIP
+- **summary:** The opener: Wire-Pod plays it at every start (`wpr 2`), from the LLM warm template (`../_new_song/_llm_warm/`).
+
+---
 
 The opener: Wire-Pod plays it at every start (`wpr 2`), from the LLM warm template
 (`../_new_song/_llm_warm/`). Edit a line's words here and restart Wire-Pod; the voice file is made

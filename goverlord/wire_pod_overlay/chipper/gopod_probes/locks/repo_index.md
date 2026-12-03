@@ -1,4 +1,9 @@
-# Repo index 2 - the repo's own words (written from the repo; GOPOD_WRITE_INDEX=1 relocks it)
+# Repo index 2
+
+- **summary:** The repo's own words: every card, its headings and sections, written from the repo (GOPOD_WRITE_INDEX=1 relocks it).
+
+---
+
 
 ## ACCESSMATH.md
 - Accessmath: GOPOD for everyone
@@ -911,6 +916,10 @@
 - Spice
 - The spice (spice) (spice)
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/state_capitals.md
+- State and province capitals
+- US states, then Canadian provinces and territories (clean_politics.state_capitals)
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topic-pictures.md
 - Topic pictures
 - Topic pictures (topic_pictures)
@@ -1186,6 +1195,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/04_doc_and_pip.md
 - Doc and Pip
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/chapter.md
+- Warm-up
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
 - Brobot 0
 
@@ -1197,6 +1209,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
 - the community path
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
+- Brobot 0 and the comeback
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/01_gopod.md
 - what GOPOD is
@@ -1210,6 +1225,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
 - why real robots
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/chapter.md
+- What GOPOD is
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
 - how we teach
 
@@ -1222,8 +1240,17 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
 - the teacher's tells
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
+- How Doc and Pip teach
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
 - being on GOPOD
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/chapter.md
+- The brain and the rig
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/06_show_and_tell/chapter.md
+- Show and tell
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
 - bingo nights
@@ -1231,17 +1258,35 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
 - foodmath recipes
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/chapter.md
+- Bingo and foodmath
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/02_personalitymath_demo.md
 - personality math
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/03_newsletter.md
 - keeping up with us
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/chapter.md
+- Websites
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/09_livestream/chapter.md
+- Livestream: AI Wordplay! Explain the MAth!
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/10_social_media/chapter.md
+- Social media
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/11_accessmath/chapter.md
+- Accessmath: GOPOD for everyone
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/02_bookings.md
 - bookings - a day of parties
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/05_birthday_and_merch.md
 - birthdays and merch
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/chapter.md
+- Booking
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
 - our legacy
@@ -1251,6 +1296,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
 - how to GOPOD Yourself
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
+- Legacy and wrap-up
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md
 - Doc and Pip

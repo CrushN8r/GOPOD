@@ -1,4 +1,7 @@
 # GOPOD System
+
+- **summary:** GOPOD System: Goverlord, GOPOD's brain, and his voice, {BUTLER.call} - Goverlord thinks, {BUTLER.call} says it.
+
 ---
 
 ## Our group

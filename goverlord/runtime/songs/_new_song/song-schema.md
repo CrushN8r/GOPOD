@@ -1,5 +1,7 @@
 # Song schema
 
+- **summary:** What a song folder holds: its required files, knobs.json and story.md, and their fields.
+
 ---
 
 ## Required files

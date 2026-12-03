@@ -1,5 +1,6 @@
 # Answer chain schema
 
+- **summary:** The pieces of an answer chain, in the order a Brobot's answer can play them.
 
 ---
 

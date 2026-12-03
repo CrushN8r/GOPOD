@@ -1,5 +1,9 @@
 # songs
 
+- **summary:** Each folder here is one song: `story.md` (its lines) and `knobs.json` (what each step does, and when).
+
+---
+
 Each folder here is one song: `story.md` (its lines) and `knobs.json` (what each step does, and
 when). The folders are the list.
 

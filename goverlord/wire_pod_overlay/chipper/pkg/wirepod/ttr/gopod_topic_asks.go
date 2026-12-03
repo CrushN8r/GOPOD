@@ -193,7 +193,8 @@ func gopodAsksPage() string {
 		return strings.Join(out, ", ")
 	}
 	var b strings.Builder
-	b.WriteString("# Brobot Asks\n\n")
+	b.WriteString("# Brobot Asks\n")
+	b.WriteString(gopodCardHead(ta.PageWords, strings.Join(ta.PageSummary, " | ")))
 	b.WriteString("The basic asks Brobot 1 and Brobot 2 know how to answer - type them in the chat, or hold a numpad key and say them. ")
 	b.WriteString("This page is made from the game's own topics - the folded game cards in the repo docs among them - so it changes when they do.\n\n")
 	b.WriteString("## Three ways to ask\n\n")

@@ -1,5 +1,9 @@
 # Third-Party Licenses
 
+- **summary:** GOPOD is built on top of, and in the Bingo lane directly incorporates code from, several upstream community projects.
+
+---
+
 GOPOD is built on top of, and in the Bingo lane directly incorporates code from, several
 upstream community projects. This file lists each one, GOPOD's actual relationship to it,
 and reproduces the exact upstream license text — verbatim, copied directly from the real

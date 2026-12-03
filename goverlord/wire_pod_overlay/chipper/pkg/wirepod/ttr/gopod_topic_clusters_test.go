@@ -244,6 +244,38 @@ func TestWordsLeftOnlyComeDown(t *testing.T) {
 	}
 }
 
+// LOCKED: the repo is one topic-cluster, root to leaf - every .md a card, every folder a head
+// card (gopodPlayableGaps). The gaps only come down: more than topic_clusters.playable_cards_allowed
+// / playable_folders_allowed fails the deploy; fewer, lower the number.
+func TestPlayableOnlyComesDown(t *testing.T) {
+	merged, err := gopodSettingsMerged()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var s struct {
+		TopicClusters struct {
+			Cards   int `json:"playable_cards_allowed"`
+			Folders int `json:"playable_folders_allowed"`
+		} `json:"topic_clusters"`
+	}
+	if err := json.Unmarshal(merged, &s); err != nil {
+		t.Fatal(err)
+	}
+	cards, folders := gopodPlayableGaps(gopodRepoRoot())
+	if len(cards) == 0 && len(folders) == 0 && s.TopicClusters.Cards+s.TopicClusters.Folders > 0 {
+		t.Log("no gaps left - set both allowed numbers to 0")
+	}
+	if len(cards) > s.TopicClusters.Cards {
+		t.Errorf("%d .md files aren't cards, %d allowed: %q", len(cards), s.TopicClusters.Cards, cards)
+	}
+	if len(folders) > s.TopicClusters.Folders {
+		t.Errorf("%d folders have no head card, %d allowed: %q", len(folders), s.TopicClusters.Folders, folders)
+	}
+	if len(cards) < s.TopicClusters.Cards || len(folders) < s.TopicClusters.Folders {
+		t.Errorf("gaps came down to %d cards, %d folders - lower playable_cards_allowed / playable_folders_allowed to match", len(cards), len(folders))
+	}
+}
+
 // the words left moved; none are in the settings files now): "(.)" fills the settings' top level -
 // its lines come back as they were.
 func TestTopLevelFromClusters(t *testing.T) {

@@ -1,5 +1,9 @@
 # runtime
 
+- **summary:** The folders that run the show: the songs and their tools, the room mic, the voices and the models.
+
+---
+
 | Folder | What's in it |
 |---|---|
 | [`songs/`](songs/) | The show's songs, one folder each, and `tools/`, the engine that plays them. |

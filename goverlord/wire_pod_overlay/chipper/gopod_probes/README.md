@@ -1,5 +1,9 @@
 # gopod_probes
 
+- **summary:** GOPOD's content and tools for the Brobots chat.
+
+---
+
 GOPOD's content and tools for the Brobots chat. Wire-Pod reads them from here.
 
 - `chapters/` — the interview's topics: one folder per chapter, one file per topic (its

@@ -1,6 +1,9 @@
 # Brobots Interview
 
 **Status:** WIP
+- **summary:** The scripted interview.
+
+---
 
 The scripted interview. Type `start interview` in the Brobots chat to play it, `stop run` to stop
 it at a safe spot.

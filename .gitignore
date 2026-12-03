@@ -57,12 +57,13 @@ AGENTS.md
 
 goverlord/runtime/songs/101_brobots_nap/baby_brobots/*
 !goverlord/runtime/songs/101_brobots_nap/baby_brobots/Baby Robots SRT.srt
+!goverlord/runtime/songs/101_brobots_nap/baby_brobots/README.md
 
 ALIAS-PLAY-STUDIO.local.md
 
 goverlord/wire_pod_overlay/chipper/zgopod_human_swears.json
 
-goverlord/wire_pod_overlay/chipper/gopod_probes/docbs/z*.txt
-goverlord/wire_pod_overlay/chipper/gopod_probes/docbs/z*.md
+goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/z*.txt
+goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/z*.md
 
 goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json

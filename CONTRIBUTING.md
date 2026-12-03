@@ -1,5 +1,9 @@
 # Contributing to GOPOD
 
+- **summary:** You don't need to write Go to help.
+
+---
+
 You don't need to write Go to help. If you own a Vector and like a laugh, you have something
 to add. Pick a level, fork, and send a pull request - or just tell me about it:
 contact@crushn8r.ca.

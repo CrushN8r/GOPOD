@@ -1,5 +1,9 @@
 # Soundtrack attribution — brobots_baby_robots_sleep
 
+- **summary:** The soundtrack isn't in GOPOD: Pixabay's licence doesn't allow sharing the track as a file.
+
+---
+
 ## Get the audio
 
 The soundtrack isn't in GOPOD: Pixabay's licence doesn't allow sharing the track as a file. Download
