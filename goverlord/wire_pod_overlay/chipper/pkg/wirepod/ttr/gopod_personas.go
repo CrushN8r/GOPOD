@@ -184,6 +184,12 @@ func gopodPersonaReply(host, text, how string) {
 // gopodPersonaReplyAs: host's answer, said and shown as sayAs - its reporter, for the reporter
 // suit.
 func gopodPersonaReplyAs(host, sayAs, text, how string) {
+	if a, b, ok := gopodWeatherRunCast(host, text); ok && sayAs == host {
+		gopodOperatorShow(host, text, how)
+		gopodOperatorRead(host, text, how)
+		gopodWeatherRunPlay(a, b, text) // the golden weather run, any cast
+		return
+	}
 	gopodOperatorShow(host, text, how)
 	early := gopodGomadAnswerStart(host, sayAs, text)
 	gopodOperatorRead(host, text, how)

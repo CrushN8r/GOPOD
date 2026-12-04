@@ -226,6 +226,8 @@
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_docbs.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_docbs.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_docbs_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_docbs_test.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_playable.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_playable.go",
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_weather_run.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_weather_run.go",
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_weather_run_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_weather_run_test.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_line_queue.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_line_queue.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_line_queue_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_line_queue_test.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_keys_command.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_keys_command.go",

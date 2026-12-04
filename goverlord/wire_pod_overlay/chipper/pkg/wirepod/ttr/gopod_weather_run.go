@@ -1,0 +1,285 @@
+// goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_weather_run.go
+package wirepod_ttr
+
+import (
+	"io/fs"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/kercre123/wire-pod/chipper/pkg/logger"
+)
+
+// The golden weather run, any cast: the same run (behaviours/weather_run.md, "The run, as it
+// plays" - its steps, their order, their words), with Brobot A and Brobot B played by any persona,
+// one alone or two with a hand-over. The Brobots play it in their own answers (company rule); this
+// plays it for anyone else.
+
+const gopodWeatherRunCard = "weather_run.md"
+
+// gopodWeatherRunStep: one step of the run - who says it ("A", "B", or "" for the brain bubbles)
+// and the card's words.
+type gopodWeatherRunStep struct {
+	Who  string
+	Text string
+}
+
+var gopodWeatherRunStepRE = regexp.MustCompile(`^\d+\.\s+(.*)$`)
+
+// gopodWeatherRunSteps: the run's steps, read from the card each time (an edit there is the run).
+func gopodWeatherRunSteps() []gopodWeatherRunStep {
+	path := ""
+	_ = filepath.WalkDir(gopodTopicRoot(), func(p string, d fs.DirEntry, err error) error {
+		if err == nil && path == "" && !d.IsDir() && d.Name() == gopodWeatherRunCard {
+			path = p
+		}
+		return nil
+	})
+	data, err := os.ReadFile(path)
+	if err != nil {
+		logger.Println("GOPOD_CHECK the weather run's card (" + gopodWeatherRunCard + ") isn't there")
+		return nil
+	}
+	var out []gopodWeatherRunStep
+	in := false
+	for _, l := range strings.Split(string(data), "\n") {
+		t := strings.TrimSpace(l)
+		if strings.HasPrefix(t, "## ") {
+			if in {
+				break
+			}
+			in = strings.HasPrefix(strings.ToLower(t), "## the run, as it plays")
+			continue
+		}
+		m := gopodWeatherRunStepRE.FindStringSubmatch(t)
+		if !in || m == nil {
+			continue
+		}
+		who, text, ok := strings.Cut(m[1], ":")
+		switch strings.TrimSpace(who) {
+		case "Brobot A":
+			out = append(out, gopodWeatherRunStep{"A", strings.TrimSpace(text)})
+		case "Brobot B":
+			out = append(out, gopodWeatherRunStep{"B", strings.TrimSpace(text)})
+		default:
+			if ok {
+				out = append(out, gopodWeatherRunStep{"", strings.TrimSpace(text)})
+			}
+		}
+	}
+	return out
+}
+
+// gopodWeatherRunKind: what a step is, by its own words on the card (answer_shapes.marks for the
+// report, the confirm, the kit and the hand-over).
+func gopodWeatherRunKind(s gopodWeatherRunStep) string {
+	marks := gopodBrobotsSettings.AnswerShapes.Marks
+	has := func(key string) bool {
+		m := strings.TrimSpace(marks[key])
+		return m != "" && strings.Contains(s.Text, m)
+	}
+	switch {
+	case s.Who == "":
+		return "brain"
+	case strings.Contains(s.Text, "[model]"):
+		return "model"
+	case has("weather_report"):
+		return "report"
+	case has("weather_confirm"):
+		return "confirm"
+	case has("weather_kit"):
+		return "kit"
+	case has("handover"):
+		return "handover"
+	case strings.HasPrefix(s.Text, "Good ["):
+		return "greeting"
+	case strings.Contains(s.Text, "reminds me"):
+		return "reminder"
+	}
+	return "line"
+}
+
+// gopodWeatherRunCast: the cast a line asks for - A, the persona it's to, and B, another persona it
+// names ("" = A alone); ok when it's the weather run: "weather run" said, or "weather" with a second
+// persona named.
+func gopodWeatherRunCast(host, text string) (a, b string, ok bool) {
+	lower := strings.ToLower(text)
+	if !gopodHasWholeWords(lower, "weather") {
+		return "", "", false
+	}
+	for _, who := range gopodNamedInOrder(text) {
+		if who != host && gopodAnswerer(who) != host {
+			b = who
+			break
+		}
+	}
+	if b == "" && !strings.Contains(lower, "weather run") {
+		return "", "", false
+	}
+	return host, b, true
+}
+
+// gopodNamedInOrder: every persona a line names (host_personas keys), in the order they're said.
+func gopodNamedInOrder(text string) []string {
+	q := " " + strings.Join(gopodLookupTokens(text), " ") + " "
+	at := map[string]int{}
+	for who, hp := range gopodBrobotsSettings.HostPersonas {
+		for _, n := range []string{who, hp.Name, hp.Nickname, hp.CallName} {
+			w := strings.Join(gopodLookupTokens(n), " ")
+			if w == "" {
+				continue
+			}
+			if i := strings.Index(q, " "+w+" "); i >= 0 {
+				if old, seen := at[who]; !seen || i < old {
+					at[who] = i
+				}
+			}
+		}
+	}
+	var out []string
+	for who := range at {
+		out = append(out, who)
+	}
+	sort.Slice(out, func(i, j int) bool { return at[out[i]] < at[out[j]] })
+	return out
+}
+
+// gopodWeatherRunESN: the robot a persona speaks from ("" for a voice-only persona) - his units and
+// clock are the weather line's.
+func gopodWeatherRunESN(who string) string {
+	body := who
+	if b := strings.TrimSpace(gopodBrobotsSettings.HostPersonas[who].Body); b != "" {
+		body = b
+	}
+	if gopodIsBrobotBody(body) {
+		return gopodBrobotESN(body)
+	}
+	return ""
+}
+
+// gopodWeatherRunSay: who says these lines, one turn - a persona on a Brobot by the robot (his
+// persona called), anyone else in his own voice. A variable, so a test can listen.
+var gopodWeatherRunSay = func(who string, lines []string) {
+	if esn := gopodWeatherRunESN(who); esn != "" {
+		body := gopodBrobotName(esn)
+		if who != body {
+			gopodPersonaCalled.Store(esn, true)
+			defer gopodPersonaCalled.Delete(esn)
+		}
+		gopodRecordSay(body, strings.Join(lines, "\n"))
+		return
+	}
+	gopodSayLinesInBubble(who, lines, true)
+}
+
+// gopodWeatherRunBrain: the brain bubbles - the weather take's manager hands it to its intern, the
+// intern's ready line (managers.takes, kind weather). A variable, so a test can listen.
+var gopodWeatherRunBrain = func(to string) {
+	for _, t := range gopodBrobotsSettings.Managers.Takes {
+		if t.Kind == "weather" && t.Host != "" {
+			gopodHandoff(t.Via, t.Host, to)
+			gopodWeatherInternReady(t.Host, to)
+			return
+		}
+	}
+}
+
+// gopodWeatherRunFill: a step's card words for who, his partner named - "Brobot A"/"Brobot B" are
+// the cast's names, [title] and [nickname] his own pick for the one he speaks to.
+func gopodWeatherRunFill(text, who, a, b string) string {
+	text = strings.NewReplacer("Brobot A", gopodCallName(a), "Brobot B", gopodCallName(b)).Replace(text)
+	text = strings.NewReplacer("[title]", "{title}", "[nickname]", "{nickname}").Replace(text)
+	if strings.Contains(text, "{") {
+		text = gopodNicknameFill(who, text)
+	}
+	return strings.TrimSpace(gopodWeatherRunSlotRE.ReplaceAllString(text, ""))
+}
+
+var gopodWeatherRunSlotRE = regexp.MustCompile(`\s*\[[^\]]*\]`)
+
+// gopodWeatherRunPlay plays the golden weather run with a (and b, or alone): each step in the
+// card's order, each line the code says from its own setting, the [model] lines from the model in
+// the speaker's persona. Alone: A's steps without the hand-over, then B's reminder in A's voice.
+func gopodWeatherRunPlay(a, b, question string) {
+	seq := gopodStopSeq.Load()
+	place := gopodWeatherPlace(question)
+	logger.Println("GOPOD_WEATHER_RUN " + a + " / " + b + ": " + question)
+	who := func(s gopodWeatherRunStep) string {
+		if s.Who == "B" {
+			return b
+		}
+		return a
+	}
+	var turn []string
+	speaker, report, take := "", "", ""
+	flush := func() {
+		if speaker != "" && len(turn) > 0 {
+			gopodWeatherRunSay(speaker, turn)
+		}
+		turn = nil
+	}
+	for _, s := range gopodWeatherRunSteps() {
+		if gopodStopSeq.Load() != seq {
+			logger.Println("GOPOD_WEATHER_RUN stopped")
+			return
+		}
+		kind := gopodWeatherRunKind(s)
+		if b == "" && (kind == "handover" || (s.Who == "B" && kind != "reminder")) {
+			continue
+		}
+		if kind == "brain" {
+			flush() // where the card puts it
+			gopodWeatherRunBrain(a)
+			continue
+		}
+		w := who(s)
+		esn := gopodWeatherRunESN(w)
+		line := ""
+		switch kind {
+		case "greeting":
+			line = gopodGreetingOpen(esn, question, time.Now())
+		case "report", "confirm":
+			k := kind
+			if k == "confirm" && b == "" {
+				k = "report"
+			}
+			if line = gopodWeatherReportLine(esn, place, k); line == "" {
+				line, _ = gopodWeatherSayAt(esn, place)
+			}
+			if kind == "report" {
+				report = line
+			}
+		case "model":
+			key := "weather_take"
+			context := report
+			if s.Who == "B" {
+				key, context = "weather_take_next", report+"\n"+gopodCallName(a)+": "+take
+			}
+			prompt := strings.TrimSpace(gopodPersonaPrompt(w) + "\n\n" + context + "\n\n" + gopodBrobotsSettings.ChainPrompts[key])
+			line = strings.TrimSpace(gopodDropSpeakerLabels(gopodOllamaAsk(prompt, 80, 0.9)))
+			if s.Who == "A" {
+				take = line
+			}
+		case "kit":
+			line = strings.TrimSpace(gopodBrobotsSettings.LiveWeather.FollowUpKitLine)
+		case "reminder":
+			line = gopodReminderLine(question)
+		default:
+			line = gopodWeatherRunFill(s.Text, w, a, b)
+		}
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		if w != speaker {
+			flush()
+			speaker = w
+		}
+		turn = append(turn, line)
+	}
+	flush()
+}
+
+// ## EOF

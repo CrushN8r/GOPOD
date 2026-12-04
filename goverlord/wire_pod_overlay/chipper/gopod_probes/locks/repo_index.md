@@ -1004,7 +1004,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 - The weather run (GOLDEN, locked)
-- The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says
+- The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: A's steps without the hand-over, then the reminder). The steps' order here is the order played
 - Step 11: PLAYHEAD hands it to Cache PYC (managers)
 - Step 11: Thanks to the intern (bubble_notices.value_points)
 - Steps 2 and 7: A reports, B confirms - each in his own units (weather_lines)

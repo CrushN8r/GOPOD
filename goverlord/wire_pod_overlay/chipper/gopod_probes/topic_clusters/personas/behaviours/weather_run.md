@@ -5,7 +5,7 @@
 - **locked:** golden - changed only on the owner's go.
 ---
 
-## The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says
+## The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: A's steps without the hand-over, then the reminder). The steps' order here is the order played
 1. Brobot A: Good [evening]!
 2. Brobot A: Brobot Weather Report for [place], [date]. Temperature is [temp] and [sky] as of [time].
 3. Brobot A: [model] his take on the weather.
