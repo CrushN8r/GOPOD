@@ -83,6 +83,21 @@ Making a song. Reveal these, in order, in your own words:
 - A song that needs no voices or no language model: `"voices_required": false` /
   `"llm_required": false` in its `knobs.json`.
 
+## Golden sequences - written once, called often
+A golden sequence is a run or a song: written once, played the same way every time, and called
+from inside other runs.
+
+| Golden sequence | Lives in | Called by |
+|---|---|---|
+| Wake both | the `wake_both` note (`run_wake_both`, the song runner) | every Brobot song's first step; the comm check (Wire-Pod) |
+| Brobots ready | the `brobots_ready_together` note; and its own song, `06_brobots_ready` | the bingo test, the nap, `06_brobots_ready` |
+| Exit | the `exit` note | every Brobot song's last step |
+| LLM warming, the opener | its own song, `00_llm_warming` (from `_new_song/_llm_warm/`) | Wire-Pod at every start (`llm.opener_song_id`) |
+| LLM warming, the reporter banter | its own mini-sequence, the song's `_llm_song/` folder | the opener, between "Voices ready" and "LLM ready" |
+| Weather run | the card `behaviours/weather_run.md` (its steps, in order, are the run) | the Brobots' weather answers; any persona or two: "CHALK and PLAYHEAD, what's the weather?", "CHALK, weather run" |
+
+A change to a golden sequence changes every run that calls it.
+
 ## Timing that works
 1. Every line, sound and thinking step plays to its end; every gap between parts is cut
    (`buffer_after` 0, `tempo_factor` 0).

@@ -199,6 +199,7 @@
 - Editing a song
 - Making a new song
 - An LLM warm song
+- Golden sequences - written once, called often
 - Timing that works
 - The check
 
