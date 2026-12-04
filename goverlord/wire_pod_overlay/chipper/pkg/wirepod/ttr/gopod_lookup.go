@@ -339,7 +339,16 @@ func gopodLookup(question string) []gopodLookupCard {
 			}
 		}
 	}
-	sort.SliceStable(hits, func(i, j int) bool { return hits[i].score > hits[j].score })
+	// a tie goes to the card over its folder's pamphlet (a head card): the pamphlet is the hub
+	pamphlet := func(p string) bool {
+		return gopodIsHeadCard(filepath.Base(p)) && filepath.Dir(p) != gopodRepoRoot()
+	}
+	sort.SliceStable(hits, func(i, j int) bool {
+		if hits[i].score != hits[j].score {
+			return hits[i].score > hits[j].score
+		}
+		return !pamphlet(hits[i].card.Path) && pamphlet(hits[j].card.Path)
+	})
 	most := gopodBrobotsSettings.BrainChain.LookupMax
 	var out []gopodLookupCard
 	for _, h := range hits {

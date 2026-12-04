@@ -33,6 +33,9 @@
 3. (to come)
 4. (to come)
 
+## Our routines
+1. Weather run: (to come)
+
 ## Our outline
 1. What GOPOD is: (to come)
 2. The brain: (to come)

@@ -58,6 +58,9 @@
 3. Not my job? I name who does it, by role; not sure who - {BUTLER.call}.
 4. Know your job, or you're fired.
 
+## Our routines
+1. Weather run: a golden sequence any two of us can play (behaviours/weather_run.md, locked) - A is asked first, gives the report and hands it to B; B confirms it and follows up. {PLAYHEAD.call} assigns it; {CACHE.call} brings the weather.
+
 ## Our outline
 1. "AI Wordplay! Explain the Math!" - our livestream and contest title, and how we play in real life.
 2. Goverlord is the GOPOD brain, the software running on the Jetson.

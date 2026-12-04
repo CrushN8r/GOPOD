@@ -296,6 +296,9 @@
 - 20.8 The live game gear
 - 20.9 Memory: short and long term, self and chat
 
+## alias_play_studio/README.md
+- Alias play studio
+
 ## alias_play_studio/air-hockey/README.md
 - Air hockey and the stage
 - Tour
@@ -363,6 +366,15 @@
 - models/
 - Edge TPU: turn it on
 
+## goverlord/runtime/room_mic/README.md
+- Room mic
+
+## goverlord/runtime/room_mic/config/README.md
+- Room mic config
+
+## goverlord/runtime/room_mic/say_replacements/README.md
+- Say replacements
+
 ## goverlord/runtime/songs/00_llm_warming/story.md
 - LLM Warming
 - SECTION: WARM UP
@@ -419,8 +431,17 @@
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
 - Brobots Bingo game (work in progress)
 
+## goverlord/runtime/songs/01b_brobots_bingo_game/bin/README.md
+- Bingo game binary
+
 ## goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/README.md
 - Bingo reactor
+
+## goverlord/runtime/songs/01b_brobots_bingo_game/cmd/README.md
+- Bingo game entry
+
+## goverlord/runtime/songs/01b_brobots_bingo_game/pkg/intents/README.md
+- Bingo game intents
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/story.md
 - Chocolate Bingo — All Ages (Brobots Bingo Game, the live game itself, not a performance song)
@@ -474,6 +495,9 @@
 - SECTION: Clubs and comedy rooms
 - STEP q13_01_reporter_1
 - STEP q13_02_brobot_2
+
+## goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
+- Fart sounds
 
 ## goverlord/runtime/songs/03_fart_joke/story.md
 - Fart Joke
@@ -543,6 +567,12 @@
 - Not the chosen track — exploration only
 - Audio file itself
 
+## goverlord/runtime/songs/101_brobots_nap/baby_brobots/README.md
+- Baby Brobots timing
+
+## goverlord/runtime/songs/101_brobots_nap/images/README.md
+- Nap pictures
+
 ## goverlord/runtime/songs/101_brobots_nap/story.md
 - Brobots Nap — "Do Baby Robots Dream?"
 - SECTION: OPEN
@@ -592,11 +622,38 @@
 ## goverlord/runtime/songs/tools/README.md
 - song tools
 
+## goverlord/runtime/voices/README.md
+- Voices
+
+## goverlord/wire_pod_overlay/README.md
+- Wire-Pod overlay
+
+## goverlord/wire_pod_overlay/chipper/README.md
+- Chipper
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/README.md
 - gopod_probes
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/admin_run/README.md
+- Admin run
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/foundation_packs/README.md
+- Foundation packs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/probers_list/README.md
+- Probers list
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/README.md
+- Section packets
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
 - Template 1: speech data
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
+- Probe tools
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
+- GOPOD direct
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - Personas
@@ -604,6 +661,9 @@
 - A persona card
 - Four personas, two robots
 - The schemas
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
+- Behaviours
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
 - Addressing
@@ -750,6 +810,9 @@
 - 31. Transfer function of humor (docbs.chains.36)
 - 32. Lyapunov instability of claim (docbs.chains.37)
 - 33. Fourier of the rant (docbs.chains.38)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
+- DocBS library
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
 - PipTA - Pip's brain wiring
@@ -953,6 +1016,9 @@
 - A's answer, steps 2-4, and B's, steps 7-10, in order (answer_shapes.shapes)
 - How each step is known in an answer (answer_shapes.marks)
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/README.md
+- Admin
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/goverlord-brain.md
 - GOVERLORD
 - Self
@@ -1006,6 +1072,9 @@
 - The name
 - Lingo
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/README.md
+- Display
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/chalk-bored.md
 - CHALK BORED
 - Self
@@ -1018,6 +1087,9 @@
 - Lingo
 - My settings (managers.personas.CHALK)
 - My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/README.md
+- Interns
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/cache-pyc.md
 - Cache PYC
@@ -1045,6 +1117,9 @@
 - My settings (managers.personas.GIT REPO)
 - My intro guide
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/README.md
+- Session
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/playhead-zuminto.md
 - PLAYHEAD ZUMINTU
 - Self
@@ -1058,6 +1133,9 @@
 - My settings (managers.personas.PLAYHEAD)
 - My intro guide
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/README.md
+- Social media
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/cameo-looks.md
 - CAMEO LOOKS
 - Self
@@ -1070,6 +1148,9 @@
 - Lingo
 - My settings (managers.personas.CAMEO)
 - My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/README.md
+- System
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/elle-elle-ehm-gemma.md
 - ELLE-ELLE EHM GEMMA
@@ -1086,6 +1167,9 @@
 - My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
 - My eyes' camera, the first one found (gemma_eyes.device)
 - My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/README.md
+- Security
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnfh.md
 - Intel 404 PNFH
@@ -1112,6 +1196,9 @@
 - Lingo
 - My settings (managers.personas.INTEL 404 PNFT)
 - My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/README.md
+- Gominions
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/barfallonyou-spewer.md
 - DOCTRINE BARFALLONYOU SPEWER
@@ -1300,6 +1387,12 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
 - Legacy and wrap-up
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
+- Go for it
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
+- Groups
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md
 - Doc and Pip
 - Our group
@@ -1324,6 +1417,9 @@
 - The Security Guards
 - Our group
 - Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/README.md
+- System cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/chat-page-words.md
 - The chat page's words
@@ -1490,6 +1586,9 @@
 - Run check (system_text)
 - System alias (system_text)
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/README.md
+- The company
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/booking.md
 - Booking the Brobots
 - Booking
@@ -1511,6 +1610,7 @@
 - Our employees - GOPOD System
 - Our company
 - House rules
+- Our routines
 - Our outline
 - The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro (company_intro.lines)
 
@@ -1518,11 +1618,110 @@
 - Photos - who sees what
 - Photos
 
+## goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
+- Logger
+
+## goverlord/wire_pod_overlay/chipper/pkg/vars/README.md
+- Vars
+
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/config-ws/README.md
+- Config web server
+
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/sdkapp/README.md
+- SDK app
+
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md
+- GOPOD engine
+
+## goverlord/wire_pod_overlay/chipper/sounds/README.md
+- Sounds
+
+## goverlord/wire_pod_overlay/chipper/webroot/README.md
+- Webroot
+
+## goverlord/wire_pod_overlay/chipper/webroot/app/README.md
+- App
+
+## goverlord/wire_pod_overlay/chipper/webroot/assets/README.md
+- Assets
+
 ## goverlord/wire_pod_overlay/chipper/webroot/assets/flags/ATTRIBUTION.md
 - Flags
 
+## goverlord/wire_pod_overlay/chipper/webroot/assets/flags/README.md
+- Flags
+
+## goverlord/wire_pod_overlay/chipper/webroot/css/README.md
+- Styles
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md
+- Settings
+
+## goverlord/wire_pod_overlay/chipper/webroot/js/README.md
+- Scripts
+
+## goverlord/wire_pod_overlay/chipper/webroot/lib/katex/README.md
+- KaTeX
+
+## goverlord/wire_pod_overlay/chipper/webroot/lib/katex/fonts/README.md
+- KaTeX fonts
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/README.md
+- Pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/app/README.md
+- App pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/baby_brobots/README.md
+- Baby Brobots pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/bbq/README.md
+- BBQ pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/README.md
+- Birthday pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/chocolate_bingo/README.md
+- Chocolate Bingo pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/doc_pip_math/README.md
+- Doc and Pip maths pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/README.md
+- Gear pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/legacy/README.md
+- Legacy pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/promo/README.md
+- Promo pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/qr/README.md
+- QR pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/qr/README.md
+- QR codes
+
+## goverlord/wire_pod_overlay/chipper/webroot/sdkapp/README.md
+- SDK app pages
+
 ## goverlord/wire_pod_overlay/chipper/webroot/weather/README.md
 - Vector weather kit
+
+## goverlord/wire_pod_overlay/chipper/webroot/weather/digits/README.md
+- Weather digits
+
+## goverlord/wire_pod_overlay/chipper/webroot/weather/faces/README.md
+- Weather faces
+
+## goverlord/wire_pod_overlay/chipper/webroot/weather/sounds/README.md
+- Weather sounds
+
+## goverlord/wire_pod_overlay/searxng/README.md
+- SearXNG
+
+## goverlord/word_lists/README.md
+- Word lists
 
 ## system_scrolls/scripture-00-in-the-beginning/README.md
 - Scripture 0, In the beginning

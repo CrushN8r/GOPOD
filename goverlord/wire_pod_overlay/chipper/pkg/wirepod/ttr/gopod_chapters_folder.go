@@ -3,12 +3,15 @@ package wirepod_ttr
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
 // The interview's topics live in a chapters folder:
@@ -460,6 +463,28 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 	s.ValuePoints.Notes = notes
 	s.ValuePoints.Reminders = reminders
 	s.ReplyTighten.TopicSentences = sentences
+}
+
+// gopodChaptersReload: a new session reads the topic folders again - a topic folder added or
+// deleted since Wire-Pod started is in (or out of) the reminders, the asks and the topic lines. The
+// settings as they now are; on a bad read the session keeps what it had.
+func gopodChaptersReload() {
+	defer func() {
+		if r := recover(); r != nil {
+			logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reload skipped: %v", r))
+		}
+	}()
+	fresh := loadGOPODBrobotsSettings()
+	s := &gopodBrobotsSettings
+	s.InterviewChapters = fresh.InterviewChapters
+	s.GameQuestions = fresh.GameQuestions
+	s.ScriptedSnippets = fresh.ScriptedSnippets
+	s.TopicPictures = fresh.TopicPictures
+	s.ValuePoints.SayLines = fresh.ValuePoints.SayLines
+	s.ValuePoints.Notes = fresh.ValuePoints.Notes
+	s.ValuePoints.Reminders = fresh.ValuePoints.Reminders
+	s.ReplyTighten.TopicSentences = fresh.ReplyTighten.TopicSentences
+	logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reloaded: %d chapters", len(s.InterviewChapters.Chapters)))
 }
 
 // gopodDocNameWords: a root doc's game card is also found by its file name ("wired-pod.md") - the

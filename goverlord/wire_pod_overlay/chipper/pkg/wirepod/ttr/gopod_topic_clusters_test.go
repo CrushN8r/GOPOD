@@ -3,6 +3,8 @@ package wirepod_ttr
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -241,6 +243,47 @@ func TestWordsLeftOnlyComeDown(t *testing.T) {
 	left, allowed := gopodWordsLeft()
 	if len(left) > allowed {
 		t.Errorf("%d texts in the settings files, %d allowed - put the new ones in a topic-cluster: %q", len(left), allowed, left)
+	}
+}
+
+// LOCKED: KEYS can be asked about anything in the system tour - each scripture's own ask finds its
+// own card in system_scrolls/ (the look-up's pool is the whole tracked repo).
+func TestKeysFindsTheTour(t *testing.T) {
+	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodTorahDir, "scripture-*", "README.md"))
+	if len(dirs) == 0 {
+		t.Fatal("no scriptures")
+	}
+	keys := gopodBrobotsSettings.SystemBubble.VoicePersona
+	for _, p := range dirs {
+		ask := ""
+		data, _ := os.ReadFile(p)
+		for _, l := range strings.Split(string(data), "\n") {
+			if k, v, ok := gopodTopicHeadKV(l); ok && k == "ask" {
+				ask = v
+				break
+			}
+		}
+		if ask == "" {
+			continue
+		}
+		_, src := gopodLookupFact(keys, ask)
+		want := filepath.Base(filepath.Dir(p)) + "/README.md"
+		if len(src) == 0 || src[0] != want {
+			t.Errorf("KEYS, %q: cards %v, want %s first", ask, src, want)
+		}
+	}
+}
+
+// LOCKED: a new session reads the topic folders again (gopodChaptersReload in gopodGameReset) - the
+// reminders' chapters are the folders as they are, not as they were at Wire-Pod's start.
+func TestSessionReadsTopicFolders(t *testing.T) {
+	saved := gopodBrobotsSettings.InterviewChapters.Chapters
+	defer func() { gopodBrobotsSettings.InterviewChapters.Chapters = saved }()
+	gopodBrobotsSettings.InterviewChapters.Chapters = nil
+	gopodGameReset("test")
+	chapters, _, _ := gopodReadChaptersFolder()
+	if got := len(gopodBrobotsSettings.InterviewChapters.Chapters); got != len(chapters) || got == 0 {
+		t.Errorf("after a session reset: %d chapters, the folders have %d", got, len(chapters))
 	}
 }
 

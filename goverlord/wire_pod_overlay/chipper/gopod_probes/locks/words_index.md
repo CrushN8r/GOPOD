@@ -71,6 +71,9 @@
 ## alias_play_studio/09_GEARS.md
 - words: gears, gears the run chain, gears gopod s run chain, parts, chainrings opener run closer, cassette choices inside a stage, derailleurs shifting live, chain the master chat queue, teeth values not code, start during a run, live game gear, the gears, run chain, derailleurs, geared bicycle
 
+## alias_play_studio/README.md
+- words: alias play studio
+
 ## alias_play_studio/air-hockey/README.md
 - words: air hockey, air hockey and the stage
 
@@ -116,6 +119,15 @@
 ## goverlord/runtime/models/README.md
 - words: models, edge tpu turn it on
 
+## goverlord/runtime/room_mic/README.md
+- words: room mic
+
+## goverlord/runtime/room_mic/config/README.md
+- words: config, room mic config
+
+## goverlord/runtime/room_mic/say_replacements/README.md
+- words: say replacements
+
 ## goverlord/runtime/songs/00_llm_warming/story.md
 - words: llm warming, section warm up, step goverlord warm 0101, step goverlord warm 0102, step goverlord warm wait 0103, step llm song 0104, section ready, step goverlord warm ready 0105, step goverlord sting 0106
 
@@ -125,14 +137,26 @@
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
 - words: 01b brobots bingo game, brobots bingo game
 
+## goverlord/runtime/songs/01b_brobots_bingo_game/bin/README.md
+- words: bin, bingo game binary
+
 ## goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/README.md
 - words: bingo reactor
+
+## goverlord/runtime/songs/01b_brobots_bingo_game/cmd/README.md
+- words: cmd, bingo game entry
+
+## goverlord/runtime/songs/01b_brobots_bingo_game/pkg/intents/README.md
+- words: intents, bingo game intents
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/story.md
 - words: 01b brobots bingo game, chocolate bingo all ages, two bingo songs compared, golden rule confirmed live, making the ball call editable, it runs, knobs json zknobs json, notation
 
 ## goverlord/runtime/songs/02_brobots_interview/story.md
 - words: brobots interview, section the contest 1, step q01 01 reporter 1, step q01 02 brobot 2, section the contest 2, step q02 01 reporter 2, step q02 02 brobot 1, section what gopod is, step q03 01 reporter 1, step q03 02 brobot 2, section our local brain, step q04 01 reporter 2, step q04 02 brobot 1, section the rig, step q05 01 reporter 1, step q05 02 brobot 2, section the websites, step q06 01 reporter 2, step q06 02 brobot 1, section niche pillars, step q07 01 reporter 1, step q07 02 brobot 1, section how we teach, step q08 01 reporter 2, step q08 02 brobot 2, section bingo nights, step q09 01 reporter 1, step q09 02 brobot 1, step q10 01 reporter 2, step q10 02 brobot 1, step q11 01 reporter 1, step q11 02 brobot 2, step q12 01 reporter 2, step q12 02 brobot 1, section clubs and comedy rooms, step q13 01 reporter 1, step q13 02 brobot 2
+
+## goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
+- words: fart sfx, fart sounds
 
 ## goverlord/runtime/songs/03_fart_joke/story.md
 - words: fart joke, section elevator, step host thinking 0202, step host say 0202, step brat say 0204, step brat fart2 0204, step host beat frustrated 0205, step host say 0205, step brat say 0206, step brat fart1 0206, step host beat angry 0207, step host say 0207, step brat say 0208, step brat fart3 0208, step host danger 0209, step host beat angry 0209, step host say 0209
@@ -149,6 +173,12 @@
 ## goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 - words: soundtrack attribution, get the audio, chosen track, license attribution text, pixabay content license summary, audio file itself
 
+## goverlord/runtime/songs/101_brobots_nap/baby_brobots/README.md
+- words: baby brobots, baby brobots timing
+
+## goverlord/runtime/songs/101_brobots_nap/images/README.md
+- words: images, nap pictures
+
 ## goverlord/runtime/songs/101_brobots_nap/story.md
 - words: brobots nap, section open, step reporter gap 0101, step brobots wake 0102, step goverlord system 0103, step brobots gap 0104, step brobots sleep 0105, step brobots gap 0106, section sleepy robots, step narrator line 0201, step narrator line 0202, step narrator line 0203, step narrator line 0204, step narrator line 0205, step narrator line 0206, section snuggle, step narrator line 0301, step narrator line 0302, step narrator line 0303, section dreams, step narrator line 0401, step narrator line 0402, step narrator line 0403, step narrator line 0404, step narrator line 0405, step narrator line 0406, step narrator line 0407, step narrator line 0408, step narrator line 0409, section guardian, step narrator line 0501, step narrator line 0502, step narrator line 0503, step narrator line 0504, step narrator line 0505, step brobots soft wake 0506, step narrator line 0507, section together, step narrator line 0601, step narrator line 0602
 
@@ -158,14 +188,44 @@
 ## goverlord/runtime/songs/tools/README.md
 - words: tools, song tools
 
+## goverlord/runtime/voices/README.md
+- words: voices
+
+## goverlord/wire_pod_overlay/README.md
+- words: wire pod overlay
+
+## goverlord/wire_pod_overlay/chipper/README.md
+- words: chipper
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/README.md
 - words: gopod probes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/admin_run/README.md
+- words: admin run
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/foundation_packs/README.md
+- words: foundation packs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/probers_list/README.md
+- words: probers list
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/README.md
+- words: section packets
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
 - words: template 1 speech data
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
+- words: tools, probe tools
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
+- words: gopoddirect, gopod direct
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - words: personas, persona card, four personas two robots, schemas
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
+- words: behaviours
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
 - words: addressing
@@ -199,6 +259,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/chains.md
 - words: chains, docbs chains
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
+- words: library, docbs library
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
 - words: pipta, pipta pip s brain wiring
@@ -278,6 +341,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 - words: weather run
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/README.md
+- words: admin
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/goverlord-brain.md
 - words: goverlord brain, goverlord
 
@@ -287,8 +353,14 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/master-crushn8r.md
 - words: master crushn8r
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/README.md
+- words: display
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/chalk-bored.md
 - words: chalk bored
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/README.md
+- words: interns
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/cache-pyc.md
 - words: cache pyc
@@ -296,20 +368,35 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/git-repo.md
 - words: git repo
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/README.md
+- words: session, gig, gigs, sessions, booking, bookings, assignment
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/playhead-zuminto.md
 - words: playhead zuminto, playhead zumintu
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/README.md
+- words: social media
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/cameo-looks.md
 - words: cameo looks
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/README.md
+- words: system
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/elle-elle-ehm-gemma.md
 - words: elle elle ehm gemma, where my settings live
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/README.md
+- words: security
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnfh.md
 - words: intel 404 pnfh
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnft.md
 - words: intel 404 pnft
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/README.md
+- words: gominions
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/barfallonyou-spewer.md
 - words: barfallonyou spewer, doctrine barfallonyou spewer, role, my way through an answer, signature, docbs
@@ -440,6 +527,12 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
 - words: legacy and wrap up
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
+- words: go for it
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
+- words: groups
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md
 - words: group doc and pip, doc and pip
 
@@ -454,6 +547,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-security-guards.md
 - words: group security guards, security guards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/README.md
+- words: system, system cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/chat-page-words.md
 - words: chat page words, chat page s words
@@ -485,6 +581,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-texts.md
 - words: system texts, gopod system texts
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/README.md
+- words: company
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/booking.md
 - words: booking, booking the brobots, gig, gigs, session, sessions, bookings, assignment
 
@@ -492,16 +591,115 @@
 - words: crushn8r crewd news station, crushn8r crew d news station, about, crew here, history
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/math-aftermath-news-channel.md
-- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, outline
+- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, routines, outline
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/photos.md
 - words: photos, photos who sees what
 
+## goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
+- words: logger
+
+## goverlord/wire_pod_overlay/chipper/pkg/vars/README.md
+- words: vars
+
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/config-ws/README.md
+- words: config ws, config web server
+
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/sdkapp/README.md
+- words: sdkapp, sdk app
+
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md
+- words: ttr, gopod engine
+
+## goverlord/wire_pod_overlay/chipper/sounds/README.md
+- words: sounds
+
+## goverlord/wire_pod_overlay/chipper/webroot/README.md
+- words: webroot
+
+## goverlord/wire_pod_overlay/chipper/webroot/app/README.md
+- words: app
+
+## goverlord/wire_pod_overlay/chipper/webroot/assets/README.md
+- words: assets
+
 ## goverlord/wire_pod_overlay/chipper/webroot/assets/flags/ATTRIBUTION.md
 - words: attribution, flags
 
+## goverlord/wire_pod_overlay/chipper/webroot/assets/flags/README.md
+- words: flags
+
+## goverlord/wire_pod_overlay/chipper/webroot/css/README.md
+- words: css, styles
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md
+- words: gopod settings, settings
+
+## goverlord/wire_pod_overlay/chipper/webroot/js/README.md
+- words: js, scripts
+
+## goverlord/wire_pod_overlay/chipper/webroot/lib/katex/README.md
+- words: katex
+
+## goverlord/wire_pod_overlay/chipper/webroot/lib/katex/fonts/README.md
+- words: fonts, katex fonts
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/README.md
+- words: pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/app/README.md
+- words: app, app pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/baby_brobots/README.md
+- words: baby brobots, baby brobots pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/bbq/README.md
+- words: bbq, bbq pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/README.md
+- words: birthday, birthday pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/chocolate_bingo/README.md
+- words: chocolate bingo, chocolate bingo pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/doc_pip_math/README.md
+- words: doc pip math, doc and pip maths pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/README.md
+- words: gear, gear pictures, rig, equipment, junk
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/legacy/README.md
+- words: legacy, legacy pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/promo/README.md
+- words: promo, promo pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/pictures/qr/README.md
+- words: qr, qr pictures
+
+## goverlord/wire_pod_overlay/chipper/webroot/qr/README.md
+- words: qr, qr codes
+
+## goverlord/wire_pod_overlay/chipper/webroot/sdkapp/README.md
+- words: sdkapp, sdk app pages
+
 ## goverlord/wire_pod_overlay/chipper/webroot/weather/README.md
 - words: weather, vector weather kit
+
+## goverlord/wire_pod_overlay/chipper/webroot/weather/digits/README.md
+- words: digits, weather digits
+
+## goverlord/wire_pod_overlay/chipper/webroot/weather/faces/README.md
+- words: faces, weather faces
+
+## goverlord/wire_pod_overlay/chipper/webroot/weather/sounds/README.md
+- words: sounds, weather sounds
+
+## goverlord/wire_pod_overlay/searxng/README.md
+- words: searxng
+
+## goverlord/word_lists/README.md
+- words: word lists
 
 ## system_scrolls/scripture-00-in-the-beginning/README.md
 - words: scripture 00 in the beginning, scripture 0 in the beginning

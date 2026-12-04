@@ -129,6 +129,7 @@ func gopodGameReset(why string) {
 	gopodGame.won, gopodGame.masterWon = false, false
 	gopodGame.Unlock()
 	gopodStaffReferKept.Store(false)
+	gopodChaptersReload()
 	logger.Println("GOPOD_GAME reset (" + why + "): the next session starts at 0")
 }
 
