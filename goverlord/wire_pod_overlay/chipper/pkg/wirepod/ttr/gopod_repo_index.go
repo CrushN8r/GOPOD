@@ -109,7 +109,7 @@ func gopodWordsIndexText() string {
 			}
 		}
 		name := strings.TrimSuffix(filepath.Base(rel), ".md")
-		if strings.EqualFold(name, "README") || strings.EqualFold(name, "story") || strings.EqualFold(name, "chapter") {
+		if gopodIsHeadCard(filepath.Base(rel)) {
 			name = filepath.Base(filepath.Dir(rel))
 		}
 		add(gopodHeadingPhrase(strings.NewReplacer("_", " ", "-", " ").Replace(name)))

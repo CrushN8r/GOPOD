@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 )
 
@@ -319,8 +320,13 @@ func gopodLingoWords() map[string]string {
 // gopodBrobotPronunciations).
 func gopodProfileLingo() map[string]string {
 	out := map[string]string{}
-	for _, c := range gopodBrobotsSettings.HereNow.Cast {
-		for _, point := range gopodPersonaProfileSections(c.Who)["Lingo"] {
+	var who []string // every persona's own profile - DOC and PIP too, not only whoever answers now
+	for w := range gopodBrobotsSettings.HostPersonas {
+		who = append(who, w)
+	}
+	sort.Strings(who)
+	for _, w := range who {
+		for _, point := range gopodPersonaProfileSections(w)["Lingo"] {
 			if word, said, ok := strings.Cut(point, " = "); ok && strings.TrimSpace(word) != "" {
 				out[strings.TrimSpace(word)] = strings.TrimSuffix(strings.TrimSpace(said), ".")
 			}

@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -246,6 +247,36 @@ func gopodTopicDocCards(doc string) []gopodTopicDocCard {
 	return out
 }
 
+// gopodTopicDocsFound: the repo's docs that carry a folded game card - every .md with the gopod
+// topic mark, found, not listed (the look-up's private rule: no z* or .local.md file, no dot folder).
+func gopodTopicDocsFound() []string {
+	root := gopodRepoRoot()
+	var docs []string
+	_ = filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		name := d.Name()
+		if d.IsDir() {
+			if p != root && strings.HasPrefix(name, ".") {
+				return fs.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(name, ".md") || strings.HasPrefix(name, "z") || strings.HasSuffix(name, ".local.md") {
+			return nil
+		}
+		if data, err := os.ReadFile(p); err == nil && strings.Contains(string(data), gopodTopicDocMark) {
+			if rel, err := filepath.Rel(root, p); err == nil {
+				docs = append(docs, rel)
+			}
+		}
+		return nil
+	})
+	sort.Strings(docs)
+	return docs
+}
+
 func gopodTopicDocCardsAll() []gopodTopicDocCard {
 	var out []gopodTopicDocCard
 	docs, _ := gopodTopicRootDocsSetting.Load().([]string)
@@ -358,7 +389,7 @@ func gopodReadTopicFacts(path string) ([]byte, error) {
 // lines (ahead of the settings' own lines).
 func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 	gopodSameWords = s.BrainChain.SameWords
-	gopodTopicRootDocsSetting.Store(s.TopicClusters.RootDocs) // the game cards, while the settings load
+	gopodTopicRootDocsSetting.Store(gopodTopicDocsFound()) // the game cards, while the settings load
 	chapters, always, summary := gopodReadChaptersFolder()
 	if len(chapters) == 0 && len(always) == 0 {
 		return

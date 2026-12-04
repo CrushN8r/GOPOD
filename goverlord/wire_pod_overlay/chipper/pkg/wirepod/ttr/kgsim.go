@@ -284,6 +284,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 	if _, following := gopodFollowingUp.Load(esn); !following {
 		gopodExchangeWait(esn, transcribedText)
 	}
+	defer gopodCallPersonaIn(esn, transcribedText)()
 	photoKind := ""
 	var mathSteps []string
 	mathOn, mathLead, mathFollowStarted := false, false, false

@@ -43,6 +43,14 @@ func gopodIsHeadCard(name string) bool {
 	return false
 }
 
+// gopodHeadCardName: a folder's pamphlet - the first of topic_clusters.head_cards (README.md).
+func gopodHeadCardName() string {
+	if len(gopodHeadCards) == 0 {
+		return ""
+	}
+	return strings.TrimSpace(gopodHeadCards[0])
+}
+
 // gopodPlayableHeadLine: a head line is marked and keyed - "- **key:** value", "**key:** value",
 // "- key: value"; a bold opener ("**Two robots.** ...") is prose.
 var gopodPlayableHeadLine = regexp.MustCompile(`^([-*] +)?(\*\*[^*]+:\*\*|\*\*[^*]+\*\*:|[^*#:\s][^*#:]*:)`)

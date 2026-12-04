@@ -91,7 +91,7 @@ func gopodSystemCheckProblems() ([]string, int) {
 	}
 	checked++
 	if gopodReadmeCastBehind() {
-		problems = append(problems, "README.md's cast table is behind the numpad map - system-scrolls writes it again")
+		problems = append(problems, gopodHeadCardName()+"'s cast table is behind the numpad map - system-scrolls writes it again")
 	}
 	cl, clChecked := gopodClustersCheck()
 	problems = append(problems, cl...)

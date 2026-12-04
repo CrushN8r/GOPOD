@@ -200,7 +200,7 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 	}
 	if !cluster || len(c.Words) == 0 { // a card with no words: line is found by its name, like a page
 		name := strings.TrimSuffix(filepath.Base(path), ".md")
-		if strings.EqualFold(name, "README") {
+		if gopodIsHeadCard(filepath.Base(path)) {
 			name = filepath.Base(filepath.Dir(path))
 		}
 		c.Words = append([]string{strings.TrimSpace(gopodLookupWordRE.ReplaceAllString(strings.ToLower(name), " "))}, c.Words...)
@@ -544,8 +544,8 @@ func gopodLookupMeaningful(question string) map[string]bool {
 
 // gopodLookupName: a card as the bubble names it - its file, or its folder for a README.
 func gopodLookupName(path string) string {
-	if strings.EqualFold(filepath.Base(path), "README.md") && filepath.Dir(path) != gopodRepoRoot() {
-		return filepath.Base(filepath.Dir(path)) + "/README.md"
+	if gopodIsHeadCard(filepath.Base(path)) && filepath.Dir(path) != gopodRepoRoot() {
+		return filepath.Base(filepath.Dir(path)) + "/" + filepath.Base(path)
 	}
 	return filepath.Base(path)
 }

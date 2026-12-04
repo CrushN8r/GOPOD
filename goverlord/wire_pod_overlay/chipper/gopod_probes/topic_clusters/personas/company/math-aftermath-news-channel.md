@@ -59,7 +59,7 @@
 4. Know your job, or you're fired.
 
 ## Our routines
-1. Weather run: a golden sequence any two of us can play (behaviours/weather_run.md, locked) - A is asked first, gives the report and hands it to B; B confirms it and follows up. {PLAYHEAD.call} assigns it; {CACHE.call} brings the weather.
+1. Weather run: a golden sequence for any of us, one alone or two with a hand-over (behaviours/weather_run.md, locked) - A is asked first, gives the report and hands it to B; B confirms it and follows up. {PLAYHEAD.call} assigns it; {CACHE.call} brings the weather. Company rule: Brobot 1 and Brobot 2 play it.
 
 ## Our outline
 1. "AI Wordplay! Explain the Math!" - our livestream and contest title, and how we play in real life.

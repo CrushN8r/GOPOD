@@ -91,12 +91,12 @@ func gopodTopicRoot() string {
 // read while they load - the default folder until then).
 var gopodTopicRootSetting atomic.Value
 
-// gopodTopicRootDocsSetting: topic_clusters.root_docs, kept the same way.
+// gopodTopicRootDocsSetting: the docs that carry game cards (gopodTopicDocsFound), kept the same way.
 var gopodTopicRootDocsSetting atomic.Value
 
 func init() {
 	gopodTopicRootSetting.Store(gopodBrobotsSettings.TopicClusters.Folder)
-	gopodTopicRootDocsSetting.Store(gopodBrobotsSettings.TopicClusters.RootDocs)
+	gopodTopicRootDocsSetting.Store(gopodTopicDocsFound())
 }
 
 // gopodTopicIndex: every file and folder under topic_clusters/ by name, rebuilt at most every few
@@ -160,7 +160,7 @@ func gopodClusterFiles(folder string) []string {
 		if err == nil && d.IsDir() && strings.HasPrefix(d.Name(), "_") && path != folder {
 			return fs.SkipDir
 		}
-		if err == nil && !d.IsDir() && strings.HasSuffix(path, ".md") && !strings.EqualFold(d.Name(), "README.md") {
+		if err == nil && !d.IsDir() && strings.HasSuffix(path, ".md") && !gopodIsHeadCard(d.Name()) {
 			files = append(files, path)
 		}
 		return nil
@@ -177,9 +177,6 @@ func gopodClusterSections(folder string) []gopodClusterSection {
 	files := gopodClusterFiles(folder)
 	var out []gopodClusterSection
 	for _, f := range files {
-		if strings.EqualFold(filepath.Base(f), "README.md") {
-			continue
-		}
 		data, err := os.ReadFile(f)
 		if err != nil {
 			continue

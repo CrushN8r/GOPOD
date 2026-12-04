@@ -101,7 +101,9 @@ func TestBrobotsDecoupledFromDocAndPip(t *testing.T) {
 	gopodDialZero.Store(esn, true)
 	at0, call0 := gopodAnswerer("Brobot 1"), gopodCallName("Brobot 1")
 	gopodDialZero.Delete(esn)
+	gopodPersonaCalled.Store(esn, true) // Doc called
 	at100, call100 := gopodAnswerer("Brobot 1"), gopodCallName("Brobot 1")
+	gopodPersonaCalled.Delete(esn)
 	if at0 != "Brobot 1" || call0 != "Brobot 1" || at100 != "DOC" || call100 != "BARFALLONYOU" {
 		t.Errorf("Brobot 1 at 0%%: %q %q; at 100%%: %q %q", at0, call0, at100, call100)
 	}

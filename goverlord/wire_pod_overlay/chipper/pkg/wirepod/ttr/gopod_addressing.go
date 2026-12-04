@@ -154,15 +154,37 @@ var gopodFollowingUp sync.Map
 // Brobot 1 or 2, the party-bro GOPOD rep, not the persona he hosts (gopodPersonaProfileRead).
 var gopodDialZero sync.Map // esn -> true
 
-// gopodAtDialZero: the Brobot by this name is answering at the dial's 0%.
+// gopodPersonaCalled: a Brobot whose hosted persona (DOC, PIP) was called for this line - by its
+// key or its name, live or scripted. Only then does the persona answer; otherwise he answers as
+// himself, Brobot 1 or 2, the default persona.
+var gopodPersonaCalled sync.Map // esn -> true
+
+// gopodAtDialZero: the Brobot by this name is answering as himself (the dial's 0%) - always, unless
+// his hosted persona was called (gopodPersonaCalled).
 func gopodAtDialZero(name string) bool {
 	for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
 		if gopodBrobotName(esn) == name {
-			_, ok := gopodDialZero.Load(esn)
-			return ok
+			if _, ok := gopodDialZero.Load(esn); ok {
+				return true
+			}
+			_, called := gopodPersonaCalled.Load(esn)
+			return !called
 		}
 	}
 	return false
+}
+
+// gopodCallPersonaIn: the line names the persona this Brobot hosts ("Doc, ...") - it answers this
+// line; the returned func ends the call.
+func gopodCallPersonaIn(esn, text string) func() {
+	hosted := gopodHostedPersona(gopodBrobotName(esn))
+	if hosted == "" || gopodAnyNamed(text) != hosted {
+		return func() {}
+	}
+	if _, already := gopodPersonaCalled.LoadOrStore(esn, true); already {
+		return func() {}
+	}
+	return func() { gopodPersonaCalled.Delete(esn) }
 }
 
 // GOLDEN root: a Brobot body and the persona answering from it are two names.

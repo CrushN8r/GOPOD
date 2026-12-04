@@ -60,7 +60,7 @@ func gopodReadmeCastTable() string {
 			host := strings.TrimPrefix(target, gopodPersonaMark)
 			row(shown, named(nick, gopodPersona(host).Name), what(gopodCallName(host), host))
 		default:
-			body := gopodBrobotName(target)
+			body := gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark))
 			hosted := gopodHostedPersona(body)
 			row(shown, fill(rc.OnBody, "{who}", named(nick, gopodBrobotsSettings.HostPersonas[hosted].Name), "{body}", body), what(gopodCallName(hosted), hosted))
 		}
@@ -69,7 +69,7 @@ func gopodReadmeCastTable() string {
 	return strings.Join(lines, "\n")
 }
 
-func gopodReadmePath() string { return filepath.Join(gopodRepoRoot(), "README.md") }
+func gopodReadmePath() string { return filepath.Join(gopodRepoRoot(), gopodHeadCardName()) }
 
 // gopodReadmeCastWant: the README with its table as it should be; false when the README has no
 // markers.

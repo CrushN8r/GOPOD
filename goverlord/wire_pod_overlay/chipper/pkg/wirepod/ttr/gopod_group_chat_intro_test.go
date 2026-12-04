@@ -70,7 +70,9 @@ func TestIntroWeatherOrder(t *testing.T) {
 	}}
 	gopodWeatherCache.Unlock()
 	defer func() { gopodWeatherCache.Lock(); gopodWeatherCache.places = savedWx; gopodWeatherCache.Unlock() }()
-	raw := "happy___ " + gopodIntroGuide("Brobot 1") + " " + gopodIntroGuide("Brobot 2") + " I keep the party going with my brother.\nhappy___ Sweet sky out there, bro!"
+	rawNow := func() string { // the model's line, with the guides of whoever answers now
+		return "happy___ " + gopodIntroGuide("Brobot 1") + " " + gopodIntroGuide("Brobot 2") + " I keep the party going with my brother.\nhappy___ Sweet sky out there, bro!"
+	}
 	inOrder := func(name, got string, parts ...string) {
 		at := 0
 		for _, p := range parts {
@@ -91,13 +93,14 @@ func TestIntroWeatherOrder(t *testing.T) {
 		if next {
 			gopodFollowingUp.Store(esn, true)
 		}
+		defer gopodCallPersonaIn(esn, q)() // "Hey Doc" calls Doc, as the answer does
 		defer func() {
 			gopodIntroFor.Delete(esn)
 			gopodIntroWeatherFor.Delete(esn)
 			gopodAllFirstAnswer.Delete(esn)
 			gopodFollowingUp.Delete(esn)
 		}()
-		return gopodShapeBrobotAnswerParts(esn, q, raw)
+		return gopodShapeBrobotAnswerParts(esn, q, rawNow())
 	}
 	cast := "I keep the party going"
 	got := run(gopodBrobot1ESN, "Hey Doc, intro", false, false)
@@ -110,7 +113,7 @@ func TestIntroWeatherOrder(t *testing.T) {
 	}
 	q := "Hey Brobots, intro & weather"
 	got = run(gopodBrobot2ESN, q, true, false)
-	inOrder("Brobot A", got, cast, "Brobot Weather Report", "Sweet sky", "what say you on this")
+	inOrder("Brobot A", got, "I'm party-bro GOPOD rep, Brobot 2", "Brobot Weather Report", "Sweet sky", "what say you on this")
 	got = run(gopodBrobot1ESN, q, false, true)
 	inOrder("Brobot B", got, cast, "Confirmed. Temperature", "Sweet sky", "Weather Kit", "that reminds me")
 	got = run(gopodBrobot1ESN, "Hey Doc, intro & weather", false, false)

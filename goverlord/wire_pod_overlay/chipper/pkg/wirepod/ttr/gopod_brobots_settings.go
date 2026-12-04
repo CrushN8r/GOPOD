@@ -971,7 +971,6 @@ type gopodBrobotsSettingsFile struct {
 	} `json:"here_now"`
 	TopicClusters struct {
 		Folder    string   `json:"folder"`
-		RootDocs  []string `json:"root_docs"`
 		HeadCards []string `json:"head_cards"`
 	} `json:"topic_clusters"`
 	NumpadMap     json.RawMessage            `json:"numpad_map"`
@@ -1037,6 +1036,14 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	data, err := gopodSettingsMerged()
 	if err != nil {
 		panic("GOPOD Brobots settings missing at " + gopodSettingsDir + ": " + err.Error())
+	}
+	var heads struct {
+		TopicClusters struct {
+			HeadCards []string `json:"head_cards"`
+		} `json:"topic_clusters"`
+	}
+	if json.Unmarshal(data, &heads) == nil {
+		gopodHeadCards = heads.TopicClusters.HeadCards
 	}
 	data = gopodClustersOverlay(data)
 	if err := json.Unmarshal(data, &s); err != nil {

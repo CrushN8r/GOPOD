@@ -26,7 +26,7 @@ var gopodAliasArg = regexp.MustCompile(`^[A-Za-z0-9._-]+$`)
 // gopodAliasCards reads every alias card in alias_play_studio/*/README.md, live - a new card or
 // alias needs no code.
 func gopodAliasCards() []gopodAliasCard {
-	files, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), "alias_play_studio", "*", "README.md"))
+	files, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), "alias_play_studio", "*", gopodHeadCardName()))
 	sort.Strings(files)
 	var cards []gopodAliasCard
 	for _, f := range files {

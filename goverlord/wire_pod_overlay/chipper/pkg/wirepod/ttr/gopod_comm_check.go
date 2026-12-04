@@ -382,6 +382,8 @@ func gopodSystemCommCheck() string {
 				answerer = gopodBrobotsSettings.Managers.Personas[strings.TrimPrefix(target, gopodPersonaReporterMark)].Reporter
 			case strings.HasPrefix(target, gopodDialZeroMark):
 				answerer = gopodBrobotName(strings.TrimPrefix(target, gopodDialZeroMark))
+			case strings.HasPrefix(target, gopodCalledMark):
+				answerer = gopodHostedPersona(gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark)))
 			}
 			if target == gopodTypedAll {
 				answerer = "Brobot 2"

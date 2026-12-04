@@ -17,6 +17,10 @@ func TestDocBS(t *testing.T) {
 	gopodGivenSet(gopodBrobot1ESN, nil)
 	gopodGivenSet(gopodBrobot2ESN, nil)
 	gopodBrobotsSettings.DocBS.Share = 100
+	gopodDialZero.Delete(gopodBrobot1ESN)           // an earlier test's key line may still hold it
+	gopodGameWelcomePending.Store(false)            // nor an earlier comm check's welcome
+	gopodPersonaCalled.Store(gopodBrobot1ESN, true) // Doc called: only Doc goes DocBS
+	defer gopodPersonaCalled.Delete(gopodBrobot1ESN)
 	gopodBrobotsSettings.DocBS.Chains = nil    // the equation roast, the chain this test checks
 	gopodBrobotsSettings.DocBS.SlotPrompt = "" // no model in the test: the fallback slots
 	q := "Tell me about the rig"
@@ -219,7 +223,9 @@ func TestBrainChain(t *testing.T) {
 	}
 	gopodBrainAdd("Keys", "Hey Keys! Introduce yourself fully to the chat", "intro")
 	gopodBrainAdd("Doc", "What is GOPOD?", "answer")
+	release := gopodCallPersonaIn(gopodBrobot2ESN, "Hey Pip! Introduce yourself fully")
 	b := gopodBrainText("Brobot 2", "Hey Pip! Introduce yourself fully")
+	release()
 	for _, want := range []string{"#1 Master CrushN8r to Keys", "#2 Master CrushN8r to Doc", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to the Gomads, KEYNOTE, then Goverlord.", "Recent chat (newest last):"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("brain has no %q:\n%s", want, b)
@@ -229,7 +235,9 @@ func TestBrainChain(t *testing.T) {
 	if a := gopodBrainLines("Brobot 2", "hey"); strings.Contains(strings.Join(a, "|"), "TIME:") || strings.Contains(strings.Join(a, "|"), "TASK:") {
 		t.Errorf("an answer's brain lines: %q", a)
 	}
+	release = gopodCallPersonaIn(gopodBrobot2ESN, "Hey Pip! Introduce yourself fully")
 	l := gopodBrainLines("Brobot 2", "Hey Pip! Introduce yourself fully")
+	release()
 	gopodBrainReminders.Delete("Brobot 2")
 	if len(l) != 1 || !strings.HasPrefix(l[0], "FACT: ") || !strings.Contains(l[0], "I work with my host DOCTRINE BARFALLONYOU SPEWER") || strings.Contains(l[0], "Answering to me") || strings.Contains(l[0], "..") {
 		t.Errorf("brain scaffold lines: %q", l)

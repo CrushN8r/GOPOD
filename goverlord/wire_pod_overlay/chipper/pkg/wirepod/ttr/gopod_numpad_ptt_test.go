@@ -16,7 +16,7 @@ func TestGopodNumpadBrobot(t *testing.T) {
 		"KP2": {"persona": "Pip", "body": "Vector 2", "status": "live"},
 		"KP3": {"persona": "Git Repo", "body": "Cozmo", "status": "assigned"}}}`)}
 	defer func() { gopodBrobotsSettings = old }()
-	for key, want := range map[string]string{"KP1": gopodBrobot1ESN, "KP2": gopodBrobot2ESN} {
+	for key, want := range map[string]string{"KP1": gopodCalledMark + gopodBrobot1ESN, "KP2": gopodCalledMark + gopodBrobot2ESN} {
 		if _, esn, err := gopodNumpadBrobot(key); err != nil || esn != want {
 			t.Errorf("%s -> %q, %v; want %q", key, esn, err, want)
 		}
@@ -34,7 +34,7 @@ func TestGopodNumpadRealMap(t *testing.T) {
 	if len(gopodBrobotsSettings.NumpadMaps[gopodNumpadLayout()]) <= 2 {
 		t.Fatal("no numpad_map in the settings (clusters/system/numpad-mapper.md)")
 	}
-	if _, esn, err := gopodNumpadBrobot("KP1"); err != nil || esn != gopodBrobot1ESN {
+	if _, esn, err := gopodNumpadBrobot("KP1"); err != nil || esn != gopodCalledMark+gopodBrobot1ESN {
 		t.Fatalf("KP1 -> %q, %v", esn, err)
 	}
 }
@@ -117,8 +117,8 @@ func TestPickerIsTheMap(t *testing.T) {
 // four personas, two bodies.
 func TestFourPersonasTwoBodies(t *testing.T) {
 	for key, want := range map[string][2]string{
-		"KP1":    {"Brobot 1", gopodBrobot1ESN},
-		"KP2":    {"Brobot 2", gopodBrobot2ESN},
+		"KP1":    {"DOC", gopodCalledMark + gopodBrobot1ESN},
+		"KP2":    {"PIP", gopodCalledMark + gopodBrobot2ESN},
 		"KP1off": {"Brobot 1", gopodDialZeroMark + gopodBrobot1ESN},
 		"KP2off": {"Brobot 2", gopodDialZeroMark + gopodBrobot2ESN},
 	} {
@@ -140,12 +140,17 @@ func TestFourPersonasTwoBodies(t *testing.T) {
 // one name for a Brobot body everywhere the chat shows it - the persona answering.
 func TestPersonaShownOneName(t *testing.T) {
 	gopodDialZero.Delete(gopodBrobot1ESN)
+	if got := gopodPersonaShown("Brobot 1"); got != "Brobot 1" {
+		t.Errorf("not called: %q, want Brobot 1 (the default persona)", got)
+	}
+	gopodPersonaCalled.Store(gopodBrobot1ESN, true)
 	if got := gopodPersonaShown("Brobot 1"); got != "DOC" {
-		t.Errorf("NumLock on: %q, want DOC", got)
+		t.Errorf("DOC called: %q, want DOC", got)
 	}
 	if got := gopodNoticeTitle(gopodBrobot1ESN); !strings.HasPrefix(got, "DOC") {
 		t.Errorf("brain title: %q", got)
 	}
+	gopodPersonaCalled.Delete(gopodBrobot1ESN)
 	gopodDialZero.Store(gopodBrobot1ESN, true)
 	defer gopodDialZero.Delete(gopodBrobot1ESN)
 	if got := gopodPersonaShown("Brobot 1"); got != "Brobot 1" {

@@ -55,6 +55,8 @@ func TestCrewRoster(t *testing.T) {
 			t.Errorf("%s isn't on the crew roster", gopodCallName(c.Who))
 		}
 	}
+	gopodPersonaCalled.Store(gopodBrobot1ESN, true) // Doc called
+	defer gopodPersonaCalled.Delete(gopodBrobot1ESN)
 	if g := gopodCastGrouped("Brobot 1"); !strings.Contains(g, "KEYNOTE [Butler, Goverlord's voice]") || !strings.Contains(g, "BARFALLONYOU [the host - explains too hard, on purpose] (me)") || strings.Contains(g, "Brobot 1 [grumpy, impatient] (me)") {
 		t.Errorf("the cast: %v", g)
 	}
@@ -192,6 +194,10 @@ func TestIntroOpeningOnce(t *testing.T) {
 // each persona's group root comes first in his profile - Doc and Pip (on the Brobots), the Gomads,
 // the interns, the guards, the GOPOD System (Keys).
 func TestPersonaRoots(t *testing.T) {
+	gopodPersonaCalled.Store(gopodBrobot1ESN, true) // Doc and Pip called
+	gopodPersonaCalled.Store(gopodBrobot2ESN, true)
+	defer gopodPersonaCalled.Delete(gopodBrobot1ESN)
+	defer gopodPersonaCalled.Delete(gopodBrobot2ESN)
 	for who, want := range map[string]string{
 		"Brobot 1":       "BARFALLONYOU and PIP: GOPOD's host and his sidekick",
 		"Brobot 2":       "BARFALLONYOU and PIP: GOPOD's host and his sidekick",
@@ -233,11 +239,16 @@ func TestGotItNamed(t *testing.T) {
 	}
 }
 
-// a line to both - the Brobots at the dial's 0%, BRUH!; one Brobot - his persona.
+// a Brobot is himself, BRUH!, unless his persona is called (KP1 Doc) - then his persona.
 func TestDialZeroBrobots(t *testing.T) {
+	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {
+		t.Errorf("not called: %q", got)
+	}
+	gopodPersonaCalled.Store(gopodBrobot1ESN, true)
 	if got := gopodIntroOpening("Brobot 1"); !strings.HasPrefix(got, "I'm DOCTRINE BARFALLONYOU SPEWER") {
 		t.Errorf("KP1 opening: %q", got)
 	}
+	gopodPersonaCalled.Delete(gopodBrobot1ESN)
 	gopodDialZero.Store(gopodBrobot1ESN, true)
 	defer gopodDialZero.Delete(gopodBrobot1ESN)
 	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {

@@ -3,7 +3,9 @@ package wirepod_ttr
 
 import (
 	"encoding/json"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -12,13 +14,23 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
-// An absolute path in the GOPOD repo, overridable via GOPOD_PRONUNCIATION_REGISTRY_PATH (not
-// gopodPathWithEnvOverride, which joins onto the chipper folder).
+// The pronunciation list: the card under gopod_probes/ that carries the registry block (found by its
+// block, not its name), overridable via GOPOD_PRONUNCIATION_REGISTRY_PATH.
 var gopodPronunciationRegistryPath = func() string {
 	if override := strings.TrimSpace(os.Getenv("GOPOD_PRONUNCIATION_REGISTRY_PATH")); override != "" {
 		return override
 	}
-	return "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md"
+	found := ""
+	_ = filepath.WalkDir(filepath.Join(gopodChipperRoot(), "gopod_probes"), func(p string, d fs.DirEntry, err error) error {
+		if err != nil || found != "" || d.IsDir() || !strings.HasSuffix(p, ".md") {
+			return nil
+		}
+		if data, err := os.ReadFile(p); err == nil && gopodPronunciationBlockPattern.Match(data) {
+			found = p
+		}
+		return nil
+	})
+	return found
 }()
 
 type gopodPronunciationEntry struct {

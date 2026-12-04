@@ -44,6 +44,12 @@ func gopodAdminRunKey(key, text string) string {
 	if err != nil {
 		return err.Error()
 	}
+	if esn, called := strings.CutPrefix(target, gopodCalledMark); called {
+		if gopodHostedPersona(gopodBrobotName(esn)) != brobot {
+			return "goes to " + target + ", not " + brobot
+		}
+		return ""
+	}
 	if !strings.HasPrefix(target, gopodPersonaMark) {
 		if gopodBrobotName(target) != brobot {
 			return "goes to " + target + ", not " + brobot
