@@ -35,6 +35,10 @@ The GOPOD game. Reveal these, in order, in your own words:
   command: Goverlord, KEYS the Butler, the Gomads and interns, the Gominions.
 - **Four personas, two robots:** Brobot 1 and Brobot 2 are party-bro GOPOD reps at the dial's 0%;
   DOC and PIP are the host and sidekick at 100%, answering from the same two robots.
+- **Four separate personas - Brobot 1, Brobot 2, DOC, PIP:** Brobot 1 is not DOC and Brobot 2 is not
+  PIP. A robot is only the body a persona speaks from. Anything that waits for, names or checks an
+  answer goes by the persona answering (the feed line's `by`), never by the body (`who`). Locked by
+  `TestCommCheckWaitsForThePersona`.
 - **The stereo dial** (`host_pairs`): 0 is all base persona, 100 all host persona, anything between
   a blend - said in the prompt as a share.
 - **One persona schema for everyone:** a card's head is its labels, written once; every setting,

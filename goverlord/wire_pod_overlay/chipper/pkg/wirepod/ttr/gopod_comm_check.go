@@ -279,19 +279,21 @@ func gopodCommCheckAsker(text string) string {
 	return a[1]
 }
 
-// gopodCommCheckWaitAnswer: until a feed line after from comes from who (his answer), or max.
+// gopodCommCheckWaitAnswer: until a feed line after from is answered by who (the persona, or the
+// body), or max.
 func gopodCommCheckWaitAnswer(from int, who string, max time.Duration) {
 	for end := time.Now().Add(max); time.Now().Before(end) && !gopodCommCheckStop.Load(); time.Sleep(500 * time.Millisecond) {
 		gopodChatFeed.Lock()
-		found := false
+		found, speaker := false, who
 		for i := len(gopodChatFeed.events) - 1; i >= 0 && gopodChatFeed.events[i].ID > from; i-- {
-			if strings.EqualFold(gopodChatFeed.events[i].Who, who) {
-				found = true
+			e := gopodChatFeed.events[i]
+			if strings.EqualFold(e.Who, who) || strings.EqualFold(e.By, who) {
+				found, speaker = true, e.Who
 				break
 			}
 		}
 		gopodChatFeed.Unlock()
-		if found && !gopodAnswerGoing([]string{who}) {
+		if found && !gopodAnswerGoing([]string{who, speaker}) {
 			return
 		}
 	}

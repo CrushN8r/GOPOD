@@ -4,7 +4,34 @@ package wirepod_ttr
 import (
 	"strings"
 	"testing"
+	"time"
 )
+
+// TestCommCheckWaitsForThePersona: four separate personas - a call to DOC waits for DOC's answer
+// (By), not for Brobot 1's own; Brobot 1 answering as himself is not DOC answering.
+func TestCommCheckWaitsForThePersona(t *testing.T) {
+	saved, savedNext := gopodChatFeed.events, gopodChatFeed.next
+	defer func() { gopodChatFeed.events, gopodChatFeed.next = saved, savedNext }()
+	quick := func(who string) bool {
+		start := time.Now()
+		gopodCommCheckWaitAnswer(0, who, 1500*time.Millisecond)
+		return time.Since(start) < time.Second
+	}
+	gopodChatFeed.events = []gopodChatFeedEvent{{ID: 1, Who: "Brobot 1", By: "Brobot 1", Text: "hi"}}
+	if quick("DOC") {
+		t.Error("Brobot 1 answering as himself was taken as DOC's answer")
+	}
+	if !quick("Brobot 1") {
+		t.Error("Brobot 1's own answer not seen")
+	}
+	gopodChatFeed.events = []gopodChatFeedEvent{{ID: 1, Who: "Brobot 1", By: "DOC", Text: "hi"}}
+	if !quick("DOC") {
+		t.Error("DOC's answer not seen")
+	}
+	if quick("PIP") {
+		t.Error("DOC's answer was taken as PIP's")
+	}
+}
 
 // TestCommCheck: the comm check asks the operator's tester once per key - KP0 to KP9 and * - each
 // key reaches someone; the page draws a "held" key's bubbles.
