@@ -21,7 +21,6 @@ type gopodPersonaLock struct {
 
 func gopodPersonaLockNow(t *testing.T) gopodPersonaLock {
 	_, _ = gopodRawSettingsForTest(t)
-	gopodDialZero.Range(func(k, _ any) bool { gopodDialZero.Delete(k); return true })
 	l := gopodPersonaLock{
 		Locked:             "2026-10-26",
 		PersonaLines:       gopodHostPersonaLines(),

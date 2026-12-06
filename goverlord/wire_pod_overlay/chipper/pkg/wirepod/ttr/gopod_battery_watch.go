@@ -269,12 +269,12 @@ func gopodSecuritySweep() bool {
 		}
 		logger.Println("GOPOD_SECURITY_SWEEP " + name + ": " + line)
 		if guard := bw.Guards[name]; guard != "" {
-			gopodReporterSay(guard, line, true, false)
+			gopodReporterSay(guard, line, true, true) // heard before the run it gates starts
 		}
 	}
 	if !ok && bw.SweepStop != "" {
 		if role := gopodBrobotsSettings.SystemBubble.VoicePersona; role != "" {
-			gopodReporterSay(role, strings.ReplaceAll(bw.SweepStop, "{who}", strings.Join(notReady, " and ")), true, false)
+			gopodReporterSay(role, strings.ReplaceAll(bw.SweepStop, "{who}", strings.Join(notReady, " and ")), true, true)
 		}
 	}
 	return ok

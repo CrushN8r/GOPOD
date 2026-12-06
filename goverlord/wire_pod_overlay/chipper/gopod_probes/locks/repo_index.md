@@ -999,6 +999,13 @@
 - Funnel 3 (value_points.funnels.2[])
 - Topic links (value_points.topic_links)
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
+- Vector at heart
+- Vector as a person
+- What he notices
+- What makes him cute
+- How the Brobots carry it
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
 - Weather - who does what
 - The weather chain

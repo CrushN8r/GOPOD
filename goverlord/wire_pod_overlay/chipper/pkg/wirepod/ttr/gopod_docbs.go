@@ -99,7 +99,7 @@ func gopodDocBSShare() int {
 var gopodDocBSOnFor sync.Map // esn + question -> bool, for this answer
 
 // gopodDocBSOn: this answer of Brobot 1's is DocBS - decided once per answer, and only when Doc
-// answers (called - gopodPersonaCalled); Brobot 1 himself never goes DocBS.
+// answers (his line is for DOC - gopod_line_answerer.go); Brobot 1 himself never goes DocBS.
 func gopodDocBSOn(esn, question string) bool {
 	if gopodBrobotName(esn) != "Brobot 1" || gopodAtDialZero("Brobot 1") || strings.TrimSpace(gopodBrobotsSettings.DocBS.Folder) == "" || gopodIsThanks(question) {
 		return false

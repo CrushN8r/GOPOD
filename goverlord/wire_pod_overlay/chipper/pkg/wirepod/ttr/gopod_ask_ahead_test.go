@@ -28,9 +28,7 @@ func TestAskAhead(t *testing.T) {
 		return "Cart Quotient | CQ | Wheels | Crates | Common Sense | Professor Dolly"
 	}
 	q := "Tell me about the rig"
-	gopodDialZero.Delete(gopodBrobot1ESN)
-	gopodPersonaCalled.Store(gopodBrobot1ESN, true) // Doc called: only Doc goes DocBS
-	defer gopodPersonaCalled.Delete(gopodBrobot1ESN)
+	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called: only Doc goes DocBS
 	gopodPrebuildContext(gopodBrobot1ESN, q) // asks go out here
 	time.Sleep(200 * time.Millisecond)
 	before := asks

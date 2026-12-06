@@ -83,7 +83,7 @@ func TestGopodSessionDryRun(t *testing.T) {
 	esnOf := map[string]string{"Brobot 1": gopodBrobot1ESN, "Brobot 2": gopodBrobot2ESN}
 
 	operator := func(to, text string) {
-		gopodChatFeedAddOperator(to, text, "Keyboard")
+		gopodChatFeedAddOperator(to, "", text, "Keyboard")
 		gopodReporterReadsOperator(text, "Typed text", to)
 		t.Logf("OPERATOR Keyboard to %s: %s", to, text)
 	}

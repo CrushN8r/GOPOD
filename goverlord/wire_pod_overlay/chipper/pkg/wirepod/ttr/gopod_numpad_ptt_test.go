@@ -139,20 +139,18 @@ func TestFourPersonasTwoBodies(t *testing.T) {
 
 // one name for a Brobot body everywhere the chat shows it - the persona answering.
 func TestPersonaShownOneName(t *testing.T) {
-	gopodDialZero.Delete(gopodBrobot1ESN)
 	if got := gopodPersonaShown("Brobot 1"); got != "Brobot 1" {
 		t.Errorf("not called: %q, want Brobot 1 (the default persona)", got)
 	}
-	gopodPersonaCalled.Store(gopodBrobot1ESN, true)
+	end := gopodAnswerAs(gopodBrobot1ESN, "DOC")
 	if got := gopodPersonaShown("Brobot 1"); got != "DOC" {
 		t.Errorf("DOC called: %q, want DOC", got)
 	}
 	if got := gopodNoticeTitle(gopodBrobot1ESN); !strings.HasPrefix(got, "DOC") {
 		t.Errorf("brain title: %q", got)
 	}
-	gopodPersonaCalled.Delete(gopodBrobot1ESN)
-	gopodDialZero.Store(gopodBrobot1ESN, true)
-	defer gopodDialZero.Delete(gopodBrobot1ESN)
+	end()
+	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
 	if got := gopodPersonaShown("Brobot 1"); got != "Brobot 1" {
 		t.Errorf("dial at 0%%: %q, want Brobot 1", got)
 	}

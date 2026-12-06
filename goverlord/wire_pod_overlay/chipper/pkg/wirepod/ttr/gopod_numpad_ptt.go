@@ -390,33 +390,10 @@ func gopodKeyLine(target, text, how string) error {
 		})
 	case strings.HasPrefix(target, gopodCalledMark):
 		esn := strings.TrimPrefix(target, gopodCalledMark)
-		done := gopodReplyDone(esn)
-		gopodPersonaCalled.Store(esn, true)
-		err := gopodOperatorLine(esn, text, how)
-		go func() {
-			select {
-			case <-done:
-			case <-time.After(2 * gopodSecondsToDuration(gopodBrobotsSettings.LineQueue.AnswerMaxSeconds)):
-			}
-			gopodPersonaCalled.Delete(esn)
-		}()
-		return err
+		return gopodOperatorLineAs(esn, gopodHostedPersona(gopodBrobotName(esn)), text, how)
 	case strings.HasPrefix(target, gopodDialZeroMark):
 		esn := strings.TrimPrefix(target, gopodDialZeroMark)
-		done := gopodReplyDone(esn)
-		gopodDialZero.Store(esn, true)
-		err := gopodOperatorLine(esn, text, how)
-		go func() {
-			select {
-			case <-done:
-			case <-time.After(2 * gopodSecondsToDuration(gopodBrobotsSettings.LineQueue.AnswerMaxSeconds)):
-			}
-			gopodDialZero.Delete(esn)
-		}()
-		return err
-	}
-	if target != gopodTypedAll {
-		gopodDialZero.Delete(target)
+		return gopodOperatorLineAs(esn, gopodBrobotName(esn), text, how)
 	}
 	return gopodOperatorLine(target, text, how)
 }

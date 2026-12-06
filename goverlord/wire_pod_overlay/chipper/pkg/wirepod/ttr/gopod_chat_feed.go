@@ -77,9 +77,10 @@ func gopodChatFeedAddTurn(turn int64, who, text string) {
 	gopodChatFeedAddEventTurn(who, "", "", "", text, turn)
 }
 
-// gopodChatFeedAddOperator adds an operator line to a Brobot ("Brobots" for both).
-func gopodChatFeedAddOperator(to, text, via string) {
-	gopodChatFeedAddEventVia("Operator", to, gopodScriptQuestionReader(to, text), via, text)
+// gopodChatFeedAddOperator adds an operator line to a Brobot ("Brobots" for both), and the persona
+// it's for on him (as; gopodLineAddressee) - his answer reads it back (gopodLineAnswerer).
+func gopodChatFeedAddOperator(to, as, text, via string) {
+	gopodChatFeedAddEventAs("Operator", to, as, gopodScriptQuestionReader(to, text), via, text, gopodTurnForLine())
 }
 
 // gopodOperatorVia: the input an operator line came in by, for its bubble's label.
@@ -204,7 +205,9 @@ func gopodCut(text string, n int) string {
 // gopodFeedJournal prints a feed line: "GOPOD_FEED 42 Brobot 1 (to Brobot 2): words".
 func gopodFeedJournal(e gopodChatFeedEvent) {
 	head := e.Who
-	if e.To != "" {
+	if e.To != "" && e.ToAs != "" {
+		head += " (to " + e.To + " as " + e.ToAs + ")"
+	} else if e.To != "" {
 		head += " (to " + e.To + ")"
 	}
 	if e.Via != "" {
@@ -233,7 +236,13 @@ func gopodChatFeedAddEventVia(who, to, by, via, text string) {
 
 // gopodChatFeedAddEventTurn: a line, with the turn it belongs to (gopod_chat_queue.go).
 func gopodChatFeedAddEventTurn(who, to, by, via, text string, turn int64) {
-	who, to, text = strings.TrimSpace(who), strings.TrimSpace(to), strings.TrimSpace(text)
+	gopodChatFeedAddEventAs(who, to, "", by, via, text, turn)
+}
+
+// gopodChatFeedAddEventAs: a line to a Brobot body, with the persona it reaches on him (to_as) -
+// given by the line itself, or "" for the persona answering from him now.
+func gopodChatFeedAddEventAs(who, to, toAs, by, via, text string, turn int64) {
+	who, to, toAs, text = strings.TrimSpace(who), strings.TrimSpace(to), strings.TrimSpace(toAs), strings.TrimSpace(text)
 	if who == "" || text == "" {
 		return
 	}
@@ -245,8 +254,11 @@ func gopodChatFeedAddEventTurn(who, to, by, via, text string, turn int64) {
 	gopodChatFeed.Lock()
 	gopodChatFeed.next++
 	event := gopodChatFeedEvent{ID: gopodChatFeed.next, Who: who, To: to, By: by, Via: via, Text: text, TimeMS: time.Now().UnixMilli(), Turn: turn}
-	if as := gopodPersonaShown(to); as != to {
-		event.ToAs = as
+	if toAs == "" {
+		toAs = gopodPersonaShown(to)
+	}
+	if toAs != to {
+		event.ToAs = toAs
 	}
 	if who == "Brobot 1" || who == "Brobot 2" {
 		gopodLastBrobotFeed.Store(who, event.ID)

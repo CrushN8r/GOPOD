@@ -96,8 +96,7 @@ func TestGameWelcome(t *testing.T) {
 // the line to all): a key's name comes from the map alone (gopodNumpadKeyLabelIn), whatever the
 // dial was left at.
 func TestCommCheckNamesFromTheMap(t *testing.T) {
-	gopodDialZero.Store(gopodBrobot1ESN, true)
-	defer gopodDialZero.Delete(gopodBrobot1ESN)
+	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
 	for key, want := range map[string]string{"KP1": "DOC", "KP2": "PIP", "KP1off": "BRUH-1", "KP2off": "BRUH-2"} {
 		if got, ok := gopodNumpadKeyLabelIn(gopodNumpadLayout(), key); !ok || got != want {
 			t.Errorf("%s: %q, want %q", key, got, want)

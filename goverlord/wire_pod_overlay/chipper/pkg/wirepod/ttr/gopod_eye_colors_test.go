@@ -98,12 +98,12 @@ func TestBrobotsDecoupledFromDocAndPip(t *testing.T) {
 		t.Errorf("hosts: %q %q", gopodHostedPersona("Brobot 1"), gopodHostedPersona("Brobot 2"))
 	}
 	esn := gopodBrobot1ESN
-	gopodDialZero.Store(esn, true)
+	end := gopodAnswerAs(esn, "Brobot 1")
 	at0, call0 := gopodAnswerer("Brobot 1"), gopodCallName("Brobot 1")
-	gopodDialZero.Delete(esn)
-	gopodPersonaCalled.Store(esn, true) // Doc called
+	end()
+	end = gopodAnswerAs(esn, "DOC") // Doc called
 	at100, call100 := gopodAnswerer("Brobot 1"), gopodCallName("Brobot 1")
-	gopodPersonaCalled.Delete(esn)
+	end()
 	if at0 != "Brobot 1" || call0 != "Brobot 1" || at100 != "DOC" || call100 != "BARFALLONYOU" {
 		t.Errorf("Brobot 1 at 0%%: %q %q; at 100%%: %q %q", at0, call0, at100, call100)
 	}
@@ -115,7 +115,6 @@ func TestBrobotsDecoupledFromDocAndPip(t *testing.T) {
 // Brobot 1's own battery line headed "DOC:"): a line the body says about itself is headed by the
 // Brobot, whatever persona he hosts.
 func TestBodyLineIsTheBrobots(t *testing.T) {
-	gopodDialZero.Delete(gopodBrobot1ESN)
 	gopodChatFeedAddLiveBy(gopodBrobot1ESN, "Whoa, bro... I'm feeling dizzy.", "Brobot 1")
 	gopodChatFeed.Lock()
 	last := gopodChatFeed.events[len(gopodChatFeed.events)-1]

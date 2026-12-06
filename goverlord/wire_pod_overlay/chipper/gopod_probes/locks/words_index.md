@@ -335,6 +335,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topics-map.md
 - words: topics map
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
+- words: vector at heart, vector as a person, he notices, makes him cute, brobots carry it
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
 - words: weather, weather who does what, weather chain
 

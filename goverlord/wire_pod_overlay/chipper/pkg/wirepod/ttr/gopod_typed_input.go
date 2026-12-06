@@ -255,8 +255,14 @@ func gopodCapsTypoFix(text string) string {
 }
 
 // gopodOperatorLine: a typed line, or the words of a numpad push-to-talk capture (how names which
-// in the log), for one Brobot or "all".
+// in the log), for one Brobot or "all" - for whoever the line's words call (gopodLineAddressee).
 func gopodOperatorLine(esn, text, how string) error {
+	return gopodOperatorLineAs(esn, "", text, how)
+}
+
+// gopodOperatorLineAs: the line for the persona as on that Brobot (a key's persona; "" = by the
+// line's words) - its bubble says who, his answer is that persona's.
+func gopodOperatorLineAs(esn, as, text, how string) error {
 	text = gopodCapsTypoFix(strings.TrimSpace(text))
 	if text == "" {
 		return errors.New("empty text")
@@ -320,11 +326,11 @@ func gopodOperatorLine(esn, text, how string) error {
 	if esn == gopodTypedAll {
 		answerers = []string{"Brobot 1", "Brobot 2"}
 	}
-	return gopodLineTurn(text, answerers, func() error { return gopodOperatorAsk(esn, text, how) })
+	return gopodLineTurn(text, answerers, func() error { return gopodOperatorAsk(esn, as, text, how) })
 }
 
-// gopodOperatorAsk: a question to one Brobot or "all", in its turn.
-func gopodOperatorAsk(esn, text, how string) error {
+// gopodOperatorAsk: a question to one Brobot (for the persona as) or "all", in its turn.
+func gopodOperatorAsk(esn, as, text, how string) error {
 	gopodRecordOperatorInput(how)
 	if esn == gopodTypedAll {
 		return gopodTypedInputAll(text, how)
@@ -334,7 +340,8 @@ func gopodOperatorAsk(esn, text, how string) error {
 	}
 	logger.Println("Bot " + esn + " " + how + ": " + text)
 	gopodShowChapter(gopodSpellNames(text))
-	gopodOperatorShow(gopodBrobotName(esn), text, how)
+	as = gopodLineAddressee(esn, as, text)
+	gopodOperatorShowAs(gopodBrobotName(esn), as, text, how)
 	run := gopodRunAllowed(text)
 	if run && gopodTypedCommandMatch(text) {
 		go func() {
@@ -352,7 +359,7 @@ func gopodOperatorAsk(esn, text, how string) error {
 	go func() {
 		gopodOperatorRead(gopodBrobotName(esn), text, how)
 		gopodShowTopicPictures(esn, text)
-		if _, err := StreamingKGSim(nil, esn, text, false); err != nil {
+		if _, err := gopodAskAs(esn, as, text); err != nil {
 			logger.Println("LLM error (typed): " + err.Error())
 		}
 	}()
@@ -424,16 +431,14 @@ func gopodTypedInputAll(text, how string) error {
 			logger.Println("GOPOD_ALL " + gopodBrobotName(second) + " can't be reached - " + gopodBrobotName(first) + " answers alone: " + text)
 			go func() {
 				<-read
-				gopodDialZero.Store(first, true)
 				if first != gopodBrobot1ESN {
 					gopodAnswerNext.Store(first, true)
 				}
-				if _, err := StreamingKGSim(nil, first, text, false); err != nil {
+				if _, err := gopodAskAs(first, gopodBrobotName(first), text); err != nil { // both asked: as himself
 					logger.Println("LLM error (typed): " + err.Error())
 					gopodNetworkDown(first, err)
 					gopodAnswerNext.Delete(first)
 				}
-				gopodDialZero.Delete(first)
 			}()
 			return nil
 		}
@@ -443,12 +448,11 @@ func gopodTypedInputAll(text, how string) error {
 			done := gopodReplyDone(first)
 			failed := make(chan struct{})
 			gopodAllFirstAnswer.Store(first, true) // his answer hands over to his brother (kgsim.go)
-			gopodDialZero.Store(first, true)       // both asked: the Brobots at the dial's 0%
 			if first != gopodBrobot1ESN {
 				gopodAnswerNext.Store(first, true)
 			}
 			go func() {
-				if _, err := StreamingKGSim(nil, first, text, false); err != nil {
+				if _, err := gopodAskAs(first, gopodBrobotName(first), text); err != nil { // both asked: as himself
 					logger.Println("LLM error (typed): " + err.Error())
 					gopodNetworkDown(first, err)
 					close(failed)
@@ -469,7 +473,6 @@ func gopodTypedInputAll(text, how string) error {
 					break wait
 				}
 			}
-			gopodDialZero.Delete(first)
 			alone := false
 			select {
 			case <-failed:
@@ -484,14 +487,12 @@ func gopodTypedInputAll(text, how string) error {
 			if !alone {
 				gopodFollowingUp.Store(second, true)
 			}
-			gopodDialZero.Store(second, true)
-			if _, err := StreamingKGSim(nil, second, text, false); err != nil {
+			if _, err := gopodAskAs(second, gopodBrobotName(second), text); err != nil { // as himself
 				logger.Println("LLM error (typed): " + err.Error())
 				gopodNetworkDown(second, err)
 				gopodFollowingUp.Delete(second) // he couldn't answer: the duo closes
 				gopodAnswerNext.Delete(second)
 			}
-			gopodDialZero.Delete(second)
 		}()
 		return nil
 	}

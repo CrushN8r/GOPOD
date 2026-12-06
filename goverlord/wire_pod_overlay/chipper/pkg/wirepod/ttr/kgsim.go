@@ -278,13 +278,15 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 }
 
 func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bool) (string, error) {
+	as := gopodLineTake(esn, transcribedText) // who this line is for, from its bubble
 	if gopodNeverIn(transcribedText, gopodBrobotName(esn)+"'s ears") {
 		return gopodBrobotsSettings.CleanPolitics.NeverInLine, nil
 	}
 	if _, following := gopodFollowingUp.Load(esn); !following {
 		gopodExchangeWait(esn, transcribedText)
 	}
-	defer gopodCallPersonaIn(esn, transcribedText)()
+	defer gopodAnswerAs(esn, as)() // answers from him for this answer only
+	gopodNoticeBegin(esn)
 	photoKind := ""
 	var mathSteps []string
 	mathOn, mathLead, mathFollowStarted := false, false, false

@@ -330,6 +330,12 @@ func gopodSystemCommCheck() string {
 			}
 			logger.Println("GOPOD_COMM_CHECK voice library ready - starting")
 		}
+		// KEYNOTE says the start in his voice (his bubble, the hourglass, then heard), as he says the done
+		if t := strings.TrimSpace(cc.StartText); t != "" {
+			if role := gopodBrobotsSettings.SystemBubble.VoicePersona; role != "" {
+				gopodReporterSay(role, strings.ReplaceAll(t, "{n}", strconv.Itoa(len(lines))), true, true)
+			}
+		}
 		if !gopodSecuritySweep() {
 			logger.Println("GOPOD_COMM_CHECK held: security sweep")
 			return
@@ -411,6 +417,9 @@ func gopodSystemCommCheck() string {
 			}
 		}
 	}()
+	if strings.TrimSpace(cc.StartText) != "" && gopodBrobotsSettings.SystemBubble.VoicePersona != "" {
+		return "" // KEYNOTE says it (above), not the terminal
+	}
 	return strings.ReplaceAll(cc.StartText, "{n}", strconv.Itoa(len(lines)))
 }
 

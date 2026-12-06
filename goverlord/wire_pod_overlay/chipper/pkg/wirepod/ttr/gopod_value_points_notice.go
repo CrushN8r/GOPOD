@@ -298,6 +298,15 @@ func gopodNoticeSet(esn, question string, parts map[string][]string) {
 	gopodNotice.Lock()
 	gopodNotice.lines[esn] = keep
 	gopodNotice.asked[esn] = question
+	gopodNotice.Unlock()
+}
+
+// gopodNoticeBegin: a new answer starts - its notice starts empty, before his "Got it!" can come
+// (a quick "Got it!" before the notice's lines are in still shows them).
+func gopodNoticeBegin(esn string) {
+	gopodNotice.Lock()
+	delete(gopodNotice.lines, esn)
+	delete(gopodNotice.asked, esn)
 	delete(gopodNotice.gotIt, esn)
 	delete(gopodNotice.ready, esn)
 	gopodNotice.Unlock()

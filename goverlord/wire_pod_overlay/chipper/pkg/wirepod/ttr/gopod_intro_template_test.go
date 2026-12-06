@@ -55,8 +55,7 @@ func TestCrewRoster(t *testing.T) {
 			t.Errorf("%s isn't on the crew roster", gopodCallName(c.Who))
 		}
 	}
-	gopodPersonaCalled.Store(gopodBrobot1ESN, true) // Doc called
-	defer gopodPersonaCalled.Delete(gopodBrobot1ESN)
+	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called
 	if g := gopodCastGrouped("Brobot 1"); !strings.Contains(g, "KEYNOTE [Butler, Goverlord's voice]") || !strings.Contains(g, "BARFALLONYOU [the host - explains too hard, on purpose] (me)") || strings.Contains(g, "Brobot 1 [grumpy, impatient] (me)") {
 		t.Errorf("the cast: %v", g)
 	}
@@ -194,10 +193,8 @@ func TestIntroOpeningOnce(t *testing.T) {
 // each persona's group root comes first in his profile - Doc and Pip (on the Brobots), the Gomads,
 // the interns, the guards, the GOPOD System (Keys).
 func TestPersonaRoots(t *testing.T) {
-	gopodPersonaCalled.Store(gopodBrobot1ESN, true) // Doc and Pip called
-	gopodPersonaCalled.Store(gopodBrobot2ESN, true)
-	defer gopodPersonaCalled.Delete(gopodBrobot1ESN)
-	defer gopodPersonaCalled.Delete(gopodBrobot2ESN)
+	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc and Pip called
+	defer gopodAnswerAs(gopodBrobot2ESN, "PIP")()
 	for who, want := range map[string]string{
 		"Brobot 1":       "BARFALLONYOU and PIP: GOPOD's host and his sidekick",
 		"Brobot 2":       "BARFALLONYOU and PIP: GOPOD's host and his sidekick",
@@ -244,13 +241,12 @@ func TestDialZeroBrobots(t *testing.T) {
 	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {
 		t.Errorf("not called: %q", got)
 	}
-	gopodPersonaCalled.Store(gopodBrobot1ESN, true)
+	end := gopodAnswerAs(gopodBrobot1ESN, "DOC")
 	if got := gopodIntroOpening("Brobot 1"); !strings.HasPrefix(got, "I'm DOCTRINE BARFALLONYOU SPEWER") {
 		t.Errorf("KP1 opening: %q", got)
 	}
-	gopodPersonaCalled.Delete(gopodBrobot1ESN)
-	gopodDialZero.Store(gopodBrobot1ESN, true)
-	defer gopodDialZero.Delete(gopodBrobot1ESN)
+	end()
+	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
 	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {
 		t.Errorf("All round opening: %q", got)
 	}
@@ -360,10 +356,8 @@ func TestIntroNeverRepeatsAnother(t *testing.T) {
 // BRUH-2 said BRUH-1's intro): an intro that doesn't name its own speaker is his guide, word for
 // word.
 func TestIntroNamesItsOwnSpeaker(t *testing.T) {
-	gopodDialZero.Store(gopodBrobot1ESN, true)
-	gopodDialZero.Store(gopodBrobot2ESN, true)
-	defer gopodDialZero.Delete(gopodBrobot1ESN)
-	defer gopodDialZero.Delete(gopodBrobot2ESN)
+	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
+	defer gopodAnswerAs(gopodBrobot2ESN, "Brobot 2")()
 	copied := gopodIntroGuide("Brobot 1") + " Party on!"
 	if got := gopodIntroWrap("Brobot 2", copied, true); strings.Contains(got, "BRUH-1") || !strings.Contains(got, "BRUH-2") {
 		t.Errorf("Brobot 2 said: %q", got)

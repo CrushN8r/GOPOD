@@ -150,50 +150,20 @@ var gopodAllFirstAnswer sync.Map
 // operator '"All" = Brobot 1 \'answers\', Brobot 2 \'follows up\', no repeats'.
 var gopodFollowingUp sync.Map
 
-// gopodDialZero: a Brobot answering a line to both (KP*, "All") answers at the dial's 0% - as
-// Brobot 1 or 2, the party-bro GOPOD rep, not the persona he hosts (gopodPersonaProfileRead).
-var gopodDialZero sync.Map // esn -> true
-
-// gopodPersonaCalled: a Brobot whose hosted persona (DOC, PIP) was called for this line - by its
-// key or its name, live or scripted. Only then does the persona answer; otherwise he answers as
-// himself, Brobot 1 or 2, the default persona.
-var gopodPersonaCalled sync.Map // esn -> true
-
-// gopodAtDialZero: the Brobot by this name is answering as himself (the dial's 0%) - always, unless
-// his hosted persona was called (gopodPersonaCalled).
+// gopodAtDialZero: the Brobot body by this name is answering as himself (the dial's 0%) - not as a
+// persona he hosts (gopodAnswerer).
 func gopodAtDialZero(name string) bool {
-	for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
-		if gopodBrobotName(esn) == name {
-			if _, ok := gopodDialZero.Load(esn); ok {
-				return true
-			}
-			_, called := gopodPersonaCalled.Load(esn)
-			return !called
-		}
-	}
-	return false
+	return gopodIsBrobotBody(name) && gopodAnswerer(name) == name
 }
 
-// gopodCallPersonaIn: the line names the persona this Brobot hosts ("Doc, ...") - it answers this
-// line; the returned func ends the call.
-func gopodCallPersonaIn(esn, text string) func() {
-	hosted := gopodHostedPersona(gopodBrobotName(esn))
-	if hosted == "" || gopodAnyNamed(text) != hosted {
-		return func() {}
-	}
-	if _, already := gopodPersonaCalled.LoadOrStore(esn, true); already {
-		return func() {}
-	}
-	return func() { gopodPersonaCalled.Delete(esn) }
-}
-
-// GOLDEN root: a Brobot body and the persona answering from it are two names.
+// GOLDEN root: a Brobot body and the persona answering from it are two names - the persona his
+// answer's line is for (gopod_line_answerer.go), else the body himself.
 func gopodAnswerer(name string) string {
-	if !gopodIsBrobotBody(name) || gopodAtDialZero(name) {
+	if !gopodIsBrobotBody(name) {
 		return name
 	}
-	if p := gopodHostedPersona(name); p != "" {
-		return p
+	if as := gopodAnsweringOn(gopodBrobotESN(name)); as != "" {
+		return as
 	}
 	return name
 }

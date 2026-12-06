@@ -3154,6 +3154,8 @@
           for (var i = 0; i < lit.length; i++) {
             if (lit[i].textContent.indexOf(ball.call) >= 0) { show(); return; }
           }
+          // force-show: the bubble has said all its words - nothing in it stays hidden
+          if (bubble.querySelector(".brobot-say.spoken") && !bubble.querySelector(".brobot-say:not(.spoken)")) { show(); }
         });
         watch.observe(bubble, { subtree: true, attributes: true, attributeFilter: ["class"] });
         var most = setTimeout(show, 30000); // never left hidden
@@ -3449,6 +3451,14 @@
         fetch("/api-sdk/gopod_page_note", { method: "POST", body: body }).catch(function () { /* Wire-Pod gone */ });
       }
       window.addEventListener("error", function (ev) { pageError((ev.message || "error") + " at " + (ev.lineno || "?")); });
+      // force-load: any picture that fails to load tries once more (topic pictures keep their own retries)
+      document.addEventListener("error", function (ev) {
+        var img = ev.target;
+        if (!img || img.tagName !== "IMG" || img.dataset.forceLoaded || !img.src) { return; }
+        img.dataset.forceLoaded = "1";
+        var src = img.src;
+        setTimeout(function () { img.src = src + (src.indexOf("?") < 0 ? "?" : "&") + "force=" + Date.now(); }, 1000);
+      }, true);
       window.addEventListener("unhandledrejection", function (ev) { pageError("promise: " + (ev.reason && ev.reason.message || ev.reason)); });
       var feedItemMaxMs = 90000;
       function runFeedQueue() {

@@ -646,8 +646,10 @@ func gopodRecordSay(brobot, text string) {
 	gopodRecordSayBy(brobot, text, gopodPersonaShown(brobot))
 }
 
+// gopodRecordSayBy: the robot brobot says text as the persona by, for as long as he says it.
 func gopodRecordSayBy(brobot, text, by string) {
 	esn := gopodBrobotESN(brobot)
+	defer gopodAnswerAs(esn, by)()
 	if marker := gopodBrobotsSettings.ScriptedSplit.SegmentMarker; marker != "" && !strings.Contains(text, marker) {
 		text = strings.Join(gopodSentences(text), " "+marker)
 	}

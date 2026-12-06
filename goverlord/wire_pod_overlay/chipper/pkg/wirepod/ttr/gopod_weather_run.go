@@ -160,16 +160,11 @@ func gopodWeatherRunESN(who string) string {
 	return ""
 }
 
-// gopodWeatherRunSay: who says these lines, one turn - a persona on a Brobot by the robot (his
-// persona called), anyone else in his own voice. A variable, so a test can listen.
+// gopodWeatherRunSay: who says these lines, one turn - a persona on a Brobot by the robot, as that
+// persona; anyone else in his own voice. A variable, so a test can listen.
 var gopodWeatherRunSay = func(who string, lines []string) {
 	if esn := gopodWeatherRunESN(who); esn != "" {
-		body := gopodBrobotName(esn)
-		if who != body {
-			gopodPersonaCalled.Store(esn, true)
-			defer gopodPersonaCalled.Delete(esn)
-		}
-		gopodRecordSay(body, strings.Join(lines, "\n"))
+		gopodRecordSayBy(gopodBrobotName(esn), strings.Join(lines, "\n"), who)
 		return
 	}
 	gopodSayLinesInBubble(who, lines, true)

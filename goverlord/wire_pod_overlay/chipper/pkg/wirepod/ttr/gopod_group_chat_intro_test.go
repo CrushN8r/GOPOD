@@ -93,7 +93,7 @@ func TestIntroWeatherOrder(t *testing.T) {
 		if next {
 			gopodFollowingUp.Store(esn, true)
 		}
-		defer gopodCallPersonaIn(esn, q)() // "Hey Doc" calls Doc, as the answer does
+		defer gopodAnswerAs(esn, gopodLineTake(esn, q))() // "Hey Doc" calls Doc, as the answer does
 		defer func() {
 			gopodIntroFor.Delete(esn)
 			gopodIntroWeatherFor.Delete(esn)
