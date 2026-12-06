@@ -53,13 +53,22 @@ func gopodSystemSetMatch(text string) bool {
 	return false
 }
 
-// gopodSystemSetLine shows the typed line and its answer in a terminal bubble.
+// gopodSystemSetLine shows the typed line, reads it out like any typed line (Generating, the
+// hourglass, its voice), then its answer in a terminal bubble.
 func gopodSystemSetLine(esn, text, how string) {
 	to := gopodBrobotName(esn)
 	if esn == gopodTypedAll {
 		to = gopodLineTo("Brobots")
 	}
 	gopodOperatorShow(to, text, how)
+	go func() {
+		gopodOperatorRead(to, text, how)
+		gopodSystemSetAnswer(esn, to, text, how)
+	}()
+}
+
+// gopodSystemSetAnswer runs the system command and posts its answer.
+func gopodSystemSetAnswer(esn, to, text, how string) {
 	answer := ""
 	if how != "Typed text" {
 		answer = gopodSystemText("system_set.keyboard_only")
