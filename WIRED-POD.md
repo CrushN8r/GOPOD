@@ -275,7 +275,7 @@ If you're asked about no cloud, no wifi or no monthly bill, reveal these, in ord
 ## 6. The Brobots on WireOS
 
 Both Brobots run the GOPOD OTA: our own build of [WireOS](https://github.com/os-vector/wire-os)
-(3.0.2.100d), a maintained Vector OS, and stay on Wire-Pod. Updates come as an OTA; after one, a
+(3.0.2.101d), a maintained Vector OS, and stay on Wire-Pod. Updates come as an OTA; after one, a
 Brobot may need pairing again in Wire-Pod's Bot Setup.
 
 **The GOPOD OTA.** One OS image, built on the author's rig from working copies of
@@ -288,11 +288,15 @@ robot programs can also be deployed on their own later. What GOPOD adds:
   `anki/rampost/anki_dev_unit.h` (184x96, RGB565).
 - **The boot loop:** below, in the image too; each Brobot's own loop is copied on after the
   install.
+- **GOPOD by name:** his settings page is "GOPOD Mods", his debug page "GOPOD Webservices", and his
+  info screen (double-press his backpack button) reads "OS: GOPOD WireOS" with the CrushN8r mark in
+  its corner (`gopod/make_info_mark.py`). His eyes stay his own; the version number stays plain.
 
-Build: `./build/build.sh -nd -bt dev -v 100` on the Jetson (bare metal, about 100 GB free, a few
+Build: `./build/build.sh -nd -bt dev -v 101` on the Jetson (bare metal, about 100 GB free, a few
 hours; `/bin/sh` pointed at bash for the build, back to dash after) gives
-`_build/vicos-3.0.2.100d.ota`. Install: serve `_build` on the local network, then on the Brobot
-`update-os http://<your-computer>:<port>/vicos-3.0.2.100d.ota` - about two minutes, then he
+`_build/vicos-3.0.2.101d.ota` (the number after `-v` goes up one per build). Install: serve
+`_build` on the local network, then on the Brobot
+`update-os http://<your-computer>:<port>/vicos-3.0.2.101d.ota` - about two minutes, then he
 reboots and Wire-Pod has him back. **Gotcha:** two tools the build downloads for itself, `protoc`
 and `upx`, can fail to arrive on a machine with a broken IPv6 route: fetch them into
 `~/.anki/protoc/dist/31.1` and `~/.anki/upx/dist/5.0.1` first.
