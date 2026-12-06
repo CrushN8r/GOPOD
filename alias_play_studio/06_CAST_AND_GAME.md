@@ -44,6 +44,10 @@ The GOPOD game. Reveal these, in order, in your own words:
   line hands it to his answer, and it answers from him only while that answer lasts - nothing is
   kept on a body between lines (`gopod_line_answerer.go`). Locked by `TestLineOwnsItsAnswerer` and
   `TestNoPerBodyPersonaMarks`.
+- **Every line gets a voice:** typed and numpad lines are read aloud (Generating, the hourglass, then
+  the voice), `system-` lines too; a mic line is not, it was said aloud already. A persona with a
+  robot body speaks from the robot; every other persona with its own assigned voice
+  (`reporter_voices.read_lines_from`). Exceptions only where a run needs them.
 - **The stereo dial** (`host_pairs`): 0 is all base persona, 100 all host persona, anything between
   a blend - said in the prompt as a share.
 - **One persona schema for everyone:** a card's head is its labels, written once; every setting,

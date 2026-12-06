@@ -28,7 +28,7 @@
 13. CRUSHN8R Mission: (to come)
 
 ## House rules
-1. (to come)
+1. Every line gets a voice: what the Goverlord types or keys on the numpad is read aloud (Generating, the hourglass, then the voice) - a mic line is not, it was said aloud already. A persona with a robot body speaks from the robot; every other persona speaks with its own assigned voice. Exceptions are added only where a run needs them.
 2. (to come)
 3. (to come)
 4. (to come)
