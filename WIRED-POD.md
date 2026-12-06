@@ -274,9 +274,54 @@ If you're asked about no cloud, no wifi or no monthly bill, reveal these, in ord
 
 ## 6. The Brobots on WireOS
 
-Both Brobots run [WireOS](https://github.com/os-vector/wire-os) (3.0.2), a maintained Vector OS,
-and stay on Wire-Pod. Updates come as an OTA; after one, a Brobot may need pairing again in
-Wire-Pod's Bot Setup.
+Both Brobots run the GOPOD OTA: our own build of [WireOS](https://github.com/os-vector/wire-os)
+(3.0.2.100d), a maintained Vector OS, and stay on Wire-Pod. Updates come as an OTA; after one, a
+Brobot may need pairing again in Wire-Pod's Bot Setup.
+
+**The GOPOD OTA.** One OS image, built on the author's rig from working copies of
+[wire-os](https://github.com/os-vector/wire-os) (the whole OS) and
+[wire-os-victor](https://github.com/os-vector/wire-os-victor) (the robot programs), both on a
+`gopod-branding` branch (not published yet). The two agree on version (compat 210), so the
+robot programs can also be deployed on their own later. What GOPOD adds:
+- **The first boot screen:** the CrushN8r logo, shown the moment a Brobot powers on (it replaces
+  the WireOS logo). `gopod/make_rampost_logo.py` turns a picture into
+  `anki/rampost/anki_dev_unit.h` (184x96, RGB565).
+- **The boot loop:** below, in the image too; each Brobot's own loop is copied on after the
+  install.
+
+Build: `./build/build.sh -nd -bt dev -v 100` on the Jetson (bare metal, about 100 GB free, a few
+hours; `/bin/sh` pointed at bash for the build, back to dash after) gives
+`_build/vicos-3.0.2.100d.ota`. Install: serve `_build` on the local network, then on the Brobot
+`update-os http://<your-computer>:<port>/vicos-3.0.2.100d.ota` - about two minutes, then he
+reboots and Wire-Pod has him back. **Gotcha:** two tools the build downloads for itself, `protoc`
+and `upx`, can fail to arrive on a machine with a broken IPv6 route: fetch them into
+`~/.anki/protoc/dist/31.1` and `~/.anki/upx/dist/5.0.1` first.
+
+<details><summary>Game card: the GOPOD OTA</summary>
+<!-- gopod topic: 07_gopod_ota -->
+
+# the GOPOD OTA
+- **chapter:** The brain and the rig
+
+- **words:** ota, gopod ota, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed
+- **reminder:** Hey, that reminds me... We run our own OS - the GOPOD OTA.
+- **say 1:** We run the GOPOD OTA - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
+- **notes 1:** the GOPOD OTA | our own WireOS build | keeps Vectors alive
+- **say 2:** Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
+- **notes 2:** CrushN8r logo first | our own boot loop | two minutes, back at the party
+- **summary:** the GOPOD OTA: our own WireOS build, keeps Vectors alive | CrushN8r logo first, our own boot loop, two minutes to install
+- **source:** WIRED-POD.md
+- **ask 1:** Brobot 1, what's your operating system?
+- **ask 2:** Brobot 2, what's the first thing we see when you boot?
+
+---
+
+The GOPOD OTA: the Brobots run their own build of WireOS, the community-made OS that keeps Vector robots alive after their company's cloud shut down. GOPOD made it its own: the CrushN8r logo is the first screen at power-on, then each Brobot's own boot loop until he's up. One file to install, about two minutes, and Wire-Pod has him back.
+If you're asked about your OS, an update or your boot screen, reveal these, in order, in your own words:
+1. We run the GOPOD OTA - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
+2. Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
+
+</details>
 
 **The GOPOD boot loop.** While a Brobot boots, his face loops four cards: his own (BROBOT 1
 BOOTING, BROBOT 2 BOOTING) | Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation
@@ -285,7 +330,8 @@ Vector 2.0 screen): raw frames the robot loops at 24 fps until he's up. Made by
 `make_boot_anim.py --brobot N`, kept on the author's rig in a working copy of
 [wire-os-victor](https://github.com/os-vector/wire-os-victor) (not published yet), and
 copied onto each Brobot over SSH (the system made writable for the
-copy, his original kept beside it as `.stock`). An OTA replaces it: copy it again after one.
+copy, his original kept beside it as `.stock`). An OTA (the GOPOD OTA included, which carries a
+shared loop) replaces it: copy each Brobot's own again after one.
 
 **Show settings.** `goinit` starts a session: the repo, Wire-Pod restarted. It reads each
 Brobot's OS; the 1.6-rebuild switches (`gofps` for the frame rate, `gopower` for the

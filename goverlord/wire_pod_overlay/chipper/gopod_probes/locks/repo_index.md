@@ -189,6 +189,7 @@
 - Part 3: the offline LLM
 - our local brain
 - 6. The Brobots on WireOS
+- the GOPOD OTA
 - 7. Where this stands
 
 ## alias_play_studio/02_SONGS.md

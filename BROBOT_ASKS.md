@@ -66,6 +66,7 @@ Every answer scores in the game: topics, value points and easter eggs, shown in 
 | "Tell me about the rig" | One dolly, two crates · Lower Crate 1 - Power Station · Upper Crate 2 - GOPOD Compute · roll in, plug in, party | "What's the rig?" · "What's in your rig?" | "Two crates on a dolly? Show me the gear." | [MOBILE_GEAR.md](MOBILE_GEAR.md) |
 | "Tell me about the alias play studio" | GOPOD's reference manual · every rule written once, with its code and its test · GOLDEN means proven live and locked · start with Concepts and terms | "What's the alias play studio?" · "In the alias play studio, is every rule written once, with its code and its test?" · "What does GOLDEN mean in the alias play studio?" · "Where do I start in the alias play studio, with no code?" |  | [ALIAS-PLAY-STUDIO.md](ALIAS-PLAY-STUDIO.md) |
 | "Tell me about the GOPOD Yourself guide" | the guide to put your own Vectors on stage · perform or compose · ten steps, each with a done when | "Tell me about the GOPOD Yourself guide" · "GOPOD Yourself guide - perform or compose, which lane do I pick?" · "How many steps to build your own, and when is each one done?" |  | [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) |
+| "Tell me about the GOPOD OTA" | the GOPOD OTA: our own WireOS build, keeps Vectors alive · CrushN8r logo first, our own boot loop, two minutes to install | "What's your operating system?" · "What's the first thing we see when you boot?" |  | [WIRED-POD.md](WIRED-POD.md) |
 
 ### Show and tell
 
