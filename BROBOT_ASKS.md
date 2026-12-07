@@ -148,6 +148,16 @@ Every answer scores in the game: topics, value points and easter eggs, shown in 
 | "Tell me about your legacy" | Doc's lesson: always learn & teach how to think, not what to think | "What's your legacy?" | "When the lights go out, what's your legacy? What's the point of all this?" |  |
 | "Tell me about due credit" | Gangster Granny: a 93-year-old woman always willing to help others · she helped Master CrushN8r, he drove her around town · his thanks to his sweet, adorable, gangster granny in a sparkly bling cap | "Who's Gangster Granny?" · "How did Gangster Granny help Master CrushN8r, and how did he help her?" · "What's Master CrushN8r's thanks to Gangster Granny?" | "Who's Gangster Granny, and why does she get due credit?" |  |
 
+### Paradise Gaming Centre
+
+| Ask | What you get | Also ask | The probers | More in |
+|---|---|---|---|---|
+| "Tell me about Paradise Gaming Centre" | Paradise Gaming Centre · 2340 Dougall Avenue, Windsor · bingo and a Vegas-style games room · supports Windsor-Essex charities |  |  | [01_paradise_gaming_centre.md](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md) |
+| "Tell me about games at Paradise" | Paper bingo and electronic bingo · Play-On-Demand (POD) games, progressive jackpots · Vegas-style games room · Passport loyalty program |  |  | [01_paradise_gaming_centre.md](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md) |
+| "Tell me about visiting Paradise" | Dougall Ave / Tecumseh area · concessions on site · daytime and evening sessions · parking and accessibility |  |  | [01_paradise_gaming_centre.md](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md) |
+| "Tell me about Paradise and the community" | CGEG runs it · play raises money for local charities · CGEG's other halls: All-Star, Breakaway · a different scale from Caesars Windsor |  |  | [01_paradise_gaming_centre.md](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md) |
+| "Tell me about Paradise's grand opening" | A grand opening or refreshed experience · new games, session expansions, room updates to watch for · a first-visit checklist · friendly staff, social atmosphere |  |  | [01_paradise_gaming_centre.md](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md) |
+
 ---
 
 GOPOD — [README](README.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)
