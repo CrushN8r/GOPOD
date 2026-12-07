@@ -185,6 +185,13 @@ Tell me about visiting paradise | goverlord/wire_pod_overlay/chipper/gopod_probe
 Tell me about paradise and the community | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
 Tell me about paradise grand opening | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
 Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
+Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
+Tell me about police services and access | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
+Tell me about police community programs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
+Tell me about police careers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/04_police_careers.md
+Tell me about police and public safety | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
+Tell me about thank you for your service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
+Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
 Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 Tell me about groups | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
 Tell me about group doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md

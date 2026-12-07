@@ -60,6 +60,7 @@
 - Booking
 - Legacy and wrap-up
 - Paradise Gaming Centre
+- Windsor Police Service - Thank You for Your Service
 
 ## CONTRIBUTING.md
 - Contributing to GOPOD
@@ -1415,6 +1416,27 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
 - Paradise Gaming Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
+- Windsor Police Service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
+- police services and access
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
+- police community programs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/04_police_careers.md
+- police careers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
+- police and public safety
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
+- thank you for your service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
+- Windsor Police Service - Thank You for Your Service
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 - Go for it

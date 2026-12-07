@@ -548,6 +548,27 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
 - words: paradise gaming centre
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
+- words: windsor police service, windsor police, wps, goyeau street, police record check, record check, record checks, online crime reporting, online reporting, collision reporting centre, non-emergency, victim support, survivor support, vip program, values influences and peers, youth in policing, yipi, auxiliary patrol, problem-oriented policing, pop unit, crisis response team, nurse police team, police week, police careers, police recruitment, police cadet, cadet path, join the police, specialty units, crime prevention, border city, windsor-detroit, public safety, thank you for your service, police appreciation, support our police, civilian members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
+- words: police services and access
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
+- words: police community programs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/04_police_careers.md
+- words: police careers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
+- words: police and public safety
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
+- words: thank you for your service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
+- words: windsor police service
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 - words: go for it
 
