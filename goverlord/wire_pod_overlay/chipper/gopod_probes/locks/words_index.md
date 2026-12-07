@@ -530,6 +530,24 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
 - words: legacy and wrap up
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
+- words: paradise gaming centre, paradise gaming center, paradise gaming, paradise casino, paradise bingo, paradise games, play-on-demand, play on demand, progressive jackpot, progressive jackpots, passport loyalty, passport program, electronic bingo, paper bingo, dougall avenue, dougall ave, visiting paradise, paradise hours, paradise parking, cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars, paradise grand opening, paradise opening, grand opening
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
+- words: games at paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
+- words: visiting paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
+- words: paradise and the community
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
+- words: paradise grand opening, paradise s grand opening
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
+- words: paradise gaming centre
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 - words: go for it
 

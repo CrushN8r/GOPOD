@@ -179,6 +179,12 @@ Tell me about legacy | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clu
 Tell me about due credit | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
 Tell me about gopod yourself | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
 Tell me about legacy and wrap up | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
+Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
+Tell me about games at paradise | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
+Tell me about visiting paradise | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
+Tell me about paradise and the community | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
+Tell me about paradise grand opening | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
+Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
 Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 Tell me about groups | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
 Tell me about group doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md

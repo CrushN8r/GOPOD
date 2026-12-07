@@ -2,6 +2,7 @@
 
 - **words:** cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars
 - **summary:** CGEG runs it | play raises money for local charities | CGEG's other halls: All-Star, Breakaway | a different scale from Caesars Windsor
+- **ask 1:** Brobot 2, what is CGEG?
 - **source:** goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
 
 ---

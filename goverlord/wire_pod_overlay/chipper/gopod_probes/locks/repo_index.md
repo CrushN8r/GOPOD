@@ -59,6 +59,7 @@
 - Accessmath: GOPOD for everyone
 - Booking
 - Legacy and wrap-up
+- Paradise Gaming Centre
 
 ## CONTRIBUTING.md
 - Contributing to GOPOD
@@ -1396,6 +1397,24 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
 - Legacy and wrap-up
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
+- Paradise Gaming Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
+- games at Paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
+- visiting Paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
+- Paradise and the community
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
+- Paradise's grand opening
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
+- Paradise Gaming Centre
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 - Go for it

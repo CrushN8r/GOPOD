@@ -3,6 +3,7 @@
 - **words:** paradise gaming centre, paradise gaming center, paradise gaming, paradise casino, paradise bingo
 - **ask:** Tell me about Paradise Gaming Centre
 - **summary:** Paradise Gaming Centre | 2340 Dougall Avenue, Windsor | bingo and a Vegas-style games room | supports Windsor-Essex charities
+- **ask 1:** Brobot 1, what is Paradise Gaming Centre?
 - **source:** goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
 
 ---
