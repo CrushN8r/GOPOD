@@ -104,7 +104,7 @@ Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test
 
 | Test | What it checks |
 |---|---|
-| `weather-live` | the weather service answers for the usual place |
+| `weather-live` | the weather service answers for the usual place; its sky has a sky line, and the model gets it in words |
 | `weather-offline` | with no weather service, the offline line is said |
 | `time-place` | PLAYHEAD's time and place line |
 | `takes` | the managers take the right lines |
@@ -115,7 +115,7 @@ Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test
 | `eggs` | the egg list: chapters (less not_eggs), no surprise eggs, no weather |
 | `game` | every topic, value point and Easter egg is found by its own words (no robots, no model) |
 | `admin-run` | the 100% admin run, every line in order through the game: every value point, egg and prize, and no dry reminder (no robots, no model; the live game is put back) |
-| `preshow` | the pre-show pass, simulated: the comm check's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply (no robots, no model) |
+| `preshow` | the pre-show pass, simulated: the comm check's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply, a voltage dip dizzy off the charger only (no robots, no model) |
 | `probers-list` | the probers list - the operator's own probers from his saved sessions, through the topic loader: the right topic first, lightning against the word triggers (no robots, no model) |
 | `lookups` | the lookups list - each persona's question looks up the cards it should, in order: look-up drift caught (no robots, no model) |
 | `eggvoice` | an Easter egg voice is made from its kept pieces and a live title, joined |

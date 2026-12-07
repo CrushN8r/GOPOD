@@ -54,6 +54,15 @@ func gopodPreshowLine() (bool, string) {
 			parts = append(parts, fmt.Sprintf("battery at 3.6 V: %s: %q -> Brobot 2: %q", guard, gopodCut(warning, 70), gopodCut(reply, 70)))
 		}
 	}
+	if dip := gopodBrobotsSettings.BatteryWatch.DipVolts; dip > 0 {
+		onCharger, _ := gopodBatteryDecide(false, 4.08, 4.08-dip-0.01, false, true, false)
+		offCharger, _ := gopodBatteryDecide(false, 4.08, 4.08-dip-0.01, false, false, false)
+		if onCharger || !offCharger {
+			problems = append(problems, fmt.Sprintf("battery dip: on the charger says dizzy=%v, off it=%v (want false, true)", onCharger, offCharger))
+		} else {
+			parts = append(parts, "a voltage dip: dizzy off the charger, not on it")
+		}
+	}
 	line := strings.Join(parts, " · ")
 	if len(problems) > 0 {
 		line += " - " + strings.Join(problems, "; ")
