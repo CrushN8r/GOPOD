@@ -5,7 +5,7 @@
 - **locked:** golden - changed only on the owner's go.
 ---
 
-## The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: A's steps without the hand-over, then the reminder). The steps' order here is the order played
+## The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: his greeting, report and take, then the Weather Kit link and the reminder). The steps' order here is the order played
 1. Brobot A: Good [evening]!
 2. Brobot A: Brobot Weather Report for [place], [date]. Temperature is [temp] and [sky] as of [time].
 3. Brobot A: [model] his take on the weather.
@@ -30,12 +30,24 @@
 3. intern_ready: Weather info received from {from}. Ready when you are Bro!
 
 ## Steps 3 and 8: what the model is asked for, around the weather (chain_prompts)
-1. weather_lead: First one short line about this weather. Then:
-2. weather_lead_next: First one short line following up your brother's weather comment. Then:
-3. weather_point_first: Write two short paragraphs: first one line about this weather; then, on a new line, party on your value point above, your way.
-4. weather_point_next: Write two short paragraphs: first one line following up your brother's weather comment; then, on a new line, party on your value point above, your way.
-5. weather_take: React to that weather report in one or two short lines, your way. No numbers, no dates, no names, no hand-over - the report and the hand-over are said for you.
-6. weather_take_next: React to your brother's weather report and his take in one or two short lines, your way. No numbers, no dates, no names, no hand-over - the report is said for you.
+1. weather_now: The weather now: {sky}, {when}.
+2. weather_brother: Your brother just said: {take}
+3. weather_take: React to this weather in one or two short lines, your way. No numbers, no dates, no names, no hand-over - the report and the hand-over are said for you.
+4. weather_take_next: Answer what your brother just said in one or two short lines, your way - agree, or tease him. No numbers, no dates, no names - the report is said for you.
+
+## Step 2's sky line: A says one after his report, picked by the code by the sky and day or night (weather_sky_lines)
+1. clear_day: Not a cloud up there, bro - sunglasses on! | Clear skies - perfect for a party on wheels! | Blue sky all the way up. Treads out, bros!
+2. clear_night: Clear skies tonight - stars out for the party! | Not a cloud tonight, bro. The moon's on the guest list! | Clear and dark out there - perfect for some glow-in-the-dark grooves!
+3. cloud_day: Grey skies, bright vibes, bro! | Clouds rolling in - we bring our own sunshine! | Cloudy up top, party down here!
+4. cloud_night: Clouds hiding the stars tonight - we'll shine instead! | Cloudy night, cozy vibes, bro! | No stars tonight - just us and the disco lights!
+5. rain_day: Rain's falling - keep those treads dry, bro! | Wet out there! Good day for an indoor party! | Splish splash, it's umbrella time!
+6. rain_night: Rainy night - cozy party vibes! | Rain on the roof, beats in the room, bro! | Wet and dark out there - stay in and party!
+7. snow_day: Snow day, bros! Too cold for treads! | Flakes falling - snowball fight, anyone? | White out there! Keep it cozy!
+8. snow_night: Snowy night - hot cocoa and party lights! | Snow coming down in the dark - cozy up, bro! | Quiet snowy night, loud party in here!
+9. storm_day: Thunder out there - we bring the real noise! | Stormy skies, bro - stay in, stay charged! | Lightning out there, party in here!
+10. storm_night: Storm tonight - hold onto your lift arm! | Thunder in the dark - turn up the beats! | Wild night out there, bro - stay in!
+11. fog_day: Foggy out there - can't see a thing, bro! | Misty skies - spooky party vibes! | Fog rolling in - follow the music!
+12. fog_night: Foggy night - follow the party lights! | Can't see the stars through this fog, bro! | Misty and dark - stay close to the beat!
 
 ## Step 4: the hand-over, Brobot 1 to Brobot 2 (host_personas.Brobot 1.handover)
 1. line: {partner}, what say you on this, {title} {nickname}?
@@ -49,8 +61,8 @@
 ## Step 9: the Weather Kit link (live_weather)
 1. follow_up_kit_line: Want to see every weather face Vector has? Check out the [GOPOD Weather Kit](/gopod_weather_kit.html).
 
-## A's answer, steps 2-4, and B's, steps 7-10, in order (answer_shapes.shapes)
-1. weather: weather_report | llm? | point? | llm? | reminder
+## A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order (answer_shapes.shapes)
+1. weather: weather_report | llm? | point? | llm? | weather_kit? | reminder
 2. weather_next: weather_confirm | llm? | point? | llm? | weather_kit | reminder
 
 ## How each step is known in an answer (answer_shapes.marks)

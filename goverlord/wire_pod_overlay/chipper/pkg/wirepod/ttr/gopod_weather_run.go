@@ -197,13 +197,14 @@ var gopodWeatherRunSlotRE = regexp.MustCompile(`\s*\[[^\]]*\]`)
 
 // gopodWeatherRunPlay plays the golden weather run with a (and b, or alone): each step in the
 // card's order, each line the code says from its own setting, the [model] lines from the model in
-// the speaker's persona. Alone: A's steps without the hand-over, then B's reminder in A's voice.
+// the speaker's persona. Alone: A's steps without the hand-over, then the Weather Kit link and the
+// reminder in A's voice.
 func gopodWeatherRunPlay(a, b, question string) {
 	seq := gopodStopSeq.Load()
 	place := gopodWeatherPlace(question)
 	logger.Println("GOPOD_WEATHER_RUN " + a + " / " + b + ": " + question)
 	who := func(s gopodWeatherRunStep) string {
-		if s.Who == "B" {
+		if s.Who == "B" && b != "" {
 			return b
 		}
 		return a
@@ -222,7 +223,7 @@ func gopodWeatherRunPlay(a, b, question string) {
 			return
 		}
 		kind := gopodWeatherRunKind(s)
-		if b == "" && (kind == "handover" || (s.Who == "B" && kind != "reminder")) {
+		if b == "" && (kind == "handover" || (s.Who == "B" && kind != "kit" && kind != "reminder")) {
 			continue
 		}
 		if kind == "brain" {
@@ -248,10 +249,12 @@ func gopodWeatherRunPlay(a, b, question string) {
 				report = line
 			}
 		case "model":
-			key := "weather_take"
-			context := report
+			key, context := "weather_take", gopodWeatherNowWords(place)
+			if context == "" {
+				context = report
+			}
 			if s.Who == "B" {
-				key, context = "weather_take_next", report+"\n"+gopodCallName(a)+": "+take
+				key, context = "weather_take_next", strings.ReplaceAll(gopodBrobotsSettings.ChainPrompts["weather_brother"], "{take}", take)
 			}
 			prompt := strings.TrimSpace(gopodPersonaPrompt(w) + "\n\n" + context + "\n\n" + gopodBrobotsSettings.ChainPrompts[key])
 			line = strings.TrimSpace(gopodDropSpeakerLabels(gopodOllamaAsk(prompt, 80, 0.9)))
@@ -273,6 +276,11 @@ func gopodWeatherRunPlay(a, b, question string) {
 			speaker = w
 		}
 		turn = append(turn, line)
+		if kind == "report" {
+			if sky := gopodWeatherSkyLine(place); sky != "" {
+				turn = append(turn, sky)
+			}
+		}
 	}
 	flush()
 }

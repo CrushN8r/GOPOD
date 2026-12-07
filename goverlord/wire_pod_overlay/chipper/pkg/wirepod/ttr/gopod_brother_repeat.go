@@ -19,6 +19,16 @@ func gopodRememberOwnWords(esn, reply string) {
 	gopodBrotherWords.Unlock()
 }
 
+// gopodBrotherLastWords: what a follow-up's brother said in his newest reply (his own words).
+func gopodBrotherLastWords(esn string) string {
+	if !gopodIsFollowingUp(esn) {
+		return ""
+	}
+	gopodBrotherWords.Lock()
+	defer gopodBrotherWords.Unlock()
+	return strings.TrimSpace(strings.Join(strings.Fields(gopodBrotherWords.last[gopodBrotherOf(esn)]), " "))
+}
+
 // gopodBrotherSaid: a follow-up's brother ended his newest reply with this line.
 func gopodBrotherSaid(esn, line string) bool {
 	if !gopodIsFollowingUp(esn) {

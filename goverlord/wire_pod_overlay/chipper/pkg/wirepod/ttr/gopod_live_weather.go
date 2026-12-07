@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"math/rand"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -360,6 +361,82 @@ func gopodLiveWeatherLine(esn, place string) string {
 	where, clock := gopodPlaceAndClock(esn, facts)
 	return fmt.Sprintf("%s, %s, %d, %s, and %s, as of %s.",
 		where, facts.Local.Format("January 2"), facts.Local.Year(), units, facts.Description, clock)
+}
+
+// gopodWeatherSky: the weather at place in words - its kind (storm, snow, rain, fog, cloud, clear),
+// day or night, the sky as reported and the time of day (morning, afternoon, evening, night).
+func gopodWeatherSky(place string) (kind, dayNight, sky, when string, ok bool) {
+	facts, err := gopodLiveWeatherFacts(place)
+	if err != nil && place != "" {
+		facts, err = gopodLiveWeatherFacts("")
+	}
+	if err != nil {
+		return "", "", "", "", false
+	}
+	d := strings.ToLower(facts.Description)
+	has := func(words ...string) bool {
+		for _, w := range words {
+			if strings.Contains(d, w) {
+				return true
+			}
+		}
+		return false
+	}
+	switch {
+	case has("thunder"):
+		kind = "storm"
+	case has("snow", "sleet"):
+		kind = "snow"
+	case has("rain", "drizzle", "shower"):
+		kind = "rain"
+	case has("mist", "fog", "haze", "smoke", "dust", "sand"):
+		kind = "fog"
+	case has("cloud", "overcast"):
+		kind = "cloud"
+	default:
+		kind = "clear"
+	}
+	h := facts.Local.Hour()
+	dayNight = "night"
+	if h >= 6 && h < 18 {
+		dayNight = "day"
+	}
+	switch {
+	case h >= 5 && h < 12:
+		when = "morning"
+	case h >= 12 && h < 17:
+		when = "afternoon"
+	case h >= 17 && h < 21:
+		when = "evening"
+	default:
+		when = "night"
+	}
+	return kind, dayNight, facts.Description, when, true
+}
+
+// gopodWeatherSkyLine: a line for the sky at place, by day or night (weather_sky_lines), picked by
+// the code; "" offline or with none.
+func gopodWeatherSkyLine(place string) string {
+	kind, dayNight, _, _, ok := gopodWeatherSky(place)
+	if !ok {
+		return ""
+	}
+	lines := gopodBrobotsSettings.WeatherSkyLines[kind+"_"+dayNight]
+	if len(lines) == 0 {
+		return ""
+	}
+	return strings.TrimSpace(lines[rand.Intn(len(lines))])
+}
+
+// gopodWeatherNowWords: the weather for the model in words only - the sky and the time of day, no
+// numbers (chain_prompts.weather_now); "" offline.
+func gopodWeatherNowWords(place string) string {
+	_, _, sky, when, ok := gopodWeatherSky(place)
+	format := strings.TrimSpace(gopodBrobotsSettings.ChainPrompts["weather_now"])
+	if !ok || format == "" {
+		return ""
+	}
+	return strings.NewReplacer("{sky}", sky, "{when}", when).Replace(format)
 }
 
 // gopodWeatherReportLine: the weather line in a weather_lines format - "report" (first or only) or

@@ -56,7 +56,8 @@ func gopodBatteryDecide(said bool, prev, volts float64, charging, onCharger, ful
 	if charging || full {
 		return false, false
 	}
-	dip := bw.DipVolts > 0 && prev > 0 && volts > 0 && prev-volts >= bw.DipVolts
+	// a dip counts off the charger only: on it, the voltage settles when charging stops (topped off)
+	dip := !onCharger && bw.DipVolts > 0 && prev > 0 && volts > 0 && prev-volts >= bw.DipVolts
 	if dip && !said {
 		return true, true
 	}

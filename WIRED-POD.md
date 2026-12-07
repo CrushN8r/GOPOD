@@ -281,7 +281,8 @@ Brobot may need pairing again in Wire-Pod's Bot Setup.
 **The GOPOD OTA.** One OS image, built on the author's rig from working copies of
 [wire-os](https://github.com/os-vector/wire-os) (the whole OS) and
 [wire-os-victor](https://github.com/os-vector/wire-os-victor) (the robot programs), both on a
-`gopod-branding` branch (not published yet). The two agree on version (compat 210), so the
+`gopod-branding` branch, published as [CrushN8r/wire-os](https://gh.ali360.cloudns.ch/CrushN8r/wire-os/tree/gopod-branding)
+and [CrushN8r/wire-os-victor](https://gh.ali360.cloudns.ch/CrushN8r/wire-os-victor/tree/gopod-branding). The two agree on version (compat 210), so the
 robot programs can also be deployed on their own later. What GOPOD adds:
 - **The first boot screen:** the CrushN8r logo, shown the moment a Brobot powers on (it replaces
   the WireOS logo). `gopod/make_rampost_logo.py` turns a picture into
@@ -307,9 +308,9 @@ and `upx`, can fail to arrive on a machine with a broken IPv6 route: fetch them 
 # the GOPOD OTA
 - **chapter:** The brain and the rig
 
-- **words:** ota, gopod ota, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed
+- **words:** ota, gopod ota, ota version, os version, what version, firmware version, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed
 - **reminder:** Hey, that reminds me... We run our own OS - the GOPOD OTA.
-- **say 1:** We run the GOPOD OTA - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
+- **say 1:** We run the GOPOD OTA, version 3.0.2.101d - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
 - **notes 1:** the GOPOD OTA | our own WireOS build | keeps Vectors alive
 - **say 2:** Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
 - **notes 2:** CrushN8r logo first | our own boot loop | two minutes, back at the party
@@ -322,7 +323,7 @@ and `upx`, can fail to arrive on a machine with a broken IPv6 route: fetch them 
 
 The GOPOD OTA: the Brobots run their own build of WireOS, the community-made OS that keeps Vector robots alive after their company's cloud shut down. GOPOD made it its own: the CrushN8r logo is the first screen at power-on, then each Brobot's own boot loop until he's up. One file to install, about two minutes, and Wire-Pod has him back.
 If you're asked about your OS, an update or your boot screen, reveal these, in order, in your own words:
-1. We run the GOPOD OTA - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
+1. We run the GOPOD OTA, version 3.0.2.101d - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
 2. Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
 
 </details>
@@ -331,8 +332,8 @@ If you're asked about your OS, an update or your boot screen, reveal these, in o
 BOOTING, BROBOT 2 BOOTING) | Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation
 `/anki/data/assets/cozmo_resources/config/engine/animations/boot_anim_20.raw` (160x80, the
 Vector 2.0 screen): raw frames the robot loops at 24 fps until he's up. Made by
-`make_boot_anim.py --brobot N`, kept on the author's rig in a working copy of
-[wire-os-victor](https://github.com/os-vector/wire-os-victor) (not published yet), and
+`make_boot_anim.py --brobot N`, in the `gopod-branding` branch of
+[CrushN8r/wire-os-victor](https://gh.ali360.cloudns.ch/CrushN8r/wire-os-victor/tree/gopod-branding), and
 copied onto each Brobot over SSH (the system made writable for the
 copy, his original kept beside it as `.stock`). An OTA (the GOPOD OTA included, which carries a
 shared loop) replaces it: copy each Brobot's own again after one.

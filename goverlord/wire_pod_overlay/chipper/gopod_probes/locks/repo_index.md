@@ -1013,16 +1013,17 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 - The weather run (GOLDEN, locked)
-- The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: A's steps without the hand-over, then the reminder). The steps' order here is the order played
+- The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: his greeting, report and take, then the Weather Kit link and the reminder). The steps' order here is the order played
 - Step 11: PLAYHEAD hands it to Cache PYC (managers)
 - Step 11: Thanks to the intern (bubble_notices.value_points)
 - Steps 2 and 7: A reports, B confirms - each in his own units (weather_lines)
 - Steps 3 and 8: what the model is asked for, around the weather (chain_prompts)
+- Step 2's sky line: A says one after his report, picked by the code by the sky and day or night (weather_sky_lines)
 - Step 4: the hand-over, Brobot 1 to Brobot 2 (host_personas.Brobot 1.handover)
 - Step 4: the hand-over, Brobot 2 to Brobot 1 (host_personas.Brobot 2.handover)
 - Step 2's sound: the weather sound plays as this lights up (weather_card)
 - Step 9: the Weather Kit link (live_weather)
-- A's answer, steps 2-4, and B's, steps 7-10, in order (answer_shapes.shapes)
+- A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order (answer_shapes.shapes)
 - How each step is known in an answer (answer_shapes.marks)
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/README.md

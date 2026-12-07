@@ -628,11 +628,15 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 		return sf
 	}
 	weatherAsk := gopodHasWholeWords(strings.ToLower(userMessage), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", userMessage)
-	packets := gopodTopicPackets(userMessage)
+	topicAsk := gopodDropCallName(gopodAnswerer(gopodBrobotName(esn)), userMessage) // "Hey DOC, ..." isn't about Doc
+	packets := gopodTopicPackets(topicAsk)
 	if weatherAsk {
 		packets = nil
 	}
-	packets = gopodExperiencePacks(userMessage, packets)
+	packets = gopodExperiencePacks(topicAsk, packets)
+	if weatherAsk {
+		packets = nil // a weather take has no value point
+	}
 	if gopodJobRouteWelcomeDue(gopodBrobotName(esn)) {
 		packets = nil
 	}
@@ -640,8 +644,8 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 		if note := gopodTopicPrePost(packet.Name, gopodTopicTouched(packet.Name)); note != "" {
 			facts = appendPromptSection(facts, []byte(note))
 		}
-		if line, sf, ok := gopodTopicSummary(packet.Name, userMessage); ok {
-			if _, point := gopodCoverageRevealFor(packet.Name, packet.Content, userMessage); point != "" {
+		if line, sf, ok := gopodTopicSummary(packet.Name, topicAsk); ok {
+			if _, point := gopodCoverageRevealFor(packet.Name, packet.Content, topicAsk); point != "" {
 				given = append(given, point)
 				summaryGiven = append(summaryGiven, point)
 			}
@@ -649,7 +653,7 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 			notice["points"] = append(notice["points"], line)
 			logger.Println("BROBOT_TOPIC_SUMMARY=" + packet.Name)
 		} else {
-			packFacts, point := gopodCoverageRevealFor(packet.Name, packet.Content, userMessage)
+			packFacts, point := gopodCoverageRevealFor(packet.Name, packet.Content, topicAsk)
 			facts = appendPromptSection(facts, packFacts)
 			if point != "" {
 				given = append(given, point)
@@ -660,7 +664,11 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	}
 	if note := gopodBrobotsSettings.LiveWeatherNote; note != "" && (gopodHasWholeWords(strings.ToLower(userMessage), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", userMessage)) {
 		if line, live := gopodWeatherSayAt(esn, gopodWeatherPlace(userMessage)); line != "" {
-			facts = appendPromptSection(facts, []byte(note+" "+line))
+			said := line
+			if words := gopodWeatherNowWords(gopodWeatherPlace(userMessage)); live && words != "" {
+				said = words // the sky and the time of day, no numbers to repeat
+			}
+			facts = appendPromptSection(facts, []byte(note+" "+said))
 			notice["weather"] = append(notice["weather"], gopodNoticeFill(gopodBrobotsSettings.BubbleNotices.ValuePoints.Weather, map[string]string{"line": line}))
 			logger.Println(fmt.Sprintf("BROBOT_LIVE_WEATHER=added live=%v", live))
 		}
@@ -705,6 +713,9 @@ func gopodScriptedSnippet(esn, userMessage, at, reply string) string {
 			kind = "confirm"
 		}
 		if line := gopodWeatherReportLine(esn, gopodWeatherPlace(userMessage), kind); line != "" {
+			if sky := gopodWeatherSkyLine(gopodWeatherPlace(userMessage)); kind == "report" && sky != "" {
+				line += " " + sky
+			}
 			return line
 		}
 		if line, _ := gopodWeatherSayAt(esn, gopodWeatherPlace(userMessage)); line != "" {

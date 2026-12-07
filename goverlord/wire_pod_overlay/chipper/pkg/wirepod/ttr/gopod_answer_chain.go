@@ -30,41 +30,28 @@ func gopodAnswerChain(group string) []string {
 	return nil
 }
 
-// gopodChainPrompt: what the model writes, in its parts - a weather question with a value point:
-// one line on the weather (first) or following his brother's (next), then a new paragraph on the
-// point (chain_prompts).
+// gopodChainPrompt: what the model writes, in its parts. A weather question: his take, no value
+// point - the first given the weather in words (the sky, the time of day), the next his brother's
+// take to answer (chain_prompts).
 func gopodChainPrompt(esn, question string) string {
 	if gopodIsIntro(question) {
 		return ""
 	}
-	weather := gopodHasWholeWords(strings.ToLower(question), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", question)
-	if gopodChainHas(esn, "point_bubbles") {
-		if pp := gopodPointBubblesPrompt(esn); pp != "" {
-			if weather {
-				lead := gopodBrobotsSettings.ChainPrompts["weather_lead"]
-				if gopodIsFollowingUp(esn) {
-					lead = gopodBrobotsSettings.ChainPrompts["weather_lead_next"]
-				}
-				return strings.TrimSpace(lead + " " + pp)
-			}
-			return pp
-		}
-	}
-	if !weather {
-		return ""
-	}
-	if len(gopodGivenPoints(esn)) == 0 {
-		key := "weather_take"
+	if gopodHasWholeWords(strings.ToLower(question), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", question) {
+		cp := gopodBrobotsSettings.ChainPrompts
+		key, given := "weather_take", gopodWeatherNowWords(gopodWeatherPlace(question))
 		if gopodIsFollowingUp(esn) {
-			key = "weather_take_next"
+			key, given = "weather_take_next", ""
+			if take := gopodBrotherLastWords(esn); take != "" {
+				given = strings.ReplaceAll(strings.TrimSpace(cp["weather_brother"]), "{take}", take)
+			}
 		}
-		return strings.TrimSpace(gopodBrobotsSettings.ChainPrompts[key])
+		return strings.TrimSpace(given + "\n" + strings.TrimSpace(cp[key]))
 	}
-	key := "weather_point_first"
-	if gopodIsFollowingUp(esn) {
-		key = "weather_point_next"
+	if gopodChainHas(esn, "point_bubbles") {
+		return gopodPointBubblesPrompt(esn)
 	}
-	return strings.TrimSpace(gopodBrobotsSettings.ChainPrompts[key])
+	return ""
 }
 
 // gopodReminderSaid: the reminder part ended this answer (esn -> true).
@@ -259,7 +246,9 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 	case "contact":
 		return gopodYourselfStitch(question, raw)
 	case "weather_kit":
-		if line := strings.TrimSpace(gopodBrobotsSettings.LiveWeather.FollowUpKitLine); line != "" && gopodIsFollowingUp(esn) &&
+		// the last to answer says it: B after his brother, or one asked alone (no hand-over to come)
+		_, first := gopodAllFirstAnswer.Load(esn)
+		if line := strings.TrimSpace(gopodBrobotsSettings.LiveWeather.FollowUpKitLine); line != "" && (gopodIsFollowingUp(esn) || !first) &&
 			gopodHasWholeWords(strings.ToLower(question), "weather") {
 			return strings.TrimSpace(raw) + gopodThoughtGap() + line
 		}

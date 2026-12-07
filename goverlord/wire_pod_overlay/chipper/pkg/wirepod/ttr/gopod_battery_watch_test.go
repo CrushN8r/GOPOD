@@ -8,7 +8,7 @@ import (
 )
 
 // The battery watchdog says its line once per drop - below low_volts, or a dip of dip_volts since
-// the last reading - off the charger or on it not charging (a bad contact), and again only after
+// the last reading (off the charger only) - off the charger or on it not charging (a bad contact), and again only after
 // charging or recover_volts.
 func TestBatteryWatchOncePerDrop(t *testing.T) {
 	bw := gopodBrobotsSettings.BatteryWatch
@@ -32,8 +32,10 @@ func TestBatteryWatchOncePerDrop(t *testing.T) {
 		{4.05, false, false, false, false},
 		{4.05 - bw.DipVolts - 0.01, false, false, false, bw.DipVolts > 0}, // a dip, above low_volts
 		{4.05, true, true, false, false},
-		{3.58, false, true, true, false},       // 1.6-rebuild: resting full on his charger, not charging - fine
-		{low - 0.1, false, false, false, true}, // off the charger and low: says it
+		{3.58, false, true, true, false},                       // 1.6-rebuild: resting full on his charger, not charging - fine
+		{4.08, true, true, false, false},                       // charging on his charger
+		{4.08 - bw.DipVolts - 0.01, false, true, false, false}, // topped off: the voltage settles on the charger - not a dip
+		{low - 0.1, false, false, false, true},                 // off the charger and low: says it
 	}
 	for i, s := range steps {
 		var say bool

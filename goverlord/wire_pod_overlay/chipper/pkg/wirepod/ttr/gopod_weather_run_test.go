@@ -44,7 +44,7 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	turns = nil
 	gopodWeatherRunPlay("CHALK", "", "CHALK, weather run")
 	got := strings.Join(turns, "\n")
-	inOrder("CHALK alone", got, "CHALK: ", marks["weather_report"], "Sweet sky", reminder)
+	inOrder("CHALK alone", got, "CHALK: ", marks["weather_report"], "Sweet sky", marks["weather_kit"], reminder)
 	if strings.Contains(got, marks["handover"]) || strings.Contains(got, marks["weather_confirm"]) || len(turns) != 2 {
 		t.Errorf("one alone handed over:\n%s", got)
 	}

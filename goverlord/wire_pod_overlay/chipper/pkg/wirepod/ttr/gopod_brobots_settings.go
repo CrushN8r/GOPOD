@@ -378,8 +378,10 @@ type gopodBrobotsSettingsFile struct {
 		Picture      bool    `json:"picture"`
 	} `json:"weather_card"`
 	WeatherLines map[string]string `json:"weather_lines"`
-	ChainPrompts map[string]string `json:"chain_prompts"`
-	TopicGroups  map[string]struct {
+	// WeatherSkyLines: a line for each sky, by day or night ("rain_night"), picked by the code
+	WeatherSkyLines map[string][]string `json:"weather_sky_lines"`
+	ChainPrompts    map[string]string   `json:"chain_prompts"`
+	TopicGroups     map[string]struct {
 		Topics   []string `json:"topics"`
 		RuleLine string   `json:"rule_line"`
 	} `json:"topic_groups"`

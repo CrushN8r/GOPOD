@@ -3,6 +3,7 @@ package wirepod_ttr
 
 import (
 	"path/filepath"
+	"regexp"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 	"sort"
@@ -14,6 +15,29 @@ const gopodNumpadAnyKey = "KPdot"
 
 // gopodTypedAny: the "." key's target - any persona.
 const gopodTypedAny = "any"
+
+// gopodDropCallName: text without its call to who at the start or the end ("Hey DOC, ...",
+// "..., PIP?") - the name a line calls a persona by isn't what the line is about.
+func gopodDropCallName(who, text string) string {
+	hp, ok := gopodBrobotsSettings.HostPersonas[who]
+	if !ok {
+		return text
+	}
+	var alts []string
+	for _, n := range []string{who, hp.Name, hp.Nickname, hp.CallName} {
+		if n = strings.TrimSpace(n); n != "" {
+			alts = append(alts, regexp.QuoteMeta(n))
+		}
+	}
+	if len(alts) == 0 {
+		return text
+	}
+	sort.SliceStable(alts, func(i, j int) bool { return len(alts[i]) > len(alts[j]) })
+	names := "(?:" + strings.Join(alts, "|") + ")"
+	lead := regexp.MustCompile(`(?i)^\s*(?:(?:hey|hi|hello|yo|ok|okay|so|and)\s*,?\s+)?` + names + `(?:\s*[,!:.?-]+\s*|\s+|$)`)
+	trail := regexp.MustCompile(`(?i)\s*,\s*` + names + `\s*([?!.]*)\s*$`)
+	return strings.TrimSpace(trail.ReplaceAllString(lead.ReplaceAllString(text, ""), "$1"))
+}
 
 // gopodAnyNamed: the persona a line names (its key in host_personas), "" for none - the longest
 // name said first, whole words.
