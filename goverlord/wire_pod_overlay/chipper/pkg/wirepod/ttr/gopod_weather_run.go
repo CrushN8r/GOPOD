@@ -15,8 +15,8 @@ import (
 
 // The golden weather run, any cast: the same run (behaviours/weather_run.md, "The run, as it
 // plays" - its steps, their order, their words), with Brobot A and Brobot B played by any persona,
-// one alone or two with a hand-over. The Brobots play it in their own answers (company rule); this
-// plays it for anyone else.
+// one alone or two with a hand-over. One player for every cast: the Brobots too - a weather line to
+// both (gopodTypedInputAll) or to one of them (StreamingKGSim) plays it here.
 
 const gopodWeatherRunCard = "weather_run.md"
 
@@ -102,6 +102,11 @@ func gopodWeatherRunKind(s gopodWeatherRunStep) string {
 	return "line"
 }
 
+// gopodIsWeatherAsk: a line asking the weather - its word, or the native weather ask.
+func gopodIsWeatherAsk(esn, text string) bool {
+	return gopodHasWholeWords(strings.ToLower(text), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", text)
+}
+
 // gopodWeatherRunCast: the cast a line asks for - A, the persona it's to, and B, another persona it
 // names ("" = A alone); ok when it's the weather run: "weather run" said, or "weather" with a second
 // persona named.
@@ -181,6 +186,10 @@ var gopodWeatherRunBrain = func(to string) {
 		}
 	}
 }
+
+// gopodWeatherRunShow: his report is said - the page shows his weather picture and plays its sound
+// (gopodWeatherLineSaid). A variable, so a test can listen.
+var gopodWeatherRunShow = gopodWeatherLineSaid
 
 // gopodWeatherRunFill: a step's card words for who, his partner named - "Brobot A"/"Brobot B" are
 // the cast's names, [title] and [nickname] his own pick for the one he speaks to.
@@ -277,6 +286,10 @@ func gopodWeatherRunPlay(a, b, question string) {
 		}
 		turn = append(turn, line)
 		if kind == "report" {
+			if esn != "" {
+				flush()
+				gopodWeatherRunShow(esn)
+			}
 			if sky := gopodWeatherSkyLine(place); sky != "" {
 				turn = append(turn, sky)
 			}

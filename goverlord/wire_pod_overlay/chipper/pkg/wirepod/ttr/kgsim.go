@@ -367,6 +367,20 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 			return "", nil
 		}
 		transcribedText = gopodCanonicalCall(transcribedText)
+		if _, following := gopodFollowingUp.Load(esn); !following && !allLead && gopodIsWeatherAsk(esn, transcribedText) {
+			// the golden weather run, him alone, as the persona the line is for (gopod_weather_run.go)
+			who := as
+			if who == "" {
+				who = gopodBrobotName(esn)
+			}
+			if !isKG && req != nil {
+				gopodLLMClosePass.Store(esn, true) // closes the voice request; the run speaks
+				IntentPass(req, "intent_greeting_hello", "", map[string]string{}, false)
+			}
+			gopodChatHoldResume(esn)
+			go gopodWeatherRunPlay(who, "", transcribedText)
+			return "", nil
+		}
 		if first, second, ok := gopodMathParts(transcribedText); ok {
 			_, follow := gopodMathFollowUp.LoadAndDelete(esn)
 			lead := gopodMathLead(transcribedText)

@@ -627,7 +627,7 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 		notice["summary"] = []string{gopodNoticeFill(gopodBrobotsSettings.BubbleNotices.ValuePoints.Summary, map[string]string{"topics": strings.Join(titles, ", ")})}
 		return sf
 	}
-	weatherAsk := gopodHasWholeWords(strings.ToLower(userMessage), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", userMessage)
+	weatherAsk := gopodIsWeatherAsk(esn, userMessage)
 	topicAsk := gopodDropCallName(gopodAnswerer(gopodBrobotName(esn)), userMessage) // "Hey DOC, ..." isn't about Doc
 	packets := gopodTopicPackets(topicAsk)
 	if weatherAsk {

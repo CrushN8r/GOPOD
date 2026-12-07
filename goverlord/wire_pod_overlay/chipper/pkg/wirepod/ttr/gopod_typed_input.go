@@ -426,6 +426,17 @@ func gopodTypedInputAll(text, how string) error {
 	first := gopodAllFirst(text)
 	if gopodAddressedTo(text) == "" || gopodAllStartsWith(text) != "" {
 		first, second, alone := gopodAllPair(first)
+		if gopodIsWeatherAsk(first, text) {
+			b := gopodBrobotName(second)
+			if alone {
+				b = ""
+			}
+			go func() {
+				<-read
+				gopodWeatherRunPlay(gopodBrobotName(first), b, text) // the golden weather run (gopod_weather_run.go)
+			}()
+			return nil
+		}
 		if alone {
 			// his brother can't be reached: he answers on his own, no handover
 			logger.Println("GOPOD_ALL " + gopodBrobotName(second) + " can't be reached - " + gopodBrobotName(first) + " answers alone: " + text)

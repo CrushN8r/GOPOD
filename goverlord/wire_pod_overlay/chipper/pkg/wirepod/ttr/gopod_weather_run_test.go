@@ -22,9 +22,10 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	gopodWeatherCache.Unlock()
 	defer func() { gopodWeatherCache.Lock(); gopodWeatherCache.places = savedWx; gopodWeatherCache.Unlock() }()
 	var turns []string
-	ask, say, brain := gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain
-	defer func() { gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain = ask, say, brain }()
+	ask, say, brain, show := gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow
+	defer func() { gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow = ask, say, brain, show }()
 	gopodWeatherRunBrain = func(to string) { turns = append(turns, "brain: to "+to) }
+	gopodWeatherRunShow = func(esn string) { turns = append(turns, "show: "+gopodBrobotName(esn)) }
 	gopodOllamaAsk = func(prompt string, _ int, _ float64) string { return "Sweet sky out there!" }
 	gopodWeatherRunSay = func(who string, lines []string) { turns = append(turns, who+": "+strings.Join(lines, " | ")) }
 	inOrder := func(name, got string, parts ...string) {
@@ -60,7 +61,20 @@ func TestWeatherRunAnyCast(t *testing.T) {
 
 	turns = nil
 	gopodWeatherRunPlay("DOC", "CHALK", "Doc and CHALK, weather")
-	inOrder("DOC to CHALK", strings.Join(turns, "\n"), "DOC: ", marks["weather_report"], "CHALK: Nice try", marks["weather_confirm"])
+	inOrder("DOC to CHALK", strings.Join(turns, "\n"), "DOC: ", marks["weather_report"], "show: Brobot 1", "Sweet sky", "CHALK: Nice try", marks["weather_confirm"])
+
+	// the Brobots play the same run: Brobot A's report shows his weather picture and sound, B answers
+	turns = nil
+	gopodWeatherRunPlay("Brobot 1", "Brobot 2", "And now, Brobots! What's the weather like today?")
+	got = strings.Join(turns, "\n")
+	inOrder("Brobot 1 to Brobot 2", got, "Brobot 1: ", marks["weather_report"], "show: Brobot 1", "Brobot 1: ", "Sweet sky",
+		"Brobot 2: Nice try", marks["weather_confirm"], "Sweet sky", marks["weather_kit"], reminder)
+	if strings.Count(got, "show: ") != 1 {
+		t.Errorf("one weather picture, after A's report:\n%s", got)
+	}
+	if !gopodIsWeatherAsk(gopodBrobot1ESN, "what's the weather like?") || gopodIsWeatherAsk(gopodBrobot1ESN, "how was your bingo experience?") {
+		t.Error("a weather ask not told from another line")
+	}
 
 	if a, b, ok := gopodWeatherRunCast("CHALK", "CHALK and PLAYHEAD, what's the weather?"); !ok || a != "CHALK" || b != "PLAYHEAD" {
 		t.Errorf("cast: %q %q %v", a, b, ok)
