@@ -679,8 +679,10 @@ func gopodBrainText(self, question string) string {
 	}
 	facts := gopodBrainFacts(self, question)
 	lines := append([]string{bc.Header}, gopodBrainLines(self, question)...)
-	recs := gopodBrainSnapshot()
-	recs = gopodBrainWithin(recs, bc.RecentMinutes)
+	recs := gopodBrainWithin(gopodBrainSnapshot(), bc.RecentMinutes)
+	if gopodBrainIsWeather(question) {
+		recs = gopodBrainWithoutWeather(recs)
+	}
 	if len(recs) > 0 {
 		lines = append(lines, bc.ShortHeader)
 		for _, r := range recs {
@@ -692,6 +694,32 @@ func gopodBrainText(self, question string) string {
 	text := strings.Join(lines, "\n")
 	logger.Println("GOPOD_BRAIN fed " + gopodCallName(self) + ": " + strconv.Itoa(len(recs)) + " short-term, " + strconv.Itoa(len(text)) + " chars")
 	return text
+}
+
+// gopodBrainIsWeather: a weather question or answer.
+func gopodBrainIsWeather(text string) bool {
+	lower := strings.ToLower(text)
+	if gopodHasWholeWords(lower, "weather") {
+		return true
+	}
+	for _, mark := range []string{"weather_report", "weather_confirm"} {
+		if m := strings.ToLower(strings.TrimSpace(gopodBrobotsSettings.AnswerShapes.Marks[mark])); m != "" && strings.Contains(lower, m) {
+			return true
+		}
+	}
+	return false
+}
+
+// gopodBrainWithoutWeather: the recent chat without its weather - for a weather question the model
+// sees only this weather in words (and his brother's take), never an earlier report's numbers.
+func gopodBrainWithoutWeather(recs []gopodBrainRecord) []gopodBrainRecord {
+	var out []gopodBrainRecord
+	for _, r := range recs {
+		if !gopodBrainIsWeather(r.Question) && !gopodBrainIsWeather(r.Answer) {
+			out = append(out, r)
+		}
+	}
+	return out
 }
 
 // gopodSystemBrain: system-brain - the chain as it is now.
