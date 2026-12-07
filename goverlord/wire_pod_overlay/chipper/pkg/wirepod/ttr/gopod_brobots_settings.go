@@ -571,6 +571,8 @@ type gopodBrobotsSettingsFile struct {
 		ExperienceYes     string            `json:"experience_yes"`
 		ExperienceNo      string            `json:"experience_no"`
 		ExperienceAsks    string            `json:"experience_asks"`
+		ExperienceLines   string            `json:"experience_lines"`
+		ExperienceMax     string            `json:"experience_max_lines"`
 		ReminderPull      string            `json:"reminder_pull"`
 		UnknownPull       string            `json:"unknown_pull"`
 		UnknownPullAfter  string            `json:"unknown_pull_after"`

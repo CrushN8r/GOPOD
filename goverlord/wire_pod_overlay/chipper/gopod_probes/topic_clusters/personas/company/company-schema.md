@@ -29,7 +29,7 @@
 
 ## House rules
 1. Every line gets a voice: what the Goverlord types or keys on the numpad is read aloud (Generating, the hourglass, then the voice) - a mic line is not, it was said aloud already. A persona with a robot body speaks from the robot; every other persona speaks with its own assigned voice. Exceptions are added only where a run needs them.
-2. (to come)
+2. Answer from the right place: asked what something is, answer from its card; asked about something we did ("how was your bingo experience?"), answer from the chat history - the run's own lines, word for word, never a made-up story.
 3. (to come)
 4. (to come)
 

@@ -3,9 +3,11 @@ package wirepod_ttr
 
 import (
 	"math/rand"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 )
 
 // gopodExperienceList: Bingo, then the settings' experiences, in order.
@@ -147,7 +149,58 @@ func gopodExperienceFacts(esn, question string) []string {
 	if line = strings.TrimSpace(strings.ReplaceAll(line, "{run}", run)); line == "" {
 		return nil
 	}
-	return []string{line}
+	out := []string{line}
+	if lines := gopodExperienceRunLines(e); len(lines) > 0 && strings.TrimSpace(bc.ExperienceLines) != "" {
+		out = append(out, strings.ReplaceAll(bc.ExperienceLines, "{run}", run)+"\n"+strings.Join(lines, "\n"))
+	}
+	return out
+}
+
+// gopodExperienceRunLines: the experience's last run in the chat history, its own lines word for
+// word ("Bingo Ball: B-1", "Brobot 2: B-1? That's true! I be, the one!") - from its run_marker line
+// until a run_gap_seconds pause, the same run the chat memory folds into its snapshot note. Lines
+// the page only shows are left out, the balls kept; at most brain_chain.experience_max_lines.
+func gopodExperienceRunLines(e *gopodExperience) []string {
+	if strings.TrimSpace(e.RunMarker) == "" {
+		return nil
+	}
+	s := gopodBrobotsSettings
+	var run, cur []string
+	var prev time.Time
+	in := false
+	for _, ev := range gopodChatFeedSince(time.Time{}) {
+		at := time.UnixMilli(ev.TimeMS)
+		if in && at.Sub(prev) >= gopodSecondsToDuration(e.RunGapSeconds) {
+			in, run = false, cur
+		}
+		prev = at
+		if !in && strings.Contains(ev.Text, e.RunMarker) {
+			in, cur = true, nil
+		}
+		if !in || ev.Who == "Operator" || (gopodPageOnlyRole(ev.Who) && ev.Who != s.BingoBall.Role) {
+			continue
+		}
+		text := ev.Text
+		if strings.HasPrefix(text, "generating:") {
+			if i := strings.Index(text, "|"); i >= 0 {
+				text = text[i+1:]
+			}
+		}
+		if text = strings.Join(strings.Fields(strings.ReplaceAll(text, s.ScriptedSplit.SegmentMarker, " ")), " "); text == "" || strings.HasPrefix(text, "/") {
+			continue
+		}
+		if runes := []rune(text); len(runes) > gopodSharedFeedLineMaxRunes {
+			text = string(runes[:gopodSharedFeedLineMaxRunes])
+		}
+		cur = append(cur, ev.Who+": "+text)
+	}
+	if in {
+		run = cur
+	}
+	if max, _ := strconv.Atoi(strings.Trim(s.BrainChain.ExperienceMax, "` ")); max > 0 && len(run) > max {
+		run = run[len(run)-max:]
+	}
+	return run
 }
 
 // gopodExperiencePacks: the topic packs a question gets.

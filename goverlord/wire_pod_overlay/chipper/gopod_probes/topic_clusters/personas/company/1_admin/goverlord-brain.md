@@ -77,9 +77,11 @@
 34. experience_yes: {run} - you played it this session. Give your own take on how it went, your way.
 35. experience_no: {run} - not played yet this session. Say so in one line, then move on.
 36. experience_asks: how was, how did, how'd, did you, have you, what was it like, your experience, had fun, have fun
-37. reminder_pull: booking, bookings, gopod_yourself
-38. unknown_pull: gopod, who_we_are
-39. unknown_pull_after: `2`
+37. experience_lines: What happened in {run}, from the chat, word for word - answer from these lines, make up nothing else:
+38. experience_max_lines: `40`
+39. reminder_pull: booking, bookings, gopod_yourself
+40. unknown_pull: gopod, who_we_are
+41. unknown_pull_after: `2`
 
 ## An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
 1. I'm the proud {my_job_title}.

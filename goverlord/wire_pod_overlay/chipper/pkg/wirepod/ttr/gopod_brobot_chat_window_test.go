@@ -186,8 +186,8 @@ func TestBingoExperienceOneLine(t *testing.T) {
 		{ID: 2, Who: "Brobot 1", Text: "Bingo ball captured. Number B-1!", TimeMS: now.Add(-5*time.Minute + 10*time.Second).UnixMilli()},
 	}
 	gopodChatFeed.Unlock()
-	if yes := gopodExperienceFacts(gopodBrobot1ESN, q); len(yes) != 1 || !strings.Contains(yes[0], "you played it") {
-		t.Fatalf("run in memory: want its one played line, got %q", yes)
+	if yes := gopodExperienceFacts(gopodBrobot1ESN, q); len(yes) != 2 || !strings.Contains(yes[0], "you played it") || !strings.Contains(yes[1], "Brobot 1: Bingo ball captured. Number B-1!") {
+		t.Fatalf("run in memory: want its played line, then the run's own lines, got %q", yes)
 	}
 }
 
