@@ -432,7 +432,7 @@
 - words: brobot zero, brobot 0, behind you, who's behind, who is behind, crushn8r, real talk
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
-- words: background, whole story, all about, fully, everything, your story, the story, who built, built you, give up, gave up, then what, what happened next, came back, comeback, 2020, pandemic, covid
+- words: background, whole story, all about you, all about yourself, all about yourselves, everything about you, your story, the story, who built, built you, give up, gave up, then what, what happened next, came back, comeback, 2020, pandemic, covid
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
 - words: mission comeback, comeback, mission, downtown mission, enterprise program, community program, come back through, came back through, where did he come back
