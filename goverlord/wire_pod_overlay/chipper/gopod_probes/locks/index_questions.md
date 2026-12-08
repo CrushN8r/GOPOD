@@ -192,6 +192,13 @@ Tell me about police careers | goverlord/wire_pod_overlay/chipper/gopod_probes/t
 Tell me about police and public safety | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
 Tell me about thank you for your service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
 Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
+Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
+Tell me about becoming a patient | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
+Tell me about team based primary care | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
+Tell me about team care centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
+Tell me about health workshops | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
+Tell me about wfht for providers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
+Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/chapter.md
 Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 Tell me about groups | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
 Tell me about group doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md

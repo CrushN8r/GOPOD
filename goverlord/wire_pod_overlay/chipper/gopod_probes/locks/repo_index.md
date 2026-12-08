@@ -61,6 +61,7 @@
 - Legacy and wrap-up
 - Paradise Gaming Centre
 - Windsor Police Service - Thank You for Your Service
+- Windsor Family Health Team - Comprehensive Primary Care in Windsor
 
 ## CONTRIBUTING.md
 - Contributing to GOPOD
@@ -1437,6 +1438,27 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
 - Windsor Police Service - Thank You for Your Service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
+- Windsor Family Health Team
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
+- becoming a patient
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
+- team-based primary care
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
+- the Team Care Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
+- health workshops
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
+- WFHT for providers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/chapter.md
+- Windsor Family Health Team - Comprehensive Primary Care in Windsor
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
 - Go for it
