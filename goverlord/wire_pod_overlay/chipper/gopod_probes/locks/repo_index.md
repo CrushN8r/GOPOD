@@ -827,6 +827,7 @@
 - Before a freeze, reboot or battery drain: his dizzy line (battery_watch.lines)
 - Said after it only when he's off the charger (battery_watch.home_lines)
 - After a freeze, reboot or battery drain: back, his line (battery_watch.back_lines)
+- His robot didn't answer an answer's control request in time: a silent note in his bubble (robots_off)
 - "Are you (feeling) dizzy?" - the catchphrase, everyone asked (battery_watch)
 - How he is, asked (battery_watch.ask_states)
 - His guard's warning and his answer (battery_watch)
