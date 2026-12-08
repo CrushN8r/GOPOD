@@ -1048,6 +1048,7 @@
 - An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
 - The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo (brain_chain.lookup_files)
 - Words too common to pick a card on their own (brain_chain.lookup_skip)
+- The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
 - The brain's lines, in order (brain_chain.lines)
 - The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
 - The guided task flow (brain_chain.flow)
