@@ -73,6 +73,10 @@
    "words": "LEGO hot-dog and pizza-slice minifigures come along too.",
    "sum": "90f2cbad56c6"
   },
+  "becoming_a_patient#1": {
+   "words": "Access and becoming a patient:\n- How to join: through Ontario Health Care Connect.\n- What to expect as a rostered patient.\n- Hours of operation and booking appointments.\n- Free parking and transit access, in the McDougall / Jackson Park area.\n- Urgent care clinic options for existing patients.",
+   "sum": "860a740ebd99"
+  },
   "bingo#1": {
    "words": "We host bingo - seniors' bingo nights, Chocolate Bingo for kids of all ages, and bingo merch. Which one?",
    "sum": "f0ede6548945"
@@ -329,6 +333,10 @@
    "words": "The security guards: Intel 404 PNFH and Intel 404 PNFT, watching the Brobots' batteries - KP5 and KP6. Voices live now, Moorebot Scout bodies coming. And Cameo, the social media Gomad, is on KP9.",
    "sum": "e53be71b966b"
   },
+  "games_at_paradise#1": {
+   "words": "Games and play at Paradise Gaming Centre:\n- Traditional paper bingo and electronic bingo.\n- Play-On-Demand (POD) games and progressive jackpots.\n- The Vegas-style games room.\n- Session schedules and prize pots.\n- The Passport loyalty program and its points.",
+   "sum": "203103416665"
+  },
   "gomads#1": {
    "words": "Gomads: Goverlord's managers, the ones that go mad doing their jobs. They hand the work off to their Gominions.",
    "sum": "5925d23a5489"
@@ -336,6 +344,14 @@
   "gopod#1": {
    "words": "GOPOD is “AI Wordplay! Explain the Math!” - a teaching tool first: two Brobots turning confusion into clarity, with laughs.\nGOPOD, deeper (the Goverlord, Gomads and Gominions above stay as written): GOPOD runs on a local AI with no cloud, with sequences scored like sheet music - lines, moves and animations on cue. The Bingo test is one of them.",
    "sum": "d510114a20fe"
+  },
+  "gopod_ota#1": {
+   "words": "We run the GOPOD OTA, version 3.0.2.101d - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?",
+   "sum": "00a10ddd5f5b"
+  },
+  "gopod_ota#2": {
+   "words": "Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.",
+   "sum": "7f55175b16ca"
   },
   "gopod_words#1": {
    "words": "\"Golden\" - tested and proven to work.",
@@ -360,6 +376,10 @@
   "halloween#2": {
    "words": "Two rescued robots, back from the scrap heap - the spookiest comeback story there is. 👻",
    "sum": "e8c50b1cf4f0"
+  },
+  "health_workshops#1": {
+   "words": "Programs and workshops:\n- Group workshops and community sessions.\n- Self-management and healthy living programs.\n- How referrals work for specialized team supports.\n- Partnerships with local providers and organizations.",
+   "sum": "cb86ca5379e7"
   },
   "healthy_distraction#1": {
    "words": "Clarity through Confusion. Focus through Distraction. Bravery through Fear. Success through Failure.",
@@ -501,6 +521,18 @@
    "words": "In your own way, one line on what being on GOPOD means: GOPOD - AI Wordplay! Explain the Math! - running on a local brain right here, no cloud.",
    "sum": "3f4573dc02dc"
   },
+  "paradise_and_the_community#1": {
+   "words": "Paradise Gaming Centre and the community:\n- Play there raises money for local Windsor-Essex charities, through Ontario's charitable gaming model.\n- CGEG runs other Windsor-Essex locations too: All-Star, Breakaway and more.\n- Paradise and Caesars Windsor: different experiences, different scale.",
+   "sum": "875c0402874c"
+  },
+  "paradise_gaming_centre#1": {
+   "words": "Paradise Gaming Centre, Windsor: grand opening preview and visitor guide.\n- Address: 2340 Dougall Avenue, Windsor, ON N8X 1T1. Phone: 519-977-6100. Site: paradisegamingcentre.com.\n- Operated by Community Gaming and Entertainment Group (CGEG). Supports local Windsor-Essex charities through charitable gaming.\n- What it is: bingo plus a Vegas-style games room - not a full Caesars-scale casino.\n- Hours: late-night and 24-hour options on peak days.\n- It's the established bingo and Vegas-games hall it is, not a new full-scale casino.",
+   "sum": "ef36de297d91"
+  },
+  "paradise_grand_opening#1": {
+   "words": "Paradise Gaming Centre's grand opening:\n- What a grand opening or refreshed experience could include: new games, session expansions or room updates.\n- A first-visit checklist for the opening period, and the best times to visit around it.\n- What regulars already value: friendly staff and a social atmosphere.\n- Promotions and the events calendar.\n- Responsible play: ConnexOntario resources.",
+   "sum": "445afb11edec"
+  },
   "personalitymath_demo#1": {
    "words": "Pick an idea. Have a website by dinner.",
    "sum": "07dc46e380ab"
@@ -512,6 +544,22 @@
   "personalitymath_demo#3": {
    "words": "The build is trivial. The content is the engine.",
    "sum": "d718724445de"
+  },
+  "police_and_public_safety#1": {
+   "words": "Public safety and local context:\n- Their role in a border city: the Windsor-Detroit corridor.\n- Crime prevention tips for residents.\n- Partnerships with local agencies: health, schools and community groups.\n- Supporting the diverse communities of Windsor-Essex.",
+   "sum": "a8cfccf7a91a"
+  },
+  "police_careers#1": {
+   "words": "Careers and recruitment:\n- How to join the Windsor Police Service: the cadet path, and experienced officers.\n- The recruitment process and its timeline.\n- Specialty units and career advancement.\n- Why join: community-focused, with local advantages.\n- Volunteer and auxiliary roles.",
+   "sum": "3f1ee0bdcf1a"
+  },
+  "police_community_programs#1": {
+   "words": "Community programs:\n- VIP program (Values, Influences and Peers) for Grade 6.\n- Youth In Policing Initiative (YIPI) and high-school co-op placements.\n- Auxiliary Patrol and volunteer opportunities.\n- The Problem-Oriented Policing (POP) Unit and neighbourhood work.\n- Crisis Response Team and Nurse Police Team partnerships.\n- Community events, Police Week and outreach.",
+   "sum": "7d1cf21358f4"
+  },
+  "police_services_and_access#1": {
+   "words": "Services and access:\n- Online crime reporting: what you can report and how.\n- Police record checks and clearances: the process and turnaround.\n- Non-emergency vs emergency: when to call what.\n- The Collision Reporting Centre and related services.\n- Victim and survivor support resources.\n- Updated public access hours at headquarters.",
+   "sum": "a7373d5700e8"
   },
   "printables_and_affiliates#1": {
    "words": "Printables: the Chocolate Bingo kit - print at home, plays in black and white - and the GOPOD word search and sudoku on crushn8r.ca.",
@@ -576,6 +624,18 @@
   "teaching_method#3": {
    "words": "The audience does not identify with Doc. The audience identifies with Pip. That is the whole trick.",
    "sum": "09dbb9076111"
+  },
+  "team_based_primary_care#1": {
+   "words": "Primary care services:\n- Family physicians and nurse practitioners: diagnosis, treatment, prevention and referrals.\n- Lifespan care for individuals and families.\n- What team-based primary care means at the Windsor Family Health Team.\n- Coordination with hospitals and specialists.",
+   "sum": "1caafa4d1b66"
+  },
+  "team_care_centre#1": {
+   "words": "The Team Care Centre and allied health:\n- Who it serves: ages 16 and up, by referral.\n- Mental health supports, mild to moderate: assessment, counselling, medication management.\n- Chronic conditions care: diabetes, heart disease, asthma and COPD, musculoskeletal and more.\n- Dietitian and nutrition services, including the Eat4Life program.\n- Foot care and other allied supports.\n- Substance use recovery programs, like One Team Recovery.",
+   "sum": "4170c2311e63"
+  },
+  "thank_you_for_your_service#1": {
+   "words": "Appreciation and support:\n- Everyday service: officers, civilian members and support staff.\n- Ways residents can support them or engage positively.\n- Youth pathways into policing and community connection.\n- Recognition of their ongoing community safety work.",
+   "sum": "a9740b89e10f"
   },
   "the_game#1": {
    "words": "\"AI Wordplay! Explain the MAth!\" is a game: a question can reveal a value point, and the session keeps one score - topics, value points and eggs.",
@@ -653,6 +713,10 @@
    "words": "Every write goes to system-undo - an edit Wire-Pod wouldn't start with is put back at once.",
    "sum": "51847db9e54f"
   },
+  "visiting_paradise#1": {
+   "words": "Visiting Paradise Gaming Centre:\n- Location: Dougall Avenue, near the Tecumseh area, Windsor.\n- Concessions and on-site food.\n- Daytime and evening sessions, including newer daytime options.\n- Parking and accessibility.",
+   "sum": "0032cc74e6e4"
+  },
   "voices_and_sound#1": {
    "words": "Each persona speaks with its own voice; a host's robot voice effects sit on top of its pitch.",
    "sum": "c1f70d3a16b3"
@@ -676,6 +740,10 @@
   "websites#3": {
    "words": "mathaftermath.crushn8r.net is the news channel - AI Wordplay! Explain the MAth! recaps. foodmath.crushn8r.net is Pinterest content aimed to be unique in a pool of AI slop - the math hiding in real recipes, like the Chocolate Bingo kit's fudge, cookies and pudding. accessmath.crushn8r.net is the GOPOD app's home.",
    "sum": "b14636b5e6fd"
+  },
+  "wfht_for_providers#1": {
+   "words": "For providers, and the community:\n- How solo physicians and nurse practitioners affiliate with the Team Care Centre.\n- The Model of Health and Wellbeing.\n- Its role in the Windsor-Essex primary care system.\n- Quality improvement and an interprofessional approach.",
+   "sum": "ca45c4a5c0dd"
   },
   "what_else#1": {
    "words": "What else can we talk about: you're the GOPOD pros - you know what's left to cover in this interview. Suggest these, in your own words:",
@@ -712,6 +780,14 @@
   "why_real_robots#1": {
    "words": "Why real Brobots: real machines doing a real bit - the opposite of AI filler, and unique next to AI slop. One move, every time: confusion in, clarity out.",
    "sum": "b1f430669541"
+  },
+  "windsor_family_health_team#1": {
+   "words": "Windsor Family Health Team: a guide to team-based primary care.\n- Official site: windsorfht.ca.\n- Location: Jackson Park Health Centre, 2475 McDougall St., Windsor, ON N8X 3N9. Family Practice Program: Suite 245. Team Care Centre: Suite 150.\n- Phone: (519) 250-5656.\n- Who they are: an interprofessional team - family physicians, nurse practitioners, allied health.\n- Two main programs: the Family Practice Program and the Team Care Centre.\n- Appointment only - not a walk-in.\n- Coordinated, lifespan care for individuals and families.",
+   "sum": "8fa8e1a8b794"
+  },
+  "windsor_police_service#1": {
+   "words": "Windsor Police Service: community guide.\n- Official site: windsorpolice.ca. Headquarters: 150 Goyeau Street, Windsor, ON.\n- Non-emergency: 519-258-6111. Emergency: 9-1-1.\n- Serves the City of Windsor and the Town of Amherstburg.\n- Who they are: their authorized strength, mission, vision and core values.\n- Thanks for their daily service to the community.",
+   "sum": "31e8dfae69b5"
   },
   "youtube_goal#1": {
    "words": "Two real Anki Vector Brobots - in a feed drowning in AI-generated math \"slop,\" this is the thing that stops a scroll.",
