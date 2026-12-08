@@ -531,6 +531,7 @@ type gopodBrobotsSettingsFile struct {
 		ContactLine string `json:"contact_line"`
 	} `json:"gopod_yourself_qr"`
 	BrainChain struct {
+		FuelKeep          int               `json:"fuel_keep"`
 		BubbleHide        []string          `json:"bubble_hide"`
 		WhosHereHost      string            `json:"whos_here_host"`
 		WhosHereText      string            `json:"whos_here_text"`

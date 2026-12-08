@@ -255,6 +255,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 		Content: question,
 	})
 
+	gopodFuelSave(esn, transcribedText, nChat)
 	aireq := openai.ChatCompletionRequest{
 		Model:            model,
 		MaxTokens:        5120,

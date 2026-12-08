@@ -135,6 +135,7 @@
   },
   "gopod_yourself_qr": {},
   "brain_chain": {
+    "fuel_keep": 60,
     "roster": "gopod_probes/topic_clusters/personas/company/math-aftermath-news-channel.md",
     "recent_minutes": 10,
     "lookup_max": 2,
