@@ -550,6 +550,7 @@ type gopodBrobotsSettingsFile struct {
 		Flow              map[string]string `json:"flow"`
 		IntroOpener       string            `json:"intro_opener"`
 		Lines             []string          `json:"lines"`
+		LookUpOrder       []string          `json:"look_up_order"`
 		IntroFact         []string          `json:"intro_fact"`
 		LookedUp          string            `json:"looked_up"`
 		LookupFiles       []string          `json:"lookup_files"`

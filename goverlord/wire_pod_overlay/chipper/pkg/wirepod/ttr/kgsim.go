@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"io"
 	"log"
 	"regexp"
@@ -164,6 +165,17 @@ func removeEmojis(input string) string {
 	return result
 }
 
+// gopodLookUpParts: the prompt's parts, by name (brain_chain.look_up_order puts them in order).
+var gopodLookUpParts = []string{"who_am_i", "where_am_i", "job", "company", "chat"}
+
+// gopodLookUpOrder: the card's look-up order; every part in its usual order when the card has none.
+func gopodLookUpOrder() []string {
+	if o := gopodBrobotsSettings.BrainChain.LookUpOrder; len(o) > 0 {
+		return o
+	}
+	return gopodLookUpParts
+}
+
 func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.ChatCompletionRequest {
 	var nChat []openai.ChatCompletionMessage
 	systemPrompt, promptBytes, usedOpenAIPrompt := loadCanonicalBrobotPrompt(transcribedText)
@@ -205,7 +217,13 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 				whoIAm += "\n\n" + card
 			}
 		}
-		smsg.Content += "\n\nWHO I AM:\n" + whoIAm
+		shared := strings.TrimSpace(smsg.Content)
+		company := ""
+		if core, err := os.ReadFile(canonicalGOPODCorePromptPath); err == nil {
+			if c := strings.TrimSpace(string(core)); c != "" && strings.Contains(shared, c) {
+				shared, company = strings.TrimSpace(strings.Replace(shared, c, "", 1)), c
+			}
+		}
 		intro := gopodIntroRecipe(gopodBrobotName(esn), transcribedText)
 		gopodIntroFor.Store(esn, intro != "")
 		gopodIntroWeatherFor.Store(esn, intro != "" && gopodIntroWeather(transcribedText))
@@ -214,22 +232,37 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 			facts = strings.TrimSpace(facts + "\n" + h)
 		}
 		gopodQuestionHasFacts.Store(esn, facts != "")
-		// The nest: who I am > my role and limits (before I answer) > what I remember (brain) > the
-		// reply's shape; what the sweep found goes last, with the question (gopodFuelFacts).
-		if pre := gopodPrebuildContext(esn, transcribedText); pre != "" {
-			smsg.Content += "\n\n" + pre
-		}
-		if b := gopodBrainText(gopodBrobotName(esn), transcribedText); b != "" {
-			smsg.Content += "\n\n" + b
-		}
+		// The look-up order (goverlord-brain.md, brain_chain.look_up_order): who am I? / where am I? >
+		// job > company > chat; then the reply's shape; what the sweep found goes last, with the
+		// question (gopodFuelFacts).
+		pre := gopodPrebuildContext(esn, transcribedText)
+		brain := gopodBrainText(gopodBrobotName(esn), transcribedText)
 		if facts != "" {
 			gopodFuelFacts.Store(esn, gopodBrobotsSettings.QuestionFactsHeader+"\n"+facts)
 		} else {
 			gopodFuelFacts.Delete(esn)
 		}
-		if cp := gopodChainPrompt(esn, transcribedText); cp != "" {
-			smsg.Content += "\n\n" + cp
+		cp := gopodChainPrompt(esn, transcribedText)
+		parts := map[string]string{
+			"who_am_i":   strings.TrimSpace(shared + "\n\nWHO I AM:\n" + whoIAm),
+			"where_am_i": gopodBrainAuraLine(gopodBrobotName(esn), transcribedText),
+			"job":        strings.TrimSpace(pre + "\n\n" + cp),
+			"company":    company,
+			"chat":       brain,
 		}
+		var built []string
+		for _, name := range gopodLookUpOrder() {
+			if p := strings.TrimSpace(parts[name]); p != "" {
+				built = append(built, p)
+			}
+			delete(parts, name)
+		}
+		for _, name := range gopodLookUpParts { // a part the card left out still goes in, at the end
+			if p := strings.TrimSpace(parts[name]); p != "" {
+				built = append(built, p)
+			}
+		}
+		smsg.Content = strings.Join(built, "\n\n")
 		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodReplyShapeSection(gopodBrobotName(esn)))))
 		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard)))
 	} else {

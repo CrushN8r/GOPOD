@@ -108,6 +108,14 @@
 12. intro
 13. contents
 
+## The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
+<!-- How every persona's prompt is built, in this order; what the sweep found and the question come last. who_am_i: the shared persona and my own card. where_am_i: the session's aura (the AURA line). job: my role, the time, the task's chain. company: GOPOD, the company. chat: what I remember. -->
+1. who_am_i
+2. where_am_i
+3. job
+4. company
+5. chat
+
 ## The brain's lines, in order (brain_chain.lines)
 1. AURA: {aura}
 2. FACT: {fact}

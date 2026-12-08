@@ -125,8 +125,8 @@ func TestCreateAIReqLoadsOnlyCurrentMatchingScenarioPacket(t *testing.T) {
 	}
 }
 
-// general to specific - shared persona, GOPOD core, who this brother is, his reply shape, the final
-// check; this question's facts (scenario packet) go last, with the question, right before it.
+// the card's look-up order, then his reply shape and the final check; this question's facts
+// (scenario packet) go last, with the question, right before it.
 func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	gopodBingoPlayed.Store(false) // no Bingo test played yet: the Bingo pitch pack loads
 	brobotBytes, err := gopodBrobotsPromptBytes()
@@ -157,8 +157,14 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	if shape == "" || brobotIndex == -1 || coreIndex == -1 || scenarioIndex == -1 || esnIndex == -1 || shapeIndex == -1 || guardIndex == -1 {
 		t.Fatalf("system prompt is missing a section")
 	}
-	if !(brobotIndex < coreIndex && coreIndex < esnIndex && esnIndex < shapeIndex && shapeIndex < guardIndex && scenarioIndex < questionIndex) {
-		t.Fatalf("prompt order brobot=%d core=%d esn=%d shape=%d guard=%d; last message: facts=%d question=%d", brobotIndex, coreIndex, esnIndex, shapeIndex, guardIndex, scenarioIndex, questionIndex)
+	// the look-up order (goverlord-brain.md): who am I (shared persona, WHO I AM) > where am I (the
+	// aura) > job > company (GOPOD core) > chat; then the shape and the check; the facts last, with the question.
+	auraIndex := strings.Index(systemPrompt, gopodBrainAuraLine("Brobot 1", "Tell me all about bingo"))
+	if !(brobotIndex < esnIndex && esnIndex < auraIndex && auraIndex < coreIndex && coreIndex < shapeIndex && shapeIndex < guardIndex && scenarioIndex < questionIndex) {
+		t.Fatalf("prompt order brobot=%d esn=%d aura=%d core=%d shape=%d guard=%d; last message: facts=%d question=%d", brobotIndex, esnIndex, auraIndex, coreIndex, shapeIndex, guardIndex, scenarioIndex, questionIndex)
+	}
+	if strings.Count(systemPrompt, "AURA:") != 1 {
+		t.Fatal("the AURA line belongs once, at where am I - not again in the brain")
 	}
 	if strings.Contains(systemPrompt, "GOPOD turns Bingo") {
 		t.Fatal("this question's facts are in the system block too - they go last, with the question")

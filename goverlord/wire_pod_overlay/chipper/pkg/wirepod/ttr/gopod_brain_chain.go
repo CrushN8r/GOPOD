@@ -651,12 +651,18 @@ func gopodBrainTime() string {
 
 // gopodBrainLines: the brain template's lines for self (brain_chain.lines) - the one template every
 // brain bubble shows and every prompt gets.
-func gopodBrainLines(self, question string) []string {
+func gopodBrainLines(self, question string, skip ...string) []string {
 	facts := gopodBrainFacts(self, question)
 	// who he is and who he works with (intro_lines) only in the comm check or an intro; any other
 	// line's brain is its own thinking (lines).
 	var out []string
+lines:
 	for _, l := range gopodBrobotsSettings.BrainChain.Lines {
+		for _, s := range skip {
+			if strings.Contains(l, s) {
+				continue lines
+			}
+		}
 		if slots := gopodBrainSlotRE.FindAllString(l, -1); len(slots) == 1 && strings.TrimSpace(facts[slots[0]]) == "" {
 			continue
 		}
@@ -670,15 +676,28 @@ func gopodBrainLines(self, question string) []string {
 // gopodBrainSlotRE: a slot in a brain line ("{fact}").
 var gopodBrainSlotRE = regexp.MustCompile(`\{[a-z_]+\}`)
 
+// gopodBrainAuraSlot: the slot of the session's aura in a brain line.
+const gopodBrainAuraSlot = "{aura}"
+
+// gopodBrainAuraLine: the brain's AURA line, filled ("" with none) - where_am_i in the look-up order.
+func gopodBrainAuraLine(self, question string) string {
+	for _, l := range gopodBrobotsSettings.BrainChain.Lines {
+		if strings.Contains(l, gopodBrainAuraSlot) {
+			return strings.TrimSpace(gopodBrainFill(l, gopodBrainFacts(self, question)))
+		}
+	}
+	return ""
+}
+
 // gopodBrainText: the brain for self's prompt - the header, the brain template's lines (the same as
-// his brain bubble), the recent chat, the long-term line.
+// his brain bubble, less the AURA line: that's where_am_i), the recent chat, the long-term line.
 func gopodBrainText(self, question string) string {
 	bc := gopodBrobotsSettings.BrainChain
 	if strings.TrimSpace(bc.Header) == "" {
 		return ""
 	}
 	facts := gopodBrainFacts(self, question)
-	lines := append([]string{bc.Header}, gopodBrainLines(self, question)...)
+	lines := append([]string{bc.Header}, gopodBrainLines(self, question, gopodBrainAuraSlot)...)
 	recs := gopodBrainWithin(gopodBrainSnapshot(), bc.RecentMinutes)
 	if gopodBrainIsWeather(question) {
 		recs = gopodBrainWithoutWeather(recs)
