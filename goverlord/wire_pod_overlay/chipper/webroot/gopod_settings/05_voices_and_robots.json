@@ -80,7 +80,8 @@
   "robots_off": {
     "on": false,
     "capture_file": "gopod_probes/demo_runs/robots_off_capture_{date}.jsonl",
-    "voices": {"Brobot 1": "am_michael", "Brobot 2": "am_puck"}
+    "voices": {"Brobot 1": "am_michael", "Brobot 2": "am_puck"},
+    "control_wait_seconds": 6
   },
   "battery_watch": {
     "enabled": true,

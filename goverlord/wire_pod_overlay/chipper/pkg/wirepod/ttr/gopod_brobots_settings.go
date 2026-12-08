@@ -711,6 +711,9 @@ type gopodBrobotsSettingsFile struct {
 		On          bool              `json:"on"`
 		CaptureFile string            `json:"capture_file"`
 		Voices      map[string]string `json:"voices"`
+		ControlWait float64           `json:"control_wait_seconds"`
+		DownTitle   string            `json:"down_title"`
+		DownNote    string            `json:"down_note"`
 	} `json:"robots_off"`
 	HelpLookup struct {
 		Words  []string `json:"words"`

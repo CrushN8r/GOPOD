@@ -17,6 +17,10 @@
 1. Brobot 1: Yeah... Whoa, bro... I felt dizzy. Then, Bam!
 2. Brobot 2: Yeah... Whoa, bro... I felt dizzy. Then, Bam!
 
+## His robot didn't answer an answer's control request in time: a silent note in his bubble (robots_off)
+1. down_title: Network error
+2. down_note: {brobot}'s robot didn't answer - his words post here, in his page voice.
+
 ## "Are you (feeling) dizzy?" - the catchphrase, everyone asked (battery_watch)
 1. ask_words: are you dizzy | are you feeling dizzy
 2. ask_line: My power level is {volts} volts. {state}

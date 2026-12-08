@@ -128,14 +128,54 @@ func gopodLogMoveHead(robot *vector.Vector, ctx context.Context, req *vectorpb.M
 
 // gopodLogBControl is BControl with the request and the grant logged.
 func gopodLogBControl(robot *vector.Vector, ctx context.Context, start, stop chan bool) {
+	esn := robot.Cfg.SerialNo
+	gopodRobotDown.Delete(esn) // each answer asks the robot again
 	sent := gopodRobotCmdSend(robot, "control")
 	granted := make(chan bool)
+	wait := gopodSecondsToDuration(gopodBrobotsSettings.RobotsOff.ControlWait)
+	if GopodRobotsOff() || wait <= 0 {
+		go func() {
+			<-granted
+			gopodRobotCmdDone(robot, "control granted", sent, nil)
+			start <- true
+		}()
+		BControl(robot, ctx, granted, stop)
+		return
+	}
+	// a robot that doesn't answer in robots_off.control_wait_seconds: this answer goes on as with
+	// robots off for him - posted, in his page voice - with a silent note in his bubble, and the
+	// queue moves on.
+	inner := make(chan bool)
 	go func() {
-		<-granted
-		gopodRobotCmdDone(robot, "control granted", sent, nil)
-		start <- true
+		select {
+		case <-granted:
+			gopodRobotCmdDone(robot, "control granted", sent, nil)
+			start <- true
+			gopodForwardStop(stop, inner)
+		case <-time.After(wait):
+			gopodRobotDown.Store(esn, true)
+			brobot := gopodBrobotName(esn)
+			logger.Println(fmt.Sprintf("GOPOD_ROBOT_CMD %s control not granted in %.0f s - this answer goes on without the robot", brobot, wait.Seconds()))
+			s := gopodBrobotsSettings.RobotsOff
+			if note := strings.TrimSpace(strings.ReplaceAll(s.DownNote, "{brobot}", brobot)); note != "" {
+				gopodBubbleNotice(brobot, s.DownTitle, note)
+			}
+			start <- true
+			go func() { <-granted }() // a late grant, not waited for
+			gopodForwardStop(stop, inner)
+		}
 	}()
-	BControl(robot, ctx, granted, stop)
+	BControl(robot, ctx, granted, inner)
+}
+
+// gopodForwardStop: the answer's release, passed to the control stream if it's still there to take
+// it - a robot that never answered can't hold the answer's end.
+func gopodForwardStop(stop, inner chan bool) {
+	v := <-stop
+	select {
+	case inner <- v:
+	case <-time.After(2 * time.Second):
+	}
 }
 
 // gopodAnimationContext: the context for the native PlayAnimation calls (DoPlayAnimation/WI,

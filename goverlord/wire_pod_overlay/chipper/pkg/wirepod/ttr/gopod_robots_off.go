@@ -53,12 +53,25 @@ type gopodOffConn struct {
 	esn string
 }
 
+// off: robots off, or this robot didn't answer this answer's control request (gopodRobotDown).
+func (c *gopodOffConn) off() bool {
+	if GopodRobotsOff() {
+		return true
+	}
+	_, down := gopodRobotDown.Load(c.esn)
+	return down
+}
+
+// gopodRobotDown: the robots that didn't answer the control request of the answer they're in - its
+// say, animations and moves go to the page, as with robots off (esn -> true).
+var gopodRobotDown sync.Map
+
 var gopodOffOK = &vectorpb.ResponseStatus{Code: vectorpb.ResponseStatus_RESPONSE_RECEIVED}
 
 // SayText: the Brobot's say - his temp voice on the page (robots_off.voices, the numpad's KP1/KP2),
 // waited for until heard, as the robot's own say waits.
 func (c *gopodOffConn) SayText(ctx context.Context, in *vectorpb.SayTextRequest, opts ...grpc.CallOption) (*vectorpb.SayTextResponse, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.SayText(ctx, in, opts...)
 	}
 	host := gopodBrobotName(c.esn)
@@ -74,7 +87,7 @@ func (c *gopodOffConn) SayText(ctx context.Context, in *vectorpb.SayTextRequest,
 
 // PlayAnimation: captured, done at once.
 func (c *gopodOffConn) PlayAnimation(ctx context.Context, in *vectorpb.PlayAnimationRequest, opts ...grpc.CallOption) (*vectorpb.PlayAnimationResponse, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.PlayAnimation(ctx, in, opts...)
 	}
 	gopodRobotsOffCapture(c.esn, "anim", in.GetAnimation().GetName())
@@ -83,7 +96,7 @@ func (c *gopodOffConn) PlayAnimation(ctx context.Context, in *vectorpb.PlayAnima
 
 // PlayAnimationTrigger: captured, done at once.
 func (c *gopodOffConn) PlayAnimationTrigger(ctx context.Context, in *vectorpb.PlayAnimationTriggerRequest, opts ...grpc.CallOption) (*vectorpb.PlayAnimationResponse, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.PlayAnimationTrigger(ctx, in, opts...)
 	}
 	gopodRobotsOffCapture(c.esn, "anim_trigger", in.GetAnimationTrigger().GetName())
@@ -92,7 +105,8 @@ func (c *gopodOffConn) PlayAnimationTrigger(ctx context.Context, in *vectorpb.Pl
 
 // BatteryState: a full battery, so nothing waits on a robot that isn't there.
 func (c *gopodOffConn) BatteryState(ctx context.Context, in *vectorpb.BatteryStateRequest, opts ...grpc.CallOption) (*vectorpb.BatteryStateResponse, error) {
-	if !GopodRobotsOff() {
+	if !GopodRobotsOff() { // a robot down for one answer still reports his own battery
+
 		return c.ExternalInterfaceClient.BatteryState(ctx, in, opts...)
 	}
 	return &vectorpb.BatteryStateResponse{Status: gopodOffOK, BatteryLevel: vectorpb.BatteryLevel_BATTERY_LEVEL_FULL, BatteryVolts: 4.1}, nil
@@ -100,21 +114,21 @@ func (c *gopodOffConn) BatteryState(ctx context.Context, in *vectorpb.BatterySta
 
 // Moves: done at once, nothing moves.
 func (c *gopodOffConn) MoveHead(ctx context.Context, in *vectorpb.MoveHeadRequest, opts ...grpc.CallOption) (*vectorpb.MoveHeadResponse, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.MoveHead(ctx, in, opts...)
 	}
 	return &vectorpb.MoveHeadResponse{Status: gopodOffOK}, nil
 }
 
 func (c *gopodOffConn) MoveLift(ctx context.Context, in *vectorpb.MoveLiftRequest, opts ...grpc.CallOption) (*vectorpb.MoveLiftResponse, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.MoveLift(ctx, in, opts...)
 	}
 	return &vectorpb.MoveLiftResponse{Status: gopodOffOK}, nil
 }
 
 func (c *gopodOffConn) DriveWheels(ctx context.Context, in *vectorpb.DriveWheelsRequest, opts ...grpc.CallOption) (*vectorpb.DriveWheelsResponse, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.DriveWheels(ctx, in, opts...)
 	}
 	return &vectorpb.DriveWheelsResponse{Status: gopodOffOK}, nil
@@ -122,7 +136,7 @@ func (c *gopodOffConn) DriveWheels(ctx context.Context, in *vectorpb.DriveWheels
 
 // BehaviorControl: granted at once, let go on release.
 func (c *gopodOffConn) BehaviorControl(ctx context.Context, opts ...grpc.CallOption) (vectorpb.ExternalInterface_BehaviorControlClient, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.BehaviorControl(ctx, opts...)
 	}
 	return &gopodOffControl{gopodOffStream: gopodOffStream{ctx: ctx}}, nil
@@ -130,7 +144,7 @@ func (c *gopodOffConn) BehaviorControl(ctx context.Context, opts ...grpc.CallOpt
 
 // EventStream: no events - it waits until it's let go.
 func (c *gopodOffConn) EventStream(ctx context.Context, in *vectorpb.EventRequest, opts ...grpc.CallOption) (vectorpb.ExternalInterface_EventStreamClient, error) {
-	if !GopodRobotsOff() {
+	if !c.off() {
 		return c.ExternalInterfaceClient.EventStream(ctx, in, opts...)
 	}
 	return &gopodOffEvents{gopodOffStream{ctx: ctx}}, nil
