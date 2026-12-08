@@ -32,7 +32,7 @@ func gopodTopicAskKind(question string) string {
 	if words := strings.Fields(gopodAddressStrip(lower)); len(words) > 0 && len(words) <= ta.BareMaxWords {
 		return "summary"
 	}
-	if ta.TheTopic {
+	if ta.TheTopic && !gopodHasAnyWord(lower, ta.PointWords) { // "what is the rig's power?" stays pointed
 		for _, p := range gopodTopicRegistry() {
 			for _, w := range p.Triggers {
 				if w = strings.ToLower(strings.TrimSpace(w)); w != "" && gopodHasWholeWords(lower, "the "+w) {
@@ -42,6 +42,16 @@ func gopodTopicAskKind(question string) string {
 		}
 	}
 	return "point"
+}
+
+// gopodHasAnyWord: one of words is a whole word in lower.
+func gopodHasAnyWord(lower string, words []string) bool {
+	for _, w := range words {
+		if w = strings.ToLower(strings.TrimSpace(w)); w != "" && gopodHasWholeWords(lower, w) {
+			return true
+		}
+	}
+	return false
 }
 
 // gopodSummaryGiven: the points a summary ask scored for each Brobot - counted, never said word for

@@ -108,7 +108,7 @@ func TestCreateAIReqLoadsOnlyCurrentMatchingScenarioPacket(t *testing.T) {
 			if len(req.Messages) < 2 {
 				t.Fatalf("CreateAIReq messages length = %d, want system and user messages", len(req.Messages))
 			}
-			systemPrompt := req.Messages[0].Content
+			systemPrompt := req.Messages[0].Content + "\n" + req.Messages[len(req.Messages)-1].Content // the facts ride with the question
 			for packetName, packetText := range packets {
 				hasPacket := strings.Contains(systemPrompt, packetText)
 				if packetName == tt.wantPacket {
@@ -125,8 +125,8 @@ func TestCreateAIReqLoadsOnlyCurrentMatchingScenarioPacket(t *testing.T) {
 	}
 }
 
-// general to specific - shared persona, GOPOD core, who this brother is, this question's facts
-// (scenario packet), then his reply shape, then the final check (BROBOTS_LAYERED_PROMPT_002.md).
+// general to specific - shared persona, GOPOD core, who this brother is, his reply shape, the final
+// check; this question's facts (scenario packet) go last, with the question, right before it.
 func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	gopodBingoPlayed.Store(false) // no Bingo test played yet: the Bingo pitch pack loads
 	brobotBytes, err := gopodBrobotsPromptBytes()
@@ -145,7 +145,9 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	brobotIndex := strings.Index(systemPrompt, gopodBrobotsPersonaFor(string(brobotBytes)))
 	coreIndex := strings.Index(systemPrompt, string(coreBytes))
 	_ = bingoPacket
-	scenarioIndex := strings.Index(systemPrompt, "GOPOD turns Bingo")
+	last := req.Messages[len(req.Messages)-1].Content
+	scenarioIndex := strings.Index(last, "GOPOD turns Bingo")
+	questionIndex := strings.Index(last, "Tell me all about bingo")
 	esnIndex := strings.Index(systemPrompt, "WHO I AM:\n"+gopodBrobotPersonaLines[gopodAnswerer("Brobot 1")])
 	if strings.Contains(systemPrompt, gopodBrobot1ESN) || strings.Contains(systemPrompt, gopodBrobot2ESN) {
 		t.Fatal("a robot ID (ESN) is in the prompt; it gets said out loud")
@@ -155,8 +157,11 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	if shape == "" || brobotIndex == -1 || coreIndex == -1 || scenarioIndex == -1 || esnIndex == -1 || shapeIndex == -1 || guardIndex == -1 {
 		t.Fatalf("system prompt is missing a section")
 	}
-	if !(brobotIndex < coreIndex && coreIndex < esnIndex && esnIndex < scenarioIndex && scenarioIndex < shapeIndex && shapeIndex < guardIndex) {
-		t.Fatalf("prompt order brobot=%d core=%d esn=%d scenario=%d shape=%d guard=%d", brobotIndex, coreIndex, esnIndex, scenarioIndex, shapeIndex, guardIndex)
+	if !(brobotIndex < coreIndex && coreIndex < esnIndex && esnIndex < shapeIndex && shapeIndex < guardIndex && scenarioIndex < questionIndex) {
+		t.Fatalf("prompt order brobot=%d core=%d esn=%d shape=%d guard=%d; last message: facts=%d question=%d", brobotIndex, coreIndex, esnIndex, shapeIndex, guardIndex, scenarioIndex, questionIndex)
+	}
+	if strings.Contains(systemPrompt, "GOPOD turns Bingo") {
+		t.Fatal("this question's facts are in the system block too - they go last, with the question")
 	}
 	if !strings.Contains(shape, gopodBrobotsSettings.ReplyExamples["Brobot 1"]) || strings.Contains(systemPrompt, gopodBrobotsSettings.ReplyExamples["Brobot 2"]) {
 		t.Fatal("Brobot 1's prompt should carry his own examples, not his brother's")
@@ -197,7 +202,7 @@ func TestCreateAIReqScenarioPacketDoesNotStickAcrossTurns(t *testing.T) {
 	for _, turn := range turns {
 		t.Run(turn.name, func(t *testing.T) {
 			req := CreateAIReq(turn.userText, "test-esn", false, true)
-			systemPrompt := req.Messages[0].Content
+			systemPrompt := req.Messages[0].Content + "\n" + req.Messages[len(req.Messages)-1].Content
 			if turn.want != "" && !strings.Contains(systemPrompt, turn.want) {
 				t.Fatalf("system prompt missing expected scenario packet")
 			}

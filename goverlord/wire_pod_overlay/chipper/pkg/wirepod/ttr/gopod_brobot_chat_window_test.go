@@ -123,7 +123,7 @@ func TestSharedBrobotChatSnapshotsBingoRuns(t *testing.T) {
 
 // Past 13 questions the oldest are left out and the Brobots are told they don't remember them;
 // Bingo runs from before them are still remembered, as one run.
-func TestSharedBrobotChatKeeps13QuestionsAndTheBingoSnapshot(t *testing.T) {
+func TestSharedBrobotChatKeepsMaxQuestionsAndTheBingoSnapshot(t *testing.T) {
 	savedStart := gopodSharedBrobotChatStart
 	defer func() { gopodSharedBrobotChatStart = savedStart }()
 	now := time.Now()
@@ -143,14 +143,14 @@ func TestSharedBrobotChatKeeps13QuestionsAndTheBingoSnapshot(t *testing.T) {
 	defer func() { gopodChatFeed.Lock(); gopodChatFeed.events = savedEvents; gopodChatFeed.Unlock() }()
 
 	chat := gopodSharedBrobotChat()
-	if len(chat) != 2+13*2 || chat[0].Content != gopodForgottenNote || chat[1].Content != gopodBingoSnapshotNote {
+	if len(chat) != 2+gopodSharedBrobotChatExchanges*2 || chat[0].Content != gopodForgottenNote || chat[1].Content != gopodBingoSnapshotNote {
 		var got []string
 		for _, m := range chat {
 			got = append(got, m.Content)
 		}
 		t.Fatalf("got %d messages:\n%s", len(chat), strings.Join(got, "\n"))
 	}
-	if !strings.Contains(chat[2].Content, "question 03") {
+	if !strings.Contains(chat[2].Content, fmt.Sprintf("question %02d", 16-gopodSharedBrobotChatExchanges)) {
 		t.Fatalf("oldest kept question wrong: %q", chat[2].Content)
 	}
 }

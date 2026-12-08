@@ -21,6 +21,7 @@ type gopodBrobotsSettingsFile struct {
 	TopicAsks           struct {
 		DetailWords   []string `json:"detail_words"`
 		SummaryWords  []string `json:"summary_words"`
+		PointWords    []string `json:"point_words"`
 		BareMaxWords  int      `json:"bare_max_words"`
 		TheTopic      bool     `json:"the_topic"`
 		PreDefault    string   `json:"pre_default"`

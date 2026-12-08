@@ -214,14 +214,18 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 			facts = strings.TrimSpace(facts + "\n" + h)
 		}
 		gopodQuestionHasFacts.Store(esn, facts != "")
+		// The nest: who I am > my role and limits (before I answer) > what I remember (brain) > the
+		// reply's shape; what the sweep found goes last, with the question (gopodFuelFacts).
+		if pre := gopodPrebuildContext(esn, transcribedText); pre != "" {
+			smsg.Content += "\n\n" + pre
+		}
 		if b := gopodBrainText(gopodBrobotName(esn), transcribedText); b != "" {
 			smsg.Content += "\n\n" + b
 		}
 		if facts != "" {
-			smsg.Content += "\n\n" + gopodBrobotsSettings.QuestionFactsHeader + "\n" + facts
-		}
-		if pre := gopodPrebuildContext(esn, transcribedText); pre != "" {
-			smsg.Content += "\n\n" + pre
+			gopodFuelFacts.Store(esn, gopodBrobotsSettings.QuestionFactsHeader+"\n"+facts)
+		} else {
+			gopodFuelFacts.Delete(esn)
 		}
 		if cp := gopodChainPrompt(esn, transcribedText); cp != "" {
 			smsg.Content += "\n\n" + cp
@@ -249,6 +253,9 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 	question := gopodTagForBrobot(esn, transcribedText)
 	if intro := gopodIntroRecipe(gopodBrobotName(esn), transcribedText); intro != "" {
 		question += "\n\n" + intro
+	}
+	if f, ok := gopodFuelFacts.LoadAndDelete(esn); ok && !usedOpenAIPrompt {
+		question = f.(string) + "\n\n" + question // what the sweep found, right before the question
 	}
 	nChat = append(nChat, openai.ChatCompletionMessage{
 		Role:    openai.ChatMessageRoleUser,

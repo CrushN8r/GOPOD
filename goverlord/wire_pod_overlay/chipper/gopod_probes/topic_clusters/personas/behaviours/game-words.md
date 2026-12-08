@@ -28,9 +28,10 @@
 ## Topic asks (topic_asks)
 1. detail_words: tell me all about | all about | tell me more | more about | more | go on | keep going | in detail | details | everything about | the whole story
 2. summary_words: tell me about | what about | how about | talk about
-3. pre_default: You haven't covered {topic} with this room yet - sell it like a rep, with attitude: confident and fun, and if you don't know a fact, say so your way - never make one up.
-4. post_default: You've already covered {topic} with this room - remember what was said and build on it, no repeating.
-5. summary_notice: {topic} - summary: {summary}
-6. summary_facts: A summary ask about {topic}. Riff on this summary in your own words - a quick, fun take, no list, nothing beyond it: {summary}
-7. page_words: brobot asks, asks, what can i ask, questions, ask the brobots
-8. page_summary: The asks Brobot 1 and Brobot 2 answer | three ways to ask | every topic's ask, made from the game's own topics
+3. point_words: what | who | where | when | why | how | which | can | could | do | does | is | are
+4. pre_default: You haven't covered {topic} with this room yet - sell it like a rep, with attitude: confident and fun, and if you don't know a fact, say so your way - never make one up.
+5. post_default: You've already covered {topic} with this room - remember what was said and build on it, no repeating.
+6. summary_notice: {topic} - summary: {summary}
+7. summary_facts: A summary ask about {topic}. Riff on this summary in your own words - a quick, fun take, no list, nothing beyond it: {summary}
+8. page_words: brobot asks, asks, what can i ask, questions, ask the brobots
+9. page_summary: The asks Brobot 1 and Brobot 2 answer | three ways to ask | every topic's ask, made from the game's own topics

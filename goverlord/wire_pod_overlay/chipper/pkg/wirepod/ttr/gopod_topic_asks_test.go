@@ -11,10 +11,12 @@ import (
 // the topic ask template.
 func TestTopicAsksSummaryThenMore(t *testing.T) {
 	for q, want := range map[string]string{
-		"tell me about your mobile gear":     "summary",
-		"mobile gear?":                       "summary",
-		"tell me all about your mobile gear": "detail",
-		"tell me more":                       "detail",
+		"tell me about your mobile gear":                               "summary",
+		"mobile gear?":                                                 "summary",
+		"tell me all about your mobile gear":                           "detail",
+		"tell me more":                                                 "detail",
+		"what is the Windsor Police non-emergency number?":             "point",
+		"how do I become a patient at the Windsor Family Health Team?": "point",
 	} {
 		if got := gopodTopicAskKind(q); got != want {
 			t.Errorf("%q: %s, want %s", q, got, want)

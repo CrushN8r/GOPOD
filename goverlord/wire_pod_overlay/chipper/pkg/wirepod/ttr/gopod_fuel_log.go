@@ -7,11 +7,17 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
+	"testing"
 	"time"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 	"github.com/sashabaranov/go-openai"
 )
+
+// gopodFuelFacts: this answer's facts (what the sweep found), held from the system block to the
+// question message - read last, right before the question (esn -> text).
+var gopodFuelFacts sync.Map
 
 // gopodFuelDir: one file per answer - exactly what the model read, in order.
 func gopodFuelDir() string { return filepath.Join(gopodSessionDir(), "fuel") }
@@ -20,7 +26,7 @@ func gopodFuelDir() string { return filepath.Join(gopodSessionDir(), "fuel") }
 // brain_chain.fuel_keep files (0 = off).
 func gopodFuelSave(esn, question string, msgs []openai.ChatCompletionMessage) {
 	keep := gopodBrobotsSettings.BrainChain.FuelKeep
-	if keep <= 0 {
+	if keep <= 0 || testing.Testing() && os.Getenv("GOPOD_SESSION_DIR") == "" { // tests never write the real folder
 		return
 	}
 	who := gopodAnswerer(gopodBrobotName(esn))
