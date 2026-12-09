@@ -531,7 +531,7 @@
 - words: legacy and wrap up
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
-- words: paradise gaming centre, paradise gaming center, paradise gaming, paradise casino, paradise bingo, paradise games, play-on-demand, play on demand, progressive jackpot, progressive jackpots, passport loyalty, passport program, electronic bingo, paper bingo, dougall avenue, dougall ave, visiting paradise, paradise hours, paradise parking, cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars, paradise grand opening, paradise opening, grand opening
+- words: paradise gaming centre, paradise gaming center, paradise gaming, paradise casino, paradise bingo, casino, paradise, paradise games, games at paradise, casino games, paradise casino games, play-on-demand, play on demand, progressive jackpot, progressive jackpots, passport loyalty, passport program, electronic bingo, paper bingo, dougall avenue, dougall ave, visiting paradise, paradise hours, paradise parking, visiting the casino, daytime sessions, evening sessions, cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars, paradise and the community, caesars windsor, casino charities, paradise grand opening, paradise opening, grand opening, casino opening, casino grand opening
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
 - words: games at paradise
