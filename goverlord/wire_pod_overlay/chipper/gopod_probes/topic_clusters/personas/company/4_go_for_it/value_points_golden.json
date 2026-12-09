@@ -334,8 +334,24 @@
    "sum": "e53be71b966b"
   },
   "games_at_paradise#1": {
-   "words": "Games and play at Paradise Gaming Centre:\n- Traditional paper bingo and electronic bingo.\n- Play-On-Demand (POD) games and progressive jackpots.\n- The Vegas-style games room.\n- Session schedules and prize pots.\n- The Passport loyalty program and its points.",
-   "sum": "203103416665"
+   "words": "Paradise games: traditional paper bingo and electronic bingo.",
+   "sum": "bacad1951a70"
+  },
+  "games_at_paradise#2": {
+   "words": "Paradise has Play-On-Demand games - POD - and progressive jackpots.",
+   "sum": "9343908a2046"
+  },
+  "games_at_paradise#3": {
+   "words": "Paradise has a Vegas-style games room.",
+   "sum": "10890ba9b42c"
+  },
+  "games_at_paradise#4": {
+   "words": "Paradise runs bingo sessions on a schedule, each with its prize pots.",
+   "sum": "ea894d8f4159"
+  },
+  "games_at_paradise#5": {
+   "words": "Paradise has the Passport loyalty program - play earns points.",
+   "sum": "2128a6c0ff6a"
   },
   "gomads#1": {
    "words": "Gomads: Goverlord's managers, the ones that go mad doing their jobs. They hand the work off to their Gominions.",
@@ -522,16 +538,56 @@
    "sum": "3f4573dc02dc"
   },
   "paradise_and_the_community#1": {
-   "words": "Paradise Gaming Centre and the community:\n- Play there raises money for local Windsor-Essex charities, through Ontario's charitable gaming model.\n- CGEG runs other Windsor-Essex locations too: All-Star, Breakaway and more.\n- Paradise and Caesars Windsor: different experiences, different scale.",
-   "sum": "875c0402874c"
+   "words": "Play at Paradise raises money for local Windsor-Essex charities - that's Ontario's charitable gaming model.",
+   "sum": "537b11eddc44"
+  },
+  "paradise_and_the_community#2": {
+   "words": "CGEG runs other Windsor-Essex halls too: All-Star, Breakaway and more.",
+   "sum": "bf705b7e4c28"
+  },
+  "paradise_and_the_community#3": {
+   "words": "Paradise and Caesars Windsor: different experiences, different scale.",
+   "sum": "a54cac15f4ed"
   },
   "paradise_gaming_centre#1": {
-   "words": "Paradise Gaming Centre, Windsor: grand opening preview and visitor guide.\n- Address: 2340 Dougall Avenue, Windsor, ON N8X 1T1. Phone: 519-977-6100. Site: paradisegamingcentre.com.\n- Operated by Community Gaming and Entertainment Group (CGEG). Supports local Windsor-Essex charities through charitable gaming.\n- What it is: bingo plus a Vegas-style games room - not a full Caesars-scale casino.\n- Hours: late-night and 24-hour options on peak days.\n- It's the established bingo and Vegas-games hall it is, not a new full-scale casino.",
-   "sum": "ef36de297d91"
+   "words": "Paradise Gaming Centre is at 2340 Dougall Avenue in Windsor. Phone 519-977-6100, or paradisegamingcentre.com.",
+   "sum": "a5a3fa3bc441"
+  },
+  "paradise_gaming_centre#2": {
+   "words": "CGEG - Community Gaming and Entertainment Group - runs it, and play there supports Windsor-Essex charities.",
+   "sum": "fd26a0fe7d16"
+  },
+  "paradise_gaming_centre#3": {
+   "words": "It's bingo plus a Vegas-style games room - not a full Caesars-scale casino.",
+   "sum": "8ae73edf886c"
+  },
+  "paradise_gaming_centre#4": {
+   "words": "Hours: late-night, and 24-hour options on peak days.",
+   "sum": "2057bf7fe7bf"
+  },
+  "paradise_gaming_centre#5": {
+   "words": "It's the established bingo and Vegas-games hall - not a new full-scale casino.",
+   "sum": "d1c004dfaddb"
   },
   "paradise_grand_opening#1": {
-   "words": "Paradise Gaming Centre's grand opening:\n- What a grand opening or refreshed experience could include: new games, session expansions or room updates.\n- A first-visit checklist for the opening period, and the best times to visit around it.\n- What regulars already value: friendly staff and a social atmosphere.\n- Promotions and the events calendar.\n- Responsible play: ConnexOntario resources.",
-   "sum": "445afb11edec"
+   "words": "A grand opening or refreshed experience could bring new games, session expansions or room updates.",
+   "sum": "cf44a91ed3a2"
+  },
+  "paradise_grand_opening#2": {
+   "words": "For the opening: a first-visit checklist, and the best times to visit around it.",
+   "sum": "949ffd96412b"
+  },
+  "paradise_grand_opening#3": {
+   "words": "Regulars already love the friendly staff and the social atmosphere.",
+   "sum": "d1a2ba2e4ee6"
+  },
+  "paradise_grand_opening#4": {
+   "words": "Watch the promotions and the events calendar.",
+   "sum": "700bfb81da20"
+  },
+  "paradise_grand_opening#5": {
+   "words": "Responsible play: ConnexOntario has free help.",
+   "sum": "f5ce24435105"
   },
   "personalitymath_demo#1": {
    "words": "Pick an idea. Have a website by dinner.",
@@ -714,8 +770,20 @@
    "sum": "51847db9e54f"
   },
   "visiting_paradise#1": {
-   "words": "Visiting Paradise Gaming Centre:\n- Location: Dougall Avenue, near the Tecumseh area, Windsor.\n- Concessions and on-site food.\n- Daytime and evening sessions, including newer daytime options.\n- Parking and accessibility.",
-   "sum": "0032cc74e6e4"
+   "words": "Paradise is on Dougall Avenue, near the Tecumseh area, in Windsor.",
+   "sum": "f5d8d1b69346"
+  },
+  "visiting_paradise#2": {
+   "words": "Paradise has concessions - food on site.",
+   "sum": "799918af9595"
+  },
+  "visiting_paradise#3": {
+   "words": "Paradise runs daytime and evening sessions, with newer daytime options.",
+   "sum": "7a9b915d8009"
+  },
+  "visiting_paradise#4": {
+   "words": "Paradise has parking, and it's accessible.",
+   "sum": "9b1c64556699"
   },
   "voices_and_sound#1": {
    "words": "Each persona speaks with its own voice; a host's robot voice effects sit on top of its pitch.",
