@@ -66,4 +66,5 @@
 59.   system-comm-check                 the pre-show comm check: the whole numpad held in turn (KP0 the Butler, KP1-KP9, * All), live - who they are, about vs all about, each other, the interns
 60.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
 61.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
-62.   system-help                       this list
+62.   system-reload                     the cards read again now - a card change is live without a restart
+63.   system-help                       this list

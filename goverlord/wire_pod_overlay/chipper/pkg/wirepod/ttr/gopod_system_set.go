@@ -45,7 +45,7 @@ func gopodSystemSetMatch(text string) bool {
 	if gopodSystemTestMatch(text) {
 		return true
 	}
-	for _, cmd := range []string{"system-numpad-layout", "system-set", "system-locate", "system-set-list", "system-locate-list", "system-undo", "system-status", "system-help", "system-find", "system-search", "system-check", "system-voices-rebuild", "system-add", "system-remove", "system-lingo", "system-lingo-improver", "system-restart", "system-topic", "system-native", "system-numpad", "system-score", "system-play", "system-gap", "system-tweaks", "system-calibrate", "system-robot", "system-faces", "system-photos", "system-version", "system-visual", "system-cams", "system-chats", "system-chat-save", "system-menu-theme", "system-tpu", "system-brobot", "system-usb", "system-anim", "system-value-points", "system-interview-rebuild", "system-comm-check", "system-scrolls", "system-tour", "system-record", "system-docbs", "system-probers-make", "system-robots-off", "system-run-check", "system-brain", "system-audit", "system-voices", "system-voices-report", "system-alias"} {
+	for _, cmd := range []string{"system-numpad-layout", "system-set", "system-locate", "system-set-list", "system-locate-list", "system-undo", "system-status", "system-help", "system-find", "system-search", "system-check", "system-voices-rebuild", "system-add", "system-remove", "system-lingo", "system-lingo-improver", "system-restart", "system-topic", "system-native", "system-numpad", "system-score", "system-play", "system-gap", "system-tweaks", "system-calibrate", "system-robot", "system-faces", "system-photos", "system-version", "system-visual", "system-cams", "system-chats", "system-chat-save", "system-menu-theme", "system-tpu", "system-brobot", "system-usb", "system-anim", "system-value-points", "system-interview-rebuild", "system-comm-check", "system-scrolls", "system-tour", "system-record", "system-docbs", "system-probers-make", "system-robots-off", "system-run-check", "system-brain", "system-audit", "system-voices", "system-voices-report", "system-alias", "system-reload"} {
 		if word == cmd || strings.HasPrefix(word, cmd+" ") {
 			return true
 		}
@@ -82,6 +82,9 @@ func gopodSystemSetAnswer(esn, to, text, how string) {
 		answer = gopodSystemFind(text)
 	} else if cmd == "system-help" {
 		answer = gopodSystemHelp()
+	} else if cmd == "system-reload" {
+		gopodChaptersReload()
+		answer = gopodSystemText("system_reload.read_again", "chapters", strconv.Itoa(len(gopodBrobotsSettings.InterviewChapters.Chapters)))
 	} else if cmd == "system-check" {
 		answer = gopodSystemCheck()
 	} else if gopodSystemTestMatch(text) {

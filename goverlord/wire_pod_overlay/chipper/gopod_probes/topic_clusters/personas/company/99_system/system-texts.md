@@ -4,6 +4,9 @@
 - **see also:** system-help (the commands these answer), dizzy-brobots, weather_run
 ---
 
+## System reload (system_text)
+1. system_reload.read_again: cards read again: {chapters} chapters - the game, value points and reminders as they are now
+
 ## Comm check (system_text)
 1. comm_check.system_comm_check_a_run: system-comm-check: a run is going - try again after it
 2. comm_check.system_comm_check_already_running: system-comm-check: already running

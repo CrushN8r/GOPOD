@@ -1636,6 +1636,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-texts.md
 - GOPOD system texts
+- System reload (system_text)
 - Comm check (system_text)
 - Interview from game (system_text)
 - Robot call (system_text)
