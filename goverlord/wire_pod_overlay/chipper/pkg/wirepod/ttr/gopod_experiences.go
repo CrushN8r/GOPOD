@@ -20,6 +20,7 @@ func gopodExperienceList() []*gopodExperience {
 }
 
 var gopodExperiencePlayedFlags sync.Map // name -> *atomic.Bool
+var gopodExperiencePlayedAt sync.Map    // name -> time.Time, its last run's start
 
 // gopodExperiencePlayed: the experience has been played since this Wire-Pod start (Bingo's is
 // gopodBingoPlayed, gopod_brobot_personas.go).
@@ -79,6 +80,7 @@ func gopodExperienceMarkPlayed(who, text string) {
 	for _, e := range gopodExperienceList() {
 		if e.RunMarker != "" && strings.Contains(text, e.RunMarker) {
 			gopodExperiencePlayed(e).Store(true)
+			gopodExperiencePlayedAt.Store(e.Name, time.Now())
 		}
 	}
 }
@@ -150,10 +152,56 @@ func gopodExperienceFacts(esn, question string) []string {
 		return nil
 	}
 	out := []string{line}
+	name := gopodBrobotName(esn)
+	ran := gopodExperienceRan(e)
+	if ran {
+		if a := strings.TrimSpace(e.PostAttitude[name]); a != "" {
+			out = append(out, a)
+		}
+		if t := strings.TrimSpace(e.Takes[name]); t != "" {
+			out = append(out, t)
+		}
+		if n := gopodExperienceAfter(e); n != "" {
+			out = append(out, n)
+		}
+	} else if a := strings.TrimSpace(e.PreAttitude[name]); a != "" {
+		out = append(out, a)
+	}
 	if lines := gopodExperienceRunLines(e); len(lines) > 0 && strings.TrimSpace(bc.ExperienceLines) != "" {
 		out = append(out, strings.ReplaceAll(bc.ExperienceLines, "{run}", run)+"\n"+strings.Join(lines, "\n"))
 	}
 	return out
+}
+
+// gopodExperienceAfter: the experience's note for a run that played before it this session (its
+// card's after: <run name>), the latest such run's.
+func gopodExperienceAfter(e *gopodExperience) string {
+	at, ok := gopodExperiencePlayedAt.Load(e.Name)
+	if !ok {
+		return ""
+	}
+	note, best := "", time.Time{}
+	for other, n := range e.After {
+		if v, ok := gopodExperiencePlayedAt.Load(other); ok {
+			if t := v.(time.Time); t.Before(at.(time.Time)) && t.After(best) {
+				note, best = strings.TrimSpace(n), t
+			}
+		}
+	}
+	return note
+}
+
+// gopodExperienceWhen: a scripted line's when for an experience asked about - "<name>_played" once
+// its run has played, "<name>_not_played" before (the run card's lines, said by the code).
+func gopodExperienceWhen(when, question string) bool {
+	e := gopodExperienceAsked(question)
+	if e == nil || e.Name == "" {
+		return false
+	}
+	if gopodExperienceRan(e) {
+		return when == e.Name+"_played"
+	}
+	return when == e.Name+"_not_played"
 }
 
 // gopodExperienceRunLines: the experience's last run in the chat history, its own lines word for

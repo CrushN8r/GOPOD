@@ -26,7 +26,7 @@ func TestNapExperienceChain(t *testing.T) {
 		t.Fatal("a dreams question is the nap's, not Bingo's")
 	}
 	no := gopodExperienceFacts(gopodBrobot1ESN, q)
-	if gopodExperienceInMemory(nap) == false && (len(no) != 1 || !strings.Contains(no[0], "not played")) {
+	if gopodExperienceInMemory(nap) == false && (len(no) == 0 || !strings.Contains(no[0], "not played")) {
 		t.Errorf("before the nap: %q", no)
 	}
 	gopodExperienceMarkPlayed("Operator", nap.RunMarker)
@@ -35,8 +35,8 @@ func TestNapExperienceChain(t *testing.T) {
 	}
 	gopodExperienceMarkPlayed("Narrator", "Cupped in my hands,|are a pair of sleepy robots.")
 	yes := gopodExperienceFacts(gopodBrobot1ESN, q)
-	if !flag.Load() || len(yes) != 1 || !strings.Contains(yes[0], "you played it") {
-		t.Errorf("after the nap: played, its one line %q", yes)
+	if !flag.Load() || len(yes) < 2 || !strings.Contains(yes[0], "you played it") || yes[1] != strings.TrimSpace(nap.Takes["Brobot 1"]) {
+		t.Errorf("after the nap: played, then his take %q", yes)
 	}
 	if got := gopodExperienceClosing(gopodBrobot1ESN, q); got != strings.TrimSpace(nap.Closing["Brobot 1"]) {
 		t.Errorf("after the nap, his take %q", got)

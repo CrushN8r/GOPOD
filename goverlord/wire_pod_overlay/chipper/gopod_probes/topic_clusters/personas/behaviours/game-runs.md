@@ -70,8 +70,11 @@
 2. Brobot 2: Your attitude: Super Hyped!! Ready for whatever...
 
 ## Run 2: Bingo Test - experience - post_attitude (game.runs.1.experience.post_attitude)
-1. Brobot 1: Your attitude: Ha! You see?
-2. Brobot 2: Your attitude: I scored Zero?
+1. Brobot 1: Your attitude: Ha! You see? You won over his brattiness - grumpy, impatient, and you had fun winning. You had the last laugh.
+2. Brobot 2: Your attitude: I scored Zero? You lost at being bratty - clueless, happy, and you had fun losing.
+
+## Run 2: Bingo Test - experience - after another run (game.runs.1.experience.after)
+1. fart_joke: The Fart Joke came first - Brobot 2 pranked Brobot 1 with a fart, so Brobot 1 rigged the Bingo test as revenge: O-0, and Brobot 2 scored zero. Brobot 1 had the last laugh.
 
 ## Run 2: Bingo Test - experience - closing (game.runs.1.experience.closing)
 1. Brobot 1: "I Won!" Lol!
@@ -158,6 +161,9 @@
 ## Run 4: Fart Joke - experience - pre_attitude (game.runs.3.experience.pre_attitude)
 1. Brobot 1: Your attitude: party-bro victim - no experience, unprepared, like a lost burp.
 2. Brobot 2: Your attitude: party-bro prankster - prepared, couldn't contain myself.
+
+## Run 4: Fart Joke - experience - after another run (game.runs.3.experience.after)
+1. bingo: The Bingo test came first - Brobot 1 rigged it (O-0, Brobot 2 scored zero), so Brobot 2 got his revenge with the fart prank.
 
 ## Run 4: Fart Joke - experience - post_attitude (game.runs.3.experience.post_attitude)
 1. Brobot 1: Your attitude: party-bro victim - not happy about being fart-hotboxed.

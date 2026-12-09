@@ -172,8 +172,11 @@ func TestBingoExperienceOneLine(t *testing.T) {
 
 	q := "did you have fun with bingo"
 	no := gopodExperienceFacts(gopodBrobot1ESN, q)
-	if len(no) != 1 || !strings.Contains(no[0], "not played") {
-		t.Fatalf("no run: want its one not-played line, got %q", no)
+	if len(no) != 2 || !strings.Contains(no[0], "not played") || no[1] != gopodBrobotsSettings.Bingo.PreAttitude["Brobot 1"] {
+		t.Fatalf("no run: want its not-played line, then his pre attitude, got %q", no)
+	}
+	if !gopodExperienceWhen("bingo_not_played", q) || gopodExperienceWhen("bingo_played", q) {
+		t.Fatal("before the run, the card's not-played lines are said")
 	}
 	pack, packOK := loadScenarioPacketForMessage(q)
 	prompt := gopodQuestionFacts(q)
@@ -186,8 +189,22 @@ func TestBingoExperienceOneLine(t *testing.T) {
 		{ID: 2, Who: "Brobot 1", Text: "Bingo ball captured. Number B-1!", TimeMS: now.Add(-5*time.Minute + 10*time.Second).UnixMilli()},
 	}
 	gopodChatFeed.Unlock()
-	if yes := gopodExperienceFacts(gopodBrobot1ESN, q); len(yes) != 2 || !strings.Contains(yes[0], "you played it") || !strings.Contains(yes[1], "Brobot 1: Bingo ball captured. Number B-1!") {
-		t.Fatalf("run in memory: want its played line, then the run's own lines, got %q", yes)
+	yes := gopodExperienceFacts(gopodBrobot1ESN, q)
+	if len(yes) != 4 || !strings.Contains(yes[0], "you played it") || yes[1] != gopodBrobotsSettings.Bingo.PostAttitude["Brobot 1"] ||
+		yes[2] != gopodBrobotsSettings.Bingo.Takes["Brobot 1"] || !strings.Contains(yes[3], "Brobot 1: Bingo ball captured. Number B-1!") {
+		t.Fatalf("run in memory: want its played line, his post attitude, his take, then the run's own lines, got %q", yes)
+	}
+	if !gopodExperienceWhen("bingo_played", q) || gopodExperienceWhen("bingo_not_played", q) {
+		t.Fatal("after the run, the card's played lines are said")
+	}
+	// the Fart Joke first, then Bingo: Brobot 1 rigged it as revenge (game.runs.1.experience.after)
+	gopodExperiencePlayedAt.Store("fart_joke", now.Add(-10*time.Minute))
+	gopodExperiencePlayedAt.Store("bingo", now.Add(-5*time.Minute))
+	defer gopodExperiencePlayedAt.Delete("fart_joke")
+	defer gopodExperiencePlayedAt.Delete("bingo")
+	after := strings.Join(gopodExperienceFacts(gopodBrobot1ESN, q), "\n")
+	if want := gopodBrobotsSettings.Bingo.After["fart_joke"]; want == "" || !strings.Contains(after, want) {
+		t.Fatalf("Fart Joke then Bingo: want the revenge note %q in %q", want, after)
 	}
 }
 

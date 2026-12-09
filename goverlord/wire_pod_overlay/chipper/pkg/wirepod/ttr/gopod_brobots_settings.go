@@ -1178,6 +1178,7 @@ type gopodExperience struct {
 	RunName       string            `json:"run_name"`
 	PreAttitude   map[string]string `json:"pre_attitude"`
 	PostAttitude  map[string]string `json:"post_attitude"`
+	After         map[string]string `json:"after"` // run name -> the note when this run played after it
 	ClosingRiff   map[string]string `json:"closing_riff"`
 }
 

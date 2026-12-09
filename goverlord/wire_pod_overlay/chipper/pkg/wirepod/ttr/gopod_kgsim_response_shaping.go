@@ -640,8 +640,9 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	if gopodJobRouteWelcomeDue(gopodBrobotName(esn)) {
 		packets = nil
 	}
+	songAsk := gopodExperienceAsked(topicAsk) != nil // a song's pre/post is whether it played, not a topic's coverage
 	for _, packet := range packets {
-		if note := gopodTopicPrePost(packet.Name, gopodTopicTouched(packet.Name)); note != "" {
+		if note := gopodTopicPrePost(packet.Name, gopodTopicTouched(packet.Name)); note != "" && !songAsk {
 			facts = appendPromptSection(facts, []byte(note))
 		}
 		if line, sf, ok := gopodTopicSummary(packet.Name, topicAsk); ok {
@@ -755,7 +756,7 @@ func gopodScriptedSnippet(esn, userMessage, at, reply string) string {
 			}
 			continue
 		}
-		match := loaded[s.When] ||
+		match := loaded[s.When] || gopodExperienceWhen(s.When, userMessage) ||
 			(s.When == "thanks" && gopodIsThanks(userMessage)) || s.When == "any"
 		if s.When == "reply_mentions" {
 			for _, w := range s.Words {
