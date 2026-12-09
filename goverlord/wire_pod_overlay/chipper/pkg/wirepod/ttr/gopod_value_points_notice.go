@@ -73,7 +73,7 @@ func gopodNoticePoint(topic string, content []byte, given string) string {
 		label = topic
 	}
 	shownN, shownTotal := n, total
-	if k, err := strconv.Atoi(n); err == nil && len(gopodBrobotsSettings.ValuePoints.CorePoints) > 0 {
+	if k, err := strconv.Atoi(n); err == nil && len(gopodBrobotsSettings.ValuePoints.CorePoints) > 0 && gopodCorePoint(topic, k) { // a non-core point keeps its own number
 		if all, err := strconv.Atoi(total); err == nil {
 			rank, count := 0, 0
 			for i := 1; i <= all; i++ {
