@@ -1685,6 +1685,7 @@
 - Our employees - GOPOD System
 - Our company
 - House rules
+- A bubble's scaffold, in order (bubble_scaffold.order)
 - Our routines
 - Our outline
 - The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro (company_intro.lines)
