@@ -1,5 +1,6 @@
 # Contributing to GOPOD
 
+- **words:** contributing, contribute, how to help, pull request, add a card
 - **summary:** You don't need to write Go to help.
 
 ---

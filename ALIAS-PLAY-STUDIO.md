@@ -1,5 +1,6 @@
 # ALIAS-PLAY-STUDIO
 
+- **words:** alias play studio, the show manual, how a song is learned, sessions and runs, chat page rules
 - **summary:** The reference manual for GOPOD's show: how two Vectors learn a song, how a session and its runs work, and how the Brobots chat page behaves, rule by rule.
 
 ---

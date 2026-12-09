@@ -1,5 +1,6 @@
 # Social media
 
+- **words:** social media, socials, the channel, niche pillars, youtube channel
 - **summary:** `@CrushN8r` is the GOPOD universe.
 
 ---

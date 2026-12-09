@@ -1,5 +1,6 @@
 # WIRED-POD
 
+- **words:** wired-pod, wire-pod owners, take out, voice commands, custom intents, stay thin
 - **summary:** Wire-Pod gets one robot talking.
 
 ---

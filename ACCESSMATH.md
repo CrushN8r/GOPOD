@@ -1,5 +1,6 @@
 # Accessmath: GOPOD for everyone
 
+- **words:** accessmath, gopod for everyone, accessibility, healthy distraction, laugh first learn after, where gopod teaches
 - **summary:** Clarity through Confusion.
 
 ---

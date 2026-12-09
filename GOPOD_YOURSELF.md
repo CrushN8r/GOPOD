@@ -1,5 +1,6 @@
 # GOPOD Yourself
 
+- **words:** gopod yourself guide, set it up yourself, the set-up, pick your lane, perform, compose
 - **summary:** You saw two Vectors put on a show.
 
 ---

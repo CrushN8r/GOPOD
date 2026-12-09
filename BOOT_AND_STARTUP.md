@@ -1,5 +1,6 @@
 # Boot and startup
 
+- **words:** boot and startup, boot, startup, power-on, goinit, crushn8r is ready
 - **summary:** What happens from power-on to "CrushN8r is Ready", in order, and how to check each step.
 
 ---

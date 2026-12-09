@@ -1,5 +1,6 @@
 # Third-Party Licenses
 
+- **words:** third-party licenses, licenses, credits, open source credits
 - **summary:** GOPOD is built on top of, and in the Bingo lane directly incorporates code from, several upstream community projects.
 
 ---

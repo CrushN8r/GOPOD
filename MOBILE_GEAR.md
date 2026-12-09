@@ -1,5 +1,6 @@
 # GOPOD Mobile
 
+- **words:** gopod mobile, the rig, the dolly, networking modes, power modes, offline-first
 - **summary:** A complete AI robotics session platform on a 2-wheel dolly.
 
 ---
