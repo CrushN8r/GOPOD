@@ -175,12 +175,16 @@ var gopodWeatherRunSay = func(who string, lines []string) {
 	gopodSayLinesInBubble(who, lines, true)
 }
 
-// gopodWeatherRunBrain: the brain bubbles - the weather take's manager hands it to its intern, the
-// intern's ready line (managers.takes, kind weather). A variable, so a test can listen.
-var gopodWeatherRunBrain = func(to string) {
+// gopodWeatherRunBrain: a speaker's brain bubble (managers.takes, kind weather) - in A's, the
+// manager hands it to the intern, then the intern's ready line; in B's, the intern's line only (she's
+// already there). Said in his bubble right after its opening line, before his report. A variable, so
+// a test can listen.
+var gopodWeatherRunBrain = func(to string, handoff bool) {
 	for _, t := range gopodBrobotsSettings.Managers.Takes {
 		if t.Kind == "weather" && t.Host != "" {
-			gopodHandoff(t.Via, t.Host, to)
+			if handoff {
+				gopodHandoff(t.Via, t.Host, to)
+			}
 			gopodWeatherInternReady(t.Host, to)
 			return
 		}
@@ -220,6 +224,7 @@ func gopodWeatherRunPlay(a, b, question string) {
 	}
 	var turn []string
 	speaker, report, take := "", "", ""
+	brained := map[string]bool{} // whose brain bubble is said (after his opening line)
 	flush := func() {
 		if speaker != "" && len(turn) > 0 {
 			gopodWeatherRunSay(speaker, turn)
@@ -236,9 +241,7 @@ func gopodWeatherRunPlay(a, b, question string) {
 			continue
 		}
 		if kind == "brain" {
-			flush() // where the card puts it
-			gopodWeatherRunBrain(a)
-			continue
+			continue // each speaker's brain is said in his bubble, after his opening line (below)
 		}
 		w := who(s)
 		esn := gopodWeatherRunESN(w)
@@ -285,6 +288,11 @@ func gopodWeatherRunPlay(a, b, question string) {
 			speaker = w
 		}
 		turn = append(turn, line)
+		if !brained[w] {
+			brained[w] = true
+			flush() // his opening line opens his bubble, then his brain: A's hand-off, B's intern line
+			gopodWeatherRunBrain(w, w == a)
+		}
 		if kind == "report" {
 			if esn != "" {
 				flush()

@@ -23,8 +23,15 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	defer func() { gopodWeatherCache.Lock(); gopodWeatherCache.places = savedWx; gopodWeatherCache.Unlock() }()
 	var turns []string
 	ask, say, brain, show := gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow
-	defer func() { gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow = ask, say, brain, show }()
-	gopodWeatherRunBrain = func(to string) { turns = append(turns, "brain: to "+to) }
+	defer func() {
+		gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow = ask, say, brain, show
+	}()
+	gopodWeatherRunBrain = func(to string, handoff bool) {
+		if handoff {
+			turns = append(turns, "hand-off: to "+to)
+		}
+		turns = append(turns, "intern: to "+to)
+	}
 	gopodWeatherRunShow = func(esn string) { turns = append(turns, "show: "+gopodBrobotName(esn)) }
 	gopodOllamaAsk = func(prompt string, _ int, _ float64) string { return "Sweet sky out there!" }
 	gopodWeatherRunSay = func(who string, lines []string) { turns = append(turns, who+": "+strings.Join(lines, " | ")) }
@@ -40,23 +47,23 @@ func TestWeatherRunAnyCast(t *testing.T) {
 		}
 	}
 	marks := gopodBrobotsSettings.AnswerShapes.Marks
-	reminder := "brain: " // the brain bubbles, last (the reminder before them takes its turn, when due)
+	brainA := func(who string) string { return "hand-off: to " + who + "\nintern: to " + who } // in A's bubble, after his opening line
 
 	turns = nil
 	gopodWeatherRunPlay("CHALK", "", "CHALK, weather run")
 	got := strings.Join(turns, "\n")
-	inOrder("CHALK alone", got, "CHALK: ", marks["weather_report"], "Sweet sky", marks["weather_kit"], reminder)
-	if strings.Contains(got, marks["handover"]) || strings.Contains(got, marks["weather_confirm"]) || len(turns) != 2 {
+	inOrder("CHALK alone", got, "CHALK: ", brainA("CHALK"), marks["weather_report"], "Sweet sky", marks["weather_kit"])
+	if strings.Contains(got, marks["handover"]) || strings.Contains(got, marks["weather_confirm"]) || len(turns) != 4 {
 		t.Errorf("one alone handed over:\n%s", got)
 	}
 
 	turns = nil
 	gopodWeatherRunPlay("CHALK", "PLAYHEAD", "CHALK and PLAYHEAD, what's the weather?")
 	got = strings.Join(turns, "\n")
-	inOrder("CHALK to PLAYHEAD", got, "CHALK: ", marks["weather_report"], "Sweet sky", gopodCallName("PLAYHEAD")+", "+strings.TrimSpace(marks["handover"]),
-		"PLAYHEAD: Nice try", marks["weather_confirm"], "Sweet sky", marks["weather_kit"], reminder)
-	if len(turns) != 3 {
-		t.Errorf("two turns, A then B:\n%s", got)
+	inOrder("CHALK to PLAYHEAD", got, "CHALK: ", brainA("CHALK"), marks["weather_report"], "Sweet sky", gopodCallName("PLAYHEAD")+", "+strings.TrimSpace(marks["handover"]),
+		"PLAYHEAD: Nice try", "intern: to PLAYHEAD", marks["weather_confirm"], "Sweet sky", marks["weather_kit"])
+	if strings.Contains(got, "hand-off: to PLAYHEAD") || strings.Count(got, "intern: ") != 2 {
+		t.Errorf("B's brain is the intern's line only, A's the hand-off too:\n%s", got)
 	}
 
 	turns = nil
@@ -67,8 +74,8 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	turns = nil
 	gopodWeatherRunPlay("Brobot 1", "Brobot 2", "And now, Brobots! What's the weather like today?")
 	got = strings.Join(turns, "\n")
-	inOrder("Brobot 1 to Brobot 2", got, "Brobot 1: ", marks["weather_report"], "show: Brobot 1", "Brobot 1: ", "Sweet sky",
-		"Brobot 2: Nice try", marks["weather_confirm"], "Sweet sky", marks["weather_kit"], reminder)
+	inOrder("Brobot 1 to Brobot 2", got, "Brobot 1: ", brainA("Brobot 1"), marks["weather_report"], "show: Brobot 1", "Brobot 1: ", "Sweet sky",
+		"Brobot 2: Nice try", "intern: to Brobot 2", marks["weather_confirm"], "Sweet sky", marks["weather_kit"])
 	if strings.Count(got, "show: ") != 1 {
 		t.Errorf("one weather picture, after A's report:\n%s", got)
 	}
