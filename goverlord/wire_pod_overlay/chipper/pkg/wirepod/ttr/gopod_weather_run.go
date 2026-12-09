@@ -175,6 +175,21 @@ var gopodWeatherRunSay = func(who string, lines []string) {
 	gopodSayLinesInBubble(who, lines, true)
 }
 
+// gopodWeatherRunOpen: his opening line opens his bubble - said by his robot, then shown as the
+// bubble's top line (the opener, as "Got it!" is), so his brain and the rest of his turn land in the
+// same bubble; anyone else says it in his own voice. A variable, so a test can listen.
+var gopodWeatherRunOpen = func(who string, lines []string) {
+	line := strings.Join(lines, " ")
+	if esn := gopodWeatherRunESN(who); esn != "" {
+		brobot := gopodBrobotName(esn)
+		defer gopodAnswerAs(esn, who)()
+		gopodRobotSpeak(esn, brobot, line, false)
+		GopodChatFeedAddTo(gopodBrobotsSettings.TopicPictures.Role, brobot, gopodOpenerMark+line)
+		return
+	}
+	gopodSayLinesInBubble(who, lines, true)
+}
+
 // gopodBubbleBrainAt: how many of his lines come before his brain bubble - the company rules'
 // bubble scaffold (bubble_scaffold.order: opening > brain > lines); 1 with no scaffold.
 func gopodBubbleBrainAt() int {
@@ -306,12 +321,13 @@ func gopodWeatherRunPlay(a, b, question string) {
 		turn = append(turn, line)
 		if !brained[w] && len(turn) >= brainAt {
 			brained[w] = true
-			flush() // his opening line opens his bubble, then his brain: A's hand-off, B's intern line
+			gopodWeatherRunOpen(w, turn) // his opening line opens his bubble, then his brain in it
+			turn = nil
 			gopodWeatherRunBrain(w, w == a)
 		}
 		if kind == "report" {
-			if esn != "" {
-				flush()
+			if esn != "" && gopodBrobotsSettings.WeatherCard.Picture {
+				flush() // his weather picture (weather_card.picture), after his report
 				gopodWeatherRunShow(esn)
 			}
 			if sky := gopodWeatherSkyLine(place); sky != "" {

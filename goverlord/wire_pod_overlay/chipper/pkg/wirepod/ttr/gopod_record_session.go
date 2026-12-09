@@ -650,10 +650,30 @@ func gopodRecordSay(brobot, text string) {
 func gopodRecordSayBy(brobot, text, by string) {
 	esn := gopodBrobotESN(brobot)
 	defer gopodAnswerAs(esn, by)()
-	if marker := gopodBrobotsSettings.ScriptedSplit.SegmentMarker; marker != "" && !strings.Contains(text, marker) {
-		text = strings.Join(gopodSentences(text), " "+marker)
-	}
+	text = gopodSegmentLines(text)
 	gopodChatFeedAddLiveBy(esn, text, by)
+	gopodRobotSpeak(esn, brobot, text, true)
+}
+
+// gopodSegmentLines: each line's sentences marked for the page's highlight, every line kept on its
+// own line (a turn's lines never run together into one lump).
+func gopodSegmentLines(text string) string {
+	marker := gopodBrobotsSettings.ScriptedSplit.SegmentMarker
+	if marker == "" || strings.Contains(text, marker) {
+		return text
+	}
+	var lines []string
+	for _, l := range strings.Split(text, "\n") {
+		if l = strings.TrimSpace(l); l != "" {
+			lines = append(lines, strings.Join(gopodSentences(l), " "+marker))
+		}
+	}
+	return strings.Join(lines, "\n")
+}
+
+// gopodRobotSpeak: his robot says text (control taken and let go); shown: wait until his reply shows
+// on the page first.
+func gopodRobotSpeak(esn, brobot, text string, shown bool) {
 	var robot *vector.Vector
 	for _, bot := range vars.BotInfo.Robots {
 		if bot.Esn == esn {
@@ -673,7 +693,9 @@ func gopodRecordSayBy(brobot, text, by string) {
 	gopodLogBControl(robot, ctx, granted, release)
 	select {
 	case <-granted:
-		gopodWaitReplyShown(esn)
+		if shown {
+			gopodWaitReplyShown(esn)
+		}
 		GopodSpeakSentences(esn, text, -1, func(sentence string) {
 			gopodLogSayText(robot, ctx, &vectorpb.SayTextRequest{
 				Text:           gopodApplyPronunciations(removeSpecialCharacters(sentence)),

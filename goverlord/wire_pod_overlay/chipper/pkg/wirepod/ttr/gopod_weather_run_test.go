@@ -25,10 +25,14 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	gopodWeatherCache.Unlock()
 	defer func() { gopodWeatherCache.Lock(); gopodWeatherCache.places = savedWx; gopodWeatherCache.Unlock() }()
 	var turns []string
-	ask, say, brain, show := gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow
+	ask, say, brain, show, open := gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow, gopodWeatherRunOpen
 	defer func() {
-		gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow = ask, say, brain, show
+		gopodOllamaAsk, gopodWeatherRunSay, gopodWeatherRunBrain, gopodWeatherRunShow, gopodWeatherRunOpen = ask, say, brain, show, open
 	}()
+	gopodWeatherRunOpen = func(who string, lines []string) { turns = append(turns, "opener "+who+": "+strings.Join(lines, " | ")) }
+	picture := gopodBrobotsSettings.WeatherCard.Picture
+	defer func() { gopodBrobotsSettings.WeatherCard.Picture = picture }()
+	gopodBrobotsSettings.WeatherCard.Picture = false // pinned off: each speaker's turn is one bubble
 	gopodWeatherRunBrain = func(to string, handoff bool) {
 		if handoff {
 			turns = append(turns, "hand-off: to "+to)
@@ -55,7 +59,7 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	turns = nil
 	gopodWeatherRunPlay("CHALK", "", "CHALK, weather run")
 	got := strings.Join(turns, "\n")
-	inOrder("CHALK alone", got, "CHALK: ", brainA("CHALK"), marks["weather_report"], "Sweet sky", marks["weather_kit"])
+	inOrder("CHALK alone", got, "opener CHALK: ", brainA("CHALK"), "CHALK: ", marks["weather_report"], "Sweet sky", marks["weather_kit"])
 	if strings.Contains(got, marks["handover"]) || strings.Contains(got, marks["weather_confirm"]) || len(turns) != 4 {
 		t.Errorf("one alone handed over:\n%s", got)
 	}
@@ -63,25 +67,30 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	turns = nil
 	gopodWeatherRunPlay("CHALK", "PLAYHEAD", "CHALK and PLAYHEAD, what's the weather?")
 	got = strings.Join(turns, "\n")
-	inOrder("CHALK to PLAYHEAD", got, "CHALK: ", brainA("CHALK"), marks["weather_report"], "Sweet sky", gopodCallName("PLAYHEAD")+", "+strings.TrimSpace(marks["handover"]),
-		"PLAYHEAD: Nice try", "intern: to PLAYHEAD", marks["weather_confirm"], "Sweet sky", marks["weather_kit"])
+	inOrder("CHALK to PLAYHEAD", got, "opener CHALK: ", brainA("CHALK"), "CHALK: ", marks["weather_report"], "Sweet sky", gopodCallName("PLAYHEAD")+", "+strings.TrimSpace(marks["handover"]),
+		"opener PLAYHEAD: Nice try", "intern: to PLAYHEAD", "PLAYHEAD: ", marks["weather_confirm"], "Sweet sky", marks["weather_kit"])
 	if strings.Contains(got, "hand-off: to PLAYHEAD") || strings.Count(got, "intern: ") != 2 {
 		t.Errorf("B's brain is the intern's line only, A's the hand-off too:\n%s", got)
 	}
 
 	turns = nil
 	gopodWeatherRunPlay("DOC", "CHALK", "Doc and CHALK, weather")
-	inOrder("DOC to CHALK", strings.Join(turns, "\n"), "DOC: ", marks["weather_report"], "show: Brobot 1", "Sweet sky", "CHALK: Nice try", marks["weather_confirm"])
+	inOrder("DOC to CHALK", strings.Join(turns, "\n"), "opener DOC: ", "DOC: ", marks["weather_report"], "Sweet sky", "opener CHALK: Nice try", marks["weather_confirm"])
 
 	// the Brobots play the same run: Brobot A's report shows his weather picture and sound, B answers
 	turns = nil
 	gopodWeatherRunPlay("Brobot 1", "Brobot 2", "And now, Brobots! What's the weather like today?")
 	got = strings.Join(turns, "\n")
-	inOrder("Brobot 1 to Brobot 2", got, "Brobot 1: ", brainA("Brobot 1"), marks["weather_report"], "show: Brobot 1", "Brobot 1: ", "Sweet sky",
-		"Brobot 2: Nice try", "intern: to Brobot 2", marks["weather_confirm"], "Sweet sky", marks["weather_kit"])
-	if strings.Count(got, "show: ") != 1 {
-		t.Errorf("one weather picture, after A's report:\n%s", got)
+	inOrder("Brobot 1 to Brobot 2", got, "opener Brobot 1: ", brainA("Brobot 1"), "Brobot 1: ", marks["weather_report"], "Sweet sky",
+		"opener Brobot 2: Nice try", "intern: to Brobot 2", "Brobot 2: ", marks["weather_confirm"], "Sweet sky", marks["weather_kit"])
+	if strings.Count(got, "\nBrobot 1: ") != 1 || strings.Count(got, "\nBrobot 2: ") != 1 || strings.Contains(got, "show: ") {
+		t.Errorf("each Brobot's turn is one bubble (his opener on top), no picture while it's pinned off:\n%s", got)
 	}
+	gopodBrobotsSettings.WeatherCard.Picture = true // on: his picture after his report
+	turns = nil
+	gopodWeatherRunPlay("Brobot 1", "Brobot 2", "And now, Brobots! What's the weather like today?")
+	inOrder("picture on", strings.Join(turns, "\n"), marks["weather_report"], "show: Brobot 1", "Sweet sky")
+	gopodBrobotsSettings.WeatherCard.Picture = false
 	if !gopodIsWeatherAsk(gopodBrobot1ESN, "what's the weather like?") || gopodIsWeatherAsk(gopodBrobot1ESN, "how was your bingo experience?") {
 		t.Error("a weather ask not told from another line")
 	}
