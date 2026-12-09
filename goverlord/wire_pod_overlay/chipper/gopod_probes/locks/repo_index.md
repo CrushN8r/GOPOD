@@ -1798,6 +1798,11 @@
 ## goverlord/wire_pod_overlay/chipper/webroot/weather/sounds/README.md
 - Weather sounds
 
+## goverlord/wire_pod_overlay/docker/README.md
+- GOPOD core in Docker
+- Build
+- Run
+
 ## goverlord/wire_pod_overlay/searxng/README.md
 - SearXNG
 

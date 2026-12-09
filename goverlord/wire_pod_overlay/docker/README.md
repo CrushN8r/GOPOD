@@ -1,5 +1,9 @@
 # GOPOD core in Docker
 
+- **summary:** GOPOD's core in one Docker package: its Dockerfile, the build script and how to run it.
+
+---
+
 The core of GOPOD in one package: Wire-Pod at the commit GOPOD follows, built with GOPOD's
 overlay, and the chat page. For a Linux machine that isn't set up the native way
 (`GOPOD_YOURSELF.md`).

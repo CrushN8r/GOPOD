@@ -255,6 +255,7 @@ Tell me about weather | goverlord/wire_pod_overlay/chipper/webroot/weather/READM
 Tell me about digits | goverlord/wire_pod_overlay/chipper/webroot/weather/digits/README.md
 Tell me about faces | goverlord/wire_pod_overlay/chipper/webroot/weather/faces/README.md
 Tell me about sounds | goverlord/wire_pod_overlay/chipper/webroot/weather/sounds/README.md
+Tell me about docker | goverlord/wire_pod_overlay/docker/README.md
 Tell me about searxng | goverlord/wire_pod_overlay/searxng/README.md
 Tell me about word lists | goverlord/word_lists/README.md
 Tell me about scripture 00 in the beginning | system_scrolls/scripture-00-in-the-beginning/README.md
