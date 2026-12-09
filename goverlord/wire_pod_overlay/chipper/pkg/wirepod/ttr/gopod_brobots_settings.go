@@ -710,8 +710,11 @@ type gopodBrobotsSettingsFile struct {
 		TopTopics   int     `json:"top_topics"`
 		TriggerPull float64 `json:"trigger_pull"`
 		MinWordPull float64 `json:"min_word_pull"`
-		KeepShare   float64 `json:"keep_share"`
-		OrderMargin float64 `json:"order_margin"`
+		// PullsTunedAtPoints: how many points the cards had when the pulls above were set - a word's
+		// weight is kept to that scale, so adding cards doesn't raise every other card's pull.
+		PullsTunedAtPoints int     `json:"pulls_tuned_at_points"`
+		KeepShare          float64 `json:"keep_share"`
+		OrderMargin        float64 `json:"order_margin"`
 	} `json:"lightning"`
 	RobotsOff struct {
 		On          bool              `json:"on"`

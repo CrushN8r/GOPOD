@@ -56,7 +56,11 @@ func gopodLightningTopics(message string, registry []scenarioPacketEntry) []gopo
 			df[w]++
 		}
 	}
-	idf := func(w string) float64 { return math.Log(float64(len(docs)+1) / float64(df[w]+1)) }
+	scale := 1.0
+	if ls.PullsTunedAtPoints > 0 && len(docs) > 0 {
+		scale = math.Log(float64(ls.PullsTunedAtPoints+1)) / math.Log(float64(len(docs)+1))
+	}
+	idf := func(w string) float64 { return scale * math.Log(float64(len(docs)+1)/float64(df[w]+1)) }
 	best := map[string]float64{}
 	for _, d := range docs {
 		s := 0.0
