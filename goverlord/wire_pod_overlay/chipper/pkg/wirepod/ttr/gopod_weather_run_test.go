@@ -10,6 +10,9 @@ import (
 // LOCKED: the golden weather run plays for any cast - the same steps in the card's order, Brobot A
 // and Brobot B swapped for any persona, one alone or two with a hand-over.
 func TestWeatherRunAnyCast(t *testing.T) {
+	if gopodBubbleBrainAt() != 1 || len(gopodBrobotsSettings.BubbleScaffold.Order) != 3 {
+		t.Fatalf("the bubble scaffold isn't read from the company rules: %v", gopodBrobotsSettings.BubbleScaffold.Order)
+	}
 	if len(gopodWeatherRunSteps()) < 10 {
 		t.Fatalf("the run's steps aren't read from the card: %v", gopodWeatherRunSteps())
 	}

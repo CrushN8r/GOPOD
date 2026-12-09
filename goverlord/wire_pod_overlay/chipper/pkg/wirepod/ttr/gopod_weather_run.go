@@ -175,6 +175,17 @@ var gopodWeatherRunSay = func(who string, lines []string) {
 	gopodSayLinesInBubble(who, lines, true)
 }
 
+// gopodBubbleBrainAt: how many of his lines come before his brain bubble - the company rules'
+// bubble scaffold (bubble_scaffold.order: opening > brain > lines); 1 with no scaffold.
+func gopodBubbleBrainAt() int {
+	for i, part := range gopodBrobotsSettings.BubbleScaffold.Order {
+		if strings.TrimSpace(part) == "brain" {
+			return i
+		}
+	}
+	return 1
+}
+
 // gopodWeatherRunBrain: a speaker's brain bubble (managers.takes, kind weather) - in A's, the
 // manager hands it to the intern, then the intern's ready line; in B's, the intern's line only (she's
 // already there). Said in his bubble right after its opening line, before his report. A variable, so
@@ -224,7 +235,8 @@ func gopodWeatherRunPlay(a, b, question string) {
 	}
 	var turn []string
 	speaker, report, take := "", "", ""
-	brained := map[string]bool{} // whose brain bubble is said (after his opening line)
+	brained := map[string]bool{} // whose brain bubble is said (where the bubble scaffold puts it)
+	brainAt := gopodBubbleBrainAt()
 	flush := func() {
 		if speaker != "" && len(turn) > 0 {
 			gopodWeatherRunSay(speaker, turn)
@@ -287,8 +299,12 @@ func gopodWeatherRunPlay(a, b, question string) {
 			flush()
 			speaker = w
 		}
+		if !brained[w] && brainAt == 0 {
+			brained[w] = true
+			gopodWeatherRunBrain(w, w == a)
+		}
 		turn = append(turn, line)
-		if !brained[w] {
+		if !brained[w] && len(turn) >= brainAt {
 			brained[w] = true
 			flush() // his opening line opens his bubble, then his brain: A's hand-off, B's intern line
 			gopodWeatherRunBrain(w, w == a)

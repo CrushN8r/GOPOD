@@ -51,6 +51,7 @@ var gopodClusterLines = map[string]bool{
 	"live_split.keep_whole":     true, // phrases never cut, a phrase a line
 	"brain_chain.lookup_files":  true, // the look-up's pool, a path a line
 	"brain_chain.lookup_skip":   true, // words that pick no card alone
+	"bubble_scaffold.order":     true, // a bubble's parts, in order (company rules)
 	"brain_chain.look_up_order": true, // the prompt's parts, in order
 	"gemma_eyes.device":         true, // GEMMA's camera, a path a line
 }

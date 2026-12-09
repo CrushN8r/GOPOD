@@ -30,8 +30,14 @@
 ## House rules
 1. Every line gets a voice: what the Goverlord types or keys on the numpad is read aloud (Generating, the hourglass, then the voice) - a mic line is not, it was said aloud already. A persona with a robot body speaks from the robot; every other persona speaks with its own assigned voice. Exceptions are added only where a run needs them.
 2. Answer from the right place: asked what something is, answer from its card; asked about something we did ("how was your bingo experience?"), answer from the chat history - the run's own lines, word for word, never a made-up story.
-3. (to come)
+3. A bubble is built from these rules, in the scaffold's order below - looked up, never thought up; the model only colours its own lines.
 4. (to come)
+
+## A bubble's scaffold, in order (bubble_scaffold.order)
+<!-- opening: his opening line (a greeting, "Nice try"). brain: his brain bubble - the manager hands to the intern, the intern's line (in a second speaker's bubble, the intern's line only). lines: the rest of his turn. -->
+1. opening
+2. brain
+3. lines
 
 ## Our routines
 1. Weather run: (to come)
