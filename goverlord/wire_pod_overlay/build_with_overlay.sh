@@ -28,7 +28,7 @@ OUT="${1:-/tmp/chipper_overlay_build}"
 VOSK_LIB="${GOPOD_VOSK_LIB:-/home/goverlord/.local/lib/python3.10/site-packages/vosk}"
 VOSK_INC="${GOPOD_VOSK_INC:-/home/goverlord/go/pkg/mod/github.com/kercre123/vosk-api@v1.0.1/src}"
 GO_BIN="${GOPOD_GO:-/usr/local/go/bin/go}"
-COMMIT_HASH="$(cd "$WIREPOD_DIR" && git rev-parse --short HEAD)"
+COMMIT_HASH="${GOPOD_WIREPOD_COMMIT:-$(cd "$WIREPOD_DIR" && git rev-parse --short HEAD)}"
 GOTAGS="nolibopusfile"
 GOLDFLAGS="-X 'github.com/kercre123/wire-pod/chipper/pkg/vars.CommitSHA=${COMMIT_HASH}'"
 # GOPOD 2026-10-02: Wire-Pod reads GOPOD's files only from this overlay's chipper
