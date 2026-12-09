@@ -1,6 +1,6 @@
 # visiting Paradise
 
-- **words:** dougall avenue, dougall ave, visiting paradise, paradise hours, paradise parking
+- **words:** dougall avenue, dougall ave, visiting paradise, paradise hours, paradise parking, visiting the casino, daytime sessions, evening sessions
 - **summary:** Dougall Ave / Tecumseh area | concessions on site | daytime and evening sessions | parking and accessibility
 - **ask 1:** Brobot 1, what are the Paradise hours?
 - **source:** goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
