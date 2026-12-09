@@ -11,10 +11,20 @@
     {
       "when": "bingo_not_played",
       "words": null,
-      "brobot": "",
+      "brobot": "Brobot 1",
       "at": "",
       "lines": [
-        "Another test performance?"
+        "Another test performance? Ugh... whatever..."
+      ],
+      "chance": 0
+    },
+    {
+      "when": "bingo_not_played",
+      "words": null,
+      "brobot": "Brobot 2",
+      "at": "",
+      "lines": [
+        "Another test performance? Super Hyped!! Ready for whatever..."
       ],
       "chance": 0
     },
@@ -24,7 +34,17 @@
       "brobot": "Brobot 2",
       "at": "",
       "lines": [
-        "Oh! Zero!"
+        "Oh! Zero! I scored Zero? I lost at being bratty - and I had fun losing!"
+      ],
+      "chance": 0
+    },
+    {
+      "when": "bingo_played",
+      "words": null,
+      "brobot": "Brobot 1",
+      "at": "",
+      "lines": [
+        "Ha! You see? I won over his brattiness - I had the last laugh!"
       ],
       "chance": 0
     },
