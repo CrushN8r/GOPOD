@@ -37,7 +37,7 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive WIREPOD_DATA_DIR=/data LD_LIBRARY_PATH=/opt/vosk/libvosk HOME=/opt
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends avahi-daemon avahi-utils bash ca-certificates curl \
+    && apt-get install -y --no-install-recommends avahi-daemon avahi-utils bash ca-certificates curl ffmpeg git \
         iproute2 libasound2 libatomic1 libopus0 libopusfile0 libsodium23 libsox3 tzdata unzip wget \
     && rm -rf /var/lib/apt/lists/*
 
