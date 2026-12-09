@@ -17,6 +17,8 @@ func TestTopicAsksSummaryThenMore(t *testing.T) {
 		"tell me more":                                                 "detail",
 		"what is the Windsor Police non-emergency number?":             "point",
 		"how do I become a patient at the Windsor Family Health Team?": "point",
+		"Brobot 2, what about Paradise parking?":                       "point",   // the game's own ask stays pointed
+		"what about the moon landing?":                                 "summary", // not a game ask
 	} {
 		if got := gopodTopicAskKind(q); got != want {
 			t.Errorf("%q: %s, want %s", q, got, want)

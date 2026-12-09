@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"unicode"
 )
 
 var gopodLastTopics = struct {
@@ -19,6 +20,9 @@ var gopodLastTopics = struct {
 func gopodTopicAskKind(question string) string {
 	ta := gopodBrobotsSettings.TopicAsks
 	lower := strings.ToLower(question)
+	if gopodIsGameQuestion(lower) { // the game's pointed questions stay as they were
+		return "point"
+	}
 	for _, w := range ta.DetailWords {
 		if w = strings.ToLower(strings.TrimSpace(w)); w != "" && gopodHasWholeWords(lower, w) {
 			return "detail"
@@ -42,6 +46,26 @@ func gopodTopicAskKind(question string) string {
 		}
 	}
 	return "point"
+}
+
+// gopodIsGameQuestion: the question is one of the game's own asks (a card's ask N), whoever it is
+// said to - its words only, so punctuation and case don't matter.
+func gopodIsGameQuestion(lower string) bool {
+	words := func(s string) string {
+		return strings.Join(strings.FieldsFunc(gopodAddressStrip(strings.ToLower(s)), func(r rune) bool {
+			return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+		}), " ")
+	}
+	q := words(lower)
+	if q == "" {
+		return false
+	}
+	for _, g := range gopodBrobotsSettings.GameQuestions {
+		if words(g.Ask) == q {
+			return true
+		}
+	}
+	return false
 }
 
 // gopodHasAnyWord: one of words is a whole word in lower.
