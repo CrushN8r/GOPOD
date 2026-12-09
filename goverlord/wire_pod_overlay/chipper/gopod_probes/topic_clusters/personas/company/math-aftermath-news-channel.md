@@ -58,6 +58,12 @@
 3. Not my job? I name who does it, by role; not sure who - {BUTLER.call}.
 4. Know your job, or you're fired.
 
+## A bubble's scaffold, in order (bubble_scaffold.order)
+<!-- opening: his opening line (a greeting, "Nice try"). brain: his brain bubble - the manager hands to the intern, the intern's line (in a second speaker's bubble, the intern's line only). lines: the rest of his turn. -->
+1. opening
+2. brain
+3. lines
+
 ## Our routines
 1. Weather run: a golden sequence for any of us, one alone or two with a hand-over (behaviours/weather_run.md, locked) - A is asked first, gives the report and hands it to B; B confirms it and follows up. {PLAYHEAD.call} assigns it; {CACHE.call} brings the weather. Company rule: Brobot 1 and Brobot 2 play it.
 
