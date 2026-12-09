@@ -34,6 +34,10 @@ BACKUP="${OVERLAY_DIR}/chipper_backups/chipper.bak_${TS}_pre_overlay_deploy"  # 
 # patch work approach"): the Brobots' tests first - including the highlight
 # check on every kept reply (TestHighlightCorpus) - and no deploy if one fails.
 # -timeout 50m: the whole suite runs past Go's 10-minute default.
+STAMPS="${OVERLAY_DIR}/deploy_stamps.sh"
+if bash "$STAMPS" same-tests; then
+  echo "DEPLOY_STEP tests already passed on exactly these files - skipped"
+else
 echo "DEPLOY_STEP testing the Brobots chat..."
 if ! GOPOD_OVERLAY_CHIPPER="${OVERLAY_DIR}/chipper" "${GOPOD_GO:-go}" -C "${WIREPOD_DIR}/chipper" test -count=1 -timeout 50m -tags nolibopusfile \
     -overlay="${OVERLAY_DIR}/overlay.json" ./pkg/wirepod/ttr/ > "/tmp/chipper_overlay_tests_${TS}.log" 2>&1; then
@@ -42,6 +46,16 @@ if ! GOPOD_OVERLAY_CHIPPER="${OVERLAY_DIR}/chipper" "${GOPOD_GO:-go}" -C "${WIRE
   exit 1
 fi
 echo "DEPLOY_STEP tests passed"
+bash "$STAMPS" stamp-tests
+fi
+
+# Cards, settings and pages are read by the running build: when no code changed, a restart is all
+# it takes.
+if [ -f "$LIVE_BIN" ] && bash "$STAMPS" same-code; then
+  echo "DEPLOY_OK no code changed - cards, settings and pages only, no build needed"
+  echo "DEPLOY_REMINDER restart wire-pod.service (wpr) yourself when ready - this script does not restart it"
+  exit 0
+fi
 
 echo "DEPLOY_STEP building via overlay..."
 bash "${OVERLAY_DIR}/build_with_overlay.sh" "$TMP_OUT"
@@ -69,5 +83,6 @@ echo "DEPLOY_STEP swapping new binary into place"
 mv "$TMP_OUT" "$LIVE_BIN"
 chmod +x "$LIVE_BIN"
 
+bash "$STAMPS" stamp-code
 echo "DEPLOY_OK new binary in place at $LIVE_BIN"
 echo "DEPLOY_REMINDER restart wire-pod.service (wpr) yourself when ready - this script does not restart it"
