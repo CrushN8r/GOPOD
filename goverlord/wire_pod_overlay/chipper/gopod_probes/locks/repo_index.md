@@ -853,6 +853,8 @@
 - Run 2: Bingo Test (game.runs.1)
 - lines 1 (game.runs.1.lines.0)
 - lines 2 (game.runs.1.lines.1)
+- lines 3 (game.runs.1.lines.2)
+- lines 4 (game.runs.1.lines.3)
 - Run 2: Bingo Test - experience (game.runs.1.experience)
 - Run 2: Bingo Test - experience - pre_attitude (game.runs.1.experience.pre_attitude)
 - Run 2: Bingo Test - experience - post_attitude (game.runs.1.experience.post_attitude)
@@ -1687,6 +1689,7 @@
 - Our employees - GOPOD System
 - Our company
 - House rules
+- How every answer is made, for any persona
 - A bubble's scaffold, in order (bubble_scaffold.order)
 - Our routines
 - Our outline
