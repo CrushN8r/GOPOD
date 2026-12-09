@@ -78,3 +78,29 @@ func TestNapMoveInSecondAnswer(t *testing.T) {
 		}
 	}
 }
+
+// "how was your bingo experience?": each Brobot opens with his own attitude, said by the code -
+// before the run and after it (game-runs.md, game.runs.1.lines) - and no earlier answer comes back
+// as MEMORY: the run's own lines answer it.
+func TestBingoExperienceOpenings(t *testing.T) {
+	saved := gopodBingoPlayed.Load()
+	defer gopodBingoPlayed.Store(saved)
+	q := "how was your bingo experience?"
+	for played, want := range map[bool][2]string{
+		false: {"Another test performance? Ugh... whatever...", "Another test performance? Super Hyped!! Ready for whatever..."},
+		true:  {"Ha! You see? I won over his brattiness - I had the last laugh!", "Oh! Zero! I scored Zero? I lost at being bratty - and I had fun losing!"},
+	} {
+		gopodBingoPlayed.Store(played)
+		if gopodExperienceRan(&gopodBrobotsSettings.Bingo) != played {
+			continue // still in the chat memory from another test
+		}
+		for i, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
+			if got := gopodScriptedSnippet(esn, q, "start", ""); got != want[i] {
+				t.Errorf("played=%v, Brobot %d opens %q, want %q", played, i+1, got, want[i])
+			}
+		}
+		if m := gopodBrainMemory(q); m != "" {
+			t.Errorf("an experience question brought back MEMORY: %q", m)
+		}
+	}
+}

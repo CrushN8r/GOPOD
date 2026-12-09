@@ -45,13 +45,24 @@
 
 ## lines 1 (game.runs.1.lines.0)
 1. when: not_played
-2. lines: Another test performance? |
-3. why: both open with it; the start move is experience_moves, in the 2nd answer.
+2. brobot: Brobot 1
+3. lines: Another test performance? Ugh... whatever... |
+4. why: both open with it, and his pre_attitude; the start move is experience_moves, in the 2nd answer.
 
 ## lines 2 (game.runs.1.lines.1)
+1. when: not_played
+2. brobot: Brobot 2
+3. lines: Another test performance? Super Hyped!! Ready for whatever... |
+
+## lines 3 (game.runs.1.lines.2)
 1. when: played
 2. brobot: Brobot 2
-3. lines: Oh! Zero! |
+3. lines: Oh! Zero! I scored Zero? I lost at being bratty - and I had fun losing! |
+
+## lines 4 (game.runs.1.lines.3)
+1. when: played
+2. brobot: Brobot 1
+3. lines: Ha! You see? I won over his brattiness - I had the last laugh! |
 
 ## Run 2: Bingo Test - experience (game.runs.1.experience)
 1. run_pack: bingo_test

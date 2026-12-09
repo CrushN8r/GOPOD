@@ -58,6 +58,15 @@
 3. Not my job? I name who does it, by role; not sure who - {BUTLER.call}.
 4. Know your job, or you're fired.
 
+## How every answer is made, for any persona
+1. Same ask, any persona, same answer: only the colour at the end is his own.
+2. Look-up, the same for everyone: aura > company > the job > the card > the chat's flat lines.
+3. Flow guide, the job's: a persona does the company job he's assigned for now, by its job description - not by who he is.
+4. Flat line, the card's: said word for word by the code - the facts.
+5. Colour, the persona's: his flavour on the flat line, last - no new facts.
+6. Chat history keeps the flat lines, not the coloured answers.
+7. Flow guides are written the Goverlord's way: a header line, then a list of key points.
+
 ## A bubble's scaffold, in order (bubble_scaffold.order)
 <!-- opening: his opening line (a greeting, "Nice try"). brain: his brain bubble - the manager hands to the intern, the intern's line (in a second speaker's bubble, the intern's line only). lines: the rest of his turn. -->
 1. opening

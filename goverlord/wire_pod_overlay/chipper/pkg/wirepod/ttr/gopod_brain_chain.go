@@ -95,8 +95,8 @@ func gopodBrainFact(self string) string {
 
 // gopodBrainMemory: the note of this question asked before (asked_before), "" for none.
 func gopodBrainMemory(question string) string {
-	if gopodCommCheckRunning.Load() || gopodIsIntro(question) || gopodIsThanks(question) {
-		return ""
+	if gopodCommCheckRunning.Load() || gopodIsIntro(question) || gopodIsThanks(question) || gopodExperienceAsked(question) != nil {
+		return "" // an experience is answered from the run's own lines, never an earlier answer
 	}
 	r, ok := gopodBrainAskedBefore(question)
 	if !ok {
