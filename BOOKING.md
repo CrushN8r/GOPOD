@@ -1,6 +1,6 @@
 # Book the Brobots
 
-- **words:** book the brobots, booking page, book a show, hire the brobots
+- **words:** booking page
 - **summary:** Two real robots, live in your room.
 
 ---
