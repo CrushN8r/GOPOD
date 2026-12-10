@@ -107,23 +107,32 @@ var gopodProberLast = struct {
 	was map[string]string
 }{was: map[string]string{}}
 
-// gopodProberFor: an invite to a topic, shuffled - one of Ron's probers for it, or one made live
-// for a value point not said yet, in the speaking Brobot's own shapes first
-// (probers_make.persona_shapes), then the shared ones; never the same twice running; "" with none.
+// gopodProberFor: an invite to a topic, shuffled - the card's own asks (ask N, read each session)
+// for its points not said yet; a card with none gets one made live, in the speaking Brobot's own
+// shapes first (probers_make.persona_shapes), then the shared ones; never the same twice running;
+// "" with none.
 func gopodProberFor(topic, esn string) string {
+	gopodCoverage.Lock()
+	said := map[int]bool{}
+	for n, v := range gopodCoverageSaid[topic] {
+		said[n] = v
+	}
+	gopodCoverage.Unlock()
 	var pool []string
-	if probers, _, err := gopodProbers(); err == nil {
-		for _, p := range probers {
-			if len(p.want) == 0 || p.want[0] != topic {
-				continue
-			}
-			if !gopodProbeLands(p.text, topic, nil, -1) {
-				continue
-			}
-			pool = append(pool, p.text)
+	asked, seen := false, map[string]bool{}
+	for _, q := range gopodBrobotsSettings.GameQuestions {
+		if q.Topic != topic {
+			continue
+		}
+		asked = true
+		if a := strings.TrimSpace(q.Ask); !said[q.Point] && a != "" && !seen[a] {
+			seen[a] = true
+			pool = append(pool, a)
 		}
 	}
-	pool = append(pool, gopodProbesLive(topic, esn)...)
+	if !asked {
+		pool = gopodProbesLive(topic, esn)
+	}
 	if len(pool) == 0 {
 		return ""
 	}

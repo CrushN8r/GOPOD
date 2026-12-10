@@ -460,6 +460,29 @@ const gopodMaxScenarioPackets = 3
 // loadScenarioPacketsForMessage returns every pack whose trigger is in the message, in registry
 // order, up to gopodMaxScenarioPackets.
 func loadScenarioPacketsForMessage(message string) []loadedScenarioPacket {
+	out := gopodLoadPacketsByWords(message)
+	own := gopodGameQuestionTopic(message)
+	if own == "" {
+		return out
+	}
+	// A card's own ask (ask N) lands on its own card first.
+	for i, p := range out {
+		if p.Name == own {
+			return append(append([]loadedScenarioPacket{p}, out[:i]...), out[i+1:]...)
+		}
+	}
+	for _, p := range gopodTopicRegistry() {
+		if p.Name == own {
+			if data, err := gopodReadTopicFacts(p.File); err == nil {
+				return append([]loadedScenarioPacket{{Name: p.Name, File: p.File, Content: data}}, out...)
+			}
+		}
+	}
+	return out
+}
+
+// gopodLoadPacketsByWords: the topics a message's words load, best first.
+func gopodLoadPacketsByWords(message string) []loadedScenarioPacket {
 	normalizedMessage := strings.ToLower(message)
 	registry := gopodTopicRegistry()
 	if gopodBrobotsSettings.Lightning.On {

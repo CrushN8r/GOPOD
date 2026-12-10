@@ -3,12 +3,11 @@ package wirepod_ttr
 
 import (
 	"os"
-	"strings"
 	"testing"
 )
 
 // TestReminderInvitesVary: a reminder's "Try asking" invite is shuffled, never the same twice
-// running, lands on its topic, and comes in each Brobot's own shapes too.
+// running, and lands on its topic - the card's own asks, read each session.
 func TestReminderInvitesVary(t *testing.T) {
 	if _, err := os.Stat(gopodChaptersDir()); err != nil {
 		t.Skip("no chapters here")
@@ -23,7 +22,7 @@ func TestReminderInvitesVary(t *testing.T) {
 		gopodCoverage.Unlock()
 	}()
 	chapters, _, _ := gopodReadChaptersFolder()
-	topics, own := 0, map[string]int{}
+	topics := 0
 	for _, c := range chapters {
 		for _, tp := range c.Topics {
 			for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
@@ -38,15 +37,16 @@ func TestReminderInvitesVary(t *testing.T) {
 					if l := loadScenarioPacketsForMessage(q); len(l) == 0 || l[0].Name != tp.Name {
 						t.Errorf("%s invite %q doesn't land on %s", who, q, tp.Name)
 					}
-					if q == prev && len(gopodProbesLive(tp.Name, esn)) > 1 {
+					asks := map[string]bool{}
+					for _, g := range gopodBrobotsSettings.GameQuestions {
+						if g.Topic == tp.Name {
+							asks[g.Ask] = true
+						}
+					}
+					if q == prev && len(asks) > 1 {
 						t.Errorf("%s: %q twice running", tp.Name, q)
 					}
 					prev = q
-					for _, shape := range gopodBrobotsSettings.ProbersMake.PersonaShapes[who] {
-						if lead := strings.SplitN(shape, "{", 2)[0]; lead != "" && strings.HasPrefix(q, lead) {
-							own[who]++
-						}
-					}
 				}
 			}
 		}
@@ -54,12 +54,7 @@ func TestReminderInvitesVary(t *testing.T) {
 	if topics == 0 {
 		t.Fatal("no invites made")
 	}
-	for who := range gopodBrobotsSettings.ProbersMake.PersonaShapes {
-		if own[who] == 0 {
-			t.Errorf("no invite in %s's own shapes", who)
-		}
-	}
-	t.Logf("invites %d, own shapes %v", topics, own)
+	t.Logf("invites %d", topics)
 }
 
 // ## EOF

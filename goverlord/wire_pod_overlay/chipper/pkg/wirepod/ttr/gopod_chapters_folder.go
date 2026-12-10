@@ -462,7 +462,7 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 			for _, n := range ns {
 				ask := strings.TrimSpace(t.Asks[n])
 				to, _, _ := strings.Cut(ask, ",")
-				questions = append(questions, gopodGameQuestion{Chapter: c.Title, Topic: t.Name, To: strings.TrimSpace(to), Ask: ask})
+				questions = append(questions, gopodGameQuestion{Chapter: c.Title, Topic: t.Name, To: strings.TrimSpace(to), Ask: ask, Point: n})
 			}
 		}
 		chapterList = append(chapterList, cj)

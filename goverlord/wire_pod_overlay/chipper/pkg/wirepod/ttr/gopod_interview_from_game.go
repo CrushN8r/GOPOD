@@ -18,6 +18,7 @@ type gopodGameQuestion struct {
 	Topic   string `json:"topic"`
 	To      string `json:"to"`
 	Ask     string `json:"ask"`
+	Point   int    `json:"point,omitempty"`
 }
 
 // gopodNotesSentences: "Morning | seniors' bingo | Merch too!" -> "Morning.

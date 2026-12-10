@@ -51,6 +51,12 @@ func gopodTopicAskKind(question string) string {
 // gopodIsGameQuestion: the question is one of the game's own asks (a card's ask N), whoever it is
 // said to - its words only, so punctuation and case don't matter.
 func gopodIsGameQuestion(lower string) bool {
+	return gopodGameQuestionTopic(lower) != ""
+}
+
+// gopodGameQuestionTopic: the card a game question (a card's own ask N) belongs to; "" for any other
+// question.
+func gopodGameQuestionTopic(lower string) string {
 	words := func(s string) string {
 		return strings.Join(strings.FieldsFunc(gopodAddressStrip(strings.ToLower(s)), func(r rune) bool {
 			return !unicode.IsLetter(r) && !unicode.IsDigit(r)
@@ -58,14 +64,14 @@ func gopodIsGameQuestion(lower string) bool {
 	}
 	q := words(lower)
 	if q == "" {
-		return false
+		return ""
 	}
 	for _, g := range gopodBrobotsSettings.GameQuestions {
 		if words(g.Ask) == q {
-			return true
+			return g.Topic
 		}
 	}
-	return false
+	return ""
 }
 
 // gopodHasAnyWord: one of words is a whole word in lower.
