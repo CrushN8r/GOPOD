@@ -4,6 +4,7 @@
     "head_cards": ["README.md", "chapter.md", "story.md"],
     "playable_cards_allowed": 0,
     "playable_folders_allowed": 0,
+    "format_problems_allowed": 90,
     "words_left_not": ["/", "~", "http", "#", "radial-gradient", "linear-gradient", "repeating-"],
     "words_left_not_words": ["highpass", "lowpass", "overdrive", "echo"],
     "words_left_not_paths": ["here_now.clock_format", "system_menu.look", "system_menu.themes", "reporter_voices.say_words", "reporter_voices.system_say_words"]},

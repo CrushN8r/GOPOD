@@ -2,11 +2,13 @@
 package wirepod_ttr
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -119,6 +121,65 @@ func gopodPlayableGaps(root string) (cards, folders []string) {
 	sort.Strings(cards)
 	sort.Strings(folders)
 	return cards, folders
+}
+
+// gopodCardFormatProblems: the topic-cluster format inside the repo's cards (git ls-files) - each
+// card has a summary (what the wide sweep reads), and its say N and ask N lines point at numbered
+// points it has (the deep drill). One line per problem: "path: what".
+func gopodCardFormatProblems(root string) []string {
+	out, err := gopodAsOperator(exec.Command("git", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "*.md")).Output()
+	if err != nil {
+		return nil
+	}
+	var probs []string
+	for _, f := range strings.Split(strings.TrimSpace(string(out)), "\n") {
+		if f == "" {
+			continue
+		}
+		data, err := os.ReadFile(filepath.Join(root, f))
+		if err != nil {
+			continue
+		}
+		head, body, _ := strings.Cut(string(data), "\n---\n")
+		summary, lastSay, lastAsk := false, 0, 0
+		for _, l := range strings.Split(head, "\n") {
+			k, v, ok := gopodTopicHeadKV(strings.TrimSpace(l))
+			if !ok {
+				continue
+			}
+			var n int
+			switch {
+			case k == "summary" && strings.TrimSpace(v) != "":
+				summary = true
+			case strings.HasPrefix(k, "say ") && gopodAtoi(strings.TrimPrefix(k, "say "), &n) && n > lastSay:
+				lastSay = n
+			case strings.HasPrefix(k, "ask ") && gopodAtoi(strings.TrimPrefix(k, "ask "), &n) && n > lastAsk:
+				lastAsk = n
+			}
+		}
+		_, pts := gopodSplitPoints(body)
+		points := len(pts)
+		if points == 0 {
+			points = 1 // a card with no numbered points is one point (gopodPackPointCounts)
+		}
+		if !summary {
+			probs = append(probs, f+": no summary")
+		}
+		if lastSay > points {
+			probs = append(probs, fmt.Sprintf("%s: say %d, %d points", f, lastSay, points))
+		}
+		if lastAsk > points {
+			probs = append(probs, fmt.Sprintf("%s: ask %d, %d points", f, lastAsk, points))
+		}
+	}
+	sort.Strings(probs)
+	return probs
+}
+
+func gopodAtoi(s string, n *int) bool {
+	v, err := strconv.Atoi(strings.TrimSpace(s))
+	*n = v
+	return err == nil
 }
 
 // ## EOF

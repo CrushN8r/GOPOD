@@ -371,3 +371,27 @@ func TestNumpadLayouts(t *testing.T) {
 		t.Errorf("an unknown layout names the layouts: %q", out)
 	}
 }
+
+// LOCKED: the topic-cluster format inside every card (gopodCardFormatProblems) - a summary, and say
+// N / ask N lines that point at its numbered points. The problems only come down: more than
+// topic_clusters.format_problems_allowed fails the deploy; fewer, lower the number.
+func TestCardFormatOnlyComesDown(t *testing.T) {
+	merged, err := gopodSettingsMerged()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var s struct {
+		TopicClusters struct {
+			Allowed int `json:"format_problems_allowed"`
+		} `json:"topic_clusters"`
+	}
+	if err := json.Unmarshal(merged, &s); err != nil {
+		t.Fatal(err)
+	}
+	probs := gopodCardFormatProblems(gopodRepoRoot())
+	if len(probs) > s.TopicClusters.Allowed {
+		t.Errorf("%d card format problems, %d allowed:\n%s", len(probs), s.TopicClusters.Allowed, strings.Join(probs, "\n"))
+	} else if len(probs) < s.TopicClusters.Allowed {
+		t.Logf("%d card format problems - lower topic_clusters.format_problems_allowed to %d", len(probs), len(probs))
+	}
+}
