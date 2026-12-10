@@ -444,7 +444,7 @@
 - words: brobot 0 and the comeback
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/01_gopod.md
-- words: gopod, goverlord, gomads, gominions, under the hood, how does gopod work, gopod works, managers, workers, gomad, gominion
+- words: gopod, goverlord, gomads, gominions, under the hood, how does gopod work, gopod works, managers, workers, gomad, gominion, how do i start, where do i start, where to start, get started
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/02_gomads.md
 - words: gomads, gomad, go mad, go mads, gonads
