@@ -1,8 +1,8 @@
 # Scripture 10, Wrap up
 - **words:** scripture 10, wrap up, thanks brobots, stop session, system-help
 - **ask:** What's in Scripture 10, Wrap up?
+- **summary:** Scripture 10, Wrap up: End the show.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
-- **summary:** Scripture 10, Wrap up: thanks Brobots for the ending, stop session to end it, system-help for every command.
 ---
 
 ## Tour

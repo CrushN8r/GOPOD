@@ -1,8 +1,8 @@
 # Scripture 8, Tune moves
 - **words:** scripture 8, tune moves, system-calibrate, system-anim list, system-anim
 - **ask:** What's in Scripture 8, Tune moves?
+- **summary:** Scripture 8, Tune moves: A move looks off? Try it alone on one Brobot (tweaks on: group 6), then play it in its song.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
-- **summary:** Scripture 8, Tune moves: system-calibrate plays one move alone on one Brobot, system-anim tests an animation.
 ---
 
 ## Tour

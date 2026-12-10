@@ -46,9 +46,14 @@ func gopodTorahScripturePage(all []gopodTorahScripture, i int) string {
 			words = append(words, strings.TrimSpace(cmd))
 		}
 	}
+	summary := sc.Guide // what the wide sweep reads: the scripture's guide, else its first tour line
+	if summary == "" && len(sc.Tour) > 0 {
+		summary = sc.Tour[0]
+	}
 	w("# "+sc.Title,
 		"- **words:** "+strings.Join(words, ", "),
 		"- **ask:** What's in "+sc.Title+"?",
+		"- **summary:** "+sc.Title+": "+summary,
 		"- **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here",
 		"---", "")
 	numbered := func(title string, lines []string) {

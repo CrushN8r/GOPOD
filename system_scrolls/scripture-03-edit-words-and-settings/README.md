@@ -1,8 +1,8 @@
 # Scripture 3, Edit words and settings
 - **words:** scripture 3, edit words and settings, system-topic, system-lingo, system-set, system-add, system-remove, system-set chat_moves.thinking_text, system-set bubble_notices, system-set <song> tempo, system-set system_menu.look, system-menu-theme, system-voices-report, system-voices, system-set-list, system-undo, system-set roast_dial.level, system-set roast_dial.jekyll_hyde, system-set docbs.share, system-docbs, system-set answer_chains.brobots.parts, system-set game.runs, system-set line_queue.on, system-set brobots_setup.brobot_1, system-lingo-improver
 - **ask:** What's in Scripture 3, Edit words and settings?
+- **summary:** Scripture 3, Edit words and settings: Change what's said and how. system-undo puts back the last edit.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
-- **summary:** Scripture 3, Edit words and settings: system-topic, system-lingo, system-set, add and remove - and system-undo puts back the last edit.
 ---
 
 ## Tour

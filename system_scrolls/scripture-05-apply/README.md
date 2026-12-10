@@ -1,8 +1,8 @@
 # Scripture 5, Apply
 - **words:** scripture 5, apply, system-voices-rebuild
 - **ask:** What's in Scripture 5, Apply?
+- **summary:** Scripture 5, Apply: Edits take effect after a restart (group 1); edited story lines get new voices.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
-- **summary:** Scripture 5, Apply: edits take effect after a restart; system-voices-rebuild backs up every voice and the restart makes them again.
 ---
 
 ## Tour

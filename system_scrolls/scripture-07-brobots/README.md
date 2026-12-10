@@ -1,8 +1,8 @@
 # Scripture 7, Brobots
 - **words:** scripture 7, brobots, system-visual next, system-visual prev, system-cams, system-tpu, system-tpu restart, system-usb, system-brobot stats, system-version, system-brobot volume, system-brobot eyes, system-brobot locale, system-brobot units, system-brobot location, system-brobot timezone, system-faces, system-photos, system-brobot cube, system-brobot beats, system-brobot beat, system-brobot anims sleep, system-brobot anim, system-brobot say, system-brobot wake, system-brobot head, system-brobot lift, system-brobot wheels, system-brobot camera, system-alias
 - **ask:** What's in Scripture 7, Brobots?
+- **summary:** Scripture 7, Brobots: Wire-Pod's bot page, here: add 1 or 2 at the end for one Brobot (both when left out).
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
-- **summary:** Scripture 7, Brobots: Wire-Pod's bot page in the chat - camera feeds, the Edge TPU, and system-brobot for stats, volume, eyes, wake and sleep.
 ---
 
 ## Tour
