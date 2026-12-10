@@ -340,19 +340,6 @@ func gopodPackPointCounts() ([]string, map[string]int) {
 		if counts[p.Name] == 0 {
 			counts[p.Name] = 1
 		}
-		if len(gopodBrobotsSettings.ValuePoints.CorePoints) > 0 {
-			n := 0
-			for i := 1; i <= counts[p.Name]; i++ {
-				if gopodCorePoint(p.Name, i) {
-					n++
-				}
-			}
-			if n == 0 {
-				delete(counts, p.Name)
-				continue
-			}
-			counts[p.Name] = n
-		}
 		names = append(names, p.Name)
 	}
 	return names, counts
@@ -552,17 +539,6 @@ func gopodCoverageScoreWith(tmpl string) (string, string) {
 	}
 	sort.Strings(detail)
 	topicsTotal := len(names)
-	if ct := gopodBrobotsSettings.ValuePoints.CoreTopics; len(ct) > 0 {
-		topics, topicsTotal = 0, len(ct)
-		for _, files := range ct {
-			for _, f := range files {
-				if gopodCoverage.revealed[f] > 0 {
-					topics++
-					break
-				}
-			}
-		}
-	}
 	eggs, eggsTotal := 0, 0
 	listed := map[string]bool{}
 	for _, e := range gopodEggList() {
