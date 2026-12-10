@@ -1,22 +1,18 @@
 package wirepod_ttr
 
 import (
-	"context"
 	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
-
-	"github.com/sashabaranov/go-openai"
 )
 
 // gopodRobotSpeechRegex is derived from animation_vocab.json (verified tokens only) - see
 // animation_vocab.go.
 var gopodRobotSpeechRegex = `^(` + gopodAnimationRegexAlternation + `)(?:\.\.\.|` + gopodAnimationMarkerRegex() + `) .+`
 
-// gopodRobotSpeechFallbackLine is derived from system_speech_content.json - see
-// gopod_system_speech_content.go.
-var gopodRobotSpeechFallbackLine = loadedGOPODSystemSpeechContent.FallbackLine
+// gopodRobotSpeechFallbackLine(): the line said when a reply can't be cleaned (system_speech.fallback_line).
+func gopodRobotSpeechFallbackLine() string { return gopodBrobotsSettings.SystemSpeech.FallbackLine }
 
 // canonicalActionParameterFailuresPath resolves relative to gopodChipperRoot() (see
 // gopod_paths.go), overridable via GOPOD_ACTION_PARAMETER_FAILURES_PATH.
@@ -45,28 +41,6 @@ type actionParameterFailureEntry struct {
 	RepairType string
 	Target     string
 }
-
-type gopodRobotSpeechRepairer func(context.Context, openai.ChatCompletionRequest) (string, error)
-
-type gopodContactBeatStage string
-
-const (
-	gopodContactBeatMemoryLoading   gopodContactBeatStage = "memory_loading"
-	gopodContactBeatScenarioLoading gopodContactBeatStage = "scenario_loading"
-	gopodContactBeatFormatting      gopodContactBeatStage = "formatting"
-	gopodContactBeatRepair          gopodContactBeatStage = "repair"
-	gopodContactBeatFallback        gopodContactBeatStage = "fallback"
-)
-
-type gopodContactBeatTemplate struct {
-	Stage    gopodContactBeatStage `json:"stage"`
-	Scenario string                `json:"scenario"`
-	Line     string                `json:"line"`
-}
-
-// gopodContactBeatTemplates is derived from system_speech_content.json - see
-// gopod_system_speech_content.go.
-var gopodContactBeatTemplates = loadedGOPODSystemSpeechContent.ContactBeatTemplates
 
 func validateGOPODRobotSpeech(raw string) gopodRobotSpeechValidation {
 	lines := nonEmptyRobotSpeechLines(raw)
@@ -291,7 +265,7 @@ func loadActionParameterFailureEntries(path string) (map[string]actionParameterF
 	return entries, nil
 }
 
-func buildGOPODStreamResultWithRepair(ctx context.Context, raw, model string, repairer gopodRobotSpeechRepairer) gopodStreamResult {
+func buildGOPODStreamResult(raw string) gopodStreamResult {
 	ir := NewGOPODSemanticIR(gopodStripCueWordNotes(raw))
 	rich := RenderGOPODResponse(ir, GOPODRenderModeRich)
 	flat := RenderGOPODResponse(ir, GOPODRenderModeFlat)
@@ -300,7 +274,7 @@ func buildGOPODStreamResultWithRepair(ctx context.Context, raw, model string, re
 		MarkedPacket:   rich.MarkedPacket,
 		FilteredPacket: flat.FilteredPacket,
 		AudibleChunks:  flat.AudibleChunks,
-		Fallback:       strings.TrimSpace(flat.Content) == strings.TrimSpace(gopodRobotSpeechFallbackLine),
+		Fallback:       strings.TrimSpace(flat.Content) == strings.TrimSpace(gopodRobotSpeechFallbackLine()),
 	}
 }
 
@@ -308,7 +282,7 @@ func buildGOPODStreamResultWithRepair(ctx context.Context, raw, model string, re
 // line when that's what's said.
 func gopodDisplayForSpeech(display string, sr gopodStreamResult) string {
 	if sr.Fallback {
-		return gopodStripAnimationCueForDisplay(gopodRobotSpeechFallbackLine)
+		return gopodStripAnimationCueForDisplay(gopodRobotSpeechFallbackLine())
 	}
 	for _, form := range gopodBrobotsSettings.SpokenSymbols.ShowAsSaid {
 		switch form {
@@ -317,55 +291,6 @@ func gopodDisplayForSpeech(display string, sr gopodStreamResult) string {
 		}
 	}
 	return display
-}
-
-func createGOPODRobotSpeechRepairRequest(model, raw string) openai.ChatCompletionRequest {
-	instruction := "Rewrite malformed output into valid " + gopodBrobotsSettings.PlaceholderWord + gopodAnimationMarker + " " + gopodBrobotsSettings.PlaceholderThought + " lines.\n" +
-		"Do not add new facts.\n" +
-		"Do not add headings, notes, explanations, labels, markdown, brackets, braces, or stage directions.\n" +
-		"Preserve meaning as much as possible.\n" +
-		"Output only valid lines.\n" +
-		"Every non-empty line must pass:\n" +
-		gopodRobotSpeechRegex
-	return openai.ChatCompletionRequest{
-		Model:       model,
-		MaxTokens:   5120,
-		Temperature: 0,
-		TopP:        1,
-		Messages: []openai.ChatCompletionMessage{
-			{Role: openai.ChatMessageRoleSystem, Content: instruction},
-			{Role: openai.ChatMessageRoleUser, Content: raw},
-		},
-		Stream: false,
-	}
-}
-
-func openAIGOPODRobotSpeechRepairer(client *openai.Client) gopodRobotSpeechRepairer {
-	return func(ctx context.Context, req openai.ChatCompletionRequest) (string, error) {
-		response, err := client.CreateChatCompletion(ctx, req)
-		if err != nil {
-			return "", err
-		}
-		if len(response.Choices) == 0 {
-			return "", nil
-		}
-		return response.Choices[0].Message.Content, nil
-	}
-}
-
-func selectGOPODContactBeat(stage gopodContactBeatStage, scenario string) (string, bool) {
-	scenario = strings.ToLower(strings.TrimSpace(scenario))
-	for _, beat := range gopodContactBeatTemplates {
-		if beat.Stage == stage && beat.Scenario != "" && strings.ToLower(beat.Scenario) == scenario {
-			return beat.Line, true
-		}
-	}
-	for _, beat := range gopodContactBeatTemplates {
-		if beat.Stage == stage && beat.Scenario == "" {
-			return beat.Line, true
-		}
-	}
-	return "", false
 }
 
 func nonEmptyRobotSpeechLines(raw string) []string {

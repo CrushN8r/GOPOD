@@ -139,13 +139,5 @@ func enforceGOPODDemoProbeRobotSpeech(ctx context.Context, model, raw string) (f
 	if normalizedOutput, normalizedValidation := normalizeGOPODRobotSpeech(raw); normalizedValidation.Valid {
 		return normalizedOutput, normalizedOutput, "deterministic", firstFailingLine
 	}
-	client, err := openAIClientForDemoProbe()
-	if err == nil {
-		repairer := openAIGOPODRobotSpeechRepairer(client)
-		repaired, repairErr := repairer(ctx, createGOPODRobotSpeechRepairRequest(model, raw))
-		if repairErr == nil && validateGOPODRobotSpeech(repaired).Valid {
-			return strings.TrimSpace(repaired), normalized, "llm", firstFailingLine
-		}
-	}
-	return gopodRobotSpeechFallbackLine, normalized, "fallback", firstFailingLine
+	return gopodRobotSpeechFallbackLine(), normalized, "fallback", firstFailingLine
 }

@@ -11,6 +11,14 @@ import (
 // The Brobots chat's settings live in one folder, webroot/gopod_settings/, read here at Wire-Pod
 // start and by the chat page on load.
 type gopodBrobotsSettingsFile struct {
+	// SystemSpeech: the code's own lines - the fallback said when a reply can't be cleaned, the
+	// prompt used when no other is set, the shelved-memory header, the line said when the model fails.
+	SystemSpeech struct {
+		FallbackLine        string   `json:"fallback_line"`
+		DefaultPrompt       string   `json:"default_prompt"`
+		SessionMemoryHeader []string `json:"session_memory_header"`
+		LLMErrorLine        string   `json:"llm_error_line"`
+	} `json:"system_speech"`
 	AnimationMarker     string            `json:"animation_marker"`
 	PlaceholderWord     string            `json:"placeholder_word"`
 	PlaceholderThought  string            `json:"placeholder_thought"`
@@ -1149,6 +1157,7 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 		check(len(s.Addressing.Names[name]["brobot"]) > 0, "addressing.names."+name+".brobot")
 	}
 	check(len(s.ResponseChains["single"].Answers) == 1, "response_chains.single.answers")
+	check(strings.TrimSpace(s.SystemSpeech.FallbackLine) != "" && strings.TrimSpace(s.SystemSpeech.DefaultPrompt) != "" && len(s.SystemSpeech.SessionMemoryHeader) > 0 && strings.TrimSpace(s.SystemSpeech.LLMErrorLine) != "", "system_speech")
 	check(len(s.ResponseChains["duo"].Answers) == 2, "response_chains.duo.answers")
 	if len(missing) > 0 {
 		panic(fmt.Sprintf("GOPOD Brobots settings at %s are missing: %s", gopodSettingsDir, strings.Join(missing, ", ")))

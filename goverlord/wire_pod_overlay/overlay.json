@@ -48,8 +48,6 @@
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_section1_gominion.go": "",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_section1_gominion_test.go": "",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_string_helpers.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_string_helpers.go",
-    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_system_speech_content.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_system_speech_content.go",
-    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_system_speech_content_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_system_speech_content_test.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/kgsim_cmds_animation_normalizer.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/kgsim_cmds_animation_normalizer.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/kgsim_cmds_diagnostics.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/kgsim_cmds_diagnostics.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/kgsim_marker_advance_control.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/kgsim_marker_advance_control.go",

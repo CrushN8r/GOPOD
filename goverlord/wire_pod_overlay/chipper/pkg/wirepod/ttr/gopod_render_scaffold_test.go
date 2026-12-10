@@ -1,7 +1,6 @@
 package wirepod_ttr
 
 import (
-	"context"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -83,7 +82,7 @@ func TestGOPODRenderScaffoldContainsNoForbiddenRuntimeOrPersonaCoupling(t *testi
 
 func TestGOPODStreamResultUsesRenderScaffoldWithoutChangingValidOutput(t *testing.T) {
 	raw := "happy... Brobot answer for the room.\nthinking... Operator sees the same source."
-	result := buildGOPODStreamResultWithRepair(context.Background(), raw, "ignored-model", nil)
+	result := buildGOPODStreamResult(raw)
 
 	if result.Raw != raw {
 		t.Fatalf("result raw = %q, want %q", result.Raw, raw)

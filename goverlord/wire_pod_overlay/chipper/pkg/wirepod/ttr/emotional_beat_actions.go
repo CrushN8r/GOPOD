@@ -55,7 +55,7 @@ func ParseEmotionalBeatLine(line string) EmotionalBeatPacket {
 
 	packet.Speech = cleanEmotionalBeatSpeech(rawSpeech)
 	if packet.Speech == "" {
-		packet.Speech = gopodRobotSpeechFallbackLine
+		packet.Speech = gopodRobotSpeechFallbackLine()
 		packet.FallbackUsed = true
 		packet.RepairPath = append(packet.RepairPath, "empty_spoken_text_fallback")
 	}

@@ -2,7 +2,6 @@
 package wirepod_ttr
 
 import (
-	"context"
 	"encoding/json"
 	"os"
 	"os/exec"
@@ -161,7 +160,7 @@ func TestBrobotIntroAllSpoken(t *testing.T) {
 		if strings.Contains(wrapped, "Here in the chat with us") {
 			t.Errorf("still lists who's here: %q", wrapped)
 		}
-		r := buildGOPODStreamResultWithRepair(context.Background(), gopodAnimationMarkerToInternal(wrapped), "test", nil)
+		r := buildGOPODStreamResult(gopodAnimationMarkerToInternal(wrapped))
 		said := strings.Join(gopodSpokenPieceTexts(r.AudibleChunks), " ")
 		for _, w := range strings.Fields(strings.NewReplacer("thinking"+m, "", "happy"+m, "", "😜", "").Replace(middle)) {
 			if !strings.Contains(said, strings.Trim(w, ".,!?")) {

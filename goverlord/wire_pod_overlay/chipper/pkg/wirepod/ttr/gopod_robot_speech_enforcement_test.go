@@ -1,13 +1,9 @@
 package wirepod_ttr
 
 import (
-	"context"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
-
-	"github.com/sashabaranov/go-openai"
 )
 
 func TestValidateGOPODRobotSpeechLines(t *testing.T) {
@@ -97,45 +93,12 @@ func TestActionParameterFailuresListLoadsAndFeedsNormalizer(t *testing.T) {
 	}
 }
 
-func TestGOPODFallbackRunsAfterRepairFailureAndPassesRegex(t *testing.T) {
-	repairer := func(ctx context.Context, req openai.ChatCompletionRequest) (string, error) {
-		return "Note: still malformed", nil
-	}
-	result := buildGOPODStreamResultWithRepair(context.Background(), "!!!", "repair-model", repairer)
-	if result.FilteredPacket != gopodRobotSpeechFallbackLine {
-		t.Fatalf("fallback filtered = %q, want %q", result.FilteredPacket, gopodRobotSpeechFallbackLine)
+func TestGOPODFallbackPassesRegex(t *testing.T) {
+	result := buildGOPODStreamResult("!!!")
+	if result.FilteredPacket != gopodRobotSpeechFallbackLine() {
+		t.Fatalf("fallback filtered = %q, want %q", result.FilteredPacket, gopodRobotSpeechFallbackLine())
 	}
 	if validation := validateGOPODRobotSpeech(result.FilteredPacket); !validation.Valid {
 		t.Fatalf("fallback failed validator: %#v", validation)
-	}
-}
-
-func TestGOPODContactBeatsPassRegexAndSelectByStage(t *testing.T) {
-	stages := []gopodContactBeatStage{
-		gopodContactBeatMemoryLoading,
-		gopodContactBeatScenarioLoading,
-		gopodContactBeatFormatting,
-		gopodContactBeatRepair,
-		gopodContactBeatFallback,
-	}
-	for _, beat := range gopodContactBeatTemplates {
-		if strings.Contains(strings.ToLower(beat.Line), "scratchpad") || strings.Contains(strings.ToLower(beat.Line), "reasoning") {
-			t.Fatalf("contact beat exposes hidden reasoning terms: %q", beat.Line)
-		}
-		if validation := validateGOPODRobotSpeech(beat.Line); !validation.Valid {
-			t.Fatalf("contact beat failed validator: %#v", validation)
-		}
-	}
-	for _, stage := range stages {
-		beat, ok := selectGOPODContactBeat(stage, "")
-		if !ok {
-			t.Fatalf("no contact beat for stage %q", stage)
-		}
-		if validation := validateGOPODRobotSpeech(beat); !validation.Valid {
-			t.Fatalf("selected beat failed validator: %#v", validation)
-		}
-	}
-	if beat, ok := selectGOPODContactBeat(gopodContactBeatScenarioLoading, "bingo"); !ok || !strings.Contains(beat, "Bingo context") {
-		t.Fatalf("bingo scenario beat = %q ok=%t", beat, ok)
 	}
 }

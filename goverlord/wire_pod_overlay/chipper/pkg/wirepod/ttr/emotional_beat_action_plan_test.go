@@ -50,7 +50,7 @@ func TestEmotionalBeatActionPlanEmptyOrInvalidLineHandledWithoutPanic(t *testing
 	assertDryBoundaryFlags(t, got)
 	assertDryActionPlan(t, got, []RobotAction{
 		{Action: ActionPlayAnimationWI, Parameter: "thinking"},
-		{Action: ActionSayText, Parameter: gopodRobotSpeechFallbackLine},
+		{Action: ActionSayText, Parameter: gopodRobotSpeechFallbackLine()},
 	})
 	assertWarningContains(t, got.Warnings, "empty_emotional_beat_line_skipped")
 	assertRejectReasonContains(t, got.RejectedReasons, "invalid_action_parameter")

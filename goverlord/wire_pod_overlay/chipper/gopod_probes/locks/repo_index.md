@@ -721,6 +721,8 @@
 - The Brobots' brain
 - Boundaries - the frozen root, read first
 - The brain chain - moved to Goverlord's card
+- The code's own lines (system_speech)
+- Shelved memory, its header in order (system_speech.session_memory_header)
 - Before I answer (prebuild_context)
 - Before I answer, its lines in order (prebuild_context.lines)
 

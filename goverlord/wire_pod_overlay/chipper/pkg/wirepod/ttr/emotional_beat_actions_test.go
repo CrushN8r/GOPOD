@@ -64,7 +64,7 @@ func TestEmotionalBeatInvalidParameterFallback(t *testing.T) {
 
 func TestEmotionalBeatEmptySpokenTextFallback(t *testing.T) {
 	got := CompileEmotionalBeatActions("thinking...")
-	assertEmotionalBeatActions(t, got, "thinking", gopodRobotSpeechFallbackLine)
+	assertEmotionalBeatActions(t, got, "thinking", gopodRobotSpeechFallbackLine())
 	if !got.Packet.FallbackUsed {
 		t.Fatalf("FallbackUsed = false, want true")
 	}
@@ -108,7 +108,7 @@ func TestEmotionalBeatRawCommandSyntaxInActionParameterDetected(t *testing.T) {
 
 func TestEmotionalBeatCombinedFailureMetadataPreservesReasons(t *testing.T) {
 	got := CompileEmotionalBeatActions("{{getImage||front}}... {{newVoiceRequest||now}}")
-	assertEmotionalBeatActions(t, got, "thinking", gopodRobotSpeechFallbackLine)
+	assertEmotionalBeatActions(t, got, "thinking", gopodRobotSpeechFallbackLine())
 	assertRejectReasonContains(t, got.Packet.RejectedReasons, "raw_command_syntax_detected")
 	assertRejectReasonContains(t, got.Packet.RejectedReasons, "invalid_action_parameter")
 	assertRepairPathContains(t, got.Packet.RepairPath, "raw_command_syntax_removed")

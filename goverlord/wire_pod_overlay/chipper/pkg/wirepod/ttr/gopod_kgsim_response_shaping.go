@@ -1,7 +1,6 @@
 package wirepod_ttr
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"math/rand"
@@ -25,9 +24,6 @@ var canonicalBrobotResponsePromptPath = gopodPathWithEnvOverride("GOPOD_BROBOT_R
 // the log.
 var canonicalBrobotIdentityPromptPath = "gopod_probes/topic_clusters/personas/behaviours/brobots.md"
 var canonicalGOPODCorePromptPath = gopodPathWithEnvOverride("GOPOD_CORE_PROMPT_PATH", "gopod_probes/foundation_packs/gopod_core.txt")
-
-// defaultPrompt is derived from system_speech_content.json - see gopod_system_speech_content.go.
-var defaultPrompt = loadedGOPODSystemSpeechContent.DefaultPrompt
 
 const (
 	gopodCanonicalStartMarker = "|||0|||"
@@ -389,10 +385,6 @@ func commandPacketFromFilteredChunk(chunk string) string {
 		}
 	}
 	return strings.Join(out, " ")
-}
-
-func buildGOPODStreamResult(raw string) gopodStreamResult {
-	return buildGOPODStreamResultWithRepair(context.Background(), raw, "", nil)
 }
 
 func joinResponseChunks(chunks []string) string {
@@ -928,6 +920,7 @@ func loadCanonicalBrobotPrompt(userMessage string) (string, int, bool) {
 		prompt := strings.TrimSpace(vars.APIConfig.Knowledge.OpenAIPrompt)
 		return prompt, len([]byte(prompt)), true
 	}
+	defaultPrompt := gopodBrobotsSettings.SystemSpeech.DefaultPrompt
 	return defaultPrompt, len([]byte(defaultPrompt)), false
 }
 

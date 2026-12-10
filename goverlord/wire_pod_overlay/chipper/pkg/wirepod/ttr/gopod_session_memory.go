@@ -189,7 +189,7 @@ func buildGOPODSessionMemoryPrompt(exchanges []gopodSessionExchange) string {
 		exchanges = exchanges[len(exchanges)-6:]
 	}
 	var builder strings.Builder
-	builder.WriteString(loadedGOPODSystemSpeechContent.SessionMemoryHeader)
+	builder.WriteString(strings.Join(gopodBrobotsSettings.SystemSpeech.SessionMemoryHeader, "\n") + "\n")
 	for _, exchange := range exchanges {
 		who := gopodBrobotName(exchange.ESN)
 		sm := gopodBrobotsSettings.SessionMemory

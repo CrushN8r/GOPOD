@@ -37,7 +37,7 @@ func TestBrobot2IndependentLLMPath(t *testing.T) {
 		}
 	}
 
-	result := buildGOPODStreamResultWithRepair(context.Background(), raw, req.Model, nil)
+	result := buildGOPODStreamResult(raw)
 	t.Logf("Brobot 2 raw LLM response: %s", raw)
 	t.Logf("Brobot 2 filtered robot-safe packet: %s", result.FilteredPacket)
 	if strings.TrimSpace(result.Raw) == "" {

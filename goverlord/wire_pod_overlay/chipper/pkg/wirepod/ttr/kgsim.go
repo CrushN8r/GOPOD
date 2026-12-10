@@ -619,7 +619,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 				stop <- true
 				time.Sleep(time.Second / 3)
 				if isKG {
-					KGSim(esn, "There was an error getting data from the L. L. M.")
+					KGSim(esn, gopodBrobotsSettings.SystemSpeech.LLMErrorLine)
 				}
 			}
 			return "", err
@@ -648,7 +648,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 						stop <- true
 						time.Sleep(time.Second / 3)
 						if isKG {
-							KGSim(esn, "There was an error getting data from the L. L. M.")
+							KGSim(esn, gopodBrobotsSettings.SystemSpeech.LLMErrorLine)
 						}
 					}
 					break
@@ -685,7 +685,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 				displayRespText := gopodDisplayReply(rawRespText)
 				var displayPieces []int // GOLDEN highlight: spoken piece -> bubble piece (gopod_highlight_pieces.go)
 				rawRespText = gopodAnimationMarkerToInternal(gopodLinkWords(rawRespText))
-				streamResult = buildGOPODStreamResultWithRepair(ctx, rawRespText, aireq.Model, openAIGOPODRobotSpeechRepairer(c))
+				streamResult = buildGOPODStreamResult(rawRespText)
 				fullRespSlice = append([]string(nil), streamResult.AudibleChunks...)
 				if streamResult.Fallback {
 					v := validateGOPODRobotSpeech(strings.TrimSpace(rawRespText))

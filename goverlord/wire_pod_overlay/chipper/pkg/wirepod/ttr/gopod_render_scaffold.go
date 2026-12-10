@@ -57,7 +57,7 @@ func RenderGOPODResponse(ir GOPODSemanticIR, mode GOPODRenderMode) GOPODRendered
 			if normalized, normalizedValidation := normalizeGOPODRobotSpeech(safe); normalizedValidation.Valid {
 				safe = normalized
 			} else {
-				safe = gopodRobotSpeechFallbackLine
+				safe = gopodRobotSpeechFallbackLine()
 			}
 		}
 		chunks := nonEmptyRobotSpeechLines(safe)

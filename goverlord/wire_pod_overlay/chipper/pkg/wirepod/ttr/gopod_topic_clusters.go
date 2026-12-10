@@ -43,17 +43,18 @@ var gopodClusterTexts = map[string]bool{
 // gopodClusterLines: a list of lines a section fills - each point one line, as written after its
 // number (its leading spaces kept: the help's columns).
 var gopodClusterLines = map[string]bool{
-	"system_help.lines":         true,
-	"brain_chain.lines":         true, // step 3: the brain's template, a line each
-	"brain_chain.intro_fact":    true, // an intro's FACT, looked up from the card
-	"prebuild_context.lines":    true,
-	"company_intro.lines":       true, // KEYS' company intro, a line each
-	"live_split.keep_whole":     true, // phrases never cut, a phrase a line
-	"brain_chain.lookup_files":  true, // the look-up's pool, a path a line
-	"brain_chain.lookup_skip":   true, // words that pick no card alone
-	"bubble_scaffold.order":     true, // a bubble's parts, in order (company rules)
-	"brain_chain.look_up_order": true, // the prompt's parts, in order
-	"gemma_eyes.device":         true, // GEMMA's camera, a path a line
+	"system_help.lines":                   true,
+	"brain_chain.lines":                   true, // step 3: the brain's template, a line each
+	"brain_chain.intro_fact":              true, // an intro's FACT, looked up from the card
+	"prebuild_context.lines":              true,
+	"company_intro.lines":                 true, // KEYS' company intro, a line each
+	"live_split.keep_whole":               true, // phrases never cut, a phrase a line
+	"brain_chain.lookup_files":            true, // the look-up's pool, a path a line
+	"brain_chain.lookup_skip":             true, // words that pick no card alone
+	"bubble_scaffold.order":               true, // a bubble's parts, in order (company rules)
+	"brain_chain.look_up_order":           true, // the prompt's parts, in order
+	"gemma_eyes.device":                   true, // GEMMA's camera, a path a line
+	"system_speech.session_memory_header": true, // the shelved-memory header, a line each
 }
 
 type gopodClusterSection struct {
