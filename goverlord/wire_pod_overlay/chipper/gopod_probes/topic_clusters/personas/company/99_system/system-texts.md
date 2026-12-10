@@ -206,11 +206,9 @@ topics: {names}
 
 ## Value points golden (system_text)
 1. value_points_golden.no_topic_system_topic_lists: no topic {arg1} (system-topic lists them)
-2. value_points_golden.how: system-value-points <topic> lists a topic's; system-value-points lock locks changes
-3. value_points_golden.locked: value points locked: {n} (system-undo puts the old index back)
-4. value_points_golden.all_locked: all locked, unchanged
-5. value_points_golden.to_look_at: {n} to look at
-6. value_points_golden.head: value points: {points} in {topics} topics - {state}
+2. value_points_golden.how: system-value-points <topic> lists a topic's
+3. value_points_golden.no_lock: no lock needed - the value points are read live from the cards each session, and git keeps their history
+4. value_points_golden.head: value points: {points} in {topics} topics, read live from the cards
 
 ## Voice profiles (system_text)
 1. voice_profiles.system_voices_report_3d_week: system-voices-report [3d | week | month | year]

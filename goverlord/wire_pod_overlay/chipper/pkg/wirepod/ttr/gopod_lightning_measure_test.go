@@ -2,11 +2,9 @@
 package wirepod_ttr
 
 import (
-	"encoding/json"
 	"fmt"
 	"math"
 	"os"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -22,11 +20,7 @@ func TestLightningMeasure(t *testing.T) {
 	// the game's questions, from their cards ("ask N" lines).
 	var qs struct{ Questions []gopodGameQuestion }
 	qs.Questions = gopodBrobotsSettings.GameQuestions
-	gdata, _ := os.ReadFile(filepath.Join(gopodChaptersDir(), "value_points_golden.json"))
-	var golden struct {
-		Points map[string]struct{ Words string } `json:"points"`
-	}
-	json.Unmarshal(gdata, &golden)
+	golden := gopodValuePointsNow()
 
 	chapters, always, _ := gopodReadChaptersFolder()
 	topics := map[string]gopodTopicFile{}
@@ -65,12 +59,12 @@ func TestLightningMeasure(t *testing.T) {
 		toks      map[string]bool
 	}
 	var points []point
-	for id, p := range golden.Points {
+	for id, words := range golden {
 		i := strings.LastIndex(id, "#")
 		name := id[:i]
 		n, _ := strconv.Atoi(id[i+1:])
 		tf := topics[name]
-		text := p.Words + " " + tf.Notes[n] + " " + tf.SayLines[n] + " " + tf.Label + " " + strings.Join(tf.Words, " ")
+		text := words + " " + tf.Notes[n] + " " + tf.SayLines[n] + " " + tf.Label + " " + strings.Join(tf.Words, " ")
 		points = append(points, point{id: id, topic: name, n: n, toks: tokens(text)})
 	}
 	sort.Slice(points, func(a, b int) bool { return points[a].id < points[b].id })
@@ -96,7 +90,7 @@ func TestLightningMeasure(t *testing.T) {
 	for _, q := range qs.Questions {
 		seen[q.Topic]++
 		want := q.Topic + "#" + strconv.Itoa(seen[q.Topic])
-		if _, ok := golden.Points[want]; !ok {
+		if _, ok := golden[want]; !ok {
 			continue
 		}
 		r := row{ask: q.Ask, want: want}
@@ -202,7 +196,7 @@ func TestLightningMeasure(t *testing.T) {
 			if loaded := loadScenarioPacketsForMessage(a.text); len(loaded) > 0 {
 				for n := 1; n < 20; n++ {
 					id := loaded[0].Name + "#" + strconv.Itoa(n)
-					if _, ok := golden.Points[id]; !ok {
+					if _, ok := golden[id]; !ok {
 						break
 					}
 					if !said[id] {

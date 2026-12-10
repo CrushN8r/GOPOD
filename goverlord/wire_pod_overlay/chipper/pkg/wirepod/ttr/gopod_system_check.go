@@ -169,9 +169,7 @@ func gopodSystemCheckProblems() ([]string, int) {
 			}
 		}
 	}
-	vp := gopodValuePointsProblems()
 	checked += len(gopodValuePointsNow())
-	problems = append(problems, vp...)
 	for name := range gopodBrobotsSettings.TopicPictures.EggNames {
 		checked++
 		if !topics[name] {
@@ -327,7 +325,6 @@ func gopodSystemCheck() string {
 
 // gopodSystemCheckAtStart writes every problem to the journal at Wire-Pod's start.
 func gopodSystemCheckAtStart() {
-	gopodValuePointsFirstLock()
 	problems, checked := gopodSystemCheckProblems()
 	for _, p := range problems {
 		logger.Println("GOPOD_CHECK " + p)

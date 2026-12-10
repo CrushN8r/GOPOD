@@ -2,32 +2,11 @@
 package wirepod_ttr
 
 import (
-	"crypto/sha1"
-	"encoding/hex"
-	"encoding/json"
 	"fmt"
-	"os"
-	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
-
-	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
-
-type gopodGoldenPoint struct {
-	Words string `json:"words"`
-	Sum   string `json:"sum"`
-}
-
-func gopodValuePointsGoldenPath() string {
-	return filepath.Join(gopodChaptersDir(), "value_points_golden.json")
-}
-
-func gopodPointSum(words string) string {
-	s := sha1.Sum([]byte(words))
-	return hex.EncodeToString(s[:6])
-}
 
 // gopodValuePointsNow: every topic's value points now, by id.
 func gopodValuePointsNow() map[string]string {
@@ -51,91 +30,12 @@ func gopodValuePointsNow() map[string]string {
 	return out
 }
 
-// gopodValuePointsGolden: the locked index, and whether there is one.
-func gopodValuePointsGolden() (map[string]gopodGoldenPoint, bool) {
-	var f struct {
-		Points map[string]gopodGoldenPoint `json:"points"`
-	}
-	data, err := os.ReadFile(gopodValuePointsGoldenPath())
-	if err != nil || json.Unmarshal(data, &f) != nil {
-		return nil, false
-	}
-	return f.Points, true
-}
-
-// gopodValuePointsLock writes the golden index from the topic files now.
-func gopodValuePointsLock() (int, error) {
-	now := gopodValuePointsNow()
-	points := map[string]gopodGoldenPoint{}
-	for id, w := range now {
-		points[id] = gopodGoldenPoint{Words: w, Sum: gopodPointSum(w)}
-	}
-	data, err := json.MarshalIndent(map[string]any{
-		"about":  "GOLDEN value points (chapter > topic > value point): each topic's numbered lines after ---, or its whole text as one point, by id <topic>#<n>. Locked - system-check flags any change; system-value-points lock writes this again on purpose. gopod_value_points_golden.go.",
-		"points": points,
-	}, "", " ")
-	if err != nil {
-		return 0, err
-	}
-	path := gopodValuePointsGoldenPath()
-	if gopodFileExists(path) {
-		err = gopodWriteFileSafe(path, append(data, '\n'))
-	} else {
-		err = gopodWriteFile(path, append(data, '\n'), 0o644)
-	}
-	if err == nil {
-		if _, uid, gid := gopodRecordRoot(); uid >= 0 {
-			os.Chown(path, uid, gid)
-		}
-	}
-	return len(points), err
-}
-
-// gopodValuePointsProblems: changed, new (not locked) and gone points.
-func gopodValuePointsProblems() []string {
-	golden, ok := gopodValuePointsGolden()
-	if !ok {
-		return []string{"value points: not locked yet - system-value-points lock"}
-	}
-	now := gopodValuePointsNow()
-	var out []string
-	for id, w := range now {
-		g, locked := golden[id]
-		switch {
-		case !locked:
-			out = append(out, "value point "+id+": new, not locked - system-value-points lock")
-		case g.Sum != gopodPointSum(w):
-			out = append(out, "value point "+id+": words changed from the golden index - system-value-points lock if on purpose")
-		}
-	}
-	for id := range golden {
-		if _, there := now[id]; !there {
-			out = append(out, "value point "+id+": locked but gone from its topic - system-value-points lock if on purpose")
-		}
-	}
-	sort.Strings(out)
-	return out
-}
-
-// gopodValuePointsFirstLock: the index written the first time there is none.
-func gopodValuePointsFirstLock() {
-	if _, ok := gopodValuePointsGolden(); ok {
-		return
-	}
-	if n, err := gopodValuePointsLock(); err == nil {
-		logger.Println(fmt.Sprintf("GOPOD_VALUE_POINTS locked %d points (first time) - %s", n, gopodValuePointsGoldenPath()))
-	}
-}
-
-// gopodSystemValuePoints: "system-value-points [lock | <topic>]".
+// gopodSystemValuePoints: "system-value-points [<topic>]" - the value points read live from the
+// cards (git keeps their history; there is no lock).
 func gopodSystemValuePoints(text string) string {
 	f := strings.Fields(text)
 	if len(f) > 1 && strings.EqualFold(f[1], "lock") {
-		n, err := gopodValuePointsLock()
-		if err != nil {
-			return "system-value-points lock: " + err.Error()
-		}
-		return gopodSystemText("value_points_golden.locked", "n", strconv.Itoa(n))
+		return gopodSystemText("value_points_golden.no_lock")
 	}
 	now := gopodValuePointsNow()
 	if len(f) > 1 {
@@ -155,16 +55,8 @@ func gopodSystemValuePoints(text string) string {
 		}
 		return gopodJoinLines(out)
 	}
-	problems := gopodValuePointsProblems()
-	state := gopodSystemText("value_points_golden.all_locked")
-	if len(problems) > 0 {
-		state = gopodSystemText("value_points_golden.to_look_at", "n", strconv.Itoa(len(problems)))
-	}
-	head := gopodSystemText("value_points_golden.head", "points", strconv.Itoa(len(now)), "topics", strconv.Itoa(len(gopodTopicRegistry())), "state", state)
-	if len(problems) > 8 {
-		problems = append(problems[:8], fmt.Sprintf("... %d more (system-check)", len(problems)-8))
-	}
-	return gopodJoinLines(append([]string{head, gopodSystemText("value_points_golden.how")}, problems...))
+	head := gopodSystemText("value_points_golden.head", "points", strconv.Itoa(len(now)), "topics", strconv.Itoa(len(gopodTopicRegistry())))
+	return gopodJoinLines([]string{head, gopodSystemText("value_points_golden.how")})
 }
 
 // ## EOF
