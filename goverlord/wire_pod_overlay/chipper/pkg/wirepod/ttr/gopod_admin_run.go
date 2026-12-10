@@ -130,7 +130,20 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 		}
 	}
 	got := map[string]bool{}
-	for _, raw := range strings.Split(string(data), "\n") {
+	lines := strings.Split(string(data), "\n")
+	scored, _ := gopodPackPointCounts()
+	firstAsk := map[string]gopodGameQuestion{}
+	for _, q := range gopodBrobotsSettings.GameQuestions {
+		if f, ok := firstAsk[q.Topic]; !ok || q.Point < f.Point {
+			firstAsk[q.Topic] = q
+		}
+	}
+	for _, name := range scored {
+		if q, ok := firstAsk[name]; ok && q.To != "" {
+			lines = append(lines, "live|"+q.To+"|"+q.Ask) // the tour: each card's own first ask
+		}
+	}
+	for _, raw := range lines {
 		raw = strings.TrimSpace(raw)
 		if raw == "" || strings.HasPrefix(raw, "#") {
 			continue
@@ -190,21 +203,16 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 			res.Dry = append(res.Dry, fmt.Sprintf("line %d (%s)", res.Lines, line))
 		}
 	}
-	for _, cp := range gopodBrobotsSettings.ValuePoints.CorePoints {
+	gopodCoverage.Lock()
+	for _, name := range scored {
 		res.PointsWant++
-		parts := strings.SplitN(cp, "#", 2)
-		found := false
-		for g := range got {
-			if len(parts) == 2 && strings.HasPrefix(g, parts[0]+" "+parts[1]+"/") {
-				found = true
-			}
-		}
-		if found {
+		if gopodCoverage.revealed[name] > 0 {
 			res.Points++
 		} else {
-			res.Missed = append(res.Missed, cp)
+			res.Missed = append(res.Missed, name)
 		}
 	}
+	gopodCoverage.Unlock()
 	for k := range eggKeys {
 		res.EggsWant++
 		if gopodEggFound(k) {
@@ -219,13 +227,13 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 	return res, nil
 }
 
-// gopodGameLeftOutside: a point is still unrevealed in a topic not in skip.
+// gopodGameLeftOutside: a scored card not in skip hasn't been reached yet.
 func gopodGameLeftOutside(skip map[string]bool) bool {
-	names, counts := gopodPackPointCounts()
+	names, _ := gopodPackPointCounts()
 	gopodCoverage.Lock()
 	defer gopodCoverage.Unlock()
 	for _, n := range names {
-		if !skip[n] && gopodCoverage.revealed[n] < counts[n] {
+		if !skip[n] && gopodCoverage.revealed[n] < 1 {
 			return true
 		}
 	}

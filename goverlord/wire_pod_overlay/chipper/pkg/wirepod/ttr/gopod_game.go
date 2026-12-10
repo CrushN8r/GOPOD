@@ -32,16 +32,17 @@ func gopodGameEggsFound() (game, hidden bool) {
 	return game, hidden
 }
 
-// gopodGameAllRevealed: every value point of the game has been revealed.
+// gopodGameAllRevealed: the tour is done - every scored card in the folders has been reached (a
+// point of it revealed; its first point is the top layer the game pushes).
 func gopodGameAllRevealed() bool {
-	names, counts := gopodPackPointCounts()
+	names, _ := gopodPackPointCounts()
 	if len(names) == 0 {
 		return false
 	}
 	gopodCoverage.Lock()
 	defer gopodCoverage.Unlock()
 	for _, n := range names {
-		if gopodCoverage.revealed[n] < counts[n] {
+		if gopodCoverage.revealed[n] < 1 {
 			return false
 		}
 	}

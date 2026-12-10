@@ -101,18 +101,14 @@ func gopodTopicLinksFor(from string) []string {
 
 // gopodCorePoint: with value_points.core_points set, only those are value points (topic#n); the
 // rest of a topic stays known, never a target.
+// gopodEveryPointCore: every point is pushed (the mechanics tests only).
+var gopodEveryPointCore bool
+
 func gopodCorePoint(topic string, n int) bool {
-	core := gopodBrobotsSettings.ValuePoints.CorePoints
-	if len(core) == 0 {
+	if gopodEveryPointCore {
 		return true
 	}
-	id := topic + "#" + strconv.Itoa(n)
-	for _, c := range core {
-		if c == id {
-			return true
-		}
-	}
-	return false
+	return n == 1 && !gopodBackgroundTopic(topic) && topic != gopodBrobotsSettings.ValuePoints.WhatElseTopic
 }
 
 // gopodPickWords: a text's words for matching - lower case, "pip's" -> "pip", three letters or
@@ -159,8 +155,8 @@ func gopodPickPoint(name string, points []string, said map[int]bool, question st
 		if said[i+1] {
 			continue
 		}
-		if best < 0 && gopodCorePoint(name, i+1) {
-			best = i // nothing asked: the game's next core point
+		if best < 0 {
+			best = i // nothing asked: where the card left off - its next point not said yet
 		}
 		key := name + " " + strconv.Itoa(i+1)
 		words := gopodPickWords(p + " " + gopodBrobotsSettings.ValuePoints.Notes[key] + " " + gopodBrobotsSettings.ValuePoints.SayLines[key])

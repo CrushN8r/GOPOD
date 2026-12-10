@@ -784,7 +784,6 @@ type gopodBrobotsSettingsFile struct {
 		PickSkipWords    []string            `json:"pick_skip_words"`
 		BackgroundTopics []string            `json:"background_topics"`
 		Target           string              `json:"target"`
-		CorePoints       []string            `json:"core_points"`
 		CoreTopics       map[string][]string `json:"core_topics"`
 		TopicLinks       map[string][]string `json:"topic_links"`
 		Funnels          [][]string          `json:"funnels"`

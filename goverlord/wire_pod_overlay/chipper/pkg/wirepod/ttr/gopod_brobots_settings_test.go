@@ -10,8 +10,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
-	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -1121,15 +1119,14 @@ func TestAnswerShapesHold(t *testing.T) {
 	}
 }
 
-// gopodAllPointsForTest: every point a value point while a test runs (the mechanics tests); returns
-// the undo.
+// gopodAllPointsForTest: every point a pushed point while a test runs (the mechanics tests);
+// returns the undo.
 func gopodAllPointsForTest() func() {
-	saved := gopodBrobotsSettings.ValuePoints.CorePoints
 	savedTopics := gopodBrobotsSettings.ValuePoints.CoreTopics
-	gopodBrobotsSettings.ValuePoints.CorePoints = nil
 	gopodBrobotsSettings.ValuePoints.CoreTopics = nil
+	gopodEveryPointCore = true
 	return func() {
-		gopodBrobotsSettings.ValuePoints.CorePoints = saved
+		gopodEveryPointCore = false
 		gopodBrobotsSettings.ValuePoints.CoreTopics = savedTopics
 	}
 }
@@ -1211,21 +1208,11 @@ func TestGameWinAndReset(t *testing.T) {
 	}
 }
 
-// every value point's notice line says its place among its topic's value points, "#N of N" - never
-// the topic file's line count.
+// every value point's notice line says its own place on its card, "#N of N" - never the topic
+// file's line count.
 func TestNoticeCountsValuePoints(t *testing.T) {
-	core := gopodBrobotsSettings.ValuePoints.CorePoints
-	if len(core) == 0 {
-		t.Skip("no core_points")
-	}
-	perTopic := map[string][]int{}
-	for _, id := range core {
-		f := strings.SplitN(id, "#", 2)
-		n, _ := strconv.Atoi(f[1])
-		perTopic[f[0]] = append(perTopic[f[0]], n)
-	}
-	for topic, nums := range perTopic {
-		sort.Ints(nums)
+	names, _ := gopodPackPointCounts()
+	for _, topic := range names {
 		var content []byte
 		for _, p := range gopodTopicRegistry() {
 			if p.Name == topic {
@@ -1237,10 +1224,9 @@ func TestNoticeCountsValuePoints(t *testing.T) {
 		if total == 0 {
 			total = 1
 		}
-		for rank, n := range nums {
+		for n := 1; n <= total; n++ {
 			line := gopodNoticePoint(topic, content, fmt.Sprintf("%s %d/%d", topic, n, total))
-			want := fmt.Sprintf("#%d of %d", rank+1, len(nums))
-			if !strings.Contains(line, want) {
+			if want := fmt.Sprintf("#%d of %d", n, total); !strings.Contains(line, want) {
 				t.Errorf("%s#%d: %q, want %q", topic, n, line, want)
 			}
 		}
@@ -1288,9 +1274,9 @@ func TestInterviewFromGame(t *testing.T) {
 			seen[p]++
 		}
 	}
-	for _, id := range gopodBrobotsSettings.ValuePoints.CorePoints {
-		if seen[id] != 1 {
-			t.Errorf("%s revealed %d times", id, seen[id])
+	for id, n := range seen {
+		if n != 1 {
+			t.Errorf("%s revealed %d times", id, n)
 		}
 	}
 	story, knobs, err := gopodInterviewSongFiles(d)

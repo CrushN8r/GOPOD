@@ -72,24 +72,6 @@ func gopodNoticePoint(topic string, content []byte, given string) string {
 	if label == "" {
 		label = topic
 	}
-	shownN, shownTotal := n, total
-	if k, err := strconv.Atoi(n); err == nil && len(gopodBrobotsSettings.ValuePoints.CorePoints) > 0 {
-		if all, err := strconv.Atoi(total); err == nil {
-			rank, count := 0, 0
-			for i := 1; i <= all; i++ {
-				if gopodCorePoint(topic, i) {
-					count++
-					if i <= k {
-						rank = count
-					}
-				}
-			}
-			if count > 0 && rank > 0 {
-				shownN, shownTotal = strconv.Itoa(rank), strconv.Itoa(count)
-			}
-		}
-	}
-	n, total = shownN, shownTotal
 	if k, err := strconv.Atoi(n); err == nil {
 		if title, notes := gopodPointNotes(topic, k); title != "" {
 			vp := gopodBrobotsSettings.BubbleNotices.ValuePoints
