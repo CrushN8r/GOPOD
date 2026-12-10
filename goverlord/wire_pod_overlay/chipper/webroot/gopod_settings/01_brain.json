@@ -149,7 +149,7 @@
   },
   "answer_chains": {
     "base": {"parts": ["greeting", "start_snippet", "docbs", "persona_chain", "colour:value_point", "llm", "contact", "docbs_close", "persona_chain_close", "weather_kit", "reminder", "end_snippet", "redirect"]},
-    "brobots": {"parts": ["greeting", "golden_line", "start_snippet", "docbs", "persona_chain", "colour:value_point", "llm", "closing_remark", "contact", "point_bubbles", "docbs_close", "persona_chain_close", "weather_kit", "reminder", "end_snippet"]},
+    "brobots": {"parts": ["greeting", "vague_ask", "golden_line", "start_snippet", "docbs", "persona_chain", "colour:value_point", "llm", "closing_remark", "contact", "point_bubbles", "docbs_close", "persona_chain_close", "weather_kit", "reminder", "end_snippet"]},
     "brobots_intro": {"parts": ["greeting", "llm", "intro_wrap"]},
     "brobots_summary": {"parts": ["greeting", "golden_line", "llm", "summary_bubbles", "reminder"]},
     "duo_a": {"parts": ["greeting", "golden_line", "start_snippet", "docbs", "persona_chain", "colour:value_point", "llm", "closing_remark", "contact", "point_bubbles", "summary_bubbles", "docbs_close", "persona_chain_close", "redirect"]},

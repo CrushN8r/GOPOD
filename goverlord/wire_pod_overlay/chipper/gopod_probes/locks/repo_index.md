@@ -721,6 +721,7 @@
 - The Brobots' brain
 - Boundaries - the frozen root, read first
 - The brain chain - moved to Goverlord's card
+- A vague ask - the wide sweep's first pass (vague_asks)
 - The code's own lines (system_speech)
 - Shelved memory, its header in order (system_speech.session_memory_header)
 - Before I answer (prebuild_context)

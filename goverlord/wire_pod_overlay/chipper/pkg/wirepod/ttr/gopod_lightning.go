@@ -14,10 +14,23 @@ type gopodLightningTopic struct {
 	pull    float64 // its strongest point's pull, its own words included
 	order   int     // its place in the game's order (the registry)
 	covered bool    // every point already revealed
+	trig    bool    // its own words are in the ask
+	label   string  // how the Brobots name it
 }
 
 // gopodLightningTopics: the topics a question finds, ranked (the most valuable first).
 func gopodLightningTopics(message string, registry []scenarioPacketEntry) []gopodLightningTopic {
+	out := gopodLightningRank(message, registry, false)
+	if ls := gopodBrobotsSettings.Lightning; ls.TopTopics > 0 && len(out) > ls.TopTopics {
+		out = out[:ls.TopTopics]
+	}
+	return out
+}
+
+// gopodLightningRank: every card the ask pulls close to the strongest (lightning.keep_share), in
+// the order they're looked at, before it's cut to lightning.top_topics; wide: every card its words
+// touch at all, no bar (the vague ask's count).
+func gopodLightningRank(message string, registry []scenarioPacketEntry, wide bool) []gopodLightningTopic {
 	ls := gopodBrobotsSettings.Lightning
 	lower := strings.ToLower(message)
 	asked := gopodPickWords(message)
@@ -93,14 +106,14 @@ func gopodLightningTopics(message string, registry []scenarioPacketEntry) []gopo
 				break
 			}
 		}
-		if !trig && best[e.Name] < ls.MinWordPull {
+		if !trig && (best[e.Name] <= 0 || (!wide && best[e.Name] < ls.MinWordPull)) {
 			continue
 		}
 		pull := best[e.Name]
 		if trig {
 			pull += ls.TriggerPull
 		}
-		out = append(out, gopodLightningTopic{entry: e, pull: pull, order: i,
+		out = append(out, gopodLightningTopic{entry: e, pull: pull, order: i, trig: trig, label: files[e.Name].Label,
 			covered: pointsIn[e.Name] > 0 && revealed[e.Name] >= pointsIn[e.Name]})
 	}
 	strongest := 0.0
@@ -109,7 +122,7 @@ func gopodLightningTopics(message string, registry []scenarioPacketEntry) []gopo
 	}
 	kept := out[:0]
 	for _, t := range out {
-		if ls.KeepShare <= 0 || t.pull >= ls.KeepShare*strongest {
+		if wide || ls.KeepShare <= 0 || t.pull >= ls.KeepShare*strongest {
 			kept = append(kept, t)
 		}
 	}
@@ -125,9 +138,6 @@ func gopodLightningTopics(message string, registry []scenarioPacketEntry) []gopo
 		i = j
 	}
 	sort.SliceStable(out, func(a, b int) bool { return !out[a].covered && out[b].covered })
-	if ls.TopTopics > 0 && len(out) > ls.TopTopics {
-		out = out[:ls.TopTopics]
-	}
 	return out
 }
 

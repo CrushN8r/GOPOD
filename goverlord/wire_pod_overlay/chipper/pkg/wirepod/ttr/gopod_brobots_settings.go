@@ -13,6 +13,13 @@ import (
 type gopodBrobotsSettingsFile struct {
 	// SystemSpeech: the code's own lines - the fallback said when a reply can't be cleaned, the
 	// prompt used when no other is set, the shelved-memory header, the line said when the model fails.
+	// VagueAsks: an ask too wide to answer - min_matches cards or more about as strong, none its own;
+	// the Brobot names up to max_named of them and asks which (the line, on the brain card).
+	VagueAsks struct {
+		MinMatches int    `json:"min_matches"`
+		MaxNamed   int    `json:"max_named"`
+		Line       string `json:"line"`
+	} `json:"vague_asks"`
 	SystemSpeech struct {
 		FallbackLine        string   `json:"fallback_line"`
 		DefaultPrompt       string   `json:"default_prompt"`

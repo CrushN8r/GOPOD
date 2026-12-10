@@ -21,6 +21,10 @@
     "order_margin": 3.0,
     "pulls_tuned_at_points": 189
   },
+  "vague_asks": {
+    "min_matches": 4,
+    "max_named": 4
+  },
   "scripted_snippets": {
   },
   "topic_asks": {
