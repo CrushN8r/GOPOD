@@ -159,9 +159,8 @@ func gopodPickPoint(name string, points []string, said map[int]bool, question st
 		if said[i+1] {
 			continue
 		}
-		core := gopodCorePoint(name, i+1)
-		if best < 0 && core {
-			best = i // the next in order - only a core point is pushed
+		if best < 0 {
+			best = i // the next in order
 		}
 		key := name + " " + strconv.Itoa(i+1)
 		words := gopodPickWords(p + " " + gopodBrobotsSettings.ValuePoints.Notes[key] + " " + gopodBrobotsSettings.ValuePoints.SayLines[key])
@@ -171,7 +170,7 @@ func gopodPickPoint(name string, points []string, said map[int]bool, question st
 				score += len(w)
 			}
 		}
-		if score > bestScore { // any point the question asks about - core or not
+		if score > bestScore {
 			best, bestScore = i, score
 		}
 	}
