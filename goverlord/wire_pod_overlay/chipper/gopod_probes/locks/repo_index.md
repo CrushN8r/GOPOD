@@ -1692,6 +1692,7 @@
 - House rules
 - How every answer is made, for any persona
 - A bubble's scaffold, in order (bubble_scaffold.order)
+- Our templates - copy one to start something new; the rules are here
 - Our routines
 - Our outline
 - The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro (company_intro.lines)

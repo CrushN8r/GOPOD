@@ -4,6 +4,8 @@
 
 ---
 
+The rules for every template live in the company's Ops manual (personas/company/math-aftermath-news-channel.md, "## Our templates"); this folder is the copy-from example.
+
 A topic cluster is one chapter of the GOPOD game: a folder with a `chapter.md` and one topic
 file per topic - readable markdown files, the same format everywhere. The game's topics drive the repo: each topic tells one thing GOPOD presents,
 names the repo file that tells it in full, and shows up on [BROBOT_ASKS.md](../../../../../../BROBOT_ASKS.md).
@@ -63,13 +65,11 @@ line at the start or end of the answer).
    ("- **ask 1:** Brobot 2, ...") - the cross-check that each point can be won.
 2. Run the build (the game sweep and `TestBrobotAsksPageMatches` check it), then write the asks
    page again: `GOPOD_WRITE_ASKS=1 deploy_overlay_build.sh`.
-3. `system-value-points lock` in the chat, then `system-check`.
+3. `system-check` in the chat.
 
 ## The master format
 
-Operator: "I see everything as a topic-cluster md file * establish a master topic-cluster format &
-boom!"; "make the topic-cluster shape the one master format * YES!! PLEASE!!"; "All should branch
-from single master sources". The topic-cluster md is GOPOD's one format for anything the game reads:
+The topic-cluster md is GOPOD's one format for anything the game reads:
 a `# <label>` heading, its settings as `- **key:** value` lines, a `---` line, then its content. One
 reader (`gopodTopicHeadKV`) for every kind.
 

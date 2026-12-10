@@ -73,6 +73,13 @@
 2. brain
 3. lines
 
+## Our templates - copy one to start something new; the rules are here
+1. Every folder GOPOD reads is a topic cluster: a chapter.md and one card per topic, one format everywhere - a `# label`, its `- **key:** value` head lines, a `---` line, then its numbered points.
+2. A new chapter: copy topic_clusters/_topic_cluster/ into company/4_go_for_it/NN_name/, rename the example card, fill each line - the required lines are in its schemas (topic, chapter, run, answer chain).
+3. A new song: copy runtime/songs/_new_song/ - its required files and fields are in song-schema.md; the opener's wake step (wake_both) comes before the song.
+4. Every card gives each point its ask (`ask N:`), so each point can be won; the score, the tour and "try asking" are read from the folders each session - no list to keep.
+5. The format check runs on every folder (system-check and the tests): a gap gets fixed, or written down as an exception, and we keep going.
+
 ## Our routines
 1. Weather run: a golden sequence for any of us, one alone or two with a hand-over (behaviours/weather_run.md, locked) - A is asked first, gives the report and hands it to B; B confirms it and follows up. {PLAYHEAD.call} assigns it; {CACHE.call} brings the weather. Company rule: Brobot 1 and Brobot 2 play it.
 

@@ -4,6 +4,8 @@
 
 ---
 
+The rules for every template live in the company's Ops manual (math-aftermath-news-channel.md, "## Our templates"); this folder is the copy-from example.
+
 ## Required files
 1. knobs.json
 2. story.md
