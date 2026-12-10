@@ -74,8 +74,24 @@
    "sum": "90f2cbad56c6"
   },
   "becoming_a_patient#1": {
-   "words": "Access and becoming a patient:\n- How to join: through Ontario Health Care Connect.\n- What to expect as a rostered patient.\n- Hours of operation and booking appointments.\n- Free parking and transit access, in the McDougall / Jackson Park area.\n- Urgent care clinic options for existing patients.",
-   "sum": "860a740ebd99"
+   "words": "You join through Ontario Health Care Connect.",
+   "sum": "e3077dd95d08"
+  },
+  "becoming_a_patient#2": {
+   "words": "What to expect as a rostered patient.",
+   "sum": "3dffed892d74"
+  },
+  "becoming_a_patient#3": {
+   "words": "Hours of operation, and booking appointments.",
+   "sum": "6be51f3fd3cf"
+  },
+  "becoming_a_patient#4": {
+   "words": "Free parking, and transit access - the McDougall and Jackson Park area.",
+   "sum": "0c61d6a51a5c"
+  },
+  "becoming_a_patient#5": {
+   "words": "Urgent care clinic options for existing patients.",
+   "sum": "43175b66aafe"
   },
   "bingo#1": {
    "words": "We host bingo - seniors' bingo nights, Chocolate Bingo for kids of all ages, and bingo merch. Which one?",
@@ -394,8 +410,20 @@
    "sum": "e8c50b1cf4f0"
   },
   "health_workshops#1": {
-   "words": "Programs and workshops:\n- Group workshops and community sessions.\n- Self-management and healthy living programs.\n- How referrals work for specialized team supports.\n- Partnerships with local providers and organizations.",
-   "sum": "cb86ca5379e7"
+   "words": "Group workshops, and community sessions.",
+   "sum": "52d91bd8057a"
+  },
+  "health_workshops#2": {
+   "words": "Self-management and healthy living programs.",
+   "sum": "81bfd5433169"
+  },
+  "health_workshops#3": {
+   "words": "How referrals work, for specialized team supports.",
+   "sum": "e17da4fd969c"
+  },
+  "health_workshops#4": {
+   "words": "Partnerships with local providers and organizations.",
+   "sum": "3c31709f188d"
   },
   "healthy_distraction#1": {
    "words": "Clarity through Confusion. Focus through Distraction. Bravery through Fear. Success through Failure.",
@@ -602,20 +630,88 @@
    "sum": "d718724445de"
   },
   "police_and_public_safety#1": {
-   "words": "Public safety and local context:\n- Their role in a border city: the Windsor-Detroit corridor.\n- Crime prevention tips for residents.\n- Partnerships with local agencies: health, schools and community groups.\n- Supporting the diverse communities of Windsor-Essex.",
-   "sum": "a8cfccf7a91a"
+   "words": "Windsor is a border city - the Windsor-Detroit corridor.",
+   "sum": "74cab889acc2"
+  },
+  "police_and_public_safety#2": {
+   "words": "Crime prevention tips for residents.",
+   "sum": "edfb62ae518c"
+  },
+  "police_and_public_safety#3": {
+   "words": "Partners with local agencies: health, schools and community groups.",
+   "sum": "1a885a815dce"
+  },
+  "police_and_public_safety#4": {
+   "words": "Supporting the diverse communities of Windsor-Essex.",
+   "sum": "ce62c7d26e79"
   },
   "police_careers#1": {
-   "words": "Careers and recruitment:\n- How to join the Windsor Police Service: the cadet path, and experienced officers.\n- The recruitment process and its timeline.\n- Specialty units and career advancement.\n- Why join: community-focused, with local advantages.\n- Volunteer and auxiliary roles.",
-   "sum": "3f1ee0bdcf1a"
+   "words": "Joining the Windsor Police Service: the cadet path, or as an experienced officer.",
+   "sum": "d1ca551e4213"
+  },
+  "police_careers#2": {
+   "words": "The recruitment process has its own timeline.",
+   "sum": "01ec3aaa5089"
+  },
+  "police_careers#3": {
+   "words": "Specialty units, and career advancement.",
+   "sum": "7e447802ffda"
+  },
+  "police_careers#4": {
+   "words": "Why join: community-focused, with local advantages.",
+   "sum": "3fbb266f5783"
+  },
+  "police_careers#5": {
+   "words": "Volunteer and auxiliary roles too.",
+   "sum": "e1291706c972"
   },
   "police_community_programs#1": {
-   "words": "Community programs:\n- VIP program (Values, Influences and Peers) for Grade 6.\n- Youth In Policing Initiative (YIPI) and high-school co-op placements.\n- Auxiliary Patrol and volunteer opportunities.\n- The Problem-Oriented Policing (POP) Unit and neighbourhood work.\n- Crisis Response Team and Nurse Police Team partnerships.\n- Community events, Police Week and outreach.",
-   "sum": "7d1cf21358f4"
+   "words": "The VIP program - Values, Influences and Peers - is for Grade 6.",
+   "sum": "73161f296432"
+  },
+  "police_community_programs#2": {
+   "words": "Youth In Policing - YIPI - and high-school co-op placements.",
+   "sum": "ad8455a553a3"
+  },
+  "police_community_programs#3": {
+   "words": "Auxiliary Patrol, and volunteer opportunities.",
+   "sum": "d36ffa90ba3d"
+  },
+  "police_community_programs#4": {
+   "words": "The Problem-Oriented Policing Unit - POP - works on neighbourhoods.",
+   "sum": "a07877b1f6a6"
+  },
+  "police_community_programs#5": {
+   "words": "The Crisis Response Team and the Nurse Police Team are partnerships.",
+   "sum": "c2ef3b4e1a00"
+  },
+  "police_community_programs#6": {
+   "words": "Community events, Police Week and outreach.",
+   "sum": "979c19420eec"
   },
   "police_services_and_access#1": {
-   "words": "Services and access:\n- Online crime reporting: what you can report and how.\n- Police record checks and clearances: the process and turnaround.\n- Non-emergency vs emergency: when to call what.\n- The Collision Reporting Centre and related services.\n- Victim and survivor support resources.\n- Updated public access hours at headquarters.",
-   "sum": "a7373d5700e8"
+   "words": "Windsor Police takes online crime reporting - what you can report, and how.",
+   "sum": "407e9864c8a5"
+  },
+  "police_services_and_access#2": {
+   "words": "Windsor Police does police record checks and clearances - the process and turnaround.",
+   "sum": "e8411b1c79a8"
+  },
+  "police_services_and_access#3": {
+   "words": "Non-emergency or emergency: 519-258-6111 for non-emergency, 9-1-1 for an emergency.",
+   "sum": "2dfeb1b1f514"
+  },
+  "police_services_and_access#4": {
+   "words": "There's a Collision Reporting Centre, and related services.",
+   "sum": "22877d412dda"
+  },
+  "police_services_and_access#5": {
+   "words": "Windsor Police has victim and survivor support resources.",
+   "sum": "0f488396c26d"
+  },
+  "police_services_and_access#6": {
+   "words": "Headquarters has updated public access hours.",
+   "sum": "60555aed54e4"
   },
   "printables_and_affiliates#1": {
    "words": "Printables: the Chocolate Bingo kit - print at home, plays in black and white - and the GOPOD word search and sudoku on crushn8r.ca.",
@@ -682,16 +778,60 @@
    "sum": "09dbb9076111"
   },
   "team_based_primary_care#1": {
-   "words": "Primary care services:\n- Family physicians and nurse practitioners: diagnosis, treatment, prevention and referrals.\n- Lifespan care for individuals and families.\n- What team-based primary care means at the Windsor Family Health Team.\n- Coordination with hospitals and specialists.",
-   "sum": "1caafa4d1b66"
+   "words": "Family physicians and nurse practitioners: diagnosis, treatment, prevention and referrals.",
+   "sum": "6ea7589c814c"
+  },
+  "team_based_primary_care#2": {
+   "words": "Lifespan care for individuals and families.",
+   "sum": "c18f83100d94"
+  },
+  "team_based_primary_care#3": {
+   "words": "Team-based primary care: the whole team works together.",
+   "sum": "382b73251594"
+  },
+  "team_based_primary_care#4": {
+   "words": "Coordination with hospitals and specialists.",
+   "sum": "7bd7ff1a92da"
   },
   "team_care_centre#1": {
-   "words": "The Team Care Centre and allied health:\n- Who it serves: ages 16 and up, by referral.\n- Mental health supports, mild to moderate: assessment, counselling, medication management.\n- Chronic conditions care: diabetes, heart disease, asthma and COPD, musculoskeletal and more.\n- Dietitian and nutrition services, including the Eat4Life program.\n- Foot care and other allied supports.\n- Substance use recovery programs, like One Team Recovery.",
-   "sum": "4170c2311e63"
+   "words": "The Team Care Centre serves ages 16 and up, by referral.",
+   "sum": "abee062b8216"
+  },
+  "team_care_centre#2": {
+   "words": "Mental health supports, mild to moderate: assessment, counselling, medication management.",
+   "sum": "672c8f60cf73"
+  },
+  "team_care_centre#3": {
+   "words": "Chronic conditions care: diabetes, heart disease, asthma and COPD, musculoskeletal and more.",
+   "sum": "53b0530c0e53"
+  },
+  "team_care_centre#4": {
+   "words": "Dietitian and nutrition services, including the Eat4Life program.",
+   "sum": "3b46b0c26255"
+  },
+  "team_care_centre#5": {
+   "words": "Foot care, and other allied supports.",
+   "sum": "9439ff15e05f"
+  },
+  "team_care_centre#6": {
+   "words": "Substance use recovery programs, like One Team Recovery.",
+   "sum": "26da2ea29e41"
   },
   "thank_you_for_your_service#1": {
-   "words": "Appreciation and support:\n- Everyday service: officers, civilian members and support staff.\n- Ways residents can support them or engage positively.\n- Youth pathways into policing and community connection.\n- Recognition of their ongoing community safety work.",
-   "sum": "a9740b89e10f"
+   "words": "Everyday service: officers, civilian members and support staff.",
+   "sum": "634ba0a4617b"
+  },
+  "thank_you_for_your_service#2": {
+   "words": "Residents can support them, and engage positively.",
+   "sum": "c75e35de8480"
+  },
+  "thank_you_for_your_service#3": {
+   "words": "Youth pathways into policing, and community connection.",
+   "sum": "38ffaae5f2a8"
+  },
+  "thank_you_for_your_service#4": {
+   "words": "Thank you for your service - recognition of their community safety work.",
+   "sum": "d577149e1a5c"
   },
   "the_game#1": {
    "words": "\"AI Wordplay! Explain the MAth!\" is a game: a question can reveal a value point, and the session keeps one score - topics, value points and eggs.",
@@ -810,8 +950,20 @@
    "sum": "b14636b5e6fd"
   },
   "wfht_for_providers#1": {
-   "words": "For providers, and the community:\n- How solo physicians and nurse practitioners affiliate with the Team Care Centre.\n- The Model of Health and Wellbeing.\n- Its role in the Windsor-Essex primary care system.\n- Quality improvement and an interprofessional approach.",
-   "sum": "ca45c4a5c0dd"
+   "words": "Solo physicians and nurse practitioners can affiliate with the Team Care Centre.",
+   "sum": "e6f6755503d3"
+  },
+  "wfht_for_providers#2": {
+   "words": "The Model of Health and Wellbeing.",
+   "sum": "6364ddde39b0"
+  },
+  "wfht_for_providers#3": {
+   "words": "Its role in the Windsor-Essex primary care system.",
+   "sum": "935821ea616a"
+  },
+  "wfht_for_providers#4": {
+   "words": "Quality improvement, and an interprofessional approach.",
+   "sum": "0e124f3f4bdf"
   },
   "what_else#1": {
    "words": "What else can we talk about: you're the GOPOD pros - you know what's left to cover in this interview. Suggest these, in your own words:",
@@ -850,12 +1002,48 @@
    "sum": "b1f430669541"
   },
   "windsor_family_health_team#1": {
-   "words": "Windsor Family Health Team: a guide to team-based primary care.\n- Official site: windsorfht.ca.\n- Location: Jackson Park Health Centre, 2475 McDougall St., Windsor, ON N8X 3N9. Family Practice Program: Suite 245. Team Care Centre: Suite 150.\n- Phone: (519) 250-5656.\n- Who they are: an interprofessional team - family physicians, nurse practitioners, allied health.\n- Two main programs: the Family Practice Program and the Team Care Centre.\n- Appointment only - not a walk-in.\n- Coordinated, lifespan care for individuals and families.",
-   "sum": "8fa8e1a8b794"
+   "words": "The Windsor Family Health Team is at Jackson Park Health Centre, 2475 McDougall St., Windsor - windsorfht.ca.",
+   "sum": "d714ec73b8d0"
+  },
+  "windsor_family_health_team#2": {
+   "words": "Family Practice Program: Suite 245. Team Care Centre: Suite 150.",
+   "sum": "74d70b1e0e55"
+  },
+  "windsor_family_health_team#3": {
+   "words": "Windsor Family Health Team phone: (519) 250-5656.",
+   "sum": "79d4da824733"
+  },
+  "windsor_family_health_team#4": {
+   "words": "An interprofessional team: family physicians, nurse practitioners and allied health.",
+   "sum": "27517e3732f1"
+  },
+  "windsor_family_health_team#5": {
+   "words": "Appointment only - not a walk-in.",
+   "sum": "b2018e9862c7"
+  },
+  "windsor_family_health_team#6": {
+   "words": "Coordinated, lifespan care for individuals and families.",
+   "sum": "e525ce09b772"
   },
   "windsor_police_service#1": {
-   "words": "Windsor Police Service: community guide.\n- Official site: windsorpolice.ca. Headquarters: 150 Goyeau Street, Windsor, ON.\n- Non-emergency: 519-258-6111. Emergency: 9-1-1.\n- Serves the City of Windsor and the Town of Amherstburg.\n- Who they are: their authorized strength, mission, vision and core values.\n- Thanks for their daily service to the community.",
-   "sum": "31e8dfae69b5"
+   "words": "The Windsor Police Service is at 150 Goyeau Street, Windsor - windsorpolice.ca.",
+   "sum": "636eb440cf0a"
+  },
+  "windsor_police_service#2": {
+   "words": "Windsor Police non-emergency: 519-258-6111. Emergency: 9-1-1.",
+   "sum": "21ada4142aa3"
+  },
+  "windsor_police_service#3": {
+   "words": "Windsor Police serves the City of Windsor and the Town of Amherstburg.",
+   "sum": "3fc43d88a0ca"
+  },
+  "windsor_police_service#4": {
+   "words": "Who they are: their authorized strength, mission, vision and core values.",
+   "sum": "c4e1748d2541"
+  },
+  "windsor_police_service#5": {
+   "words": "Thanks to the Windsor Police for their daily service to the community.",
+   "sum": "cbfab8793bce"
   },
   "youtube_goal#1": {
    "words": "Two real Anki Vector Brobots - in a feed drowning in AI-generated math \"slop,\" this is the thing that stops a scroll.",
