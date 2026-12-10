@@ -159,8 +159,8 @@ func gopodPickPoint(name string, points []string, said map[int]bool, question st
 		if said[i+1] {
 			continue
 		}
-		if best < 0 {
-			best = i // the next in order
+		if best < 0 && gopodCorePoint(name, i+1) {
+			best = i // nothing asked: the game's next core point
 		}
 		key := name + " " + strconv.Itoa(i+1)
 		words := gopodPickWords(p + " " + gopodBrobotsSettings.ValuePoints.Notes[key] + " " + gopodBrobotsSettings.ValuePoints.SayLines[key])
