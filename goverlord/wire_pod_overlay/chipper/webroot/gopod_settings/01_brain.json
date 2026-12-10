@@ -97,6 +97,7 @@
     "max_questions": 4,
     "max_minutes": 120,
     "max_answer_chars": 300,
+    "recall_words": 1,
     "max_performed_lines": 12,
     "max_performed_line_chars": 200
   },

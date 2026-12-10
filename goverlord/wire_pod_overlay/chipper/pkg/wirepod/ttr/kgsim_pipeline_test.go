@@ -243,16 +243,6 @@ func TestGOPODSessionMemoryAppendsArchivesAndBoundsPromptPacket(t *testing.T) {
 	if len(recent) != 18 {
 		t.Fatalf("recent exchanges = %d, want 18", len(recent))
 	}
-	packet := buildGOPODSessionMemoryPrompt(recent)
-	if !strings.Contains(packet, "SESSION MEMORY:") {
-		t.Fatalf("memory packet missing header: %q", packet)
-	}
-	if strings.Contains(packet, "User message number B") {
-		t.Fatal("memory packet included exchange older than bounded recent window")
-	}
-	if len([]byte(packet)) > maxGOPODSessionMemoryPromptBytes {
-		t.Fatalf("memory packet bytes = %d, want <= %d", len([]byte(packet)), maxGOPODSessionMemoryPromptBytes)
-	}
 
 	archiveMatches, err := filepath.Glob(filepath.Join(sessionDir, "archives", "session_*_part*.jsonl"))
 	if err != nil {

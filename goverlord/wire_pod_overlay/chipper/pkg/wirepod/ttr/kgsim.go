@@ -273,7 +273,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 
 	nChat = append(nChat, smsg)
 	if vars.APIConfig.Knowledge.SaveChat {
-		shared := gopodSharedBrobotChat(gopodAtDialZero(gopodBrobotName(esn)))
+		shared := gopodSharedBrobotChatFor(transcribedText, gopodAtDialZero(gopodBrobotName(esn)))
 		logger.Println("Using shared Brobots chat, length of " + fmt.Sprint(len(shared)) + " messages")
 		nChat = append(nChat, shared...)
 	}

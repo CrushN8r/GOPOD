@@ -76,8 +76,6 @@
 
 ## Session memory (session_memory)
 1. empty_text: a short GOPOD point
-2. line: * User asked {who} about {asked}; {who} answered {answered}.
-3. scenario: ` Prior matched scenario: {scenario}.`
 
 ## Shared chat (shared_chat)
 1. forgotten_note: [Not a question - older chat is forgotten. If asked about something not in this chat, say you don't remember it.]

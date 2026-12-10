@@ -702,6 +702,13 @@ func gopodBrainText(self, question string) string {
 	if gopodBrainIsWeather(question) {
 		recs = gopodBrainWithoutWeather(recs)
 	}
+	var called []gopodBrainRecord // shelved memory: the latest, and the rest only when this ask calls them up
+	for i, r := range recs {
+		if i == len(recs)-1 || gopodRecalled(question, r.Question+" "+gopodBrainAnswerPart(r)) {
+			called = append(called, r)
+		}
+	}
+	recs = called
 	if len(recs) > 0 {
 		lines = append(lines, bc.ShortHeader)
 		for _, r := range recs {

@@ -242,3 +242,20 @@ func TestBingoPlayedFlag(t *testing.T) {
 		t.Fatal("the song's line did not set the flag")
 	}
 }
+
+// TestShelvedMemory: an older part of the chat comes off the shelf only when the ask shares a word
+// with it (shared_chat.recall_words); no ask recalls everything.
+func TestShelvedMemory(t *testing.T) {
+	if gopodBrobotsSettings.SharedChat.RecallWords <= 0 {
+		t.Skip("shared_chat.recall_words is off")
+	}
+	if !gopodRecalled("how was your bingo experience?", "We played the Bingo test and Brobot 1 won.") {
+		t.Error("a bingo ask didn't recall the bingo run")
+	}
+	if gopodRecalled("what's the weather like?", "We played the Bingo test and Brobot 1 won.") {
+		t.Error("a weather ask recalled the bingo run")
+	}
+	if !gopodRecalled("", "anything") {
+		t.Error("no ask should recall everything")
+	}
+}

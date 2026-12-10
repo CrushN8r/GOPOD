@@ -16,7 +16,6 @@ import (
 
 const maxGOPODRecentSessionExchanges = 18
 const gopodSessionArchiveCadence = 9
-const maxGOPODSessionMemoryPromptBytes = 1800
 
 type gopodSessionExchange struct {
 	ExchangeID   int       `json:"exchange_id"`
@@ -173,43 +172,6 @@ func archiveGOPODSessionChunk(exchanges []gopodSessionExchange, part int, timest
 	return writeGOPODSessionExchanges(filepath.Join(gopodArchiveDir(), name), exchanges)
 }
 
-func loadGOPODSessionMemoryPrompt() string {
-	recent, err := loadRecentGOPODSessionExchanges()
-	if err != nil {
-		return ""
-	}
-	return buildGOPODSessionMemoryPrompt(recent)
-}
-
-func buildGOPODSessionMemoryPrompt(exchanges []gopodSessionExchange) string {
-	if len(exchanges) == 0 {
-		return ""
-	}
-	if len(exchanges) > 6 {
-		exchanges = exchanges[len(exchanges)-6:]
-	}
-	var builder strings.Builder
-	builder.WriteString(strings.Join(gopodBrobotsSettings.SystemSpeech.SessionMemoryHeader, "\n") + "\n")
-	for _, exchange := range exchanges {
-		who := gopodBrobotName(exchange.ESN)
-		sm := gopodBrobotsSettings.SessionMemory
-		line := strings.NewReplacer("{who}", who, "{asked}", compactGOPODMemoryText(exchange.UserMessage), "{answered}", compactGOPODMemoryText(exchange.SpokenOutput)).Replace(sm.Line)
-		if strings.TrimSpace(exchange.Scenario) != "" {
-			line += strings.ReplaceAll(sm.Scenario, "{scenario}", compactGOPODMemoryText(exchange.Scenario))
-		}
-		builder.WriteString(line)
-		builder.WriteByte('\n')
-		if builder.Len() >= maxGOPODSessionMemoryPromptBytes {
-			break
-		}
-	}
-	packet := builder.String()
-	if len([]byte(packet)) <= maxGOPODSessionMemoryPromptBytes {
-		return packet
-	}
-	return string([]byte(packet)[:maxGOPODSessionMemoryPromptBytes])
-}
-
 func compactGOPODMemoryText(text string) string {
 	text = gopodMemoryMarkerPattern.ReplaceAllString(text, " ")
 	text = gopodMemoryActionCuePattern.ReplaceAllStringFunc(text, func(cue string) string {
@@ -336,7 +298,29 @@ var gopodForgottenNote = gopodBrobotsSettings.SharedChat.ForgottenNote
 // gopodSharedBrobotChat returns the recent exchanges of both robots as one chat: the tagged
 // question, then the answer as the model wrote it (split markers removed).
 func gopodSharedBrobotChat(asSaid ...bool) []openai.ChatCompletionMessage {
-	saidBy := len(asSaid) > 0 && asSaid[0]
+	return gopodSharedBrobotChatFor("", len(asSaid) > 0 && asSaid[0])
+}
+
+// gopodRecalled: shelved memory - an older part of the chat comes off the shelf for this ask only
+// when they share shared_chat.recall_words words or more (0, or no ask: everything is recalled).
+func gopodRecalled(ask, text string) bool {
+	need := gopodBrobotsSettings.SharedChat.RecallWords
+	if need <= 0 || strings.TrimSpace(ask) == "" {
+		return true
+	}
+	words := gopodPickWords(text)
+	n := 0
+	for w := range gopodPickWords(ask) {
+		if words[w] {
+			n++
+		}
+	}
+	return n >= need
+}
+
+// gopodSharedBrobotChatFor: the shared chat for one ask - its latest exchange and the lines after
+// it always (the turn going on, a follow-up), the rest shelved unless the ask calls it up.
+func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMessage {
 	cutoff := time.Now().Add(-gopodSharedBrobotChatMaxAge)
 	if gopodSharedBrobotChatStart.After(cutoff) {
 		cutoff = gopodSharedBrobotChatStart
@@ -414,7 +398,9 @@ func gopodSharedBrobotChat(asSaid ...bool) []openai.ChatCompletionMessage {
 	place := func(before func(time.Time) bool) {
 		for x, exp := range exps {
 			if !placed[x] && before(last[x]) {
-				chat = append(chat, openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: exp.SnapshotNote})
+				if gopodRecalled(ask, exp.RunMarker+" "+exp.SnapshotNote) {
+					chat = append(chat, openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: exp.SnapshotNote})
+				}
 				placed[x] = true
 			}
 		}
@@ -425,19 +411,24 @@ func gopodSharedBrobotChat(asSaid ...bool) []openai.ChatCompletionMessage {
 		place(func(t time.Time) bool { return t.Before(recent[0].Timestamp) })
 	}
 	var block []gopodChatFeedEvent
-	flush := func() {
+	flush := func(keep bool) {
 		if len(block) > 0 {
-			chat = append(chat, openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: gopodSharedFeedNote(block)})
+			if note := gopodSharedFeedNote(block); keep || gopodRecalled(ask, note) {
+				chat = append(chat, openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: note})
+			}
 			block = nil
 		}
 	}
 	fi := 0
-	for _, ex := range recent {
+	for i, ex := range recent {
 		for fi < len(feed) && time.UnixMilli(feed[fi].TimeMS).Before(ex.Timestamp) {
 			block = append(block, feed[fi])
 			fi++
 		}
-		flush()
+		flush(false)
+		if i < len(recent)-1 && !gopodRecalled(ask, ex.UserMessage+" "+ex.RawResponse) {
+			continue // shelved: not about this ask
+		}
 		place(func(t time.Time) bool { return t.Before(ex.Timestamp) })
 		answer := strings.TrimSpace(gopodInternalToAnimationMarker(gopodSpellNames(gopodFixSelfName(ex.ESN, gopodCorrectNames(gopodMemoryMarkerPattern.ReplaceAllString(gopodPlaceholderWordPattern.ReplaceAllString(gopodDropScriptedLines(gopodDropNameLabelLines(ex.RawResponse)), ""), " "))))))
 		if answer == "" {
@@ -459,7 +450,7 @@ func gopodSharedBrobotChat(asSaid ...bool) []openai.ChatCompletionMessage {
 		)
 	}
 	block = append(block, feed[fi:]...)
-	flush()
+	flush(true)
 	place(func(time.Time) bool { return true })
 	return chat
 }

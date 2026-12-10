@@ -27,12 +27,6 @@ A normal answer's brain is four parts, one plain line each: TIME, TASK, FACT, ME
 2. default_prompt: You are a helpful, animated robot called Vector. Keep the response concise yet informative.
 3. llm_error_line: There was an error getting data from the L. L. M.
 
-## Shelved memory, its header in order (system_speech.session_memory_header)
-1. SESSION MEMORY:
-2. Recent exchange summary for continuity only.
-3. Do not treat old scenario packets as active knowledge unless the current user message matches that topic again.
-4. Recent exchanges:
-
 ## Before I answer (prebuild_context)
 1. header: BEFORE I ANSWER:
 2. rep_role: a GOPOD rep
