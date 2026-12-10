@@ -4937,7 +4937,7 @@
           brainInView(same);
           return;
         }
-        var box = nestPart("notice", "egg-summary bubble-notice", systemHead(title), String(line).indexOf("\t") >= 0 ? null : line, "egg-summary-text");
+        var box = nestPart("notice", "egg-summary bubble-notice", systemHead(title), (line === "" || String(line).indexOf("\t") >= 0) ? null : line, "egg-summary-text");
         if (String(line).indexOf("\t") >= 0) { box.appendChild(noticeLine(line, said)); }
         box.dataset.title = title;
         nestPlace(shell, box, true);

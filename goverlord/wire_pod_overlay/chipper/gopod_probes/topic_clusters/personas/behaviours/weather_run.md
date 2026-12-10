@@ -16,9 +16,9 @@
 8. Brobot B: [model] his follow-up on A's take.
 9. Brobot B: Want to see every weather face Vector has? Check out the GOPOD Weather Kit.
 10. Brobot B: Hey, that reminds me... we've still got [topics] to get to! To GOPOD Yourself, try asking: "[ask]"
-11. Brain bubbles: A's - PLAYHEAD: "Cache PYC will help you with that.", then Cache PYC: "Weather info received from Git repo."; B's - Cache PYC's line only.
+11. Brain bubbles, each in the speaker's own: A's - PLAYHEAD: "Git Repo will help you with that.", Git Repo (PLAYHEAD's tech intern, the fetch): "Live Weather Lookup...", Cache PYC (the display intern): "Weather info received from Git Repo. Ready when you are Bro!", then A: "Thanks for your help, Cache PYC."; B's - Cache PYC's line, then B's thanks.
 
-## Step 11: PLAYHEAD hands it to Cache PYC (managers)
+## Step 11: PLAYHEAD hands it to his intern Git Repo (managers)
 1. handoff_text: {intern} will help you with that.
 
 ## Step 11: Thanks to the intern (bubble_notices.value_points)
@@ -28,6 +28,8 @@
 1. report: Brobot Weather Report for {place}, {date}. Temperature is {temp} and {sky} as of {time}.
 2. confirm: Confirmed. Temperature is {temp} at {time}.
 3. intern_ready: Weather info received from {from}. Ready when you are Bro!
+4. lookup_notice: Live Weather Lookup...
+5. lookup_notice_about: Git Repo's line - the fetch, his job (A's brain bubble only).
 
 ## Steps 3 and 8: what the model is asked for, around the weather (chain_prompts)
 1. weather_now: The weather now: {sky}, {when}.

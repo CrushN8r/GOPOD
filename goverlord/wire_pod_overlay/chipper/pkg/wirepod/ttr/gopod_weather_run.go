@@ -206,12 +206,27 @@ func gopodBubbleBrainAt() int {
 // already there). Said in his bubble right after its opening line, before his report. A variable, so
 // a test can listen.
 var gopodWeatherRunBrain = func(to string, handoff bool) {
+	esn := gopodWeatherRunESN(to)
+	brobot, title := gopodBrobotName(esn), gopodNoticeTitle(esn)
+	if title != "" {
+		gopodBubbleNotice(brobot, title, "") // his brain bubble opens - the company's lines land in it
+	}
 	for _, t := range gopodBrobotsSettings.Managers.Takes {
 		if t.Kind == "weather" && t.Host != "" {
-			if handoff {
-				gopodHandoff(t.Via, t.Host, to)
+			if handoff && t.From != "" {
+				gopodHandoff(t.Via, t.From, to) // the Gomad hands it to his intern
+				if l := strings.TrimSpace(gopodBrobotsSettings.WeatherLines["lookup_notice"]); l != "" {
+					gopodReporterSayTo(t.From, to, l, true, true) // the intern's job: the fetch
+				}
 			}
-			gopodWeatherInternReady(t.Host, to)
+			gopodWeatherInternReady(t.Host, to) // the display intern has it ready to say
+			vp := gopodBrobotsSettings.BubbleNotices.ValuePoints
+			if l := gopodNoticeFill(vp.GotItAgain, map[string]string{"helper": gopodNoticeHelper(t.Host)}); l != "" && title != "" && gopodBubbleStep("thanks") {
+				GopodChatFeedAddTo(gopodBrobotsSettings.TopicPictures.Role, brobot,
+					gopodNoticeSayMark+strings.ReplaceAll(title, "|", " ")+"|"+strings.ReplaceAll(l, "|", " "))
+				gopodRobotSpeak(esn, brobot, l, false)
+				gopodNoticeSaid(esn)
+			}
 			return
 		}
 	}
