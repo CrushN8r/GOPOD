@@ -3,6 +3,7 @@
 - **ask:** What do the reporters say before the show and after it?
 - **chain:** Goverlord - the system's own lines: the reporters' bookends, the warm-up, the sign-off, the session
 - **see also:** ../personas/butler.md (his lines and the run lines), system-texts, chat-page-words
+- **summary:** The reporters' bookends: CHALK and PLAYHEAD's opening banter before the show, the warm-up, and the sign-off after.
 ---
 
 ## The opening, in order (reporter_voices.opening) (reporter_voices.opening)

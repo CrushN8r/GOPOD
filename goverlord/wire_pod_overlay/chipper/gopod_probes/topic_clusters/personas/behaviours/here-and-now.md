@@ -3,6 +3,7 @@
 - **ask:** Where are the Brobots, and who are they chatting with?
 - **chain:** Gominions (Doc and Pip) - the here-and-now line the code writes for them
 - **see also:** brobot-brain (before I answer), math-aftermath-news-channel.md, dizzy-brobots (the batteries)
+- **summary:** The here-and-now line the code writes for the Brobots: the time, who and where he is (Windsor Ontario Canada), who he's chatting with, and the recent chat.
 ---
 
 ## Here and now (here_now) (here_now)

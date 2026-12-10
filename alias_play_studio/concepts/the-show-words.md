@@ -1,6 +1,7 @@
 # The show words
 - **words:** session, run, start, stop run, thanks, live, dry, egg, sleep call, wake call, cube call
 - **ask:** What do session, run, live and dry mean?
+- **summary:** The show words: a session is wpr 2 to the next wpr 2, a run is one song start to check-out, stop run, thanks, live or dry, and the sleep, wake and cube calls.
 ---
 
 | Say | It means |

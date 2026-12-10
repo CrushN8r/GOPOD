@@ -3,6 +3,7 @@
 - **ask:** What else shapes a Brobot's answer?
 - **chain:** Gominions (Doc and Pip) - the notes, frames and lines around their answers
 - **see also:** brobot-brain, reply-rules, nicknames, spice, host-pairs
+- **summary:** What else shapes a Brobot's answer: the reminder and rule marks, the solo note, the brothers' lines, openers, greetings and comebacks.
 ---
 
 ## answer_shapes marks (answer_shapes.marks)

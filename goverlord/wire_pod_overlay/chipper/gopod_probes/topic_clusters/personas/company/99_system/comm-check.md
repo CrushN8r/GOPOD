@@ -3,6 +3,7 @@
 - **ask:** What does the comm check ask?
 - **chain:** Goverlord - the questions system-comm-check asks every key (the asked ones are its song, goverlord/runtime/songs/05_comm_check; the old ones are kept here, not asked)
 - **see also:** preshow, group-chat-intro
+- **summary:** The comm check's questions: tell me about yourself, who else is here, tell me about your interns - asked of every key.
 ---
 
 ## Tell me about yourself. (comm_check.rounds_later.0)

@@ -2,6 +2,7 @@
 - **words:** goinit, gorepo, gohost, show on the laptop, wpr, wpr 2, wps, wpq, wpu, start a session, restart wire-pod, stop wire-pod, start wire-pod, update wire-pod
 - **ask:** What are the start and Wire-Pod aliases?
 - **about:** the terminal's start and Wire-Pod aliases (~/.bash_aliases and ~/.gopod_alias_lib/brobots.sh); in the chat, system-restart does what wpr 2 does
+- **summary:** The start and Wire-Pod aliases: goinit starts a session, wpr 2 restarts Wire-Pod, wpq stops it, wps starts it, gohost moves the show to the laptop and back.
 ---
 
 ## Tour

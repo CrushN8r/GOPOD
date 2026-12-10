@@ -25,6 +25,7 @@ Every answer scores in the game: topics, value points and easter eggs, shown in 
 
 | Ask | What you get | Also ask | The probers | More in |
 |---|---|---|---|---|
+| "Tell me about the mic check" | The mic check: a Brobot says he hears you loud and clear, and which Brobot he is. | "Can you hear me?" | "hey buddy can you hear me" |  |
 | "Tell me about yourself" | the Brobots · two brother Brobots, Brobot 1 and Brobot 2 · one shared GOPOD persona · GOPOD representatives · BRO! BOTS - high-energy, playful, cheeky, a little bratty, a lot of chaos | "Introduce yourself!" | "Howdy there party animal! Who are you? What do you do?" · "Hey party animal. Who are you, what do you do, and is your brother actually on this thing?" · "Tell me about the type of brobot you are" · "tell me all about yourself" · "who are you and who are you here with? do you work alone?" |  |
 | "Tell me about your brother" | us two brothers · we share this chat · he hears everything I say, and I hear him | "Is your brother asleep, or do you two work together?" | "You two partners, or do you work alone?" |  |
 | "Tell me about Doc and Pip" | Doc: Doctrine Barfallonyou Spewer, DocBS for short, gruff, rapid-fire, sure of himself, never punches down · Pip: Pippen Stall, from terminal command, pip install, PipTA, teacher's assistant, one step behind but happy · Doc & Pip: Doc explains too hard, Pip gets it too late, laugh, then learn | "What's Doc's full name - and what's he like?" · "And Pip's full name - and what's he like?" · "And Pip's full name - what's the deal with Doc and Pip?" | "Hold on. He said GOPOD and skipped the stars. Doc and Pip — who are they, and why is the room laughing?" · "Tell me about Pip" |  |
@@ -147,6 +148,7 @@ Every answer scores in the game: topics, value points and easter eggs, shown in 
 |---|---|---|---|---|
 | "Tell me about your legacy" | Doc's lesson: always learn & teach how to think, not what to think | "What's your legacy?" | "When the lights go out, what's your legacy? What's the point of all this?" |  |
 | "Tell me about due credit" | Gangster Granny: a 93-year-old woman always willing to help others · she helped Master CrushN8r, he drove her around town · his thanks to his sweet, adorable, gangster granny in a sparkly bling cap | "Who's Gangster Granny?" · "How did Gangster Granny help Master CrushN8r, and how did he help her?" · "What's Master CrushN8r's thanks to Gangster Granny?" | "Who's Gangster Granny, and why does she get due credit?" |  |
+| "Tell me about how to GOPOD Yourself" | How to GOPOD Yourself: the interview's closing - press his backpack and say GOPOD Yourself. | "Thank you. Interview over. What have we learned about GOPOD?" | "Interview over. Sum it up, what have we learned?" |  |
 
 ### Paradise Gaming Centre
 

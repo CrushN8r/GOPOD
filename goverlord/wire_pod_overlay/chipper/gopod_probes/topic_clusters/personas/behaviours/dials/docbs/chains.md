@@ -2,6 +2,7 @@
 - **words:** docbs chains, docbs recipes, chains of thought
 - **ask:** What are Doc's DocBS chains?
 - **see also:** DOCBS.md (the cookbook), DOCBS_LIBRARY.md (the 50 chains of thought), barfallonyou-spewer (Doc)
+- **summary:** Doc's DocBS chains: recipes of beats - openers, lead-ins, equations, plugs, hidden lines, corrections and colour - for roasts, riddles and reveals.
 ---
 
 ## equation roast (docbs.chains.0)

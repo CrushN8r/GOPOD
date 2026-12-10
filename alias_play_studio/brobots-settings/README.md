@@ -2,6 +2,7 @@
 - **words:** gofps, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper
 - **ask:** What are the Brobots settings aliases?
 - **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2); a Brobot on WireOS says so and is skipped
+- **summary:** The Brobots settings aliases: gofps sets the face's frame rate (30 or 60, after a reboot), gopower sets the performance profile (normal, balanced, high).
 ---
 
 ## Tour

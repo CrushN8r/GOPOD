@@ -2,6 +2,7 @@
 - **words:** pha0b, score, score-save, tempo-set, phcal, gobingo, play a song, song score, tune a move, calibrate, tempo, chocolate bingo
 - **ask:** What are the song aliases?
 - **about:** the terminal's song aliases (~/.gopod_alias_lib/brobots.sh); in the chat, system-play, system-score, system-set <song> tempo and system-calibrate do the same jobs
+- **summary:** The song aliases: score and score-save show a song, pha0b plays it live or dry, phcal tunes one move, tempo-set sets its pace, gobingo plays Chocolate Bingo.
 ---
 
 ## Tour

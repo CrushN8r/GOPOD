@@ -1,8 +1,9 @@
 # Manager takes
 - **words:** takes, hand-over, weather, time and place, usb, qr
 - **ask:** Which manager takes which job?
-- **chain:** Gomads and interns - a take hands a question to a manager or his intern (PLAYHEAD to Cache PYC for the weather)
+- **chain:** Gomads and interns - a take hands a question to a manager or his intern (the weather: PLAYHEAD to his intern Git Repo, who fetches it, to Cache PYC)
 - **see also:** ../personas/playhead.md, ../personas/cache-pyc.md, ../personas/chalk.md, ../personas/git-repo.md, weather_run
+- **summary:** Which manager takes which job: the weather goes PLAYHEAD to Git Repo, who fetches it, to Cache PYC; plus time and place, the USB ports and the QR codes.
 ---
 
 ## Take 1: weather (CACHE PYC) (managers.takes.0)

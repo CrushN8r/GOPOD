@@ -3,6 +3,7 @@
 - **ask:** How do the Brobots swear?
 - **chain:** Gominions (Doc and Pip) - the spice they may use, their way
 - **see also:** nicknames, brobot-brain, reply-rules
+- **summary:** How the Brobots swear: robot swears like bleeping glitch and segfaulting, starred-out human swears, and nerdy exclamations, never repeating one.
 ---
 
 ## The spice (spice) (spice)

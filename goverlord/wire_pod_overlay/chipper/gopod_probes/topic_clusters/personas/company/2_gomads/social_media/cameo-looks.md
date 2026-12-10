@@ -4,6 +4,7 @@
 - people call me: cameo or chammy or chameleon or chamfer
 - partners: CHALKRA
 - job: CRUSHN8R CREW Content Gomad
+- summary: CAMEO LOOKS: the Content Gomad - clips, captions and posts, GOPOD's social media.
 ---
 
 ## Self

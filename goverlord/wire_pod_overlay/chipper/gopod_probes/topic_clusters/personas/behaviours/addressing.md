@@ -3,6 +3,7 @@
 - **ask:** How do the Brobots know who was called?
 - **chain:** Gominions - the words that call Doc or Pip, and the follow-up note
 - **see also:** nicknames, host-pairs
+- **summary:** How the Brobots know who was called: the names and mishears that call each Brobot, the hand-over line, and the follow-up note.
 ---
 
 ## Addressing (addressing)

@@ -3,6 +3,7 @@
 - **ask:** What does the chat page itself say?
 - **chain:** Goverlord - the page's own words (buttons, titles, the thanks)
 - **see also:** system-texts, preshow
+- **summary:** The chat page's own words: the typing box, the buttons, the titles and the thanks.
 ---
 
 ## The page's words (page_text) (page_text)

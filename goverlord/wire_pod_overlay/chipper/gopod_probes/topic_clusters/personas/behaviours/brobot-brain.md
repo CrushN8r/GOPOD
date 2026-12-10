@@ -3,6 +3,7 @@
 - **ask:** What do the Brobots know about this chat?
 - **chain:** Gominions (Doc and Pip) - what the code tells them before they answer
 - **see also:** math-aftermath-news-channel.md (the descriptions), group-chat-intro (the intro), reply-rules (how the answer is cut), big-picture
+- **summary:** The Brobots' brain: the code gives the time, who answers, the facts and the memory; the model only picks the wording and his flavour.
 ---
 ## Boundaries - the frozen root, read first
 

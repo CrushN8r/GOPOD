@@ -1,6 +1,7 @@
 # The three words
 - **words:** golden note, sequence, golden sequence, piano, mixer, sequencer
 - **ask:** What are a golden note, a sequence and a golden sequence?
+- **summary:** The three words: a golden note is the smallest proven move, a sequence is a few notes for one moment, a golden sequence is locked and plays the same every time.
 ---
 
 | Word | What it is | In a song folder |

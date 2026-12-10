@@ -2,6 +2,7 @@
 - **words:** system-help, help, commands, system commands
 - **ask:** What system- commands are there?
 - **see also:** system-texts (what each command answers)
+- **summary:** The system- commands: set, add, remove, lingo and the rest, each in one line.
 ---
 
 ## The help list, in order (system_help.lines)

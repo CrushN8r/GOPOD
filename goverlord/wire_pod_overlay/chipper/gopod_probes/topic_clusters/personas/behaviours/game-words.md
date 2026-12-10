@@ -3,6 +3,7 @@
 - **ask:** What does the game say?
 - **chain:** Other (outside the chain) - the game of value points the live chat plays
 - **see also:** easter_eggs, golden_answers, topic-pictures, bubble-notices, brobot-brain
+- **summary:** The game's own words: the Grand Prize and Master Grand Prize lines, the rules, and the score line of topics, value points and Easter eggs.
 ---
 
 ## The game (game)

@@ -2,6 +2,7 @@
 - **words:** scripture 11, local network visitors and the phone app
 - **ask:** What's in Scripture 11, Local network visitors and the phone app?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 11, Local network visitors and the phone app: phones on your network join the chat as visitors, and the phone app is the same chat.
 ---
 
 ## Tour

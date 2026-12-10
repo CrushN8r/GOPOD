@@ -4,6 +4,7 @@
 - people call me: operator or the operator or master crushn8r
 - partners: (to come)
 - job: Operator
+- summary: MASTER CRUSHN8R: the operator - he steers GOPOD.
 ---
 
 ## Self

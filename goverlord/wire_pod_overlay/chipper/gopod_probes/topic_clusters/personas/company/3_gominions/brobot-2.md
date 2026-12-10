@@ -3,6 +3,7 @@
 - people call me: brobot 2 or brobot two
 - partners: BRUH-1
 - job: party-bro GOPOD rep
+- summary: Brobot 2 (BRUH-2): a party-bro GOPOD rep - the Brobots came from Wire-Pod, for GOPOD.
 ---
 
 ## Self

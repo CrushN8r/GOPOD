@@ -2,6 +2,7 @@
 - **kind:** place
 - **words:** news station, crewd news, crew'd news, crushn8r crewd, the station
 - **ask:** Tell me about the CRUSHN8R CREW'd news station
+- **summary:** The CRUSHN8R CREW'd news station: GOPOD's indoor newsroom where the News Crew opens every show - CHALK, PLAYHEAD and their interns work here.
 
 ---
 

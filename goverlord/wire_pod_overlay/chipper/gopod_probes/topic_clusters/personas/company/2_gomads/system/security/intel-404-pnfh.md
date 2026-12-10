@@ -4,6 +4,7 @@
 - people call me: buzzer or pnfh or intel 404
 - partners: SWITCH
 - job: Security guard
+- summary: Intel 404 PNFH (Page Not Found Here): the security guard who watches Brobot 1's battery and warns him before it runs low.
 ---
 
 ## Self

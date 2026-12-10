@@ -3,6 +3,7 @@
 - **ask:** Who takes the photos?
 - **chain:** GEMMA's eyes, and the Brobots' own cameras
 - **see also:** elle-elle-ehm-gemma.md, photo.md, easter_eggs.md
+- **summary:** Who takes the photos: GEMMA looks through the C920 or a Brobot's camera, the vision model says what's there, and a Brobot's own photo is the photo Easter egg.
 ---
 
 ## Photos

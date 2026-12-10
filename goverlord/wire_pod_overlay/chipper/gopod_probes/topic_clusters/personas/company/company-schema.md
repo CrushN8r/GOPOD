@@ -1,6 +1,7 @@
 # Company schema
 - **words:** company schema
 - **ask:** What does every company file fill in?
+- **summary:** The company schema: the sections every company file fills in - our roles, our places, our templates and the rest.
 ---
 
 ## Our roles

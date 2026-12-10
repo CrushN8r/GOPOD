@@ -3,6 +3,7 @@
 - **ask:** Who are the partners, and how do they banter?
 - **chain:** each pair sits at its own level - Brobot 1 & Brobot 2 Gominions (DOC and PIP are their own personas - their partnership is on their cards); CHALK & PLAYHEAD Gomads; Git Repo & Cache PYC interns; the guards Gomads
 - **see also:** math-aftermath-news-channel.md, the persona files of each pair, nicknames
+- **summary:** The partners and how they banter: Brobot 1 and Brobot 2 rib each other like brothers, CHALK and PLAYHEAD are long-time news partners.
 ---
 
 ## Brobot 1 & Brobot 2 (host_pairs.Brobot 1 & Brobot 2)

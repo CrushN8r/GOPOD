@@ -3,6 +3,7 @@
 - **ask:** What cube commands do the Brobots know?
 - **chain:** Gominions - Vector's own cube moves, by the words that ask for them
 - **see also:** addressing
+- **summary:** The cube moves the Brobots know: pick up, fetch and roll the cube, each by the words that ask for it.
 ---
 
 ## intent_play_pickupcube (native_cube.intents.0)

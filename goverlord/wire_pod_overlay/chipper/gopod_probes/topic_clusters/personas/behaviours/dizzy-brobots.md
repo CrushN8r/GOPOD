@@ -3,6 +3,7 @@
 - **ask:** What do the Brobots say when their battery runs low?
 - **looked up by:** Brobot 1, Brobot 2, DOC, PIP, INTEL 404 PNFH, INTEL 404 PNFT
 - **see also:** nicknames (the comeback's {title} {nickname}), weather_run (the same hand-over), math-aftermath-news-channel.md (the guards)
+- **summary:** The Brobots' dizzy lines: said before a freeze, reboot or battery drain, a call for help getting home when off the charger, and a line when he's back.
 ---
 
 ## Before a freeze, reboot or battery drain: his dizzy line (battery_watch.lines)

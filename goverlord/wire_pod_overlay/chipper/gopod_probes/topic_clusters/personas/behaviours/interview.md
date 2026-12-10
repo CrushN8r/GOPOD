@@ -3,6 +3,7 @@
 - **ask:** How does the interview start?
 - **chain:** Goverlord - the scripted interview's own words
 - **see also:** game-runs, system/preshow
+- **summary:** How the scripted interview starts: the interview-ready line, then PLAYHEAD and CHALK's opening lines.
 ---
 
 ## Interview script (interview_script)

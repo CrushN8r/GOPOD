@@ -3,6 +3,7 @@
 - **ask:** What runs can the game start?
 - **chain:** Goverlord - the runs Goverlord starts and stops (songs, the draft, the interview)
 - **see also:** game-words, system/system-menu
+- **summary:** The runs the game can start and stop: the songs, the draft and the interview - each its own card with its start words.
 ---
 
 ## Run 1: Interview (game.runs.0)

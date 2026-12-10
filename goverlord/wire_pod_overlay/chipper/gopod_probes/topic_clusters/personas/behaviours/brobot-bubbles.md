@@ -16,4 +16,5 @@
 - **B3 - the intern, in B's bubble (12:46:12-12:46:21):** Cache PYC's ready line again - no PLAYHEAD this time, the intern is already there. The bubble grows (scroll: taller than the window - its top at the top).
 - **B4 - B's answer (12:46:21-12:47:30):** his reply shows once Cache PYC is heard and he speaks it: "Confirmed. Temperature is ..." (the code's line) - his take on his brother's report (the model) - the Weather Kit link - "Hey, that reminds me..." and "Try asking: ...". Scroll: down to the response text, following the highlight to the end. Then the chat hold again.
 - **The waits, this run:** ask heard to A's first answer word 21 s (his thinking, "Got it!", the hand-off and the intern's line in between); A's hand-over to B's first answer word 15 s.
+- **summary:** How both Brobots' bubbles play out for one ask: A answers, B follows up; the Gominion bubble is the core shell every other bubble grew from.
 ---

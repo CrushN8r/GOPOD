@@ -1,5 +1,6 @@
 # Math Aftermath News
 - people call us: company or math aftermath news or the company or company name or house rules or staff or employees or employee roles or workers or crew or roster or the cast or cast list or who works for who or who works for you or who works under you or who works at the company or who works here or who all works or who's here
+- summary: Math Aftermath News, the company: Goverlord owns it, KEYS is the butler, the Gomads manage, interns train, the Gominions perform, the guards keep the Brobots powered.
 ---
 
 ## Our roles

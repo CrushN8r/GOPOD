@@ -4,6 +4,7 @@
 - people call me: pip or pippen stall or pipta
 - partners: DOC
 - job: GOPOD sidekick
+- summary: PIPPEN STALL (PIP): GOPOD's sidekick and the room's pied piper - clueless and happy on top, reeling the room in with clumsy 'oops' calls to action.
 ---
 
 ## Self

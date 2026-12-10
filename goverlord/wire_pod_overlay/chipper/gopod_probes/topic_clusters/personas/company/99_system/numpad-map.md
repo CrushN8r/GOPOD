@@ -3,6 +3,7 @@
 - **ask:** Which key talks to whom?
 - **chain:** KEYS owns the numpad map - each key to one persona
 - **see also:** numpad-mapper.md, keynote-vale.md, goverlord-brain.md
+- **summary:** Which key talks to whom: KEYS owns the numpad map, each key reaches one persona, and the . key is any persona.
 ---
 
 ## The map

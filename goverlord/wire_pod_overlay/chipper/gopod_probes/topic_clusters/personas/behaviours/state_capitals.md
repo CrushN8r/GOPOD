@@ -1,6 +1,7 @@
 # State and province capitals
 - **about:** A weather place that is a US state or a Canadian province on its own ("the weather in Kansas", "Oz in Kansas, USA") is looked up at its capital (gopodStateCapital), the way a country alone is its capital (clean_politics.capitals). Left out on purpose: New York and Washington - their names are big cities too.
 - **see also:** weather_run (the place in the weather report)
+- **summary:** State and province capitals: a weather place that's a US state or Canadian province on its own is looked up at its capital.
 ---
 
 ## US states, then Canadian provinces and territories (clean_politics.state_capitals)

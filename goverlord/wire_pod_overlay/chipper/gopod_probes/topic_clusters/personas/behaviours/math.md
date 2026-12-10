@@ -3,6 +3,7 @@
 - **ask:** What do the Brobots say when they explain the math?
 - **chain:** Other - the math egg the Brobots work through
 - **see also:** easter_eggs, game-words
+- **summary:** How the Brobots explain the math: the math egg, Doc's 'Almost Approved' prizes, and the fraction and decimal follow-up.
 ---
 
 ## Math (math)

@@ -3,6 +3,7 @@
 - **ask:** What gets cut from a Brobot's answer?
 - **chain:** Gominions (Doc and Pip) - how their answer is cleaned before it's said
 - **see also:** brobot-brain, golden_answers
+- **summary:** What gets cut from a Brobot's answer: AI filler sentences, the words that ask for more, abbreviations that don't end a sentence, links kept to our sites, brand words.
 ---
 
 ## The word lists (reply_tighten)

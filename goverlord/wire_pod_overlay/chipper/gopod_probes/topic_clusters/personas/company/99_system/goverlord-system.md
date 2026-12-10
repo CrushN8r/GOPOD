@@ -3,6 +3,7 @@
 - **ask:** What else does the system say?
 - **chain:** Goverlord - the numpad's and the system window's other words
 - **see also:** system-texts, system-menu, system-help, ../personas/butler.md
+- **summary:** Goverlord's other system words: the numpad's push-to-talk lines, the scrolls, the tour, recording, search, visitors and copy.
 ---
 
 ## numpad_ptt texts (numpad_ptt.texts)

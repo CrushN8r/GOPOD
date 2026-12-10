@@ -2,6 +2,7 @@
 - **words:** scripture 1, restart and check, system-restart, system-skip, system-status, system-test-all, system-check
 - **ask:** What's in Scripture 1, Restart and check?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 1, Restart and check: system-restart for a fresh start, then system-status and system-check to make sure everything is up.
 ---
 
 ## Tour

@@ -1,6 +1,7 @@
 # The chat words
 - **words:** operator bubble, system bubble, brobot bubble, reporter bubble, egg bubble, highlight, the baton, chat page
 - **ask:** What are the chat page's bubbles called?
+- **summary:** The chat page's bubbles by name: Operator, system, Goverlord's terminal, Brobot, reporter and egg bubbles - and the highlight that lights each piece as it's said.
 ---
 
 | Say | It means | Where it lives |

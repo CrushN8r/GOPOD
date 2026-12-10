@@ -3,6 +3,7 @@
 - **ask:** What do the pop-up pictures say?
 - **chain:** Other - the pictures, cards and egg pop-ups
 - **see also:** easter_eggs, game-words
+- **summary:** What the pop-up pictures say: which picture shows for a question, and the notes the Brobots get describing it.
 ---
 
 ## Topic pictures (topic_pictures)

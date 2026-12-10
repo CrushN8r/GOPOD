@@ -4,6 +4,7 @@
 - people call me: cache pyc or cache
 - partners: REPO
 - job: CRUSHN8R CREW Display and Social Media Intern
+- summary: Cache PYC: the Display and Social Media Intern - she gets the weather ready for the Brobots to say, and posts for CAMEO.
 ---
 
 ## Self

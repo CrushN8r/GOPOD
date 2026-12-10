@@ -1,6 +1,7 @@
 # The workbench words
 - **words:** golden, wip, lock it in, commit, push, desk start, lsusb, the rig
 - **ask:** What do golden, WIP and the desk start mean?
+- **summary:** The workbench words: golden is proven and locked, WIP is being worked on, lock it in, commit and push, and the desk start.
 ---
 
 | Say | It means |

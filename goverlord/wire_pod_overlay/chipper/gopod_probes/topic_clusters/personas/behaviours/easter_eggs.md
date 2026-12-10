@@ -1,6 +1,7 @@
 # GOPOD Easter eggs
 - **words:** easter egg, easter eggs, eggs
 - **ask:** What Easter eggs are there?
+- **summary:** GOPOD's Easter eggs: the eggs kept, the ones that aren't eggs, the hidden ones, and each egg's name.
 
 - **see also:** golden_answers, group-chat-intro
 ---

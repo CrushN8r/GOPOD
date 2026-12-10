@@ -4,6 +4,7 @@
 - **chain:** Goverlord - the shell window's menu: its scriptures (groups), their tours and commands
 - **shape:** each scripture - its head, its tour, its commandments: one line each, “cmd, about”, then “ · key: value” for each more field (like the alias cards)
 - **see also:** system-help (the same commands, as a list), system-texts (what each answers)
+- **summary:** The system menu, the Scrolls: its scriptures in order - restart and check, play, edit and more - each with a tour and its commands.
 ---
 
 ## 1. Restart and check (system_menu.groups.0)

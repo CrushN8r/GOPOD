@@ -4,6 +4,7 @@
 - people call me: (first name or NICKNAME)
 - partners: (who they work with, by nickname)
 - job: (the job name)
+- summary: The persona schema: what every persona card fills in - self, who I answer to, who works with me.
 ---
 
 ## Self

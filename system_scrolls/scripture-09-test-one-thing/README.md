@@ -2,6 +2,7 @@
 - **words:** scripture 9, test one thing, system-test-list, system-test-game, system-tour, system-scrolls, system-comm-check, system-test-admin-run, system-audit, system-test-replay, system-test-
 - **ask:** What's in Scripture 9, Test one thing?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 9, Test one thing: system-test-list and system-test run one test, system-test-game checks the game, system-comm-check and system-tour.
 ---
 
 ## Tour

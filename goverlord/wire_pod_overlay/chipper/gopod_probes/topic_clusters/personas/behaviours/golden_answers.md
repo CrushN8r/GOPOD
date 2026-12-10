@@ -1,6 +1,7 @@
 # GOPOD golden answers
 - **words:** golden answer, golden answers
 - **ask:** What is AI wordplay?
+- **summary:** GOPOD's golden answers, said word for word: AI wordplay is the fun challenges humans throw at the Brobots, Explain the MAth! is the hilarity that follows.
 
 - **see also:** easter_eggs, ../personas/butler.md
 ---

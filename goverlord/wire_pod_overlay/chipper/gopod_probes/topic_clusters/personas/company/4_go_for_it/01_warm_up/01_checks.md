@@ -1,4 +1,5 @@
 # the mic check
+- **summary:** The mic check: a Brobot says he hears you loud and clear, and which Brobot he is.
 
 - **words:** can you hear me, are you there, are you here, who heard me, are you brobot, you brobot 1, you brobot 2
 - **sentences:** 0

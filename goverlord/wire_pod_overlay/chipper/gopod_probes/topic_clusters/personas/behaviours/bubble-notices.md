@@ -3,6 +3,7 @@
 - **ask:** What does a Brobot's notice bubble say?
 - **chain:** Gominions - the notice inside a Brobot's bubble, built by the code
 - **see also:** brobot-brain, game-words, weather_run (got_it_again)
+- **summary:** What a Brobot's notice bubble says: the Easter egg found, a native Wire-Pod intent, the value point and the score line - built by the code.
 ---
 
 ## Notices: egg (bubble_notices.egg)

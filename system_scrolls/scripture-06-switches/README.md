@@ -2,6 +2,7 @@
 - **words:** scripture 6, switches, system-numpad, system-numpad on, system-numpad off, system-gap, system-tweaks on, system-tweaks off, system-native on, system-native off, system-record on, system-record off, system-robots-off on, system-robots-off off, system-run-check off, system-run-check on, system-run-check replay
 - **ask:** What's in Scripture 6, Switches?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 6, Switches: turn parts on or off for the session - the numpad, the gap, tuned moves, Wire-Pod's own answers, Record Session.
 ---
 
 ## Tour

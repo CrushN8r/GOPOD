@@ -2,6 +2,7 @@
 - **words:** system text, system messages, system window, terminal bubble
 - **ask:** What does the system say back to a system- command?
 - **see also:** system-help (the commands these answer), dizzy-brobots, weather_run
+- **summary:** What the system says back to each system- command, one line each.
 ---
 
 ## System reload (system_text)

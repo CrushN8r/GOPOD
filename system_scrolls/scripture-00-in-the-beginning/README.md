@@ -2,6 +2,7 @@
 - **words:** scripture 0, in the beginning
 - **ask:** What's in Scripture 0, In the beginning?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 0, In the beginning: the Scrolls open with a great restart - click a commandment to run it.
 ---
 
 ## Tour

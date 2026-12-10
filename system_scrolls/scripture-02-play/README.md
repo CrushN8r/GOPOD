@@ -2,6 +2,7 @@
 - **words:** scripture 2, play, start bingo test, start baby brobots, start fart joke, start rapid fire, start brobots ready, system-play, replay, stop run
 - **ask:** What's in Scripture 2, Play?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 2, Play: start a song like the Bingo test, the nap or the fart joke, play any part with system-play, replay a session, or stop the run.
 ---
 
 ## Tour

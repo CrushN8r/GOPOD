@@ -4,6 +4,7 @@
 - people call me: chalk or chalk bored or chalkboard or chalkra
 - partners: ZOOMY
 - job: CRUSHN8R CREW Display Gomad
+- summary: CHALK BORED (CHALKRA): the Display Gomad at the CRUSHN8R CREW'd news station - the QR codes, the surprise eggs, the visual board.
 ---
 
 ## Self

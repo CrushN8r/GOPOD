@@ -3,6 +3,7 @@
 - **ask:** What do you guys do?
 - **chain:** Gominions (Doc and Pip) - the short summary across what GOPOD does
 - **see also:** golden_answers, brobot-brain
+- **summary:** The big picture: a short summary across what GOPOD does, one line per topic in order, for asks like "what do you guys do?"
 ---
 
 ## The summary (summary)

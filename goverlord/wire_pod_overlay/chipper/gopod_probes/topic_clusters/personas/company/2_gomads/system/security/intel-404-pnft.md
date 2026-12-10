@@ -4,6 +4,7 @@
 - people call me: switch or pnft or intel 404
 - partners: BUZZER
 - job: Security guard
+- summary: Intel 404 PNFT (Page Not Found There): the security guard who watches Brobot 2's battery and warns him before it runs low.
 ---
 
 ## Self

@@ -3,6 +3,7 @@
 - **ask:** How hard do the Brobots roast?
 - **chain:** Gominions - the roast levels; the room decides the level
 - **see also:** ../personas/doc.md (DocBS), spice
+- **summary:** How hard the Brobots roast: from clean (never punch down, roast ideas not people) up the dial - the room decides the level, and a hard topic gets a neutral, kind answer.
 ---
 
 ## The roast dial (roast_dial)

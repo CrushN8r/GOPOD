@@ -2,6 +2,7 @@
 - **words:** scripture 4, find, system-locate, system-find, system-score, system-locate-list, system-search, system-chats, system-chat-save
 - **ask:** What's in Scripture 4, Find?
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
+- **summary:** Scripture 4, Find: system-locate and system-find show where something lives, system-search is GOPOD's own web search, system-chats searches saved chats.
 ---
 
 ## Tour

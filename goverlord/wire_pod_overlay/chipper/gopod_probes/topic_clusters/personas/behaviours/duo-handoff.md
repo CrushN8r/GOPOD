@@ -3,6 +3,7 @@
 - **ask:** Who hands off to whom?
 - **chain:** every pair at GOPOD that passes the ball
 - **see also:** brobot-1.md, brobot-2.md, chalk-bored.md, playhead-zuminto.md, weather.md, comm-check.md
+- **summary:** Who hands off to whom: Brobot 1 to Brobot 2, CHALK and PLAYHEAD, PLAYHEAD to Git Repo to Cache PYC for the weather, Goverlord to KEYS for the comm check.
 ---
 
 ## The hand-offs

@@ -11,6 +11,7 @@
 - **rule - growing bubbles:** the newest bubble that grows while in view is placed again, whole.
 - **rule - the scroll bar:** the chat's own (scroll_bar): drag the thumb to scroll, drag its ends to make it longer or shorter, double-click for its natural size; the chat keeps room for it on the right at all times.
 - **rule - the log:** with scroll_log on, every scroll decision and where the chat comes to rest go to the journal (GOPOD_PAGE scroll ...).
+- **summary:** How the chat window scrolls: one scroller on every page - its timings, gaps and the baton that waits for each bubble.
 ---
 
 ## The scroll timings and places (chat_window)

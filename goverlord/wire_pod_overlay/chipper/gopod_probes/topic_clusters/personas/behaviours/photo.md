@@ -3,6 +3,7 @@
 - **ask:** What do the Brobots say about a photo?
 - **chain:** Other - the photo egg (what a Brobot sees)
 - **see also:** easter_eggs, topic-pictures
+- **summary:** What the Brobots say about a photo: what he sees, what he saw last time, or that he hasn't taken one or couldn't make it out.
 ---
 
 ## Photo (photo)

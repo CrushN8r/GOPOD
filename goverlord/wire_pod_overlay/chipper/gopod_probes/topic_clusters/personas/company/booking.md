@@ -4,6 +4,7 @@
 - **chain:** the GOPOD reps take the ask; BOOKING.md has how
 - **owner:** Brobot 1
 - **see also:** BOOKING.md, 02_bookings.md, 05_birthday_and_merch.md, brobot-1.md, brobot-2.md
+- **summary:** Booking the Brobots: two real robots live in your room, no internet needed - the GOPOD reps take bookings at contact@crushn8r.ca; birthdays are coming.
 ---
 
 ## Booking

@@ -4,6 +4,7 @@
 - people call me: doc or doctrine or barfallonyou or spewer or docbs
 - partners: PIP
 - job: GOPOD host
+- summary: DOCTRINE BARFALLONYOU SPEWER (DOC): GOPOD's host, DocBS at the dial's 100% - he explains it too hard on purpose; the room laughs first and learns after.
 ---
 
 ## Self

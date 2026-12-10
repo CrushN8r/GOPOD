@@ -3,6 +3,7 @@
 - **ask:** How do the topics hang together?
 - **chain:** Other - the game's topics: the core chapters, the funnels and the links between topics
 - **see also:** game-words, easter_eggs
+- **summary:** How the topics hang together: the core topics by chapter, the funnels, and the links between topics.
 ---
 
 ## The core topics, by chapter (value_points.core_topics)
