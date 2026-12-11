@@ -221,7 +221,7 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 			}
 		}
 	case "greeting":
-		return gopodGreetingStitch(esn, question, raw)
+		return gopodGreetingStitch(gopodBrobotName(esn), esn, question, raw)
 	case "vague_ask":
 		if line := gopodVagueAsk(question); line != "" {
 			logger.Println("BROBOT_VAGUE_ASK " + gopodBrobotName(esn) + ": " + line)
@@ -424,7 +424,7 @@ func gopodGomadReplyMade(host, text string) (string, error) {
 	for _, p := range gopodAnswerChain("gomad_persona") {
 		switch p {
 		case "greeting":
-			reply = gopodGreetingStitch("", text, reply)
+			reply = gopodGreetingStitch(host, "", text, reply)
 		case "contact":
 			reply = gopodYourselfStitch(text, reply)
 		}

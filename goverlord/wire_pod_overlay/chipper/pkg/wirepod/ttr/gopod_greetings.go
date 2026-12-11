@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"regexp"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -63,14 +64,58 @@ func gopodGreetingOpen(esn, text string, now time.Time) string {
 	return strings.TrimSpace(strings.ReplaceAll(gopodBrobotsSettings.Greetings.DayText, "{part}", part))
 }
 
-// gopodGreetingStitch: reply opening with its greeting - one the model wrote itself is dropped, so
-// it's said once, and right for the time.
-func gopodGreetingStitch(esn, text, reply string) string {
-	g := gopodGreetingOpen(esn, text, time.Now())
-	if g == "" || strings.TrimSpace(reply) == "" {
+// gopodGreeted: the company rule - each persona greets the part of the day once (morning,
+// afternoon, evening: three times a day); who -> the day and part last greeted.
+var gopodGreeted = struct {
+	sync.Mutex
+	m map[string]string
+}{m: map[string]string{}}
+
+// gopodGreetDue: who hasn't greeted this part of the day yet - and now has. The day turns at the
+// first part's start, so an evening past midnight is still the same evening.
+func gopodGreetDue(who string, now time.Time) bool {
+	part := gopodPartOfDay(now)
+	if part == "" {
+		return false
+	}
+	if ps := gopodBrobotsSettings.Greetings.Parts; len(ps) > 0 {
+		now = now.Add(-time.Duration(ps[0].From) * time.Hour)
+	}
+	key := now.Format("2006-01-02") + " " + part
+	gopodGreeted.Lock()
+	defer gopodGreeted.Unlock()
+	if gopodGreeted.m[who] == key {
+		return false
+	}
+	gopodGreeted.m[who] = key
+	return true
+}
+
+// gopodGreetingOnce: who's opening - the reply to a line's greeting always; else the greeting for
+// the part of day, only the first time who speaks in it (gopodGreetDue); "" otherwise.
+func gopodGreetingOnce(who, esn, text string, now time.Time) string {
+	if line := gopodGreetingLine(esn, text, now); line != "" {
+		gopodGreetDue(who, now)
+		return line
+	}
+	if !gopodGreetDue(who, now) {
+		return ""
+	}
+	return gopodGreetingOpen(esn, text, now)
+}
+
+// gopodGreetingStitch: who's reply opening with his greeting when it's due - one the model wrote
+// itself is dropped, so it's said once, and right for the time.
+func gopodGreetingStitch(who, esn, text, reply string) string {
+	if strings.TrimSpace(reply) == "" {
 		return reply
 	}
-	return gopodStitchSnippet(g, gopodGreetingLeadRE.ReplaceAllString(reply, ""))
+	reply = gopodGreetingLeadRE.ReplaceAllString(reply, "")
+	g := gopodGreetingOnce(who, esn, text, time.Now())
+	if g == "" {
+		return reply
+	}
+	return gopodStitchSnippet(g, reply)
 }
 
 // gopodClockFor: the time as this Brobot's own clock says it (his 12/24-hour setting, the weather

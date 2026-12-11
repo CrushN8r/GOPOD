@@ -2606,9 +2606,17 @@ func TestAnswerOpensWithGreetingOfTheDay(t *testing.T) {
 		t.Errorf("a greeting in the line: %q", got)
 	}
 	g := gopodGreetingOpen("", "hi", time.Now())
-	out := gopodGreetingStitch("", "hi", "Good evening, my friend! Nice try, Mrs cranky-shaft!")
+	out := gopodGreetingStitch("test persona", "", "hi", "Good evening, my friend! Nice try, Mrs cranky-shaft!")
 	if !strings.HasPrefix(out, g) || strings.Count(strings.ToLower(out), "good ") != 1 || !strings.Contains(out, "Mrs cranky-shaft") {
 		t.Errorf("stitched: %q", out)
+	}
+	// the company rule: greeted once this part of the day - the next answer has no greeting
+	if again := gopodGreetingStitch("test persona", "", "hi", "Good evening! Nice try."); strings.Contains(strings.ToLower(again), "good ") {
+		t.Errorf("greeted twice in one part of the day: %q", again)
+	}
+	// a greeting from the room is always answered
+	if back := gopodGreetingStitch("test persona", "", "good morning", "Hi."); !strings.Contains(strings.ToLower(back), "good ") {
+		t.Errorf("a greeting went unanswered: %q", back)
 	}
 }
 

@@ -291,6 +291,7 @@ func gopodWeatherRunPlay(a, b, question string) {
 		switch kind {
 		case "greeting":
 			line = gopodGreetingOpen(esn, question, time.Now())
+			gopodGreetDue(w, time.Now()) // the golden run greets - it counts as his greeting
 		case "report", "confirm":
 			k := kind
 			if k == "confirm" && b == "" {

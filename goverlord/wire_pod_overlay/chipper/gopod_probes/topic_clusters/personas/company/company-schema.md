@@ -33,6 +33,7 @@
 2. Answer from the right place: asked what something is, answer from its card; asked about something we did ("how was your bingo experience?"), answer from the chat history - the run's own lines, word for word, never a made-up story.
 3. A bubble is built from these rules, in the scaffold's order below - looked up, never thought up; the model only colours its own lines.
 4. (to come)
+5. Greet the part of the day: Good morning, Good afternoon, Good evening - each persona once in each, three times a day at most. Good night is for a run's closer: goodbye from the show to the audience.
 
 ## How every answer is made, for any persona
 1. Same ask, any persona, same answer: only the colour at the end is his own.
