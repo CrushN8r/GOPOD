@@ -104,7 +104,26 @@ func gopodWeatherRunKind(s gopodWeatherRunStep) string {
 
 // gopodIsWeatherAsk: a line asking the weather - its word, or the native weather ask.
 func gopodIsWeatherAsk(esn, text string) bool {
+	if gopodWeatherAbout(text) {
+		return false
+	}
 	return gopodHasWholeWords(strings.ToLower(text), "weather") || gopodNativeTakeIs(gopodBrobotName(esn), "weather", text)
+}
+
+// gopodWeatherAbout: an ask about the weather chain ("who gets the weather?") - its first word,
+// past the persona it's to, is one of weather_about.words.
+func gopodWeatherAbout(text string) bool {
+	words := strings.Fields(gopodAddressStrip(strings.ToLower(text)))
+	if len(words) == 0 {
+		return false
+	}
+	first := strings.Trim(words[0], ",.!?'\"")
+	for _, w := range gopodBrobotsSettings.WeatherAbout.Words {
+		if strings.EqualFold(strings.TrimSpace(w), first) {
+			return true
+		}
+	}
+	return false
 }
 
 // gopodWeatherRunCast: the cast a line asks for - A, the persona it's to, and B, another persona it
@@ -112,7 +131,7 @@ func gopodIsWeatherAsk(esn, text string) bool {
 // persona named.
 func gopodWeatherRunCast(host, text string) (a, b string, ok bool) {
 	lower := strings.ToLower(text)
-	if !gopodHasWholeWords(lower, "weather") {
+	if !gopodHasWholeWords(lower, "weather") || gopodWeatherAbout(text) {
 		return "", "", false
 	}
 	for _, who := range gopodNamedInOrder(text) {

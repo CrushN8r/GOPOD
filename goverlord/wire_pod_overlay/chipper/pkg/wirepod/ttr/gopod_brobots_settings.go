@@ -15,6 +15,9 @@ type gopodBrobotsSettingsFile struct {
 	// prompt used when no other is set, the line said when the model fails.
 	// VagueAsks: an ask too wide to answer - min_matches cards or more about as strong, none its own;
 	// the Brobot names up to max_named of them and asks which (the line, on the brain card).
+	WeatherAbout struct {
+		Words []string `json:"words"` // an ask starting with one is about the weather chain, not for the weather
+	} `json:"weather_about"`
 	VagueAsks struct {
 		MinMatches int      `json:"min_matches"`
 		MaxNamed   int      `json:"max_named"`

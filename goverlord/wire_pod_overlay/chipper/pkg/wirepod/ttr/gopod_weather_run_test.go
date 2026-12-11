@@ -106,4 +106,20 @@ func TestWeatherRunAnyCast(t *testing.T) {
 	}
 }
 
+// an ask about the weather chain gets who does what, not a weather run.
+func TestWeatherAbout(t *testing.T) {
+	if len(gopodBrobotsSettings.WeatherAbout.Words) == 0 {
+		t.Fatal("weather_about.words is needed (weather_run.md)")
+	}
+	if gopodIsWeatherAsk(gopodBrobot1ESN, "who gets the weather?") || gopodIsWeatherAsk(gopodBrobot1ESN, "Brobot 1, who does the weather?") {
+		t.Error("a who-question about the weather ran the weather")
+	}
+	if !gopodIsWeatherAsk(gopodBrobot1ESN, "Brobot 1, what's the weather?") {
+		t.Error("a weather ask isn't one")
+	}
+	if _, _, ok := gopodWeatherRunCast("Brobot 1", "who gets the weather, Brobot 2?"); ok {
+		t.Error("a who-question started the weather run")
+	}
+}
+
 // ## EOF

@@ -18,3 +18,6 @@
 ## Live weather (live_weather)
 1. military_label: Hours Military Time
 2. offline_text: It appears as though we're offline! Only thing left to do is step outside, then GOPOD Yourself!!
+
+## A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run (weather_about)
+1. words: who | which
