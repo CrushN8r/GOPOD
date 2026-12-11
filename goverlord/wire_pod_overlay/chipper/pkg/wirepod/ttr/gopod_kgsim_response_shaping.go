@@ -708,6 +708,12 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 		logger.Println("BROBOT_EXPERIENCE_NOTE=added " + note)
 	}
 	if len(facts) == 0 && strings.TrimSpace(userMessage) != "" && !gopodIsThanks(userMessage) {
+		// lookups first: the flat look-up's card, before any riff
+		if fact, looked := gopodLookupFact(gopodBrobotName(esn), userMessage); len(gopodLookup(userMessage)) > 0 && strings.TrimSpace(fact) != "" {
+			facts = appendPromptSection(facts, []byte(fact))
+			logger.Println("BROBOT_LOOKUP_FACT=added " + strings.Join(looked, ", "))
+			return string(facts)
+		}
 		facts = appendPromptSection(facts, []byte(gopodBrobotsSettings.OffTopicNote))
 		logger.Println("BROBOT_OFF_TOPIC_NOTE=added")
 	}

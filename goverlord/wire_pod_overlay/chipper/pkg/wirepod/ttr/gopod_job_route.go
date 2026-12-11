@@ -42,17 +42,20 @@ func gopodJobRoute(host, text string) string {
 	}
 	owner := gopodAnyOwner(text)
 	if cards := gopodLookup(text); owner == "" && len(cards) > 0 {
-		// the company's own cards (its people, rules, system) stay with the one asked; the game's
-		// cards - the chapters, what GOPOD is - are the GOPOD reps' job
-		company := false
+		// the game's cards - the chapters, what GOPOD is - are the GOPOD reps' job, even with a rule
+		// card beside them; only the company's own cards (its people, rules, system) stay with the one
+		// asked
+		company, inGame := false, false
 		game := filepath.ToSlash(filepath.Clean(gopodChaptersDir())) + "/"
 		for _, c := range cards {
-			if path := filepath.ToSlash(c.Path); strings.Contains(path, "/personas/") && !strings.HasPrefix(path, game) {
+			path := filepath.ToSlash(c.Path)
+			if strings.HasPrefix(path, game) {
+				inGame = true
+			} else if strings.Contains(path, "/personas/") {
 				company = true
-				break
 			}
 		}
-		if !company {
+		if inGame || !company {
 			owner = rep
 		}
 	}
