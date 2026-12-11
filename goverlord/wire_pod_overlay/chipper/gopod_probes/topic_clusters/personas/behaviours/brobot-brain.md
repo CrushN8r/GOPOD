@@ -22,6 +22,7 @@ A normal answer's brain is four parts, one plain line each: TIME, TASK, FACT, ME
 
 ## A vague ask - the wide sweep's first pass (vague_asks)
 1. line: I found {n} matches - {labels}. Which one do you want more on?
+2. self_words: you | your | you're | yourself | yourselves | u | ur
 
 ## The code's own lines (system_speech)
 1. fallback_line: thinking... My robot brain tripped over the format wire, so I am keeping this clean. Ask me again and I will GOPOD it better.

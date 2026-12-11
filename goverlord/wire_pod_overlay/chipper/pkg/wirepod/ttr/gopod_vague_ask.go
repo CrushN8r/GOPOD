@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"strconv"
 	"strings"
+	"unicode"
 )
 
 // gopodVagueAsk: the wide sweep's first pass - an ask no card takes (none passes the bar, none of its
@@ -14,8 +15,13 @@ func gopodVagueAsk(message string) string {
 	if vs.MinMatches <= 0 || strings.TrimSpace(vs.Line) == "" || !gopodBrobotsSettings.Lightning.On {
 		return ""
 	}
-	if gopodGameQuestionTopic(strings.ToLower(message)) != "" {
-		return ""
+	if gopodGameQuestionTopic(strings.ToLower(message)) != "" || len(gopodLookup(message)) > 0 {
+		return "" // a card's own ask, or the look-up has its card
+	}
+	for _, w := range strings.FieldsFunc(strings.ToLower(message), func(r rune) bool { return !unicode.IsLetter(r) && r != '\'' }) {
+		if gopodContains(vs.SelfWords, w) {
+			return "" // about the persona itself - who am I comes first, not a menu
+		}
 	}
 	registry := gopodTopicRegistry()
 	if len(gopodLightningRank(message, registry, false)) > 0 {

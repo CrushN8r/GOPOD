@@ -16,9 +16,10 @@ type gopodBrobotsSettingsFile struct {
 	// VagueAsks: an ask too wide to answer - min_matches cards or more about as strong, none its own;
 	// the Brobot names up to max_named of them and asks which (the line, on the brain card).
 	VagueAsks struct {
-		MinMatches int    `json:"min_matches"`
-		MaxNamed   int    `json:"max_named"`
-		Line       string `json:"line"`
+		MinMatches int      `json:"min_matches"`
+		MaxNamed   int      `json:"max_named"`
+		Line       string   `json:"line"`
+		SelfWords  []string `json:"self_words"` // an ask with one is about the persona itself: never vague
 	} `json:"vague_asks"`
 	SystemSpeech struct {
 		FallbackLine  string `json:"fallback_line"`

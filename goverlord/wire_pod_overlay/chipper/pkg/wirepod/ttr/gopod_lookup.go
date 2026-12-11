@@ -213,6 +213,21 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 	return c, len(c.Words) > 0
 }
 
+// gopodLookupPhraseReal: a phrase with a real word of its own - three letters or more, not a
+// lookup_skip or little word ("what robot are you": "are"; "brobot 1": none). Only then do its
+// lookup_skip words count.
+func gopodLookupPhraseReal(toks []string, skip map[string]bool) bool {
+	if len(toks) < 2 {
+		return false
+	}
+	for _, t := range toks {
+		if len(t) >= 3 && !skip[t] && !gopodLookupLittle[t] {
+			return true
+		}
+	}
+	return false
+}
+
 // gopodLookupStem: a word with its ending off ("booking" -> "book", "gigs" -> "gig").
 func gopodLookupStem(w string) string {
 	for _, end := range []string{"ing", "es", "ed", "s"} {
@@ -256,8 +271,10 @@ func gopodLookup(question string) []gopodLookupCard {
 				continue
 			}
 			score := 0
+			phrase := gopodLookupPhraseReal(toks, skip)
 			for _, t := range toks {
-				if len(t) >= 3 && !skip[t] && !gopodLookupLittle[t] {
+				// lookup_skip words don't pick a card on their own; in a phrase with a real word they count
+				if len(t) >= 3 && (!skip[t] || phrase) && !gopodLookupLittle[t] {
 					score += len(t)
 				}
 			}
@@ -296,8 +313,9 @@ func gopodLookup(question string) []gopodLookupCard {
 			continue
 		}
 		score := 0
+		phrase := gopodLookupPhraseReal(v.tokens, skip)
 		for _, t := range v.tokens {
-			if !skip[t] && !gopodLookupLittle[t] {
+			if (!skip[t] || phrase) && !gopodLookupLittle[t] {
 				score += len(t)
 			}
 		}
