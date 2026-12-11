@@ -44,6 +44,11 @@ func TestJobRouteThreeStrikes(t *testing.T) {
 	if n := gopodJobRouteNote("PLAYHEAD"); n != "" {
 		t.Fatalf("PLAYHEAD on his interns got a ROUTE line: %q", n)
 	}
+	// a stranger's game question to a non-rep: the game's cards are the GOPOD reps' job
+	gopodJobRoute("CHALK", "how do I start?")
+	if n := gopodJobRouteNote("CHALK"); !strings.Contains(n, bc.RouteRep) || !strings.Contains(n, "Not my job") {
+		t.Fatalf("CHALK on how to start, ROUTE line: %q", n)
+	}
 }
 
 // TestContactLine: a contact or booking ask gets the contact line, a keeping-up ask the keep-up
