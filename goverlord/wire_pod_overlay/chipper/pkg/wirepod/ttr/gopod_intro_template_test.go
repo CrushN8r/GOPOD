@@ -292,6 +292,10 @@ func TestHelpLookup(t *testing.T) {
 	if got := gopodHelpLookup("Brobot 1, tell me about the rig"); got != "" {
 		t.Errorf("not a how-to: %q", got)
 	}
+	// a how-to the game's own cards answer is the game's - no system commands for a stranger
+	if got := gopodHelpLookup("how do I start?"); got != "" {
+		t.Errorf("how do I start got system commands: %q", got)
+	}
 }
 
 // TestDocLookup: naming a root doc by its file name loads its game cards (gopodDocNameWords).

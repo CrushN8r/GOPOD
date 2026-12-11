@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -936,6 +937,14 @@ func gopodHelpLookup(text string) string {
 	}
 	if !asked || hl.Max <= 0 {
 		return ""
+	}
+	// lookups first: an ask the game's own cards answer ("how do I start?") is the game's, not the
+	// system menu's
+	game := filepath.ToSlash(filepath.Clean(gopodChaptersDir())) + "/"
+	for _, c := range gopodLookup(text) {
+		if strings.HasPrefix(filepath.ToSlash(c.Path), game) {
+			return ""
+		}
 	}
 	skip := map[string]bool{}
 	for _, w := range hl.Skip {
