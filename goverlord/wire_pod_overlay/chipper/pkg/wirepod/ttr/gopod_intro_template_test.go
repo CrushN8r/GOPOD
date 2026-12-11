@@ -366,3 +366,11 @@ func TestIntroNamesItsOwnSpeaker(t *testing.T) {
 		t.Errorf("Brobot 2 said: %q", got)
 	}
 }
+
+// a persona's reply loses its acted-out lines and keeps its line breaks.
+func TestStripStageDirectionLines(t *testing.T) {
+	got := gopodStripStageDirectionLines("*waves enthusiastically* Hello there!\n*twirling hair dramatically*\nWelcome to GOPOD.")
+	if got != "Hello there!\nWelcome to GOPOD." {
+		t.Fatalf("%q", got)
+	}
+}

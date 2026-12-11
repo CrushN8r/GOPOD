@@ -412,6 +412,7 @@ func gopodGomadReplyMade(host, text string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	reply = gopodStripStageDirectionLines(reply) // the Brobots' own rule: acted-out lines are never said
 	if gopodIsIntro(text) {
 		reply = gopodIntroWrap(host, reply)
 	}

@@ -71,6 +71,18 @@ func gopodStripStageDirections(line string) string {
 	return strings.Join(strings.Fields(line), " ")
 }
 
+// gopodStripStageDirectionLines: the strip on each line of a reply, its line breaks kept; a line
+// left empty is dropped.
+func gopodStripStageDirectionLines(text string) string {
+	var out []string
+	for _, l := range strings.Split(text, "\n") {
+		if l = gopodStripStageDirections(l); l != "" {
+			out = append(out, l)
+		}
+	}
+	return strings.Join(out, "\n")
+}
+
 // gopodCueWordNotePattern: a note the model adds about its own cue word, "(Cue word: thinking)".
 var gopodCueWordNotePattern = regexp.MustCompile(`(?i)\(\s*cue\s*words?\s*:[^)]*\)`)
 
