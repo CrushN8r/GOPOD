@@ -417,7 +417,7 @@
 - words: checks, mic check, can you hear me, are you there, are you here, who heard me, are you brobot, you brobot 1, you brobot 2
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/02_who_we_are.md
-- words: we are, yourself, introduce, identify yourself, identification, your identification, identity, your identity, your name, your job, your role, what do you do, supposed to be doing, doing here, which robot, which brobot, what's going on, type of brobot
+- words: we are, yourself, who are you two, who are you guys, introduce, identify yourself, identification, your identification, identity, your identity, your name, your job, your role, what do you do, supposed to be doing, doing here, which robot, which brobot, what's going on, type of brobot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/03_brothers.md
 - words: brothers, us two brothers, brother, bro bought, asleep, nod off, alone, work alone, just the two, two of you, you two, partner, work together, agree, add to, anything to add, elaborate, said so far, what was said, same or different, didn't mention, goofball, goofy

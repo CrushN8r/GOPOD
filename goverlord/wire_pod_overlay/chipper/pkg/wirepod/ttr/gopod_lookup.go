@@ -228,6 +228,18 @@ func gopodLookupPhraseReal(toks []string, skip map[string]bool) bool {
 	return false
 }
 
+// gopodWithoutDetailWords: the question without the game's detail words (topic_asks.detail_words) -
+// "tell me more" asks for depth on the last topic, it picks no card of its own.
+func gopodWithoutDetailWords(question string) string {
+	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
+	for _, w := range gopodBrobotsSettings.TopicAsks.DetailWords {
+		if toks := gopodLookupTokens(w); len(toks) > 0 {
+			q = strings.ReplaceAll(q, " "+strings.Join(toks, " ")+" ", " ")
+		}
+	}
+	return strings.TrimSpace(q)
+}
+
 // gopodLookupStem: a word with its ending off ("booking" -> "book", "gigs" -> "gig").
 func gopodLookupStem(w string) string {
 	for _, end := range []string{"ing", "es", "ed", "s"} {
@@ -253,6 +265,7 @@ func gopodLookupTokens(text string) []string {
 // question in a row (endings aside), by its meaningful letters (not the little words, not
 // lookup_skip's common ones); up to lookup_max cards, the best, and any as near it.
 func gopodLookup(question string) []gopodLookupCard {
+	question = gopodWithoutDetailWords(question)
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
 	skip := map[string]bool{}
 	for _, w := range gopodBrobotsSettings.BrainChain.LookupSkip {

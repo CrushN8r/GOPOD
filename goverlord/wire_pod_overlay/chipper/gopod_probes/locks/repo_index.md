@@ -1020,6 +1020,7 @@
 - Weather - who does what
 - The weather chain
 - Live weather (live_weather)
+- A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run (weather_about)
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 - The weather run (GOLDEN, locked)
