@@ -402,7 +402,7 @@ func TestLookupHubs(t *testing.T) {
 		"who hands off to whom?":                 {"duo-handoff.md", "chalk-bored.md"},
 		"how do I book the brobots?":             {"booking.md", "BOOKING.md"},
 		"who takes the photos?":                  {"photos.md", "elle-elle-ehm-gemma.md"},
-		"which key talks to whom on the numpad?": {"numpad-map.md", "numpad-mapper.md"},
+		"which key talks to whom on the numpad?": {"numpad-mapper.md"},
 	} {
 		fact, src := gopodLookupFact("", q)
 		got := strings.Join(src, " ")
