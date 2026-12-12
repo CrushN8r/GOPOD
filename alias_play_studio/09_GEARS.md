@@ -124,7 +124,7 @@ opener, rounds, closer.
 | **Closer** | "thanks brobots": the thanks ending - the score, the reporters' closing, the Brobots' sign-off, Record Session's keep-or-delete, "You're welcome." | [the thanks ending](03_SESSION.md#the-thanks-ending) |
 | **Reset** | The thanks ending resets the game: score, points said, reminders, eggs found back to 0 | `gopodGameReset` |
 
-The teeth of the game: the chapters, topics and value points (`gopod_probes/topic_clusters/personas/company/4_go_for_it/`, locked in
+The teeth of the game: the chapters, topics and value points (`gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/`, locked in
 `value_points_golden.json`), the probers (`probers_list_001.txt`), and the settings blocks
 `lightning`, `value_points`, `topic_pictures`, `game`.
 
@@ -150,9 +150,9 @@ style. Every participant answers from the same clean, code-made memory:
 | **Flow** | one or two helper lines for what comes next | the chain: an intro or an answer, then the first to speak or "Does recent chat help me answer this question asked by: Master CrushN8r?" | every prompt; the brain bubble's "Guided Task Flow:" line |
 
 - **One brain template** for every participant's brain bubble and prompt: Goverlord's card,
-  [`goverlord-brain.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/goverlord-brain.md).
+  [`goverlord-brain.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/goverlord-brain.md).
 - **The crew roster:** the company card,
-  [`math-aftermath-news-channel.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/math-aftermath-news-channel.md); "In the chat" reads it.
+  [`math-aftermath-news-channel.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md); "In the chat" reads it.
 - **Cards fill the settings:** a card section naming a settings place in brackets
   (`## Run lines (session)`) is that place's one source; Wire-Pod lays it over at start.
 - **Clean:** a record is made by code, never by the model. Every prompt's brain is logged

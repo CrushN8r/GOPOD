@@ -660,6 +660,669 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - GOPOD direct
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
+- System cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
+- The chat page's words
+- The page's words (page_text) (page_text)
+- The thanks (chat_hold) (chat_hold)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
+- The comm check
+- Tell me about yourself. (comm_check.rounds_later.0)
+- Tell me all about yourself. (comm_check.rounds_later.1)
+- Hey {name}, who all else is here with us? (comm_check.rounds_later.2)
+- Tell me about your interns. (comm_check.rounds_later.3)
+- The crew brain bubble - KEYS' once, at the handover; the company is said here, not in every intro (comm_check.crew[])
+- The game welcome (comm_check.game_welcome)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
+- Goverlord's system words
+- numpad_ptt texts (numpad_ptt.texts)
+- Page sync (page_sync)
+- A command in plain words, said to someone else (keys_command)
+- Line queue (line_queue)
+- Record session (record_session)
+- System menu (system_menu)
+- system_menu copy (system_menu.copy)
+- system_menu copy - all (system_menu.copy.all)
+- System search (system_search)
+- System tour (system_tour)
+- Scrolls (torah)
+- Visitors (visitors)
+- doc_robot (visual_sources.ring.0)
+- pip_robot (visual_sources.ring.1)
+- usb_c920 (visual_sources.ring.2)
+- qr_codes second (qr_codes.second)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-map.md
+- The numpad map - who each key talks to
+- The map
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
+- The numpad mapper
+- The "." key - any persona: name who you ask; no name, the topic's owner answers (numpad_ptt.any)
+- The * key's name - the picker, the header and the key all say it (numpad_ptt)
+- The keyboard picker's words (numpad_ptt.picker)
+- The README's cast table (readme_cast)
+- USB numpad - The map (numpad_maps.usb)
+- USB numpad - The fixed lanes - not part of the KP0-9 grid (numpad_maps.usb.fixed_lanes)
+- USB numpad - Lane 000 - Exit (numpad_maps.usb.fixed_lanes.000)
+- USB numpad - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.usb.fixed_lanes.KP0)
+- USB numpad - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.usb.fixed_lanes.*)
+- USB numpad - Lane / - Skip (numpad_maps.usb.fixed_lanes./)
+- USB numpad - KP0, NumLock on - Butler (numpad_maps.usb.numlock_on.KP0)
+- USB numpad - KP1, NumLock on - Doc (numpad_maps.usb.numlock_on.KP1)
+- USB numpad - KP2, NumLock on - Pip (numpad_maps.usb.numlock_on.KP2)
+- USB numpad - KP3, NumLock on - Git Repo (numpad_maps.usb.numlock_on.KP3)
+- USB numpad - KP4, NumLock on - Cache PYC (numpad_maps.usb.numlock_on.KP4)
+- USB numpad - KP5, NumLock on - Intel 404 PNFH (numpad_maps.usb.numlock_on.KP5)
+- USB numpad - KP6, NumLock on - Intel 404 PNFT (numpad_maps.usb.numlock_on.KP6)
+- USB numpad - KP7, NumLock on - CHALK (numpad_maps.usb.numlock_on.KP7)
+- USB numpad - KP8, NumLock on - PLAYHEAD (numpad_maps.usb.numlock_on.KP8)
+- USB numpad - KP9, NumLock on - CAMEO (numpad_maps.usb.numlock_on.KP9)
+- USB numpad - KP0, NumLock off - Goverlord (numpad_maps.usb.numlock_off.KP0)
+- USB numpad - KP1, NumLock off - Brobot 1 (numpad_maps.usb.numlock_off.KP1)
+- USB numpad - KP2, NumLock off - Brobot 2 (numpad_maps.usb.numlock_off.KP2)
+- USB numpad - KP3, NumLock off - GEMMA (numpad_maps.usb.numlock_off.KP3)
+- USB numpad - KP4, NumLock off - - (numpad_maps.usb.numlock_off.KP4)
+- USB numpad - KP5, NumLock off - - (numpad_maps.usb.numlock_off.KP5)
+- USB numpad - KP6, NumLock off - - (numpad_maps.usb.numlock_off.KP6)
+- USB numpad - KP7, NumLock off - CHALK (numpad_maps.usb.numlock_off.KP7)
+- USB numpad - KP8, NumLock off - PLAYHEAD (numpad_maps.usb.numlock_off.KP8)
+- USB numpad - KP9, NumLock off - - (numpad_maps.usb.numlock_off.KP9)
+- PC keyboard - The map (numpad_maps.pc)
+- PC keyboard - The fixed lanes - not part of the KP0-9 grid (numpad_maps.pc.fixed_lanes)
+- PC keyboard - Lane 000 - Exit (numpad_maps.pc.fixed_lanes.000)
+- PC keyboard - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.pc.fixed_lanes.KP0)
+- PC keyboard - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.pc.fixed_lanes.*)
+- PC keyboard - Lane / - Skip (numpad_maps.pc.fixed_lanes./)
+- PC keyboard - KP0, NumLock on - Butler (numpad_maps.pc.numlock_on.KP0)
+- PC keyboard - KP1, NumLock on - Doc (numpad_maps.pc.numlock_on.KP1)
+- PC keyboard - KP2, NumLock on - Pip (numpad_maps.pc.numlock_on.KP2)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
+- The pre-show and the sign-off
+- The opening, in order (reporter_voices.opening) (reporter_voices.opening)
+- The closing, in order (reporter_voices.closing) (reporter_voices.closing)
+- The reporters' labels and words (reporter_voices) (reporter_voices)
+- Their bubble labels (reporter_voices.labels) (reporter_voices.labels)
+- The warm-up (llm) (llm)
+- The sign-off, in order (sign_off.lines) (sign_off.lines)
+- The sign-off's words (sign_off) (sign_off)
+- The session's words (session) (session)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
+- The scroller
+- The scroll timings and places (chat_window)
+- The chat's own scroll bar (chat_window.scroll_bar)
+- The scroll bar's note (chat_window)
+- Highlight scroll (highlight_scroll)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-help.md
+- GOPOD system help
+- The help list, in order (system_help.lines)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-menu.md
+- The system menu (the Scrolls)
+- 1. Restart and check (system_menu.groups.0)
+- 1. Restart and check - tour (system_menu.groups.0.tour[])
+- 1. Restart and check - commandments (system_menu.groups.0.items[])
+- 2. Play (system_menu.groups.1)
+- 2. Play - tour (system_menu.groups.1.tour[])
+- 2. Play - commandments (system_menu.groups.1.items[])
+- 3. Edit words and settings (system_menu.groups.2)
+- 3. Edit words and settings - tour (system_menu.groups.2.tour[])
+- 3. Edit words and settings - commandments (system_menu.groups.2.items[])
+- 4. Find (system_menu.groups.3)
+- 4. Find - tour (system_menu.groups.3.tour[])
+- 4. Find - commandments (system_menu.groups.3.items[])
+- 5. Apply (system_menu.groups.4)
+- 5. Apply - tour (system_menu.groups.4.tour[])
+- 5. Apply - commandments (system_menu.groups.4.items[])
+- 6. Switches (system_menu.groups.5)
+- 6. Switches - tour (system_menu.groups.5.tour[])
+- 6. Switches - commandments (system_menu.groups.5.items[])
+- 7. Brobots (system_menu.groups.6)
+- 7. Brobots - tour (system_menu.groups.6.tour[])
+- 7. Brobots - commandments (system_menu.groups.6.items[])
+- 8. Tune moves (system_menu.groups.7)
+- 8. Tune moves - tour (system_menu.groups.7.tour[])
+- 8. Tune moves - commandments (system_menu.groups.7.items[])
+- 9. Test one thing (system_menu.groups.8)
+- 9. Test one thing - tour (system_menu.groups.8.tour[])
+- 9. Test one thing - commandments (system_menu.groups.8.items[])
+- 10. Wrap up (system_menu.groups.9)
+- 10. Wrap up - commandments (system_menu.groups.9.items[])
+- 11. Local network visitors and the phone app (system_menu.groups.10)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
+- GOPOD system texts
+- System reload (system_text)
+- Comm check (system_text)
+- Interview from game (system_text)
+- Robot call (system_text)
+- System edit (system_text)
+- System extras (system_text)
+- System locate (system_text)
+- System more (system_text)
+- System play (system_text)
+- System robots (system_text)
+- System search (system_text)
+- System set (system_text)
+- System tests (system_text)
+- System tour (system_text)
+- System voices (system_text)
+- System window more (system_text)
+- Thinking line (system_text)
+- Lingo improver (system_text)
+- Scrolls (system_text)
+- Value points golden (system_text)
+- Voice profiles (system_text)
+- Typed system (system_text)
+- System check (system_text)
+- System status (system_text)
+- Voices report (system_text)
+- Probers make (system_text)
+- Robots off (system_text)
+- Run check (system_text)
+- System alias (system_text)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
+- The company
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
+- The CRUSHN8R CREW'd news station
+- About
+- The crew here
+- History
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
+- Goverlord
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
+- Display
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/chalk-bored.md
+- CHALK BORED
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.CHALK)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/README.md
+- Gominions
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/barfallonyou-spewer.md
+- DOCTRINE BARFALLONYOU SPEWER
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Who I am
+- Role
+- My way through an answer
+- Signature
+- Voice
+- Banter
+- The name
+- Lingo
+- DocBS (docbs)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-1.md
+- Brobot 1
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Who I am
+- The robot
+- Banter
+- The DocBS dial at zero - the shared Brobots persona
+- The name
+- Lingo
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-2.md
+- Brobot 2
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Who I am
+- The robot
+- Banter
+- The PipTA dial at zero - the shared Brobots persona
+- My game welcome (comm_check.game_welcome.flavours)
+- The name
+- Lingo
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/pippen-stall.md
+- PIPPEN STALL
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Who I am
+- Role
+- My way through an answer
+- Signature
+- Voice
+- Banter
+- The name
+- Lingo
+- What PipTA stands for
+- What PipTA does - DocBS roasts a line with a fake equation; PipTA...
+- The dial - DocBS's share is its dial; PipTA's
+- PipTA chains - one for each DocBS chain
+- PipTA's prompts - DocBS has slot_prompt, colour_prompt and colour_prompt_18
+- PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/dials/docbs/
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/README.md
+- Interns
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/cache-pyc.md
+- Cache PYC
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.CACHE PYC)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/git-repo.md
+- Git Repo
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.GIT REPO)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/README.md
+- Session
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/playhead-zuminto.md
+- PLAYHEAD ZUMINTU
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.PLAYHEAD)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/README.md
+- Social media
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/cameo-looks.md
+- CAMEO LOOKS
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.CAMEO)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/README.md
+- System
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/elle-elle-ehm-gemma.md
+- ELLE-ELLE EHM GEMMA
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- Where my settings live
+- My settings (managers.personas.GEMMA)
+- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
+- My eyes' camera, the first one found (gemma_eyes.device)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/README.md
+- Security
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnfh.md
+- Intel 404 PNFH
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.INTEL 404 PNFH)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnft.md
+- Intel 404 PNFT
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.INTEL 404 PNFT)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/keynote-vale.md
+- KEYNOTE VALE
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.BUTLER)
+- My system persona (reporter_voices)
+- My run lines (session)
+- Comm check lines (comm_check)
+- Language model lines (llm)
+- USB device lines (numpad_ptt)
+- Numpad lines (numpad_ptt.texts)
+- host_personas BUTLER (host_personas.BUTLER)
+- host_personas BUTLER - handover (host_personas.BUTLER.handover)
+- My Got it (chat_moves.got_it.BUTLER)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/goverlord-brain.md
+- GOVERLORD
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.GOVERLORD)
+- The brain bubble (brain_chain)
+- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
+- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo (brain_chain.lookup_files)
+- Words too common to pick a card on their own (brain_chain.lookup_skip)
+- The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
+- The brain's lines, in order (brain_chain.lines)
+- The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
+- The guided task flow (brain_chain.flow)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/master-crushn8r.md
+- MASTER CRUSHN8R
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
+- the mic check
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/02_who_we_are.md
+- who we are
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/03_brothers.md
+- us two brothers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/04_doc_and_pip.md
+- Doc and Pip
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/chapter.md
+- Warm-up
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
+- Brobot 0
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
+- our whole story
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
+- the comeback
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
+- the community path
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
+- Brobot 0 and the comeback
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
+- what GOPOD is
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/02_gomads.md
+- the Gomads
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/03_gopod_words.md
+- GOPOD lingo
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
+- why real robots
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/chapter.md
+- What GOPOD is
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
+- how we teach
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/02_doc_and_pip_workbook.md
+- the workbook
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/03_fractions_and_decimals.md
+- fractions and decimals
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
+- the teacher's tells
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
+- How Doc and Pip teach
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
+- being on GOPOD
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
+- The brain and the rig
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/chapter.md
+- Show and tell
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
+- bingo nights
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
+- foodmath recipes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/chapter.md
+- Bingo and foodmath
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
+- personality math
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/03_newsletter.md
+- keeping up with us
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
+- Websites
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/chapter.md
+- Livestream: AI Wordplay! Explain the MAth!
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/chapter.md
+- Social media
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
+- Accessmath: GOPOD for everyone
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/02_bookings.md
+- bookings - a day of parties
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/05_birthday_and_merch.md
+- birthdays and merch
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/chapter.md
+- Booking
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
+- our legacy
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
+- due credit
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
+- how to GOPOD Yourself
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/chapter.md
+- Legacy and wrap-up
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
+- Paradise Gaming Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
+- games at Paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
+- visiting Paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
+- Paradise and the community
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
+- Paradise's grand opening
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/chapter.md
+- Paradise Gaming Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
+- Windsor Police Service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
+- police services and access
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
+- police community programs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/04_police_careers.md
+- police careers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
+- police and public safety
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
+- thank you for your service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/chapter.md
+- Windsor Police Service - Thank You for Your Service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
+- Windsor Family Health Team
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
+- becoming a patient
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
+- team-based primary care
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
+- the Team Care Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
+- health workshops
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
+- WFHT for providers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
+- Windsor Family Health Team - Comprehensive Primary Care in Windsor
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
+- Go for it
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/README.md
+- Groups
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-doc-and-pip.md
+- Doc and Pip
+- Our group
+- Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gomads.md
+- The Gomads
+- Our group
+- Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gopod-system.md
+- GOPOD System
+- Our group
+- Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-interns.md
+- The Interns
+- Our group
+- Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
+- The Security Guards
+- Our group
+- Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
+- Booking the Brobots
+- Booking
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
+- Math Aftermath News
+- Our roles
+- Our employees - Gominions: GOPOD hosts and performers, on the two Brobots (the dial at 100%)
+- Our employees - Gominions: GOPOD party-brobot reps (the dial at 0%)
+- Our employees - CRUSHN8R CREW'd news station Gomads mentoring interns
+- Our employees - CRUSHN8R CREW'd news station Interns in training
+- Our employees - GOPOD security guards
+- Our employees - GOPOD System
+- Our company
+- House rules
+- How every answer is made, for any persona
+- A bubble's scaffold, in order (bubble_scaffold.order)
+- Our templates - copy one to start something new; the rules are here
+- Our routines
+- Our outline
+- The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro (company_intro.lines)
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - Personas
 - The folders are the chain of command
@@ -1036,669 +1699,6 @@
 - Step 9: the Weather Kit link (live_weather)
 - A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order (answer_shapes.shapes)
 - How each step is known in an answer (answer_shapes.marks)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/README.md
-- Admin
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/goverlord-brain.md
-- GOVERLORD
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.GOVERLORD)
-- The brain bubble (brain_chain)
-- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
-- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo (brain_chain.lookup_files)
-- Words too common to pick a card on their own (brain_chain.lookup_skip)
-- The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
-- The brain's lines, in order (brain_chain.lines)
-- The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
-- The guided task flow (brain_chain.flow)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/keynote-vale.md
-- KEYNOTE VALE
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.BUTLER)
-- My system persona (reporter_voices)
-- My run lines (session)
-- Comm check lines (comm_check)
-- Language model lines (llm)
-- USB device lines (numpad_ptt)
-- Numpad lines (numpad_ptt.texts)
-- host_personas BUTLER (host_personas.BUTLER)
-- host_personas BUTLER - handover (host_personas.BUTLER.handover)
-- My Got it (chat_moves.got_it.BUTLER)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/master-crushn8r.md
-- MASTER CRUSHN8R
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/README.md
-- Display
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/chalk-bored.md
-- CHALK BORED
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CHALK)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/README.md
-- Interns
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/cache-pyc.md
-- Cache PYC
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CACHE PYC)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/git-repo.md
-- Git Repo
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.GIT REPO)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/README.md
-- Session
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/playhead-zuminto.md
-- PLAYHEAD ZUMINTU
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.PLAYHEAD)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/README.md
-- Social media
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/cameo-looks.md
-- CAMEO LOOKS
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CAMEO)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/README.md
-- System
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/elle-elle-ehm-gemma.md
-- ELLE-ELLE EHM GEMMA
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- Where my settings live
-- My settings (managers.personas.GEMMA)
-- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
-- My eyes' camera, the first one found (gemma_eyes.device)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/README.md
-- Security
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnfh.md
-- Intel 404 PNFH
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.INTEL 404 PNFH)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnft.md
-- Intel 404 PNFT
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.INTEL 404 PNFT)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/README.md
-- Gominions
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/barfallonyou-spewer.md
-- DOCTRINE BARFALLONYOU SPEWER
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Who I am
-- Role
-- My way through an answer
-- Signature
-- Voice
-- Banter
-- The name
-- Lingo
-- DocBS (docbs)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/brobot-1.md
-- Brobot 1
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Who I am
-- The robot
-- Banter
-- The DocBS dial at zero - the shared Brobots persona
-- The name
-- Lingo
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/brobot-2.md
-- Brobot 2
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Who I am
-- The robot
-- Banter
-- The PipTA dial at zero - the shared Brobots persona
-- My game welcome (comm_check.game_welcome.flavours)
-- The name
-- Lingo
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/pippen-stall.md
-- PIPPEN STALL
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Who I am
-- Role
-- My way through an answer
-- Signature
-- Voice
-- Banter
-- The name
-- Lingo
-- What PipTA stands for
-- What PipTA does - DocBS roasts a line with a fake equation; PipTA...
-- The dial - DocBS's share is its dial; PipTA's
-- PipTA chains - one for each DocBS chain
-- PipTA's prompts - DocBS has slot_prompt, colour_prompt and colour_prompt_18
-- PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/dials/docbs/
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/01_checks.md
-- the mic check
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/02_who_we_are.md
-- who we are
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/03_brothers.md
-- us two brothers
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/04_doc_and_pip.md
-- Doc and Pip
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/chapter.md
-- Warm-up
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
-- Brobot 0
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
-- our whole story
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
-- the comeback
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
-- the community path
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
-- Brobot 0 and the comeback
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/01_gopod.md
-- what GOPOD is
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/02_gomads.md
-- the Gomads
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/03_gopod_words.md
-- GOPOD lingo
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
-- why real robots
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/chapter.md
-- What GOPOD is
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
-- how we teach
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/02_doc_and_pip_workbook.md
-- the workbook
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/03_fractions_and_decimals.md
-- fractions and decimals
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
-- the teacher's tells
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
-- How Doc and Pip teach
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
-- being on GOPOD
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/chapter.md
-- The brain and the rig
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/06_show_and_tell/chapter.md
-- Show and tell
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
-- bingo nights
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
-- foodmath recipes
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/chapter.md
-- Bingo and foodmath
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/02_personalitymath_demo.md
-- personality math
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/03_newsletter.md
-- keeping up with us
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/chapter.md
-- Websites
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/09_livestream/chapter.md
-- Livestream: AI Wordplay! Explain the MAth!
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/10_social_media/chapter.md
-- Social media
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/11_accessmath/chapter.md
-- Accessmath: GOPOD for everyone
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/02_bookings.md
-- bookings - a day of parties
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/05_birthday_and_merch.md
-- birthdays and merch
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/chapter.md
-- Booking
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
-- our legacy
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
-- due credit
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
-- how to GOPOD Yourself
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
-- Legacy and wrap-up
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
-- Paradise Gaming Centre
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
-- games at Paradise
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
-- visiting Paradise
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
-- Paradise and the community
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
-- Paradise's grand opening
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
-- Paradise Gaming Centre
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
-- Windsor Police Service
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
-- police services and access
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
-- police community programs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/04_police_careers.md
-- police careers
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
-- police and public safety
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
-- thank you for your service
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
-- Windsor Police Service - Thank You for Your Service
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
-- Windsor Family Health Team
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
-- becoming a patient
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
-- team-based primary care
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
-- the Team Care Centre
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
-- health workshops
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
-- WFHT for providers
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/chapter.md
-- Windsor Family Health Team - Comprehensive Primary Care in Windsor
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
-- Go for it
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
-- Groups
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md
-- Doc and Pip
-- Our group
-- Our members
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-gomads.md
-- The Gomads
-- Our group
-- Our members
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-gopod-system.md
-- GOPOD System
-- Our group
-- Our members
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-interns.md
-- The Interns
-- Our group
-- Our members
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-security-guards.md
-- The Security Guards
-- Our group
-- Our members
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/README.md
-- System cards
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/chat-page-words.md
-- The chat page's words
-- The page's words (page_text) (page_text)
-- The thanks (chat_hold) (chat_hold)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/comm-check.md
-- The comm check
-- Tell me about yourself. (comm_check.rounds_later.0)
-- Tell me all about yourself. (comm_check.rounds_later.1)
-- Hey {name}, who all else is here with us? (comm_check.rounds_later.2)
-- Tell me about your interns. (comm_check.rounds_later.3)
-- The crew brain bubble - KEYS' once, at the handover; the company is said here, not in every intro (comm_check.crew[])
-- The game welcome (comm_check.game_welcome)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/goverlord-system.md
-- Goverlord's system words
-- numpad_ptt texts (numpad_ptt.texts)
-- Page sync (page_sync)
-- A command in plain words, said to someone else (keys_command)
-- Line queue (line_queue)
-- Record session (record_session)
-- System menu (system_menu)
-- system_menu copy (system_menu.copy)
-- system_menu copy - all (system_menu.copy.all)
-- System search (system_search)
-- System tour (system_tour)
-- Scrolls (torah)
-- Visitors (visitors)
-- doc_robot (visual_sources.ring.0)
-- pip_robot (visual_sources.ring.1)
-- usb_c920 (visual_sources.ring.2)
-- qr_codes second (qr_codes.second)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-map.md
-- The numpad map - who each key talks to
-- The map
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-mapper.md
-- The numpad mapper
-- The "." key - any persona: name who you ask; no name, the topic's owner answers (numpad_ptt.any)
-- The * key's name - the picker, the header and the key all say it (numpad_ptt)
-- The keyboard picker's words (numpad_ptt.picker)
-- The README's cast table (readme_cast)
-- USB numpad - The map (numpad_maps.usb)
-- USB numpad - The fixed lanes - not part of the KP0-9 grid (numpad_maps.usb.fixed_lanes)
-- USB numpad - Lane 000 - Exit (numpad_maps.usb.fixed_lanes.000)
-- USB numpad - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.usb.fixed_lanes.KP0)
-- USB numpad - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.usb.fixed_lanes.*)
-- USB numpad - Lane / - Skip (numpad_maps.usb.fixed_lanes./)
-- USB numpad - KP0, NumLock on - Butler (numpad_maps.usb.numlock_on.KP0)
-- USB numpad - KP1, NumLock on - Doc (numpad_maps.usb.numlock_on.KP1)
-- USB numpad - KP2, NumLock on - Pip (numpad_maps.usb.numlock_on.KP2)
-- USB numpad - KP3, NumLock on - Git Repo (numpad_maps.usb.numlock_on.KP3)
-- USB numpad - KP4, NumLock on - Cache PYC (numpad_maps.usb.numlock_on.KP4)
-- USB numpad - KP5, NumLock on - Intel 404 PNFH (numpad_maps.usb.numlock_on.KP5)
-- USB numpad - KP6, NumLock on - Intel 404 PNFT (numpad_maps.usb.numlock_on.KP6)
-- USB numpad - KP7, NumLock on - CHALK (numpad_maps.usb.numlock_on.KP7)
-- USB numpad - KP8, NumLock on - PLAYHEAD (numpad_maps.usb.numlock_on.KP8)
-- USB numpad - KP9, NumLock on - CAMEO (numpad_maps.usb.numlock_on.KP9)
-- USB numpad - KP0, NumLock off - Goverlord (numpad_maps.usb.numlock_off.KP0)
-- USB numpad - KP1, NumLock off - Brobot 1 (numpad_maps.usb.numlock_off.KP1)
-- USB numpad - KP2, NumLock off - Brobot 2 (numpad_maps.usb.numlock_off.KP2)
-- USB numpad - KP3, NumLock off - GEMMA (numpad_maps.usb.numlock_off.KP3)
-- USB numpad - KP4, NumLock off - - (numpad_maps.usb.numlock_off.KP4)
-- USB numpad - KP5, NumLock off - - (numpad_maps.usb.numlock_off.KP5)
-- USB numpad - KP6, NumLock off - - (numpad_maps.usb.numlock_off.KP6)
-- USB numpad - KP7, NumLock off - CHALK (numpad_maps.usb.numlock_off.KP7)
-- USB numpad - KP8, NumLock off - PLAYHEAD (numpad_maps.usb.numlock_off.KP8)
-- USB numpad - KP9, NumLock off - - (numpad_maps.usb.numlock_off.KP9)
-- PC keyboard - The map (numpad_maps.pc)
-- PC keyboard - The fixed lanes - not part of the KP0-9 grid (numpad_maps.pc.fixed_lanes)
-- PC keyboard - Lane 000 - Exit (numpad_maps.pc.fixed_lanes.000)
-- PC keyboard - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.pc.fixed_lanes.KP0)
-- PC keyboard - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.pc.fixed_lanes.*)
-- PC keyboard - Lane / - Skip (numpad_maps.pc.fixed_lanes./)
-- PC keyboard - KP0, NumLock on - Butler (numpad_maps.pc.numlock_on.KP0)
-- PC keyboard - KP1, NumLock on - Doc (numpad_maps.pc.numlock_on.KP1)
-- PC keyboard - KP2, NumLock on - Pip (numpad_maps.pc.numlock_on.KP2)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/preshow.md
-- The pre-show and the sign-off
-- The opening, in order (reporter_voices.opening) (reporter_voices.opening)
-- The closing, in order (reporter_voices.closing) (reporter_voices.closing)
-- The reporters' labels and words (reporter_voices) (reporter_voices)
-- Their bubble labels (reporter_voices.labels) (reporter_voices.labels)
-- The warm-up (llm) (llm)
-- The sign-off, in order (sign_off.lines) (sign_off.lines)
-- The sign-off's words (sign_off) (sign_off)
-- The session's words (session) (session)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/scroller.md
-- The scroller
-- The scroll timings and places (chat_window)
-- The chat's own scroll bar (chat_window.scroll_bar)
-- The scroll bar's note (chat_window)
-- Highlight scroll (highlight_scroll)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-help.md
-- GOPOD system help
-- The help list, in order (system_help.lines)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-menu.md
-- The system menu (the Scrolls)
-- 1. Restart and check (system_menu.groups.0)
-- 1. Restart and check - tour (system_menu.groups.0.tour[])
-- 1. Restart and check - commandments (system_menu.groups.0.items[])
-- 2. Play (system_menu.groups.1)
-- 2. Play - tour (system_menu.groups.1.tour[])
-- 2. Play - commandments (system_menu.groups.1.items[])
-- 3. Edit words and settings (system_menu.groups.2)
-- 3. Edit words and settings - tour (system_menu.groups.2.tour[])
-- 3. Edit words and settings - commandments (system_menu.groups.2.items[])
-- 4. Find (system_menu.groups.3)
-- 4. Find - tour (system_menu.groups.3.tour[])
-- 4. Find - commandments (system_menu.groups.3.items[])
-- 5. Apply (system_menu.groups.4)
-- 5. Apply - tour (system_menu.groups.4.tour[])
-- 5. Apply - commandments (system_menu.groups.4.items[])
-- 6. Switches (system_menu.groups.5)
-- 6. Switches - tour (system_menu.groups.5.tour[])
-- 6. Switches - commandments (system_menu.groups.5.items[])
-- 7. Brobots (system_menu.groups.6)
-- 7. Brobots - tour (system_menu.groups.6.tour[])
-- 7. Brobots - commandments (system_menu.groups.6.items[])
-- 8. Tune moves (system_menu.groups.7)
-- 8. Tune moves - tour (system_menu.groups.7.tour[])
-- 8. Tune moves - commandments (system_menu.groups.7.items[])
-- 9. Test one thing (system_menu.groups.8)
-- 9. Test one thing - tour (system_menu.groups.8.tour[])
-- 9. Test one thing - commandments (system_menu.groups.8.items[])
-- 10. Wrap up (system_menu.groups.9)
-- 10. Wrap up - commandments (system_menu.groups.9.items[])
-- 11. Local network visitors and the phone app (system_menu.groups.10)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-texts.md
-- GOPOD system texts
-- System reload (system_text)
-- Comm check (system_text)
-- Interview from game (system_text)
-- Robot call (system_text)
-- System edit (system_text)
-- System extras (system_text)
-- System locate (system_text)
-- System more (system_text)
-- System play (system_text)
-- System robots (system_text)
-- System search (system_text)
-- System set (system_text)
-- System tests (system_text)
-- System tour (system_text)
-- System voices (system_text)
-- System window more (system_text)
-- Thinking line (system_text)
-- Lingo improver (system_text)
-- Scrolls (system_text)
-- Value points golden (system_text)
-- Voice profiles (system_text)
-- Typed system (system_text)
-- System check (system_text)
-- System status (system_text)
-- Voices report (system_text)
-- Probers make (system_text)
-- Robots off (system_text)
-- Run check (system_text)
-- System alias (system_text)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/README.md
-- The company
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/booking.md
-- Booking the Brobots
-- Booking
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/crushn8r_crewd_news_station.md
-- The CRUSHN8R CREW'd news station
-- About
-- The crew here
-- History
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/math-aftermath-news-channel.md
-- Math Aftermath News
-- Our roles
-- Our employees - Gominions: GOPOD hosts and performers, on the two Brobots (the dial at 100%)
-- Our employees - Gominions: GOPOD party-brobot reps (the dial at 0%)
-- Our employees - CRUSHN8R CREW'd news station Gomads mentoring interns
-- Our employees - CRUSHN8R CREW'd news station Interns in training
-- Our employees - GOPOD security guards
-- Our employees - GOPOD System
-- Our company
-- House rules
-- How every answer is made, for any persona
-- A bubble's scaffold, in order (bubble_scaffold.order)
-- Our templates - copy one to start something new; the rules are here
-- Our routines
-- Our outline
-- The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro (company_intro.lines)
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/photos.md
 - Photos - who sees what

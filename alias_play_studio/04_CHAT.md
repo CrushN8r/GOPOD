@@ -64,7 +64,7 @@ menu (🔊), and turns it off and closes it (🔇).
   always push-to-talk, even in the typing box; every other key types.
 - Holding 0 (`all_hold_seconds`, 0.5 s) is push-to-talk to All - Brobot 1 answers, then Brobot 2,
   like the keyboard's All button.
-- Who each key reaches: the numpad map ([`numpad-mapper.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-mapper.md)). **One place decides a key**: Wire-Pod's
+- Who each key reaches: the numpad map ([`numpad-mapper.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md)). **One place decides a key**: Wire-Pod's
   `gopodNumpadBrobot` - a Brobot, a voice persona, or not live - sent to the page as the map's
   `targets`; the page reads only that (no lookups of its own). `TestGopodNumpadTargetsOnePlace`.
 - **Numpad voices**: system menu, Edit words and settings, `system-voices` (page

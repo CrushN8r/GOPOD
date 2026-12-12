@@ -4,9 +4,9 @@
 GOVERLORD | who works for you? | math-aftermath-news-channel.md
 GOVERLORD | where do I start? | 01_gopod.md
 BUTLER | how does the weather work? | manager-takes.md, weather.md, cache-pyc.md, git-repo.md, weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md
-BUTLER | how do I subscribe to your newsletter? | gopod_yourself_qr.md, 03_newsletter.md
+BUTLER | how do I subscribe to your newsletter? | 03_newsletter.md, gopod_yourself_qr.md
 GEMMA | what do you do? | 02_who_we_are.md
-INTEL 404 PNFH | who do you guard? | dizzy-brobots.md, group-security-guards.md, nicknames.md, weather_run.md, math-aftermath-news-channel.md, group-chat-intro.md
+INTEL 404 PNFH | who do you guard? | group-security-guards.md, math-aftermath-news-channel.md
 CHALK | what's on the display? | README.md
 PLAYHEAD | what does the playhead do? | playhead-zuminto.md, README.md
 GIT REPO | who gets the weather details? | manager-takes.md, weather.md, cache-pyc.md, git-repo.md, weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md

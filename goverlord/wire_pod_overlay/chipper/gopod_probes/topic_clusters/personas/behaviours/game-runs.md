@@ -126,7 +126,7 @@
 6. not_a_test_phrases: []
 7. no_run_note: No Baby Brobots nap has been played yet - one short take of your own on dreaming, with attitude.
 8. pack: nap
-9. pack_about: The nap's own value points (gopod_probes/topic_clusters/personas/company/4_go_for_it/_always/05_nap.md; operator: "another scoped set of value points for the sleep song"), loaded for its questions before and after the nap, outside the chapters.
+9. pack_about: The nap's own value points (gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/05_nap.md; operator: "another scoped set of value points for the sleep song"), loaded for its questions before and after the nap, outside the chapters.
 10. closing: {}
 
 ## Run 3: Baby Brobots - experience - takes (game.runs.2.experience.takes)

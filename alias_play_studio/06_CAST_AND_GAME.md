@@ -30,8 +30,8 @@ The GOPOD game. Reveal these, in order, in your own words:
 </details>
 
 ## The cast
-- **Who's who:** the numpad map ([`numpad-mapper.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-mapper.md)) and
-  each persona's own card in [`personas/company/`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/) - the folders are the chain of
+- **Who's who:** the numpad map ([`numpad-mapper.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md)) and
+  each persona's own card in [`company/`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/) - the folders are the chain of
   command: Goverlord, KEYS the Butler, the Gomads and interns, the Gominions.
 - **Four personas, two robots:** Brobot 1 and Brobot 2 are party-bro GOPOD reps at the dial's 0%;
   DOC and PIP are the host and sidekick at 100%, answering from the same two robots.

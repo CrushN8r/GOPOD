@@ -4,13 +4,13 @@
 
 ---
 
-The rules for every template live in the company's Ops manual (personas/company/math-aftermath-news-channel.md, "## Our templates"); this folder is the copy-from example.
+The rules for every template live in the company's Ops manual (company/ops_manual/math-aftermath-news-channel.md, "## Our templates"); this folder is the copy-from example.
 
 A topic cluster is one chapter of the GOPOD game: a folder with a `chapter.md` and one topic
 file per topic - readable markdown files, the same format everywhere. The game's topics drive the repo: each topic tells one thing GOPOD presents,
 names the repo file that tells it in full, and shows up on [BROBOT_ASKS.md](../../../../../../BROBOT_ASKS.md).
 
-**To start a new cluster:** copy this folder into `gopod_probes/topic_clusters/personas/company/4_go_for_it/` as
+**To start a new cluster:** copy this folder into `gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/` as
 `NN_your_cluster/` (`NN` sets its place among the chapters), rename `01_example_topic.md`
 (`NN_topic_name.md` - the name after the number is the topic's name), and fill in each line.
 This folder itself is never loaded: only `chapters/` is.
@@ -21,7 +21,7 @@ This folder itself is never loaded: only `chapters/` is.
 `answer-chain-schema.md` (an answer chain) list the required and optional lines; the
 system check (`gopodSchemaCheck`, every restart) measures every game card in the root docs and every chapter against
 them, and lists a gap "to fix". Songs have theirs in `goverlord/runtime/songs/_new_song/song-schema.md`, personas in
-`personas/company/persona-schema.md`, the company in `personas/company/company-schema.md`.
+`company/persona-schema.md`, the company in `company/ops_manual/company-schema.md`.
 
 ## `chapter.md`
 
@@ -80,7 +80,7 @@ reader (`gopodTopicHeadKV`) for every kind.
 
 | Kind | Where | Its head | Its content |
 |---|---|---|---|
-| A topic | `gopod_probes/topic_clusters/personas/company/4_go_for_it/NN_*/NN_*.md` | the lines above | the value points, `1.` `2.` ... |
+| A topic | `gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/NN_*/NN_*.md` | the lines above | the value points, `1.` `2.` ... |
 | A persona profile | `gopod_probes/topic_clusters/personas/<name>.md` | `# <full name>`, `nickname`, `job`, `words`, `ask` | `## Self`, `## Voice`, `## Partner and banter`, `## The name`, each its points `1.` `2.` ... |
 
 A persona's labels - its full name (the `# ` label), nickname and job name - are written only in its

@@ -76,6 +76,110 @@ Tell me about section packets | goverlord/wire_pod_overlay/chipper/gopod_probes/
 Tell me about template 1 speech data | goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
 Tell me about tools | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 Tell me about gopoddirect | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
+Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
+Tell me about chat page words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
+Tell me about comm check | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
+Tell me about goverlord system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
+Tell me about numpad map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-map.md
+Tell me about numpad mapper | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
+Tell me about preshow | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
+Tell me about scroller | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
+Tell me about system help | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-help.md
+Tell me about system menu | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-menu.md
+Tell me about system texts | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
+Tell me about company | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
+Tell me about crushn8r crewd news station | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
+Tell me about goverlord | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
+Tell me about display | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
+Tell me about chalk bored | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/chalk-bored.md
+Tell me about gominions | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/README.md
+Tell me about barfallonyou spewer | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/barfallonyou-spewer.md
+Tell me about brobot 1 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-1.md
+Tell me about brobot 2 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-2.md
+Tell me about pippen stall | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/pippen-stall.md
+Tell me about interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/README.md
+Tell me about cache pyc | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/cache-pyc.md
+Tell me about git repo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/git-repo.md
+Tell me about session | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/README.md
+Tell me about playhead zuminto | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/playhead-zuminto.md
+Tell me about social media | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/README.md
+Tell me about cameo looks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/cameo-looks.md
+Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/README.md
+Tell me about elle elle ehm gemma | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/elle-elle-ehm-gemma.md
+Tell me about security | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/README.md
+Tell me about intel 404 pnfh | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnfh.md
+Tell me about intel 404 pnft | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnft.md
+Tell me about keynote vale | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/keynote-vale.md
+Tell me about goverlord brain | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/goverlord-brain.md
+Tell me about master crushn8r | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/master-crushn8r.md
+Tell me about checks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
+Tell me about we are | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/02_who_we_are.md
+Tell me about brothers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/03_brothers.md
+Tell me about doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/04_doc_and_pip.md
+Tell me about warm up | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/chapter.md
+Tell me about brobot zero | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
+Tell me about background | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
+Tell me about mission comeback | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
+Tell me about community path | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
+Tell me about brobot 0 and the comeback | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
+Tell me about gopod | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
+Tell me about gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/02_gomads.md
+Tell me about gopod words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/03_gopod_words.md
+Tell me about why real robots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
+Tell me about gopod is | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/chapter.md
+Tell me about teaching method | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
+Tell me about doc and pip workbook | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/02_doc_and_pip_workbook.md
+Tell me about fractions and decimals | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/03_fractions_and_decimals.md
+Tell me about teacher tells | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
+Tell me about doc and pip teach | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
+Tell me about on gopod | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
+Tell me about brain and the rig | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
+Tell me about show and tell | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/chapter.md
+Tell me about bingo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
+Tell me about foodmath recipes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
+Tell me about bingo and foodmath | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/chapter.md
+Tell me about personalitymath demo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
+Tell me about newsletter | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/03_newsletter.md
+Tell me about websites | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
+Tell me about livestream | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/chapter.md
+Tell me about social media | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/chapter.md
+Tell me about accessmath | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
+Tell me about bookings | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/02_bookings.md
+Tell me about birthday and merch | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/05_birthday_and_merch.md
+Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/chapter.md
+Tell me about legacy | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
+Tell me about due credit | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
+Tell me about gopod yourself | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
+Tell me about legacy and wrap up | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/chapter.md
+Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
+Tell me about games at paradise | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
+Tell me about visiting paradise | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
+Tell me about paradise and the community | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
+Tell me about paradise grand opening | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
+Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/chapter.md
+Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
+Tell me about police services and access | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
+Tell me about police community programs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
+Tell me about police careers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/04_police_careers.md
+Tell me about police and public safety | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
+Tell me about thank you for your service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
+Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/chapter.md
+Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
+Tell me about becoming a patient | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
+Tell me about team based primary care | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
+Tell me about team care centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
+Tell me about health workshops | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
+Tell me about wfht for providers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
+Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
+Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
+Tell me about groups | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/README.md
+Tell me about group doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-doc-and-pip.md
+Tell me about group gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gomads.md
+Tell me about group gopod system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gopod-system.md
+Tell me about group interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-interns.md
+Tell me about group security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
+Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
+Tell me about math aftermath news channel | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
 Tell me about personas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 Tell me about behaviours | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
 Tell me about addressing | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
@@ -117,110 +221,6 @@ Tell me about topics map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic
 Tell me about vector at heart | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
 Tell me about weather | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
 Tell me about weather run | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
-Tell me about admin | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/README.md
-Tell me about goverlord brain | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/goverlord-brain.md
-Tell me about keynote vale | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/keynote-vale.md
-Tell me about master crushn8r | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/master-crushn8r.md
-Tell me about display | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/README.md
-Tell me about chalk bored | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/chalk-bored.md
-Tell me about interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/README.md
-Tell me about cache pyc | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/cache-pyc.md
-Tell me about git repo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/git-repo.md
-Tell me about session | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/README.md
-Tell me about playhead zuminto | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/playhead-zuminto.md
-Tell me about social media | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/README.md
-Tell me about cameo looks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/cameo-looks.md
-Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/README.md
-Tell me about elle elle ehm gemma | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/elle-elle-ehm-gemma.md
-Tell me about security | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/README.md
-Tell me about intel 404 pnfh | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnfh.md
-Tell me about intel 404 pnft | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnft.md
-Tell me about gominions | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/README.md
-Tell me about barfallonyou spewer | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/barfallonyou-spewer.md
-Tell me about brobot 1 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/brobot-1.md
-Tell me about brobot 2 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/brobot-2.md
-Tell me about pippen stall | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/pippen-stall.md
-Tell me about checks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/01_checks.md
-Tell me about we are | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/02_who_we_are.md
-Tell me about brothers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/03_brothers.md
-Tell me about doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/04_doc_and_pip.md
-Tell me about warm up | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/chapter.md
-Tell me about brobot zero | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
-Tell me about background | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
-Tell me about mission comeback | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
-Tell me about community path | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
-Tell me about brobot 0 and the comeback | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
-Tell me about gopod | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/01_gopod.md
-Tell me about gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/02_gomads.md
-Tell me about gopod words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/03_gopod_words.md
-Tell me about why real robots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
-Tell me about gopod is | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/chapter.md
-Tell me about teaching method | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
-Tell me about doc and pip workbook | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/02_doc_and_pip_workbook.md
-Tell me about fractions and decimals | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/03_fractions_and_decimals.md
-Tell me about teacher tells | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
-Tell me about doc and pip teach | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
-Tell me about on gopod | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
-Tell me about brain and the rig | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/chapter.md
-Tell me about show and tell | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/06_show_and_tell/chapter.md
-Tell me about bingo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
-Tell me about foodmath recipes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
-Tell me about bingo and foodmath | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/chapter.md
-Tell me about personalitymath demo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/02_personalitymath_demo.md
-Tell me about newsletter | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/03_newsletter.md
-Tell me about websites | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/chapter.md
-Tell me about livestream | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/09_livestream/chapter.md
-Tell me about social media | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/10_social_media/chapter.md
-Tell me about accessmath | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/11_accessmath/chapter.md
-Tell me about bookings | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/02_bookings.md
-Tell me about birthday and merch | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/05_birthday_and_merch.md
-Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/chapter.md
-Tell me about legacy | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
-Tell me about due credit | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
-Tell me about gopod yourself | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
-Tell me about legacy and wrap up | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
-Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
-Tell me about games at paradise | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
-Tell me about visiting paradise | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
-Tell me about paradise and the community | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
-Tell me about paradise grand opening | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
-Tell me about paradise gaming centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
-Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
-Tell me about police services and access | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
-Tell me about police community programs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
-Tell me about police careers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/04_police_careers.md
-Tell me about police and public safety | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
-Tell me about thank you for your service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
-Tell me about windsor police service | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
-Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
-Tell me about becoming a patient | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
-Tell me about team based primary care | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
-Tell me about team care centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
-Tell me about health workshops | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
-Tell me about wfht for providers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
-Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/chapter.md
-Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
-Tell me about groups | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
-Tell me about group doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md
-Tell me about group gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-gomads.md
-Tell me about group gopod system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-gopod-system.md
-Tell me about group interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-interns.md
-Tell me about group security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-security-guards.md
-Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/README.md
-Tell me about chat page words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/chat-page-words.md
-Tell me about comm check | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/comm-check.md
-Tell me about goverlord system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/goverlord-system.md
-Tell me about numpad map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-map.md
-Tell me about numpad mapper | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-mapper.md
-Tell me about preshow | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/preshow.md
-Tell me about scroller | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/scroller.md
-Tell me about system help | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-help.md
-Tell me about system menu | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-menu.md
-Tell me about system texts | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-texts.md
-Tell me about company | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/README.md
-Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/booking.md
-Tell me about crushn8r crewd news station | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/crushn8r_crewd_news_station.md
-Tell me about math aftermath news channel | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/math-aftermath-news-channel.md
 Tell me about photos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/photos.md
 Tell me about logger | goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
 Tell me about vars | goverlord/wire_pod_overlay/chipper/pkg/vars/README.md

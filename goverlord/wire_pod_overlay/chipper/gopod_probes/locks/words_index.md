@@ -221,6 +221,318 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - words: gopoddirect, gopod direct
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
+- words: system, system cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
+- words: chat page words, chat page s words
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
+- words: comm check
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
+- words: goverlord system, goverlord s system words, scrolls, visitors
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-map.md
+- words: numpad map, map
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
+- words: numpad mapper
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
+- words: preshow, session s words
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
+- words: scroller
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-help.md
+- words: system help, gopod system help
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-menu.md
+- words: system menu
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
+- words: system texts, gopod system texts
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
+- words: company
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
+- words: crushn8r crewd news station, crushn8r crew d news station, about, crew here, history
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
+- words: goverlord
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
+- words: display
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/chalk-bored.md
+- words: chalk bored
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/README.md
+- words: gominions
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/barfallonyou-spewer.md
+- words: barfallonyou spewer, doctrine barfallonyou spewer, role, my way through an answer, signature, docbs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-1.md
+- words: brobot 1, robot
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-2.md
+- words: brobot 2, robot
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/pippen-stall.md
+- words: pippen stall, role, my way through an answer, signature, pipta stands for
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/README.md
+- words: interns
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/cache-pyc.md
+- words: cache pyc
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/git-repo.md
+- words: git repo
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/README.md
+- words: session, gig, gigs, sessions, booking, bookings, assignment
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/playhead-zuminto.md
+- words: playhead zuminto, playhead zumintu
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/README.md
+- words: social media
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/cameo-looks.md
+- words: cameo looks
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/README.md
+- words: system
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/elle-elle-ehm-gemma.md
+- words: elle elle ehm gemma, where my settings live
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/README.md
+- words: security
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnfh.md
+- words: intel 404 pnfh
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnft.md
+- words: intel 404 pnft
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/keynote-vale.md
+- words: keynote vale, my run lines, language model lines
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/goverlord-brain.md
+- words: goverlord brain
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/master-crushn8r.md
+- words: master crushn8r
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
+- words: checks, mic check, can you hear me, are you there, are you here, who heard me, are you brobot, you brobot 1, you brobot 2
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/02_who_we_are.md
+- words: we are, yourself, who are you two, who are you guys, introduce, identify yourself, identification, your identification, identity, your identity, your name, your job, your role, what do you do, supposed to be doing, doing here, which robot, which brobot, what's going on, type of brobot
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/03_brothers.md
+- words: brothers, us two brothers, brother, bro bought, asleep, nod off, alone, work alone, just the two, two of you, you two, partner, work together, agree, add to, anything to add, elaborate, said so far, what was said, same or different, didn't mention, goofball, goofy
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/04_doc_and_pip.md
+- words: doc and pip, doc, pip, full name, real name, spewer, pippen stall, pip install, docbs, pipta, featured characters, who will you become
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/chapter.md
+- words: warm up
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
+- words: brobot zero, brobot 0, behind you, who's behind, who is behind, crushn8r, real talk
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
+- words: background, whole story, all about you, all about yourself, all about yourselves, everything about you, your story, the story, who built, built you, give up, gave up, then what, what happened next, came back, comeback, 2020, pandemic, covid
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
+- words: mission comeback, comeback, mission, downtown mission, enterprise program, community program, come back through, came back through, where did he come back
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
+- words: community path, community, launch pad, give back, print shop
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
+- words: brobot 0 and the comeback
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
+- words: gopod, goverlord, gomads, gominions, under the hood, how does gopod work, gopod works, managers, workers, gomad, gominion, how do i start, where do i start, where to start, get started, what is this, what's this, what is all this
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/02_gomads.md
+- words: gomads, gomad, go mad, go mads, gonads
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/03_gopod_words.md
+- words: gopod words, gopod lingo, golden, dinner before dessert, demo of a demo, lingo, slang, funny words, weird names, funny names
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
+- words: why real robots, real robots, why robots, why real, ai slop, slop, ai filler, filler, unique, why vector, why vectors
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/chapter.md
+- words: gopod is
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
+- words: teaching method, we teach, teach, teaching, how do you teach, school, schools, classroom, students, learning, education, desirable difficulties, why is pip wrong, lesson, lessons, joke on
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/02_doc_and_pip_workbook.md
+- words: doc and pip workbook, workbook, math book, homework, answer key, worksheet, no credit for close, e for effort
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/03_fractions_and_decimals.md
+- words: fractions and decimals, fraction, fractions, decimal, decimals, convert, converting, half, a quarter, three quarters, a third, a ninth, repeating, recurring, simplify, show me the math, do the math
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
+- words: teacher tells, teacher s tells, teacher, teachers, seven tells, pip defender, watching the room
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
+- words: doc and pip teach
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
+- words: on gopod, being on gopod, are you on, you on, are you chatgpt, are you chat gpt, are you gpt, are you alexa, are you siri, are you an ai, are you ai
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
+- words: brain and the rig
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/chapter.md
+- words: show and tell
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
+- words: bingo, bingo nights, gobingo, caller, number call, bingo card, seniors bingo, perspective, did you have fun, was that fun, did you like
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
+- words: foodmath recipes, recipe, recipes, fudge, pudding, muffin, muffins, cocoa, food cars, party food, foodmath, food math, chocolate bingo, kids lane, adults lane, kit, party kit
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/chapter.md
+- words: bingo and foodmath
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
+- words: personalitymath demo, personality math, personalitymath, how people are wired, is this you, website by dinner
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/03_newsletter.md
+- words: newsletter, keeping up with us, keep up, subscribe, email, crew, crew'd, mailing list, keep up with
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
+- words: websites
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/chapter.md
+- words: livestream
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/chapter.md
+- words: social media
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
+- words: accessmath
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/02_bookings.md
+- words: bookings, bookings a day of parties, party, let's go, let's do it, fun, hang out, normal day, typical day, your day, day in the life, rapid fire, walk me through, morning sessions, afternoon sessions, evening sessions, morning gigs, afternoon gigs, evening gigs, morning shows, afternoon shows, evening shows, mornings, afternoons, evenings, morning bookings, afternoon bookings, evening bookings, morning & afternoon, morning and afternoon, at night, nights, custom events, events, in the evening, times of day, custom event, gig, gigs, session, sessions, booking, assignment
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/05_birthday_and_merch.md
+- words: birthday and merch, birthdays and merch, birthday, birthdays, hot wheels, merch, t-shirt, t-shirts, tee, tees, mug, mugs, cameo, gift, gifts
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/chapter.md
+- words: booking, gig, gigs, session, sessions, bookings, assignment
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
+- words: legacy, lesson, how to think, what's the point, why do this, class dismissed
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
+- words: due credit, granny, gangster granny, gangsta, grandma, who helped, sparkly bling cap, driving her around
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
+- words: gopod yourself, to gopod yourself, interview over, what have we learned, what have we learnt, what did we learn, sum it up, recap
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/chapter.md
+- words: legacy and wrap up
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
+- words: paradise gaming centre, paradise gaming center, paradise gaming, paradise casino, paradise bingo, casino, paradise hours, paradise games, pod games, games room, prize pots, games at paradise, casino games, paradise casino games, play-on-demand, play on demand, progressive jackpot, progressive jackpots, passport loyalty, passport program, electronic bingo, paper bingo, dougall avenue, dougall ave, visiting paradise, paradise parking, concessions, visiting the casino, daytime sessions, evening sessions, cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars, paradise and the community, caesars windsor, casino charities, local charities, paradise grand opening, paradise opening, grand opening, casino opening, casino grand opening, regulars, paradise promotions, responsible play, connexontario
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
+- words: games at paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
+- words: visiting paradise
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
+- words: paradise and the community
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
+- words: paradise grand opening, paradise s grand opening
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/chapter.md
+- words: paradise gaming centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
+- words: windsor police service, windsor police, wps, goyeau street, windsorpolice.ca, police non-emergency, police headquarters, police record check, record check, record checks, online crime reporting, online reporting, collision reporting centre, non-emergency, victim support, survivor support, public access hours, vip program, values influences and peers, youth in policing, yipi, auxiliary patrol, problem-oriented policing, pop unit, crisis response team, nurse police team, police week, community programs, police outreach, police careers, police recruitment, police cadet, cadet path, join the police, specialty units, recruitment process, why join, crime prevention, border city, windsor-detroit, public safety, local agencies, diverse communities, thank you for your service, police appreciation, support our police, civilian members, support staff, youth pathways, community safety
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
+- words: police services and access
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
+- words: police community programs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/04_police_careers.md
+- words: police careers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
+- words: police and public safety
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
+- words: thank you for your service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/chapter.md
+- words: windsor police service
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
+- words: windsor family health team, windsor fht, wfht, family health team, jackson park health centre, mcdougall street, mcdougall st, windsorfht.ca, appointment only, walk-in, coordinated care, health care connect, new patients, become a patient, rostered patient, rostered patients, booking appointments, urgent care, team-based primary care, team based primary care, lifespan care, nurse practitioners, nurse practitioner, hospitals and specialists, team care centre, team care center, eat4life, one team recovery, allied health, foot care, mental health supports, chronic conditions, dietitian, health workshops, group workshops, self-management, healthy living programs, community sessions, partnerships, referrals, solo physicians, model of health and wellbeing, interprofessional approach, affiliate with the team care centre, quality improvement, primary care system
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
+- words: becoming a patient
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
+- words: team based primary care
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
+- words: team care centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
+- words: health workshops
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
+- words: wfht for providers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
+- words: windsor family health team
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
+- words: go for it
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/README.md
+- words: groups
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-doc-and-pip.md
+- words: group doc and pip, doc and pip
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gomads.md
+- words: group gomads, gomads
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gopod-system.md
+- words: group gopod system, gopod system
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-interns.md
+- words: group interns, interns
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
+- words: group security guards, security guards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
+- words: booking, booking the brobots, gig, gigs, session, sessions, bookings, assignment
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
+- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, routines, outline
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - words: personas, persona card, four personas two robots, schemas
 
@@ -343,318 +655,6 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 - words: weather run
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/README.md
-- words: admin
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/goverlord-brain.md
-- words: goverlord brain, goverlord
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/keynote-vale.md
-- words: keynote vale, my run lines, language model lines
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/1_admin/master-crushn8r.md
-- words: master crushn8r
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/README.md
-- words: display
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/display/chalk-bored.md
-- words: chalk bored
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/README.md
-- words: interns
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/cache-pyc.md
-- words: cache pyc
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/interns/git-repo.md
-- words: git repo
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/README.md
-- words: session, gig, gigs, sessions, booking, bookings, assignment
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/session/playhead-zuminto.md
-- words: playhead zuminto, playhead zumintu
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/README.md
-- words: social media
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/social_media/cameo-looks.md
-- words: cameo looks
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/README.md
-- words: system
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/elle-elle-ehm-gemma.md
-- words: elle elle ehm gemma, where my settings live
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/README.md
-- words: security
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnfh.md
-- words: intel 404 pnfh
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/2_gomads/system/security/intel-404-pnft.md
-- words: intel 404 pnft
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/README.md
-- words: gominions
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/barfallonyou-spewer.md
-- words: barfallonyou spewer, doctrine barfallonyou spewer, role, my way through an answer, signature, docbs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/brobot-1.md
-- words: brobot 1, robot
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/brobot-2.md
-- words: brobot 2, robot
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/3_gominions/pippen-stall.md
-- words: pippen stall, role, my way through an answer, signature, pipta stands for
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/01_checks.md
-- words: checks, mic check, can you hear me, are you there, are you here, who heard me, are you brobot, you brobot 1, you brobot 2
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/02_who_we_are.md
-- words: we are, yourself, who are you two, who are you guys, introduce, identify yourself, identification, your identification, identity, your identity, your name, your job, your role, what do you do, supposed to be doing, doing here, which robot, which brobot, what's going on, type of brobot
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/03_brothers.md
-- words: brothers, us two brothers, brother, bro bought, asleep, nod off, alone, work alone, just the two, two of you, you two, partner, work together, agree, add to, anything to add, elaborate, said so far, what was said, same or different, didn't mention, goofball, goofy
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/04_doc_and_pip.md
-- words: doc and pip, doc, pip, full name, real name, spewer, pippen stall, pip install, docbs, pipta, featured characters, who will you become
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/01_warm_up/chapter.md
-- words: warm up
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
-- words: brobot zero, brobot 0, behind you, who's behind, who is behind, crushn8r, real talk
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
-- words: background, whole story, all about you, all about yourself, all about yourselves, everything about you, your story, the story, who built, built you, give up, gave up, then what, what happened next, came back, comeback, 2020, pandemic, covid
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/03_mission_comeback.md
-- words: mission comeback, comeback, mission, downtown mission, enterprise program, community program, come back through, came back through, where did he come back
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/04_community_path.md
-- words: community path, community, launch pad, give back, print shop
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
-- words: brobot 0 and the comeback
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/01_gopod.md
-- words: gopod, goverlord, gomads, gominions, under the hood, how does gopod work, gopod works, managers, workers, gomad, gominion, how do i start, where do i start, where to start, get started, what is this, what's this, what is all this
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/02_gomads.md
-- words: gomads, gomad, go mad, go mads, gonads
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/03_gopod_words.md
-- words: gopod words, gopod lingo, golden, dinner before dessert, demo of a demo, lingo, slang, funny words, weird names, funny names
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/04_why_real_robots.md
-- words: why real robots, real robots, why robots, why real, ai slop, slop, ai filler, filler, unique, why vector, why vectors
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/03_what_gopod_is/chapter.md
-- words: gopod is
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
-- words: teaching method, we teach, teach, teaching, how do you teach, school, schools, classroom, students, learning, education, desirable difficulties, why is pip wrong, lesson, lessons, joke on
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/02_doc_and_pip_workbook.md
-- words: doc and pip workbook, workbook, math book, homework, answer key, worksheet, no credit for close, e for effort
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/03_fractions_and_decimals.md
-- words: fractions and decimals, fraction, fractions, decimal, decimals, convert, converting, half, a quarter, three quarters, a third, a ninth, repeating, recurring, simplify, show me the math, do the math
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/04_teacher_tells.md
-- words: teacher tells, teacher s tells, teacher, teachers, seven tells, pip defender, watching the room
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
-- words: doc and pip teach
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
-- words: on gopod, being on gopod, are you on, you on, are you chatgpt, are you chat gpt, are you gpt, are you alexa, are you siri, are you an ai, are you ai
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/05_the_brain_and_the_rig/chapter.md
-- words: brain and the rig
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/06_show_and_tell/chapter.md
-- words: show and tell
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
-- words: bingo, bingo nights, gobingo, caller, number call, bingo card, seniors bingo, perspective, did you have fun, was that fun, did you like
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
-- words: foodmath recipes, recipe, recipes, fudge, pudding, muffin, muffins, cocoa, food cars, party food, foodmath, food math, chocolate bingo, kids lane, adults lane, kit, party kit
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/07_bingo_and_foodmath/chapter.md
-- words: bingo and foodmath
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/02_personalitymath_demo.md
-- words: personalitymath demo, personality math, personalitymath, how people are wired, is this you, website by dinner
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/03_newsletter.md
-- words: newsletter, keeping up with us, keep up, subscribe, email, crew, crew'd, mailing list, keep up with
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/08_websites/chapter.md
-- words: websites
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/09_livestream/chapter.md
-- words: livestream
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/10_social_media/chapter.md
-- words: social media
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/11_accessmath/chapter.md
-- words: accessmath
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/02_bookings.md
-- words: bookings, bookings a day of parties, party, let's go, let's do it, fun, hang out, normal day, typical day, your day, day in the life, rapid fire, walk me through, morning sessions, afternoon sessions, evening sessions, morning gigs, afternoon gigs, evening gigs, morning shows, afternoon shows, evening shows, mornings, afternoons, evenings, morning bookings, afternoon bookings, evening bookings, morning & afternoon, morning and afternoon, at night, nights, custom events, events, in the evening, times of day, custom event, gig, gigs, session, sessions, booking, assignment
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/05_birthday_and_merch.md
-- words: birthday and merch, birthdays and merch, birthday, birthdays, hot wheels, merch, t-shirt, t-shirts, tee, tees, mug, mugs, cameo, gift, gifts
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/12_booking/chapter.md
-- words: booking, gig, gigs, session, sessions, bookings, assignment
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
-- words: legacy, lesson, how to think, what's the point, why do this, class dismissed
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/02_due_credit.md
-- words: due credit, granny, gangster granny, gangsta, grandma, who helped, sparkly bling cap, driving her around
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
-- words: gopod yourself, to gopod yourself, interview over, what have we learned, what have we learnt, what did we learn, sum it up, recap
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/13_legacy_and_wrap_up/chapter.md
-- words: legacy and wrap up
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
-- words: paradise gaming centre, paradise gaming center, paradise gaming, paradise casino, paradise bingo, casino, paradise hours, paradise games, pod games, games room, prize pots, games at paradise, casino games, paradise casino games, play-on-demand, play on demand, progressive jackpot, progressive jackpots, passport loyalty, passport program, electronic bingo, paper bingo, dougall avenue, dougall ave, visiting paradise, paradise parking, concessions, visiting the casino, daytime sessions, evening sessions, cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars, paradise and the community, caesars windsor, casino charities, local charities, paradise grand opening, paradise opening, grand opening, casino opening, casino grand opening, regulars, paradise promotions, responsible play, connexontario
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/02_games_at_paradise.md
-- words: games at paradise
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/03_visiting_paradise.md
-- words: visiting paradise
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/04_paradise_and_the_community.md
-- words: paradise and the community
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/05_paradise_grand_opening.md
-- words: paradise grand opening, paradise s grand opening
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/14_paradise_gaming_centre/chapter.md
-- words: paradise gaming centre
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
-- words: windsor police service, windsor police, wps, goyeau street, windsorpolice.ca, police non-emergency, police headquarters, police record check, record check, record checks, online crime reporting, online reporting, collision reporting centre, non-emergency, victim support, survivor support, public access hours, vip program, values influences and peers, youth in policing, yipi, auxiliary patrol, problem-oriented policing, pop unit, crisis response team, nurse police team, police week, community programs, police outreach, police careers, police recruitment, police cadet, cadet path, join the police, specialty units, recruitment process, why join, crime prevention, border city, windsor-detroit, public safety, local agencies, diverse communities, thank you for your service, police appreciation, support our police, civilian members, support staff, youth pathways, community safety
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/02_police_services_and_access.md
-- words: police services and access
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/03_police_community_programs.md
-- words: police community programs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/04_police_careers.md
-- words: police careers
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/05_police_and_public_safety.md
-- words: police and public safety
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/06_thank_you_for_your_service.md
-- words: thank you for your service
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/15_windsor_police_service/chapter.md
-- words: windsor police service
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
-- words: windsor family health team, windsor fht, wfht, family health team, jackson park health centre, mcdougall street, mcdougall st, windsorfht.ca, appointment only, walk-in, coordinated care, health care connect, new patients, become a patient, rostered patient, rostered patients, booking appointments, urgent care, team-based primary care, team based primary care, lifespan care, nurse practitioners, nurse practitioner, hospitals and specialists, team care centre, team care center, eat4life, one team recovery, allied health, foot care, mental health supports, chronic conditions, dietitian, health workshops, group workshops, self-management, healthy living programs, community sessions, partnerships, referrals, solo physicians, model of health and wellbeing, interprofessional approach, affiliate with the team care centre, quality improvement, primary care system
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
-- words: becoming a patient
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/03_team_based_primary_care.md
-- words: team based primary care
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/04_team_care_centre.md
-- words: team care centre
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
-- words: health workshops
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
-- words: wfht for providers
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/16_windsor_family_health_team/chapter.md
-- words: windsor family health team
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_go_for_it/README.md
-- words: go for it
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/README.md
-- words: groups
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-doc-and-pip.md
-- words: group doc and pip, doc and pip
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-gomads.md
-- words: group gomads, gomads
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-gopod-system.md
-- words: group gopod system, gopod system
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-interns.md
-- words: group interns, interns
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/4_groups/group-security-guards.md
-- words: group security guards, security guards
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/README.md
-- words: system, system cards
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/chat-page-words.md
-- words: chat page words, chat page s words
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/comm-check.md
-- words: comm check
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/goverlord-system.md
-- words: goverlord system, goverlord s system words, scrolls, visitors
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-map.md
-- words: numpad map, map
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/numpad-mapper.md
-- words: numpad mapper
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/preshow.md
-- words: preshow, session s words
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/scroller.md
-- words: scroller
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-help.md
-- words: system help, gopod system help
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-menu.md
-- words: system menu
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/99_system/system-texts.md
-- words: system texts, gopod system texts
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/README.md
-- words: company
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/booking.md
-- words: booking, booking the brobots, gig, gigs, session, sessions, bookings, assignment
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/crushn8r_crewd_news_station.md
-- words: crushn8r crewd news station, crushn8r crew d news station, about, crew here, history
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/company/math-aftermath-news-channel.md
-- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, routines, outline
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/photos.md
 - words: photos, photos who sees what

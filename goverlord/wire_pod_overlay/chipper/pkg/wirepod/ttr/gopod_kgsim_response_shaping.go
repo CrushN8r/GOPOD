@@ -606,7 +606,7 @@ func gopodReplyShapeSection(brobot string) string {
 }
 
 // gopodQuestionFacts is what this question needs to know: the topic packs its words trigger
-// (gopod_probes/topic_clusters/personas/company/4_go_for_it/) and the Bingo note.
+// (gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/) and the Bingo note.
 func gopodQuestionFacts(userMessage string) string {
 	return gopodQuestionFactsFor("", userMessage)
 }
