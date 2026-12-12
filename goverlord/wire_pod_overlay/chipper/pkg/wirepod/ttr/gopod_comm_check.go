@@ -174,8 +174,9 @@ func gopodCommCheckCrewLines(host string) []string {
 			}
 		}
 	}
-	// Each persona card by the folder it sits in - any card in a folder under the company's, but a
-	// group's ("group-") or a schema; named by its nickname.
+	// Each job folder in the company (its head card's "- **assigned to:**" line) and the persona
+	// cards it names - the persona cards live in their own folder, the company only assigns them;
+	// each named by its nickname.
 	type card struct {
 		path, nick string
 		names      []string
@@ -183,31 +184,34 @@ func gopodCommCheckCrewLines(host string) []string {
 	hostFile := filepath.Clean(gopodPersonaProfileFileIn(gopodBrobotsSettings.PersonaProfiles.Folder, host))
 	byDir := map[string][]card{}
 	_ = filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".md") || strings.HasPrefix(d.Name(), "group-") || strings.Contains(d.Name(), "schema") || gopodIsHeadCard(d.Name()) {
+		if err != nil || d.IsDir() || !gopodIsHeadCard(d.Name()) {
 			return nil
 		}
 		rel, err := filepath.Rel(dir, filepath.Dir(p))
 		if err != nil {
 			return nil
 		}
-		head, _ := gopodPersonaProfileReadFile(p)
-		nick := strings.TrimSpace(head["nickname"])
-		if nick == "" {
-			return nil
-		}
-		name := ""
-		if data, err := os.ReadFile(p); err == nil {
-			if first := strings.SplitN(string(data), "\n", 2)[0]; strings.HasPrefix(first, "# ") {
-				name = strings.TrimSpace(first[2:])
+		for _, who := range gopodAssignedTo(p) {
+			f := gopodPersonaProfileFileIn(gopodBrobotsSettings.PersonaProfiles.Folder, who)
+			head, _ := gopodPersonaProfileReadFile(f)
+			nick := strings.TrimSpace(head["nickname"])
+			if nick == "" {
+				continue
 			}
-		}
-		c := card{path: filepath.Clean(p), nick: nick, names: []string{nick, name}}
-		for w := range gopodBrobotsSettings.HostPersonas {
-			if f := gopodPersonaProfileFileIn(gopodBrobotsSettings.PersonaProfiles.Folder, w); f != "" && filepath.Clean(f) == c.path {
-				c.names = append(c.names, w, gopodCallName(w))
+			name := ""
+			if data, err := os.ReadFile(f); err == nil {
+				if first := strings.SplitN(string(data), "\n", 2)[0]; strings.HasPrefix(first, "# ") {
+					name = strings.TrimSpace(first[2:])
+				}
 			}
+			c := card{path: filepath.Clean(f), nick: nick, names: []string{nick, name, who}}
+			for w := range gopodBrobotsSettings.HostPersonas {
+				if g := gopodPersonaProfileFileIn(gopodBrobotsSettings.PersonaProfiles.Folder, w); g != "" && filepath.Clean(g) == c.path {
+					c.names = append(c.names, w, gopodCallName(w))
+				}
+			}
+			byDir[rel] = append(byDir[rel], c)
 		}
-		byDir[rel] = append(byDir[rel], c)
 		return nil
 	})
 	var dirs []string
@@ -504,6 +508,36 @@ func gopodApplyCommCheckSong(s *gopodBrobotsSettingsFile) {
 			}{texts[st.StepID], st.Keys, st.Asker, st.Self})
 		}
 	}
+}
+
+// gopodAssignedTo: who a job folder's head card assigns the job to ("- **assigned to:** Brobot 1,
+// DOC") - the company assigns, the persona cards stay in their own folder.
+func gopodAssignedTo(headCard string) []string {
+	data, err := os.ReadFile(headCard)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for _, line := range strings.Split(string(data), "\n") {
+		t := strings.TrimSpace(line)
+		if t == "---" {
+			break
+		}
+		if k, v, ok := gopodTopicHeadKV(t); ok && k == "assigned to" {
+			for _, n := range strings.Split(v, ",") {
+				if n = strings.TrimSpace(n); n != "" {
+					out = append(out, n)
+				}
+			}
+		}
+	}
+	return out
+}
+
+// gopodIsPersonaCard: a persona's own card - its head has a nickname - wherever it sits.
+func gopodIsPersonaCard(path string) bool {
+	head, _ := gopodPersonaProfileReadFile(path)
+	return strings.TrimSpace(head["nickname"]) != ""
 }
 
 // ## EOF

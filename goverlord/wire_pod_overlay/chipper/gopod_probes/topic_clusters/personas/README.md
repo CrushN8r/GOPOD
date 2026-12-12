@@ -1,6 +1,6 @@
 # Personas
 
-- **summary:** One card per chat participant.
+- **summary:** One card per chat participant - who each one is; the company assigns their jobs.
 
 ---
 

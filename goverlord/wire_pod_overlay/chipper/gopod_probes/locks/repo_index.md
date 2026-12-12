@@ -847,254 +847,23 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 - Display
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/chalk-bored.md
-- CHALK BORED
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CHALK)
-- My intro guide
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/README.md
 - Gominions
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/barfallonyou-spewer.md
-- DOCTRINE BARFALLONYOU SPEWER
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Who I am
-- Role
-- My way through an answer
-- Signature
-- Voice
-- Banter
-- The name
-- Lingo
-- DocBS (docbs)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-1.md
-- Brobot 1
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Who I am
-- The robot
-- Banter
-- The DocBS dial at zero - the shared Brobots persona
-- The name
-- Lingo
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/brobot-2.md
-- Brobot 2
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Who I am
-- The robot
-- Banter
-- The PipTA dial at zero - the shared Brobots persona
-- My game welcome (comm_check.game_welcome.flavours)
-- The name
-- Lingo
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/pippen-stall.md
-- PIPPEN STALL
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Who I am
-- Role
-- My way through an answer
-- Signature
-- Voice
-- Banter
-- The name
-- Lingo
-- What PipTA stands for
-- What PipTA does - DocBS roasts a line with a fake equation; PipTA...
-- The dial - DocBS's share is its dial; PipTA's
-- PipTA chains - one for each DocBS chain
-- PipTA's prompts - DocBS has slot_prompt, colour_prompt and colour_prompt_18
-- PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/dials/docbs/
-- My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/README.md
 - Interns
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/cache-pyc.md
-- Cache PYC
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CACHE PYC)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/git-repo.md
-- Git Repo
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.GIT REPO)
-- My intro guide
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/README.md
 - Session
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/session/playhead-zuminto.md
-- PLAYHEAD ZUMINTU
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.PLAYHEAD)
-- My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/README.md
 - Social media
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/cameo-looks.md
-- CAMEO LOOKS
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CAMEO)
-- My intro guide
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/README.md
 - System
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/elle-elle-ehm-gemma.md
-- ELLE-ELLE EHM GEMMA
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- Where my settings live
-- My settings (managers.personas.GEMMA)
-- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
-- My eyes' camera, the first one found (gemma_eyes.device)
-- My intro guide
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/README.md
 - Security
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnfh.md
-- Intel 404 PNFH
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.INTEL 404 PNFH)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/intel-404-pnft.md
-- Intel 404 PNFT
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.INTEL 404 PNFT)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/keynote-vale.md
-- KEYNOTE VALE
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.BUTLER)
-- My system persona (reporter_voices)
-- My run lines (session)
-- Comm check lines (comm_check)
-- Language model lines (llm)
-- USB device lines (numpad_ptt)
-- Numpad lines (numpad_ptt.texts)
-- host_personas BUTLER (host_personas.BUTLER)
-- host_personas BUTLER - handover (host_personas.BUTLER.handover)
-- My Got it (chat_moves.got_it.BUTLER)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/goverlord-brain.md
-- GOVERLORD
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.GOVERLORD)
-- The brain bubble (brain_chain)
-- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
-- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo (brain_chain.lookup_files)
-- Words too common to pick a card on their own (brain_chain.lookup_skip)
-- The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
-- The brain's lines, in order (brain_chain.lines)
-- The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
-- The guided task flow (brain_chain.flow)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/master-crushn8r.md
-- MASTER CRUSHN8R
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
 - the mic check
@@ -1638,6 +1407,10 @@
 - The quick look - enhance (photo.quick_look.enhance)
 - The camera's exposure for a photo (photo.camera)
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photos.md
+- Photos - who sees what
+- Photos
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/reply-rules.md
 - Reply rules
 - The word lists (reply_tighten)
@@ -1706,9 +1479,257 @@
 - A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order (answer_shapes.shapes)
 - How each step is known in an answer (answer_shapes.marks)
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/photos.md
-- Photos - who sees what
-- Photos
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
+- Brobots
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-1.md
+- Brobot 1
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Who I am
+- The robot
+- Banter
+- The DocBS dial at zero - the shared Brobots persona
+- The name
+- Lingo
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
+- Brobot 2
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Who I am
+- The robot
+- Banter
+- The PipTA dial at zero - the shared Brobots persona
+- My game welcome (comm_check.game_welcome.flavours)
+- The name
+- Lingo
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/README.md
+- Gomad
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/keynote-vale.md
+- KEYNOTE VALE
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.BUTLER)
+- My system persona (reporter_voices)
+- My run lines (session)
+- Comm check lines (comm_check)
+- Language model lines (llm)
+- USB device lines (numpad_ptt)
+- Numpad lines (numpad_ptt.texts)
+- host_personas BUTLER (host_personas.BUTLER)
+- host_personas BUTLER - handover (host_personas.BUTLER.handover)
+- My Got it (chat_moves.got_it.BUTLER)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/README.md
+- Gomads
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/cameo-looks.md
+- CAMEO LOOKS
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.CAMEO)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/chalk-bored.md
+- CHALK BORED
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.CHALK)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/elle-elle-ehm-gemma.md
+- ELLE-ELLE EHM GEMMA
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- Where my settings live
+- My settings (managers.personas.GEMMA)
+- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
+- My eyes' camera, the first one found (gemma_eyes.device)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/playhead-zuminto.md
+- PLAYHEAD ZUMINTU
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.PLAYHEAD)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md
+- Goverlord
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/goverlord-brain.md
+- GOVERLORD
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.GOVERLORD)
+- The brain bubble (brain_chain)
+- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
+- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo (brain_chain.lookup_files)
+- Words too common to pick a card on their own (brain_chain.lookup_skip)
+- The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
+- The brain's lines, in order (brain_chain.lines)
+- The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
+- The guided task flow (brain_chain.flow)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md
+- Hosts
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/barfallonyou-spewer.md
+- DOCTRINE BARFALLONYOU SPEWER
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Who I am
+- Role
+- My way through an answer
+- Signature
+- Voice
+- Banter
+- The name
+- Lingo
+- DocBS (docbs)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/pippen-stall.md
+- PIPPEN STALL
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Who I am
+- Role
+- My way through an answer
+- Signature
+- Voice
+- Banter
+- The name
+- Lingo
+- What PipTA stands for
+- What PipTA does - DocBS roasts a line with a fake equation; PipTA...
+- The dial - DocBS's share is its dial; PipTA's
+- PipTA chains - one for each DocBS chain
+- PipTA's prompts - DocBS has slot_prompt, colour_prompt and colour_prompt_18
+- PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/dials/docbs/
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
+- Interns
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/cache-pyc.md
+- Cache PYC
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.CACHE PYC)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
+- Git Repo
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.GIT REPO)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/master-crushn8r.md
+- MASTER CRUSHN8R
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/README.md
+- Security guards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnfh.md
+- Intel 404 PNFH
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.INTEL 404 PNFH)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnft.md
+- Intel 404 PNFT
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.INTEL 404 PNFT)
+- My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
 - Logger

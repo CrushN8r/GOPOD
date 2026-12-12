@@ -64,6 +64,10 @@ chapters), `company` (the company's own cards), `system` (the system's cards), `
 cards). The code finds those folders by this line, never by their path - move or rename a folder and
 keep its `holds` line, and nothing else changes.
 
+Personas and jobs are separate: a persona's own card lives in `personas/` (who it is); a job folder in
+`company/` says who holds the job in its head card: `- **assigned to:** Brobot 1, DOC`. Reassign a job
+by editing that line - no card moves.
+
 ## After adding a cluster
 
 1. Add a game question per value point on the card itself - an `ask N:` head line

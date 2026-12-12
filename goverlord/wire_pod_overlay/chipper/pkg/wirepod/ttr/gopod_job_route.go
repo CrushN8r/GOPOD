@@ -48,7 +48,7 @@ func gopodJobRoute(host, text string) string {
 		for _, c := range cards {
 			if gopodInFolderHolding(c.Path, "game") {
 				inGame = true
-			} else if gopodInFolderHolding(c.Path, "company") {
+			} else if gopodInFolderHolding(c.Path, "company") || gopodIsPersonaCard(c.Path) {
 				company = true
 			}
 		}
