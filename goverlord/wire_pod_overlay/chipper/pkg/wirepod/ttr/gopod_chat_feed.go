@@ -205,6 +205,9 @@ func gopodCut(text string, n int) string {
 // gopodFeedJournal prints a feed line: "GOPOD_FEED 42 Brobot 1 (to Brobot 2): words".
 func gopodFeedJournal(e gopodChatFeedEvent) {
 	head := e.Who
+	if e.Via == gopodFeedLiveVia && e.By != "" && e.By != e.Who {
+		head += " as " + e.By // the persona answering on his body
+	}
 	if e.To != "" && e.ToAs != "" {
 		head += " (to " + e.To + " as " + e.ToAs + ")"
 	} else if e.To != "" {

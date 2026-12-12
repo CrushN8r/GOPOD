@@ -478,7 +478,15 @@ func gopodSharedFeedNote(lines []gopodChatFeedEvent) string {
 		if runes := []rune(text); len(runes) > gopodSharedFeedLineMaxRunes {
 			text = string(runes[:gopodSharedFeedLineMaxRunes])
 		}
-		b.WriteString("\n" + e.Who + ": " + text)
+		who := e.Who
+		if strings.HasPrefix(who, "Operator") {
+			// the human's own lines: a system command is never theirs to remember; the rest is Brobot 0's
+			if strings.HasPrefix(strings.TrimSpace(text), "system-") {
+				continue
+			}
+			who = gopodBrobotsSettings.SharedChat.OperatorAs
+		}
+		b.WriteString("\n" + who + ": " + text)
 	}
 	return b.String()
 }

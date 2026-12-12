@@ -1,6 +1,6 @@
 # Livestream: AI Wordplay! Explain the MAth!
 
-- **words:** livestream, ai wordplay, the contest wheel, contest season, how a round plays
+- **words:** livestream, live stream, go live, stream, streaming, ai wordplay, the contest wheel, contest season, how a round plays
 - **summary:** Talking to an AI is already wordplay.
 
 ---

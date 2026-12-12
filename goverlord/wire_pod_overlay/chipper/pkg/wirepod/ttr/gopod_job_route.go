@@ -36,7 +36,7 @@ func gopodJobRoute(host, text string) string {
 		}
 		return rep
 	}
-	if gopodAsksContact(text) {
+	if gopodAsksContact(text) || gopodOwnJob(host, text) {
 		return host
 	}
 	owner := gopodAnyOwner(text)
@@ -86,6 +86,38 @@ func gopodJobRoute(host, text string) string {
 		return rep
 	}
 	return host
+}
+
+// gopodOwnJob: the line is about the host's own job - its words are in his card's summary or job
+// title ("watches Brobot 1's battery": a guard asked about that battery answers it himself).
+func gopodOwnJob(host, text string) bool {
+	f := gopodPersonaProfileFile(host)
+	if f == "" {
+		return false
+	}
+	c, ok := gopodLookupRead(f)
+	if !ok {
+		return false
+	}
+	words := gopodLookupMeaningful(text)
+	for _, n := range c.Names {
+		for _, t := range gopodLookupTokens(n) {
+			delete(words, t) // his own name isn't his job
+		}
+	}
+	var job []string
+	job = append(job, c.Lines...)
+	for _, l := range c.Body {
+		if strings.Contains(l, "job") {
+			job = append(job, l)
+		}
+	}
+	for _, t := range gopodLookupTokens(strings.Join(job, " ")) {
+		if words[t] {
+			return true
+		}
+	}
+	return false
 }
 
 // gopodGoverlordHandsDown: a line to Goverlord that isn't about him - he says his one cold line

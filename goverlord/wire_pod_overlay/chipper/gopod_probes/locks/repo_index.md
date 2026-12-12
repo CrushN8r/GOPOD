@@ -665,46 +665,46 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
 - The chat page's words
-- The page's words (page_text) (page_text)
-- The thanks (chat_hold) (chat_hold)
+- The page's words
+- The thanks
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
 - The comm check
-- Tell me about yourself. (comm_check.rounds_later.0)
-- Tell me all about yourself. (comm_check.rounds_later.1)
-- Hey {name}, who all else is here with us? (comm_check.rounds_later.2)
-- Tell me about your interns. (comm_check.rounds_later.3)
-- The crew brain bubble - KEYS' once, at the handover; the company is said here, not in every intro (comm_check.crew[])
-- The game welcome (comm_check.game_welcome)
+- Tell me about yourself.
+- Tell me all about yourself.
+- Hey {name}, who all else is here with us?
+- Tell me about your interns.
+- The crew brain bubble - KEYS' once, at the handover; the company is said here, not in every intro
+- The game welcome
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
 - Goverlord's system words
-- numpad_ptt texts (numpad_ptt.texts)
-- Page sync (page_sync)
-- A command in plain words, said to someone else (keys_command)
-- Line queue (line_queue)
-- Record session (record_session)
-- System menu (system_menu)
-- system_menu copy (system_menu.copy)
-- system_menu copy - all (system_menu.copy.all)
-- System search (system_search)
-- System tour (system_tour)
+- numpad_ptt texts
+- Page sync
+- A command in plain words, said to someone else
+- Line queue
+- Record session
+- System menu
+- system_menu copy
+- system_menu copy - all
+- System search
+- System tour
 - Scrolls (torah)
 - Visitors (visitors)
-- doc_robot (visual_sources.ring.0)
-- pip_robot (visual_sources.ring.1)
-- usb_c920 (visual_sources.ring.2)
-- qr_codes second (qr_codes.second)
+- doc_robot
+- pip_robot
+- usb_c920
+- qr_codes second
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
 - The numpad mapper
-- The "." key - any persona: name who you ask; no name, the topic's owner answers (numpad_ptt.any)
-- The * key's name - the picker, the header and the key all say it (numpad_ptt)
-- The keyboard picker's words (numpad_ptt.picker)
-- The README's cast table (readme_cast)
-- USB numpad - The map (numpad_maps.usb)
-- USB numpad - The fixed lanes - not part of the KP0-9 grid (numpad_maps.usb.fixed_lanes)
-- USB numpad - Lane 000 - Exit (numpad_maps.usb.fixed_lanes.000)
+- The "." key - any persona: name who you ask; no name, the topic's owner answers
+- The * key's name - the picker, the header and the key all say it
+- The keyboard picker's words
+- The README's cast table
+- USB numpad - The map
+- USB numpad - The fixed lanes - not part of the KP0-9 grid
+- USB numpad - Lane 000 - Exit
 - USB numpad - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.usb.fixed_lanes.KP0)
 - USB numpad - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.usb.fixed_lanes.*)
 - USB numpad - Lane / - Skip (numpad_maps.usb.fixed_lanes./)
@@ -728,9 +728,9 @@
 - USB numpad - KP7, NumLock off - CHALK (numpad_maps.usb.numlock_off.KP7)
 - USB numpad - KP8, NumLock off - PLAYHEAD (numpad_maps.usb.numlock_off.KP8)
 - USB numpad - KP9, NumLock off - - (numpad_maps.usb.numlock_off.KP9)
-- PC keyboard - The map (numpad_maps.pc)
-- PC keyboard - The fixed lanes - not part of the KP0-9 grid (numpad_maps.pc.fixed_lanes)
-- PC keyboard - Lane 000 - Exit (numpad_maps.pc.fixed_lanes.000)
+- PC keyboard - The map
+- PC keyboard - The fixed lanes - not part of the KP0-9 grid
+- PC keyboard - Lane 000 - Exit
 - PC keyboard - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.pc.fixed_lanes.KP0)
 - PC keyboard - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.pc.fixed_lanes.*)
 - PC keyboard - Lane / - Skip (numpad_maps.pc.fixed_lanes./)
@@ -740,90 +740,90 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
 - The pre-show and the sign-off
-- The opening, in order (reporter_voices.opening) (reporter_voices.opening)
-- The closing, in order (reporter_voices.closing) (reporter_voices.closing)
-- The reporters' labels and words (reporter_voices) (reporter_voices)
-- Their bubble labels (reporter_voices.labels) (reporter_voices.labels)
+- The opening, in order
+- The closing, in order
+- The reporters' labels and words
+- Their bubble labels
 - The warm-up (llm) (llm)
-- The sign-off, in order (sign_off.lines) (sign_off.lines)
-- The sign-off's words (sign_off) (sign_off)
+- The sign-off, in order
+- The sign-off's words
 - The session's words (session) (session)
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
 - The scroller
-- The scroll timings and places (chat_window)
-- The chat's own scroll bar (chat_window.scroll_bar)
-- The scroll bar's note (chat_window)
-- Highlight scroll (highlight_scroll)
+- The scroll timings and places
+- The chat's own scroll bar
+- The scroll bar's note
+- Highlight scroll
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-help.md
 - GOPOD system help
-- The help list, in order (system_help.lines)
+- The help list, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-menu.md
 - The system menu (the Scrolls)
-- 1. Restart and check (system_menu.groups.0)
-- 1. Restart and check - tour (system_menu.groups.0.tour[])
-- 1. Restart and check - commandments (system_menu.groups.0.items[])
-- 2. Play (system_menu.groups.1)
-- 2. Play - tour (system_menu.groups.1.tour[])
-- 2. Play - commandments (system_menu.groups.1.items[])
-- 3. Edit words and settings (system_menu.groups.2)
-- 3. Edit words and settings - tour (system_menu.groups.2.tour[])
-- 3. Edit words and settings - commandments (system_menu.groups.2.items[])
-- 4. Find (system_menu.groups.3)
-- 4. Find - tour (system_menu.groups.3.tour[])
-- 4. Find - commandments (system_menu.groups.3.items[])
-- 5. Apply (system_menu.groups.4)
-- 5. Apply - tour (system_menu.groups.4.tour[])
-- 5. Apply - commandments (system_menu.groups.4.items[])
-- 6. Switches (system_menu.groups.5)
-- 6. Switches - tour (system_menu.groups.5.tour[])
-- 6. Switches - commandments (system_menu.groups.5.items[])
-- 7. Brobots (system_menu.groups.6)
-- 7. Brobots - tour (system_menu.groups.6.tour[])
-- 7. Brobots - commandments (system_menu.groups.6.items[])
-- 8. Tune moves (system_menu.groups.7)
-- 8. Tune moves - tour (system_menu.groups.7.tour[])
-- 8. Tune moves - commandments (system_menu.groups.7.items[])
-- 9. Test one thing (system_menu.groups.8)
-- 9. Test one thing - tour (system_menu.groups.8.tour[])
-- 9. Test one thing - commandments (system_menu.groups.8.items[])
-- 10. Wrap up (system_menu.groups.9)
-- 10. Wrap up - commandments (system_menu.groups.9.items[])
-- 11. Local network visitors and the phone app (system_menu.groups.10)
+- 1. Restart and check
+- 1. Restart and check - tour
+- 1. Restart and check - commandments
+- 2. Play
+- 2. Play - tour
+- 2. Play - commandments
+- 3. Edit words and settings
+- 3. Edit words and settings - tour
+- 3. Edit words and settings - commandments
+- 4. Find
+- 4. Find - tour
+- 4. Find - commandments
+- 5. Apply
+- 5. Apply - tour
+- 5. Apply - commandments
+- 6. Switches
+- 6. Switches - tour
+- 6. Switches - commandments
+- 7. Brobots
+- 7. Brobots - tour
+- 7. Brobots - commandments
+- 8. Tune moves
+- 8. Tune moves - tour
+- 8. Tune moves - commandments
+- 9. Test one thing
+- 9. Test one thing - tour
+- 9. Test one thing - commandments
+- 10. Wrap up
+- 10. Wrap up - commandments
+- 11. Local network visitors and the phone app
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
 - GOPOD system texts
-- System reload (system_text)
-- Comm check (system_text)
-- Interview from game (system_text)
-- Robot call (system_text)
-- System edit (system_text)
-- System extras (system_text)
-- System locate (system_text)
-- System more (system_text)
-- System play (system_text)
-- System robots (system_text)
-- System search (system_text)
-- System set (system_text)
-- System tests (system_text)
-- System tour (system_text)
-- System voices (system_text)
-- System window more (system_text)
-- Thinking line (system_text)
-- Lingo improver (system_text)
-- Scrolls (system_text)
-- Value points golden (system_text)
-- Voice profiles (system_text)
-- Typed system (system_text)
-- System check (system_text)
-- System status (system_text)
-- Voices report (system_text)
-- Probers make (system_text)
-- Robots off (system_text)
-- Run check (system_text)
-- System alias (system_text)
+- System reload
+- Comm check
+- Interview from game
+- Robot call
+- System edit
+- System extras
+- System locate
+- System more
+- System play
+- System robots
+- System search
+- System set
+- System tests
+- System tour
+- System voices
+- System window more
+- Thinking line
+- Lingo improver
+- Scrolls
+- Value points golden
+- Voice profiles
+- Typed system
+- System check
+- System status
+- Voices report
+- Probers make
+- Robots off
+- Run check
+- System alias
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 - The company
@@ -1088,11 +1088,11 @@
 - Our company
 - House rules
 - How every answer is made, for any persona
-- A bubble's scaffold, in order (bubble_scaffold.order)
+- A bubble's scaffold, in order
 - Our templates - copy one to start something new; the rules are here
 - Our routines
 - Our outline
-- The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro (company_intro.lines)
+- The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - Personas
@@ -1117,70 +1117,70 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-answers.md
 - How the Brobots answer
-- answer_shapes marks (answer_shapes.marks)
-- Brobots setup (brobots_setup)
+- answer_shapes marks
+- Brobots setup
 - Brothers (brothers)
 - Top-level lines (.)
 - Top-level lines (.)
 - Top-level lines (.)
 - Top-level lines (.)
 - Greetings (greetings)
-- Host persona frames (host_persona_frames)
+- Host persona frames
 - Openers (openers)
-- Persona profiles (persona_profiles)
-- Point bubbles (point_bubbles)
-- point_bubbles hype (point_bubbles.hype)
-- Reply examples (reply_examples)
-- response_chains duo (response_chains.duo)
-- answers 1 (response_chains.duo.answers.0)
-- answers 2 (response_chains.duo.answers.1)
-- Session memory (session_memory)
-- Shared chat (shared_chat)
-- topic_groups brobots_math (topic_groups.brobots_math)
-- gopod_yourself lines (gopod_yourself.lines)
-- thanks (scripted_snippets.lines.0)
-- reply_mentions (scripted_snippets.lines.1)
-- reply_mentions (scripted_snippets.lines.2)
-- reminder (scripted_snippets.lines.3)
-- newsletter (scripted_snippets.lines.4)
+- Persona profiles
+- Point bubbles
+- point_bubbles hype
+- Reply examples
+- response_chains duo
+- answers 1
+- answers 2
+- Session memory
+- Shared chat
+- topic_groups brobots_math
+- gopod_yourself lines
+- thanks
+- reply_mentions
+- reply_mentions
+- reminder
+- newsletter
 - chat_moves got_it - Brobot 1 (chat_moves.got_it.Brobot 1)
 - chat_moves got_it - Brobot 2 (chat_moves.got_it.Brobot 2)
-- spoken_symbols words (spoken_symbols.words)
-- probers_make shapes (probers_make.shapes[])
+- spoken_symbols words
+- probers_make shapes
 - probers_make Brobot 1 shapes (probers_make.persona_shapes.Brobot 1[])
 - probers_make Brobot 2 shapes (probers_make.persona_shapes.Brobot 2[])
-- Help lookup (help_lookup)
+- Help lookup
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-brain.md
 - The Brobots' brain
 - Boundaries - the frozen root, read first
 - The brain chain - moved to Goverlord's card
-- A vague ask - the wide sweep's first pass (vague_asks)
-- The code's own lines (system_speech)
-- Before I answer (prebuild_context)
-- Before I answer, its lines in order (prebuild_context.lines)
+- A vague ask - the wide sweep's first pass
+- The code's own lines
+- Before I answer
+- Before I answer, its lines in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-bubbles.md
 - The Brobot bubbles - Gominion bubble orchestration
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobots.md
 - The Brobots - the shared persona
-- The name (brobots_prompt.blocks.0[])
-- Who we are (brobots_prompt.blocks.1[])
-- The vibe (brobots_prompt.blocks.2[])
-- Our job (brobots_prompt.blocks.3[])
-- Before every answer (brobots_prompt.blocks.4[])
-- How we talk (brobots_prompt.blocks.5[])
-- Overall (brobots_prompt.blocks.6[])
-- The send-off (brobots_prompt.blocks.7[])
-- The Brobots' own persona, at the dial's 0% only (brobots_prompt)
+- The name
+- Who we are
+- The vibe
+- Our job
+- Before every answer
+- How we talk
+- Overall
+- The send-off
+- The Brobots' own persona, at the dial's 0% only
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/bubble-notices.md
 - Bubble notices
-- Notices: egg (bubble_notices.egg)
-- Notices: native intent (bubble_notices.native_intent)
-- Value points notice (bubble_notices.value_points)
-- Value points notice: guide (bubble_notices.value_points.guide)
+- Notices: egg
+- Notices: native intent
+- Value points notice
+- Value points notice: guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
 - DOCBS: the master cookbook of response recipes
@@ -1212,45 +1212,45 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/chains.md
 - DocBS chains
-- equation roast (docbs.chains.0)
-- shorts: roast, riddle, reveal (docbs.chains.1)
-- roast, ratio, riddle (docbs.chains.2)
-- chaos calculus loop (docbs.chains.3)
-- the response pipeline (docbs.chains.4)
-- 11/10 (docbs.chains.5)
-- 1. Penis-size / “long and hard” inversion (docbs.chains.6)
-- 2. Attitude error 420,690 (docbs.chains.7)
-- 3. Big-O myth kill (docbs.chains.8)
-- 4. SQL SELECT * roast (docbs.chains.9)
-- 5. Recursion without base case (docbs.chains.10)
-- 6. Division by zero courage (docbs.chains.11)
-- 7. Rayleigh scattering / sky color (docbs.chains.12)
-- 8. Overfitting as memorized answer key (docbs.chains.13)
-- 9. Website slow / 8K images on 56k (docbs.chains.14)
-- 10. Python loop / missing colon (docbs.chains.15)
-- 11. Git push to main without tests (docbs.chains.16)
-- 12. Procrastination timebox (docbs.chains.17)
-- 13. GPU under-utilization (docbs.chains.18)
-- 14. NFT / speculative JPEG (docbs.chains.19)
-- 15. Resume as crash log (docbs.chains.20)
-- 16. Deployment fail / env mismatch (docbs.chains.21)
-- 17. Linter nits (docbs.chains.22)
-- 18. API that bites (docbs.chains.23)
-- 19. Push to prod without rollback (docbs.chains.24)
-- 20. Code suck honesty (docbs.chains.25)
-- 21. Comment thread rage (docbs.chains.26)
-- 22. Solder joint cold (docbs.chains.27)
-- 23. Belief × ∞ still zero correction (docbs.chains.28)
-- 24. Local maximum of effort (docbs.chains.29)
-- 25. Inverse proportion confidence/accuracy (docbs.chains.30)
-- 26. Phase transition to DocBS (docbs.chains.31)
-- 27. Eigenvalue of the ego (docbs.chains.32)
-- 28. Taylor expansion of the premise (docbs.chains.33)
-- 29. Steady-state sarcasm (docbs.chains.34)
-- 30. Impulse response to insult (docbs.chains.35)
-- 31. Transfer function of humor (docbs.chains.36)
-- 32. Lyapunov instability of claim (docbs.chains.37)
-- 33. Fourier of the rant (docbs.chains.38)
+- equation roast
+- shorts: roast, riddle, reveal
+- roast, ratio, riddle
+- chaos calculus loop
+- the response pipeline
+- 11/10
+- 1. Penis-size / “long and hard” inversion
+- 2. Attitude error 420,690
+- 3. Big-O myth kill
+- 4. SQL SELECT * roast
+- 5. Recursion without base case
+- 6. Division by zero courage
+- 7. Rayleigh scattering / sky color
+- 8. Overfitting as memorized answer key
+- 9. Website slow / 8K images on 56k
+- 10. Python loop / missing colon
+- 11. Git push to main without tests
+- 12. Procrastination timebox
+- 13. GPU under-utilization
+- 14. NFT / speculative JPEG
+- 15. Resume as crash log
+- 16. Deployment fail / env mismatch
+- 17. Linter nits
+- 18. API that bites
+- 19. Push to prod without rollback
+- 20. Code suck honesty
+- 21. Comment thread rage
+- 22. Solder joint cold
+- 23. Belief × ∞ still zero correction
+- 24. Local maximum of effort
+- 25. Inverse proportion confidence/accuracy
+- 26. Phase transition to DocBS
+- 27. Eigenvalue of the ego
+- 28. Taylor expansion of the premise
+- 29. Steady-state sarcasm
+- 30. Impulse response to insult
+- 31. Transfer function of humor
+- 32. Lyapunov instability of claim
+- 33. Fourier of the rant
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
 - DocBS library
@@ -1260,15 +1260,15 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
 - Dizzy Brobots
-- Before a freeze, reboot or battery drain: his dizzy line (battery_watch.lines)
-- Said after it only when he's off the charger (battery_watch.home_lines)
-- After a freeze, reboot or battery drain: back, his line (battery_watch.back_lines)
-- His robot didn't answer an answer's control request in time: a silent note in his bubble (robots_off)
-- "Are you (feeling) dizzy?" - the catchphrase, everyone asked (battery_watch)
-- How he is, asked (battery_watch.ask_states)
-- His guard's warning and his answer (battery_watch)
-- Before every run: the guards' security sweep (battery_watch)
-- Off the network: the key to reach his robot (battery_watch)
+- Before a freeze, reboot or battery drain: his dizzy line
+- Said after it only when he's off the charger
+- After a freeze, reboot or battery drain: back, his line
+- His robot didn't answer an answer's control request in time: a silent note in his bubble
+- "Are you (feeling) dizzy?" - the catchphrase, everyone asked
+- How he is, asked
+- His guard's warning and his answer
+- Before every run: the guards' security sweep
+- Off the network: the key to reach his robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/duo-handoff.md
 - Duo hand-offs - who hands what to whom
@@ -1276,78 +1276,78 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/easter_eggs.md
 - GOPOD Easter eggs
-- The eggs (topic_pictures)
-- Egg names (topic_pictures.egg_names)
-- Eggs found by their phrase (value_points.reminder_eggs)
+- The eggs
+- Egg names
+- Eggs found by their phrase
 - The photo egg (photo)
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-runs.md
 - The game's runs
-- Run 1: Interview (game.runs.0)
-- Run 1: Interview - experience (game.runs.0.experience)
-- Run 1: Interview - experience - closing (game.runs.0.experience.closing)
-- Run 2: Bingo Test (game.runs.1)
-- lines 1 (game.runs.1.lines.0)
-- lines 2 (game.runs.1.lines.1)
-- lines 3 (game.runs.1.lines.2)
-- lines 4 (game.runs.1.lines.3)
-- Run 2: Bingo Test - experience (game.runs.1.experience)
-- Run 2: Bingo Test - experience - pre_attitude (game.runs.1.experience.pre_attitude)
-- Run 2: Bingo Test - experience - post_attitude (game.runs.1.experience.post_attitude)
-- Run 2: Bingo Test - experience - after another run (game.runs.1.experience.after)
-- Run 2: Bingo Test - experience - closing (game.runs.1.experience.closing)
-- Run 2: Bingo Test - experience - takes (game.runs.1.experience.takes)
-- Run 3: Baby Brobots (game.runs.2)
-- lines 1 (game.runs.2.lines.0)
-- lines 2 (game.runs.2.lines.1)
-- Run 3: Baby Brobots - experience (game.runs.2.experience)
-- Run 3: Baby Brobots - experience - takes (game.runs.2.experience.takes)
-- Run 4: Fart Joke (game.runs.3)
-- lines 1 (game.runs.3.lines.0)
-- lines 2 (game.runs.3.lines.1)
-- Run 4: Fart Joke - experience (game.runs.3.experience)
-- Run 4: Fart Joke - experience - pre_attitude (game.runs.3.experience.pre_attitude)
-- Run 4: Fart Joke - experience - after another run (game.runs.3.experience.after)
-- Run 4: Fart Joke - experience - post_attitude (game.runs.3.experience.post_attitude)
-- Run 4: Fart Joke - experience - closing (game.runs.3.experience.closing)
-- Run 4: Fart Joke - experience - closing_riff (game.runs.3.experience.closing_riff)
-- Run 4: Fart Joke - experience - takes (game.runs.3.experience.takes)
-- Run 5: Rapid Fire (game.runs.4)
-- Run 5: Rapid Fire - experience (game.runs.4.experience)
-- Run 5: Rapid Fire - experience - closing (game.runs.4.experience.closing)
-- Run 6: Brobots Ready (game.runs.5)
-- Run 6: Brobots Ready - experience (game.runs.5.experience)
-- Run 6: Brobots Ready - experience - closing (game.runs.5.experience.closing)
+- Run 1: Interview
+- Run 1: Interview - experience
+- Run 1: Interview - experience - closing
+- Run 2: Bingo Test
+- lines 1
+- lines 2
+- lines 3
+- lines 4
+- Run 2: Bingo Test - experience
+- Run 2: Bingo Test - experience - pre_attitude
+- Run 2: Bingo Test - experience - post_attitude
+- Run 2: Bingo Test - experience - after another run
+- Run 2: Bingo Test - experience - closing
+- Run 2: Bingo Test - experience - takes
+- Run 3: Baby Brobots
+- lines 1
+- lines 2
+- Run 3: Baby Brobots - experience
+- Run 3: Baby Brobots - experience - takes
+- Run 4: Fart Joke
+- lines 1
+- lines 2
+- Run 4: Fart Joke - experience
+- Run 4: Fart Joke - experience - pre_attitude
+- Run 4: Fart Joke - experience - after another run
+- Run 4: Fart Joke - experience - post_attitude
+- Run 4: Fart Joke - experience - closing
+- Run 4: Fart Joke - experience - closing_riff
+- Run 4: Fart Joke - experience - takes
+- Run 5: Rapid Fire
+- Run 5: Rapid Fire - experience
+- Run 5: Rapid Fire - experience - closing
+- Run 6: Brobots Ready
+- Run 6: Brobots Ready - experience
+- Run 6: Brobots Ready - experience - closing
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-words.md
 - The game's words
 - The game (game)
-- Value points (value_points)
-- Value points: score bar (value_points.score_bar)
-- Topic asks (topic_asks)
+- Value points
+- Value points: score bar
+- Topic asks
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/golden_answers.md
 - GOPOD golden answers
-- The golden answers (golden_answers)
+- The golden answers
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/gopod_yourself_qr.md
 - GOPOD Yourself - the QR sequence (GOLDEN, locked)
 - The sequence, as it plays - [own] is the persona's own line, the rest the code says
-- Steps 2 and 5: the golden lines and the asks that call them (gopod_yourself_qr)
+- Steps 2 and 5: the golden lines and the asks that call them
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/group-chat-intro.md
 - The group chat intro (GOLDEN, locked)
-- The intro, said to the group (intro_recipe)
-- Guided Task Flow (brain_chain.flow)
-- Who opens the session (brain_chain)
-- A Brobot's intro + weather, in order (answer_chains.brobots_intro_weather)
+- The intro, said to the group
+- Guided Task Flow
+- Who opens the session
+- A Brobot's intro + weather, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/here-and-now.md
 - Here and now
-- Here and now (here_now) (here_now)
-- Genders (here_now.genders)
-- Voice genders (here_now.voice_genders)
-- The cast, in order (here_now.cast)
+- Here and now
+- Genders
+- Voice genders
+- The cast, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 - Host pairs
@@ -1358,36 +1358,36 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/interview.md
 - The interview
-- Interview script (interview_script)
-- Alright. Backstage just gave us the nod— it's that (interview_script.start_lines.0)
-- The whole thing's written. It's ready. It's happen (interview_script.start_lines.1)
-- Interview... starts... now. (interview_script.start_lines.2)
-- Interview build (interview_build)
-- experience_moves, in order (experience_moves[])
+- Interview script
+- Alright. Backstage just gave us the nod— it's that
+- The whole thing's written. It's ready. It's happen
+- Interview... starts... now.
+- Interview build
+- experience_moves, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/manager-takes.md
 - Manager takes
-- Take 1: weather (CACHE PYC) (managers.takes.0)
-- Take 2: url_qr (PLAYHEAD) (managers.takes.1)
-- Take 3: usb (GIT REPO) (managers.takes.2)
-- Take 4: time_place (PLAYHEAD) (managers.takes.3)
+- Take 1: weather (CACHE PYC)
+- Take 2: url_qr (PLAYHEAD)
+- Take 3: usb (GIT REPO)
+- Take 4: time_place (PLAYHEAD)
 - Managers (managers)
-- Staff refer the room to the GOPOD reps - the code ends a staff answer on this line, in place of an open question to the room (managers.staff_refer)
+- Staff refer the room to the GOPOD reps - the code ends a staff answer on this line, in place of an open question to the room
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 - Explain the Math
 - Math (math)
-- Math: lines (math.lines)
+- Math: lines
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/native-cube.md
 - The cube
-- intent_play_pickupcube (native_cube.intents.0)
-- intent_imperative_fetchcube (native_cube.intents.1)
-- intent_play_rollcube (native_cube.intents.2)
-- intent_play_popawheelie (native_cube.intents.3)
-- intent_play_keepaway (native_cube.intents.4)
-- intent_imperative_findcube (native_cube.intents.5)
-- intent_play_fistbump (native_cube.intents.6)
+- intent_play_pickupcube
+- intent_imperative_fetchcube
+- intent_play_rollcube
+- intent_play_popawheelie
+- intent_play_keepaway
+- intent_imperative_findcube
+- intent_play_fistbump
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/nicknames.md
 - GOPOD nicknames
@@ -1399,9 +1399,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photo.md
 - The photo
 - Photo (photo)
-- The quick look (photo.quick_look)
-- The quick look - enhance (photo.quick_look.enhance)
-- The camera's exposure for a photo (photo.camera)
+- The quick look
+- The quick look - enhance
+- The camera's exposure for a photo
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photos.md
 - Photos - who sees what
@@ -1409,21 +1409,21 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/reply-rules.md
 - Reply rules
-- The word lists (reply_tighten)
-- Brand words, "from: to" (reply_tighten.brand_words)
-- Clean politics (clean_politics)
-- clean_politics words (clean_politics.words[])
-- Never said, by anyone, anywhere - the roast battle too (clean_politics.never_words[])
-- Phrases never cut into pieces - said and lit whole, a phrase a line (live_split.keep_whole)
+- The word lists
+- Brand words, "from: to"
+- Clean politics
+- clean_politics words
+- Never said, by anyone, anywhere - the roast battle too
+- Phrases never cut into pieces - said and lit whole, a phrase a line
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 - The roast dial
-- The roast dial (roast_dial)
-- clean (roast_dial.levels.0)
-- roast (roast_dial.levels.1)
-- public 18+ (roast_dial.levels.2)
-- paid 18+ afterburner (roast_dial.levels.3)
-- The roast dial - sensitive_words (roast_dial.sensitive_words[])
+- The roast dial
+- clean
+- roast
+- public 18+
+- paid 18+ afterburner
+- The roast dial - sensitive_words
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 - Spice
@@ -1431,21 +1431,21 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/state_capitals.md
 - State and province capitals
-- US states, then Canadian provinces and territories (clean_politics.state_capitals)
+- US states, then Canadian provinces and territories
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topic-pictures.md
 - Topic pictures
-- Topic pictures (topic_pictures)
-- Topic pictures: cards (topic_pictures.cards)
-- Looked at when asked (topic_pictures.describe_on_ask)
+- Topic pictures
+- Topic pictures: cards
+- Looked at when asked
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topics-map.md
 - The topics' map
-- The core topics, by chapter (value_points.core_topics)
-- Funnel 1 (value_points.funnels.0[])
-- Funnel 2 (value_points.funnels.1[])
-- Funnel 3 (value_points.funnels.2[])
-- Topic links (value_points.topic_links)
+- The core topics, by chapter
+- Funnel 1
+- Funnel 2
+- Funnel 3
+- Topic links
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
 - Vector at heart
@@ -1457,23 +1457,23 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
 - Weather - who does what
 - The weather chain
-- Live weather (live_weather)
-- A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run (weather_about)
+- Live weather
+- A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 - The weather run (GOLDEN, locked)
 - The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: his greeting, report and take, then the Weather Kit link and the reminder). The steps' order here is the order played
 - Step 11: PLAYHEAD hands it to his intern Git Repo (managers)
-- Step 11: Thanks to the intern (bubble_notices.value_points)
-- Steps 2 and 7: A reports, B confirms - each in his own units (weather_lines)
-- Steps 3 and 8: what the model is asked for, around the weather (chain_prompts)
-- Step 2's sky line: A says one after his report, picked by the code by the sky and day or night (weather_sky_lines)
+- Step 11: Thanks to the intern
+- Steps 2 and 7: A reports, B confirms - each in his own units
+- Steps 3 and 8: what the model is asked for, around the weather
+- Step 2's sky line: A says one after his report, picked by the code by the sky and day or night
 - Step 4: the hand-over, Brobot 1 to Brobot 2 (host_personas.Brobot 1.handover)
 - Step 4: the hand-over, Brobot 2 to Brobot 1 (host_personas.Brobot 2.handover)
-- Step 2's sound: the weather sound plays as this lights up (weather_card)
-- Step 9: the Weather Kit link (live_weather)
-- A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order (answer_shapes.shapes)
-- How each step is known in an answer (answer_shapes.marks)
+- Step 2's sound: the weather sound plays as this lights up
+- Step 9: the Weather Kit link
+- A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order
+- How each step is known in an answer
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
 - Brobots
@@ -1504,7 +1504,7 @@
 - The robot
 - Banter
 - The PipTA dial at zero - the shared Brobots persona
-- My game welcome (comm_check.game_welcome.flavours)
+- My game welcome
 - The name
 - Lingo
 - My intro guide
@@ -1523,12 +1523,12 @@
 - The name
 - Lingo
 - My settings (managers.personas.BUTLER)
-- My system persona (reporter_voices)
+- My system persona
 - My run lines (session)
-- Comm check lines (comm_check)
+- Comm check lines
 - Language model lines (llm)
-- USB device lines (numpad_ptt)
-- Numpad lines (numpad_ptt.texts)
+- USB device lines
+- Numpad lines
 - host_personas BUTLER (host_personas.BUTLER)
 - host_personas BUTLER - handover (host_personas.BUTLER.handover)
 - My Got it (chat_moves.got_it.BUTLER)
@@ -1564,14 +1564,14 @@
 - The name
 - Lingo
 - My settings (managers.personas.GOVERLORD)
-- The brain bubble (brain_chain)
-- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word (brain_chain.intro_fact)
-- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo (brain_chain.lookup_files)
-- Words too common to pick a card on their own (brain_chain.lookup_skip)
-- The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
-- The brain's lines, in order (brain_chain.lines)
-- The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
-- The guided task flow (brain_chain.flow)
+- The brain bubble
+- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word
+- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo
+- Words too common to pick a card on their own
+- The look-up order - who am I? / where am I? > job > company > chat
+- The brain's lines, in order
+- The session's aura - the code fills it from what the session knows, the same for every persona this turn
+- The guided task flow
 - My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md
@@ -1732,8 +1732,8 @@
 - Lingo
 - Where my settings live
 - My settings (managers.personas.GEMMA)
-- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
-- My eyes' camera, the first one found (gemma_eyes.device)
+- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's
+- My eyes' camera, the first one found
 - My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/pkg/logger/README.md

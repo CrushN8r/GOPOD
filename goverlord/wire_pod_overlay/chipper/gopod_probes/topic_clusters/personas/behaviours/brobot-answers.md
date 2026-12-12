@@ -81,6 +81,7 @@
 ## Shared chat (shared_chat)
 1. forgotten_note: [Not a question - older chat is forgotten. If asked about something not in this chat, say you don't remember it.]
 2. performed_note: [Not a question - this is what the Brobots just performed for the audience (a scripted show, e.g. the Bingo test), shown on the chat screen:]
+3. operator_as: Brobot 0
 
 ## topic_groups brobots_math (topic_groups.brobots_math)
 1. topics: fractions_and_decimals |

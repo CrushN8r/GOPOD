@@ -11,5 +11,5 @@
 1. Two real robots, live in your room: Brobot 1 and Brobot 2 talk with your crowd, roast each other and play the GOPOD game - live or scripted, no internet needed.
 2. Who takes bookings: the GOPOD reps, Brobot 1 and Brobot 2 - anyone at GOPOD sends the room to them.
 3. How to book: email contact@crushn8r.ca - the room, the date, the crowd.
-4. Price: pricing is based per session requirements - the reply to your email gives the price.
+4. Price: what a booking costs is based per session requirements - the reply to your email gives the price.
 5. Birthdays: a live happy-birthday act is coming.

@@ -225,31 +225,31 @@
 - words: system, system cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
-- words: chat page words, chat page s words
+- words: chat page words, chat page s words, page s words, thanks
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
-- words: comm check
+- words: comm check, tell me about yourself, tell me all about yourself, tell me about your interns, game welcome
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
-- words: goverlord system, goverlord s system words, scrolls, visitors
+- words: goverlord system, goverlord s system words, numpad ptt texts, page sync, line queue, record session, system menu, system menu copy, system menu copy all, system search, system tour, scrolls, visitors, doc robot, pip robot, usb c920, qr codes second
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
-- words: numpad mapper
+- words: numpad mapper, keyboard picker s words, readme s cast table, usb numpad the map, usb numpad lane 000 exit, pc keyboard the map, pc keyboard lane 000 exit
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
-- words: preshow, session s words
+- words: preshow, opening in order, closing in order, reporters labels and words, their bubble labels, sign off in order, sign off s words, session s words
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
-- words: scroller
+- words: scroller, scroll timings and places, chat s own scroll bar, scroll bar s note, highlight scroll
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-help.md
-- words: system help, gopod system help
+- words: system help, gopod system help, help list in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-menu.md
-- words: system menu
+- words: system menu, restart and check, restart and check tour, restart and check commandments, play, play tour, play commandments, edit words and settings, edit words and settings tour, edit words and settings commandments, find, find tour, find commandments, apply, apply tour, apply commandments, switches, switches tour, switches commandments, brobots, brobots tour, brobots commandments, tune moves, tune moves tour, tune moves commandments, test one thing, test one thing tour, test one thing commandments, wrap up, wrap up commandments
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
-- words: system texts, gopod system texts
+- words: system texts, gopod system texts, system reload, interview from game, robot call, system edit, system extras, system locate, system more, system play, system robots, system search, system set, system tests, system tour, system voices, system window more, thinking line, lingo improver, scrolls, value points golden, voice profiles, typed system, system check, system status, voices report, probers make, robots off, run check, system alias
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 - words: company
@@ -300,7 +300,7 @@
 - words: warm up
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
-- words: brobot zero, brobot 0, behind you, who's behind, who is behind, crushn8r, real talk
+- words: brobot zero, brobot 0, behind you, who's behind, who is behind, master crushn8r, crushn8r, ron, real talk
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
 - words: background, whole story, all about you, all about yourself, all about yourselves, everything about you, your story, the story, who built, built you, give up, gave up, then what, what happened next, came back, comeback, 2020, pandemic, covid
@@ -315,7 +315,7 @@
 - words: brobot 0 and the comeback
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
-- words: gopod, goverlord, gomads, gominions, under the hood, how does gopod work, gopod works, managers, workers, gomad, gominion, how do i start, where do i start, where to start, get started, what is this, what's this, what is all this
+- words: gopod, goverlord, gomads, gominions, under the hood, how does gopod work, gopod works, managers, workers, gomad, gominion, how do i start, where do i start, where to start, get started, what is this, what's this, what is all this, what's gopod, what is gopod, what's goverlord
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/02_gomads.md
 - words: gomads, gomad, go mad, go mads, gonads
@@ -354,7 +354,7 @@
 - words: show and tell
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
-- words: bingo, bingo nights, gobingo, caller, number call, bingo card, seniors bingo, perspective, did you have fun, was that fun, did you like
+- words: bingo, bingo nights, gobingo, caller, number call, bingo card, seniors bingo, seniors home, seniors homes, senior home, senior centre, senior center, retirement home, nursing home, long-term care, care home, perspective, did you have fun, was that fun, did you like
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/02_foodmath_recipes.md
 - words: foodmath recipes, recipe, recipes, fudge, pudding, muffin, muffins, cocoa, food cars, party food, foodmath, food math, chocolate bingo, kids lane, adults lane, kit, party kit
@@ -489,7 +489,7 @@
 - words: booking, booking the brobots, gig, gigs, session, sessions, bookings, assignment
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
-- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, routines, outline
+- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, bubble s scaffold in order, routines, outline
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - words: personas, persona card, four personas two robots, schemas
@@ -504,31 +504,31 @@
 - words: big picture, summary
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-answers.md
-- words: brobot answers, brobots answer, brothers, greetings, openers
+- words: brobot answers, brobots answer, answer shapes marks, brobots setup, brothers, greetings, host persona frames, openers, persona profiles, point bubbles, point bubbles hype, reply examples, response chains duo, answers 1, answers 2, session memory, shared chat, topic groups brobots math, gopod yourself lines, thanks, reply mentions, reminder, newsletter, spoken symbols words, probers make shapes, help lookup
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-brain.md
-- words: brobot brain, brobots brain
+- words: brobot brain, brobots brain, code s own lines, before i answer
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-bubbles.md
 - words: brobot bubbles, brobot bubbles gominion bubble orchestration
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobots.md
-- words: brobots, brobots the shared persona
+- words: brobots, brobots the shared persona, we are, vibe, job, before every answer, we talk, overall, send off
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/bubble-notices.md
-- words: bubble notices
+- words: bubble notices, notices egg, notices native intent, value points notice, value points notice guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
-- words: docbs, every recipe is served, recipes, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, response pipeline, pantry every pool, library s 50, adding a recipe
+- words: docbs, every recipe is served, recipes, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, pantry every pool, library s 50, adding a recipe
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS_LIBRARY.md
-- words: docbs library, doctrine spewer, locked profile, response pipeline, catchphrase bank, best final prompts, golden formulas, formulaic chains of thought, usage notes
+- words: docbs library, doctrine spewer, locked profile, catchphrase bank, best final prompts, golden formulas, formulaic chains of thought, usage notes
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/README.md
 - words: docbs, docbs doc s brain wiring, master library
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/chains.md
-- words: chains, docbs chains
+- words: chains, docbs chains, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, attitude error 420 690, big o myth kill, sql select roast, recursion without base case, division by zero courage, rayleigh scattering sky color, overfitting as memorized answer key, python loop missing colon, procrastination timebox, gpu under utilization, nft speculative jpeg, resume as crash log, deployment fail env mismatch, linter nits, api that bites, push to prod without rollback, code suck honesty, comment thread rage, solder joint cold, belief still zero correction, local maximum of effort, inverse proportion confidence accuracy, phase transition to docbs, eigenvalue of the ego, taylor expansion of the premise, steady state sarcasm, impulse response to insult, transfer function of humor, lyapunov instability of claim, fourier of the rant
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
 - words: library, docbs library
@@ -537,19 +537,19 @@
 - words: pipta, pipta pip s brain wiring
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
-- words: dizzy brobots
+- words: dizzy brobots, are you, he is asked
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/duo-handoff.md
 - words: duo handoff, hand offs
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/easter_eggs.md
-- words: easter eggs, gopod easter eggs, photo egg
+- words: easter eggs, gopod easter eggs, eggs, egg names, eggs found by their phrase, photo egg
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-runs.md
-- words: game runs, game s runs
+- words: game runs, game s runs, run 1 interview, run 1 interview experience, run 1 interview experience closing, run 2 bingo test, lines 1, lines 2, lines 3, lines 4, run 2 bingo test experience, run 3 baby brobots, run 3 baby brobots experience, run 4 fart joke, run 4 fart joke experience, run 5 rapid fire, run 5 rapid fire experience, run 6 brobots ready, run 6 brobots ready experience
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-words.md
-- words: game words, game s words, game
+- words: game words, game s words, game, value points, value points score bar, topic asks
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/golden_answers.md
 - words: golden answers, gopod golden answers
@@ -558,25 +558,25 @@
 - words: gopod yourself qr, gopod yourself the qr sequence, sequence as it plays
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/group-chat-intro.md
-- words: group chat intro
+- words: group chat intro, intro said to the group, guided task flow, opens the session
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/here-and-now.md
-- words: here and now
+- words: here and now, genders, voice genders, cast in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 - words: host pairs
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/interview.md
-- words: interview
+- words: interview, interview script, interview starts now, interview build, experience moves in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/manager-takes.md
-- words: manager takes, managers
+- words: manager takes, take 1 weather, take 2 url qr, take 3 usb, take 4 time place, managers
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
-- words: math, explain the math
+- words: math, explain the math, math lines
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/native-cube.md
-- words: native cube, cube
+- words: native cube, cube, intent play pickupcube, intent imperative fetchcube, intent play rollcube, intent play popawheelie, intent play keepaway, intent imperative findcube, intent play fistbump
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/nicknames.md
 - words: nicknames, gopod nicknames, titles and nicknames
@@ -585,16 +585,16 @@
 - words: persona chains readme
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photo.md
-- words: photo
+- words: photo, quick look, quick look enhance
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photos.md
 - words: photos, photos who sees what
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/reply-rules.md
-- words: reply rules
+- words: reply rules, word lists, brand words from to, clean politics, clean politics words
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
-- words: roast dial
+- words: roast dial, clean, roast, public 18, paid 18 afterburner, roast dial sensitive words
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 - words: spice
@@ -603,19 +603,19 @@
 - words: state capitals, state and province capitals
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topic-pictures.md
-- words: topic pictures
+- words: topic pictures, topic pictures cards, looked at when asked
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topics-map.md
-- words: topics map
+- words: topics map, core topics by chapter, funnel 1, funnel 2, funnel 3, topic links
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
 - words: vector at heart, vector as a person, he notices, makes him cute, brobots carry it
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
-- words: weather, weather who does what, weather chain
+- words: weather, weather who does what, weather chain, live weather
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
-- words: weather run
+- words: weather run, s answer steps 2 4
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
 - words: brobots
@@ -624,13 +624,13 @@
 - words: brobot 1, robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
-- words: brobot 2, robot
+- words: brobot 2, robot, my game welcome
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
 - words: butlers
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
-- words: keynote vale, my run lines, language model lines
+- words: keynote vale, my system persona, my run lines, comm check lines, language model lines, usb device lines, numpad lines
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/README.md
 - words: content creators
@@ -642,7 +642,7 @@
 - words: goverlord
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/goverlord-brain.md
-- words: goverlord brain
+- words: goverlord brain, brain bubble, brain s lines in order, guided task flow
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md
 - words: hosts

@@ -664,6 +664,10 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 						brother := gopodBrotherWords.last[gopodBrotherOf(esn)]
 						gopodBrotherWords.Unlock()
 						rawRespText = gopodDropBrotherRepeat(rawRespText, brother)
+					} else if brother, same := gopodBrotherAnsweredSame(esn, transcribedText); same {
+						if kept := gopodDropBrotherRepeat(rawRespText, brother); kept != "" {
+							rawRespText = kept // only his own words; all copied: his reply stands
+						}
 					}
 					rawRespText = gopodTightenReply(rawRespText, transcribedText, esn)
 					if line := gopodNonsenseLine(transcribedText); line != "" {
@@ -671,6 +675,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 					}
 					rawRespText = gopodThoughtBreaks(gopodEmojiSwap(rawRespText))
 					gopodRememberOwnWords(esn, rawRespText)
+					gopodRememberOwnAsk(esn, transcribedText)
 					if mathOn {
 						extra := ""
 						if !mathLead {

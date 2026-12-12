@@ -24,6 +24,7 @@ type gopodLookupCard struct {
 	Body     []string // every point and paragraph line, for the depth a question asks (gopodLookupFact)
 	SeeAlso  []string
 	Headings []string
+	Names    []string // its nickname and "people call me" names - a name counts whole, whatever its length
 }
 
 var gopodLookupCache = struct {
@@ -123,7 +124,7 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 	for _, line := range strings.Split(string(data), "\n") {
 		t := strings.TrimSpace(line)
 		if h := strings.TrimSpace(strings.TrimLeft(t, "#")); strings.HasPrefix(t, "#") && h != "" && len(c.Headings) < 40 {
-			c.Headings = append(c.Headings, strings.NewReplacer("**", "", "`", "").Replace(h))
+			c.Headings = append(c.Headings, strings.TrimSpace(gopodLookupKeyRE.ReplaceAllString(strings.NewReplacer("**", "", "`", "").Replace(h), "")))
 		}
 		if !inBody {
 			if k, _, ok := gopodTopicHeadKV(t); ok && k == "summary" && cluster {
@@ -157,11 +158,12 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 					}
 				}
 			}
-			if k, v, ok := gopodTopicHeadKV(t); ok && (k == "people call me" || k == "people call us") && cluster {
+			if k, v, ok := gopodTopicHeadKV(t); ok && (k == "people call me" || k == "people call us" || k == "nickname") && cluster {
 				v = strings.ReplaceAll(v, " or ", ", ")
 				for _, w := range strings.Split(v, ",") {
 					if w = strings.TrimSpace(strings.ToLower(w)); w != "" {
 						c.Words = append(c.Words, w)
+						c.Names = append(c.Names, w)
 					}
 				}
 			}
@@ -230,6 +232,39 @@ func gopodLookupPhraseReal(toks []string, skip map[string]bool) bool {
 
 // gopodWithoutDetailWords: the question without the game's detail words (topic_asks.detail_words) -
 // "tell me more" asks for depth on the last topic, it picks no card of its own.
+// gopodLastAsk: the chat's last ask with words of its own - a bare follow-up ("keep going", "tell me
+// more", "the deep part of that") digs into it instead of starting over at the front door.
+var gopodLastAsk struct {
+	sync.Mutex
+	text string
+	at   time.Time
+}
+
+// gopodRememberAsk: an ask with its own topic words becomes the one a follow-up digs into.
+func gopodRememberAsk(question string) {
+	if len(gopodLookupMeaningful(gopodWithoutDetailWords(question))) == 0 {
+		return
+	}
+	gopodLastAsk.Lock()
+	gopodLastAsk.text, gopodLastAsk.at = question, time.Now()
+	gopodLastAsk.Unlock()
+}
+
+// gopodFollowUpAsk: a bare follow-up (only detail words, no topic of its own) asks again about the
+// last ask, one level deeper (its detail words stay); anything else is itself.
+func gopodFollowUpAsk(question string) string {
+	stripped := gopodWithoutDetailWords(question)
+	if len(gopodLookupMeaningful(stripped)) > 0 || stripped == strings.Join(gopodLookupTokens(question), " ") {
+		return question
+	}
+	gopodLastAsk.Lock()
+	defer gopodLastAsk.Unlock()
+	if gopodLastAsk.text == "" || time.Since(gopodLastAsk.at) > time.Duration(gopodBrobotsSettings.SharedChat.MaxMinutes)*time.Minute {
+		return question
+	}
+	return gopodLastAsk.text + " " + question
+}
+
 func gopodWithoutDetailWords(question string) string {
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
 	for _, w := range gopodBrobotsSettings.TopicAsks.DetailWords {
@@ -242,6 +277,10 @@ func gopodWithoutDetailWords(question string) string {
 
 // gopodLookupStem: a word with its ending off ("booking" -> "book", "gigs" -> "gig").
 func gopodLookupStem(w string) string {
+	// boss, bus, this: an s after s, u or i is the word's own, not a plural
+	if strings.HasSuffix(w, "ss") || strings.HasSuffix(w, "us") || strings.HasSuffix(w, "is") {
+		return w
+	}
 	for _, end := range []string{"ing", "es", "ed", "s"} {
 		if len(w) > len(end)+2 && strings.HasSuffix(w, end) {
 			return strings.TrimSuffix(w, end)
@@ -265,7 +304,9 @@ func gopodLookupTokens(text string) []string {
 // question in a row (endings aside), by its meaningful letters (not the little words, not
 // lookup_skip's common ones); up to lookup_max cards, the best, and any as near it.
 func gopodLookup(question string) []gopodLookupCard {
-	question = gopodWithoutDetailWords(question)
+	// the question's own words, uncut: a name counts whole only when it's said as is ("keys", not "key")
+	raw := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodFollowUpAsk(question)), " ")), " ") + " "
+	question = gopodWithoutDetailWords(gopodFollowUpAsk(question))
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
 	skip := map[string]bool{}
 	for _, w := range gopodBrobotsSettings.BrainChain.LookupSkip {
@@ -278,16 +319,33 @@ func gopodLookup(question string) []gopodLookupCard {
 	var hits []hit
 	for _, c := range gopodLookupCards() {
 		best := 0
+		names := map[string]bool{}
+		for _, n := range c.Names {
+			names[n] = true
+		}
 		for _, w := range c.Words {
 			toks := gopodLookupTokens(w)
 			if len(toks) == 0 || !strings.Contains(q, " "+strings.Join(toks, " ")+" ") {
 				continue
 			}
+			skipName := false
+			for _, t := range toks {
+				skipName = skipName || skip[t] || gopodLookupLittle[t]
+			}
+			if names[w] && !skipName && strings.Contains(raw, " "+strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(w, " ")), " ")+" ") {
+				// a persona's own name is who the question is about: it counts whole
+				if score := len(w) + 4; score > best {
+					best = score
+				}
+				continue
+			}
 			score := 0
 			phrase := gopodLookupPhraseReal(toks, skip)
+			// the whole question is this phrase ("what's gopod"): it counts, skip words and all
+			whole := len(toks) > 1 && strings.TrimSpace(q) == strings.Join(toks, " ")
 			for _, t := range toks {
 				// lookup_skip words don't pick a card on their own; in a phrase with a real word they count
-				if len(t) >= 3 && (!skip[t] || phrase) && !gopodLookupLittle[t] {
+				if len(t) >= 3 && (!skip[t] || phrase || whole) && !gopodLookupLittle[t] {
 					score += len(t)
 				}
 			}
@@ -408,6 +466,7 @@ func gopodLookupFor(c gopodLookupCard, self string) bool {
 // other lines that say the question's words, no line twice, at most brain_chain.lookup_chars a
 // card; and their names, for LOOKED UP.
 func gopodLookupFact(self, question string) (fact string, sources []string) {
+	question = gopodFollowUpAsk(question)
 	chars := gopodBrobotsSettings.BrainChain.LookupChars
 	skipCard := map[string]bool{}
 	if self != "" {
@@ -549,7 +608,11 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 
 // gopodLookupMachineRE: a line that's a setting (a key: value), a build note or a path - not a fact
 // to say.
-var gopodLookupMachineRE = regexp.MustCompile(`^_?[a-z][a-z0-9_.\[\]]*:\s|\b20\d\d-\d\d-\d\d\b|operator:|[\w-]+/[\w./-]+\.(md|go|js|json|py)\b`)
+var gopodLookupMachineRE = regexp.MustCompile(`^_?[a-z][a-z0-9_.\[\]]*:\s|\b20\d\d-\d\d-\d\d\b|operator:|[\w-]+/[\w./-]+\.(md|go|js|json|py)\b|\b[\w-]+\.(jpg|jpeg|png|gif|webp|wav|mp3|mp4|txt)\b`)
+
+// gopodLookupKeyRE: a heading's settings key in brackets ("(battery_watch.ask_states)") - the code's
+// address for it, never a word to say.
+var gopodLookupKeyRE = regexp.MustCompile(`\s*\(([a-z][a-z0-9]*[_.])+[a-z0-9_.\[\]]*\)`)
 
 // gopodLookupEmptyLabelRE: a label line whose value is empty.
 var gopodLookupEmptyLabelRE = regexp.MustCompile(`^[^:]{1,40}:\s*\.?\s*$`)
@@ -591,6 +654,7 @@ func gopodNonsenseLine(text string) string {
 	}
 	words := strings.FieldsFunc(strings.ToLower(t), func(r rune) bool { return !unicode.IsLetter(r) && r != '\'' })
 	for _, w := range words {
+		w, _, _ = strings.Cut(w, "'") // what's, who's, you're: the word before the apostrophe
 		for _, real := range strings.Split(bc.RealWords, ",") {
 			if w == strings.ToLower(strings.TrimSpace(real)) {
 				return ""

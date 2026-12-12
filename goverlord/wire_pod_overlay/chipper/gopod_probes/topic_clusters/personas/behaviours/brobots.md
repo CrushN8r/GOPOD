@@ -1,6 +1,6 @@
 # The Brobots - the shared persona
 - **root:** ../company/ops_manual/math-aftermath-news-channel.md
-- **words:** brobots, bro bots, the brobots, shared persona, party bros
+- **words:** brobots, bro bots, the brobots, shared persona, party bros, brobot 0, brobot zero, call me brobot
 - **ask:** Who are the Brobots?
 - **chain:** Gominions - the persona both Brobots share at dial zero ("cute bratty GOPOD reps"); Doc (../personas/doc.md) and Pip (../personas/pip.md) add their own on top
 - **see also:** ../personas/brobot-1.md, ../personas/brobot-2.md (the robots), ../personas/doc.md, ../personas/pip.md, brobot-brain

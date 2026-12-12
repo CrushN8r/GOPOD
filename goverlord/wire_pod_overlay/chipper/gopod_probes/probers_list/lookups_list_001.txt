@@ -8,7 +8,7 @@ BUTLER | how do I subscribe to your newsletter? | 03_newsletter.md, gopod_yourse
 GEMMA | what do you do? | 02_who_we_are.md
 INTEL 404 PNFH | who do you guard? | group-security-guards.md, math-aftermath-news-channel.md
 CHALK | what's on the display? | README.md
-PLAYHEAD | what does the playhead do? | playhead-zuminto.md, README.md
+PLAYHEAD | what does the playhead do? | playhead-zuminto.md
 GIT REPO | who gets the weather details? | manager-takes.md, weather.md, cache-pyc.md, git-repo.md, weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md
 CACHE PYC | who shows the weather? | manager-takes.md, weather.md, cache-pyc.md, git-repo.md, weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md
 Brobot 1 | how do I book the brobots? | booking.md, BOOKING.md, 02_bookings.md, 05_birthday_and_merch.md, brobot-1.md, brobot-2.md
@@ -16,5 +16,5 @@ Brobot 2 | what do you do at night? | 02_bookings.md
 Brobot 1 | tell me about the rig | MOBILE_GEAR.md, README.md
 Brobot 2 | sdrtgdthgdrtgrg | README.md
 BUTLER | who does the weather? | manager-takes.md, weather.md, cache-pyc.md, git-repo.md, weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md
-BUTLER | who all works at the company? | math-aftermath-news-channel.md, README.md
+BUTLER | who all works at the company? | math-aftermath-news-channel.md
 BUTLER | what is the company name? | math-aftermath-news-channel.md

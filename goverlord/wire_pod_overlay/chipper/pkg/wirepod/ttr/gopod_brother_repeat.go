@@ -10,7 +10,28 @@ import (
 var gopodBrotherWords = struct {
 	sync.Mutex
 	last map[string]string
-}{last: map[string]string{}}
+	ask  map[string]string // the ask each one's newest reply answered
+}{last: map[string]string{}, ask: map[string]string{}}
+
+// gopodRememberOwnAsk keeps the ask this Brobot's newest reply answers.
+func gopodRememberOwnAsk(esn, ask string) {
+	gopodBrotherWords.Lock()
+	gopodBrotherWords.ask[esn] = ask
+	gopodBrotherWords.Unlock()
+}
+
+// gopodBrotherAnsweredSame: his brother's newest reply answered this same ask - his words are
+// already in the chat, so this one says something of his own.
+func gopodBrotherAnsweredSame(esn, ask string) (string, bool) {
+	gopodBrotherWords.Lock()
+	defer gopodBrotherWords.Unlock()
+	b := gopodBrotherOf(esn)
+	prev, ok := gopodBrotherWords.ask[b]
+	if !ok || !gopodSameQuestion(gopodAddressWords(prev), gopodAddressWords(ask)) {
+		return "", false
+	}
+	return gopodBrotherWords.last[b], true
+}
 
 // gopodRememberOwnWords keeps this Brobot's own words of his newest reply.
 func gopodRememberOwnWords(esn, reply string) {

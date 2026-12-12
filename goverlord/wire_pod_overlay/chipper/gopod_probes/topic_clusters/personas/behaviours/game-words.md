@@ -26,7 +26,7 @@
 2. left: -
 
 ## Topic asks (topic_asks)
-1. detail_words: tell me all about | all about | tell me more | more about | more | go on | keep going | in detail | details | everything about | the whole story
+1. detail_words: tell me all about | all about | tell me more | more about | more | go on | keep going | in detail | details | everything about | the whole story | the deep part of that | the deep part | deep part | go deeper | dig deeper | deeper | deep
 2. summary_words: tell me about | what about | how about | talk about
 3. point_words: what | who | where | when | why | how | which | can | could | do | does | is | are
 4. pre_default: You haven't covered {topic} with this room yet - sell it like a rep, with attitude: confident and fun, and if you don't know a fact, say so your way - never make one up.

@@ -644,6 +644,7 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	}
 	weatherAsk := gopodIsWeatherAsk(esn, userMessage)
 	topicAsk := gopodDropCallName(gopodAnswerer(gopodBrobotName(esn)), userMessage) // "Hey DOC, ..." isn't about Doc
+	gopodRememberAsk(topicAsk)
 	packets := gopodTopicPackets(topicAsk)
 	if weatherAsk {
 		packets = nil

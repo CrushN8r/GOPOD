@@ -202,6 +202,7 @@ type gopodBrobotsSettingsFile struct {
 		RecallWords           int    `json:"recall_words"` // shelved memory: words an older part must share with the ask to be recalled
 		PerformedNote         string `json:"performed_note"`
 		ForgottenNote         string `json:"forgotten_note"`
+		OperatorAs            string `json:"operator_as"` // the human's typed lines, as the Brobots name him
 	} `json:"shared_chat"`
 	Bingo             gopodExperience   `json:"bingo"`
 	Experiences       []gopodExperience `json:"experiences"`
@@ -1152,6 +1153,7 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	check(s.SharedChat.MaxPerformedLines > 0, "shared_chat.max_performed_lines")
 	check(s.SharedChat.MaxPerformedLineChars > 0, "shared_chat.max_performed_line_chars")
 	check(strings.TrimSpace(s.SharedChat.PerformedNote) != "", "shared_chat.performed_note")
+	check(strings.TrimSpace(s.SharedChat.OperatorAs) != "", "shared_chat.operator_as")
 	check(strings.TrimSpace(s.SharedChat.ForgottenNote) != "", "shared_chat.forgotten_note")
 	check(strings.TrimSpace(s.Bingo.RunMarker) != "", "bingo.run_marker")
 	check(s.Bingo.RunGapSeconds > 0, "bingo.run_gap_seconds")
