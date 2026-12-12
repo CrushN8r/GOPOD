@@ -57,7 +57,7 @@ func TestScriptedSnippetChoiceAndStitch(t *testing.T) {
 	defer func() { gopodChatFeed.Lock(); gopodChatFeed.events = savedEvents; gopodChatFeed.Unlock() }()
 	for q, want := range map[string]string{
 		"are you on TikTok":         "No - I'm on GOPOD!",
-		"can I book you":            "Join the CRUSHN8R CREW'd newsletter at crushn8r.ca!",
+		"can I book you":            "", // booking's newsletter comes from its card's facts, not an opener
 		"do you want to play bingo": "", // an experience question has no opener - its one line (gopod_experiences.go)
 		"tell me all about GOPOD":   "",
 	} {

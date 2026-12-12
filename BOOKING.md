@@ -39,12 +39,11 @@ BBQs are where it starts.
 - **say 1:** Live or scripted, catered to your room. Want to hear about the busy weeks or the quiet days?
 - **notes 1:** live or scripted | catered to your room | busy weeks or quiet days?
 - **say 2:** Some weeks it's three rooms a day. Some weeks it's quiet - bookings are feast or famine, that's just live entertainment.
-- **start line:** Join the CRUSHN8R CREW'd newsletter at crushn8r.ca!
 - **notes 2:** bookings | busy weeks, quiet weeks | that is live entertainment
 - **notes 3:** quiet days | on set making ads | for the rooms and the channel
 - **notes 4:** never idle | performing, or building the next show
 - **ask:** Tell me about booking you
-- **summary:** gigs to book: live or scripted, catered to the room's game | seniors' bingo, comedy clubs, bingo halls and casinos, hospitals, school visits | birthdays, video ads, printable merch | the way in: contact@crushn8r.ca
+- **summary:** gigs to book: live or scripted, catered to the room's game | seniors' bingo, comedy clubs, bingo halls and casinos, hospitals, school visits | birthdays, video ads, printable merch | the way in: contact@crushn8r.ca | dates and news: join the CRUSHN8R CREW'd newsletter at crushn8r.ca
 - **ask 1:** Brobot 2, how does booking work?
 - **ask 2:** Brobot 1, can I book you?
 - **ask 3:** Brobot 2, some days there's nothing booked?

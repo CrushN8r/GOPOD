@@ -140,16 +140,6 @@
       "chance": 0
     },
     {
-      "when": "booking",
-      "words": null,
-      "brobot": "",
-      "at": "",
-      "lines": [
-        "Join the CRUSHN8R CREW'd newsletter at crushn8r.ca!"
-      ],
-      "chance": 0
-    },
-    {
       "when": "gopod_yourself",
       "words": null,
       "brobot": "",
