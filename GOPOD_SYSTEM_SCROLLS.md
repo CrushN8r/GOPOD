@@ -51,7 +51,7 @@ system commands (typed on this keyboard):
   system-tweaks on|off              apply phcal tweaks before a live system-play
   system-calibrate <move> <1|2> [values] [dry]   one move alone (phcal)
   system-set <song> tempo <seconds>   the song's tempo (tempo-set); a step's tempo_factor too
-  system-brobot <stats|volume|eyes|locale|units|location|timezone|say|wake|head|lift|wheels|camera> [1|2|both]
+  system-brobot <stats|volume|eyes|locale|units|location|timezone|say|wake|head|lift|wheels|camera> [1|2|both]   (system-robot works too)
   system-faces [list|rename|delete|add] [1|2]   the faces a Brobot knows
   system-value-points [lock|<topic>]   the golden value points: locked? changed? a topic's; lock on purpose
   system-interview-rebuild            the interview song, rebuilt from the game's topics and value points
