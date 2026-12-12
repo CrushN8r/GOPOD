@@ -696,10 +696,6 @@
 - usb_c920 (visual_sources.ring.2)
 - qr_codes second (qr_codes.second)
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-map.md
-- The numpad map - who each key talks to
-- The map
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
 - The numpad mapper
 - The "." key - any persona: name who you ask; no name, the topic's owner answers (numpad_ptt.any)

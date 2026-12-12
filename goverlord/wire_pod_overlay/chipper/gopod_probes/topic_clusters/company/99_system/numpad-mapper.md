@@ -2,7 +2,7 @@
 - **words:** numpad, numpad mapper, numpad map, keys, KP0, KP1, numlock, push to talk
 - **ask:** Which key talks to whom?
 - **chain:** Goverlord > KEYNOTE (Keys, the Butler) - his set of keys, the spine of who talks to whom: each key, both NumLock layers, to one persona and a body. The persona the key names is who answers - its name, card and brain; the body is only where it speaks.
-- **see also:** ../personas/ (each persona file), brobot-bubbles, chat-page-words
+- **see also:** keynote-vale.md (KEYS owns the map), the personas folder (each persona card), brobot-bubbles, chat-page-words
 - **voices:** each key's voice is set in the chat page's Numpad voices panel, which saves it in 05_voices_and_robots.json (reporter_voices.hosts for the personas; robots_off.voices for Doc and Pip with the robots off) - it stays there so the panel keeps working.
 - **the keys today, NumLock on:** KP0 Butler (Keys) - KP1 Doc - KP2 Pip - KP3 Git Repo - KP4 Cache PYC - KP5 Buzzer - KP6 Switch - KP7 CHALK - KP8 PLAYHEAD - KP9 CAMEO - * all the Brobots - / skip - 000 exit.
 - **NumLock off:** KP7 CHALK and KP8 PLAYHEAD on location, as their reporters, the dial at 0% (live; NumLock on: the Gomads, indoors, the dial at 100%); KP1 Brobot 1 and KP2 Brobot 2 at dial zero; KP3 GEMMA, the language model (live); KP4-KP6 and KP9 free (reserved).

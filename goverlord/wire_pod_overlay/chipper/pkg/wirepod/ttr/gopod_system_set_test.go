@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -181,6 +182,46 @@ func TestSystemSearchQuery(t *testing.T) {
 	} {
 		if got := gopodSearchQuery(in); got != want {
 			t.Errorf("%q -> %q, want %q", in, got, want)
+		}
+	}
+}
+
+// the help card and the code stay in step: every system- command the code answers is on the help
+// card, and every command the card lists is one the code answers - the help is never a stale list.
+func TestSystemHelpMatchesCode(t *testing.T) {
+	cmdRE := regexp.MustCompile(`system-[a-z]+(?:-[a-z]+)*`)
+	code := map[string]bool{}
+	files, _ := filepath.Glob(filepath.Join(gopodChipperRoot(), "pkg", "wirepod", "ttr", "*.go"))
+	for _, f := range files {
+		if strings.HasSuffix(f, "_test.go") {
+			continue
+		}
+		data, _ := os.ReadFile(f)
+		for _, q := range regexp.MustCompile(`"system-[a-z-]*[a-z]"`).FindAllString(string(data), -1) {
+			code[strings.Trim(q, `"`)] = true
+		}
+	}
+	help := strings.Join(gopodBrobotsSettings.SystemHelp.Lines, "\n")
+	listed := map[string]bool{}
+	for _, c := range cmdRE.FindAllString(help, -1) {
+		listed[c] = true
+	}
+	covered := func(c string, in map[string]bool) bool {
+		for k := range in { // a family line covers its members: system-test covers system-test-replay
+			if k == c || strings.HasPrefix(c, k+"-") || strings.HasPrefix(k, c+"-") {
+				return true
+			}
+		}
+		return false
+	}
+	for c := range code {
+		if !covered(c, listed) {
+			t.Errorf("%s: the code answers it, the help card doesn't list it (system-help.md)", c)
+		}
+	}
+	for c := range listed {
+		if !covered(c, code) {
+			t.Errorf("%s: the help card lists it, the code doesn't answer it", c)
 		}
 	}
 }

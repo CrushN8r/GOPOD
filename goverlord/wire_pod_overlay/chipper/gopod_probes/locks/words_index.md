@@ -233,9 +233,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
 - words: goverlord system, goverlord s system words, scrolls, visitors
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-map.md
-- words: numpad map, map
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
 - words: numpad mapper
 

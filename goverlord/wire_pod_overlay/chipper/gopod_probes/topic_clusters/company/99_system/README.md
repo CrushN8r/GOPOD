@@ -1,6 +1,6 @@
 # System cards
 
 - **holds:** system
-- **summary:** The system's own cards: the chat page words, the comm check, Goverlord's system settings, the numpad map, the preshow, the scroller and the help.
+- **summary:** The system's own cards - what the system says and how its parts run: the chat page words, the comm check, Goverlord's system words, the numpad mapper, the preshow, the scroller, the system- commands' help, menu and replies.
 
 ---

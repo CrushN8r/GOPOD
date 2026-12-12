@@ -23,7 +23,7 @@
 15.   system-tweaks on|off              apply phcal tweaks before a live system-play
 16.   system-calibrate <move> <1|2> [values] [dry]   one move alone (phcal)
 17.   system-set <song> tempo <seconds>   the song's tempo (tempo-set); a step's tempo_factor too
-18.   system-brobot <stats|volume|eyes|locale|units|location|timezone|say|wake|head|lift|wheels|camera> [1|2|both]
+18.   system-brobot <stats|volume|eyes|locale|units|location|timezone|say|wake|head|lift|wheels|camera> [1|2|both]   (system-robot works too)
 19.   system-faces [list|rename|delete|add] [1|2]   the faces a Brobot knows
 20.   system-value-points [lock|<topic>]   the golden value points: locked? changed? a topic's; lock on purpose
 21.   system-interview-rebuild            the interview song, rebuilt from the game's topics and value points

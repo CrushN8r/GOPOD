@@ -80,7 +80,6 @@ Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clu
 Tell me about chat page words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
 Tell me about comm check | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
 Tell me about goverlord system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
-Tell me about numpad map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-map.md
 Tell me about numpad mapper | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
 Tell me about preshow | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
 Tell me about scroller | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
