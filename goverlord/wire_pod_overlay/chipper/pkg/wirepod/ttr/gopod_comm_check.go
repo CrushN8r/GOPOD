@@ -136,6 +136,9 @@ func gopodCommCheckCrew(host, to string) {
 func gopodCommCheckCrewLines(host string) []string {
 	company := gopodTopicPath(gopodBrobotsSettings.BrainChain.Roster)
 	dir := filepath.Dir(company)
+	if held := gopodFoldersHolding("company"); len(held) > 0 {
+		dir = held[0] // the company's own folder, wherever it sits
+	}
 	chain, roster := "", ""
 	if data, err := os.ReadFile(company); err == nil {
 		for _, l := range strings.Split(string(data), "\n") {
@@ -184,7 +187,7 @@ func gopodCommCheckCrewLines(host string) []string {
 			return nil
 		}
 		rel, err := filepath.Rel(dir, filepath.Dir(p))
-		if err != nil || rel == "." {
+		if err != nil {
 			return nil
 		}
 		head, _ := gopodPersonaProfileReadFile(p)
@@ -222,16 +225,17 @@ func gopodCommCheckCrewLines(host string) []string {
 		return strings.Join(out, " ")
 	}
 	var crews []string
-	for _, d := range dirs {
-		segs := strings.Split(filepath.ToSlash(d), "/")
-		label := words(segs[0]) + " Crew"
-		if len(segs) > 1 {
-			var part []string
-			for _, s := range segs[1:] {
-				part = append(part, words(s))
+	// a crew is named by its folder's head card title ("# Display" -> Display Crew), else the folder's name
+	crewTitle := func(d string) string {
+		if data, err := os.ReadFile(filepath.Join(dir, d, gopodHeadCardName())); err == nil {
+			if first := strings.SplitN(string(data), "\n", 2)[0]; strings.HasPrefix(first, "# ") {
+				return gopodCapFirst(strings.TrimPrefix(strings.TrimSpace(first[2:]), "The "))
 			}
-			label += " (" + strings.Join(part, " ") + ")"
 		}
+		return words(filepath.Base(d))
+	}
+	for _, d := range dirs {
+		label := crewTitle(d) + " Crew"
 		who := byDir[d]
 		sort.SliceStable(who, func(i, j int) bool {
 			ci, ri := at(who[i].names)

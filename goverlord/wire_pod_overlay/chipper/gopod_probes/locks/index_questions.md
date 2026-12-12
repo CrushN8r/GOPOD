@@ -90,6 +90,7 @@ Tell me about system texts | goverlord/wire_pod_overlay/chipper/gopod_probes/top
 Tell me about company | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 Tell me about crushn8r crewd news station | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
 Tell me about goverlord | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
+Tell me about gomad | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/README.md
 Tell me about display | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 Tell me about chalk bored | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/chalk-bored.md
 Tell me about gominions | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/README.md
@@ -178,6 +179,7 @@ Tell me about group gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/top
 Tell me about group gopod system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gopod-system.md
 Tell me about group interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-interns.md
 Tell me about group security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
+Tell me about ops manual | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 Tell me about math aftermath news channel | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
 Tell me about personas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md

@@ -263,6 +263,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
 - words: goverlord
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/README.md
+- words: gomad
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 - words: display
 
@@ -526,6 +529,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
 - words: group security guards, security guards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
+- words: ops manual
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 - words: booking, booking the brobots, gig, gigs, session, sessions, bookings, assignment

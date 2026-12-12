@@ -841,6 +841,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
 - Goverlord
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/README.md
+- Gomad
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 - Display
 
@@ -1300,6 +1303,9 @@
 - The Security Guards
 - Our group
 - Our members
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
+- Ops manual
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 - Booking the Brobots
