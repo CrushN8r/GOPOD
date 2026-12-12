@@ -212,25 +212,28 @@ Tell me about weather run | goverlord/wire_pod_overlay/chipper/gopod_probes/topi
 Tell me about brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
 Tell me about brobot 1 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-1.md
 Tell me about brobot 2 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
-Tell me about gomad | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/README.md
-Tell me about keynote vale | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/keynote-vale.md
-Tell me about gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/README.md
-Tell me about cameo looks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/cameo-looks.md
-Tell me about chalk bored | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/chalk-bored.md
-Tell me about elle elle ehm gemma | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/elle-elle-ehm-gemma.md
-Tell me about playhead zuminto | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/playhead-zuminto.md
+Tell me about butlers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
+Tell me about keynote vale | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
+Tell me about content creators | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/README.md
+Tell me about cameo looks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/cameo-looks.md
 Tell me about goverlord | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md
 Tell me about goverlord brain | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/goverlord-brain.md
 Tell me about hosts | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md
 Tell me about barfallonyou spewer | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/barfallonyou-spewer.md
 Tell me about pippen stall | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/pippen-stall.md
+Tell me about humans | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/README.md
+Tell me about master crushn8r | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
 Tell me about interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
 Tell me about cache pyc | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/cache-pyc.md
 Tell me about git repo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
-Tell me about master crushn8r | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/master-crushn8r.md
+Tell me about reporters | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
+Tell me about chalk bored | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/chalk-bored.md
+Tell me about playhead zuminto | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/playhead-zuminto.md
 Tell me about security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/README.md
 Tell me about intel 404 pnfh | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnfh.md
 Tell me about intel 404 pnft | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnft.md
+Tell me about wordplayers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/README.md
+Tell me about elle elle ehm gemma | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/elle-elle-ehm-gemma.md
 Tell me about logger | goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
 Tell me about vars | goverlord/wire_pod_overlay/chipper/pkg/vars/README.md
 Tell me about config ws | goverlord/wire_pod_overlay/chipper/pkg/wirepod/config-ws/README.md

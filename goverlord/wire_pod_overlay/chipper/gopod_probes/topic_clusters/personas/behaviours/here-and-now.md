@@ -26,7 +26,7 @@
 2. m: male
 
 ## The cast, in order (here_now.cast)
-1. Brobot 0: Master CrushN8r ({gender}, Brobot 0, the operator, talking to you)
+1. Brobot 0: whoever is talking to you ({gender}, Brobot 0)
 2. Brobot 1: Brobot 1 ({gender}, {Brobot 1.nickname}, a GOPOD rep Brobot)
 3. Brobot 2: Brobot 2 ({gender}, {Brobot 2.nickname}, a GOPOD rep Brobot)
 4. CHALK: {CHALK.name} ({gender}, Display Gomad - the display and the board; her intern {CACHE PYC.call})

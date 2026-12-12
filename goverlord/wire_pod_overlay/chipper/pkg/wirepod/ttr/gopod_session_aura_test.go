@@ -68,7 +68,7 @@ func TestCommCheckCrewLive(t *testing.T) {
 		t.Fatalf("crew bubble:\n%s", all)
 	}
 	// the chain of command's top, each crew named by its folder's head card
-	if !strings.Contains(all, "--- Company Crew --- OPERATOR\n--- Goverlord Crew --- GOVERLORD\n--- Gomad Crew --- KEYS (Myself)") {
+	if !strings.Contains(all, "--- Company Crew --- CRUSHN8R\n--- Goverlord Crew --- GOVERLORD\n--- Gomad Crew --- KEYS (Myself)") {
 		t.Fatalf("top crews:\n%s", all)
 	}
 	for _, who := range []string{"DOC", "PIP", "Brobot 1", "Brobot 2", "CHALK", "GEMMA", "INTEL 404 PNFH"} {

@@ -1513,10 +1513,10 @@
 - Lingo
 - My intro guide
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/README.md
-- Gomad
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
+- Butlers
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/keynote-vale.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
 - KEYNOTE VALE
 - Self
 - Who I answer to
@@ -1538,10 +1538,10 @@
 - My Got it (chat_moves.got_it.BUTLER)
 - My intro guide
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/README.md
-- Gomads
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/README.md
+- Content creators
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/cameo-looks.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/cameo-looks.md
 - CAMEO LOOKS
 - Self
 - Who I answer to
@@ -1552,48 +1552,6 @@
 - The name
 - Lingo
 - My settings (managers.personas.CAMEO)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/chalk-bored.md
-- CHALK BORED
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.CHALK)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/elle-elle-ehm-gemma.md
-- ELLE-ELLE EHM GEMMA
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- Where my settings live
-- My settings (managers.personas.GEMMA)
-- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
-- My eyes' camera, the first one found (gemma_eyes.device)
-- My intro guide
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/playhead-zuminto.md
-- PLAYHEAD ZUMINTU
-- Self
-- Who I answer to
-- Who works with me
-- Who answers to me
-- Voice
-- Banter
-- The name
-- Lingo
-- My settings (managers.personas.PLAYHEAD)
 - My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md
@@ -1662,6 +1620,20 @@
 - PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/dials/docbs/
 - My intro guide
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/README.md
+- Humans
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
+- MASTER CRUSHN8R
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
 - Interns
 
@@ -1691,8 +1663,11 @@
 - My settings (managers.personas.GIT REPO)
 - My intro guide
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/master-crushn8r.md
-- MASTER CRUSHN8R
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
+- Reporters
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/chalk-bored.md
+- CHALK BORED
 - Self
 - Who I answer to
 - Who works with me
@@ -1701,6 +1676,21 @@
 - Banter
 - The name
 - Lingo
+- My settings (managers.personas.CHALK)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/playhead-zuminto.md
+- PLAYHEAD ZUMINTU
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- My settings (managers.personas.PLAYHEAD)
+- My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/README.md
 - Security guards
@@ -1729,6 +1719,25 @@
 - The name
 - Lingo
 - My settings (managers.personas.INTEL 404 PNFT)
+- My intro guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/README.md
+- Wordplayers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/elle-elle-ehm-gemma.md
+- ELLE-ELLE EHM GEMMA
+- Self
+- Who I answer to
+- Who works with me
+- Who answers to me
+- Voice
+- Banter
+- The name
+- Lingo
+- Where my settings live
+- My settings (managers.personas.GEMMA)
+- My eyes - the C920, else a laptop's own camera, else Brobot 1's camera, then Brobot 2's (gemma_eyes)
+- My eyes' camera, the first one found (gemma_eyes.device)
 - My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/pkg/logger/README.md

@@ -474,7 +474,7 @@
 - words: group doc and pip, doc and pip
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gomads.md
-- words: group gomads
+- words: group gomads, gomads
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gopod-system.md
 - words: group gopod system, gopod system
@@ -629,26 +629,17 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
 - words: brobot 2, robot
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/README.md
-- words: gomad
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
+- words: butlers
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomad/keynote-vale.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
 - words: keynote vale, my run lines, language model lines
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/README.md
-- words: gomads
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/README.md
+- words: content creators
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/cameo-looks.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/cameo-looks.md
 - words: cameo looks
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/chalk-bored.md
-- words: chalk bored
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/elle-elle-ehm-gemma.md
-- words: elle elle ehm gemma, where my settings live
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/gomads/playhead-zuminto.md
-- words: playhead zuminto, playhead zumintu
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md
 - words: goverlord
@@ -665,6 +656,12 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/pippen-stall.md
 - words: pippen stall, role, my way through an answer, signature, pipta stands for
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/README.md
+- words: humans
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
+- words: master crushn8r
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
 - words: interns
 
@@ -674,8 +671,14 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
 - words: git repo
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/master-crushn8r.md
-- words: master crushn8r
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
+- words: reporters
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/chalk-bored.md
+- words: chalk bored
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/playhead-zuminto.md
+- words: playhead zuminto, playhead zumintu
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/README.md
 - words: security guards
@@ -685,6 +688,12 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnft.md
 - words: intel 404 pnft
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/README.md
+- words: wordplayers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/elle-elle-ehm-gemma.md
+- words: elle elle ehm gemma, where my settings live
 
 ## goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
 - words: logger

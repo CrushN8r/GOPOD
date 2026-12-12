@@ -1,10 +1,10 @@
 # MASTER CRUSHN8R
-- nickname: OPERATOR
+- nickname: CRUSHN8R
 - nickname history: (to come)
-- people call me: operator or the operator or master crushn8r
+- people call me: master crushn8r or crushn8r
 - partners: (to come)
-- job: Operator
-- summary: MASTER CRUSHN8R: the operator - he steers GOPOD.
+- job: Master human operator
+- summary: MASTER CRUSHN8R: the master human operator - he steers GOPOD; KEYS is the GOPOD system operator.
 ---
 
 ## Self

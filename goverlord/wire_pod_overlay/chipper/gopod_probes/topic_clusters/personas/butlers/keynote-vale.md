@@ -4,7 +4,7 @@
 - people call me: keynote or keynote vale or keys or butler
 - partners: none - I work alone
 - job: Butler
-- summary: KEYNOTE VALE (KEYS): Goverlord's voice - the runs, the system's answers and the comm check; the numpad map is hers. She answers to Goverlord only.
+- summary: KEYNOTE VALE (KEYS): the GOPOD system operator, Goverlord's voice - the runs, the system's answers and the comm check; the numpad map is hers. She answers to Goverlord only.
 ---
 
 ## Self
