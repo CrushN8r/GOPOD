@@ -23,10 +23,14 @@ type gopodAliasCard struct {
 
 var gopodAliasArg = regexp.MustCompile(`^[A-Za-z0-9._-]+$`)
 
-// gopodAliasCards reads every alias card in alias_play_studio/*/README.md, live - a new card or
-// alias needs no code.
+// gopodAliasCards reads every alias card - the head card of each folder inside a folder holding the
+// aliases ("- **holds:** aliases"), live: a new card or alias needs no code.
 func gopodAliasCards() []gopodAliasCard {
-	files, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), "alias_play_studio", "*", gopodHeadCardName()))
+	var files []string
+	for _, d := range gopodFoldersHolding("aliases") {
+		f, _ := filepath.Glob(filepath.Join(d, "*", gopodHeadCardName()))
+		files = append(files, f...)
+	}
 	sort.Strings(files)
 	var cards []gopodAliasCard
 	for _, f := range files {

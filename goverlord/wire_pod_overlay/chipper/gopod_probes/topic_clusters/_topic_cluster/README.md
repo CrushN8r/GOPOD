@@ -59,6 +59,11 @@ settings (Bingo, the nap, the fart joke, the interview).
 Optional lines: `- **sentences:**` (its own sentence budget), `- **start line:**` / `- **end line:**` (a scripted
 line at the start or end of the answer).
 
+A folder's head card (README.md) can say what the folder holds: `- **holds:** game` (the game's
+chapters), `company` (the company's own cards), `system` (the system's cards), `aliases` (the alias
+cards). The code finds those folders by this line, never by their path - move or rename a folder and
+keep its `holds` line, and nothing else changes.
+
 ## After adding a cluster
 
 1. Add a game question per value point on the card itself - an `ask N:` head line

@@ -374,3 +374,16 @@ func TestStripStageDirectionLines(t *testing.T) {
 		t.Fatalf("%q", got)
 	}
 }
+
+// a folder says what it holds in its head card: the code finds the game, the company, the system
+// and the aliases by that line, never by a path.
+func TestFoldersHolding(t *testing.T) {
+	for _, what := range []string{"game", "company", "system", "aliases"} {
+		if len(gopodFoldersHolding(what)) == 0 {
+			t.Errorf("no folder holds %q - its head card needs \"- **holds:** %s\"", what, what)
+		}
+	}
+	if gopodChaptersDir() == "" || len(gopodAliasCards()) == 0 {
+		t.Errorf("chapters %q, alias cards %d", gopodChaptersDir(), len(gopodAliasCards()))
+	}
+}

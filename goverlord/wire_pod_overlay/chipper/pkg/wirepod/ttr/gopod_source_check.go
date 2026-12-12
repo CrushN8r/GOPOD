@@ -366,7 +366,7 @@ func gopodSchemaRequired(path string) map[string][]string {
 func gopodSchemaCheckGame() ([]string, int) {
 	var out []string
 	n := 0
-	tpl := filepath.Join(gopodTopicRoot(), "_topic_cluster")
+	tpl := gopodTopicTreeFind("_topic_cluster") // the template, wherever it sits
 	chapters := map[string]bool{}
 	if req := gopodSchemaRequired(filepath.Join(tpl, "chapter-schema.md"))["Required"]; req != nil {
 		files, _ := filepath.Glob(filepath.Join(gopodChaptersDir(), "*", "chapter.md"))

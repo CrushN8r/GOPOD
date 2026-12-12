@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
@@ -23,7 +22,7 @@ var canonicalBrobotResponsePromptPath = gopodPathWithEnvOverride("GOPOD_BROBOT_R
 
 // The shared Brobots prompt is clusters/brobots.md now (gopodBrobotsPromptBytes); this names it in
 // the log.
-var canonicalBrobotIdentityPromptPath = "gopod_probes/topic_clusters/personas/behaviours/brobots.md"
+var canonicalBrobotIdentityPromptPath = "brobots.md"
 var canonicalGOPODCorePromptPath = gopodPathWithEnvOverride("GOPOD_CORE_PROMPT_PATH", "gopod_probes/foundation_packs/gopod_core.txt")
 
 const (
@@ -899,7 +898,7 @@ func gopodBrobotsPromptBytes() ([]byte, error) {
 		blocks = append(blocks, strings.Join(b, "\n"))
 	}
 	if len(blocks) == 0 {
-		return nil, errors.New("brobots_prompt has no blocks (gopod_probes/topic_clusters/personas/behaviours/brobots.md)")
+		return nil, errors.New("brobots_prompt has no blocks (brobots.md)")
 	}
 	return []byte(strings.Join(blocks, "\n\n") + "\n"), nil
 }
@@ -946,9 +945,8 @@ func gopodHelpLookup(text string) string {
 	}
 	// lookups first: an ask the game's own cards answer ("how do I start?") is the game's, not the
 	// system menu's
-	game := filepath.ToSlash(filepath.Clean(gopodChaptersDir())) + "/"
 	for _, c := range gopodLookup(text) {
-		if strings.HasPrefix(filepath.ToSlash(c.Path), game) {
+		if gopodInFolderHolding(c.Path, "game") {
 			return ""
 		}
 	}

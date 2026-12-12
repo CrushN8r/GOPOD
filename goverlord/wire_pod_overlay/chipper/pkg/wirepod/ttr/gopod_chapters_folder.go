@@ -16,10 +16,19 @@ import (
 )
 
 // The interview's topics live in a chapters folder:
-var canonicalChaptersDir = gopodPathWithEnvOverride("GOPOD_CHAPTERS_DIR", "gopod_probes/topic_clusters/personas/company/4_go_for_it")
+// the game's chapters folder: GOPOD_CHAPTERS_DIR, else the folder whose head card says it holds the
+// game ("- **holds:** game") - wherever it sits.
 
 // gopodChaptersDir: the chapters folder - moved, found by its name under topic_clusters/.
-func gopodChaptersDir() string { return gopodTopicPath(canonicalChaptersDir) }
+func gopodChaptersDir() string {
+	if p := strings.TrimSpace(os.Getenv("GOPOD_CHAPTERS_DIR")); p != "" {
+		return gopodTopicPath(p)
+	}
+	if dirs := gopodFoldersHolding("game"); len(dirs) > 0 {
+		return dirs[0]
+	}
+	return ""
+}
 
 // gopodTopicExt / gopodChapterFile: a topic-cluster file, and a chapter's own file.
 const (

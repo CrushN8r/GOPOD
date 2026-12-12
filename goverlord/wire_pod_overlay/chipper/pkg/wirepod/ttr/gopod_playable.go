@@ -3,6 +3,7 @@ package wirepod_ttr
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -10,6 +11,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
+	"time"
 )
 
 // The GOPOD repo is one topic-cluster, root to leaf: every .md file is a card (a "# label", head
@@ -180,6 +183,70 @@ func gopodAtoi(s string, n *int) bool {
 	v, err := strconv.Atoi(strings.TrimSpace(s))
 	*n = v
 	return err == nil
+}
+
+// gopodFoldersHolding: every folder whose head card says it holds what ("- **holds:** game") - a
+// folder says what it is, so the code never names one and a folder shuffle needs no code change.
+// Read again after a minute (cards change live).
+func gopodFoldersHolding(what string) []string {
+	gopodHoldsCache.Lock()
+	defer gopodHoldsCache.Unlock()
+	if gopodHoldsCache.by == nil || time.Since(gopodHoldsCache.at) > time.Minute {
+		by := map[string][]string{}
+		head := gopodHeadCardName()
+		var heads []string
+		_ = filepath.WalkDir(gopodRepoRoot(), func(f string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return nil
+			}
+			if d.IsDir() && (strings.HasPrefix(d.Name(), ".") || d.Name() == "node_modules") {
+				return fs.SkipDir // git, the worktrees, the page's packages: never the playing field
+			}
+			if !d.IsDir() && head != "" && d.Name() == head {
+				heads = append(heads, f)
+			}
+			return nil
+		})
+		sort.Strings(heads)
+		for _, f := range heads {
+			data, err := os.ReadFile(f)
+			if err != nil {
+				continue
+			}
+			for _, line := range strings.Split(string(data), "\n") {
+				t := strings.TrimSpace(line)
+				if t == "---" {
+					break
+				}
+				if k, v, ok := gopodTopicHeadKV(t); ok && k == "holds" {
+					for _, h := range strings.Split(v, ",") {
+						if h = strings.ToLower(strings.TrimSpace(h)); h != "" {
+							by[h] = append(by[h], filepath.Dir(f))
+						}
+					}
+				}
+			}
+		}
+		gopodHoldsCache.by, gopodHoldsCache.at = by, time.Now()
+	}
+	return gopodHoldsCache.by[strings.ToLower(strings.TrimSpace(what))]
+}
+
+var gopodHoldsCache = struct {
+	sync.Mutex
+	at time.Time
+	by map[string][]string
+}{}
+
+// gopodInFolderHolding: path sits in (or under) a folder whose head card holds what.
+func gopodInFolderHolding(path, what string) bool {
+	p := filepath.ToSlash(filepath.Clean(path))
+	for _, d := range gopodFoldersHolding(what) {
+		if strings.HasPrefix(p, filepath.ToSlash(filepath.Clean(d))+"/") {
+			return true
+		}
+	}
+	return false
 }
 
 // ## EOF

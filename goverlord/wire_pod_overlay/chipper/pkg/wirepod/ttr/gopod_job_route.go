@@ -2,7 +2,6 @@
 package wirepod_ttr
 
 import (
-	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -46,12 +45,10 @@ func gopodJobRoute(host, text string) string {
 		// card beside them; only the company's own cards (its people, rules, system) stay with the one
 		// asked
 		company, inGame := false, false
-		game := filepath.ToSlash(filepath.Clean(gopodChaptersDir())) + "/"
 		for _, c := range cards {
-			path := filepath.ToSlash(c.Path)
-			if strings.HasPrefix(path, game) {
+			if gopodInFolderHolding(c.Path, "game") {
 				inGame = true
-			} else if strings.Contains(path, "/personas/") {
+			} else if gopodInFolderHolding(c.Path, "company") {
 				company = true
 			}
 		}
