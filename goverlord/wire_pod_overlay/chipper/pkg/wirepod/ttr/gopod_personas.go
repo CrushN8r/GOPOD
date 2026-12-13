@@ -58,12 +58,20 @@ func gopodPersonaPromptFor(host string, intro bool) string {
 
 var gopodPersonaEmojiRE = regexp.MustCompile(`[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}\x{200D}]`)
 
-var gopodSpeakerLabelRE = regexp.MustCompile(`(^|[.!?]\s+)([A-Z][A-Za-z0-9 ]{1,30}):\s+`)
+var (
+	gopodSpeakerLabelRE = regexp.MustCompile(`(^|[.!?]\s+)([A-Z][A-Za-z0-9 ]{1,30}):\s+`)
+	gopodBrobotLabelRE  = regexp.MustCompile(`^Brobot\s*\d$`)
+)
 
-// gopodDropSpeakerLabels: "KEYNOTE: " at a sentence's start goes when it names a persona.
+// gopodDropSpeakerLabels: "KEYNOTE: " at a sentence's start goes when it names a persona - a
+// Brobot too ("Brobot 0: ", "Brobot 1 thinks: "): each one speaks only for himself.
 func gopodDropSpeakerLabels(reply string) string {
 	return gopodSpeakerLabelRE.ReplaceAllStringFunc(reply, func(m string) string {
 		sub := gopodSpeakerLabelRE.FindStringSubmatch(m)
+		name := strings.TrimSuffix(strings.TrimSpace(sub[2]), " thinks")
+		if gopodBrobotLabelRE.MatchString(name) {
+			return sub[1]
+		}
 		if (gopodAnyNamed(sub[2]) != "" || strings.EqualFold(strings.TrimSpace(sub[2]), gopodBrobotsSettings.BrainChain.Asked)) && len(strings.Fields(sub[2])) <= 4 {
 			return sub[1]
 		}

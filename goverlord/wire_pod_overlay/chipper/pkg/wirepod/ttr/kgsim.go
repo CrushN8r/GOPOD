@@ -662,6 +662,8 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 						rawRespText = strings.TrimSpace(strings.ReplaceAll(rawRespText, note, "")) // the brain's note read back
 					}
 					rawRespText = gopodCleanPolitics(rawRespText, transcribedText)
+					rawRespText = gopodDropSelfAddress(esn, gopodDropSpeakerLabels(rawRespText))
+					rawRespText = gopodDropCopiedSentences(esn, rawRespText)
 					if gopodIsFollowingUp(esn) {
 						gopodBrotherWords.Lock()
 						brother := gopodBrotherWords.last[gopodBrotherOf(esn)]

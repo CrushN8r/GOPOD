@@ -114,4 +114,54 @@ func gopodDropBrotherRepeat(reply, brother string) string {
 	return strings.TrimSpace(regexp.MustCompile(`\n{2,}`).ReplaceAllString(out, "\n"))
 }
 
+// gopodDropSelfAddress: a reply that opens by calling its own speaker ("Brobot 1, Ron built us"
+// said by Brobot 1) starts at its words instead.
+func gopodDropSelfAddress(esn, reply string) string {
+	self := gopodBrobotName(esn)
+	if self == "" {
+		return reply
+	}
+	t := strings.TrimSpace(reply)
+	for _, sep := range []string{", ", "! ", ": "} {
+		if rest, ok := strings.CutPrefix(t, self+sep); ok && strings.TrimSpace(rest) != "" {
+			return strings.TrimSpace(rest)
+		}
+	}
+	return reply
+}
+
+// gopodDropCopiedSentences: a sentence (6+ words) that is word for word in either Brobot's newest
+// reply goes - an answer never repeats the last turn.
+func gopodDropCopiedSentences(esn, reply string) string {
+	gopodBrotherWords.Lock()
+	prev := gopodBrotherWords.last[esn] + "\n" + gopodBrotherWords.last[gopodBrotherOf(esn)]
+	gopodBrotherWords.Unlock()
+	norm := func(s string) string {
+		var ws []string
+		for _, w := range gopodHighlightWords(s) {
+			ws = append(ws, w.word)
+		}
+		return strings.Join(ws, " ")
+	}
+	said := map[string]bool{}
+	for _, s := range gopodEchoSentenceRe.FindAllString(prev, -1) {
+		if n := norm(s); len(strings.Fields(n)) >= 6 {
+			said[n] = true
+		}
+	}
+	if len(said) == 0 {
+		return reply
+	}
+	out := gopodEchoSentenceRe.ReplaceAllStringFunc(reply, func(sentence string) string {
+		if said[norm(sentence)] {
+			return ""
+		}
+		return sentence
+	})
+	if len(gopodHighlightWords(out)) < gopodBrobotsSettings.SharedChat.RepeatKeepWords {
+		return reply // too little of his own left: his reply stands
+	}
+	return strings.TrimSpace(regexp.MustCompile(`[ \t]{2,}`).ReplaceAllString(out, " "))
+}
+
 // ## EOF
