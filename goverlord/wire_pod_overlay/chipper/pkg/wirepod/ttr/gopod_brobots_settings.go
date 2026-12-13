@@ -203,6 +203,7 @@ type gopodBrobotsSettingsFile struct {
 		PerformedNote         string `json:"performed_note"`
 		ForgottenNote         string `json:"forgotten_note"`
 		OperatorAs            string `json:"operator_as"` // the human's typed lines, as the Brobots name him
+		RepeatKeepWords       int    `json:"repeat_keep_words"` // a same-ask reply keeps its brother's lines dropped only with this many words of its own
 	} `json:"shared_chat"`
 	Bingo             gopodExperience   `json:"bingo"`
 	Experiences       []gopodExperience `json:"experiences"`
@@ -1154,6 +1155,7 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	check(s.SharedChat.MaxPerformedLineChars > 0, "shared_chat.max_performed_line_chars")
 	check(strings.TrimSpace(s.SharedChat.PerformedNote) != "", "shared_chat.performed_note")
 	check(strings.TrimSpace(s.SharedChat.OperatorAs) != "", "shared_chat.operator_as")
+	check(s.SharedChat.RepeatKeepWords > 0, "shared_chat.repeat_keep_words")
 	check(strings.TrimSpace(s.SharedChat.ForgottenNote) != "", "shared_chat.forgotten_note")
 	check(strings.TrimSpace(s.Bingo.RunMarker) != "", "bingo.run_marker")
 	check(s.Bingo.RunGapSeconds > 0, "bingo.run_gap_seconds")

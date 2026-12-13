@@ -658,6 +658,9 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 					rawRespText = gopodDropWebLinks(rawRespText)
 					rawRespText = gopodDropLLMReminder(rawRespText)
 					rawRespText = gopodDropQuestionEcho(rawRespText, transcribedText)
+					if note := strings.TrimRight(strings.TrimSpace(gopodBrobotsSettings.BrainChain.TwoMatchesLine), "."); note != "" {
+						rawRespText = strings.TrimSpace(strings.ReplaceAll(rawRespText, note, "")) // the brain's note read back
+					}
 					rawRespText = gopodCleanPolitics(rawRespText, transcribedText)
 					if gopodIsFollowingUp(esn) {
 						gopodBrotherWords.Lock()
@@ -665,8 +668,8 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 						gopodBrotherWords.Unlock()
 						rawRespText = gopodDropBrotherRepeat(rawRespText, brother)
 					} else if brother, same := gopodBrotherAnsweredSame(esn, transcribedText); same {
-						if kept := gopodDropBrotherRepeat(rawRespText, brother); kept != "" {
-							rawRespText = kept // only his own words; all copied: his reply stands
+						if kept := gopodDropBrotherRepeat(rawRespText, brother); len(gopodHighlightWords(kept)) >= gopodBrobotsSettings.SharedChat.RepeatKeepWords {
+							rawRespText = kept // only his own words; too few left: his reply stands
 						}
 					}
 					rawRespText = gopodTightenReply(rawRespText, transcribedText, esn)
