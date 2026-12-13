@@ -276,6 +276,7 @@ func gopodWeatherRunPlay(a, b, question string) {
 	seq := gopodStopSeq.Load()
 	place := gopodWeatherPlace(question)
 	logger.Println("GOPOD_WEATHER_RUN " + a + " / " + b + ": " + question)
+	gopodRememberAsk(question) // a follow-up ("the deep part of that?") digs into the weather
 	who := func(s gopodWeatherRunStep) string {
 		if s.Who == "B" && b != "" {
 			return b

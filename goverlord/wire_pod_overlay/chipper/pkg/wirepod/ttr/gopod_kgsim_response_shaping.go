@@ -717,7 +717,14 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	if len(facts) == 0 && strings.TrimSpace(userMessage) != "" && !gopodIsThanks(userMessage) {
 		// lookups first: the flat look-up's card, before any riff
 		if fact, looked := gopodLookupFact(gopodBrobotName(esn), userMessage); len(gopodLookup(userMessage)) > 0 && strings.TrimSpace(fact) != "" {
-			if flat := gopodArrange(fact); flat != "" && gopodArrangeFrom(gopodLookup(userMessage)) {
+			hits := gopodLookup(userMessage)
+			flat := ""
+			if gopodArrangeFrom(hits) {
+				if flat = gopodArrangeCardLine(hits[0].Path, userMessage); flat == "" {
+					flat = gopodArrange(fact)
+				}
+			}
+			if flat != "" {
 				// thinking process 3: the flat line, said first; the model only colours it
 				gopodArranged.Store(esn, flat)
 				facts = appendPromptSection(facts, []byte(gopodBrobotsSettings.Arrange.Note+" "+flat))

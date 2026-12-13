@@ -3,6 +3,7 @@ package wirepod_ttr
 
 import (
 	"fmt"
+	"os"
 	"regexp"
 	"sort"
 	"strconv"
@@ -299,6 +300,57 @@ func gopodArrangedLine(esn string) string {
 	}
 	return ""
 }
+
+// gopodArrangeCardLine: the card's own scripted line for this question - the "say N" line whose
+// "ask N" (and its own words) share the most words with the question, else "say 1"; no say lines:
+// its first numbered point. Word for word, as written - never reworded.
+func gopodArrangeCardLine(path, question string) string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	say, ask := map[int]string{}, map[int]string{}
+	firstPoint := ""
+	for _, l := range strings.Split(string(data), "\n") {
+		if m := gopodArrangeHeadRE.FindStringSubmatch(l); m != nil {
+			n, _ := strconv.Atoi(m[2])
+			if m[1] == "say" {
+				say[n] = strings.TrimSpace(m[3])
+			} else {
+				ask[n] = strings.TrimSpace(m[3])
+			}
+			continue
+		}
+		if m := gopodArrangePointRE.FindStringSubmatch(l); m != nil && firstPoint == "" {
+			firstPoint = strings.TrimSpace(m[1])
+		}
+	}
+	if len(say) == 0 {
+		if gopodArrangeSentence(firstPoint) && len(firstPoint) <= gopodBrobotsSettings.Arrange.MaxChars {
+			return firstPoint
+		}
+		return ""
+	}
+	q := gopodLookupMeaningful(question)
+	best, bestScore := 0, -1
+	for n := range say {
+		score := 0
+		for w := range gopodLookupMeaningful(ask[n] + " " + say[n]) {
+			if q[w] {
+				score++
+			}
+		}
+		if score > bestScore || (score == bestScore && n < best) {
+			best, bestScore = n, score
+		}
+	}
+	return say[best]
+}
+
+var (
+	gopodArrangeHeadRE  = regexp.MustCompile(`^- \*\*(say|ask) (\d+):\*\*\s*(.+)$`)
+	gopodArrangePointRE = regexp.MustCompile(`^\d+\.\s+(.+)$`)
+)
 
 // gopodArrangeFrom: the look-up's top card is one a stranger is told - a game card, a company card or a
 // persona's own card; the rule cards, system scrolls and docs feed the model, never a said line.

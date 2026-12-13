@@ -109,8 +109,8 @@ func normalizeGOPODRobotSpeech(raw string) (string, gopodRobotSpeechValidation) 
 	entries, _ := loadActionParameterFailureEntries(canonicalActionParameterFailuresPath)
 	var normalized []string
 	for _, line := range robotSpeechSegmentsForNormalization(raw) {
-		if gopodIsStageDirectionOnlyLine(line) {
-			continue
+		if gopodIsStageDirectionOnlyLine(line) || gopodEmojiOnlyLine(line) {
+			continue // a stage direction, or a line of only emoji: nothing to say
 		}
 		fixed, ok := normalizeGOPODRobotSpeechLine(line, entries)
 		if !ok {
@@ -313,6 +313,21 @@ func robotSpeechSegmentsForNormalization(raw string) []string {
 		return chunks
 	}
 	return nonEmptyRobotSpeechLines(raw)
+}
+
+// gopodEmojiOnlyLine: a line of only emoji (no letters, digits or plain marks like "---").
+func gopodEmojiOnlyLine(line string) bool {
+	seen := false
+	for _, r := range strings.TrimSpace(line) {
+		if r == ' ' || r == '\u200d' || r == '\ufe0f' {
+			continue
+		}
+		if r < 0x2100 {
+			return false
+		}
+		seen = true
+	}
+	return seen
 }
 
 func containsLetterOrDigit(raw string) bool {
