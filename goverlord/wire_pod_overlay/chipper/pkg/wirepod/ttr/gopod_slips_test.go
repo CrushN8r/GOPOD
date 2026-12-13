@@ -11,6 +11,10 @@ func TestEmojiOnlyLineIsDropped(t *testing.T) {
 	if sr.Fallback {
 		t.Fatalf("an emoji-only line made the fallback: %q", sr.FilteredPacket)
 	}
+	sr = buildGOPODStreamResult(". \U0001F440\nWhatcha pondering?? Maybe I think about it myself...")
+	if sr.Fallback {
+		t.Fatalf("a dot-and-emoji line made the fallback: %q", sr.FilteredPacket)
+	}
 }
 
 // The model's talk about its own instructions is cut from the answer.

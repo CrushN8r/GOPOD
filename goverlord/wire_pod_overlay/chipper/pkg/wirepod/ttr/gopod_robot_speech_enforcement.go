@@ -319,7 +319,7 @@ func robotSpeechSegmentsForNormalization(raw string) []string {
 func gopodEmojiOnlyLine(line string) bool {
 	seen := false
 	for _, r := range strings.TrimSpace(line) {
-		if r == ' ' || r == '\u200d' || r == '\ufe0f' {
+		if r == ' ' || r == '\u200d' || r == '\ufe0f' || strings.ContainsRune(".,!?", r) {
 			continue
 		}
 		if r < 0x2100 {
