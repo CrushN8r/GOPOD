@@ -303,6 +303,7 @@
 
 ## alias_play_studio/README.md
 - Alias play studio
+- Cards
 
 ## alias_play_studio/air-hockey/README.md
 - Air hockey and the stage
@@ -632,6 +633,7 @@
 
 ## goverlord/wire_pod_overlay/README.md
 - Wire-Pod overlay
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/README.md
 - Chipper
@@ -650,18 +652,21 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/README.md
 - Section packets
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
 - Template 1: speech data
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 - Probe tools
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - GOPOD direct
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 - System cards
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
 - The chat page's words
@@ -827,6 +832,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 - The company
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
 - The CRUSHN8R CREW'd news station
@@ -1043,6 +1049,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/README.md
 - Groups
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-doc-and-pip.md
 - Doc and Pip
@@ -1071,6 +1078,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
 - Ops manual
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 - Booking the Brobots
@@ -1100,9 +1108,11 @@
 - A persona card
 - Four personas, two robots
 - The schemas
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
 - Behaviours
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
 - Addressing
@@ -1478,6 +1488,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
 - Brobots
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-1.md
 - Brobot 1
@@ -1512,6 +1523,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
 - Butlers
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
 - KEYNOTE VALE
@@ -1537,6 +1549,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/README.md
 - Content creators
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/cameo-looks.md
 - CAMEO LOOKS
@@ -1553,6 +1566,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md
 - Goverlord
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/goverlord-brain.md
 - GOVERLORD
@@ -1577,6 +1591,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md
 - Hosts
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/barfallonyou-spewer.md
 - DOCTRINE BARFALLONYOU SPEWER
@@ -1619,6 +1634,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/README.md
 - Humans
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
 - MASTER CRUSHN8R
@@ -1633,6 +1649,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
 - Interns
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/cache-pyc.md
 - Cache PYC
@@ -1662,6 +1679,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - Reporters
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/chalk-bored.md
 - CHALK BORED
@@ -1691,6 +1709,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/README.md
 - Security guards
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnfh.md
 - Intel 404 PNFH
@@ -1720,6 +1739,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/README.md
 - Wordplayers
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/elle-elle-ehm-gemma.md
 - ELLE-ELLE EHM GEMMA

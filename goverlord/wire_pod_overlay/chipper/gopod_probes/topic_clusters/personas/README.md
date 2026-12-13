@@ -44,3 +44,17 @@ Points are numbered `1.` `2.` ...; a point ending "(to come)" is never said. The
 `persona-schema.md` is the master persona card, `company/company-schema.md` the master company
 card - copy one to make a new one. Every restart checks each card against them; anything missing
 is listed "to fix" in the journal.
+
+## Cards
+1. [Behaviours](behaviours/README.md)
+2. [Brobots](brobots/README.md)
+3. [Butlers](butlers/README.md)
+4. [Content creators](content_creators/README.md)
+5. [Goverlord](goverlord/README.md)
+6. [Hosts](hosts/README.md)
+7. [Humans](humans/README.md)
+8. [Interns](interns/README.md)
+9. [Persona schema](persona-schema.md)
+10. [Reporters](reporters/README.md)
+11. [Security guards](security_guards/README.md)
+12. [Wordplayers](wordplayers/README.md)

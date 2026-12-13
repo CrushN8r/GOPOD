@@ -81,7 +81,7 @@
 - words: brobots settings
 
 ## alias_play_studio/concepts/README.md
-- words: concepts, concepts and terms, cards, the three words, golden note, who is who
+- words: concepts, concepts and terms, the three words, golden note, who is who
 
 ## alias_play_studio/concepts/the-cast.md
 - words: cast
