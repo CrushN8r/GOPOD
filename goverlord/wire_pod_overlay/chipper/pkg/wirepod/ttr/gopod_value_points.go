@@ -277,13 +277,92 @@ func gopodSayLine(esn string) string {
 			key = key[:i]
 		}
 		if gopodBrobotsSettings.ValuePoints.Notes[key] != "" {
-			continue
+			continue // a point with notes: the model flavours them
 		}
 		if line := gopodBrobotsSettings.ValuePoints.SayLines[key]; line != "" {
 			return line
 		}
 	}
+	return gopodArrangedLine(esn)
+}
+
+// gopodArranged: thinking process 3 - the flat, dry line the code arranged from the look-up for this
+// Brobot's answer (gopodArrange); it is said first, word for word, and the model colours it.
+var gopodArranged sync.Map
+
+func gopodArrangedLine(esn string) string {
+	if esn == "" {
+		return "" // no Brobot, no ask: nothing arranged
+	}
+	if v, ok := gopodArranged.Load(esn); ok {
+		return v.(string)
+	}
 	return ""
+}
+
+// gopodArrangeFrom: the look-up's top card is one a stranger is told - a game card, a company card or a
+// persona's own card; the rule cards, system scrolls and docs feed the model, never a said line.
+func gopodArrangeFrom(cards []gopodLookupCard) bool {
+	if len(cards) == 0 {
+		return false
+	}
+	p := cards[0].Path
+	return gopodIsPersonaCard(p) || gopodInFolderHolding(p, "game") || gopodInFolderHolding(p, "company")
+}
+
+// gopodArrangeSummary: a summary ask's flat line - its summary's first part, before any "|".
+func gopodArrangeSummary(summary string) string {
+	first, _, _ := strings.Cut(summary, "|")
+	return gopodArrange(first)
+}
+
+// gopodArrange: the card's own words that answer the question - the fact's first lines (the ones the
+// question's words picked, else the card's summary), to a sentence end within arrange.max_chars;
+// the brain's notes ("two things match", "its topics") are never part of it.
+func gopodArrange(fact string) string {
+	a := gopodBrobotsSettings.Arrange
+	t := strings.TrimSpace(fact)
+	if note := strings.TrimSpace(gopodBrobotsSettings.BrainChain.TwoMatchesLine); note != "" {
+		t = strings.TrimSpace(strings.TrimPrefix(t, note))
+	}
+	if i := strings.Index(t, "Its topics:"); i >= 0 {
+		t = strings.TrimSpace(t[:i])
+	}
+	if t == "" || a.MaxChars <= 0 {
+		return ""
+	}
+	out := ""
+	for _, s := range gopodEchoSentenceRe.FindAllString(t, -1) {
+		s = strings.TrimSpace(s)
+		if s == "" {
+			continue
+		}
+		if strings.Contains(s, "|") {
+			break // a notes list ("a | b | c") is the model's colour, never said as is
+		}
+		next := strings.TrimSpace(out + " " + s)
+		if out != "" && len(next) > a.MaxChars {
+			break
+		}
+		out = next
+		if len(out) >= a.MaxChars {
+			break
+		}
+	}
+	out = strings.NewReplacer("?.", "?", "!.", "!").Replace(strings.TrimSpace(out))
+	if !gopodArrangeSentence(out) {
+		return "" // a label or a list, not a line to say: the model gets the facts as they are
+	}
+	return out
+}
+
+// gopodArrangeSentence: a line worth saying word for word - it ends like a sentence, has 6+ words,
+// and isn't a label list ("a , b", "x: y" with no verb after it is left to the model).
+func gopodArrangeSentence(s string) bool {
+	if s == "" || strings.Contains(s, " , ") || !strings.ContainsAny(s[len(s)-1:], ".!?") {
+		return false
+	}
+	return len(strings.Fields(s)) >= 6
 }
 
 // gopodGivenHasNotes: a point given to this Brobot has notes (the model flavours them).

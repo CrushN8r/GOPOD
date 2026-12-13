@@ -156,7 +156,11 @@ type gopodBrobotsSettingsFile struct {
 		TakeSheet         string   `json:"take_sheet"`
 	} `json:"record_session"`
 	LiveWeatherNote string `json:"live_weather_note"`
-	ChatMoves       struct {
+	Arrange         struct {
+		Note     string `json:"note"`      // tells the model the flat line is said for it
+		MaxChars int    `json:"max_chars"` // the flat line's length, at a sentence end
+	} `json:"arrange"`
+	ChatMoves struct {
 		NodEvery                    int                   `json:"nod_every"`
 		NodSpeed                    float64               `json:"nod_speed"`
 		NodHoldSeconds              float64               `json:"nod_hold_seconds"`
@@ -202,7 +206,7 @@ type gopodBrobotsSettingsFile struct {
 		RecallWords           int    `json:"recall_words"` // shelved memory: words an older part must share with the ask to be recalled
 		PerformedNote         string `json:"performed_note"`
 		ForgottenNote         string `json:"forgotten_note"`
-		OperatorAs            string `json:"operator_as"` // the human's typed lines, as the Brobots name him
+		OperatorAs            string `json:"operator_as"`       // the human's typed lines, as the Brobots name him
 		RepeatKeepWords       int    `json:"repeat_keep_words"` // a same-ask reply keeps its brother's lines dropped only with this many words of its own
 	} `json:"shared_chat"`
 	Bingo             gopodExperience   `json:"bingo"`
@@ -1155,6 +1159,7 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	check(s.SharedChat.MaxPerformedLineChars > 0, "shared_chat.max_performed_line_chars")
 	check(strings.TrimSpace(s.SharedChat.PerformedNote) != "", "shared_chat.performed_note")
 	check(strings.TrimSpace(s.SharedChat.OperatorAs) != "", "shared_chat.operator_as")
+	check(strings.TrimSpace(s.Arrange.Note) != "" && s.Arrange.MaxChars > 0, "arrange")
 	check(s.SharedChat.RepeatKeepWords > 0, "shared_chat.repeat_keep_words")
 	check(strings.TrimSpace(s.SharedChat.ForgottenNote) != "", "shared_chat.forgotten_note")
 	check(strings.TrimSpace(s.Bingo.RunMarker) != "", "bingo.run_marker")

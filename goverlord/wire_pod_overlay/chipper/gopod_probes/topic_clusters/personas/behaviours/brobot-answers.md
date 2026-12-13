@@ -29,6 +29,10 @@
 ## Top-level lines (.)
 1. live_weather_note: The weather report your answer opens with - it is said for you; react to it, never repeat it:
 
+## Arrange: the flat line, said first (arrange)
+1. note: Your answer opens with this line - it is said for you, word for word. Add your own take in one or two short sentences, your way; never repeat it, and add no fact it doesn't have:
+2. max_chars: 220
+
 ## Greetings (greetings)
 1. right_text: Good {part} to you too!
 2. wrong_text: Good {said}? It's {time} here - good {part}!

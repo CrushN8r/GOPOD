@@ -26,6 +26,7 @@ type gopodSessionExchange struct {
 	SpokenOutput string    `json:"spoken_output"`
 	Scenario     string    `json:"scenario"`
 	ScenarioFile string    `json:"scenario_file"`
+	FlatLine     string    `json:"flat_line,omitempty"` // the flat line said first (gopodSayLine) - what the chat recalls
 }
 
 type gopodSessionSummary struct {
@@ -233,6 +234,7 @@ func recordCompletedGOPODSessionExchange(esn, userMessage string, result gopodSt
 		SpokenOutput: result.FilteredPacket,
 		Scenario:     packet.Name,
 		ScenarioFile: packet.File,
+		FlatLine:     gopodSayLine(esn),
 	}
 	if err := appendGOPODSessionExchange(exchange); err != nil {
 		logger.Println("GOPOD session memory write failed: " + err.Error())
@@ -430,6 +432,15 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 			continue // shelved: not about this ask
 		}
 		place(func(t time.Time) bool { return t.Before(ex.Timestamp) })
+		if flat := strings.TrimSpace(ex.FlatLine); flat != "" && i < len(recent)-1 {
+			// chat history holds the flat lines - the facts, not the colour; the newest turn keeps its own
+			// words for the duo handoff
+			chat = append(chat,
+				openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: gopodTagForBrobot(ex.ESN, gopodSpellNames(ex.UserMessage))},
+				openai.ChatCompletionMessage{Role: openai.ChatMessageRoleAssistant, Content: flat},
+			)
+			continue
+		}
 		answer := strings.TrimSpace(gopodInternalToAnimationMarker(gopodSpellNames(gopodFixSelfName(ex.ESN, gopodCorrectNames(gopodMemoryMarkerPattern.ReplaceAllString(gopodPlaceholderWordPattern.ReplaceAllString(gopodDropScriptedLines(gopodDropNameLabelLines(ex.RawResponse)), ""), " "))))))
 		if answer == "" {
 			continue

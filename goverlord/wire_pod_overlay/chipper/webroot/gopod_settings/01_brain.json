@@ -121,7 +121,7 @@
   "answer_shapes": {
     "shapes": {
       "topic": ["point|say_line", "llm?", "reminder"],
-      "free": ["llm", "reminder"],
+      "free": ["say_line?", "llm", "reminder"],
       "math": ["say_line", "llm?", "rule?", "reminder"],
       "thanks": ["llm"],
       "intro": ["llm"],

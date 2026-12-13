@@ -618,6 +618,7 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	var given []string
 	notice := map[string][]string{} // the value points notice's parts (gopodNoticeSet)
 	var summaryGiven []string       // points a summary ask scored (never said word for word)
+	gopodArranged.Delete(esn)       // a new ask: nothing arranged yet
 	defer func() {
 		gopodGivenSet(esn, given)
 		gopodSummaryGivenSet(esn, summaryGiven)
@@ -667,6 +668,12 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 				summaryGiven = append(summaryGiven, point)
 			}
 			facts = appendPromptSection(facts, []byte(sf))
+			if t, found := gopodTopicFileByName(packet.Name); found && (gopodArrangedLine(esn) == "" || gopodHasWholeWords(strings.ToLower(topicAsk), strings.ToLower(strings.TrimSpace(t.Label)))) {
+				if flat := gopodArrangeSummary(t.Summary); flat != "" {
+					gopodArranged.Store(esn, flat) // a summary ask: its summary's first part, said first
+					logger.Println("BROBOT_ARRANGE " + gopodBrobotName(esn) + " (summary): " + flat)
+				}
+			}
 			notice["points"] = append(notice["points"], line)
 			logger.Println("BROBOT_TOPIC_SUMMARY=" + packet.Name)
 		} else {
@@ -710,6 +717,13 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	if len(facts) == 0 && strings.TrimSpace(userMessage) != "" && !gopodIsThanks(userMessage) {
 		// lookups first: the flat look-up's card, before any riff
 		if fact, looked := gopodLookupFact(gopodBrobotName(esn), userMessage); len(gopodLookup(userMessage)) > 0 && strings.TrimSpace(fact) != "" {
+			if flat := gopodArrange(fact); flat != "" && gopodArrangeFrom(gopodLookup(userMessage)) {
+				// thinking process 3: the flat line, said first; the model only colours it
+				gopodArranged.Store(esn, flat)
+				facts = appendPromptSection(facts, []byte(gopodBrobotsSettings.Arrange.Note+" "+flat))
+				logger.Println("BROBOT_ARRANGE " + gopodBrobotName(esn) + ": " + flat)
+				return string(facts)
+			}
 			facts = appendPromptSection(facts, []byte(fact))
 			logger.Println("BROBOT_LOOKUP_FACT=added " + strings.Join(looked, ", "))
 			return string(facts)

@@ -1124,6 +1124,7 @@
 - Top-level lines (.)
 - Top-level lines (.)
 - Top-level lines (.)
+- Arrange: the flat line, said first (arrange)
 - Greetings (greetings)
 - Host persona frames
 - Openers (openers)
