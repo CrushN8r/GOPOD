@@ -506,6 +506,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/here-and-now.md
 - words: here and now, genders, voice genders, cast in order
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/lookup-order.md
+- words: lookup order, lookup order six layers
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
 - words: reply rules, word lists, brand words from to, clean politics, clean politics words
 

@@ -171,6 +171,7 @@ Tell me about brobot bubbles | goverlord/wire_pod_overlay/chipper/gopod_probes/t
 Tell me about bubble notices | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/bubble-notices.md
 Tell me about group chat intro | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/group-chat-intro.md
 Tell me about here and now | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/here-and-now.md
+Tell me about lookup order | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/lookup-order.md
 Tell me about reply rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 Tell me about game rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/README.md

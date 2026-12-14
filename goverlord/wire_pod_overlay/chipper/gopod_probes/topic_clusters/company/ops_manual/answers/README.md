@@ -1,6 +1,6 @@
 # How answers are built
 
-- **summary:** How every answer is built, for any persona: the brain, the answer's parts, the reply rules, the bubbles, the notices, the here-and-now line and the group chat intro.
+- **summary:** How every answer is built, for any persona: the six-layer lookup order, the brain, the answer's parts, the reply rules, the bubbles, the notices, the here-and-now line and the group chat intro.
 
 ---
 
@@ -11,4 +11,5 @@
 4. [Bubble notices](bubble-notices.md)
 5. [The group chat intro (GOLDEN, locked)](group-chat-intro.md)
 6. [Here and now](here-and-now.md)
-7. [Reply rules](reply-rules.md)
+7. [The lookup order - six layers](lookup-order.md)
+8. [Reply rules](reply-rules.md)
