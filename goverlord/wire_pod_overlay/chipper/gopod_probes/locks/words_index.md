@@ -810,7 +810,7 @@
 - words: sounds, weather sounds
 
 ## goverlord/wire_pod_overlay/docker/README.md
-- words: docker, gopod core in docker, build, run
+- words: docker, gopod core in docker, build, run, admin page, ai
 
 ## goverlord/wire_pod_overlay/searxng/README.md
 - words: searxng

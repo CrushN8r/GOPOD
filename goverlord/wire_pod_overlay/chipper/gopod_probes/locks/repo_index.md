@@ -1884,6 +1884,8 @@
 - GOPOD core in Docker
 - Build
 - Run
+- Admin page
+- AI
 
 ## goverlord/wire_pod_overlay/searxng/README.md
 - SearXNG
