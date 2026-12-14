@@ -40,7 +40,9 @@ func gopodTorahScripturePage(all []gopodTorahScripture, i int) string {
 			b.WriteString(l + "\n")
 		}
 	}
-	words := []string{strings.ToLower(sc.Title)}
+	// the whole title is one word too ("scripture 3 edit words and settings"): its comma would
+	// split it in two, each weaker than the title said whole
+	words := []string{strings.Join(strings.Fields(strings.ReplaceAll(strings.ToLower(sc.Title), ",", " ")), " "), strings.ToLower(sc.Title)}
 	for _, c := range sc.Commandments {
 		if cmd, _, ok := strings.Cut(c, ","); ok {
 			words = append(words, strings.TrimSpace(cmd))

@@ -1,6 +1,6 @@
 # GOPOD
 
-- **words:** what is gopod, meet the cast, your first five minutes, pick your door, explain the math
+- **words:** what is gopod, what am i looking at, what is this, what's this, where do i start, meet the cast, your first five minutes, pick your door, explain the math
 - **summary:** Now that you're here, you can GOPOD Yourself!
 
 ---

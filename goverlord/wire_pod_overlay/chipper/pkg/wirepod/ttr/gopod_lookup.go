@@ -266,13 +266,40 @@ func gopodFollowUpAsk(question string) string {
 }
 
 func gopodWithoutDetailWords(question string) string {
-	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
+	// the question's own words come back, not their stems: whoever reads it stems them once
+	words := strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(question), " "))
+	stems := make([]string, len(words))
+	for i, w := range words {
+		stems[i] = gopodLookupStem(w)
+	}
+	drop := make([]bool, len(words))
 	for _, w := range gopodBrobotsSettings.TopicAsks.DetailWords {
-		if toks := gopodLookupTokens(w); len(toks) > 0 {
-			q = strings.ReplaceAll(q, " "+strings.Join(toks, " ")+" ", " ")
+		toks := gopodLookupTokens(w)
+		if len(toks) == 0 {
+			continue
+		}
+		for i := 0; i+len(toks) <= len(stems); i++ {
+			same := true
+			for k, t := range toks {
+				if drop[i+k] || stems[i+k] != t {
+					same = false
+					break
+				}
+			}
+			if same {
+				for k := range toks {
+					drop[i+k] = true
+				}
+			}
 		}
 	}
-	return strings.TrimSpace(q)
+	var out []string
+	for i, w := range words {
+		if !drop[i] {
+			out = append(out, w)
+		}
+	}
+	return strings.Join(out, " ")
 }
 
 // gopodLookupStem: a word with its ending off ("booking" -> "book", "gigs" -> "gig").

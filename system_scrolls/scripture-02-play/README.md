@@ -1,5 +1,5 @@
 # Scripture 2, Play
-- **words:** scripture 2, play, start bingo test, start baby brobots, start fart joke, start rapid fire, start brobots ready, system-play, replay, stop run
+- **words:** scripture 2 play, scripture 2, play, start bingo test, start baby brobots, start fart joke, start rapid fire, start brobots ready, system-play, replay, stop run
 - **ask:** What's in Scripture 2, Play?
 - **summary:** Scripture 2, Play: Run a song or a saved session. One at a time.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here

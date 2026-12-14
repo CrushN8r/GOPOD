@@ -1,5 +1,5 @@
 # Scripture 4, Find
-- **words:** scripture 4, find, system-locate, system-find, system-score, system-locate-list, system-search, system-chats, system-chat-save
+- **words:** scripture 4 find, scripture 4, find, system-locate, system-find, system-score, system-locate-list, system-search, system-chats, system-chat-save
 - **ask:** What's in Scripture 4, Find?
 - **summary:** Scripture 4, Find: Don't know where something lives? Find it first.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
