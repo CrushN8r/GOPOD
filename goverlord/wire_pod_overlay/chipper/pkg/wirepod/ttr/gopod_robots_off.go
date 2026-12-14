@@ -68,7 +68,7 @@ var gopodRobotDown sync.Map
 
 var gopodOffOK = &vectorpb.ResponseStatus{Code: vectorpb.ResponseStatus_RESPONSE_RECEIVED}
 
-// SayText: the Brobot's say - his temp voice on the page (robots_off.voices, the numpad's KP1/KP2),
+// SayText: the Brobot's say - his page voice (reporter_voices.hosts, like every persona; the numpad's KP1/KP2),
 // waited for until heard, as the robot's own say waits.
 func (c *gopodOffConn) SayText(ctx context.Context, in *vectorpb.SayTextRequest, opts ...grpc.CallOption) (*vectorpb.SayTextResponse, error) {
 	if !c.off() {

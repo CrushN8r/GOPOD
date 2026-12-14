@@ -534,6 +534,9 @@ func gopodHomePath(path string) string {
 func gopodReporterHost(who string) string {
 	rv := gopodBrobotsSettings.ReporterVoices
 	who = strings.TrimSpace(who)
+	if gopodIsBodiedBrobot(who) {
+		return "" // a Brobot's page voice is in the same map, but he isn't a reporter
+	}
 	if _, ok := rv.Hosts[who]; ok {
 		return who
 	}

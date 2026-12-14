@@ -30,8 +30,8 @@ func TestRobotFX(t *testing.T) {
 			t.Errorf("%s doesn't speak with PLAYHEAD's voice", b)
 		}
 	}
-	if gopodReporterVoice("Brobot 1") != "" || gopodReporterHost("Brobot 1") != "" {
-		t.Errorf("the live Brobot 1 took a reporter voice")
+	if gopodReporterVoice("Brobot 1") != rv.Hosts["Brobot 1"] || gopodReporterHost("Brobot 1") != "" {
+		t.Errorf("Brobot 1 has his own page voice (for when his robot can't speak) and is not a reporter")
 	}
 }
 

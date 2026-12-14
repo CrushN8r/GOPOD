@@ -51,8 +51,8 @@
 8. voices_engine_text: Voice files generating.
 
 ## The sign-off, in order (sign_off.lines) (sign_off.lines)
-1. Brobot 2: This is where Pip asks for an email, right?
-2. Brobot 1: Bro!
+1. PIP: Is this where I ask for an email?
+2. DOC: Pip!
 
 ## The sign-off's words (sign_off) (sign_off)
 1. system_text: ``

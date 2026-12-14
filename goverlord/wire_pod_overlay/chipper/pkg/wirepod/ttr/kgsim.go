@@ -387,6 +387,13 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 		robot = GopodRobotsOffConn(robot)  // GOPOD: robots off (gopod_robots_off.go)
 	}
 	_, err := robot.Conn.BatteryState(context.Background(), &vectorpb.BatteryStateRequest{})
+	if err != nil && strings.Contains(err.Error(), "connection error") {
+		// his robot can't be reached: this answer goes on as with robots off (gopodRobotDown) -
+		// posted in his page voice, and the control wait notes it in his bubble
+		gopodNetworkDown(esn, err)
+		gopodRobotDown.Store(esn, true)
+		_, err = robot.Conn.BatteryState(context.Background(), &vectorpb.BatteryStateRequest{})
+	}
 	if err != nil {
 		return "", err
 	}

@@ -61,7 +61,7 @@ func TestRobotsOff(t *testing.T) {
 		}
 	}
 	for _, row := range gopodVoiceRows() {
-		if (row.Key == "KP1" || row.Key == "KP2") && (row.Bodied || !strings.HasPrefix(row.Host, "Brobot ") || row.Voice != gopodBrobotsSettings.RobotsOff.Voices[row.Host]) {
+		if (row.Key == "KP1" || row.Key == "KP2") && (row.Bodied || !strings.HasPrefix(row.Host, "Brobot ") || row.Voice != gopodBrobotsSettings.ReporterVoices.Hosts[row.Host]) {
 			t.Errorf("robots off: %s picks a voice, got %+v", row.Key, row)
 		}
 	}
@@ -69,12 +69,7 @@ func TestRobotsOff(t *testing.T) {
 		t.Error("robots off: Brobot 1 has a temp voice")
 	}
 	gopodRobotsOffOn.Store(false)
-	if gopodReporterVoice("Brobot 1") != "" {
-		t.Error("robots on: Brobot 1 has no page voice")
-	}
-	for _, row := range gopodVoiceRows() {
-		if (row.Key == "KP1" || row.Key == "KP2") && !row.Bodied {
-			t.Errorf("robots on: %s needs no voice, got %+v", row.Key, row)
-		}
+	if gopodReporterVoice("Brobot 1") == "" || gopodReporterHost("Brobot 1") != "" || gopodPageOnlyRole("Brobot 1") {
+		t.Error("robots on: Brobot 1 keeps his page voice for when his robot can't be reached - not a reporter, his lines remembered")
 	}
 }

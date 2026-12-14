@@ -126,12 +126,6 @@ func gopodReporterVoice(host string) string {
 	if of := strings.TrimSpace(gopodBrobotsSettings.Managers.Personas[host].VoiceOf); of != "" && of != host {
 		return gopodReporterVoice(of)
 	}
-	if GopodRobotsOff() && gopodIsBodiedBrobot(host) {
-		if voice := gopodBrobotsSettings.RobotsOff.Voices[host]; voice != "" {
-			return voice
-		}
-		return rv.Hosts[rv.UnassignedVoiceHost]
-	}
 	if voice := rv.Hosts[host]; voice != "" {
 		return voice
 	}
@@ -146,6 +140,9 @@ func gopodReporterVoice(host string) string {
 			return rv.OperatorVoice
 		}
 		return rv.Hosts[rv.UnassignedVoiceHost]
+	}
+	if _, ok := gopodBrobotsSettings.HostPersonas[host]; ok {
+		return rv.Hosts[rv.UnassignedVoiceHost] // every persona speaks: no voice of his own yet, the unassigned one
 	}
 	return ""
 }

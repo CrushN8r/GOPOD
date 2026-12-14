@@ -29,3 +29,13 @@ func TestReplySlips2(t *testing.T) {
 	}
 	gopodRememberOwnWords(gopodBrobot2ESN, "")
 }
+
+// Every sign-off line has a speaker with a voice - a persona with no voice of his own speaks in the
+// unassigned voice.
+func TestSignOffSpeakersHaveVoices(t *testing.T) {
+	for _, l := range gopodBrobotsSettings.SignOff.Lines {
+		if gopodReporterHost(l.Who) == "" && gopodBrobotESN(l.Who) == "" && gopodReporterVoice(l.Who) == "" {
+			t.Errorf("sign-off line by %q has no voice: %q", l.Who, l.Text)
+		}
+	}
+}

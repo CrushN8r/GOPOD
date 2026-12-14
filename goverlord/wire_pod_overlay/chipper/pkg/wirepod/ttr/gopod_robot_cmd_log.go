@@ -129,10 +129,16 @@ func gopodLogMoveHead(robot *vector.Vector, ctx context.Context, req *vectorpb.M
 // gopodLogBControl is BControl with the request and the grant logged.
 func gopodLogBControl(robot *vector.Vector, ctx context.Context, start, stop chan bool) {
 	esn := robot.Cfg.SerialNo
-	gopodRobotDown.Delete(esn) // each answer asks the robot again
+	up := gopodNetworkUp(esn)
+	if up {
+		gopodRobotDown.Delete(esn) // each answer asks the robot again
+	}
 	sent := gopodRobotCmdSend(robot, "control")
 	granted := make(chan bool)
 	wait := gopodSecondsToDuration(gopodBrobotsSettings.RobotsOff.ControlWait)
+	if !up && wait > 0 {
+		wait = time.Millisecond // known off the network: no waiting for him
+	}
 	if GopodRobotsOff() || wait <= 0 {
 		go func() {
 			<-granted

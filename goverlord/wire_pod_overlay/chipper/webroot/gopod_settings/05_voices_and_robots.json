@@ -80,7 +80,6 @@
   "robots_off": {
     "on": false,
     "capture_file": "gopod_probes/demo_runs/robots_off_capture_{date}.jsonl",
-    "voices": {"Brobot 1": "am_michael", "Brobot 2": "am_puck"},
     "control_wait_seconds": 6
   },
   "battery_watch": {
@@ -767,6 +766,10 @@
       "INTEL 404 PNFT": "am_puck",
       "CAMEO": "af_sky",
       "GEMMA": "af_bella",
+      "Brobot 1": "af_sky",
+      "Brobot 2": "am_puck",
+      "DOC": "am_onyx",
+      "PIP": "am_eric",
       "GOVERLORD": "bm_george"
     },
     "robot_fx_presets": {

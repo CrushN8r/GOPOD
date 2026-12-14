@@ -29,7 +29,9 @@ func GopodLingoVoices() []GopodLingoVoice {
 	}
 	var hosts []string
 	for h := range gopodBrobotsSettings.ReporterVoices.Hosts {
-		hosts = append(hosts, h)
+		if !gopodIsBodiedBrobot(h) { // listed above, with the Brobots' lingo
+			hosts = append(hosts, h)
+		}
 	}
 	sort.Strings(hosts)
 	for _, h := range hosts {

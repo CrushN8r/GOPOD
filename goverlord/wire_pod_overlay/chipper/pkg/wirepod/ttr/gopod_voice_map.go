@@ -58,10 +58,8 @@ func gopodVoiceRows() []gopodVoiceRow {
 			rows = append(rows, row)
 			continue
 		}
-		if brobot, robot := gopodBrobotsSettings.NumpadPTT.BodyToBrobot[e.Body]; robot && GopodRobotsOff() {
-			row.Host, row.Voice = brobot, gopodBrobotsSettings.RobotsOff.Voices[brobot]
-		} else if robot {
-			row.Bodied = true
+		if brobot, robot := gopodBrobotsSettings.NumpadPTT.BodyToBrobot[e.Body]; robot {
+			row.Host, row.Voice = brobot, rv.Hosts[brobot] // his page voice, when his robot can't speak
 		} else if host := gopodPersonaFor(e.Persona); host != "" {
 			row.Host, row.Voice = host, rv.Hosts[host]
 		}
@@ -102,18 +100,7 @@ func GopodVoiceMapSet(key, voice string) (string, error) {
 	settings := gopodSettingsFileFor([]string{"reporter_voices"})
 	raw := `"` + voice + `"`
 	rv := &gopodBrobotsSettings.ReporterVoices
-	if gopodIsBodiedBrobot(row.Host) {
-		settings = gopodSettingsFileFor([]string{"robots_off"})
-		if _, err := gopodJSONFileSet(settings, []string{"robots_off", "voices", row.Host}, raw); err != nil {
-			return "", err
-		}
-		voices := map[string]string{}
-		for k, v := range gopodBrobotsSettings.RobotsOff.Voices {
-			voices[k] = v
-		}
-		voices[row.Host] = voice
-		gopodBrobotsSettings.RobotsOff.Voices = voices
-	} else if row.Key == "Operator" {
+	if row.Key == "Operator" {
 		if _, err := gopodJSONFileSet(settings, []string{"reporter_voices", "operator_voice"}, raw); err != nil {
 			return "", err
 		}

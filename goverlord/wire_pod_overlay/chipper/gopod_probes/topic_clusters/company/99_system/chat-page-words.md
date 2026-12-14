@@ -23,5 +23,5 @@
 14. numpad_layout_title: Numpad layout: 1 PC keyboard, 2 USB numpad
 
 ## The thanks (chat_hold) (chat_hold)
-1. thanks_phrases: thanks brobots | thanks bro bots | thanks bro bought | thanks bro but | thank you brobots | thank you bro bots | thank you bro bought | thanks robots | thank you robots | thanks guys | thanks bros | thank you guys | thank you bros | thx brobots | thx bro bots | thx robots | thx guys | thx bros
+1. thanks_phrases: thanks brobots | thanks bro bots | thanks bro bought | thanks bro but | thank you brobots | thank you bro bots | thank you bro bought | thanks robots | thank you robots | thanks guys | thanks bros | thank you guys | thank you bros | thx brobots | thx bro bots | thx robots | thx guys | thx bros | thanks brothers | thank you brothers | thx brothers
 2. thanks_note: [Not a question - Brobot 0 is thanking the Brobots and wrapping up the chat. Give a short, fun party-bro sign-off, and don't ask anything back.]

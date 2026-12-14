@@ -511,5 +511,5 @@ func gopodPageOnlyRole(who string) bool {
 		}
 	}
 	_, host := s.ReporterVoices.Hosts[who]
-	return host
+	return host && !gopodIsBodiedBrobot(who) // a Brobot's lines are his own, remembered
 }
