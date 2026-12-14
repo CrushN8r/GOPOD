@@ -29,11 +29,29 @@ func gopodNetworkDown(esn string, err error) {
 		return
 	}
 	gopodNetwork.Lock()
-	if _, down := gopodNetwork.downAt[esn]; !down {
+	_, down := gopodNetwork.downAt[esn]
+	if !down {
 		gopodNetwork.downAt[esn] = time.Now()
 		logger.Println("GOPOD_NETWORK " + gopodBrobotName(esn) + " can't be reached: " + err.Error())
 	}
 	gopodNetwork.Unlock()
+	if !down {
+		go gopodGuardBuzz(esn, gopodBrobotsSettings.BatteryWatch.GuardDown)
+	}
+}
+
+// gopodGuardBuzz: his guard (battery_watch.guards) says it, at the next safe spot - he switched
+// to his page voice, or back to his robot's.
+func gopodGuardBuzz(esn, line string) {
+	name := gopodBrobotName(esn)
+	guard := gopodBrobotsSettings.BatteryWatch.Guards[name]
+	line = strings.TrimSpace(strings.ReplaceAll(line, "{brobot}", name))
+	if guard == "" || line == "" || GopodRobotsOff() {
+		return
+	}
+	logger.Println("GOPOD_NETWORK " + guard + " buzzed: " + line)
+	defer gopodBatterySafeSpot()()
+	gopodReporterSay(guard, line, true, true)
 }
 
 // gopodNetworkUp: the Brobot isn't known to be off the network.
@@ -47,23 +65,7 @@ func gopodNetworkUp(esn string) bool {
 // gopodNetworkMiss: a reading that didn't work - the first one after a good reading is his drop,
 // logged once.
 func gopodNetworkMiss(esn string, err error) {
-	gopodBatteryLow.Lock()
-	seen := gopodBatteryLow.seen[esn]
-	gopodBatteryLow.Unlock()
-	gopodNetwork.Lock()
-	_, down := gopodNetwork.downAt[esn]
-	if !seen || down {
-		gopodNetwork.Unlock()
-		return
-	}
-	now := time.Now()
-	gopodNetwork.downAt[esn] = now
-	gopodNetwork.Unlock()
-	why := err.Error()
-	if i := strings.LastIndex(why, "connect: "); i >= 0 {
-		why = strings.TrimSuffix(why[i+len("connect: "):], "\"")
-	}
-	logger.Println("GOPOD_NETWORK " + gopodBrobotName(esn) + " off the network at " + now.Format("15:04:05") + " (" + why + ")")
+	gopodNetworkDown(esn, err)
 }
 
 // gopodNetworkBack: a good reading - after a drop, he's back: how long, and whether he rebooted; no
@@ -76,6 +78,7 @@ func gopodNetworkBack(esn string) {
 	if !down {
 		return
 	}
+	go gopodGuardBuzz(esn, gopodBrobotsSettings.BatteryWatch.GuardBack)
 	go func() {
 		name := gopodBrobotName(esn)
 		off := time.Since(at).Round(time.Second)

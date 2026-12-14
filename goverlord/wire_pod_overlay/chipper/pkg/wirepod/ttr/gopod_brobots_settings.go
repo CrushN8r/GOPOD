@@ -1041,6 +1041,8 @@ type gopodBrobotsSettingsFile struct {
 		SweepFull       string              `json:"sweep_full"`
 		SSHKey          string              `json:"ssh_key"`
 		SweepStop       string              `json:"sweep_stop"`
+		GuardDown       string              `json:"guard_down"`
+		GuardBack       string              `json:"guard_back"`
 		Reply           string              `json:"reply"`
 	} `json:"battery_watch"`
 	Math struct {

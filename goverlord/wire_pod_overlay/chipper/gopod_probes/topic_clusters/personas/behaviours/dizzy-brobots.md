@@ -46,5 +46,9 @@
 4. sweep_full: Security sweep {n}: {brobot} at {volts} volts, resting full on his charger - a full Brobot reads about 3.6 volts there and stops charging. Clear to proceed.
 5. sweep_stop: Thank you, security. {who} can't go on yet, so I'm stopping the run. Charge up, then start it again.
 
+## Not detected: his guard switches him to his page voice, and back (battery_watch)
+1. guard_down: Security alert: {brobot} not detected. Switching him to his page voice.
+2. guard_back: Security: {brobot} detected. His own voice is back.
+
 ## Off the network: the key to reach his robot (battery_watch)
 1. ssh_key: ~/.ssh/vector_unlock/ssh_root_key

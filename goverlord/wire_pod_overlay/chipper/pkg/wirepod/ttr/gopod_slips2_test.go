@@ -1,6 +1,7 @@
 package wirepod_ttr
 
 import (
+	"errors"
 	"strings"
 	"testing"
 )
@@ -37,5 +38,37 @@ func TestSignOffSpeakersHaveVoices(t *testing.T) {
 		if gopodReporterHost(l.Who) == "" && gopodBrobotESN(l.Who) == "" && gopodReporterVoice(l.Who) == "" {
 			t.Errorf("sign-off line by %q has no voice: %q", l.Who, l.Text)
 		}
+	}
+}
+
+// A Brobot's mapped voice kicks in only when his robot isn't there: detected, his say goes to his
+// robot (bypassed); not detected (his guard's reading failed), his page voice says it - and back.
+func TestPageVoiceOnlyWithoutBody(t *testing.T) {
+	esn := gopodBrobot1ESN
+	was := gopodRobotsOffOn.Load()
+	gopodRobotsOffOn.Store(false)
+	defer gopodRobotsOffOn.Store(was)
+	bw := &gopodBrobotsSettings.BatteryWatch
+	down, back := bw.GuardDown, bw.GuardBack
+	bw.GuardDown, bw.GuardBack = "", "" // no guard voice in a test
+	defer func() { bw.GuardDown, bw.GuardBack = down, back }()
+	if down == "" || back == "" || bw.Guards["Brobot 1"] == "" {
+		t.Error("his guard has words for not detected and detected (battery_watch.guard_down, guard_back)")
+	}
+	c := &gopodOffConn{esn: esn}
+	gopodRobotDown.Delete(esn)
+	if c.off() {
+		t.Error("robot detected: his say should go to the robot, not the page voice")
+	}
+	gopodNetworkMiss(esn, errors.New("rpc error: connection error: no route to host"))
+	if gopodNetworkUp(esn) || !c.off() {
+		t.Error("guard's reading failed: he's not detected, his page voice says it")
+	}
+	if v := gopodReporterVoice("Brobot 1"); v == "" || v != gopodBrobotsSettings.ReporterVoices.Hosts["Brobot 1"] {
+		t.Errorf("not detected: his mapped voice (numpad voices panel), got %q", v)
+	}
+	gopodNetworkBack(esn)
+	if !gopodNetworkUp(esn) || c.off() {
+		t.Error("guard's reading works again: detected, his robot speaks")
 	}
 }

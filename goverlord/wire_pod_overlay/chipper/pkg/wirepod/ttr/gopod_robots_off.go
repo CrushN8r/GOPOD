@@ -55,7 +55,7 @@ type gopodOffConn struct {
 
 // off: robots off, or this robot didn't answer this answer's control request (gopodRobotDown).
 func (c *gopodOffConn) off() bool {
-	if GopodRobotsOff() {
+	if GopodRobotsOff() || !gopodNetworkUp(c.esn) { // robots off, or his guard found him not detected
 		return true
 	}
 	_, down := gopodRobotDown.Load(c.esn)
@@ -105,8 +105,7 @@ func (c *gopodOffConn) PlayAnimationTrigger(ctx context.Context, in *vectorpb.Pl
 
 // BatteryState: a full battery, so nothing waits on a robot that isn't there.
 func (c *gopodOffConn) BatteryState(ctx context.Context, in *vectorpb.BatteryStateRequest, opts ...grpc.CallOption) (*vectorpb.BatteryStateResponse, error) {
-	if !GopodRobotsOff() { // a robot down for one answer still reports his own battery
-
+	if !GopodRobotsOff() { // a robot down still reports his own battery - the guard's reading finds him back
 		return c.ExternalInterfaceClient.BatteryState(ctx, in, opts...)
 	}
 	return &vectorpb.BatteryStateResponse{Status: gopodOffOK, BatteryLevel: vectorpb.BatteryLevel_BATTERY_LEVEL_FULL, BatteryVolts: 4.1}, nil

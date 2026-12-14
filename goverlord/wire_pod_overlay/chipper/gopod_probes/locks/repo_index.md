@@ -1279,6 +1279,7 @@
 - How he is, asked
 - His guard's warning and his answer
 - Before every run: the guards' security sweep
+- Not detected: his guard switches him to his page voice, and back
 - Off the network: the key to reach his robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/duo-handoff.md
