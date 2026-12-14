@@ -35,3 +35,17 @@ docker run -d --name gopod-core --network host -v gopod-data:/data gopod-core
 Then open `http://<this machine>:8080/`. To try it next to a running Wire-Pod instead, leave out
 `--network host` and map another port (`-p 18080:8080`): the robots won't find it, but the chat
 page works.
+
+## Admin page
+
+Visitors get the chat page; the admin page is for the addresses on the admin list, one a line. It
+lives in the saved data, so a rebuild keeps it:
+
+```
+docker exec gopod-core sh -c 'echo 192.168.1.50 >> /data/gopod_admin_addresses'
+```
+
+## AI
+
+The chat's AI is the Ollama named in Wire-Pod's AI settings (`/data/chipper/apiConfig.json`,
+`knowledge.endpoint`), as on a native install.
