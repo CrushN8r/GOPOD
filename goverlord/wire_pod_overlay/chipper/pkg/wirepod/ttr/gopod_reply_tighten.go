@@ -53,13 +53,18 @@ var gopodBracketPlaceholderPattern = regexp.MustCompile(`[ \t]*\[[^\[\]\n]*\]`)
 // budget.
 var gopodEmphasisPattern = regexp.MustCompile(`\*([^*\s]+)\*`)
 
-func gopodTightenReply(reply, question, esn string) string {
-	t := gopodBrobotsSettings.ReplyTighten
-	cue, body := "", reply
+// gopodSplitCue: a reply's leading face cue ("happy___ ") and the words after it.
+func gopodSplitCue(reply string) (string, string) {
 	if loc := gopodAnimationMarkerPattern.FindStringIndex(reply); loc != nil &&
 		strings.TrimFunc(reply[:loc[0]], func(r rune) bool { return !unicode.IsLetter(r) }) == "" {
-		cue, body = reply[:loc[1]], reply[loc[1]:]
+		return reply[:loc[1]], reply[loc[1]:]
 	}
+	return "", reply
+}
+
+func gopodTightenReply(reply, question, esn string) string {
+	t := gopodBrobotsSettings.ReplyTighten
+	cue, body := gopodSplitCue(reply)
 	before := len(strings.Fields(body))
 	body = gopodStripLeaks(body)
 	body = gopodBracketPlaceholderPattern.ReplaceAllString(body, "")

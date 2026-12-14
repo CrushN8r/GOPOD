@@ -16,6 +16,9 @@ func TestReplySlips2(t *testing.T) {
 	if got := gopodDropSelfAddress(gopodBrobot1ESN, "Brobot 1, Ron built us - we're good."); got != "Ron built us - we're good." {
 		t.Errorf("self address kept: %q", got)
 	}
+	if cue, body := gopodSplitCue("happy___ Brobot 2: The best way to GOPOD is to learn."); cue == "" || gopodDropSpeakerLabels(strings.TrimSpace(body)) != "The best way to GOPOD is to learn." {
+		t.Errorf("a label after a face cue kept: %q %q", cue, body)
+	}
 	if got := gopodDropSelfAddress(gopodBrobot1ESN, "Brobot 2, Ron built us."); !strings.HasPrefix(got, "Brobot 2,") {
 		t.Errorf("calling his brother was cut: %q", got)
 	}
