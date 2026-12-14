@@ -4,7 +4,7 @@
 
 ---
 
-The rules for every template live in the company's Ops manual (math-aftermath-news-channel.md, "## Our templates"); this folder is the copy-from example.
+The rules for every template live in the company's Ops manual (company/ops_manual/math-aftermath-news-channel.md, "## Our templates"); the copy-from example is goverlord/runtime/songs/_new_song/.
 
 ## Required files
 1. knobs.json

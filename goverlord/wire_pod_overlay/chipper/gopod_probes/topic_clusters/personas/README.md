@@ -8,7 +8,7 @@ One card per chat participant. The file name is the persona's full name in small
 dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name wherever it sits.
 
 ## The folders are the chain of command
-- `company/math-aftermath-news-channel.md` holds the chain line.
+- `company/ops_manual/math-aftermath-news-channel.md` holds the chain line.
 - Under `company/`, the folder a card sits in is its crew: the top folder the crew, the folders
   under it its part. KEYS' crew bubble reads them live (`{crews}`); move or rename a folder and it
   follows.
@@ -41,7 +41,7 @@ Points are numbered `1.` `2.` ...; a point ending "(to come)" is never said. The
 - The Brobots' cards add **Who I am**, **Role**, **My way through an answer** and **Signature**.
 
 ## The schemas
-`persona-schema.md` is the master persona card, `company/company-schema.md` the master company
+The Ops manual holds them (`company/ops_manual/schemas/`): `persona-schema.md` is the master persona card, `company-schema.md` the master company
 card - copy one to make a new one. Every restart checks each card against them; anything missing
 is listed "to fix" in the journal.
 
@@ -54,7 +54,6 @@ is listed "to fix" in the journal.
 6. [Hosts](hosts/README.md)
 7. [Humans](humans/README.md)
 8. [Interns](interns/README.md)
-9. [Persona schema](persona-schema.md)
-10. [Reporters](reporters/README.md)
-11. [Security guards](security_guards/README.md)
-12. [Wordplayers](wordplayers/README.md)
+9. [Reporters](reporters/README.md)
+10. [Security guards](security_guards/README.md)
+11. [Wordplayers](wordplayers/README.md)

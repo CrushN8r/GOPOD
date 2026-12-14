@@ -88,6 +88,7 @@ func gopodBatteryWatch() {
 		for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
 			gopodBatteryCheck(esn)
 		}
+		gopodFolderCheck() // the guards' folder check (gopod_folder_watch.go)
 	}
 }
 

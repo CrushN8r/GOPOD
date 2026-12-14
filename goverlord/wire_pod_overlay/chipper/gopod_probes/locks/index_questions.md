@@ -166,6 +166,7 @@ Tell me about group security guards | goverlord/wire_pod_overlay/chipper/gopod_p
 Tell me about ops manual | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 Tell me about math aftermath news channel | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
+Tell me about schemas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/schemas/README.md
 Tell me about personas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 Tell me about behaviours | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
 Tell me about addressing | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md

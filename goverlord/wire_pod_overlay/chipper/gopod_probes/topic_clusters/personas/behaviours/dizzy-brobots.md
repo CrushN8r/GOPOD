@@ -50,5 +50,9 @@
 1. guard_down: Security alert: {brobot} not detected. Switching him to his page voice.
 2. guard_back: Security: {brobot} detected. His own voice is back.
 
+## The guards' folder check, with each battery reading: new cards are played at once (battery_watch)
+1. folder_new: Security: {cards} new card(s) found in {folder}. They're in the game now.
+2. folder_gap: Security: {card} has a format gap - {gap}. It plays, but please fix it.
+
 ## Off the network: the key to reach his robot (battery_watch)
 1. ssh_key: ~/.ssh/vector_unlock/ssh_root_key

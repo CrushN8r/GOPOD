@@ -491,6 +491,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
 - words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, bubble s scaffold in order, routines, outline
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/schemas/README.md
+- words: schemas
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - words: personas, persona card, four personas two robots, schemas
 

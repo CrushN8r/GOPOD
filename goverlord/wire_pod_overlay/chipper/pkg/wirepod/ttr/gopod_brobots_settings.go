@@ -1043,6 +1043,8 @@ type gopodBrobotsSettingsFile struct {
 		SweepStop       string              `json:"sweep_stop"`
 		GuardDown       string              `json:"guard_down"`
 		GuardBack       string              `json:"guard_back"`
+		FolderNew       string              `json:"folder_new"`
+		FolderGap       string              `json:"folder_gap"`
 		Reply           string              `json:"reply"`
 	} `json:"battery_watch"`
 	Math struct {

@@ -844,7 +844,7 @@ func gopodBrainCardSection(who, section, start string) string {
 }
 
 // gopodPersonaCompany: the company every persona works for - the label of the persona file with "##
-// Our company" (company-schema.md, the template, aside).
+// Our company" (the schemas aside).
 func gopodPersonaCompany() string {
 	folder := gopodTopicPath(gopodBrobotsSettings.PersonaProfiles.Folder)
 	if held := gopodFoldersHolding("company"); len(held) > 0 {
@@ -852,7 +852,7 @@ func gopodPersonaCompany() string {
 	}
 	name := ""
 	_ = filepath.WalkDir(folder, func(p string, d os.DirEntry, err error) error {
-		if err != nil || name != "" || d.IsDir() || !strings.HasSuffix(p, ".md") || strings.HasSuffix(p, "company-schema.md") {
+		if err != nil || name != "" || d.IsDir() || !strings.HasSuffix(p, ".md") || strings.HasSuffix(p, "-schema.md") {
 			return nil
 		}
 		if data, err := os.ReadFile(p); err == nil && strings.Contains(string(data), "\n## Our company\n") {

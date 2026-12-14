@@ -8,7 +8,8 @@ Each folder here is one song: `story.md` (its lines) and `knobs.json` (what each
 when). The folders are the list.
 
 - `_new_song/` - the template: copy it to start a song (`_new_song/_llm_warm/` for an LLM warm
-  song). `_new_song/song-schema.md` - what every song must have.
+  song). what every song must have: `song-schema.md`, in the Ops manual
+  (`company/ops_manual/schemas/`).
 - `global_knobs.json` - the move values and waits every song starts from; a song's own
   `knobs.json` overrides them, a step's own value over that.
 - `tools/` - the song engine and its helpers.

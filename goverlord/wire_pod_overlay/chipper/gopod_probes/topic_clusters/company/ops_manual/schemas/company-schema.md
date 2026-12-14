@@ -29,7 +29,7 @@
 13. CRUSHN8R Mission: (to come)
 
 ## House rules
-1. Every line gets a voice: what the Goverlord types or keys on the numpad is read aloud (Generating, the hourglass, then the voice) - a mic line is not, it was said aloud already. A persona with a robot body speaks from the robot; every other persona speaks with its own assigned voice. Exceptions are added only where a run needs them.
+1. Every line gets a voice: what the Goverlord types or keys on the numpad is read aloud (Generating, the hourglass, then the voice) - a mic line is not, it was said aloud already. A persona with a robot body speaks from the robot; every other persona speaks with its own assigned voice. Every persona's voice is on one map, the numpad voices panel (reporter_voices.hosts) - the Brobots' too. When his robot isn't detected, his security guard says so and he speaks in his mapped voice; detected again, the guard says so and his robot speaks again. Exceptions are added only where a run needs them.
 2. Answer from the right place: asked what something is, answer from its card; asked about something we did ("how was your bingo experience?"), answer from the chat history - the run's own lines, word for word, never a made-up story.
 3. A bubble is built from these rules, in the scaffold's order below - looked up, never thought up; the model only colours its own lines.
 4. (to come)
@@ -52,8 +52,8 @@
 
 ## Our templates - copy one to start something new; the rules are here
 1. Every folder GOPOD reads is a topic cluster: a chapter.md and one card per topic, one format everywhere - a `# label`, its `- **key:** value` head lines, a `---` line, then its numbered points.
-2. A new chapter: copy topic_clusters/_topic_cluster/ into company/4_go_for_it/NN_name/, rename the example card, fill each line - the required lines are in its schemas (topic, chapter, run, answer chain).
-3. A new song: copy runtime/songs/_new_song/ - its required files and fields are in song-schema.md; the opener's wake step (wake_both) comes before the song.
+2. A new chapter: copy topic_clusters/_topic_cluster/ into company/ops_manual/4_go_for_it/NN_name/, rename the example card, fill each line - the required lines are in the schemas (company/ops_manual/schemas/: topic, chapter, run, answer chain).
+3. A new song: copy runtime/songs/_new_song/ - its required files and fields are in schemas/song-schema.md; the opener's wake step (wake_both) comes before the song.
 4. Every card gives each point its ask (`ask N:`), so each point can be won; the score, the tour and "try asking" are read from the folders each session - no list to keep.
 5. The format check runs on every folder (system-check and the tests): a gap gets fixed, or written down as an exception, and we keep going.
 

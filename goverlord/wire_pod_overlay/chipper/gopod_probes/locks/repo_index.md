@@ -1102,6 +1102,10 @@
 - Our outline
 - The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/schemas/README.md
+- Schemas
+- Cards
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 - Personas
 - The folders are the chain of command
@@ -1280,6 +1284,7 @@
 - His guard's warning and his answer
 - Before every run: the guards' security sweep
 - Not detected: his guard switches him to his page voice, and back
+- The guards' folder check, with each battery reading: new cards are played at once
 - Off the network: the key to reach his robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/duo-handoff.md

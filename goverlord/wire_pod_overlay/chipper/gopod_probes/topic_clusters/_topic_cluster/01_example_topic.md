@@ -14,6 +14,9 @@
 - **say 2:** The upper crate holds the Jetson that runs our brain, the hotspot, the Edge TPU, the mic and the numpad.
 - **notes 2:** GOPOD Compute | the Jetson runs our brain | hotspot, Edge TPU, mic, numpad
 - **notes 3:** roll in, plug in, party | no internet needed | runs anywhere
+- **ask 1:** Brobot 1, what's the rig?
+- **ask 2:** Brobot 2, what's in the upper crate?
+- **ask 3:** Brobot 1, do you need the internet?
 
 ---
 

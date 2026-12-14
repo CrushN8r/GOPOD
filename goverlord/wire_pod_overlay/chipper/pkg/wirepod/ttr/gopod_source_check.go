@@ -360,15 +360,14 @@ func gopodSchemaRequired(path string) map[string][]string {
 	return out
 }
 
-// gopodSchemaCheckGame: every game card against _topic_cluster/topic-schema.md, every chapter
-// against chapter-schema.md (and every card's chapter is one of them), every song folder against
-// songs/_new_song/song-schema.md.
+// gopodSchemaCheckGame: every game card against topic-schema.md, every chapter against
+// chapter-schema.md (and every card's chapter is one of them), every song folder against
+// song-schema.md - the schemas are the Ops manual's (company/ops_manual/schemas/), found by name.
 func gopodSchemaCheckGame() ([]string, int) {
 	var out []string
 	n := 0
-	tpl := gopodTopicTreeFind("_topic_cluster") // the template, wherever it sits
 	chapters := map[string]bool{}
-	if req := gopodSchemaRequired(filepath.Join(tpl, "chapter-schema.md"))["Required"]; req != nil {
+	if req := gopodSchemaRequired(gopodTopicTreeFind("chapter-schema.md"))["Required"]; req != nil {
 		files, _ := filepath.Glob(filepath.Join(gopodChaptersDir(), "*", "chapter.md"))
 		for _, f := range files {
 			head := gopodSchemaHead(f)
@@ -381,7 +380,7 @@ func gopodSchemaCheckGame() ([]string, int) {
 			}
 		}
 	}
-	if req := gopodSchemaRequired(filepath.Join(tpl, "topic-schema.md"))["Required"]; req != nil {
+	if req := gopodSchemaRequired(gopodTopicTreeFind("topic-schema.md"))["Required"]; req != nil {
 		for _, c := range gopodTopicDocCardsAll() {
 			head := map[string]string{}
 			if at := strings.Index(c.Text, "\n---\n"); at >= 0 {
@@ -404,7 +403,7 @@ func gopodSchemaCheckGame() ([]string, int) {
 		}
 	}
 	songs := filepath.Join(gopodRepoRoot(), "goverlord", "runtime", "songs")
-	if req := gopodSchemaRequired(filepath.Join(tpl, "run-schema.md")); req != nil {
+	if req := gopodSchemaRequired(gopodTopicTreeFind("run-schema.md")); req != nil {
 		for _, run := range gopodBrobotsSettings.Game.Runs {
 			raw, _ := json.Marshal(run)
 			var m map[string]any
@@ -428,7 +427,7 @@ func gopodSchemaCheckGame() ([]string, int) {
 			}
 		}
 	}
-	if req := gopodSchemaRequired(filepath.Join(tpl, "answer-chain-schema.md")); req != nil {
+	if req := gopodSchemaRequired(gopodTopicTreeFind("answer-chain-schema.md")); req != nil {
 		known := map[string]bool{}
 		for _, part := range req["Known parts"] {
 			known[part] = true
@@ -448,7 +447,7 @@ func gopodSchemaCheckGame() ([]string, int) {
 			}
 		}
 	}
-	req := gopodSchemaRequired(filepath.Join(songs, "_new_song", "song-schema.md"))
+	req := gopodSchemaRequired(gopodTopicTreeFind("song-schema.md"))
 	if req != nil {
 		dirs, _ := os.ReadDir(songs)
 		for _, d := range dirs {
@@ -468,7 +467,7 @@ func gopodSchemaCheckGame() ([]string, int) {
 			// The opener warm-up (song_type llm_warm): its steps, in order (llm-warm-schema.md).
 			var kind string
 			_ = json.Unmarshal(knobs["song_type"], &kind)
-			if warm := gopodSchemaRequired(filepath.Join(songs, "_new_song", "_llm_warm", "llm-warm-schema.md"))["Required steps, in order"]; kind == "llm_warm" && warm != nil {
+			if warm := gopodSchemaRequired(gopodTopicTreeFind("llm-warm-schema.md"))["Required steps, in order"]; kind == "llm_warm" && warm != nil {
 				var steps []struct {
 					Note string `json:"note"`
 				}
