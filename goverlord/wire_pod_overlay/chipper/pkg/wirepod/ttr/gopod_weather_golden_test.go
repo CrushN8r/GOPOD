@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// LOCKED the golden weather run is gopod_probes/topic_clusters/personas/behaviours/weather_run.md
+// LOCKED the golden weather run is gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md
 // and only that.
 func TestWeatherGoldenLock(t *testing.T) {
 	root := os.Getenv("GOPOD_OVERLAY_CHIPPER")

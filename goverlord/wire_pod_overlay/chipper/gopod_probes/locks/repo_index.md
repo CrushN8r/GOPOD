@@ -1080,9 +1080,229 @@
 - Ops manual
 - Cards
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/README.md
+- How answers are built
+- Cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-answers.md
+- How the Brobots answer
+- answer_shapes marks
+- Brobots setup
+- Brothers (brothers)
+- Top-level lines (.)
+- Top-level lines (.)
+- Top-level lines (.)
+- Top-level lines (.)
+- Arrange: the flat line, said first (arrange)
+- Greetings (greetings)
+- Host persona frames
+- Openers (openers)
+- Persona profiles
+- Point bubbles
+- point_bubbles hype
+- Reply examples
+- response_chains duo
+- answers 1
+- answers 2
+- Session memory
+- Shared chat
+- topic_groups brobots_math
+- gopod_yourself lines
+- thanks
+- reply_mentions
+- reply_mentions
+- reminder
+- newsletter
+- chat_moves got_it - Brobot 1 (chat_moves.got_it.Brobot 1)
+- chat_moves got_it - Brobot 2 (chat_moves.got_it.Brobot 2)
+- spoken_symbols words
+- probers_make shapes
+- probers_make Brobot 1 shapes (probers_make.persona_shapes.Brobot 1[])
+- probers_make Brobot 2 shapes (probers_make.persona_shapes.Brobot 2[])
+- Help lookup
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-brain.md
+- The Brobots' brain
+- Boundaries - the frozen root, read first
+- The brain chain - moved to Goverlord's card
+- A vague ask - the wide sweep's first pass
+- The code's own lines
+- Before I answer
+- Before I answer, its lines in order
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-bubbles.md
+- The Brobot bubbles - Gominion bubble orchestration
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/bubble-notices.md
+- Bubble notices
+- Notices: egg
+- Notices: native intent
+- Value points notice
+- Value points notice: guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/group-chat-intro.md
+- The group chat intro (GOLDEN, locked)
+- The intro, said to the group
+- Guided Task Flow
+- Who opens the session
+- A Brobot's intro + weather, in order
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/here-and-now.md
+- Here and now
+- Here and now
+- Genders
+- Voice genders
+- The cast, in order
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
+- Reply rules
+- The word lists
+- Brand words, "from: to"
+- Clean politics
+- clean_politics words
+- Never said, by anyone, anywhere - the roast battle too
+- Phrases never cut into pieces - said and lit whole, a phrase a line
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 - Booking the Brobots
 - Booking
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/README.md
+- Game rules
+- Cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/big-picture.md
+- The big picture
+- The summary (summary)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/easter_eggs.md
+- GOPOD Easter eggs
+- The eggs
+- Egg names
+- Eggs found by their phrase
+- The photo egg (photo)
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-runs.md
+- The game's runs
+- Run 1: Interview
+- Run 1: Interview - experience
+- Run 1: Interview - experience - closing
+- Run 2: Bingo Test
+- lines 1
+- lines 2
+- lines 3
+- lines 4
+- Run 2: Bingo Test - experience
+- Run 2: Bingo Test - experience - pre_attitude
+- Run 2: Bingo Test - experience - post_attitude
+- Run 2: Bingo Test - experience - after another run
+- Run 2: Bingo Test - experience - closing
+- Run 2: Bingo Test - experience - takes
+- Run 3: Baby Brobots
+- lines 1
+- lines 2
+- Run 3: Baby Brobots - experience
+- Run 3: Baby Brobots - experience - takes
+- Run 4: Fart Joke
+- lines 1
+- lines 2
+- Run 4: Fart Joke - experience
+- Run 4: Fart Joke - experience - pre_attitude
+- Run 4: Fart Joke - experience - after another run
+- Run 4: Fart Joke - experience - post_attitude
+- Run 4: Fart Joke - experience - closing
+- Run 4: Fart Joke - experience - closing_riff
+- Run 4: Fart Joke - experience - takes
+- Run 5: Rapid Fire
+- Run 5: Rapid Fire - experience
+- Run 5: Rapid Fire - experience - closing
+- Run 6: Brobots Ready
+- Run 6: Brobots Ready - experience
+- Run 6: Brobots Ready - experience - closing
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md
+- The game's words
+- The game (game)
+- Value points
+- Value points: score bar
+- Topic asks
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/golden_answers.md
+- GOPOD golden answers
+- The golden answers
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/gopod_yourself_qr.md
+- GOPOD Yourself - the QR sequence (GOLDEN, locked)
+- The sequence, as it plays - [own] is the persona's own line, the rest the code says
+- Steps 2 and 5: the golden lines and the asks that call them
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/topic-pictures.md
+- Topic pictures
+- Topic pictures
+- Topic pictures: cards
+- Looked at when asked
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/topics-map.md
+- The topics' map
+- The core topics, by chapter
+- Funnel 1
+- Funnel 2
+- Funnel 3
+- Topic links
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/README.md
+- Jobs
+- Cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/duo-handoff.md
+- Duo hand-offs - who hands what to whom
+- The hand-offs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
+- Manager takes
+- Take 1: weather (CACHE PYC)
+- Take 2: url_qr (PLAYHEAD)
+- Take 3: usb (GIT REPO)
+- Take 4: time_place (PLAYHEAD)
+- Managers (managers)
+- Staff refer the room to the GOPOD reps - the code ends a staff answer on this line, in place of an open question to the room
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/photos.md
+- Photos - who sees what
+- Photos
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/security-guards.md
+- Security guards - their job
+- His guard's warning and his answer
+- Before every run: the guards' security sweep
+- Not detected: his guard switches him to his page voice, and back
+- The guards' folder check, with each battery reading: new cards are played at once
+- Off the network: the key to reach his robot
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/state_capitals.md
+- State and province capitals
+- US states, then Canadian provinces and territories
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather.md
+- Weather - who does what
+- The weather chain
+- Live weather
+- A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md
+- The weather run (GOLDEN, locked)
+- The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: his greeting, report and take, then the Weather Kit link and the reminder). The steps' order here is the order played
+- Step 11: PLAYHEAD hands it to his intern Git Repo (managers)
+- Step 11: Thanks to the intern
+- Steps 2 and 7: A reports, B confirms - each in his own units
+- Steps 3 and 8: what the model is asked for, around the weather
+- Step 2's sky line: A says one after his report, picked by the code by the sky and day or night
+- Step 4: the hand-over, Brobot 1 to Brobot 2 (host_personas.Brobot 1.handover)
+- Step 4: the hand-over, Brobot 2 to Brobot 1 (host_personas.Brobot 2.handover)
+- Step 2's sound: the weather sound plays as this lights up
+- Step 9: the Weather Kit link
+- A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order
+- How each step is known in an answer
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
 - Math Aftermath News
@@ -1125,59 +1345,6 @@
 - Addressing - names - Brobot 2 (addressing.names.Brobot 2)
 - Addressing - names - Brobot 2 - brobot (addressing.names.Brobot 2.brobot[])
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/big-picture.md
-- The big picture
-- The summary (summary)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-answers.md
-- How the Brobots answer
-- answer_shapes marks
-- Brobots setup
-- Brothers (brothers)
-- Top-level lines (.)
-- Top-level lines (.)
-- Top-level lines (.)
-- Top-level lines (.)
-- Arrange: the flat line, said first (arrange)
-- Greetings (greetings)
-- Host persona frames
-- Openers (openers)
-- Persona profiles
-- Point bubbles
-- point_bubbles hype
-- Reply examples
-- response_chains duo
-- answers 1
-- answers 2
-- Session memory
-- Shared chat
-- topic_groups brobots_math
-- gopod_yourself lines
-- thanks
-- reply_mentions
-- reply_mentions
-- reminder
-- newsletter
-- chat_moves got_it - Brobot 1 (chat_moves.got_it.Brobot 1)
-- chat_moves got_it - Brobot 2 (chat_moves.got_it.Brobot 2)
-- spoken_symbols words
-- probers_make shapes
-- probers_make Brobot 1 shapes (probers_make.persona_shapes.Brobot 1[])
-- probers_make Brobot 2 shapes (probers_make.persona_shapes.Brobot 2[])
-- Help lookup
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-brain.md
-- The Brobots' brain
-- Boundaries - the frozen root, read first
-- The brain chain - moved to Goverlord's card
-- A vague ask - the wide sweep's first pass
-- The code's own lines
-- Before I answer
-- Before I answer, its lines in order
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-bubbles.md
-- The Brobot bubbles - Gominion bubble orchestration
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobots.md
 - The Brobots - the shared persona
 - The name
@@ -1189,13 +1356,6 @@
 - Overall
 - The send-off
 - The Brobots' own persona, at the dial's 0% only
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/bubble-notices.md
-- Bubble notices
-- Notices: egg
-- Notices: native intent
-- Value points notice
-- Value points notice: guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
 - DOCBS: the master cookbook of response recipes
@@ -1281,90 +1441,6 @@
 - His robot didn't answer an answer's control request in time: a silent note in his bubble
 - "Are you (feeling) dizzy?" - the catchphrase, everyone asked
 - How he is, asked
-- His guard's warning and his answer
-- Before every run: the guards' security sweep
-- Not detected: his guard switches him to his page voice, and back
-- The guards' folder check, with each battery reading: new cards are played at once
-- Off the network: the key to reach his robot
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/duo-handoff.md
-- Duo hand-offs - who hands what to whom
-- The hand-offs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/easter_eggs.md
-- GOPOD Easter eggs
-- The eggs
-- Egg names
-- Eggs found by their phrase
-- The photo egg (photo)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-runs.md
-- The game's runs
-- Run 1: Interview
-- Run 1: Interview - experience
-- Run 1: Interview - experience - closing
-- Run 2: Bingo Test
-- lines 1
-- lines 2
-- lines 3
-- lines 4
-- Run 2: Bingo Test - experience
-- Run 2: Bingo Test - experience - pre_attitude
-- Run 2: Bingo Test - experience - post_attitude
-- Run 2: Bingo Test - experience - after another run
-- Run 2: Bingo Test - experience - closing
-- Run 2: Bingo Test - experience - takes
-- Run 3: Baby Brobots
-- lines 1
-- lines 2
-- Run 3: Baby Brobots - experience
-- Run 3: Baby Brobots - experience - takes
-- Run 4: Fart Joke
-- lines 1
-- lines 2
-- Run 4: Fart Joke - experience
-- Run 4: Fart Joke - experience - pre_attitude
-- Run 4: Fart Joke - experience - after another run
-- Run 4: Fart Joke - experience - post_attitude
-- Run 4: Fart Joke - experience - closing
-- Run 4: Fart Joke - experience - closing_riff
-- Run 4: Fart Joke - experience - takes
-- Run 5: Rapid Fire
-- Run 5: Rapid Fire - experience
-- Run 5: Rapid Fire - experience - closing
-- Run 6: Brobots Ready
-- Run 6: Brobots Ready - experience
-- Run 6: Brobots Ready - experience - closing
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-words.md
-- The game's words
-- The game (game)
-- Value points
-- Value points: score bar
-- Topic asks
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/golden_answers.md
-- GOPOD golden answers
-- The golden answers
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/gopod_yourself_qr.md
-- GOPOD Yourself - the QR sequence (GOLDEN, locked)
-- The sequence, as it plays - [own] is the persona's own line, the rest the code says
-- Steps 2 and 5: the golden lines and the asks that call them
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/group-chat-intro.md
-- The group chat intro (GOLDEN, locked)
-- The intro, said to the group
-- Guided Task Flow
-- Who opens the session
-- A Brobot's intro + weather, in order
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/here-and-now.md
-- Here and now
-- Here and now
-- Genders
-- Voice genders
-- The cast, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 - Host pairs
@@ -1381,15 +1457,6 @@
 - Interview... starts... now.
 - Interview build
 - experience_moves, in order
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/manager-takes.md
-- Manager takes
-- Take 1: weather (CACHE PYC)
-- Take 2: url_qr (PLAYHEAD)
-- Take 3: usb (GIT REPO)
-- Take 4: time_place (PLAYHEAD)
-- Managers (managers)
-- Staff refer the room to the GOPOD reps - the code ends a staff answer on this line, in place of an open question to the room
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 - Explain the Math
@@ -1420,19 +1487,6 @@
 - The quick look - enhance
 - The camera's exposure for a photo
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photos.md
-- Photos - who sees what
-- Photos
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/reply-rules.md
-- Reply rules
-- The word lists
-- Brand words, "from: to"
-- Clean politics
-- clean_politics words
-- Never said, by anyone, anywhere - the roast battle too
-- Phrases never cut into pieces - said and lit whole, a phrase a line
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 - The roast dial
 - The roast dial
@@ -1446,51 +1500,12 @@
 - Spice
 - The spice (spice) (spice)
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/state_capitals.md
-- State and province capitals
-- US states, then Canadian provinces and territories
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topic-pictures.md
-- Topic pictures
-- Topic pictures
-- Topic pictures: cards
-- Looked at when asked
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topics-map.md
-- The topics' map
-- The core topics, by chapter
-- Funnel 1
-- Funnel 2
-- Funnel 3
-- Topic links
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
 - Vector at heart
 - Vector as a person
 - What he notices
 - What makes him cute
 - How the Brobots carry it
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
-- Weather - who does what
-- The weather chain
-- Live weather
-- A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
-- The weather run (GOLDEN, locked)
-- The run, as it plays - A is the Brobot asked first, B his brother; [model] is his own line, the rest the code says. Any persona can play A or B: "CHALK and PLAYHEAD, what's the weather?" (A hands to B), "CHALK, weather run" (A alone: his greeting, report and take, then the Weather Kit link and the reminder). The steps' order here is the order played
-- Step 11: PLAYHEAD hands it to his intern Git Repo (managers)
-- Step 11: Thanks to the intern
-- Steps 2 and 7: A reports, B confirms - each in his own units
-- Steps 3 and 8: what the model is asked for, around the weather
-- Step 2's sky line: A says one after his report, picked by the code by the sky and day or night
-- Step 4: the hand-over, Brobot 1 to Brobot 2 (host_personas.Brobot 1.handover)
-- Step 4: the hand-over, Brobot 2 to Brobot 1 (host_personas.Brobot 2.handover)
-- Step 2's sound: the weather sound plays as this lights up
-- Step 9: the Weather Kit link
-- A's answer, steps 2-4 (asked alone: 2, 3, 9, 10), and B's, steps 7-10, in order
-- How each step is known in an answer
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
 - Brobots

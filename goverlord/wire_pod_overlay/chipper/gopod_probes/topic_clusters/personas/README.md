@@ -15,8 +15,9 @@ dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name w
 - Each card names its one boss in **Who I answer to**; each names its group's shared root
   (`- **root:**`, the `group-*.md` in `company/4_groups/`). The root's lines come first, then the
   persona's own.
-- `behaviours/` holds how personas act (answers, dials, weather, photos ...); `brobots.md` there is
-  the shared Brobots persona.
+- `behaviours/` holds how personas are (addressing, dials, nicknames, spice ...); `brobots.md` there is
+  the shared Brobots persona. How answers are built, the game rules and the jobs are the company's:
+  `company/ops_manual/`.
 
 ## A persona card
 - **Head** - `# <full name>`, `- **nickname:**`, `- **job:**`, `- **words:**`, `- **ask:**`. Written

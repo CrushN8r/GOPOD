@@ -13,7 +13,7 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
-// The golden weather run, any cast: the same run (behaviours/weather_run.md, "The run, as it
+// The golden weather run, any cast: the same run (ops_manual/jobs/weather_run.md, "The run, as it
 // plays" - its steps, their order, their words), with Brobot A and Brobot B played by any persona,
 // one alone or two with a hand-over. One player for every cast: the Brobots too - a weather line to
 // both (gopodTypedInputAll) or to one of them (StreamingKGSim) plays it here.

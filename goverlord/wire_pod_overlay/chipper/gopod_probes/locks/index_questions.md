@@ -164,18 +164,38 @@ Tell me about group gopod system | goverlord/wire_pod_overlay/chipper/gopod_prob
 Tell me about group interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-interns.md
 Tell me about group security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
 Tell me about ops manual | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
+Tell me about answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/README.md
+Tell me about brobot answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-answers.md
+Tell me about brobot brain | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-brain.md
+Tell me about brobot bubbles | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-bubbles.md
+Tell me about bubble notices | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/bubble-notices.md
+Tell me about group chat intro | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/group-chat-intro.md
+Tell me about here and now | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/here-and-now.md
+Tell me about reply rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
+Tell me about game rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/README.md
+Tell me about big picture | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/big-picture.md
+Tell me about easter eggs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/easter_eggs.md
+Tell me about game runs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-runs.md
+Tell me about game words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md
+Tell me about golden answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/golden_answers.md
+Tell me about gopod yourself qr | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/gopod_yourself_qr.md
+Tell me about topic pictures | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/topic-pictures.md
+Tell me about topics map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/topics-map.md
+Tell me about jobs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/README.md
+Tell me about duo handoff | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/duo-handoff.md
+Tell me about manager takes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
+Tell me about photos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/photos.md
+Tell me about security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/security-guards.md
+Tell me about state capitals | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/state_capitals.md
+Tell me about weather | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather.md
+Tell me about weather run | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md
 Tell me about math aftermath news channel | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
 Tell me about schemas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/schemas/README.md
 Tell me about personas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 Tell me about behaviours | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
 Tell me about addressing | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
-Tell me about big picture | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/big-picture.md
-Tell me about brobot answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-answers.md
-Tell me about brobot brain | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-brain.md
-Tell me about brobot bubbles | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobot-bubbles.md
 Tell me about brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobots.md
-Tell me about bubble notices | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/bubble-notices.md
 Tell me about docbs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
 Tell me about docbs library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS_LIBRARY.md
 Tell me about docbs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/README.md
@@ -183,32 +203,16 @@ Tell me about chains | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clu
 Tell me about library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
 Tell me about pipta | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
 Tell me about dizzy brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
-Tell me about duo handoff | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/duo-handoff.md
-Tell me about easter eggs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/easter_eggs.md
-Tell me about game runs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-runs.md
-Tell me about game words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-words.md
-Tell me about golden answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/golden_answers.md
-Tell me about gopod yourself qr | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/gopod_yourself_qr.md
-Tell me about group chat intro | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/group-chat-intro.md
-Tell me about here and now | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/here-and-now.md
 Tell me about host pairs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 Tell me about interview | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/interview.md
-Tell me about manager takes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/manager-takes.md
 Tell me about math | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 Tell me about native cube | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/native-cube.md
 Tell me about nicknames | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/nicknames.md
 Tell me about persona chains readme | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/persona_chains_README.md
 Tell me about photo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photo.md
-Tell me about photos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photos.md
-Tell me about reply rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/reply-rules.md
 Tell me about roast dial | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 Tell me about spice | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
-Tell me about state capitals | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/state_capitals.md
-Tell me about topic pictures | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topic-pictures.md
-Tell me about topics map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/topics-map.md
 Tell me about vector at heart | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
-Tell me about weather | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather.md
-Tell me about weather run | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/weather_run.md
 Tell me about brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md
 Tell me about brobot 1 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-1.md
 Tell me about brobot 2 | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md

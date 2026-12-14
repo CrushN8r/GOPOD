@@ -115,6 +115,6 @@ func TestSecuritySweepHoldsTheRun(t *testing.T) {
 	}
 	bw := gopodBrobotsSettings.BatteryWatch
 	if bw.SweepFull == "" || !strings.Contains(bw.SweepStop, "{who}") || !strings.Contains(bw.GuardWarning, "{volts}") {
-		t.Errorf("dizzy-brobots.md sweep_full/sweep_stop/guard_warning not laid over: %q %q %q", bw.SweepFull, bw.SweepStop, bw.GuardWarning)
+		t.Errorf("security-guards.md sweep_full/sweep_stop/guard_warning not laid over: %q %q %q", bw.SweepFull, bw.SweepStop, bw.GuardWarning)
 	}
 }

@@ -846,6 +846,6 @@
   "live_weather": {
     "location": "Windsor,ON,CA",
     "cache_seconds": 120,
-    "follow_up_kit_line_where": "follow_up_kit_line lives in gopod_probes/topic_clusters/personas/behaviours/weather_run.md (the golden weather run, locked)."
+    "follow_up_kit_line_where": "follow_up_kit_line lives in gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md (the golden weather run, locked)."
   }
 }

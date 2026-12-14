@@ -12,7 +12,7 @@ import (
 )
 
 // LOCKED the group chat intro is
-// gopod_probes/topic_clusters/personas/behaviours/group-chat-intro.md and only that.
+// gopod_probes/topic_clusters/company/ops_manual/answers/group-chat-intro.md and only that.
 func TestGroupChatIntroLock(t *testing.T) {
 	root := os.Getenv("GOPOD_OVERLAY_CHIPPER")
 	if root == "" {
