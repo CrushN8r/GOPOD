@@ -96,7 +96,7 @@ func gopodSessionAura() string {
 	}
 	when := now.Weekday().String() + " " + gopodDayPart(now.Hour())
 	return strings.TrimSpace(strings.NewReplacer(
-		"{when}", when, "{where}", a["where"], "{people_part}", peoplePart, "{voices}", list(voices),
+		"{when}", when, "{part}", gopodDayPart(now.Hour()), "{where}", a["where"], "{people_part}", peoplePart, "{voices}", list(voices),
 		"{played_part}", gopodAuraPart(a["played"], "{run}", justPlayed),
 		"{doing}", doing, "{topics}", strings.TrimSpace(gopodBrainListOr(topics, a["no_topics"], none)), "{vibe}", vibe, "{tension}", tension,
 	).Replace(a["line"]))

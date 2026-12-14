@@ -59,8 +59,8 @@
 14. operator_who: Brobot 0
 15. performers: Doc and Pip
 16. answer_part: ` - {to}: "{answer}"`
-17. asked_before: asked before (#{seq}) - {to}: "{answer}"
-18. looked_up: LOOKED UP: {sources}
+17. asked_before: {points}
+18. looked_up: FILES LOOKED UP: {sources}
 19. lookup_default: README.md
 20. lookup_default_line: I don't know. GOPOD Yourself - start at README.md, and get CREW'd: crushn8r.ca/subscribe.
 21. nonsense_line: What is '{asked}'? I don't know - let's start at README.md.
@@ -120,14 +120,14 @@
 ## The brain's lines, in order (brain_chain.lines)
 1. AURA: {aura}
 2. FACT: {fact}
-3. MEMORY: {memory}
+3. RELEVANT MEMORY FOUND: {memory}
 4. ROOM: {room}
 5. ROUTE: {route}
 6. In the chat: voices heard this session - {voices}
 
 ## The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
 <!-- The session aura: when and where, who's here, what's happening, the topics in play, the vibe, and Doc and Pip's tension when both are on stage. -->
-1. line: {when}, {where}.{people_part} Now: {doing}.{played_part} In play: {topics}. Vibe: {vibe}.{tension}
+1. line: [{part}, {vibe}]
 2. where: live at GOPOD, in the room
 3. first: a fresh session - nobody's spoken yet
 4. chat: open chat - anyone can ask anyone
@@ -138,8 +138,8 @@
 9. vibe_run: showtime
 10. pace_minutes: `5`
 11. lively_lines: `6`
-12. pace_lively: `, busy - quick back-and-forth`
-13. pace_quiet: `, quiet - slow and easy`
+12. pace_lively: `, busy`
+13. pace_quiet: `, quiet`
 14. tension_doc_pip: ` Tension: Doc's authority against Pip's confusion.`
 15. no_topics: nothing yet
 16. visitors: ` Visitors here: {people}.`

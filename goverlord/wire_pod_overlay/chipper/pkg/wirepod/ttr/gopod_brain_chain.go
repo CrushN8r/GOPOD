@@ -23,6 +23,7 @@ type gopodBrainRecord struct {
 	Question string `json:"question"`
 	Kind     string `json:"kind"`
 	Answer   string `json:"answer,omitempty"` // the after-answer note
+	Points   string `json:"points,omitempty"` // the value points that answer carried, flat
 	Turn     int64  `json:"turn,omitempty"`   // the chat queue's turn it was said in
 }
 
@@ -47,6 +48,7 @@ func gopodBrainAdd(to, question, kind string, answer ...string) {
 	rec := gopodBrainRecord{Seq: len(gopodBrainChain.recs) + 1, At: time.Now().Format(time.RFC3339), Asked: bc.Asked, To: to, Question: q, Kind: kind, Turn: gopodTurnNow.Load()}
 	if len(answer) > 0 {
 		rec.Answer = gopodBrainNote(answer[0])
+		rec.Points = gopodPointCloud(gopodBrobotESN(to))
 	}
 	gopodBrainChain.recs = append(gopodBrainChain.recs, rec)
 	gopodBrainChain.Unlock()
@@ -99,10 +101,36 @@ func gopodBrainMemory(question string) string {
 		return "" // an experience is answered from the run's own lines, never an earlier answer
 	}
 	r, ok := gopodBrainAskedBefore(question)
-	if !ok {
+	if !ok || r.Points == "" {
 		return ""
 	}
-	return strings.NewReplacer("{seq}", strconv.Itoa(r.Seq), "{to}", r.To, "{answer}", r.Answer).Replace(gopodBrobotsSettings.BrainChain.AskedBefore)
+	return strings.NewReplacer("{seq}", strconv.Itoa(r.Seq), "{to}", r.To, "{points}", r.Points).Replace(gopodBrobotsSettings.BrainChain.AskedBefore)
+}
+
+// gopodPointCloud: the value points given to this Brobot for his answer, flat - each as the
+// value points notice's point line ({topic} #{n} of {total}: {words}), comma-joined; "" for none.
+func gopodPointCloud(esn string) string {
+	if esn == "" {
+		return ""
+	}
+	var cloud []string
+	for _, given := range gopodGivenPoints(esn) {
+		f := strings.Fields(given)
+		if len(f) != 2 {
+			continue
+		}
+		for _, e := range gopodTopicRegistry() {
+			if e.Name != f[0] {
+				continue
+			}
+			content, _ := gopodReadTopicFacts(e.File)
+			if l := strings.TrimSpace(strings.SplitN(gopodNoticePoint(f[0], content, given), "\n", 2)[0]); l != "" {
+				cloud = append(cloud, l)
+			}
+			break
+		}
+	}
+	return strings.Join(cloud, ", ")
 }
 
 // gopodBrainNote: an answer as its note - one line, at most answer_chars.

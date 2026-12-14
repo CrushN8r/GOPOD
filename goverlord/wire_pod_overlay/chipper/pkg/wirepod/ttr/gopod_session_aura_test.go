@@ -3,6 +3,7 @@ package wirepod_ttr
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 // TestSessionAura: Goverlord's AURA line - from the card's words, filled by the code; the pace and
@@ -18,21 +19,9 @@ func TestSessionAura(t *testing.T) {
 	if strings.Contains(line, "Visitors here") {
 		t.Fatalf("no visitors, yet the aura names some: %q", line)
 	}
-	for _, want := range []string{a["first"], "Vibe: " + a["vibe_chat"]} {
-		if !strings.Contains(line, want) {
-			t.Fatalf("fresh session's aura %q lacks %q", line, want)
-		}
-	}
-	if strings.Contains(line, "{") {
-		t.Fatalf("aura left a slot unfilled: %q", line)
-	}
-	gopodBrainPerformed("Bingo Test Live", "done")
-	if line = gopodSessionAura(); !strings.Contains(line, "Just played: ") || !strings.Contains(line, "Bingo Test Live") {
-		t.Fatalf("after a run, the aura %q", line)
-	}
-	gopodBrainAdd(gopodCallName("CAMEO"), "who do I talk to about booking you?", "answer", "")
-	if line = gopodSessionAura(); !strings.Contains(line, a["chat"]) || !strings.Contains(line, "book") {
-		t.Fatalf("after a booking question, the aura %q", line)
+	// flat: [part of day, vibe] - no sentences
+	if want := "[" + gopodDayPart(time.Now().Hour()) + ", " + a["vibe_chat"] + "]"; line != want {
+		t.Fatalf("fresh session's aura %q, want %q", line, want)
 	}
 }
 

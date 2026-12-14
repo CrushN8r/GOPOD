@@ -19,8 +19,8 @@ func TestDocBS(t *testing.T) {
 	gopodBrobotsSettings.DocBS.Share = 100
 	gopodGameWelcomePending.Store(false)          // an earlier comm check's welcome may still hold
 	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called: only Doc goes DocBS
-	gopodBrobotsSettings.DocBS.Chains = nil    // the equation roast, the chain this test checks
-	gopodBrobotsSettings.DocBS.SlotPrompt = "" // no model in the test: the fallback slots
+	gopodBrobotsSettings.DocBS.Chains = nil       // the equation roast, the chain this test checks
+	gopodBrobotsSettings.DocBS.SlotPrompt = ""    // no model in the test: the fallback slots
 	q := "Tell me about the rig"
 	raw := "thinking___ One dolly, two crates, bro."
 	t0 := time.Now()
@@ -259,29 +259,37 @@ func TestBrainChain(t *testing.T) {
 	}
 }
 
-// an answer's note is kept with its question - in everyone's recent chat, and in the brain when the
-// same question comes again.
+// an answer's note is kept with its question in everyone's recent chat; the same question asked
+// again brings back the value points that answer carried - flat, never the answer's sentences.
 func TestBrainAfterAnswerNotes(t *testing.T) {
 	gopodBrainReset()
 	defer gopodBrainReset()
-	gopodBrainAdd("Pip", "What's the weather like in Milan Italy right now?", "answer", "Milan's sunny, 13 degrees,⁣ perfect pizza weather!")
-	b := gopodBrainText("Brobot 1", "hey")
-	if !strings.Contains(b, `Pip: "Milan's sunny, 13 degrees, perfect pizza weather!"`) {
+	esn := gopodBrobotESN("Brobot 1")
+	gopodGiven.Lock()
+	saved := gopodGiven.points[esn]
+	gopodGiven.points[esn] = []string{"booking 1/4"}
+	gopodGiven.Unlock()
+	defer func() { gopodGiven.Lock(); gopodGiven.points[esn] = saved; gopodGiven.Unlock() }()
+	gopodBrainAdd("Brobot 1", "What's the weather like in Milan Italy right now?", "answer", "Milan's sunny, 13 degrees,⁣ perfect pizza weather!")
+	b := gopodBrainText("Brobot 2", "hey")
+	if !strings.Contains(b, `Brobot 1: "Milan's sunny, 13 degrees, perfect pizza weather!"`) {
 		t.Errorf("the note isn't in the recent chat:\n%s", b)
 	}
-	l := gopodBrainLines("Brobot 1", "what's the weather in milan italy?")
 	found := false
-	for _, x := range l {
-		if strings.HasPrefix(x, "MEMORY: asked before (#1) - Pip:") {
+	for _, x := range gopodBrainLines("Brobot 2", "what's the weather in milan italy?") {
+		if strings.HasPrefix(x, "RELEVANT MEMORY FOUND: ") {
 			found = true
+			if !strings.Contains(x, "#1 of 4") || strings.Contains(x, "Milan") {
+				t.Errorf("memory isn't the flat value-point cloud: %q", x)
+			}
 		}
 	}
 	if !found {
-		t.Errorf("the same question has no note: %q", l)
+		t.Error("the same question brought back no memory")
 	}
-	for _, x := range gopodBrainLines("Brobot 1", "tell me about bingo for seniors") {
-		if strings.HasPrefix(x, "MEMORY:") {
-			t.Errorf("a new question got a note: %q", x)
+	for _, x := range gopodBrainLines("Brobot 2", "tell me about bingo for seniors") {
+		if strings.HasPrefix(x, "RELEVANT MEMORY FOUND:") {
+			t.Errorf("a new question got a memory: %q", x)
 		}
 	}
 }
