@@ -19,7 +19,7 @@ var gopodDisplay = struct {
 func init() {
 	http.HandleFunc("/api-sdk/gopod_display", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost {
-			if !GopodIsAdmin(r.RemoteAddr) {
+			if !GopodIsAdminRequest(r) {
 				http.Error(w, "admin only", http.StatusForbidden)
 				return
 			}

@@ -131,6 +131,29 @@ func gopodAdminAddresses() []string {
 }
 
 // GopodIsAdmin: GOPOD's own machine, or a device in the private admin list.
+// gopodAdminDevice: a device ID (the page's own, gopod_visitor_id) on the admin list - the device
+// counts as admin from any address (behind Docker every browser comes from one address).
+func gopodAdminDevice(id string) bool {
+	if id = strings.TrimSpace(id); id == "" || len(id) > 64 {
+		return false
+	}
+	for _, a := range gopodAdminAddresses() {
+		if a == id {
+			return true
+		}
+	}
+	return false
+}
+
+// GopodIsAdminRequest: GopodIsAdmin, or the page's device ID cookie (gopod_device) on the admin list.
+func GopodIsAdminRequest(r *http.Request) bool {
+	if GopodIsAdmin(r.RemoteAddr) {
+		return true
+	}
+	c, err := r.Cookie("gopod_device")
+	return err == nil && gopodAdminDevice(c.Value)
+}
+
 func GopodIsAdmin(remoteAddr string) bool {
 	if GopodIsLocalMachine(remoteAddr) {
 		return true
@@ -238,7 +261,7 @@ func gopodVisitorGet(remoteAddr, id, ua string) *gopodVisitor {
 	if v == nil {
 		v = &gopodVisitor{Key: key, Addr: addr, first: time.Now()}
 		gopodVisitors.byAddr[key] = v
-		logger.Println("GOPOD_VISITOR new device " + addr + " (" + gopodDeviceKind(ua) + ")")
+		logger.Println("GOPOD_VISITOR new device " + addr + " (" + gopodDeviceKind(ua) + ") id " + strings.TrimSpace(id))
 	} else if v.seen.IsZero() || time.Since(v.seen) > time.Duration(gopodBrobotsSettings.Visitors.SeenSeconds*float64(time.Second)) {
 		logger.Println("GOPOD_VISITOR " + gopodVisitorWho(v) + " is back (" + addr + ", " + gopodDeviceKind(ua) + ")")
 	}
@@ -286,7 +309,7 @@ func GopodVisitorStatus(remoteAddr, id, ua string) map[string]any {
 
 // GopodVisitorSeen: a visitor's page reports in.
 func GopodVisitorSeen(remoteAddr, id, ua string) {
-	if GopodIsAdmin(remoteAddr) {
+	if GopodIsAdmin(remoteAddr) || gopodAdminDevice(id) {
 		return
 	}
 	gopodVisitors.Lock()
@@ -450,7 +473,7 @@ var gopodVisitorRefused sync.Map // "address path" -> when last logged
 func gopodVisitorGate(w http.ResponseWriter, r *http.Request) bool {
 	gopodESNLabelsIn(r)
 	p := r.URL.Path
-	visitorView := !GopodIsAdmin(r.RemoteAddr) || r.URL.Query().Has("visitor")
+	visitorView := !GopodIsAdminRequest(r) || r.URL.Query().Has("visitor")
 	if visitorView && (p == "/" || p == "/index.html") {
 		page, err := os.ReadFile(filepath.Join(gopodChipperRoot(), "webroot", "gopod_visitor.html"))
 		if err != nil {
@@ -462,7 +485,7 @@ func gopodVisitorGate(w http.ResponseWriter, r *http.Request) bool {
 		w.Write(page)
 		return false
 	}
-	if GopodIsAdmin(r.RemoteAddr) {
+	if GopodIsAdminRequest(r) {
 		return true
 	}
 	if gopodVisitorExact[p] {
@@ -487,7 +510,7 @@ func gopodVisitorGate(w http.ResponseWriter, r *http.Request) bool {
 func init() {
 	vars.GopodRequestGate = gopodVisitorGate
 	http.HandleFunc("/api-sdk/gopod_visitors", func(w http.ResponseWriter, r *http.Request) {
-		if !GopodIsAdmin(r.RemoteAddr) {
+		if !GopodIsAdminRequest(r) {
 			http.Error(w, "admin only", http.StatusForbidden)
 			return
 		}

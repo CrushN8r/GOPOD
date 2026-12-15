@@ -3503,6 +3503,8 @@
         visitorId = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
         try { localStorage.setItem("gopod_visitor_id", visitorId); } catch (err) { /* no storage */ }
       }
+      // the same ID as a cookie, so even the page's first load says which device it is (admin by device)
+      try { document.cookie = "gopod_device=" + visitorId + "; path=/; max-age=31536000; SameSite=Lax"; } catch (err) { /* no cookies */ }
       var visitorLastState = "", visitorClearTimer = null, secondAdminShown = "";
       function visitorStanding(v) {
         var state = v.state || "";

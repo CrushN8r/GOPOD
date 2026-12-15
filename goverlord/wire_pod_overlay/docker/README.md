@@ -38,11 +38,14 @@ page works.
 
 ## Admin page
 
-Visitors get the chat page; the admin page is for the addresses on the admin list, one a line. It
+Visitors get the chat page; the admin page is for the addresses and devices on the admin list, one
+a line. Behind Docker's port mapping every browser comes from one address, so add the device: open
+the page once, find its ID in the log (`GOPOD_VISITOR new device ... id v...`), add it, reload. It
 lives in the saved data, so a rebuild keeps it:
 
 ```
-docker exec gopod-core sh -c 'echo 192.168.1.50 >> /data/gopod_admin_addresses'
+docker logs gopod-core 2>&1 | grep "new device"
+docker exec gopod-core sh -c 'echo v1a2b3c4d5e6 >> /data/gopod_admin_addresses'
 ```
 
 ## AI

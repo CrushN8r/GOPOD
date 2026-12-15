@@ -1727,12 +1727,24 @@ func TestVisitorSignUp(t *testing.T) {
 	vs := &gopodBrobotsSettings.Visitors
 	vs.Participation, vs.ProfilesFile, vs.AdminAddressesFile = false, filepath.Join(dir, "visitors.json"), filepath.Join(dir, "admins")
 	vs.SeenSeconds, vs.NameMax, vs.WaitingText, vs.MutedText, vs.ApprovedText = 30, 20, "Waiting for approval", "Muted", "Username Approved"
-	os.WriteFile(vs.AdminAddressesFile, []byte("# laptop\n203.0.113.7\n"), 0o600)
+	os.WriteFile(vs.AdminAddressesFile, []byte("# laptop\n203.0.113.7\n# the PC behind Docker\nvpc123abc\n"), 0o600)
 	gopodVisitors.Lock()
 	gopodVisitors.byAddr, gopodVisitors.on, gopodVisitors.set, gopodVisitors.loaded = map[string]*gopodVisitor{}, false, false, false
 	gopodVisitors.Unlock()
 	if !GopodIsAdmin("203.0.113.7:5000") || GopodIsAdmin("203.0.113.5:5000") {
 		t.Error("the admin list: the laptop is admin, another device a visitor")
+	}
+	// a device on the list is admin from any address (Docker's one address); another device isn't
+	req := func(id string) *http.Request {
+		r := httptest.NewRequest("GET", "/", nil)
+		r.RemoteAddr = "203.0.113.50:40000"
+		if id != "" {
+			r.AddCookie(&http.Cookie{Name: "gopod_device", Value: id})
+		}
+		return r
+	}
+	if !GopodIsAdminRequest(req("vpc123abc")) || GopodIsAdminRequest(req("vphone999")) || GopodIsAdminRequest(req("")) {
+		t.Error("the admin list by device: the listed device is admin, another device or none a visitor")
 	}
 	phone := "203.0.113.5:5000"
 	line := func(addr, id, text string) (bool, string, string) {
