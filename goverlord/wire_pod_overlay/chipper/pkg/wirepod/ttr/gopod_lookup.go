@@ -530,6 +530,10 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 		n := 0             // the card's lines that gave a point
 		add := func(l string) {
 			l = strings.TrimSpace(strings.NewReplacer("**", "", "`", "").Replace(l))
+			l = gopodLookupLinkRE.ReplaceAllString(l, "$1") // a link reads as its text
+			if strings.ContainsAny(l, "├└│") {              // a folder-tree drawing is not a fact
+				return
+			}
 			l = strings.TrimRight(l, ". ")
 			if v, ok := strings.CutPrefix(l, "My job title:"); ok {
 				l = strings.TrimLeft(strings.TrimSpace(v), "- ")
@@ -554,6 +558,11 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 				n++
 			}
 		}
+		if !swept { // the headline first (newspaper order), then the lines the question's words pick
+			for _, l := range c.Lines {
+				add(l)
+			}
+		}
 		for _, l := range c.Body {
 			for _, w := range gopodLookupTokens(l) {
 				if words[w] {
@@ -563,9 +572,6 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 			}
 		}
 		if !swept {
-			for _, l := range c.Lines {
-				add(l)
-			}
 			if len(c.Headings) > 1 {
 				h := c.Headings
 				if len(h) > 8 {
@@ -664,6 +670,9 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 
 // gopodLookupMachineRE: a line that's a setting (a key: value), a build note or a path - not a fact
 // to say.
+// gopodLookupLinkRE: a markdown link - [text](target)
+var gopodLookupLinkRE = regexp.MustCompile(`\[([^\]]+)\]\([^)]*\)`)
+
 var gopodLookupMachineRE = regexp.MustCompile(`^_?[a-z][a-z0-9_.\[\]]*:\s|\b20\d\d-\d\d-\d\d\b|operator:|[\w-]+/[\w./-]+\.(md|go|js|json|py)\b|\b[\w-]+\.(jpg|jpeg|png|gif|webp|wav|mp3|mp4|txt)\b`)
 
 // gopodLookupKeyRE: a heading's settings key in brackets ("(battery_watch.ask_states)") - the code's

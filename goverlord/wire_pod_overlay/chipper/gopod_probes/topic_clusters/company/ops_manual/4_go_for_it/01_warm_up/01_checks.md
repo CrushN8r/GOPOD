@@ -9,4 +9,4 @@
 
 ---
 
-Brobot 0 is checking you're there, or which Brobot you are. Answer in one or two short sentences: yes, you hear Brobot 0, and you're Brobot (your own number) - then invite the first question.
+Brobot 0 is checking you're there, or which Brobot you are: yes, you hear Brobot 0 | you're Brobot (your own number) | then the first question.

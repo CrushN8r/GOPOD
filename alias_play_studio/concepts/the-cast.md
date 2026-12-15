@@ -1,5 +1,5 @@
 # The cast
-- **words:** cast, who is who, operator, gomad, gominion, personas
+- **words:** cast, who is who, operator, gominion, personas
 - **ask:** Who's who in GOPOD?
 - **summary:** Who's who in GOPOD: the numpad map says who each key talks to, each persona has its own card, and you are the Operator.
 ---
