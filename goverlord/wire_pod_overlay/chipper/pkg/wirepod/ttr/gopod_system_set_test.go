@@ -13,7 +13,7 @@ import (
 func TestSystemSetEditsInPlace(t *testing.T) {
 	dir := t.TempDir()
 	knobs := filepath.Join(dir, "knobs.json")
-	orig := "{\n  \"song_id\": \"x\",\n  \"steps\": [\n    {\"step_id\": \"a_0101\", \"note\": \"sting\", \"volume\": \"\"},\n    {\"step_id\": \"b_0102\", \"note\": \"pause\"}\n  ]\n}\n"
+	orig := "{\n  \"song_id\": \"x\",\n  \"steps\": [\n    {\"step_id\": \"a_0101\", \"note\": \"djent\", \"volume\": \"\"},\n    {\"step_id\": \"b_0102\", \"note\": \"pause\"}\n  ]\n}\n"
 	os.WriteFile(knobs, []byte(orig), 0o644)
 	old, err := gopodJSONFileSet(knobs, []string{"steps", "0", "volume"}, `"13%"`)
 	got, _ := os.ReadFile(knobs)
@@ -80,7 +80,7 @@ func TestSystemSetReads(t *testing.T) {
 	if h := gopodSystemSet("system-set"); !strings.Contains(h, "master-volume") || !strings.Contains(h, "00_llm_warming") {
 		t.Errorf("help:\n%s", h)
 	}
-	if s := gopodSystemSet("system-set 00_llm_warming"); !strings.Contains(s, "goverlord_sting_0106") {
+	if s := gopodSystemSet("system-set 00_llm_warming"); !strings.Contains(s, "goverlord_djent_0106") {
 		t.Errorf("steps:\n%s", s)
 	}
 	if s := gopodSystemSet("system-set 00_llm_warming goverlord_warm_0101"); !strings.Contains(s, "text: ") {
@@ -96,7 +96,7 @@ func TestSystemLocate(t *testing.T) {
 	if s := gopodSystemLocate("system-locate master-volume"); !strings.Contains(s, "gopod_settings/03_chat_page.json:") {
 		t.Errorf("setting: %s", s)
 	}
-	s := gopodSystemLocate("system-locate 00_llm_warming goverlord_sting_0106 volume")
+	s := gopodSystemLocate("system-locate 00_llm_warming goverlord_djent_0106 volume")
 	if !strings.Contains(s, "00_llm_warming/knobs.json:") || !strings.Contains(s, "story.md:") {
 		t.Errorf("step: %s", s)
 	}
@@ -223,5 +223,18 @@ func TestSystemHelpMatchesCode(t *testing.T) {
 		if !covered(c, code) {
 			t.Errorf("%s: the help card lists it, the code doesn't answer it", c)
 		}
+	}
+}
+
+// TestFileLevelKnobs: each produced sound has its own level command, "<name>-level".
+func TestFileLevelKnobs(t *testing.T) {
+	for _, name := range []string{"fart1-level", "djent3b-level", "grunge-level"} {
+		k, ok := gopodSystemSetKnobNamed(name)
+		if !ok || k.kind != "share" || len(k.path) != 3 || k.path[1] != "file_levels" {
+			t.Errorf("%s: %v %v", name, k, ok)
+		}
+	}
+	if _, ok := gopodSystemSetKnobNamed("nosuch-level"); ok {
+		t.Error("nosuch-level should not be a setting")
 	}
 }

@@ -60,12 +60,12 @@ ready line is said, the chat opens. Then the mic check.
 **The opener is a song:** [`00_llm_warming/`](../goverlord/runtime/songs/00_llm_warming/) (from the
 template `_new_song/_llm_warm/`, named by `llm.opener_song_id`). Its words are its `story.md`:
 edit, then `wpr 2`. One System llm bubble, a message at a time, each line its own voice;
-"(music)" shows where the sting plays and isn't said.
+"(music)" shows where the djent plays and isn't said.
 
 ## Every run's warm-up
 One template for every run: the warm-up bubble first, kept at the bottom until LLM Ready; then
 whatever plays in between (the song's `_llm_song` run); then the ready line. A warm model skips the
-wait. The run goes on only once the page has played the ready line and its sting. Lines typed
+wait. The run goes on only once the page has played the ready line and its djent. Lines typed
 meanwhile wait in a queue and play in order. A song opts out with `"llm_warmup": false`.
 
 ## The page away

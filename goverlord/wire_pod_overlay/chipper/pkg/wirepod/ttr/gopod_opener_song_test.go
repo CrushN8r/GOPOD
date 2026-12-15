@@ -8,7 +8,7 @@ import (
 )
 
 // TestOpenerSongPlaysLikeBuiltIn: the opener song (00_llm_warming) plays the built-in opener's chat
-// lines, voices and stings, in the same order, given the same words.
+// lines, voices and djent sounds, in the same order, given the same words.
 func TestOpenerSongPlaysLikeBuiltIn(t *testing.T) {
 	steps, err := gopodOpenerSong()
 	if err != nil || len(steps) == 0 {
@@ -115,7 +115,7 @@ func TestLLMWarmTemplate(t *testing.T) {
 	}
 }
 
-// TestOpenerStepVolume: a step's volume rides on its voices and stings as the page's share.
+// TestOpenerStepVolume: a step's volume rides on its voices and djent sounds as the page's share.
 func TestOpenerStepVolume(t *testing.T) {
 	for raw, want := range map[string]float64{``: 1, `""`: 1, `"default"`: 1, `"50%"`: 0.5, `"150%"`: 1.5, `"0%"`: 0, `0.4`: 0.4} {
 		if got, err := gopodVolumePercent([]byte(raw)); err != nil || got != want {

@@ -91,7 +91,7 @@ func gopodFindSong(songID string) (string, error) {
 }
 
 // gopodSongAudioFiles: each song's own soundtrack (its knobs.json "audio"), found anywhere inside
-// its folder (its private media folder) - copied to the page at Wire-Pod's start, so a song's audio
+// its folder (its private media folder) - linked into the page at Wire-Pod's start, so a song's audio
 // needs no path in the settings.
 func gopodSongAudioFiles() []string {
 	songs, _ := gopodAllSongs()

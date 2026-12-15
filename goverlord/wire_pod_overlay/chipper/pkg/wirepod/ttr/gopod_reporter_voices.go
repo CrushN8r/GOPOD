@@ -283,18 +283,18 @@ func gopodReporterFX(host string) (string, float64, string) {
 
 // gopodReporterPaths: the voice file for host's line, on disk and on the page - named by its voice
 // and words, so the same line is always the same file.
-func gopodMusicSting() (string, float64) {
-	s, ok := gopodBrobotsSettings.ReporterVoices.SystemStings["default"]
+func gopodMusicDjent() (string, float64) {
+	s, ok := gopodBrobotsSettings.ReporterVoices.Djent["default"]
 	if !ok {
 		return "", 0
 	}
-	return gopodStingPage(s.File, s.Volume)
+	return gopodDjentPage(s.File, s.Volume)
 }
 
-// gopodSystemSting: a Goverlord bubble's own sound, from the bubble sounds template
+// gopodSystemDjent: a Goverlord bubble's own sound, from the bubble sounds template
 // (bubble_sounds.Goverlord: its file, else default_file; none when muted)
 // before every system line and grunge before a run's line.
-func gopodSystemSting(text string) (string, float64) {
+func gopodSystemDjent(text string) (string, float64) {
 	bs := gopodBrobotsSettings.BubbleSounds
 	if bs.Goverlord.Mute {
 		return "", 0
@@ -303,12 +303,12 @@ func gopodSystemSting(text string) (string, float64) {
 	if file == "" {
 		file = strings.TrimSpace(bs.DefaultFile)
 	}
-	return gopodStingPage(filepath.Base(file), bs.Goverlord.Volume)
+	return gopodDjentPage(filepath.Base(file), bs.Goverlord.Volume)
 }
 
-// gopodStingPage: a sting file (in the voice folder) as a page line, with its volume share, and its
+// gopodDjentPage: a djent file (in the voice folder) as a page line, with its volume share, and its
 // length; "" when it isn't there.
-func gopodStingPage(file string, volume json.RawMessage) (string, float64) {
+func gopodDjentPage(file string, volume json.RawMessage) (string, float64) {
 	rv := gopodBrobotsSettings.ReporterVoices
 	if strings.TrimSpace(file) == "" {
 		return "", 0
@@ -345,26 +345,26 @@ func gopodIsRunLine(text string) bool {
 	return false
 }
 
-// gopodSystemStingNow: the sting before this system line - during a warm-up, only its first line's
-// (the default sting), else gopodSystemSting.
-func gopodSystemStingNow(text string) (string, float64) {
+// gopodSystemDjentNow: the djent before this system line - during a warm-up, only its first line's
+// (the default djent), else gopodSystemDjent.
+func gopodSystemDjentNow(text string) (string, float64) {
 	if gopodWarmingStarted() {
-		if gopodWarmStingStart.CompareAndSwap(true, false) {
-			return gopodSystemSting("")
+		if gopodWarmDjentStart.CompareAndSwap(true, false) {
+			return gopodSystemDjent("")
 		}
 		return "", 0
 	}
-	return gopodSystemSting(text)
+	return gopodSystemDjent(text)
 }
 
-// gopodNoSting: the system line being said follows one that already had its sting (one sting per
+// gopodNoDjent: the system line being said follows one that already had its djent (one djent per
 // bubble: "Warm-up complete.
-var gopodNoSting atomic.Bool
+var gopodNoDjent atomic.Bool
 
-// gopodSystemSayNoSting says a system line with no sting of its own.
-func gopodSystemSayNoSting(text string, wait bool) {
-	gopodNoSting.Store(true)
-	defer gopodNoSting.Store(false)
+// gopodSystemSayNoDjent says a system line with no djent of its own.
+func gopodSystemSayNoDjent(text string, wait bool) {
+	gopodNoDjent.Store(true)
+	defer gopodNoDjent.Store(false)
 	gopodSystemSay(text, wait)
 }
 
@@ -516,27 +516,27 @@ func gopodReporterSayTo(host, to, text string, show, wait bool) bool {
 	return gopodVoicePlay(host, text, page, seconds, wait)
 }
 
-// gopodVoicePlay: a voice file to the page, a system line's sting around it, in the voice queue,
+// gopodVoicePlay: a voice file to the page, a system line's djent around it, in the voice queue,
 // and - wait - on until the page has played it.
 func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 	rv := gopodBrobotsSettings.ReporterVoices
 	system := host == gopodBrobotsSettings.SignOff.SystemRole && host != ""
 	musicFirst, musicLast := gopodMusicMarks(text)
-	if system && (musicFirst || (!musicLast && !gopodNoSting.Load())) {
-		sting, stingSeconds := gopodSystemStingNow(text)
+	if system && (musicFirst || (!musicLast && !gopodNoDjent.Load())) {
+		djent, djentSeconds := gopodSystemDjentNow(text)
 		if musicFirst {
-			sting, stingSeconds = gopodMusicSting()
+			djent, djentSeconds = gopodMusicDjent()
 		}
-		if sting != "" {
-			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(sting))
-			seconds += stingSeconds + rv.GapSeconds
+		if djent != "" {
+			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(djent))
+			seconds += djentSeconds + rv.GapSeconds
 		}
 	}
 	GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(page))
 	if system && musicLast {
-		if sting, stingSeconds := gopodMusicSting(); sting != "" {
-			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(sting))
-			seconds += stingSeconds + rv.GapSeconds
+		if djent, djentSeconds := gopodMusicDjent(); djent != "" {
+			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(djent))
+			seconds += djentSeconds + rv.GapSeconds
 			gopodMusicPlayed.Store(true)
 		}
 	}
@@ -556,7 +556,7 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 	return false
 }
 
-// gopodMusicMark: the deaf viewers' sign of the sting, as written in a line.
+// gopodMusicMark: the deaf viewers' sign of the djent, as written in a line.
 const gopodMusicMark = "(music)"
 
 // gopodMusicMarks: the line starts / ends with (music).
@@ -565,8 +565,8 @@ func gopodMusicMarks(text string) (first, last bool) {
 	return strings.HasPrefix(t, gopodMusicMark), len(t) > len(gopodMusicMark) && strings.HasSuffix(t, gopodMusicMark)
 }
 
-// gopodMusicPlayed: a line's own end (music) has played the sting, so the warm-up's end sting
-// doesn't play it again (gopodWarmupEndSting).
+// gopodMusicPlayed: a line's own end (music) has played the djent, so the warm-up's end djent
+// doesn't play it again (gopodWarmupEndDjent).
 var gopodMusicPlayed atomic.Bool
 
 // gopodHeardShort: a line's first words, for the journal.

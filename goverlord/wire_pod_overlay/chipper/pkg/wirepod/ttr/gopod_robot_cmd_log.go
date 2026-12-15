@@ -212,7 +212,7 @@ func gopodLogBattery(robot *vector.Vector) {
 	}()
 }
 
-// gopodSoundOnPage: with sounds_on "page", a sound file is copied once into the page's voice folder
+// gopodSoundOnPage: with sounds_on "page", a sound file is linked into the page's voice folder
 // and put in the chat feed as a reporter-voice line, so the page plays it in its queue.
 func gopodSoundOnPage(path string) bool {
 	if gopodBrobotsSettings.SoundsOn != "page" {

@@ -107,7 +107,7 @@ class NewCommandsTests(unittest.TestCase):
             ("goverlord_warm_wait_0103", [("warm_wait", "")]),
             ("goverlord_warm_ready_0105", [("warm_ready", "")]),
             ("reporter_lines_0104", [("reporter_lines", "")]),
-            ("goverlord_sting_0106", [("sting", "")]),
+            ("goverlord_djent_0106", [("djent", "")]),
             ("host_timer_0201", [("timer", "")]),
             ("brobots_sequence_0301", [("sequence", "")]),
             ("host_anim-kgsuccess_0202", [("animation", "kgSuccess")]),

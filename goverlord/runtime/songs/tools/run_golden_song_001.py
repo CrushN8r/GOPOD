@@ -1489,7 +1489,7 @@ STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "
                    "wake": "wake_both", "ready": "brobots_ready_together",
                    "sleep": "sleep_both", "exit": "exit",
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
-                   "sting": "sting",
+                   "djent": "djent",
                    "line": "pause", "system": "system_line"}
 STEP_NAME_THINKING = [("thinking", "")]
 STEP_NAME_SOUNDS = {"danger": "danger", "grunge": "grunge", "djent3b": "djent3b"}

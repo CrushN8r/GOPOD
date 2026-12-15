@@ -215,8 +215,8 @@ func TestSystemCheck(t *testing.T) {
 	if gopodCheckFind("no_such_picture_zz.png") || !gopodCheckFind("/weather/sounds/weather_rain.mp3") {
 		t.Error("the file finder is wrong")
 	}
-	sting := filepath.Join(gopodChipperRoot(), "webroot/gopod_reporter_audio/dJent3b.wav")
-	if _, err := os.Stat(sting); err == nil && !gopodCheckFind("dJent3b.wav") {
+	djent := filepath.Join(gopodChipperRoot(), "webroot/gopod_reporter_audio/dJent3b.wav")
+	if _, err := os.Stat(djent); err == nil && !gopodCheckFind("dJent3b.wav") {
 		t.Error("the file finder misses a sound that's here")
 	}
 }

@@ -259,7 +259,7 @@
 - voices and sound
 - Who speaks with which voice
 - Voice files: made once, played many times
-- (music) and stings
+- (music), the djent and the sting
 - Volume
 
 ## alias_play_studio/06_CAST_AND_GAME.md
@@ -390,7 +390,7 @@
 - STEP llm_song_0104
 - SECTION: READY
 - STEP goverlord_warm_ready_0105
-- STEP goverlord_sting_0106
+- STEP goverlord_djent_0106
 
 ## goverlord/runtime/songs/01a_brobots_bingo_test/story.md
 - Brobots Bingo Test

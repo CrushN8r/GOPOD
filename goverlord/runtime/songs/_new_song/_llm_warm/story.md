@@ -45,6 +45,6 @@ knobs.json its own `song_id`. The standard is
 
 > TEXT: Language Model Loaded, Master CrushN8r. Your move. (music)
 
-## STEP goverlord_sting_0106
+## STEP goverlord_djent_0106
 
 > TEXT:

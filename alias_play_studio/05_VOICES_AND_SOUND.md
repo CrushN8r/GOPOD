@@ -24,7 +24,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 Voices and sound. Reveal these, in order, in your own words:
 1. Each persona speaks with its own voice; a host's robot voice effects sit on top of its pitch.
-2. One master volume: every sound the chat page plays - voices, stings, songs, weather - plays at it.
+2. One master volume: every sound the chat page plays - voices, the djent, the sting, songs, weather - plays at it.
 3. Speech starts 0.4 s after an animation.
 
 </details>
@@ -47,17 +47,19 @@ Voices and sound. Reveal these, in order, in your own words:
   the next `wpr 2`.
 - A numpad line plays the mic's own recording, evened and timed like a made voice.
 
-## (music) and stings
-- `(music)` at a line's start plays the sting before the words, at its end after them; it's shown
+## (music), the djent and the sting
+- `(music)` at a line's start plays the djent (dJent3b.wav) before the words, at its end after them; it's shown
   (for deaf viewers), never said.
+- The sting is grunge.wav: a wonky mic line.
+- Each produced sound has its own level, live: `chat_audio.file_levels`, `system-set <name>-level 80%` (e.g. `fart1-level`, `djent3b-level`, `grunge-level`), then F5.
 - Each bubble kind's own sound: `bubble_sounds` in the settings.
 
 ## Volume
 - **One master:** `chat_audio.volume`. Every sound the page plays follows it.
 - Every other volume is the master (`""`) or a share of it (`"40%"`): turn the master, they all
   turn.
-- Every sound is evened to `chat_audio.loudness_lufs` and kept under `chat_audio.normalize_db`;
-  originals stay untouched.
+- Live voices and mic recordings are evened as they're made, to `chat_audio.loudness_lufs` and
+  under `chat_audio.normalize_db`. Hand-made sounds (the djent, the sting, song sounds) play as made.
 - From the chat: `system-set master-volume 35%`.
 
 [Back to ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md)

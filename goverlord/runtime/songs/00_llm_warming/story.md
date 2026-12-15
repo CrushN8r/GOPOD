@@ -47,6 +47,6 @@ it's away, Goverlord's warm-up bubble says "Goverlord awaits your return..." wit
 
 > TEXT: CrushN8r is Ready. (music)
 
-## STEP goverlord_sting_0106
+## STEP goverlord_djent_0106
 
 > TEXT:

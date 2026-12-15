@@ -47,7 +47,7 @@ func TestWarmupSequenceGolden(t *testing.T) {
 				if parts := strings.SplitN(text, "|", 3); len(parts) == 3 {
 					text = parts[0] + "|" + parts[2]
 				} else if strings.Contains(text, ".wav") {
-					continue // a voice or a sting
+					continue // a voice or a djent
 				} else if hm := gopodBrobotsSettings.ReporterVoices.HeardMarker; hm != "" && strings.HasPrefix(text, hm) {
 					continue // the page's heard check
 				} else if gm := gopodBrobotsSettings.ReporterVoices.GeneratingMarker; gm != "" && strings.HasPrefix(text, gm) {
@@ -194,12 +194,12 @@ func TestThinkingProcessIsOne(t *testing.T) {
 	}
 }
 
-// GOLDEN, locked: the first sound of a warm-up is the default sting, the last is the sting, and
+// GOLDEN, locked: the first sound of a warm-up is the djent, the last is the djent, and
 // none plays in between - Wire-Pod's start and a run alike.
-func TestWarmupStings(t *testing.T) {
-	sting, _ := gopodSystemSting("")
-	if sting == "" {
-		t.Skip("no default sting file on this machine")
+func TestWarmupDjent(t *testing.T) {
+	djent, _ := gopodSystemDjent("")
+	if djent == "" {
+		t.Skip("no default djent file on this machine")
 	}
 	savedFeed, savedState := gopodChatFeedPath, gopodLLMWarmupStatePath
 	savedOllama, savedLoaded, savedWarm := gopodWarmupOllama, gopodWarmupLoaded, gopodWarmupWarmRequest
@@ -239,12 +239,12 @@ func TestWarmupStings(t *testing.T) {
 		}
 		n := 0
 		for _, s := range got {
-			if s == sting {
+			if s == djent {
 				n++
 			}
 		}
-		if got[0] != sting || got[len(got)-1] != sting || n != 2 {
-			t.Errorf("%s: want the sting first and last only, got\n  %s", name, strings.Join(got, "\n  "))
+		if got[0] != djent || got[len(got)-1] != djent || n != 2 {
+			t.Errorf("%s: want the djent first and last only, got\n  %s", name, strings.Join(got, "\n  "))
 		}
 	}
 	gopodWarmupOpening = func() {}
@@ -257,20 +257,20 @@ func TestWarmupStings(t *testing.T) {
 	if got := sounds(); len(got) >= 2 {
 		n := 0
 		for _, s := range got {
-			if s == sting {
+			if s == djent {
 				n++
 			}
 		}
-		if got[len(got)-1] != sting || n != 1 {
-			t.Errorf("Wire-Pod start: want the sting last only, got\n  %s", strings.Join(got, "\n  "))
+		if got[len(got)-1] != djent || n != 1 {
+			t.Errorf("Wire-Pod start: want the djent last only, got\n  %s", strings.Join(got, "\n  "))
 		}
 	}
 	gopodWarmupOllama = func() (string, string, bool) { return "http://ollama", "model", true }
 	gopodWarmupLoaded = func(string, string) bool { return true }
 	gopodRunWarmup(gopodBrobotsSettings.LLM.ReadyText, func() { gopodSystemSay(gopodBrobotsSettings.LLM.WarmupDoneText, true) })
 	check("a run", sounds())
-	if s, _ := gopodSystemStingNow("hello"); s == "" {
-		t.Error("no sting for a system line after the warm-up")
+	if s, _ := gopodSystemDjentNow("hello"); s == "" {
+		t.Error("no djent for a system line after the warm-up")
 	}
 }
 

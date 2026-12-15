@@ -57,7 +57,7 @@
 - words: chat, one door, lanes, numpad push to talk, native wire pod answers, face recognition, answers addressing and all, live reply, steps of a reply, reply clean up, brobots math, explain the math, weather, search, pictures described to the brobots, chat page and its bubbles, chat bubbles window the machine, bubble kinds and headers, chat rules, golden the generating template, highlight and word reveal, pictures, system window, more cool parts, the one door, ways in, answer chain, thought bubbles
 
 ## alias_play_studio/05_VOICES_AND_SOUND.md
-- words: voices and sound, speaks with which voice, music and stings, volume, the voices, who speaks, master volume
+- words: voices and sound, speaks with which voice, volume, the voices, who speaks, master volume
 
 ## alias_play_studio/06_CAST_AND_GAME.md
 - words: cast and game, cast and the game, gopod game, cast, managers, eggs, game, answers, docbs roasts and spice, running with one brobot, game engine, the game, value points, grand prize
@@ -129,7 +129,7 @@
 - words: say replacements
 
 ## goverlord/runtime/songs/00_llm_warming/story.md
-- words: llm warming, section warm up, step goverlord warm 0101, step goverlord warm 0102, step goverlord warm wait 0103, step llm song 0104, section ready, step goverlord warm ready 0105, step goverlord sting 0106
+- words: llm warming, section warm up, step goverlord warm 0101, step goverlord warm 0102, step goverlord warm wait 0103, step llm song 0104, section ready, step goverlord warm ready 0105, step goverlord djent 0106
 
 ## goverlord/runtime/songs/01a_brobots_bingo_test/story.md
 - words: 01a brobots bingo test, brobots bingo test, score sections exchanges, song framing, personas, score map, to read it, section opening sync, step reporter gap 0101, step brobots ready 0101, step reporter gap 0102, step host arm cue 0102, step host say 0102, step host rattle 0102, step reporter gap 0103, section interleaved banter, step reporter gap 0201, step brat arm cue 0201, step reporter gap 0202, step host searching animation 0202, step host say 0202, step reporter gap 0203, step brat say 0203, step brat kg success 0203, step host searching animation 0203, step host say 0203, step reporter gap 0204, section round 1, step reporter gap 0301, step host say 0301, step host rattle 0301, step reporter gap 0302, step host kg success 0302, step host say 0302, step reporter gap 0303, step brat searching animation 0303, step brat say 0303, step brat kg success 0303

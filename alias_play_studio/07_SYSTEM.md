@@ -71,7 +71,7 @@ chat keyboard: it looks for every file the settings, chapters and songs name, an
 | **Add a chapter** (a new egg) | a new folder `NN_name/` in `gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/` with `chapter.md` (`# title` = the egg's title, `- **summary:**`) and its topic files; the number sets its order | `wpr 2` |
 | **Change a song line** | its `## STEP` / `> TEXT:` in the song's `story.md`, or `system-set <song> <step> text <words>` | next run |
 | **Add a song step** | a `## STEP <id>` + `> TEXT:` in `story.md` **and** a step with the same `step_id` in `knobs.json` (`system-check` says if one is missing) | next run |
-| **Add a sound** (sting, song sound, soundtrack) | put the `.wav` in `webroot/gopod_reporter_audio/`; name it in the settings (a sting) or a song's `knobs.json` | evened to the loudness rule by itself |
+| **Add a sound** (song sound, soundtrack) | a song's sound in its own song folder, named in its `knobs.json` (`sounds`, `audio`); a shared sound in `chipper/sounds/` - the page links to it, no copy | plays as made (only live voices and mic recordings are levelled) |
 | **Change how a word is said** | the pronunciation registry in `brobots_wirepod_interview_section_card_template_1_001.md` (Brobots), `reporter_voices.say_words` (reporters), `system_say_words` (Goverlord), or `system-lingo` | `wpr 2` |
 | **Add a QR code** | the picture in `webroot/qr/`, an entry in `qr_codes.codes` (words that show it) | F5 |
 | **Video** | not supported yet in the chat | - |

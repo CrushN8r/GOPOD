@@ -23,7 +23,7 @@ type gopodOpenerStep struct {
 	Done       string          `json:"-"`
 }
 
-var gopodOpenerNotes = map[string]bool{"warm_message": true, "warm_wait": true, "reporter_lines": true, "llm_song": true, "warm_ready": true, "sting": true}
+var gopodOpenerNotes = map[string]bool{"warm_message": true, "warm_wait": true, "reporter_lines": true, "llm_song": true, "warm_ready": true, "djent": true}
 
 // gopodOpenerSong: the opener song's steps, with their story.md words; nil with no opener song set.
 var gopodOpenerSong = func() ([]gopodOpenerStep, error) {
@@ -87,7 +87,7 @@ func gopodBuiltInOpener() []gopodOpenerStep {
 		{StepID: "llm", Note: "warm_wait"},
 		{StepID: "opening", Note: "reporter_lines", Text: "opening"},
 		{StepID: "ready", Note: "warm_ready", Text: llm.ReadyText, Done: llm.WarmupDoneText},
-		{StepID: "sting", Note: "sting"},
+		{StepID: "djent", Note: "djent"},
 	}
 }
 
@@ -170,7 +170,7 @@ func gopodPlayOpener(steps []gopodOpenerStep, warmed <-chan struct{}) {
 			waiting := s.WaitVoices && !gopodWarmupVoicesMade()
 			if waiting || !gopodLinesMade(lines) {
 				gopodWarmupMessage(strings.TrimSpace(lines[0] + "\n" + gopodBrobotsSettings.ReporterVoices.GeneratingText))
-				gopodWarmStingStart.Store(false)
+				gopodWarmDjentStart.Store(false)
 			}
 			if waiting {
 				gopodWarmupVoicesWait()
@@ -186,7 +186,7 @@ func gopodPlayOpener(steps []gopodOpenerStep, warmed <-chan struct{}) {
 					GopodChatFeedAdd(gopodBrobotsSettings.ReporterVoices.Role, gopodSkipOnMark)
 				}
 				gopodWarmupMessage(strings.Join(lines[:i+1], "\n"))
-				gopodWarmStingStart.Store(false)
+				gopodWarmDjentStart.Store(false)
 				gopodSystemSay(line, false)
 			}
 		case "warm_wait":
@@ -209,10 +209,10 @@ func gopodPlayOpener(steps []gopodOpenerStep, warmed <-chan struct{}) {
 				gopodSystemSay(line, s.Done == "" && i == len(readyLines)-1)
 			}
 			if s.Done != "" {
-				gopodSystemSayNoSting(s.Done, true)
+				gopodSystemSayNoDjent(s.Done, true)
 			}
-		case "sting":
-			gopodWarmupEndSting()
+		case "djent":
+			gopodWarmupEndDjent()
 		}
 	}
 	gopodMicCheck()
@@ -238,7 +238,7 @@ func gopodVolumePercent(raw json.RawMessage) (float64, error) {
 	return n, nil
 }
 
-// gopodVolumeShare: the share the voices and stings queued now carry (1: as ever).
+// gopodVolumeShare: the share the voices and djent sounds queued now carry (1: as ever).
 var gopodVolumeShare = struct {
 	sync.Mutex
 	share float64
@@ -250,7 +250,7 @@ func gopodSetVolumeShare(share float64) {
 	gopodVolumeShare.Unlock()
 }
 
-// gopodWithVolumeShare adds the current share to a voice or sting path ("x.wav" -> "x.wav#vol=0.5";
+// gopodWithVolumeShare adds the current share to a voice or djent path ("x.wav" -> "x.wav#vol=0.5";
 // one with its own "#vol=" gets the two multiplied).
 var gopodVolRe = regexp.MustCompile(`#vol=([0-9.]+)$`)
 

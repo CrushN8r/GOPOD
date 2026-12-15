@@ -5,4 +5,5 @@
 ---
 
 - **Source:** cut from Farting_sound_effects.webm in Adobe Audition; its edit record is Farting_sound_effects.webm.xmp.
+- **Locked:** never edit these files - make a copy and edit the copy (TestFartSfxLock).
 - **Played:** each at 45% in the fart joke (knobs.json); the chat page links to these files, no copies.

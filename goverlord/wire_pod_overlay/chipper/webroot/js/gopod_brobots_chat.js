@@ -265,7 +265,7 @@
         var volumeCfg = 0.14;
         var file = "", volume = 0.14, ctx = null, buffer = null, source = null, gain = null, wanted = false, setupDone = false;
         var speakerOn = false, runQuiet = false;
-        function level() { return speakerOn && !runQuiet ? chatLevel(volume * audioLevel(file)) : 0; }
+        function level() { return speakerOn && !runQuiet ? chatLevel(volume * fileLevel(file)) : 0; }
         function applyLevel() { if (gain) { gain.gain.value = level(); } }
         function start() {
           if (!wanted || !buffer || !ctx) { return; }
@@ -284,7 +284,7 @@
           gain = ctx.createGain();
           gain.gain.value = level();
           gain.connect(ctx.destination);
-          fetch(normSrc("/gopod_reporter_audio/" + file))
+          fetch("/gopod_reporter_audio/" + file)
             .then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(r.status); })
             .then(function (data) { return ctx.decodeAudioData(data); })
             .then(function (decoded) { buffer = decoded; start(); })
@@ -1319,8 +1319,8 @@
             if (settings.bubble_sounds) { bubbleSounds = settings.bubble_sounds; }
             if (typeof settings.animation_lead_in === "string") { leadInText = settings.animation_lead_in.trim(); }
             if (settings.reporter_voices && settings.reporter_voices.djent) {
-              var stings = settings.reporter_voices.djent;
-              preloadStings(Object.keys(stings).map(function (k) { return stings[k] && stings[k].file; }).filter(Boolean));
+              var djent = settings.reporter_voices.djent;
+              preloadQuick(Object.keys(djent).map(function (k) { return djent[k] && djent[k].file; }).filter(Boolean));
             }
             if (settings.topic_pictures && settings.topic_pictures.role) {
               pictureRole = settings.topic_pictures.role;
@@ -1329,6 +1329,7 @@
             if (settings.topic_pictures && typeof settings.topic_pictures.egg_zoom_text === "string") { eggZoomText = settings.topic_pictures.egg_zoom_text.trim(); }
             if (settings.qr_codes && settings.qr_codes.codes) { qrCodes = settings.qr_codes.codes; secondQr = settings.qr_codes.second || null; addQrCodesToAll(); }
             if (settings.weather_card && settings.weather_card.faces) { weatherCard = settings.weather_card; }
+            if (settings.chat_audio && settings.chat_audio.file_levels) { fileLevels = settings.chat_audio.file_levels; }
             if (settings.chat_audio && typeof settings.chat_audio.volume === "number") {
               chatVolume = Math.max(0, Math.min(1, settings.chat_audio.volume));
             }
@@ -2592,7 +2593,7 @@
       }
       function weatherSoundOnShow(bubble, sound) {
         if (restoringChat || !sound) { return null; }
-        var audio = new Audio(normSrc(weatherCard.folder + "/sounds/" + sound + ".mp3"));
+        var audio = new Audio(weatherCard.folder + "/sounds/" + sound + ".mp3");
         audio.preload = "auto";
         audio.addEventListener("ended", function () { audio._playedOnce = true; });
         try { audio.load(); } catch (err) { /* no audio */ }
@@ -2609,7 +2610,7 @@
         })[0];
         if (!piece) { return weatherSoundOnShow(bubble, sound); }
         if (restoringChat || !sound || piece.classList.contains("spoken")) { return null; }
-        var audio = new Audio(normSrc(weatherCard.folder + "/sounds/" + sound + ".mp3"));
+        var audio = new Audio(weatherCard.folder + "/sounds/" + sound + ".mp3");
         audio.preload = "auto";
         try { audio.load(); } catch (err) { /* no audio */ }
         function play() {
@@ -3442,7 +3443,7 @@
         var at = feedQueue.length;
         while (at > 0 && feedQueue[at - 1].e.id > e.id) { at--; }
         feedQueue.splice(at, 0, item);
-        if (isMainPage && item.e && isVoiceEvent(item.e) && !restoringChat && !stingFiles[String(item.e.text).replace(/#vol=[0-9.]+$/, "").split("/").pop()]) { voiceAudio(item.e.text); }
+        if (isMainPage && item.e && isVoiceEvent(item.e) && !restoringChat && !quickFiles[String(item.e.text).replace(/#vol=[0-9.]+$/, "").split("/").pop()]) { voiceAudio(item.e.text); }
         runFeedQueue();
       }
       function pageError(what) {
@@ -3737,6 +3738,11 @@
         if (runCheckMuted || masterMuted) { return 0; } // 2026-11-08: the silent run-check; 2026-11-09: the master mute
         return Math.max(0, Math.min(1, chatVolume * v));
       }
+      var fileLevels = {};
+      function fileLevel(src) {
+        var name = String(src || "").replace(/#.*$/, "").split("/").pop();
+        return fileLevels && name in fileLevels ? volumeShare(fileLevels[name]) : 1;
+      }
       function volumeShare(v) {
         if (typeof v === "number" && !isNaN(v)) { return Math.max(0, v); }
         var t = String(v == null ? "" : v).trim();
@@ -3745,44 +3751,12 @@
         if (isNaN(n) || n < 0) { return 1; }
         return /%$/.test(t) ? n / 100 : n;
       }
-      var audioLevels = {};
-      var audioMade = {};
-      function loadAudioLevels() {
-        fetch("/gopod_audio_levels.json", { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d) { return; }
-            audioLevels = d.files || {};
-            var made = d.made || {};
-            if (JSON.stringify(made) !== JSON.stringify(audioMade)) {
-              audioMade = made;
-              Object.keys(stingPool).forEach(function (k) { if (audioMade[k]) { delete stingPool[k]; preloadStings([k]); } });
-              Object.keys(voiceCache).forEach(function (k) { if (audioMade[k.replace(/#.*$/, "")]) { delete voiceCache[k]; } });
-            }
-          })
-          .catch(function () { /* none yet */ });
-      }
-      function normSrc(src) {
-        var s = String(src || ""), hash = "";
-        var at = s.indexOf("#");
-        if (at >= 0) { hash = s.slice(at); s = s.slice(0, at); }
-        var path = s.replace(/^https?:\/\/[^/]+/, "");
-        if (path.charAt(0) !== "/") { path = "/" + path; }
-        return audioMade[path] ? audioMade[path] + hash : String(src);
-      }
-      loadAudioLevels();
-      setInterval(loadAudioLevels, 30000);
-      function audioLevel(src) {
-        var name = String(src || "").replace(/#.*$/, "").split("/").pop();
-        var v = audioLevels[name];
-        return typeof v === "number" && v > 0 ? v : 1;
-      }
       var VOICE_READY_MAX_MS;
       function voiceAudio(src) {
         var key = String(src);
         if (!voiceCache[key]) {
           var vol = /#vol=([0-9.]+)$/.exec(key);
-          var a = new Audio(normSrc(key.replace(/#vol=[0-9.]+$/, "")));
+          var a = new Audio(key.replace(/#vol=[0-9.]+$/, ""));
           a._share = vol ? parseFloat(vol[1]) : 1;
           a.preload = "auto";
           a.addEventListener("error", function () { a._failed = true; });
@@ -3801,19 +3775,19 @@
         }
         return voiceCache[key];
       }
-      var stingFiles = {}, stingPool = {};
-      function stingFromPool(src) {
+      var quickFiles = {}, quickPool = {};
+      function quickFromPool(src) {
         var key = String(src).replace(/#vol=[0-9.]+$/, "");
         var name = key.split("/").pop();
-        if (!stingFiles[name]) { return null; }
+        if (!quickFiles[name]) { return null; }
         var vol = /#vol=([0-9.]+)$/.exec(String(src));
-        var a = stingPool[key];
+        var a = quickPool[key];
         if (!a || a._failed || !a.paused) {
-          a = new Audio(normSrc(key));
+          a = new Audio(key);
           a.preload = "auto";
           a.addEventListener("error", function () { a._failed = true; });
           try { a.load(); } catch (err) { a._failed = true; }
-          if (!stingPool[key] || stingPool[key]._failed) { stingPool[key] = a; }
+          if (!quickPool[key] || quickPool[key]._failed) { quickPool[key] = a; }
         } else {
           try { a.currentTime = 0; } catch (err) { /* not loaded yet */ }
         }
@@ -3821,17 +3795,17 @@
         a._wordsDone = true;
         return a;
       }
-      function preloadStings(files) {
+      function preloadQuick(files) {
         files.forEach(function (path) {
           var name = String(path).split("/").pop();
           if (!name) { return; }
-          stingFiles[name] = true;
+          quickFiles[name] = true;
           var key = String(path).indexOf("/") === 0 ? String(path) : "/gopod_reporter_audio/" + name;
-          if (!stingPool[key]) {
-            var a = new Audio(normSrc(key));
+          if (!quickPool[key]) {
+            var a = new Audio(key);
             a.preload = "auto";
             try { a.load(); } catch (err) { /* later */ }
-            stingPool[key] = a;
+            quickPool[key] = a;
           }
         });
       }
@@ -3857,7 +3831,7 @@
           var audio = voiceAudio(src);
           var voiceFeedId = feedIdNow;
           delete voiceCache[String(src)];
-          var pooled = stingFromPool(src);
+          var pooled = quickFromPool(src);
           if (pooled) { audio = pooled; }
           audio.addEventListener("ended", finish, { once: true });
           audio.addEventListener("error", skip, { once: true });
@@ -3877,7 +3851,7 @@
               return;
             }
             audio._readyFrom = 0;
-            audio.volume = chatLevel(audio._share * audioLevel(audio.src));
+            audio.volume = chatLevel(audio._share * fileLevel(audio.src));
             var capMs = isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 + 5000 : 60000;
             setTimeout(finish, capMs);
             if (!pooled && (voiceLitNext || voiceWaitFor[String(src).replace(/#.*$/, "")])) { litDone = voiceLitStart(audio.duration, audio._words, src, audio); }
@@ -3937,7 +3911,7 @@
           if (t.indexOf("skip:") === 0) { return false; }
           if (heardMarker && t.indexOf(heardMarker) === 0) { return false; }
           if (t.trim() === openingEndText) { skippingReporters = false; skipEndScroll(); return false; }
-          return /\.wav(#vol=[0-9.]+)?$/.test(t); // a voice (or sting) in the stretch
+          return /\.wav(#vol=[0-9.]+)?$/.test(t); // a voice (or quick sound) in the stretch
         }
         if (((hostNames[e.who] || personaVoiceOf.hasOwnProperty(e.who)) && !managerHosts[e.who]) || e.who === systemRole) { return false; }
         skippingReporters = false;
@@ -3981,8 +3955,8 @@
           }
           try {
             if (songAudio) { songAudio.pause(); }
-            songAudio = new Audio(normSrc(String(e.text)));
-            songAudio.volume = chatLevel(audioLevel(e.text));
+            songAudio = new Audio(String(e.text));
+            songAudio.volume = chatLevel(fileLevel(e.text));
             songAudio.play().catch(function () { /* the page hasn't been clicked yet */ });
           } catch (err) { /* no audio */ }
           done();
@@ -5123,9 +5097,9 @@
       function playCue(ks) {
         if (!ks || !ks.file) { return; }
         try {
-          if (!stingFiles[String(ks.file).split("/").pop()]) { preloadStings([ks.file]); }
-          var a = stingFromPool(ks.file) || new Audio(normSrc(ks.file));
-          a.volume = chatLevel(volumeShare(ks.volume) * audioLevel(ks.file));
+          if (!quickFiles[String(ks.file).split("/").pop()]) { preloadQuick([ks.file]); }
+          var a = quickFromPool(ks.file) || new Audio(ks.file);
+          a.volume = chatLevel(volumeShare(ks.volume) * fileLevel(ks.file));
           var played = a.play();
           if (played && played.catch) { played.catch(function () { /* blocked until the page is used */ }); }
         } catch (e) { /* no sound */ }

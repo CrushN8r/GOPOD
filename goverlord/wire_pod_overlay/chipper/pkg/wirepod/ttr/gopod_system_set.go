@@ -28,8 +28,6 @@ var gopodSystemSetKnobs = map[string]gopodSystemSetKnob{
 	"loop-volume":    {[]string{"background_loop", "volume"}, "share", "F5", "the background loop"},
 	"weather-volume": {[]string{"weather_card", "volume"}, "share", "F5", "the weather sound"},
 	"key-volume":     {[]string{"numpad_ptt", "key_sound", "volume"}, "share", "F5", "the numpad key sound"},
-	"djent-volume":   {[]string{"reporter_voices", "djent", "default", "volume"}, "share", "wpr 2", "the djent"},
-	"grunge-volume":  {[]string{"bubble_sounds", "Operator", "error", "volume"}, "share", "F5", "the sting (grunge), on a wonky mic line"},
 }
 
 // gopodSystemSetFields: the step fields system-set writes, and their kind.
@@ -236,10 +234,10 @@ func gopodSystemSet(text string) string {
 		return gopodSystemSetHelp()
 	}
 	name := strings.ToLower(args[0])
-	if _, knob := gopodSystemSetKnobs[name]; !knob && strings.Contains(args[0], ".") {
+	if _, knob := gopodSystemSetKnobNamed(name); !knob && strings.Contains(args[0], ".") {
 		return gopodSystemSetPath(args[0], strings.Join(args[1:], " "))
 	}
-	if k, ok := gopodSystemSetKnobs[name]; ok {
+	if k, ok := gopodSystemSetKnobNamed(name); ok {
 		if len(args) < 2 {
 			old, _ := gopodSettingsGet(k.path)
 			return name + " = " + old + " (" + k.about + ")"
@@ -264,17 +262,35 @@ func gopodSystemSet(text string) string {
 	return gopodSystemSetStepWrite(dir, args[1], strings.ToLower(args[2]), strings.Join(args[3:], " "))
 }
 
+// gopodSystemSetKnobNamed: a named setting - the fixed ones, and each produced sound's own level
+// ("<name>-level", chat_audio.file_levels).
+func gopodSystemSetKnobNamed(name string) (gopodSystemSetKnob, bool) {
+	if k, ok := gopodSystemSetKnobs[name]; ok {
+		return k, true
+	}
+	for file := range gopodBrobotsSettings.ChatAudio.FileLevels {
+		if strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file)))+"-level" == name {
+			return gopodSystemSetKnob{[]string{"chat_audio", "file_levels", file}, "share", "F5", file + "'s own level"}, true
+		}
+	}
+	return gopodSystemSetKnob{}, false
+}
+
 func gopodSystemSetHelp() string {
 	var names []string
 	for n := range gopodSystemSetKnobs {
 		names = append(names, n)
 	}
+	for file := range gopodBrobotsSettings.ChatAudio.FileLevels {
+		names = append(names, strings.ToLower(strings.TrimSuffix(file, filepath.Ext(file)))+"-level")
+	}
 	sort.Strings(names)
 	var b strings.Builder
 	b.WriteString("system-set - settings:\n")
 	for _, n := range names {
-		old, _ := gopodSettingsGet(gopodSystemSetKnobs[n].path)
-		b.WriteString("  " + n + " = " + old + "  (" + gopodSystemSetKnobs[n].about + ")\n")
+		k, _ := gopodSystemSetKnobNamed(n)
+		old, _ := gopodSettingsGet(k.path)
+		b.WriteString("  " + n + " = " + old + "  (" + k.about + ")\n")
 	}
 	songs, _ := gopodAllSongs()
 	var ids []string
@@ -289,7 +305,7 @@ func gopodSystemSetHelp() string {
 	}
 	sort.Strings(fields)
 	b.WriteString("step fields: " + strings.Join(fields, ", ") + "\n")
-	b.WriteString("e.g. system-set master-volume 35% | system-set 00_llm_warming | system-set 00_llm_warming goverlord_sting_0106 volume 50%\n")
+	b.WriteString("e.g. system-set master-volume 35% | system-set 00_llm_warming | system-set 00_llm_warming goverlord_djent_0106 volume 50%\n")
 	b.WriteString("where a thing lives: system-locate, system-locate-list | undo: system-undo | all commands: system-help")
 	return b.String()
 }

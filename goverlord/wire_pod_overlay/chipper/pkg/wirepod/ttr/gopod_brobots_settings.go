@@ -343,7 +343,7 @@ type gopodBrobotsSettingsFile struct {
 		ScriptedKeepDays  float64           `json:"scripted_keep_days"`
 		LiveKeepDays      float64           `json:"live_keep_days"`
 		LiveMinPlays      int               `json:"live_min_plays"`
-		SystemStings      map[string]struct {
+		Djent             map[string]struct {
 			File   string          `json:"file"`
 			Volume json.RawMessage `json:"volume"`
 		} `json:"djent"`
@@ -772,9 +772,10 @@ type gopodBrobotsSettingsFile struct {
 		SecondAdminText  string  `json:"second_admin_text"`
 	} `json:"page_sync"`
 	ChatAudio struct {
-		Volume       float64 `json:"volume"`
-		NormalizeDB  float64 `json:"normalize_db"`
-		LoudnessLUFS float64 `json:"loudness_lufs"`
+		Volume       float64           `json:"volume"`
+		NormalizeDB  float64           `json:"normalize_db"`
+		LoudnessLUFS float64           `json:"loudness_lufs"`
+		FileLevels   map[string]string `json:"file_levels"` // a produced sound's own level ("" = as made), live: <name>-level
 	} `json:"chat_audio"`
 	ValuePoints struct {
 		ScoreRole string `json:"score_role"`

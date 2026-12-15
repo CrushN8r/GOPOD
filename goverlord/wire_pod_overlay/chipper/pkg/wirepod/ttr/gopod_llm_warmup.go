@@ -28,7 +28,6 @@ const gopodLLMWarmupRetries = 24
 func GopodLLMWarmupStart() {
 	gopodWarmGateClosed.Store(true)
 	gopodPageWatchStart()
-	gopodAudioLevelsStart()
 	go gopodSystemCheckAtStart()
 	gopodWriteLLMWarmupState(true)
 	go func() {
@@ -143,7 +142,7 @@ func gopodRunWarmup(readyText string, lines func()) {
 	}
 	gopodLLMWarmupReady(strings.TrimSpace(readyText), true)
 	gopodSystemSay(readyText, true)
-	gopodWarmupEndSting()
+	gopodWarmupEndDjent()
 	gopodWarmingEnd()
 }
 
@@ -183,7 +182,7 @@ func GopodSongWarmupReady(startedMS int64, readyText string) bool {
 	gopodSystemSayQueued.Wait()
 	GopodChatFeedAdd(gopodBrobotsSettings.ReporterVoices.Role, gopodWarmupReadyMark+strconv.FormatInt(startedMS, 10)+"|"+strings.TrimSpace(readyText))
 	heard := gopodSystemSay(readyText, true)
-	gopodWarmupEndSting()
+	gopodWarmupEndDjent()
 	gopodWarmingEnd()
 	return heard
 }
@@ -215,16 +214,16 @@ func gopodWarmingBegin() {
 	gopodWarming.Lock()
 	if gopodWarming.since.IsZero() {
 		gopodWarming.since = time.Now()
-		gopodWarmStingStart.Store(true)
+		gopodWarmDjentStart.Store(true)
 		gopodMusicPlayed.Store(false)
 	}
 	gopodWarming.Unlock()
 }
 
-// The warm-up's stings: while a warm-up is going, its first spoken system line gets the default
-// sting before it and every other line none (gopodSystemStingNow); once its LLM Ready message has
-// been said, the sting plays once more (gopodWarmupEndSting).
-var gopodWarmStingStart atomic.Bool
+// The warm-up's djent sounds: while a warm-up is going, its first spoken system line gets the default
+// djent before it and every other line none (gopodSystemDjentNow); once its LLM Ready message has
+// been said, the djent plays once more (gopodWarmupEndDjent).
+var gopodWarmDjentStart atomic.Bool
 
 // gopodWarmingStarted: a warm-up's first message has been shown and its ready not yet said.
 func gopodWarmingStarted() bool {
@@ -233,24 +232,24 @@ func gopodWarmingStarted() bool {
 	return !gopodWarming.since.IsZero()
 }
 
-// gopodWarmupEndSting queues the default sting after everything queued before it (the LLM Ready
+// gopodWarmupEndDjent queues the default djent after everything queued before it (the LLM Ready
 // message), then waits until the page has played them all: the run goes on only once they're heard,
 // not after a guess of their length.
-func gopodWarmupEndSting() {
+func gopodWarmupEndDjent() {
 	rv := gopodBrobotsSettings.ReporterVoices
 	ends := gopodVoiceQueueAdd(0)
 	if gopodMusicPlayed.Swap(false) {
 		gopodWaitHeard(gopodHeardLimit(ends))
 		return
 	}
-	if sting, seconds := gopodMusicSting(); sting != "" {
-		GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(sting))
+	if djent, seconds := gopodMusicDjent(); djent != "" {
+		GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(djent))
 		ends = gopodVoiceQueueAdd(seconds + rv.GapSeconds)
 	}
 	if gopodWaitHeard(gopodHeardLimit(ends)) {
-		logger.Println("GOPOD_HEARD sting: heard")
+		logger.Println("GOPOD_HEARD djent: heard")
 	} else {
-		logger.Println("GOPOD_HEARD sting: not heard (going on)")
+		logger.Println("GOPOD_HEARD djent: not heard (going on)")
 	}
 }
 

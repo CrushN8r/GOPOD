@@ -20,7 +20,7 @@ func gopodSystemLocate(text string) string {
 			"  system-locate master-volume          a system-set setting\n" +
 			"  system-locate <song>                 a song's files\n" +
 			"  system-locate <song> <step> [field]  a step (knobs.json, zKnobs.json, story.md)\n" +
-			"  system-locate <word>                 settings holding the word (volume, sting, awaits...)"
+			"  system-locate <word>                 settings holding the word (volume, djent, awaits...)"
 	}
 	if k, ok := gopodSystemSetKnobs[strings.ToLower(args[0])]; ok {
 		return args[0] + ": " + gopodLocateJSON(gopodSettingsFileFor(k.path), k.path) + "  (" + strings.Join(k.path, ".") + ")"

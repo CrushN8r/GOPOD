@@ -82,19 +82,19 @@ func GopodSystemSayHeard(text string, most time.Duration) bool {
 		gopodSayHeard.Unlock()
 	}
 	musicFirst, musicLast := gopodMusicMarks(text)
-	sting, stingSeconds := gopodSystemStingNow(text)
+	djent, djentSeconds := gopodSystemDjentNow(text)
 	if musicFirst {
-		sting, stingSeconds = gopodMusicSting()
+		djent, djentSeconds = gopodMusicDjent()
 	}
-	if sting != "" && !musicLast {
-		GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(sting))
-		seconds += stingSeconds + rv.GapSeconds
+	if djent != "" && !musicLast {
+		GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(djent))
+		seconds += djentSeconds + rv.GapSeconds
 	}
 	GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(page))
 	if musicLast {
-		if sting, stingSeconds := gopodMusicSting(); sting != "" {
-			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(sting))
-			seconds += stingSeconds + rv.GapSeconds
+		if djent, djentSeconds := gopodMusicDjent(); djent != "" {
+			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(djent))
+			seconds += djentSeconds + rv.GapSeconds
 		}
 	}
 	ends := gopodVoiceQueueAdd(seconds + rv.GapSeconds)
