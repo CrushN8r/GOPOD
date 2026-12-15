@@ -15,6 +15,10 @@ import (
 	"golang.org/x/crypto/ssh"
 )
 
+// gopodNoRobotTarget: where a Brobot with no robot on this Wire-Pod is called (a core with no
+// robots) - nothing answers there, so he takes the not-reached path: his page voice answers.
+const gopodNoRobotTarget = "127.0.0.1:1"
+
 // the battery watch's readings say when a Brobot drops off the network and when he's back - how
 // long, and whether he rebooted (his uptime).
 var gopodNetwork = struct {

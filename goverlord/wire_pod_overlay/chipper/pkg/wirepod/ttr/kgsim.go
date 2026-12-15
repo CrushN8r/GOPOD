@@ -378,7 +378,12 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 			break
 		}
 	}
-	if matched {
+	if !matched {
+		// GOPOD: no robot of his on this Wire-Pod (a core with no robots) - the same path as a robot
+		// not reached (gopodNoRobotTarget)
+		target, guid = gopodNoRobotTarget, gopodNoRobotTarget
+	}
+	{
 		var err error
 		robot, err = vector.New(vector.WithSerialNo(esn), vector.WithToken(guid), vector.WithTarget(target))
 		if err != nil {
@@ -1065,7 +1070,12 @@ func KGSim(esn string, textToSay string) error {
 			break
 		}
 	}
-	if matched {
+	if !matched {
+		// GOPOD: no robot of his on this Wire-Pod (a core with no robots) - the same path as a robot
+		// not reached (gopodNoRobotTarget)
+		target, guid = gopodNoRobotTarget, gopodNoRobotTarget
+	}
+	{
 		var err error
 		robot, err = vector.New(vector.WithSerialNo(esn), vector.WithToken(guid), vector.WithTarget(target))
 		if err != nil {
