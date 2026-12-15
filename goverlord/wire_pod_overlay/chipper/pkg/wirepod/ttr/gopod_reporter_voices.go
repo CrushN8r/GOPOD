@@ -622,15 +622,10 @@ const gopodOperatorVoiceHost = "Operator"
 func gopodReporterReadsOperator(text, how, to string) {
 	rv := gopodBrobotsSettings.ReporterVoices
 	host := rv.ReadBy[to]
-	if gopodScriptPlaying.Load() {
-		if h := gopodScriptTakeReader(); h != "" {
-			host = h
-		}
-	}
 	if host == "" {
 		host = rv.OperatorHost
 	}
-	if !gopodScriptPlaying.Load() && gopodReporterVoice(gopodOperatorVoiceHost) != "" {
+	if gopodReporterVoice(gopodOperatorVoiceHost) != "" {
 		host = gopodOperatorVoiceHost
 	}
 	asker := gopodCommCheckAsker(text)
@@ -744,16 +739,6 @@ func gopodReporterNewQuestion() {
 	gopodReporter.Unlock()
 }
 
-// gopodDraftRunCompleted: after the ending of a session that played a draft, sign_off.system_text
-// in a Goverlord system bubble - once.
-func gopodDraftRunCompleted() {
-	so := gopodBrobotsSettings.SignOff
-	if so.SystemRole == "" || so.SystemText == "" || !gopodScriptRan.CompareAndSwap(true, false) {
-		return
-	}
-	gopodReporterSay(so.SystemRole, so.SystemText, true, true)
-}
-
 // gopodSystemSay says a system line in the system voice (reporter_voices.
 func gopodSystemSay(text string, wait bool) bool {
 	if role := gopodBrobotsSettings.SignOff.SystemRole; role != "" && strings.TrimSpace(text) != "" {
@@ -767,7 +752,7 @@ func gopodSystemLines() []string {
 	s := gopodBrobotsSettings
 	lines := []string{s.LLM.WarmupText, gopodWarmupLine(s.LLM.WarmupText), s.LLM.ReadyText, s.LLM.WarmupDoneText, s.SignOff.SystemText, s.SignOff.StartedText, s.SignOff.WelcomeText, s.TopicPictures.PopupText, gopodWarmupLine(s.LLM.VoicesText)}
 	lines = append(lines, gopodOpenerSaid()...)
-	for _, ch := range s.InterviewChapters.Chapters {
+	for _, ch := range s.Chapters.Chapters {
 		lines = append(lines, gopodChapterSaid(ch.Title))
 	}
 	rs := s.RecordSession
@@ -783,7 +768,7 @@ func gopodSystemLines() []string {
 
 // gopodChapterSaid: a chapter title as its bubble's header shows it ("Chapter: {title}").
 func gopodChapterSaid(title string) string {
-	label := gopodBrobotsSettings.InterviewChapters.Label
+	label := gopodBrobotsSettings.Chapters.Label
 	if label == "" {
 		return title
 	}
@@ -854,7 +839,7 @@ func gopodSaySwap(text string, words map[string]string) string {
 }
 
 // gopodReporterAllLines: every scripted line a voice may say, with the one voice that says it -
-// reporter_voices' opening and closing, the interview's start lines, the interview's banter,
+// reporter_voices' opening and closing,
 // handoffs and questions, and the run commands (Operator voice).
 func gopodReporterAllLines() []gopodHostLine {
 	rv := gopodBrobotsSettings.ReporterVoices
@@ -870,35 +855,6 @@ func gopodReporterAllLines() []gopodHostLine {
 	}
 	for _, l := range append(append([]gopodHostLine{}, rv.Opening...), rv.Closing...) {
 		add(l.Host, l.Text)
-	}
-	for _, l := range gopodBrobotsSettings.InterviewScript.StartLines {
-		add(gopodReporterHost(l.Who), l.Text)
-	}
-	// The interview that "start interview" plays: its song folder, else the newest draft.
-	var draft gopodDraft
-	var err error
-	if dir, ferr := gopodFindSong(gopodBrobotsSettings.InterviewScript.SongID); ferr == nil {
-		draft, err = gopodInterviewSongDraft(dir)
-	} else {
-		_, draft, err = gopodLoadDraft()
-	}
-	if err == nil {
-		for _, l := range append(append([]gopodDraftLine{}, draft.Opening...), draft.Closing...) {
-			add(gopodReporterHost(l.Who), l.Text)
-		}
-		for _, q := range draft.Questions {
-			for _, l := range q.Before {
-				add(gopodReporterHost(l.Who), l.Text)
-			}
-			for _, a := range q.Answers {
-				add(gopodReporterHost(a.Brobot), a.Say)
-			}
-			reader := gopodReporterHost(q.ReadBy)
-			if reader == "" {
-				reader = rv.ReadBy[q.To]
-			}
-			add(reader, q.Ask)
-		}
 	}
 	if songs, err := gopodAllSongs(); err == nil {
 		for _, dir := range songs {

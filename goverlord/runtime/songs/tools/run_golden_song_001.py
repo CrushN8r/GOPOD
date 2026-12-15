@@ -2305,9 +2305,6 @@ def main():
         song_type = json.loads((Path(song_dir) / "knobs.json").read_text(encoding="utf-8")).get("song_type")
     except (OSError, ValueError):
         song_type = None
-    if song_type == "interview":
-        print("This is the interview: type \"start interview\" in the Brobots chat to play it.", flush=True)
-        return None
     if song_type == "comm_check":
         print("This is the comm check: type \"system-comm-check\" in the Brobots chat to play it.", flush=True)
         return None

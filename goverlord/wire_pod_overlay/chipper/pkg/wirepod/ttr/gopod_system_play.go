@@ -58,7 +58,7 @@ func gopodSystemPlay(text string) string {
 	if len(f) < 2 {
 		return gopodSystemText("system_play.system_play_song_from_step")
 	}
-	if gopodScriptPlaying.Load() || gopodRunActive() {
+	if gopodRunActive() {
 		return gopodBrobotsSettings.Session.BusyText
 	}
 	dir, err := gopodSystemSetSong(f[1])
@@ -71,7 +71,7 @@ func gopodSystemPlay(text string) string {
 	if data, err := os.ReadFile(filepath.Join(dir, "knobs.json")); err == nil {
 		json.Unmarshal(data, &knobs)
 	}
-	if knobs.SongType == "interview" || knobs.SongType == "llm_warm" {
+	if knobs.SongType == "llm_warm" {
 		return gopodSystemText("system_play.isn_t_a_golden_engine", "dir", filepath.Base(dir))
 	}
 	from, to, robot, live := "", "", "both", true
@@ -187,7 +187,7 @@ func gopodSystemCalibrate(text string) string {
 	if len(f) < 3 {
 		return gopodSystemText("system_play.system_calibrate_arm_nod_rattle")
 	}
-	if gopodScriptPlaying.Load() || gopodRunActive() {
+	if gopodRunActive() {
 		return gopodBrobotsSettings.Session.BusyText
 	}
 	live := true

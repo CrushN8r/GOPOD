@@ -123,7 +123,6 @@ type gopodReplayAct struct {
 
 // gopodReplayPlan turns the score into what the replay does, in order.
 func gopodReplayPlan(steps []gopodSessionStep) []gopodReplayAct {
-	interview := strings.ToUpper(gopodRunText("{run}", "interview"))
 	var out []gopodReplayAct
 	used := map[int]bool{}
 	answerOf := func(st gopodSessionStep) gopodDraftAnswer {
@@ -138,26 +137,14 @@ func gopodReplayPlan(steps []gopodSessionStep) []gopodReplayAct {
 			continue
 		}
 		live := st.Section == gopodSessionLiveSection
-		if !live && st.Section != interview {
+		if !live {
 			continue // a song's own lines: the song plays them again
 		}
 		switch st.Note {
 		case "reporter_line":
 			out = append(out, gopodReplayAct{Kind: "reporter", Who: st.Speaker, Text: st.text})
-		case "chapter":
-			if !live {
-				out = append(out, gopodReplayAct{Kind: "chapter", Who: st.Speaker, Text: st.text})
-			}
-		case "system_line":
-			if !live {
-				out = append(out, gopodReplayAct{Kind: "system", Text: st.text})
-			}
 		case "answer":
 			out = append(out, gopodReplayAct{Kind: "handoff", Who: st.Speaker, Answers: []gopodDraftAnswer{answerOf(st)}})
-		case "say":
-			if !live {
-				out = append(out, gopodReplayAct{Kind: "handoff", Who: st.Speaker, Answers: []gopodDraftAnswer{answerOf(st)}})
-			}
 		case "operator_line":
 			how := "Typed text"
 			if strings.HasPrefix(st.Via, "KP") || st.Via == "Numpad" {
@@ -165,11 +152,9 @@ func gopodReplayPlan(steps []gopodSessionStep) []gopodReplayAct {
 			}
 			act := gopodReplayAct{Kind: "question", To: st.To, How: how, Text: st.text}
 			switch {
-			case gopodScriptCommandMatch(st.text):
-				act.Kind = "show" // the interview: its section plays from the score
 			case gopodIsThanks(st.text):
 				act.Kind = "thanks"
-			case gopodTypedCommandMatch(st.text) || (i+1 < len(steps) && steps[i+1].Section != gopodSessionLiveSection && steps[i+1].Section != interview):
+			case gopodTypedCommandMatch(st.text) || (i+1 < len(steps) && steps[i+1].Section != gopodSessionLiveSection):
 				act.Kind = "song"
 			case gopodReplayMatch(st.text) || gopodStopSessionMatch(st.text):
 				continue // a replay in the session isn't played again inside this one
@@ -233,7 +218,7 @@ func gopodReplayCommand(text string) bool {
 
 func gopodReplayPlay(name, dir string, plan []gopodReplayAct) {
 	ss := gopodBrobotsSettings.Session
-	gap := time.Duration(gopodBrobotsSettings.InterviewScript.GapSeconds * float64(time.Second))
+	gap := time.Duration(gopodBrobotsSettings.Harvest.GapSeconds * float64(time.Second))
 	defer gopodReplayPlaying.Store(false)
 	logger.Println("GOPOD_REPLAY start dir=" + dir + " acts=" + strconv.Itoa(len(plan)))
 	GopodSystemSayHeard(strings.ReplaceAll(ss.StartedText, "{run}", name), 30*time.Second)

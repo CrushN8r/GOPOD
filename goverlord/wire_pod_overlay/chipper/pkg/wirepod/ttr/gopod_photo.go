@@ -33,7 +33,7 @@ var gopodPhotoLast = struct {
 // live chat only.
 func gopodPhotoKind(text string) string {
 	p := gopodBrobotsSettings.Photo
-	if gopodScriptPlaying.Load() || gopodRunActive() {
+	if gopodRunActive() {
 		return ""
 	}
 	lower := strings.ToLower(text)
@@ -177,7 +177,7 @@ func gopodPhotoTake(robot *vector.Vector, ctx context.Context, esn string) (stri
 	p := gopodBrobotsSettings.Photo
 	name := gopodBrobotName(esn)
 	file := gopodPhotoName(esn)
-	egg := strings.TrimSpace(p.EggName) != "" && !gopodNotEgg("photo") && !gopodScriptPlaying.Load() && !gopodRunActive() && gopodPopupAllowed("photo")
+	egg := strings.TrimSpace(p.EggName) != "" && !gopodNotEgg("photo") && !gopodRunActive() && gopodPopupAllowed("photo")
 	eggSaid := make(chan struct{})
 	if egg {
 		planned := gopodPhotoPage(file)

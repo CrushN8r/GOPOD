@@ -158,7 +158,7 @@ const gopodMathPopupMark = "math:"
 func gopodMathPopup(esn, text string) {
 	tp := gopodBrobotsSettings.TopicPictures
 	statement, ok := gopodMathExplain(text)
-	if !ok || tp.Role == "" || gopodScriptPlaying.Load() || gopodRunActive() || !gopodPopupAllowed("math") {
+	if !ok || tp.Role == "" || gopodRunActive() || !gopodPopupAllowed("math") {
 		return
 	}
 	gopodShowEgg(gopodBrobotName(esn), gopodBrobotsSettings.Math.EggName, gopodMathPopupMark+strings.ReplaceAll(statement, "|", " "))

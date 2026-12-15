@@ -99,7 +99,7 @@ func gopodFolderCheck() {
 
 // gopodFolderTakeIn: the game reads its cards again, then the guard says what's new and any gap.
 func gopodFolderTakeIn(added, changed []string) {
-	for gopodReplyBusy() || gopodRunActive() || gopodScriptPlaying.Load() {
+	for gopodReplyBusy() || gopodRunActive() {
 		time.Sleep(2 * time.Second)
 	}
 	gopodChaptersReload()

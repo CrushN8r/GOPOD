@@ -86,7 +86,7 @@ const gopodTypedSystem = "system"
 // gopodSystemCommandMatch: a line the system runs, whoever it's typed to - system-..., stop run,
 // start <run>, stop session, replay <session>.
 func gopodSystemCommandMatch(text string) bool {
-	return gopodSystemSetMatch(text) || gopodScriptCommandMatch(text) || gopodStopRunMatch(text) ||
+	return gopodSystemSetMatch(text) || gopodStopRunMatch(text) ||
 		gopodStopSessionMatch(text) || gopodReplayMatch(text)
 }
 
@@ -236,7 +236,7 @@ func gopodTypedToKey(key, text, how string) error {
 	return gopodKeyLine(target, gopodCapsTypoFix(gopodSpellNames(text)), how)
 }
 
-// GopodVoiceCommandInput: a line a voice command's script hands over (start interview, stop run,
+// GopodVoiceCommandInput: a line a voice command's script hands over (stop run,
 // GOPOD Yourself) - the robot heard it, so the page already shows it as the operator's line and no
 // second one is added.
 func GopodVoiceCommandInput(esn, text string) error {
@@ -273,7 +273,7 @@ func gopodOperatorLineAs(esn, as, text, how string) error {
 		return nil
 	}
 	if gopodStopRunMatch(text) {
-		songRun := gopodRunActive() || gopodScriptPlaying.Load()
+		songRun := gopodRunActive()
 		if gopodStopRuns("stop run") {
 			defer gopodTurnOwn(0)()
 			gopodShowCommandLine(esn, text, how)
@@ -290,11 +290,6 @@ func gopodOperatorLineAs(esn, as, text, how string) error {
 		return nil
 	}
 	if GopodRecordSessionAnswer(text, how) {
-		return nil
-	}
-	if gopodScriptCommandMatch(text) {
-		gopodShowCommandLine(esn, text, how)
-		gopodScriptCommand(text)
 		return nil
 	}
 	if gopodStopSessionMatch(text) {
@@ -339,7 +334,6 @@ func gopodOperatorAsk(esn, as, text, how string) error {
 		return errors.New("not a Brobot: " + esn)
 	}
 	logger.Println("Bot " + esn + " " + how + ": " + text)
-	gopodShowChapter(gopodSpellNames(text))
 	as = gopodLineAddressee(esn, as, text)
 	gopodOperatorShowAs(gopodBrobotName(esn), as, text, how)
 	run := gopodRunAllowed(text)
@@ -381,7 +375,6 @@ func gopodAllPair(first string) (lead, brother string, alone bool) {
 
 func gopodTypedInputAll(text, how string) error {
 	logger.Println("Bot " + gopodBrobot1ESN + " " + how + " (all): " + text)
-	gopodShowChapter(gopodSpellNames(text))
 	to := gopodLineTo("Brobots")
 	gopodOperatorShow(to, text, how)
 	run := gopodRunAllowed(text)

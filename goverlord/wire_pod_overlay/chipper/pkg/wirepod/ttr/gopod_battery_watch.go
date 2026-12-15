@@ -208,7 +208,7 @@ func gopodBatterySay(name string, volts float64, onCharger bool) {
 // gopodBatterySafeSpot: live chat only, between replies - never while a reply, a run or a draft is
 // going.
 func gopodBatterySafeSpot() func() {
-	for gopodReplyBusy() || gopodRunActive() || gopodScriptPlaying.Load() {
+	for gopodReplyBusy() || gopodRunActive() {
 		time.Sleep(2 * time.Second)
 	}
 	return gopodTurnBeginOwn("battery", false)

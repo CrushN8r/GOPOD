@@ -6,7 +6,7 @@
 
 GOPOD's content and tools for the Brobots chat. Wire-Pod reads them from here.
 
-- `chapters/` — the interview's topics: one folder per chapter, one file per topic (its
+- `chapters/` — the game's topics: one folder per chapter, one file per topic (its
   trigger words, facts, pictures and value points). The format is at the top of
   `gopod_chapters_folder.go`. `chapters/_always/` holds topics outside the chapters: the
   surprise eggs, and a song's own value points (`05_nap.txt`, `06_bingo_test.txt`).

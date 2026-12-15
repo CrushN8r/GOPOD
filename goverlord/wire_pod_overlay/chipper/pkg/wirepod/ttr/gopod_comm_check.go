@@ -314,7 +314,7 @@ func gopodSystemCommCheck() string {
 	if len(cc.Rounds) == 0 {
 		return gopodSystemText("comm_check.system_comm_check_comm_check")
 	}
-	if gopodRunActive() || gopodScriptPlaying.Load() {
+	if gopodRunActive() {
 		return gopodSystemText("comm_check.system_comm_check_a_run")
 	}
 	if !gopodCommCheckRunning.CompareAndSwap(false, true) {
@@ -480,7 +480,7 @@ func gopodApplyCommCheckSong(s *gopodBrobotsSettingsFile) {
 	if err != nil {
 		return
 	}
-	texts, err := gopodInterviewStory(string(story))
+	texts, err := gopodSongStory(string(story))
 	var k struct {
 		Steps []struct {
 			StepID string   `json:"step_id"`

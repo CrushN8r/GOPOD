@@ -68,7 +68,7 @@ func gopodNoticePoint(topic string, content []byte, given string) string {
 	if strings.TrimSpace(words) == "" {
 		words = topic
 	}
-	label := strings.TrimSpace(gopodBrobotsSettings.InterviewChapters.TopicLabels[topic])
+	label := strings.TrimSpace(gopodBrobotsSettings.Chapters.TopicLabels[topic])
 	if label == "" {
 		label = topic
 	}
@@ -99,7 +99,7 @@ var gopodNoticeEggs = struct {
 // egg's own notice is used instead).
 func gopodNoticeEgg(brobot, title, summary string) bool {
 	vp := gopodBrobotsSettings.BubbleNotices.ValuePoints
-	if strings.TrimSpace(vp.Title) == "" || strings.TrimSpace(vp.Egg) == "" || gopodScriptPlaying.Load() || !gopodNoticePart("egg") {
+	if strings.TrimSpace(vp.Title) == "" || strings.TrimSpace(vp.Egg) == "" || !gopodNoticePart("egg") {
 		return false
 	}
 	line := gopodNoticeFill(vp.Egg, map[string]string{"title": title, "summary": summary})
@@ -127,7 +127,7 @@ var gopodChapterCleared = struct {
 func gopodNoticeGame(esn, question string, parts map[string][]string) {
 	vp := gopodBrobotsSettings.BubbleNotices.ValuePoints
 	labelOf := func(topic string) string {
-		if l := strings.TrimSpace(gopodBrobotsSettings.InterviewChapters.TopicLabels[topic]); l != "" {
+		if l := strings.TrimSpace(gopodBrobotsSettings.Chapters.TopicLabels[topic]); l != "" {
 			return l
 		}
 		return topic
@@ -169,7 +169,7 @@ func gopodNoticeGame(esn, question string, parts map[string][]string) {
 	covered := func(t string) bool { return counts[t] > 0 && gopodTopicDoneLocked(t, counts[t]) }
 	// 2.
 	var cleared []string
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		touched, all := false, len(c.Topics) > 0
 		for _, t := range c.Topics {
 			if seen[t] {
@@ -331,7 +331,7 @@ func gopodNoticeGuide(esn string) string {
 // gopodNoticeTitle: the value points notice's title, "" when off or not a Brobot's.
 func gopodNoticeTitle(esn string) string {
 	brobot := gopodBrobotName(esn)
-	if (brobot != "Brobot 1" && brobot != "Brobot 2") || gopodScriptPlaying.Load() {
+	if brobot != "Brobot 1" && brobot != "Brobot 2" {
 		return ""
 	}
 	return strings.TrimSpace(strings.ReplaceAll(gopodBrobotsSettings.BubbleNotices.ValuePoints.Title, "{name}", gopodPersonaShown(brobot)))
@@ -378,12 +378,12 @@ func gopodNoticeFlushed(esn string, lines []string, asked string, ok bool) {
 	}
 	gopodNoticePostLines(esn, lines)
 	if r, ok := gopodDuoRule(esn); ok && r.NoManager {
-		if intern := gopodWeatherInternFor(asked); intern != "" && !gopodScriptPlaying.Load() {
+		if intern := gopodWeatherInternFor(asked); intern != "" {
 			go gopodWeatherInternReady(intern, gopodBrobotName(esn))
 		}
 		return
 	}
-	if b := gopodBrobotName(esn); gopodBubbleStep("manager") && (b == "Brobot 1" || b == "Brobot 2") && !gopodScriptPlaying.Load() && strings.TrimSpace(asked) != "" {
+	if b := gopodBrobotName(esn); gopodBubbleStep("manager") && (b == "Brobot 1" || b == "Brobot 2") && strings.TrimSpace(asked) != "" {
 		go gopodManagerStepIn(b, asked)
 	}
 }

@@ -15,7 +15,7 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
-// The interview's topics live in a chapters folder:
+// The game's topics live in a chapters folder:
 // the game's chapters folder: GOPOD_CHAPTERS_DIR, else the folder whose head card says it holds the
 // game ("- **holds:** game") - wherever it sits.
 
@@ -404,7 +404,7 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 		return
 	}
 	if summary != "" {
-		s.InterviewChapters.Summary = summary
+		s.Chapters.Summary = summary
 	}
 	type chapterJSON struct {
 		Title   string   `json:"title"`
@@ -493,11 +493,11 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 		data, _ := json.Marshal(v)
 		json.Unmarshal(data, into)
 	}
-	s.InterviewChapters.Chapters = nil
-	fill(chapterList, &s.InterviewChapters.Chapters)
+	s.Chapters.Chapters = nil
+	fill(chapterList, &s.Chapters.Chapters)
 	s.ScriptedSnippets.Lines = nil
 	fill(lines, &s.ScriptedSnippets.Lines)
-	s.InterviewChapters.TopicLabels = labels
+	s.Chapters.TopicLabels = labels
 	s.TopicPictures.Pictures = pictures
 	s.ValuePoints.SayLines = sayLines
 	s.ValuePoints.Notes = notes
@@ -516,7 +516,7 @@ func gopodChaptersReload() {
 	}()
 	fresh := loadGOPODBrobotsSettings()
 	s := &gopodBrobotsSettings
-	s.InterviewChapters = fresh.InterviewChapters
+	s.Chapters = fresh.Chapters
 	s.GameQuestions = fresh.GameQuestions
 	s.ScriptedSnippets = fresh.ScriptedSnippets
 	s.TopicPictures = fresh.TopicPictures
@@ -524,7 +524,7 @@ func gopodChaptersReload() {
 	s.ValuePoints.Notes = fresh.ValuePoints.Notes
 	s.ValuePoints.Reminders = fresh.ValuePoints.Reminders
 	s.ReplyTighten.TopicSentences = fresh.ReplyTighten.TopicSentences
-	logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reloaded: %d chapters", len(s.InterviewChapters.Chapters)))
+	logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reloaded: %d chapters", len(s.Chapters.Chapters)))
 }
 
 // gopodDocNameWords: a root doc's game card is also found by its file name ("wired-pod.md") - the

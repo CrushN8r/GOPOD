@@ -75,7 +75,7 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 	if err != nil {
 		return res, err
 	}
-	if gopodRunActive() || gopodScriptPlaying.Load() {
+	if gopodRunActive() {
 		return res, fmt.Errorf("a run is going - try again after it")
 	}
 	gopodCoverage.Lock()
@@ -85,9 +85,9 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 	gopodChapterCleared.Lock()
 	keepCleared := gopodChapterCleared.said
 	gopodChapterCleared.Unlock()
-	gopodInterviewShown.Lock()
-	keepShown, keepShownOrder := gopodInterviewShown.pictures, gopodInterviewShown.revealed
-	gopodInterviewShown.Unlock()
+	gopodChaptersShown.Lock()
+	keepShown, keepShownOrder := gopodChaptersShown.pictures, gopodChaptersShown.revealed
+	gopodChaptersShown.Unlock()
 	gopodGiven.Lock()
 	keepGiven := gopodGiven.points
 	gopodGiven.points = map[string][]string{}
@@ -104,9 +104,9 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 		gopodChapterCleared.Lock()
 		gopodChapterCleared.said = keepCleared
 		gopodChapterCleared.Unlock()
-		gopodInterviewShown.Lock()
-		gopodInterviewShown.pictures, gopodInterviewShown.revealed = keepShown, keepShownOrder
-		gopodInterviewShown.Unlock()
+		gopodChaptersShown.Lock()
+		gopodChaptersShown.pictures, gopodChaptersShown.revealed = keepShown, keepShownOrder
+		gopodChaptersShown.Unlock()
 		gopodGiven.Lock()
 		gopodGiven.points = keepGiven
 		gopodGiven.Unlock()
@@ -115,7 +115,7 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 		gopodGame.Unlock()
 	}()
 
-	labels := gopodBrobotsSettings.InterviewChapters.TopicLabels
+	labels := gopodBrobotsSettings.Chapters.TopicLabels
 	starts := map[string]bool{}
 	for _, r := range gopodBrobotsSettings.Game.Runs {
 		starts[strings.ToLower(strings.TrimSpace(r.Start))] = true
@@ -176,9 +176,9 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 		}
 		for _, k := range gopodAdminRunEggs(text) {
 			if eggKeys[k] {
-				gopodInterviewShown.Lock()
-				gopodInterviewShown.pictures[k]++
-				gopodInterviewShown.Unlock()
+				gopodChaptersShown.Lock()
+				gopodChaptersShown.pictures[k]++
+				gopodChaptersShown.Unlock()
 			}
 		}
 		named := false
@@ -187,7 +187,7 @@ func gopodAdminRunPlay() (gopodAdminRunResult, error) {
 				named = true
 			}
 		}
-		for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+		for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 			if c.Title != "" && strings.Contains(rem, c.Title) {
 				named = true
 			}

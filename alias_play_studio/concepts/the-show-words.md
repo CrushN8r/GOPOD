@@ -8,7 +8,7 @@
 |---|---|
 | **Session** | `wpr 2` until the next `wpr 2`. Goverlord runs it. |
 | **Run** | One song, draft or phcal live, from its start to its check-out. One at a time. |
-| **`start <song>`** | Starts a run: `start bingo test`, `start baby brobots`, `start interview`, `start fart joke`. |
+| **`start <song>`** | Starts a run: `start bingo test`, `start baby brobots`, `start fart joke`. |
 | **`stop run`** | Stops the run at its next safe spot ("Run stopped."). |
 | **Thanks** | The thanks ending: closes the run out ("thanks brobots", "thanks guys"). |
 | **Sleep call / wake call** | Both Brobots put to sleep (`sleep_both`) / woken (`wake_both`, or the wake inside `brobots_ready_together`). |

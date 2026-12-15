@@ -55,7 +55,7 @@ After `---`: an opening line, then the value points, numbered `1.` `2.` `3.`, re
 time.
 
 A song's before and after is different: whether it has played - its `experiences` entry in the
-settings (Bingo, the nap, the fart joke, the interview).
+settings (Bingo, the nap, the fart joke).
 
 Optional lines: `- **sentences:**` (its own sentence budget), `- **start line:**` / `- **end line:**` (a scripted
 line at the start or end of the answer).

@@ -12,11 +12,10 @@
 | **System message** | A Goverlord line in a grey bubble, said in the system voice ("Brobots. Go to sleep now please.", "Run complete."). | note `system_line` |
 | **Goverlord's terminal bubble** | Under Goverlord: where system commands answer - Goverlord's header, text at 50% size (`system_set.role`, the role's name inside only). | system- commands |
 | **Brobot bubble** | A Brobot's line, in his eye colours, each piece lit as it's said. | note `say_turn`, a reply |
-| **Reporter bubble** | CHALK or PLAYHEAD's scripted voice (Reporter 1 / 2 in scripts), headed by the header template (`display_names`: CHALK / PLAYHEAD), white-eyed icons. | the interview, `ask` |
+| **Reporter bubble** | CHALK or PLAYHEAD's scripted voice (Reporter 1 / 2 in scripts), headed by the header template (`display_names`: CHALK / PLAYHEAD), white-eyed icons. | `ask` |
 | **Narrator bubble** | A timed song's captions, one bubble per section, each phrase lit as it's read. | `robots_speak: false` |
 | **Manager bubble** | CHALK's chalkboard or PLAYHEAD's tape-brown bubble, or their part inside a Brobot's bubble. | `managers` |
 | **Egg bubble** | A found easter egg, ringed by marquee bulbs. | [eggs](../06_CAST_AND_GAME.md#eggs) |
-| **Chapter** | Goverlord's title between parts of the interview. | the interview |
 | **Warm-up bubble** | "Goverlord: GOPOD Brain", the LEDs and hourglass, then the ready message. | `llm_warmup` |
 | **Countdown** | The ⏳ bubble with juggled balls, under a rattle. | note `rattle` |
 | **Big ball** | The Bingo ball bubble. | `show_ball` |

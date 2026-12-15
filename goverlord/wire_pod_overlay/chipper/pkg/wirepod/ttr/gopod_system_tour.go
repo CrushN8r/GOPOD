@@ -27,7 +27,7 @@ func gopodSystemTour() string {
 		gopodTourStop.Store(true)
 		return gopodSystemText("system_tour.system_tour_stopping_at_the")
 	}
-	if gopodRunActive() || gopodScriptPlaying.Load() {
+	if gopodRunActive() {
 		return gopodSystemText("system_tour.system_tour_a_run_is")
 	}
 	role := gopodBrobotsSettings.SignOff.SystemRole

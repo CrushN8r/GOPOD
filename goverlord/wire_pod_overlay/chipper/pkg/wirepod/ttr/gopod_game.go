@@ -63,7 +63,7 @@ func gopodGameWinText() string {
 // the Grand Prize for every value point and every game egg; the Master Grand Prize for those and
 // every hidden egg too.
 func gopodGameWinCheck() bool {
-	if gopodScriptPlaying.Load() || gopodRunActive() || !gopodGameAllRevealed() {
+	if gopodRunActive() || !gopodGameAllRevealed() {
 		return false
 	}
 	gameEggs, hiddenEggs := gopodGameEggsFound()
@@ -122,10 +122,10 @@ func gopodGameReset(why string) {
 	gopodChapterCleared.Lock()
 	gopodChapterCleared.said = map[string]bool{}
 	gopodChapterCleared.Unlock()
-	gopodInterviewShown.Lock()
-	gopodInterviewShown.pictures = map[string]int{}
-	gopodInterviewShown.revealed = nil
-	gopodInterviewShown.Unlock()
+	gopodChaptersShown.Lock()
+	gopodChaptersShown.pictures = map[string]int{}
+	gopodChaptersShown.revealed = nil
+	gopodChaptersShown.Unlock()
 	gopodGame.Lock()
 	gopodGame.won, gopodGame.masterWon = false, false
 	gopodGame.Unlock()

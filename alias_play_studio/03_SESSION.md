@@ -24,7 +24,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 The session. Reveal these, in order, in your own words:
 1. A session is one Wire-Pod start to the next; Goverlord runs it and keeps its one record.
-2. Runs - the interview, the songs - start from the chat, and "stop run" stops one at its next safe spot.
+2. Runs - the songs - start from the chat, and "stop run" stops one at its next safe spot.
 3. "Thanks guys" or "thanks brobots" ends the session at the next safe spot.
 
 </details>
@@ -70,7 +70,7 @@ meanwhile wait in a queue and play in order. A song opts out with `"llm_warmup":
 
 ## The page away
 The page is **here** once it can play (after `wpr 2` / F5, click Log); hidden, collapsed or silent
-for `session.page_present_seconds`, it's **away**. While away, the opener, songs, the interview and
+for `session.page_present_seconds`, it's **away**. While away, the opener, songs and
 replays wait before their next step ("Goverlord awaits your return..."); a timed song plays on.
 
 ## Stop, skip, replay

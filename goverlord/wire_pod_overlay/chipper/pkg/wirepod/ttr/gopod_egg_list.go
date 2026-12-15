@@ -9,7 +9,7 @@ type gopodListEgg struct {
 
 // gopodEggList: every egg, found or not.
 func gopodEggList() []gopodListEgg {
-	tp, ic := gopodBrobotsSettings.TopicPictures, gopodBrobotsSettings.InterviewChapters
+	tp, ic := gopodBrobotsSettings.TopicPictures, gopodBrobotsSettings.Chapters
 	var out []gopodListEgg
 	seen := map[string]bool{}
 	for _, c := range ic.Chapters {
@@ -71,9 +71,9 @@ func gopodNotEgg(key string) bool {
 
 // gopodEggFound: its pop-up has shown since this Wire-Pod start.
 func gopodEggFound(key string) bool {
-	gopodInterviewShown.Lock()
-	defer gopodInterviewShown.Unlock()
-	return gopodInterviewShown.pictures[key] > 0
+	gopodChaptersShown.Lock()
+	defer gopodChaptersShown.Unlock()
+	return gopodChaptersShown.pictures[key] > 0
 }
 
 // gopodEggsToMention: up to want eggs not found, not named yet this round (a new round once all of

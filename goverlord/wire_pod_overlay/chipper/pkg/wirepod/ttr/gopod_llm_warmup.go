@@ -188,7 +188,7 @@ func GopodSongWarmupReady(startedMS int64, readyText string) bool {
 	return heard
 }
 
-// The LLM warm-up pause: from a run's first warm-up message (Wire-Pod's start, the interview, a
+// The LLM warm-up pause: from a run's first warm-up message (Wire-Pod's start, a
 // replay, a song) until its LLM Ready has been said, a typed or numpad line - "stop run" too -
 // waits in a queue, then plays in the order it came.
 var gopodWarming = struct {

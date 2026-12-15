@@ -28,7 +28,7 @@ func TestSessionOneRunAtATime(t *testing.T) {
 	if GopodSessionPhase() != "run" || !gopodSongRunning() {
 		t.Fatal("a song run checked in is not seen")
 	}
-	if ok, busy := GopodRunStart("interview", "draft", 0); ok || busy != "baby brobots" {
+	if ok, busy := GopodRunStart("fart joke", "song", 0); ok || busy != "baby brobots" {
 		t.Fatalf("a second run started (ok=%v busy=%q)", ok, busy)
 	}
 	if !gopodRunGateDrop(gopodBrobot1ESN, "Typed text", "party") {

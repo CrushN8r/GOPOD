@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"io"
 	"log"
+	"os"
 	"regexp"
 	"strings"
 	"sync"
@@ -384,7 +384,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 		if err != nil {
 			return err.Error(), err
 		}
-		robot = GopodRobotsOffConn(robot)  // GOPOD: robots off (gopod_robots_off.go)
+		robot = GopodRobotsOffConn(robot) // GOPOD: robots off (gopod_robots_off.go)
 	}
 	var err error
 	if gopodNetworkUp(esn) { // not detected: his page voice answers (gopod_robots_off.go)
@@ -575,7 +575,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 	if gopodBrobotName(esn) != "Brobot" && !gopodIsFollowingUp(esn) {
 		gopodPictureDescribeOnAsk(transcribedText)
 	}
-	if note := gopodPictureNote(); note != "" && !gopodScriptPlaying.Load() && len(aireq.Messages) > 0 {
+	if note := gopodPictureNote(); note != "" && len(aireq.Messages) > 0 {
 		last := &aireq.Messages[len(aireq.Messages)-1]
 		last.Content = note + "\n" + last.Content
 	}
@@ -735,7 +735,6 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 					IntentPass(req, "intent_greeting_hello", transcribedText, map[string]string{}, false)
 				}
 				if gopodBrobotName(esn) != "Brobot" {
-					gopodShowChapter(transcribedText)
 					if req != nil {
 						gopodShowTopicPictures(esn, transcribedText)
 					}
@@ -1072,7 +1071,7 @@ func KGSim(esn string, textToSay string) error {
 		if err != nil {
 			return err
 		}
-		robot = GopodRobotsOffConn(robot)  // GOPOD: robots off (gopod_robots_off.go)
+		robot = GopodRobotsOffConn(robot) // GOPOD: robots off (gopod_robots_off.go)
 	}
 	controlRequest := &vectorpb.BehaviorControlRequest{
 		RequestType: &vectorpb.BehaviorControlRequest_ControlRequest{

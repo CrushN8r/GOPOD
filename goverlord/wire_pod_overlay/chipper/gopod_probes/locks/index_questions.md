@@ -53,7 +53,6 @@ Tell me about bingo reactor | goverlord/runtime/songs/01b_brobots_bingo_game/bin
 Tell me about cmd | goverlord/runtime/songs/01b_brobots_bingo_game/cmd/README.md
 Tell me about intents | goverlord/runtime/songs/01b_brobots_bingo_game/pkg/intents/README.md
 Tell me about 01b brobots bingo game | goverlord/runtime/songs/01b_brobots_bingo_game/story.md
-Tell me about brobots interview | goverlord/runtime/songs/02_brobots_interview/story.md
 Tell me about fart sfx | goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 Tell me about fart joke | goverlord/runtime/songs/03_fart_joke/story.md
 Tell me about rapid fire | goverlord/runtime/songs/04_rapid_fire/story.md
@@ -213,7 +212,6 @@ Tell me about library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_cl
 Tell me about pipta | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
 Tell me about dizzy brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
 Tell me about host pairs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
-Tell me about interview | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/interview.md
 Tell me about math | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 Tell me about native cube | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/native-cube.md
 Tell me about nicknames | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/nicknames.md

@@ -1,4 +1,4 @@
-// goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_interview_chapters.go
+// goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_show_chapters.go
 package wirepod_ttr
 
 import (
@@ -9,7 +9,7 @@ import (
 	"unicode"
 )
 
-var gopodInterviewShown = struct {
+var gopodChaptersShown = struct {
 	sync.Mutex
 	chapter  string
 	pictures map[string]int
@@ -18,7 +18,7 @@ var gopodInterviewShown = struct {
 
 // gopodChapterOf returns the title of the chapter a topic is in, or "".
 func gopodChapterOf(topic string) string {
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, t := range c.Topics {
 			if t == topic {
 				return c.Title
@@ -26,43 +26,6 @@ func gopodChapterOf(topic string) string {
 		}
 	}
 	return ""
-}
-
-// gopodShowChapter puts the chapter title of the question's first topic in the chat, when it's a
-// new chapter, while a draft plays.
-func gopodShowChapter(userMessage string) {
-	role := gopodBrobotsSettings.InterviewChapters.Role
-	if role == "" || !gopodScriptPlaying.Load() {
-		return
-	}
-	gopodScript.Lock()
-	own, ownTitle := gopodScript.own, gopodScript.chapter
-	gopodScript.Unlock()
-	packs := []loadedScenarioPacket{{}}
-	if !own {
-		packs = loadScenarioPacketsForMessage(userMessage)
-	}
-	for _, p := range packs {
-		title := gopodChapterOf(p.Name)
-		if own {
-			title = ownTitle
-		}
-		if title == "" {
-			continue
-		}
-		gopodInterviewShown.Lock()
-		changed := title != gopodInterviewShown.chapter
-		gopodInterviewShown.chapter = title
-		gopodInterviewShown.Unlock()
-		if changed {
-			if sr := gopodBrobotsSettings.SignOff.SystemRole; sr != "" {
-				gopodReporterSay(sr, gopodChapterSaid(title), true, false)
-			} else {
-				GopodChatFeedAdd(role, title)
-			}
-		}
-		return
-	}
 }
 
 // gopodShowTopicPictures puts the pictures of the question's topics in the chat, each topic's once
@@ -78,10 +41,9 @@ func gopodShowTopicPictures(esn, userMessage string) {
 		return
 	}
 	gopodScript.Lock()
-	own, ownPictures := gopodScript.own && gopodScriptPlaying.Load(), gopodScript.pictures
-	gopodScript.pictures = nil
+	own, ownPictures := false, []string(nil)
 	gopodScript.Unlock()
-	popup := !gopodScriptPlaying.Load() && !gopodRunActive()
+	popup := !gopodRunActive()
 	if own {
 		var paths []string
 		for _, f := range ownPictures {
@@ -202,14 +164,14 @@ func gopodBubbleNotice(brobot, title, line string) {
 }
 
 // gopodEggSummaryPost: the egg's summary to the Brobot answering - a chapter's summary
-// (interview_chapters), a card egg's card, else its topic's first say line.
+// (chapters), a card egg's card, else its topic's first say line.
 func gopodEggSummaryPost(who, key, title, card string) {
 	if who != "Brobot 1" && who != "Brobot 2" {
 		return
 	}
 	summary := ""
 	if strings.HasPrefix(key, "chapter:") {
-		for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+		for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 			if "chapter:"+c.Title == key {
 				summary = strings.TrimSpace(c.Summary)
 			}
@@ -290,24 +252,24 @@ func gopodEggRevealed(title string) {
 	if title == "" {
 		return
 	}
-	gopodInterviewShown.Lock()
-	defer gopodInterviewShown.Unlock()
-	for _, t := range gopodInterviewShown.revealed {
+	gopodChaptersShown.Lock()
+	defer gopodChaptersShown.Unlock()
+	for _, t := range gopodChaptersShown.revealed {
 		if t == title {
 			return
 		}
 	}
-	gopodInterviewShown.revealed = append(gopodInterviewShown.revealed, title)
+	gopodChaptersShown.revealed = append(gopodChaptersShown.revealed, title)
 }
 
 // gopodEggsRevealed: the eggs revealed this session, in the order found, joined by sep - each in
 // quotes when quoted (shown: 'Bingo and foodmath', 'Roast Battle'; said: Bingo and foodmath, Roast
 // Battle).
 func gopodEggsRevealed(sep string, quoted bool) string {
-	gopodInterviewShown.Lock()
-	defer gopodInterviewShown.Unlock()
-	out := make([]string, 0, len(gopodInterviewShown.revealed))
-	for _, t := range gopodInterviewShown.revealed {
+	gopodChaptersShown.Lock()
+	defer gopodChaptersShown.Unlock()
+	out := make([]string, 0, len(gopodChaptersShown.revealed))
+	for _, t := range gopodChaptersShown.revealed {
 		if quoted {
 			t = "'" + t + "'"
 		}
@@ -366,7 +328,7 @@ func gopodWordRune(s string, last bool) bool {
 // gopodTopicChapter: the egg key ("chapter:<title>") and title of the chapter a topic is in; ""
 // when it's in none.
 func gopodTopicChapter(topic string) (string, string) {
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, t := range c.Topics {
 			if t == topic && strings.TrimSpace(c.Title) != "" {
 				return "chapter:" + c.Title, c.Title
@@ -393,13 +355,13 @@ func gopodPopupAllowed(name string) bool {
 	if max <= 0 {
 		max = 1
 	}
-	gopodInterviewShown.Lock()
-	defer gopodInterviewShown.Unlock()
-	shown := gopodInterviewShown.pictures[name]
+	gopodChaptersShown.Lock()
+	defer gopodChaptersShown.Unlock()
+	shown := gopodChaptersShown.pictures[name]
 	if shown >= max {
 		return false
 	}
-	gopodInterviewShown.pictures[name] = shown + 1
+	gopodChaptersShown.pictures[name] = shown + 1
 	return true
 }
 
@@ -414,9 +376,9 @@ const gopodWeatherPopupMark = "weather:"
 
 // gopodChapterReset: a new draft run shows its first chapter's title again.
 func gopodChapterReset() {
-	gopodInterviewShown.Lock()
-	gopodInterviewShown.chapter = ""
-	gopodInterviewShown.Unlock()
+	gopodChaptersShown.Lock()
+	gopodChaptersShown.chapter = ""
+	gopodChaptersShown.Unlock()
 }
 
 // gopodPicturesShown: a topic's pictures, at most max of them picked at random, kept in their own

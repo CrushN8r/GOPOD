@@ -66,12 +66,12 @@ var gopodNativeTake sync.Map // Brobot name -> gopodNativeAsk
 type gopodNativeAsk struct{ kind, text string }
 
 func gopodNativeToManager(esn, intent, text string) bool {
-	if gopodGreetingSaid(text) != "" && !gopodScriptPlaying.Load() && !gopodRunActive() {
+	if gopodGreetingSaid(text) != "" && !gopodRunActive() {
 		logger.Println("GOPOD_NATIVE " + intent + " to the chat: a greeting, GOPOD's (" + text + ")")
 		return true
 	}
 	kind, ok := gopodBrobotsSettings.Native.ToManager[intent]
-	if !ok || kind == "" || gopodScriptPlaying.Load() || gopodRunActive() {
+	if !ok || kind == "" || gopodRunActive() {
 		return false
 	}
 	if !gopodLineIsKind(text, kind) {

@@ -246,7 +246,6 @@ Current reality: a portable AI session, production, and development platform. *(
 
 From the same crates, in the same deployment, GOPOD can:
 
-- run a live robot interview
 - develop and test new session cards
 - capture livestream footage
 - push code to GitHub
@@ -260,7 +259,6 @@ The dolly rolls. The entire operation moves with it.
 ## Current state
 
 Offline session stack: confirmed working on Jetson.  
-Two-robot interview: `start interview` typed in the Brobots chat, not a voice trigger.  
 Battery operation: Anker Solix C1000 in kit.  
 Mobile networking: modem + local Wi-Fi separation confirmed.  
 Field deployment: in active use. *(GOPOD layer — not built yet; the rig's portability is confirmed, real-venue/audience deployment is not.)*

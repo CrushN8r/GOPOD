@@ -253,10 +253,10 @@ func TestStretchedWordsAndBro(t *testing.T) {
 	}
 }
 
-// the interview's chapters, "reminds me" lines and topic pictures all point at real topic packs and
+// the game's chapters, "reminds me" lines and topic pictures all point at real topic packs and
 // files; chapter titles, pictures, reporter voice files and host lines stay out of the Brobots'
 // memory.
-func TestInterviewChaptersPicturesAndReporter(t *testing.T) {
+func TestChaptersPicturesAndReporter(t *testing.T) {
 	packs := map[string]bool{}
 	for _, p := range gopodTopicRegistry() {
 		if packs[p.Name] {
@@ -274,7 +274,7 @@ func TestInterviewChaptersPicturesAndReporter(t *testing.T) {
 		t.Fatal("no topics in the chapters folder")
 	}
 	inChapter := map[string]bool{}
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, topic := range c.Topics {
 			if !packs[topic] {
 				t.Errorf("chapter %q: no pack %q", c.Title, topic)
@@ -479,7 +479,7 @@ func TestValuePointCoverage(t *testing.T) {
 	if all != pack || !gopodTopicCovered("zz_test", 2) {
 		t.Errorf("covered: %q", all)
 	}
-	ic := gopodBrobotsSettings.InterviewChapters
+	ic := gopodBrobotsSettings.Chapters
 	got := gopodReminderLine("Brobot 1, who are you?")
 	_ = ic
 	if !strings.HasPrefix(got, "Hey, that reminds me") || strings.Count(got, ",")+strings.Count(got, " and ") < 2 {
@@ -503,7 +503,7 @@ func TestValuePointCoverage(t *testing.T) {
 	}
 }
 
-// the 420 topic is out of the interview, and the trimmed cut's words are said his way.
+// the 420 topic is out of the chapters, and the trimmed cut's words are said his way.
 func TestNo420TopicAndTrimmedCutWords(t *testing.T) {
 	for _, p := range loadScenarioPacketsForMessage("Brobot 1, what's 420 all about in Windsor?") {
 		if p.Name == "cannabis_420" {
@@ -535,7 +535,7 @@ func TestWhatElseCanWeTalkAbout(t *testing.T) {
 	}
 	_, counts := gopodPackPointCounts()
 	gopodCoverage.Lock()
-	for _, topic := range gopodBrobotsSettings.InterviewChapters.Chapters[0].Topics {
+	for _, topic := range gopodBrobotsSettings.Chapters.Chapters[0].Topics {
 		gopodCoverage.revealed[topic] = counts[topic]
 	}
 	gopodCoverage.Unlock()
@@ -692,38 +692,6 @@ func TestTightenReply(t *testing.T) {
 	}
 	if got := gopodDropScriptedLines("Yo. " + line); got != "Yo." {
 		t.Errorf("say line kept in memory: %q", got)
-	}
-}
-
-// a draft performance plays back word for word - each Brobot gets the draft's answer to the draft's
-// question, once; any other question is the LLM's.
-func TestDraftReplayAnswers(t *testing.T) {
-	draft := gopodDraft{Run: "test", Questions: []gopodDraftQuestion{
-		{N: 1, To: "Brobot 1", Ask: "Brobot 1, what's the rig?", Answers: []gopodDraftAnswer{{Brobot: "Brobot 1", Cue: "thinking", Say: "Two crates on one dolly."}}},
-		{N: 2, To: "Brobots", Ask: "Thanks Brobots!", Answers: []gopodDraftAnswer{{Brobot: "Brobot 1", Say: "Later."}, {Brobot: "Brobot 2", Cue: "happy", Say: "Bye!"}}},
-	}}
-	path := filepath.Join(t.TempDir(), "draft_performance.json")
-	data, _ := json.Marshal(draft)
-	os.WriteFile(path, data, 0o644)
-	t.Setenv("GOPOD_DRAFT", path)
-	got, loaded, err := gopodLoadDraft()
-	if err != nil || got != path || len(loaded.Questions) != 2 {
-		t.Fatalf("load: %v %s", err, got)
-	}
-	gopodScript.Lock()
-	gopodScript.pending[gopodBrobot1ESN], gopodScript.ask[gopodBrobot1ESN] = draft.Questions[0].Answers[0], draft.Questions[0].Ask
-	gopodScript.Unlock()
-	if _, ok := gopodScriptAnswer(gopodBrobot1ESN, "tell me a joke"); ok {
-		t.Error("another question got the draft's answer")
-	}
-	if a, ok := gopodScriptAnswer(gopodBrobot1ESN, "Brobot 1, what's the rig?"); !ok || a != "thinking"+gopodAnimationMarker+" Two crates on one dolly." {
-		t.Errorf("answer: %q %v", a, ok)
-	}
-	if _, ok := gopodScriptAnswer(gopodBrobot1ESN, "Brobot 1, what's the rig?"); ok {
-		t.Error("the draft's answer was given twice")
-	}
-	if gopodScriptCommand("Stop draft") || gopodScriptCommand("what's the draft beer?") || gopodScriptCommand("start the interview soon") {
-		t.Error("play/stop words")
 	}
 }
 
@@ -1004,9 +972,9 @@ func TestPopupsOnlyLive(t *testing.T) {
 		return n
 	}
 	reset := func() {
-		gopodInterviewShown.Lock()
-		gopodInterviewShown.pictures = map[string]int{}
-		gopodInterviewShown.Unlock()
+		gopodChaptersShown.Lock()
+		gopodChaptersShown.pictures = map[string]int{}
+		gopodChaptersShown.Unlock()
 		popups()
 	}
 	reset()
@@ -1258,37 +1226,6 @@ func TestDuoRunBugsStayOut(t *testing.T) {
 	}
 }
 
-// the interview song built from the game reveals every value point exactly once, chapter by core
-// topic, and plays (its story and knobs read back as the same draft).
-func TestInterviewFromGame(t *testing.T) {
-	d, err := gopodInterviewDraftFromGame([]gopodDraftLine{{Who: "Brobot 2", Text: "Press my backpack."}})
-	if err != nil {
-		t.Fatal(err)
-	}
-	seen := map[string]int{}
-	for _, q := range d.Questions {
-		if q.Ask == "" || q.Chapter == "" || len(q.Answers) != 1 || strings.TrimSpace(q.Answers[0].Say) == "" {
-			t.Errorf("question %d incomplete: %+v", q.N, q)
-		}
-		for _, p := range q.Answers[0].Points {
-			seen[p]++
-		}
-	}
-	for id, n := range seen {
-		if n != 1 {
-			t.Errorf("%s revealed %d times", id, n)
-		}
-	}
-	story, knobs, err := gopodInterviewSongFiles(d)
-	if err != nil {
-		t.Fatal(err)
-	}
-	texts, err := gopodInterviewStory(story)
-	if err != nil || len(texts) == 0 || len(knobs) == 0 {
-		t.Fatalf("story didn't read back: %v", err)
-	}
-}
-
 // every voiced line goes through the one template - gopodReporterSay(..., show true, ...): its
 // bubble, Generating and the hourglass, then its words lit.
 func TestEveryVoicedLineUsesTheTemplate(t *testing.T) {
@@ -1297,11 +1234,11 @@ func TestEveryVoicedLineUsesTheTemplate(t *testing.T) {
 		t.Skip("GOPOD_OVERLAY_CHIPPER not set")
 	}
 	allowed := map[string]int{
-		"gopod_chat_feed.go":          1, // a song's system_say_role line: its warm-up bubble shows it
-		"gopod_interview_chapters.go": 1, // an egg: its pop-up bubble waits as one line (lineWaits)
-		"gopod_llm_warmup.go":         3, // the LLM warm-up bubble's own lines (llm_warmup)
-		"gopod_opener_song.go":        3, // the opener's warm-up bubble lines (golden opener)
-		"gopod_reporter_voices.go":    4, // the template itself, and the Operator's own line (generating:op)
+		"gopod_chat_feed.go":       1, // a song's system_say_role line: its warm-up bubble shows it
+		"gopod_show_chapters.go":   1, // an egg: its pop-up bubble waits as one line (lineWaits)
+		"gopod_llm_warmup.go":      3, // the LLM warm-up bubble's own lines (llm_warmup)
+		"gopod_opener_song.go":     3, // the opener's warm-up bubble lines (golden opener)
+		"gopod_reporter_voices.go": 4, // the template itself, and the Operator's own line (generating:op)
 	}
 	re := regexp.MustCompile(`gopodSystemSay\(|gopodSystemSayNoSting\(|gopodReporterSay\([^()]*,[^()]*,\s*false\s*,`)
 	files, _ := filepath.Glob(filepath.Join(root, "pkg/wirepod/ttr/*.go"))
@@ -1339,16 +1276,15 @@ func TestWordsLiveInTheSettings(t *testing.T) {
 	for name, v := range map[string]string{
 		"chain_prompts.weather_take": s.ChainPrompts["weather_take"], "chain_prompts.weather_take_next": s.ChainPrompts["weather_take_next"],
 		"chain_prompts.weather_now": s.ChainPrompts["weather_now"], "chain_prompts.weather_brother": s.ChainPrompts["weather_brother"],
-		"interview_build.default_ask": s.InterviewBuild.DefaultAsk,
-		"host_persona_frames.name":    f.Name, "host_persona_frames.steps": f.Steps, "host_persona_frames.signature": f.Signature, "host_persona_frames.dial": f.Dial,
+		"host_persona_frames.name": f.Name, "host_persona_frames.steps": f.Steps, "host_persona_frames.signature": f.Signature, "host_persona_frames.dial": f.Dial,
 		"session_memory.empty_text": sm.EmptyText,
 	} {
 		if strings.TrimSpace(v) == "" {
 			t.Errorf("%s is empty", name)
 		}
 	}
-	if len(s.InterviewBuild.Reporters) == 0 || len(s.BrotherRepeat.PlainWords) == 0 {
-		t.Error("interview_build.reporters or brother_repeat.plain_words is empty")
+	if len(s.BrotherRepeat.PlainWords) == 0 {
+		t.Error("brother_repeat.plain_words is empty")
 	}
 	gone := []string{"First one short line about this weather", "As a GOPOD host ", " way through an answer: ", "When it fits, ", " stereo dial: ",
 		"* User asked ", "Prior matched scenario: ", "a short GOPOD point", "Tell us about ", `"Reporter 1", "Reporter 2"`, "gonna wanna"}
@@ -1380,10 +1316,10 @@ func TestWordsLiveInTheSettings(t *testing.T) {
 	}
 }
 
-// TestInterviewEndAndPauseHold: a later bubble never holds an earlier voice; the voice-only line
+// TestEndAndPauseHold: a later bubble never holds an earlier voice; the voice-only line
 // (the Operator's, a warm-up line) gets the voice template too ("forwait:"/"forlit:"); a page
 // hidden shorter than session.pause_after_ms pauses nothing.
-func TestInterviewEndAndPauseHold(t *testing.T) {
+func TestEndAndPauseHold(t *testing.T) {
 	root := os.Getenv("GOPOD_OVERLAY_CHIPPER")
 	if root == "" {
 		t.Skip("GOPOD_OVERLAY_CHIPPER not set")
@@ -2128,7 +2064,7 @@ func TestOperatorLineTemplate(t *testing.T) {
 	gopodChatFeed.Lock()
 	before := len(gopodChatFeed.events)
 	gopodChatFeed.Unlock()
-	gopodOperatorShow("Brobot 1", "start interview", gopodVoiceCommandHow)
+	gopodOperatorShow("Brobot 1", "start bingo test", gopodVoiceCommandHow)
 	gopodOperatorShow("Brobot 1", "hello", "Typed text")
 	gopodChatFeed.Lock()
 	added := len(gopodChatFeed.events) - before
@@ -2317,18 +2253,18 @@ func TestTwoGrandPrizes(t *testing.T) {
 	gopodCoverage.Lock()
 	saved, savedRem := gopodCoverage.revealed, gopodCoverage.reminded
 	gopodCoverage.Unlock()
-	gopodInterviewShown.Lock()
-	savedShown := gopodInterviewShown.pictures
-	gopodInterviewShown.Unlock()
+	gopodChaptersShown.Lock()
+	savedShown := gopodChaptersShown.pictures
+	gopodChaptersShown.Unlock()
 	savedRole := gopodBrobotsSettings.SignOff.SystemRole
 	gopodBrobotsSettings.SignOff.SystemRole = "" // nothing said aloud in a test
 	defer func() {
 		gopodCoverage.Lock()
 		gopodCoverage.revealed, gopodCoverage.reminded = saved, savedRem
 		gopodCoverage.Unlock()
-		gopodInterviewShown.Lock()
-		gopodInterviewShown.pictures = savedShown
-		gopodInterviewShown.Unlock()
+		gopodChaptersShown.Lock()
+		gopodChaptersShown.pictures = savedShown
+		gopodChaptersShown.Unlock()
 		gopodBrobotsSettings.SignOff.SystemRole = savedRole
 		gopodGameReset("test")
 	}()
@@ -2343,9 +2279,9 @@ func TestTwoGrandPrizes(t *testing.T) {
 		t.Fatalf("a prize with no eggs found")
 	}
 	found := func(k string) {
-		gopodInterviewShown.Lock()
-		gopodInterviewShown.pictures[k] = 1
-		gopodInterviewShown.Unlock()
+		gopodChaptersShown.Lock()
+		gopodChaptersShown.pictures[k] = 1
+		gopodChaptersShown.Unlock()
 	}
 	game := gopodEggList()
 	if len(game) != 4 {
@@ -2410,11 +2346,11 @@ func TestAllPickStandsAndLeadsMath(t *testing.T) {
 
 // TestEggVoiceInPieces: the pieces, and two voices joined with their word times moved along.
 func TestEggsRevealedThusFar(t *testing.T) {
-	gopodInterviewShown.Lock()
-	saved := gopodInterviewShown.revealed
-	gopodInterviewShown.revealed = nil
-	gopodInterviewShown.Unlock()
-	defer func() { gopodInterviewShown.Lock(); gopodInterviewShown.revealed = saved; gopodInterviewShown.Unlock() }()
+	gopodChaptersShown.Lock()
+	saved := gopodChaptersShown.revealed
+	gopodChaptersShown.revealed = nil
+	gopodChaptersShown.Unlock()
+	defer func() { gopodChaptersShown.Lock(); gopodChaptersShown.revealed = saved; gopodChaptersShown.Unlock() }()
 	gopodEggRevealed("Bingo and foodmath")
 	gopodEggRevealed("Roast Battle")
 	gopodEggRevealed("Bingo and foodmath")

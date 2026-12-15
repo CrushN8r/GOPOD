@@ -345,8 +345,6 @@ How GOPOD is played: the Alias Play Studio.
   [GOPOD_SYSTEM_SCROLLS.md](GOPOD_SYSTEM_SCROLLS.md).
 - **Change the words.** A song is a folder under `goverlord/runtime/songs/`: `story.md` for the
   lines, `knobs.json` for who says what, the cues and the moves. Copy `_new_song/` to start one.
-- **Script a run.** The LLM writes an interview, you keep the best takes, and it plays the same
-  way every time - ready to record. WIRED-POD.md, ["Your own scripted run"](WIRED-POD.md#part-2-the-chat-page).
 - **The cockpit.** `pha0b` (pick a song, play a range of it, live or dry) and `phcal` (tune one
   arm, nod, cube light or animation and save it). Set-up: WIRED-POD.md,
   [Part 1](WIRED-POD.md#part-1-the-alias-play-studio).

@@ -13,9 +13,6 @@
 2. comm_check.system_comm_check_already_running: system-comm-check: already running
 3. comm_check.system_comm_check_comm_check: system-comm-check: comm_check.rounds is empty
 
-## Interview from game (system_text)
-1. interview_from_game.interview_rebuilt_from_the_game: Interview rebuilt from the game: {questions} questions, one per value point, in {core_topics} chapters (system-undo puts the old one back).
-
 ## Robot call (system_text)
 1. robot_call.didn_t_wake_no_behavior: didn't wake (no behavior control in 8 s - asleep on the charger, or off?)
 2. robot_call.not_connected_to_wire_pod: not connected to Wire-Pod
@@ -85,7 +82,7 @@ topics: {names}
 ## System play (system_text)
 1. system_play.apply_phcal_tweaks_before_a: Apply phcal tweaks before a live system-play: {value} - system-tweaks on|off
 2. system_play.calibrating_its_values_tmp_gopod: Calibrating: {args} ({value}). Its values: /tmp/gopod_system_play.log
-3. system_play.isn_t_a_golden_engine: {dir} isn't a golden-engine song - start interview plays the interview.
+3. system_play.isn_t_a_golden_engine: {dir} isn't a golden-engine song.
 4. system_play.reporter_gap_for_system_play: Reporter gap for system-play: {now} - system-gap <seconds> | off | default
 5. system_play.system_calibrate_arm_nod_rattle: system-calibrate <arm|nod|rattle|danger|cube> <1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N] [dry]
 6. system_play.system_calibrate_words_numbers_and: system-calibrate: "{w}"? - words, numbers and --options only.

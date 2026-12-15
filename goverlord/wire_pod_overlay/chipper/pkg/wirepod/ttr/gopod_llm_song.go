@@ -33,7 +33,7 @@ func gopodLLMSongLines(songDir string) ([]gopodHostLine, bool) {
 	}
 	texts := map[string]string{}
 	if story, err := os.ReadFile(filepath.Join(dir, "story.md")); err == nil {
-		texts, _ = gopodInterviewStory(string(story))
+		texts, _ = gopodSongStory(string(story))
 	}
 	var out []gopodHostLine
 	for _, s := range k.Steps {

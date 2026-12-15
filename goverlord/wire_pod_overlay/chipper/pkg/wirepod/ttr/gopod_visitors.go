@@ -333,7 +333,7 @@ func gopodVisitorUniqueName(name, self string) string {
 
 // gopodVisitorCommand: a line that would run the show - never a visitor's.
 func gopodVisitorCommand(text string) bool {
-	return gopodSystemSetMatch(text) || gopodScriptCommandMatch(text) || gopodStopRunMatch(text) ||
+	return gopodSystemSetMatch(text) || gopodStopRunMatch(text) ||
 		gopodStopSessionMatch(text) || gopodReplayMatch(text) || gopodIsThanks(text) || gopodTypedCommandMatch(text)
 }
 

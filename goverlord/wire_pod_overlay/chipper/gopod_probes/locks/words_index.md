@@ -152,9 +152,6 @@
 ## goverlord/runtime/songs/01b_brobots_bingo_game/story.md
 - words: 01b brobots bingo game, chocolate bingo all ages, two bingo songs compared, golden rule confirmed live, making the ball call editable, it runs, knobs json zknobs json, notation
 
-## goverlord/runtime/songs/02_brobots_interview/story.md
-- words: brobots interview, section the contest 1, step q01 01 reporter 1, step q01 02 brobot 2, section the contest 2, step q02 01 reporter 2, step q02 02 brobot 1, section what gopod is, step q03 01 reporter 1, step q03 02 brobot 2, section our local brain, step q04 01 reporter 2, step q04 02 brobot 1, section the rig, step q05 01 reporter 1, step q05 02 brobot 2, section the websites, step q06 01 reporter 2, step q06 02 brobot 1, section niche pillars, step q07 01 reporter 1, step q07 02 brobot 1, section how we teach, step q08 01 reporter 2, step q08 02 brobot 2, section bingo nights, step q09 01 reporter 1, step q09 02 brobot 1, step q10 01 reporter 2, step q10 02 brobot 1, step q11 01 reporter 1, step q11 02 brobot 2, step q12 01 reporter 2, step q12 02 brobot 1, section clubs and comedy rooms, step q13 01 reporter 1, step q13 02 brobot 2
-
 ## goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 - words: fart sfx, fart sounds
 
@@ -249,7 +246,7 @@
 - words: system menu, restart and check, restart and check tour, restart and check commandments, play, play tour, play commandments, edit words and settings, edit words and settings tour, edit words and settings commandments, find, find tour, find commandments, apply, apply tour, apply commandments, switches, switches tour, switches commandments, brobots, brobots tour, brobots commandments, tune moves, tune moves tour, tune moves commandments, test one thing, test one thing tour, test one thing commandments, wrap up, wrap up commandments
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
-- words: system texts, gopod system texts, system reload, interview from game, robot call, system edit, system extras, system locate, system more, system play, system robots, system search, system set, system tests, system tour, system voices, system window more, thinking line, lingo improver, scrolls, value points golden, voice profiles, typed system, system check, system status, voices report, probers make, robots off, run check, system alias
+- words: system texts, gopod system texts, system reload, robot call, system edit, system extras, system locate, system more, system play, system robots, system search, system set, system tests, system tour, system voices, system window more, thinking line, lingo improver, scrolls, value points golden, voice profiles, typed system, system check, system status, voices report, probers make, robots off, run check, system alias
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 - words: company
@@ -396,7 +393,7 @@
 - words: due credit, granny, gangster granny, gangsta, grandma, who helped, sparkly bling cap, driving her around
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/03_gopod_yourself.md
-- words: gopod yourself, to gopod yourself, interview over, what have we learned, what have we learnt, what did we learn, sum it up, recap
+- words: gopod yourself, to gopod yourself, what have we learned, what have we learnt, what did we learn, sum it up, recap
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/chapter.md
 - words: legacy and wrap up
@@ -549,7 +546,7 @@
 - words: easter eggs, gopod easter eggs, eggs, egg names, eggs found by their phrase, photo egg
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-runs.md
-- words: game runs, game s runs, run 1 interview, run 1 interview experience, run 1 interview experience closing, run 2 bingo test, lines 1, lines 2, lines 3, lines 4, run 2 bingo test experience, run 3 baby brobots, run 3 baby brobots experience, run 4 fart joke, run 4 fart joke experience, run 5 rapid fire, run 5 rapid fire experience, run 6 brobots ready, run 6 brobots ready experience
+- words: game runs, game s runs, run 1 bingo test, lines 1, lines 2, lines 3, lines 4, run 1 bingo test experience, run 2 baby brobots, run 2 baby brobots experience, run 3 fart joke, run 3 fart joke experience, run 4 rapid fire, run 4 rapid fire experience, run 5 brobots ready, run 5 brobots ready experience, experience moves in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md
 - words: game words, game s words, game, value points, value points score bar, topic asks
@@ -631,9 +628,6 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 - words: host pairs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/interview.md
-- words: interview, interview script, interview starts now, interview build, experience moves in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 - words: math, explain the math, math lines

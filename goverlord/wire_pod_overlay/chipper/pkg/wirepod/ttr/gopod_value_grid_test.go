@@ -70,7 +70,7 @@ func TestValueGridReal(t *testing.T) {
 			t.Errorf("real grid: %s", line)
 		}
 	}
-	labels := gopodBrobotsSettings.InterviewChapters.TopicLabels
+	labels := gopodBrobotsSettings.Chapters.TopicLabels
 	seat := func(topic string) bool { return labels[topic] != "" && topic != "doc_and_pip" }
 	got := gopodValueGridBounce("Doc explains too hard, Pip understands too late - the audience laughs, then learns", seat)
 	if got == "" {

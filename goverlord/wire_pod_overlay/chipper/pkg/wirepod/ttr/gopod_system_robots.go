@@ -64,7 +64,7 @@ func gopodSystemRobot(text string) string {
 	who, rest := gopodRobotWho(f[1:])
 	what := strings.ToLower(rest[0])
 	arg := strings.TrimSpace(strings.Join(rest[1:], " "))
-	if gopodScriptPlaying.Load() || gopodRunActive() {
+	if gopodRunActive() {
 		if what != "stats" && what != "camera" && what != "anims" && what != "beats" {
 			return gopodBrobotsSettings.Session.BusyText
 		}
@@ -474,7 +474,7 @@ func gopodSystemAnim(text string) string {
 	if strings.EqualFold(rest, "list") {
 		return gopodSystemText("system_robots.animation_tokens", "value", strings.Join(verifiedTokenNames(loadedAnimationVocab), ", "))
 	}
-	if gopodScriptPlaying.Load() || gopodRunActive() {
+	if gopodRunActive() {
 		return gopodBrobotsSettings.Session.BusyText
 	}
 	who := []string{gopodBrobot1ESN}

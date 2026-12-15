@@ -48,14 +48,9 @@ whole way, in order.
 - **Animation, then voice, the native way.** The model picks its own animation cue; Wire-Pod
   plays it, then the voice comes in.
 - **Said right.** A pronunciation list fixes names before they're spoken (GOPOD is "Gowp-awd").
-- **Named runs.** Type `start interview` for the scripted interview, `start bingo test` for
+- **Named runs.** Type `start bingo test` for
   the Bingo test song, `start baby brobots` for the nap's lyric video, and `stop run` to stop
   any of them at its next safe spot.
-- **Generate, then script.** A dry run asks every interview question through the real chat
-  path with no robots. The best takes become a song folder set up like the Bingo test
-  (`goverlord/runtime/songs/02_brobots_interview/`: `story.md` for the words, `knobs.json` for
-  who says each line, cues and moves) that you edit and replay. Every run is the same, ready to
-  record.
 - **Page voices.** Two Kokoro reporters read the questions and host the show. A third voice,
   Goverlord, says the system lines (LLM Ready, chapters, "You're welcome."). Your numpad lines
   play your own mic recording; typed lines are read in Cameo's voice (KP9) until you give the
@@ -160,10 +155,9 @@ GOPOD_OVERLAY_CHIPPER=<overlay>/chipper go test -tags nolibopusfile -overlay=<ov
 
 | Say | Does |
 |---|---|
-| "start interview" | Plays the scripted interview, the same as typing it. Nothing happens before LLM Ready. |
 | "start bingo test" | Runs the Bingo test song live. |
 | "start baby brobots" | Runs the nap's lyric video: its soundtrack and captions in the chat while the Brobots sleep, then "Brobots Ready!". |
-| "stop run" | Stops the running interview or song at its next safe spot. |
+| "stop run" | Stops the running song at its next safe spot. |
 | "GOPOD Yourself" | The wake phrase. Brobot 1 answers with the newsletter, Brobot 2 with crushn8r.ca. |
 | "remember my face" | The robot scans and saves your face (Wire-Pod's own "my name is CrushN8r"). Voice only. |
 
@@ -224,10 +218,6 @@ Everything in [What's new for Wire-Pod owners](#1-whats-new-for-wire-pod-owners)
 - **Works when:** on Wire-Pod's web page, click **Log**. The Brobots chat opens, the reporters
   play the opening, LLM Ready shows, and a typed "who are you?" to Brobot 1 comes back as a
   bubble that lights as he speaks.
-- **Your own scripted run:** `harvest_dry_run.sh` asks every question with no robots and
-  writes a draft. Turn it into a song folder (the `TestWriteInterviewSong` test, with
-  `GOPOD_WRITE_INTERVIEW_SONG=<folder>`), point `interview_script.song_dir` at it, edit its
-  `story.md`, then type `start interview` in the chat.
 
 ### Part 3: the offline LLM
 
@@ -352,7 +342,7 @@ stops Wire-Pod from starting. Stop it first.
 ## 7. Where this stands
 
 **Live-tested:** the Brobots chat, shared memory, personas, the piece-by-piece highlight,
-the LLM warm-up, the scripted interview run, the Bingo test song, numpad push-to-talk with a
+the LLM warm-up, the Bingo test song, numpad push-to-talk with a
 spoken line, the numpad's voice personas, and Record Session's untick path.
 
 **Not yet, honestly:**

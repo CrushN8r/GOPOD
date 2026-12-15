@@ -74,7 +74,7 @@ func gopodParseDraftScript(text string) (gopodDraft, error) {
 func gopodDraftScriptText(d gopodDraft) string {
 	var b strings.Builder
 	b.WriteString("# Draft script: " + d.Run + "\n\n")
-	b.WriteString("> Edit the words after any colon. Type \"" + gopodBrobotsSettings.InterviewScript.PlayWords + "\" in the Brobots chat to play it, \"stop run\" to stop it at a safe spot.\n")
+	b.WriteString("> Edit the words after any colon. ")
 	b.WriteString("> \"Brobot 1 (happy):\" picks his animation. \"moves: lift my arm = arm\" does a move (arm, nod, cube) at those words. {weather} is the live weather.\n")
 	b.WriteString("> Lines starting with \">\" are notes.\n")
 	for _, q := range d.Questions {

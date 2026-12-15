@@ -5,7 +5,7 @@
 # nothing spoken"; "a full account of all events of a session starting from
 # timer 0 until ended"): one whole session through Wire-Pod's own paths with
 # no robot and no sound (TestGopodSessionDryRun, gopod_session_dry_test.go) -
-# live questions with the real LLM, start interview, start bingo test, start
+# live questions with the real LLM, start bingo test, start
 # baby brobots, a live question after, and the thanks ending.
 #
 # Output (private, outside the repo):

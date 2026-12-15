@@ -54,7 +54,6 @@ system commands (typed on this keyboard):
   system-brobot <stats|volume|eyes|locale|units|location|timezone|say|wake|head|lift|wheels|camera> [1|2|both]   (system-robot works too)
   system-faces [list|rename|delete|add] [1|2]   the faces a Brobot knows
   system-value-points [lock|<topic>]   the golden value points: locked? changed? a topic's; lock on purpose
-  system-interview-rebuild            the interview song, rebuilt from the game's topics and value points
   system-anim <text> [1|2|both]     the animationWI tester: {{playAnimationWI||angry}} and words, through Wire-Pod's say route
   system-usb                        the USB devices plugged in (live in the menu)
   system-alias [<name> [args]]      the terminal's aliases from their cards; ✓ ones run here
@@ -137,7 +136,6 @@ One card per run (`game.runs`) - start it, stop it, its song.
 
 | Run | Start | Stop | Song |
 |---|---|---|---|
-| Interview | `start interview` | `stop interview` | 02_brobots_interview (the scripted draft) - pending, not on the menu yet |
 | Bingo Test | `start bingo test` | `stop bingo test` | 01a_brobots_bingo_test |
 | Baby Brobots | `start baby brobots` | `stop baby brobots` | 101_brobots_nap |
 | Fart Joke | `start fart joke` | `stop fart joke` | 03_fart_joke |

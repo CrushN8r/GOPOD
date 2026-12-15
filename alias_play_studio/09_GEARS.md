@@ -58,7 +58,7 @@ whether it's locked yet.
 |---|---|---|---|
 | **Check-in** | The run checks in with Goverlord and takes its turn at once; a second start gets `session.busy_text` | `GopodRunStart`, `/api-sdk/gopod_run` | Locked by `TestSessionOneRunAtATime` |
 | **Opener** | `session.started_text`, then the run's warm-up: the LLM warm-up bubble, the in-betweens, the ready line (with the song's `llm_ready_text`) | [every run's warm-up](03_SESSION.md#every-runs-warm-up), `gopodRunReadyLine` | GOLDEN, locked by `TestSongWarmupReadyAfterWarming`, `TestWarmupQueuesInput` |
-| **Run** | The song or script itself: its `story.md` steps in order | the song engine (`run_golden_song_001.py`), the interview runner | per song |
+| **Run** | The song or script itself: its `story.md` steps in order | the song engine (`run_golden_song_001.py`) | per song |
 | **Closer** | The song's own last lines, then `session.complete_text` for a run that played to its end, or `session.stopped_text` after a stop | `GopodRunEnd` | One template for every named run (`session.run_names`) |
 | **Check-out** | The run checks out; the chat hold, background loop and Native go back as they were | `GopodRunEnd` | Locked by `TestSessionClearsAGoneRun` |
 
@@ -71,7 +71,7 @@ run going is closed out first, then the session ends.
 |---|---|---|
 | Opener: warm-up | A cold model is waited out; a warm one skips the wait | the model's state (`gopod_llm_warmup.go`) |
 | Opener: warm-up | A song may opt out of it | `"llm_warmup": false` in its `knobs.json` |
-| Opener: in-betweens | The `_llm_song` run, else `warmup_lines`, the interview's `start_lines`; skippable | the song's own folder |
+| Opener: in-betweens | The `_llm_song` run, else `warmup_lines`; skippable | the song's own folder |
 | Opener: ready line | The song's own words | the song's `llm_ready_text` |
 | Run | Which song | the run name, `session.run_names` |
 

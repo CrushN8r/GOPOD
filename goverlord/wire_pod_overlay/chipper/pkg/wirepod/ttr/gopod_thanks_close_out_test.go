@@ -3,7 +3,6 @@ package wirepod_ttr
 
 import (
 	"testing"
-	"time"
 )
 
 // A thanks while a draft plays stops the draft first and takes the line; with nothing going it
@@ -28,23 +27,4 @@ func TestThanksClosesOutTheDraft(t *testing.T) {
 		gopodWarming.Unlock()
 		gopodWarmGateClosed.Store(false)
 	}()
-	gopodScriptPlaying.Store(true)
-	gopodScriptStop.Store(false)
-	if !gopodThanksCloseOut(gopodBrobot1ESN, "thanks Brobots", "Typed text") {
-		t.Fatal("a playing draft: the thanks closes it out first")
-	}
-	if !gopodScriptStop.Load() {
-		t.Error("the draft was not asked to stop")
-	}
-	if !gopodThanksCloseOut(gopodBrobot1ESN, "thanks Brobots", "Typed text") {
-		t.Error("a second thanks while closing out is taken too")
-	}
-	gopodScriptPlaying.Store(false) // the player ends
-	for i := 0; i < 20 && gopodClosingOut.Load(); i++ {
-		time.Sleep(100 * time.Millisecond)
-	}
-	if gopodClosingOut.Load() {
-		t.Error("the close-out never finished")
-	}
-	gopodScriptStop.Store(false)
 }

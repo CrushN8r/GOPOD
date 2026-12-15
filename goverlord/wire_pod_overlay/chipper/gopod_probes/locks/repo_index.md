@@ -460,48 +460,6 @@
 - knobs.json / zKnobs.json
 - notation/
 
-## goverlord/runtime/songs/02_brobots_interview/story.md
-- Brobots Interview
-- SECTION: The contest 1
-- STEP q01_01_reporter_1
-- STEP q01_02_brobot_2
-- SECTION: The contest 2
-- STEP q02_01_reporter_2
-- STEP q02_02_brobot_1
-- SECTION: What GOPOD is
-- STEP q03_01_reporter_1
-- STEP q03_02_brobot_2
-- SECTION: Our local brain
-- STEP q04_01_reporter_2
-- STEP q04_02_brobot_1
-- SECTION: The rig
-- STEP q05_01_reporter_1
-- STEP q05_02_brobot_2
-- SECTION: The websites
-- STEP q06_01_reporter_2
-- STEP q06_02_brobot_1
-- SECTION: Niche pillars
-- STEP q07_01_reporter_1
-- STEP q07_02_brobot_1
-- SECTION: How we teach
-- STEP q08_01_reporter_2
-- STEP q08_02_brobot_2
-- SECTION: Bingo nights
-- STEP q09_01_reporter_1
-- STEP q09_02_brobot_1
-- SECTION: A day of parties 1
-- STEP q10_01_reporter_2
-- STEP q10_02_brobot_1
-- SECTION: A day of parties 2
-- STEP q11_01_reporter_1
-- STEP q11_02_brobot_2
-- SECTION: A day of parties 3
-- STEP q12_01_reporter_2
-- STEP q12_02_brobot_1
-- SECTION: Clubs and comedy rooms
-- STEP q13_01_reporter_1
-- STEP q13_02_brobot_2
-
 ## goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 - Fart sounds
 
@@ -802,7 +760,6 @@
 - GOPOD system texts
 - System reload
 - Comm check
-- Interview from game
 - Robot call
 - System edit
 - System extras
@@ -1212,41 +1169,39 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-runs.md
 - The game's runs
-- Run 1: Interview
-- Run 1: Interview - experience
-- Run 1: Interview - experience - closing
-- Run 2: Bingo Test
+- Run 1: Bingo Test
 - lines 1
 - lines 2
 - lines 3
 - lines 4
-- Run 2: Bingo Test - experience
-- Run 2: Bingo Test - experience - pre_attitude
-- Run 2: Bingo Test - experience - post_attitude
-- Run 2: Bingo Test - experience - after another run
-- Run 2: Bingo Test - experience - closing
-- Run 2: Bingo Test - experience - takes
-- Run 3: Baby Brobots
+- Run 1: Bingo Test - experience
+- Run 1: Bingo Test - experience - pre_attitude
+- Run 1: Bingo Test - experience - post_attitude
+- Run 1: Bingo Test - experience - after another run
+- Run 1: Bingo Test - experience - closing
+- Run 1: Bingo Test - experience - takes
+- Run 2: Baby Brobots
 - lines 1
 - lines 2
-- Run 3: Baby Brobots - experience
-- Run 3: Baby Brobots - experience - takes
-- Run 4: Fart Joke
+- Run 2: Baby Brobots - experience
+- Run 2: Baby Brobots - experience - takes
+- Run 3: Fart Joke
 - lines 1
 - lines 2
-- Run 4: Fart Joke - experience
-- Run 4: Fart Joke - experience - pre_attitude
-- Run 4: Fart Joke - experience - after another run
-- Run 4: Fart Joke - experience - post_attitude
-- Run 4: Fart Joke - experience - closing
-- Run 4: Fart Joke - experience - closing_riff
-- Run 4: Fart Joke - experience - takes
-- Run 5: Rapid Fire
-- Run 5: Rapid Fire - experience
-- Run 5: Rapid Fire - experience - closing
-- Run 6: Brobots Ready
-- Run 6: Brobots Ready - experience
-- Run 6: Brobots Ready - experience - closing
+- Run 3: Fart Joke - experience
+- Run 3: Fart Joke - experience - pre_attitude
+- Run 3: Fart Joke - experience - after another run
+- Run 3: Fart Joke - experience - post_attitude
+- Run 3: Fart Joke - experience - closing
+- Run 3: Fart Joke - experience - closing_riff
+- Run 3: Fart Joke - experience - takes
+- Run 4: Rapid Fire
+- Run 4: Rapid Fire - experience
+- Run 4: Rapid Fire - experience - closing
+- Run 5: Brobots Ready
+- Run 5: Brobots Ready - experience
+- Run 5: Brobots Ready - experience - closing
+- experience_moves, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md
 - The game's words
@@ -1476,15 +1431,6 @@
 - CHALK & PLAYHEAD (host_pairs.CHALK & PLAYHEAD)
 - Git Repo & Cache PYC (host_pairs.Git Repo & Cache PYC)
 - Intel 404 PNFH & PNFT (host_pairs.Intel 404 PNFH & PNFT)
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/interview.md
-- The interview
-- Interview script
-- Alright. Backstage just gave us the nod— it's that
-- The whole thing's written. It's ready. It's happen
-- Interview... starts... now.
-- Interview build
-- experience_moves, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 - Explain the Math

@@ -125,27 +125,6 @@ func TestJoinedPiecesBreakAtSentenceEnds(t *testing.T) {
 	}
 }
 
-// the record-cut draft loads with reporter lines among question 7's answers (a reporter's label as
-// "brobot").
-func TestDraftLoadsWithReporterLines(t *testing.T) {
-	home, _ := os.UserHomeDir()
-	path := filepath.Join(home, "gopod_tts/sessions/harvest/2026-10-08/1300_record_cut_best_takes/draft_performance.json")
-	if _, err := os.Stat(path); err != nil {
-		t.Skip("no record-cut draft on this machine")
-	}
-	t.Setenv("GOPOD_DRAFT", path)
-	got, draft, err := gopodLoadDraft()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := os.Stat(filepath.Join(filepath.Dir(path), gopodDraftScriptName)); err == nil && filepath.Base(got) != gopodDraftScriptName {
-		t.Errorf("played %s, not the script beside it", got)
-	}
-	if len(draft.Questions) != 10 {
-		t.Errorf("%d questions, want 10", len(draft.Questions))
-	}
-}
-
 // A reply's "(Cue word: thinking)" note is dropped before the split.
 func TestCueWordNotesDropped(t *testing.T) {
 	got := gopodStripCueWordNotes("It's overcast. (Cue word: thinking) Like, who cares? (cue words: love)")

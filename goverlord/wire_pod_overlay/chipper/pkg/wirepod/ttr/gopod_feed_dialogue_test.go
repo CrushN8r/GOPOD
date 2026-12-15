@@ -86,18 +86,18 @@ func TestEggList(t *testing.T) {
 	if len(list) < 3 {
 		t.Fatalf("only %d eggs: %+v", len(list), list)
 	}
-	gopodInterviewShown.Lock()
-	saved := gopodInterviewShown.pictures
-	gopodInterviewShown.pictures = map[string]int{list[0].Key: 1}
-	gopodInterviewShown.Unlock()
+	gopodChaptersShown.Lock()
+	saved := gopodChaptersShown.pictures
+	gopodChaptersShown.pictures = map[string]int{list[0].Key: 1}
+	gopodChaptersShown.Unlock()
 	gopodCoverage.Lock()
 	savedR := gopodCoverage.reminded
 	gopodCoverage.reminded = map[string]bool{}
 	gopodCoverage.Unlock()
 	defer func() {
-		gopodInterviewShown.Lock()
-		gopodInterviewShown.pictures = saved
-		gopodInterviewShown.Unlock()
+		gopodChaptersShown.Lock()
+		gopodChaptersShown.pictures = saved
+		gopodChaptersShown.Unlock()
 		gopodCoverage.Lock()
 		gopodCoverage.reminded = savedR
 		gopodCoverage.Unlock()
@@ -187,7 +187,7 @@ func TestChapterEggs(t *testing.T) {
 	if !photo {
 		t.Error("the photo is an Easter egg (Get Photo)")
 	}
-	wantChapters := len(gopodBrobotsSettings.InterviewChapters.Chapters) - len(gopodBrobotsSettings.TopicPictures.NotEggs)
+	wantChapters := len(gopodBrobotsSettings.Chapters.Chapters) - len(gopodBrobotsSettings.TopicPictures.NotEggs)
 	if keep := gopodBrobotsSettings.TopicPictures.EggsKeep; len(keep) > 0 {
 		wantChapters = 0
 		for _, k := range keep {
@@ -197,7 +197,7 @@ func TestChapterEggs(t *testing.T) {
 		}
 	}
 	if chapters != wantChapters || roast {
-		t.Fatalf("chapters %d of %d, roast %v: %+v", chapters, len(gopodBrobotsSettings.InterviewChapters.Chapters), roast, list)
+		t.Fatalf("chapters %d of %d, roast %v: %+v", chapters, len(gopodBrobotsSettings.Chapters.Chapters), roast, list)
 	}
 	if key, title := gopodTopicChapter("birthday_and_merch"); key != "chapter:Booking" || title != "Booking" {
 		t.Errorf("birthday chapter: %q %q", key, title)

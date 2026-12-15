@@ -56,7 +56,7 @@ func TestGopodHarvestRun(t *testing.T) {
 		EndText   string                 `json:"end_text"`
 		Questions []gopodHarvestQuestion `json:"questions"`
 	}
-	is := gopodBrobotsSettings.InterviewScript
+	is := gopodBrobotsSettings.Harvest
 	qfile.Input, qfile.EndText = is.HarvestInput, is.HarvestEndText
 	for _, q := range gopodBrobotsSettings.GameQuestions {
 		qfile.Questions = append(qfile.Questions, gopodHarvestQuestion{Chapter: q.Chapter, Topic: q.Topic, To: q.To, Ask: q.Ask})
@@ -83,7 +83,7 @@ func TestGopodHarvestRun(t *testing.T) {
 		}
 		return host
 	}
-	draft := gopodDraft{About: gopodDraftAbout, Run: run, Model: model}
+	draft := gopodDraft{About: "Draft performance: one dry run's answers, in order.", Run: run, Model: model}
 	for _, l := range rv.Opening {
 		draft.Opening = append(draft.Opening, gopodDraftLine{Who: label(l.Host), Text: l.Text})
 	}
@@ -164,7 +164,6 @@ func TestGopodHarvestRun(t *testing.T) {
 				continue
 			}
 			if k == 0 {
-				gopodShowChapter(text)
 				dq.Before = feedNew()
 			}
 			dq.Answers = append(dq.Answers, gopodDraftAnswer{Brobot: b, Points: take.Points, Cue: take.Cue, Say: take.Say, Spoken: take.Spoken, LLMSeconds: take.LLMSeconds})
@@ -255,7 +254,7 @@ func TestHarvestQuestionsGetTheirOwnPoint(t *testing.T) {
 		}
 	}
 	var want []string
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, topic := range c.Topics {
 			for p := 1; p <= counts[topic]; p++ {
 				want = append(want, fmt.Sprintf("%s %d/%d", topic, p, counts[topic]))

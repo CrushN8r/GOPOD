@@ -48,7 +48,7 @@ var gopodSystemTests = []gopodSystemTest{
 		return line != "" && line != gopodBrobotsSettings.LiveWeather.OfflineText, line
 	}},
 	{"takes", "the managers take the right lines", func() (bool, string) {
-		if gopodScriptPlaying.Load() || gopodRunActive() {
+		if gopodRunActive() {
 			return false, "a run is playing - takes are live only, try again after it"
 		}
 		cases := map[string]string{"what's the weather": "weather", "where are we now": "time_place", "show me flare4.com": "url_qr", "tell me a joke": ""}

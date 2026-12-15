@@ -176,7 +176,7 @@ func gopodSystemCheckProblems() ([]string, int) {
 			problems = append(problems, "topic_pictures.egg_names: no topic "+name)
 		}
 	}
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, t := range c.Topics {
 			checked++
 			if !topics[t] {
@@ -203,7 +203,7 @@ func gopodSystemCheckProblems() ([]string, int) {
 			SongType  string `json:"song_type"`
 		}
 		json.Unmarshal(data, &warm)
-		if (warm.LLMWarmup == nil || *warm.LLMWarmup) && warm.SongType != "interview" && !strings.HasPrefix(song, "_") {
+		if (warm.LLMWarmup == nil || *warm.LLMWarmup) && !strings.HasPrefix(song, "_") {
 			checked++
 			if _, found := gopodLLMSongLines(dir); !found {
 				problems = append(problems, "song "+song+": no "+gopodLLMSongDir+" folder (its warm-up run; an empty one = no lines)")

@@ -61,7 +61,7 @@ func TestSystemSetStoryText(t *testing.T) {
 // system-set replaces all of it.
 func TestStoryMultiLine(t *testing.T) {
 	story := "## STEP a_0101\n\n> TEXT: Voice ready to play.\nLanguage Model Loading...\n\nNot words.\n\n## STEP b_0102\n\n> TEXT: One.\n"
-	texts, err := gopodInterviewStory(story)
+	texts, err := gopodSongStory(story)
 	if err != nil || texts["a_0101"] != "Voice ready to play.\nLanguage Model Loading..." || texts["b_0102"] != "One." {
 		t.Errorf("%v %q", err, texts)
 	}

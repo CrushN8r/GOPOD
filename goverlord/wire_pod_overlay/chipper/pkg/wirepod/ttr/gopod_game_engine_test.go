@@ -30,9 +30,6 @@ func TestGameRunsFillTheSettings(t *testing.T) {
 		if r.Experience != nil && !names[r.Name] {
 			t.Errorf("%s: its experience isn't in the list", r.Name)
 		}
-		if r.Draft && s.InterviewScript.PlayWords != r.Start {
-			t.Errorf("%s: play_words %q, want %q", r.Name, s.InterviewScript.PlayWords, r.Start)
-		}
 	}
 	if s.Bingo.Name != "bingo" || s.Bingo.RunName != "Bingo Test" || s.Bingo.NoRunNote == "" {
 		t.Errorf("bingo from its card: %q %q", s.Bingo.Name, s.Bingo.RunName)

@@ -1292,9 +1292,9 @@
             if (settings.bingo_ball && settings.bingo_ball.role) {
               ballRole = settings.bingo_ball.role;
             }
-            if (settings.interview_chapters && settings.interview_chapters.role) {
-              chapterRole = settings.interview_chapters.role;
-              chapterLabel = settings.interview_chapters.label || chapterLabel;
+            if (settings.chapters && settings.chapters.role) {
+              chapterRole = settings.chapters.role;
+              chapterLabel = settings.chapters.label || chapterLabel;
             }
             if (settings.value_points) { scoreRole = settings.value_points.score_role || ""; }
             if (settings.value_points && settings.value_points.score_bar && settings.value_points.score_bar.done) {

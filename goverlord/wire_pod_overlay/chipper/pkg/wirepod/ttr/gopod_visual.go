@@ -108,7 +108,7 @@ func gopodVisualTurn(dir string) gopodVisualResult {
 	file := filepath.Join(gopodVisualDir(), src.ID+".jpg")
 	var err error
 	switch {
-	case src.Robot != "" && (gopodScriptPlaying.Load() || gopodRunActive()):
+	case src.Robot != "" && (gopodRunActive()):
 		err = fmt.Errorf("a run is playing")
 	case src.Robot != "":
 		esn := gopodBrobotESN(src.Robot)

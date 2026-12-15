@@ -9,10 +9,10 @@ import (
 )
 
 // TestSessionReplayPlan: a session score becomes the replay's acts - reporters, questions with
-// their logged answers (cue kept), songs started again (their own lines skipped), the interview's
-// section from the score, and the thanks ending live.
+// their logged answers (cue kept), songs started again (their own lines skipped), and the thanks
+// ending live.
 func TestSessionReplayPlan(t *testing.T) {
-	live, iv := gopodSessionLiveSection, strings.ToUpper(gopodRunText("{run}", "interview"))
+	live := gopodSessionLiveSection
 	st := func(note, who, to, section, text, say string) gopodSessionStep {
 		return gopodSessionStep{Note: note, Speaker: who, To: to, Section: section, Say: say, text: text}
 	}
@@ -23,14 +23,6 @@ func TestSessionReplayPlan(t *testing.T) {
 		st("operator_line", "Operator", "Brobot 1", live, "start fart joke", ""),
 		st("system_line", "Goverlord", "", "FART JOKE", "Fart joke started.", ""),
 		st("say", "Brobot 2", "", "FART JOKE", "Hey bro", ""),
-		st("operator_line", "Operator", "Brobot 1", live, "start interview", ""),
-		st("system_line", "Goverlord", "", iv, "Interview started.", ""),
-		st("chapter", "Chapter", "", iv, "Who we are", ""),
-		st("operator_line", "Operator", "Brobot 1", iv, "Who are you?", ""),
-		st("answer", "Brobot 1", "", iv, "Brobot 1.", "thinking___ Brobot 1."),
-		st("reporter_line", "Brobot 4", "", iv, "Did you see the arm?", ""),
-		st("answer", "Brobot 2", "", iv, "I'm here.", ""),
-		st("say", "Brobot 2", "", iv, "Verified.", ""),
 		st("operator_line", "Operator", "Brobots", live, "GOPOD yourself", ""),
 		st("say", "Brobot 1", "", live, "Join the crew!", ""),
 		st("operator_line", "Operator", "Brobot 2", live, "thanks brobots", ""),
@@ -48,13 +40,6 @@ func TestSessionReplayPlan(t *testing.T) {
 		"reporter:Grab the mic.",
 		"question:what is gopod|Brobot 1=happy___ It's a stage.",
 		"song:start fart joke",
-		"show:start interview",
-		"system:Interview started.",
-		"chapter:Who we are",
-		"question:Who are you?|Brobot 1=thinking___ Brobot 1.",
-		"reporter:Did you see the arm?",
-		"handoff:|Brobot 2=I'm here.",
-		"handoff:|Brobot 2=Verified.",
 		"command:GOPOD yourself",
 		"thanks:thanks brobots",
 	}

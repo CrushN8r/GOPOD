@@ -19,7 +19,6 @@ var (
 		"say": true, "animation": true, "emotion_beat": true, "arm_cue": true, "nod": true,
 		"wheel_nudge": true, "rattle": true, "weather": true, "connect": true, "pause": true, "exit": true,
 		"sleep_both": true, "stir": true, "all_asleep": true, "system_line": true, "combo": true, "sound": true, "wake_sleepy": true, "picture": true, "thinking": true}
-	gopodInterviewNotes = map[string]bool{"ask": true, "line": true, "closer": true}
 )
 
 func TestSongFoldersFollowTheStandard(t *testing.T) {
@@ -80,9 +79,6 @@ func TestSongFoldersFollowTheStandard(t *testing.T) {
 				continue // a launched program, not a step song (the Bingo game)
 			}
 			known := gopodEngineNotes
-			if k.SongType == "interview" {
-				known = gopodInterviewNotes
-			}
 			if k.SongType == "comm_check" {
 				known = gopodCommCheckNotes
 			}

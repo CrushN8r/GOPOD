@@ -183,9 +183,6 @@ func gopodTorahPage() string {
 		"| Run | Start | Stop | Song |", "|---|---|---|---|")
 	for _, r := range s.Game.Runs {
 		song := r.Song
-		if r.Draft {
-			song += " (the scripted draft)"
-		}
 		if r.Pending {
 			song += " - pending, not on the menu yet"
 		}

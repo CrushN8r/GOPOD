@@ -11,7 +11,7 @@ import (
 func TestRemindersStartAgain(t *testing.T) {
 	gopodGameReset("test")
 	defer gopodGameReset("test")
-	labels := gopodBrobotsSettings.InterviewChapters.TopicLabels
+	labels := gopodBrobotsSettings.Chapters.TopicLabels
 	gopodQuestionFactsFor(gopodBrobot1ESN, "Tell me about the rig")
 	gopodQuestionFactsFor(gopodBrobot1ESN, "Tell me about the rig") // wide, then deep
 	rig := labels["mobile_gear"]
@@ -36,7 +36,7 @@ func TestRemindersStartAgain(t *testing.T) {
 func TestTryAskingMatchesTheReminder(t *testing.T) {
 	gopodGameReset("test")
 	defer gopodGameReset("test")
-	labels := gopodBrobotsSettings.InterviewChapters.TopicLabels
+	labels := gopodBrobotsSettings.Chapters.TopicLabels
 	tpl := strings.TrimSpace(gopodBrobotsSettings.ValuePoints.ReminderProberText)
 	pre, post, _ := strings.Cut(tpl, "{prober}")
 	checked := 0
@@ -67,7 +67,7 @@ func TestTryAskingMatchesTheReminder(t *testing.T) {
 func TestRemindersRideInOrder(t *testing.T) {
 	gopodGameReset("test")
 	defer gopodGameReset("test")
-	ic := gopodBrobotsSettings.InterviewChapters
+	ic := gopodBrobotsSettings.Chapters
 	var order []string
 	for _, c := range ic.Chapters {
 		order = append(order, c.Topics...)

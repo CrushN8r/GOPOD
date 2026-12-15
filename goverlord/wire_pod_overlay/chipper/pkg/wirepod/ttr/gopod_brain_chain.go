@@ -223,7 +223,7 @@ func gopodBrainReset(keepPerformed ...bool) {
 	gopodUnknownAsks.Store(0)
 }
 
-// gopodBrainPerformedKind: a run the Brobots performed (a song, the interview).
+// gopodBrainPerformedKind: a run the Brobots performed (a song).
 const gopodBrainPerformedKind = "performed"
 
 // gopodBrainPerformed: a run's record - who performed it (brain_chain.performers) and its name;

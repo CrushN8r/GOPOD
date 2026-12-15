@@ -13,7 +13,7 @@ import (
 
 type gopodRun struct {
 	Name    string    `json:"name"`
-	Kind    string    `json:"kind"` // "interview" (played by the chat), "song", "phcal"
+	Kind    string    `json:"kind"` // "song", "phcal"
 	PID     int       `json:"pid,omitempty"`
 	Started time.Time `json:"started"`
 }
@@ -159,7 +159,7 @@ const (
 // line is dropped (session.run_gate_text shown, at most once every few seconds).
 func gopodRunGateDrop(esn, how, text string) bool {
 	r, ok := gopodRunNow()
-	if !ok || gopodScriptAsking(text) {
+	if !ok {
 		return false
 	}
 	logger.Println("GOPOD_SESSION dropped " + how + " for " + esn + " during run " + r.Name + ": " + text)

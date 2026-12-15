@@ -32,7 +32,7 @@
     "the_topic": true,
     "kinds_about": "Three kinds of ask (the game's pointed questions stay as they were): detail_words first - the value points; then summary_words, or a bare topic of up to bare_max_words words (\"Mobile gear?\") - the summary; anything else - a pointed question, the value point it asks about."
   },
-  "interview_chapters": {
+  "chapters": {
     "role": "Chapter",
     "label": "Chapter: {title}"
   },
@@ -40,10 +40,6 @@
   },
   "game": {
     "reset_on": "thanks"
-  },
-  "interview_build": {
-    "cues": {"Brobot 1": "thinking", "Brobot 2": "happy"},
-    "reporters": ["Reporter 1", "Reporter 2"]
   },
   "topic_pictures": {
     "role": "Picture",
@@ -62,15 +58,11 @@
     "reminder_topic_count": 3,
     "reminder_egg_count": 2
   },
-  "interview_script": {
-    "song_id": "brobots_interview",
+  "harvest": {
     "drafts_dir": "~/gopod_tts/sessions/harvest",
     "harvest_input": "typed",
     "harvest_end_text": "Thanks Brobots!",
     "draft": "",
-    "play_words": "start interview",
-    "stop_words": "",
-    "gap_seconds": 1.5,
-    "bookends_from_draft": false
+    "gap_seconds": 1.5
   }
 }

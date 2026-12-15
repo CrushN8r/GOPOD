@@ -12,7 +12,6 @@ type gopodGameRun struct {
 	Name       string           `json:"name"`
 	Title      string           `json:"title"`
 	Song       string           `json:"song"`
-	Draft      bool             `json:"draft"`
 	Pending    bool             `json:"pending"`
 	Start      string           `json:"start"`
 	Stop       string           `json:"stop"`
@@ -46,9 +45,6 @@ func gopodApplyGameRuns(s *gopodBrobotsSettingsFile) {
 		}
 		if r.Stop != "" && !gopodHasString(s.SongStop.StopWords, r.Stop) {
 			s.SongStop.StopWords = append(s.SongStop.StopWords, r.Stop)
-		}
-		if r.Draft && r.Start != "" {
-			s.InterviewScript.PlayWords = r.Start
 		}
 		if r.Experience == nil {
 			continue

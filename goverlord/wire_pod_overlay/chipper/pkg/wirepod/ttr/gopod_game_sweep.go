@@ -90,7 +90,7 @@ func gopodGameSweep() []gopodSweepItem {
 		}
 	}
 	chapterTopics := map[string][]string{}
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		chapterTopics["chapter:"+strings.TrimSpace(c.Title)] = c.Topics
 	}
 	for _, e := range gopodEggList() {

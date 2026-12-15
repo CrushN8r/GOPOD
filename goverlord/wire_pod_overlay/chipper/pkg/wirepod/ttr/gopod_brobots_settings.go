@@ -209,11 +209,11 @@ type gopodBrobotsSettingsFile struct {
 		OperatorAs            string `json:"operator_as"`       // the human's typed lines, as the Brobots name him
 		RepeatKeepWords       int    `json:"repeat_keep_words"` // a same-ask reply keeps its brother's lines dropped only with this many words of its own
 	} `json:"shared_chat"`
-	Bingo             gopodExperience   `json:"bingo"`
-	Experiences       []gopodExperience `json:"experiences"`
-	ExperienceMoves   []string          `json:"experience_moves"`
-	ClosingRiffText   string            `json:"closing_riff_text"`
-	InterviewChapters struct {
+	Bingo           gopodExperience   `json:"bingo"`
+	Experiences     []gopodExperience `json:"experiences"`
+	ExperienceMoves []string          `json:"experience_moves"`
+	ClosingRiffText string            `json:"closing_riff_text"`
+	Chapters        struct {
 		Role     string `json:"role"`
 		Label    string `json:"label"`
 		Summary  string `json:"summary"`
@@ -223,7 +223,7 @@ type gopodBrobotsSettingsFile struct {
 			Topics  []string `json:"topics"`
 		} `json:"chapters"`
 		TopicLabels map[string]string `json:"topic_labels"`
-	} `json:"interview_chapters"`
+	} `json:"chapters"`
 	AnswerChains map[string]struct {
 		From  string   `json:"from"`
 		Parts []string `json:"parts"`
@@ -431,11 +431,6 @@ type gopodBrobotsSettingsFile struct {
 		Queries []string `json:"queries"`
 		Line    string   `json:"line"`
 	} `json:"golden_answers"`
-	InterviewBuild struct {
-		Cues       map[string]string `json:"cues"`
-		Reporters  []string          `json:"reporters"`
-		DefaultAsk string            `json:"default_ask"`
-	} `json:"interview_build"`
 	HostPersonaFrames struct {
 		Name      string `json:"name"`
 		Steps     string `json:"steps"`
@@ -830,22 +825,13 @@ type gopodBrobotsSettingsFile struct {
 			To   string `json:"to"`
 		} `json:"brand_words"`
 	} `json:"reply_tighten"`
-	InterviewScript struct {
-		SongID            string  `json:"song_id"`
-		DraftsDir         string  `json:"drafts_dir"`
-		HarvestInput      string  `json:"harvest_input"`
-		HarvestEndText    string  `json:"harvest_end_text"`
-		Draft             string  `json:"draft"`
-		PlayWords         string  `json:"play_words"`
-		StopWords         string  `json:"stop_words"`
-		GapSeconds        float64 `json:"gap_seconds"`
-		BookendsFromDraft bool    `json:"bookends_from_draft"`
-		StartLines        []struct {
-			Who  string `json:"who"`
-			Text string `json:"text"`
-		} `json:"start_lines"`
-		LLMReadyText string `json:"llm_ready_text"`
-	} `json:"interview_script"`
+	Harvest struct {
+		DraftsDir      string  `json:"drafts_dir"`
+		HarvestInput   string  `json:"harvest_input"`
+		HarvestEndText string  `json:"harvest_end_text"`
+		Draft          string  `json:"draft"`
+		GapSeconds     float64 `json:"gap_seconds"`
+	} `json:"harvest"`
 	Personas     map[string]string `json:"personas"`
 	PersonaCards map[string]struct {
 		Group string `json:"group"`

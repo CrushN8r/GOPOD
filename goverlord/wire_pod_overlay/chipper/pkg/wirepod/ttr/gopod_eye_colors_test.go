@@ -13,7 +13,7 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/vars"
 )
 
-// TestEyeColorHex: the same colour Python's colorsys gave the interview runner.
+// TestEyeColorHex: the same colour Python's colorsys gave the song runner.
 func TestEyeColorHex(t *testing.T) {
 	for _, c := range []struct {
 		h, s float64

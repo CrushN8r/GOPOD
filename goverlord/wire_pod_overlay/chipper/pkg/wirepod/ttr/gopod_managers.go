@@ -64,7 +64,7 @@ func gopodWeatherInternFor(question string) string {
 // gopodManagerTakes: the take this line asks for (the first word in the line), live only.
 func gopodManagerTakes(lower string) (gopodManagerTake, int, bool) {
 	m := gopodBrobotsSettings.Managers
-	if gopodScriptPlaying.Load() || gopodRunActive() {
+	if gopodRunActive() {
 		return gopodManagerTake{}, -1, false
 	}
 	best, bestAt := gopodManagerTake{}, -1

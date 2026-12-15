@@ -225,7 +225,7 @@ func TestNestedGroupsFromClusters(t *testing.T) {
 	if err := json.Unmarshal(merged, &s); err != nil {
 		t.Fatal(err)
 	}
-	if len(s.Game.Runs) != 6 || len(s.ValuePoints.Funnels) != 3 || len(s.ValuePoints.CoreTopics) == 0 {
+	if len(s.Game.Runs) != 5 || len(s.ValuePoints.Funnels) != 3 || len(s.ValuePoints.CoreTopics) == 0 {
 		t.Errorf("runs %d, funnels %d, core topics %d", len(s.Game.Runs), len(s.ValuePoints.Funnels), len(s.ValuePoints.CoreTopics))
 	}
 	if exp, _ := s.Game.Runs[0]["experience"].(map[string]any); exp == nil || exp["takes"] == nil {
@@ -277,12 +277,12 @@ func TestKeysFindsTheTour(t *testing.T) {
 // LOCKED: a new session reads the topic folders again (gopodChaptersReload in gopodGameReset) - the
 // reminders' chapters are the folders as they are, not as they were at Wire-Pod's start.
 func TestSessionReadsTopicFolders(t *testing.T) {
-	saved := gopodBrobotsSettings.InterviewChapters.Chapters
-	defer func() { gopodBrobotsSettings.InterviewChapters.Chapters = saved }()
-	gopodBrobotsSettings.InterviewChapters.Chapters = nil
+	saved := gopodBrobotsSettings.Chapters.Chapters
+	defer func() { gopodBrobotsSettings.Chapters.Chapters = saved }()
+	gopodBrobotsSettings.Chapters.Chapters = nil
 	gopodGameReset("test")
 	chapters, _, _ := gopodReadChaptersFolder()
-	if got := len(gopodBrobotsSettings.InterviewChapters.Chapters); got != len(chapters) || got == 0 {
+	if got := len(gopodBrobotsSettings.Chapters.Chapters); got != len(chapters) || got == 0 {
 		t.Errorf("after a session reset: %d chapters, the folders have %d", got, len(chapters))
 	}
 }
@@ -336,7 +336,7 @@ func TestTopLevelFromClusters(t *testing.T) {
 		}
 	}
 	if moves, _ := top["experience_moves"].([]any); len(moves) == 0 {
-		t.Error("experience_moves not read from interview.md")
+		t.Error("experience_moves not read from game-runs.md")
 	}
 }
 

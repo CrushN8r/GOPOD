@@ -130,43 +130,6 @@ func TestGopodSessionDryRun(t *testing.T) {
 	ask("Brobots", "Do you like to party?")
 	ask("Brobots", "What's the weather like?")
 
-	operator("Brobots", "start interview")
-	if _, draft, err := gopodLoadDraft(); err != nil {
-		t.Errorf("interview: %v", err)
-	} else if ok, _ := GopodRunStart("interview", "interview", 0); !ok {
-		t.Error("interview refused")
-	} else {
-		for _, l := range draft.Opening {
-			GopodChatFeedAdd(gopodDryHost(l.Who), l.Text)
-		}
-		for _, q := range draft.Questions {
-			for _, l := range q.Before {
-				GopodChatFeedAdd(l.Who, l.Text)
-			}
-			to := q.To
-			if to == "" {
-				to = "Brobot 1"
-			}
-			gopodChatFeedAddEventVia("Operator", to, gopodDryHost(q.ReadBy), "Keyboard", q.Ask)
-			for _, a := range q.Answers {
-				say := gopodScriptFill(esnOf[a.Brobot], a.Say)
-				cue := a.Cue
-				if cue == "" {
-					cue = "thinking"
-				}
-				result := buildGOPODStreamResult(gopodAnimationMarkerToInternal(cue + gopodAnimationMarker + " " + say))
-				for _, chunk := range result.AudibleChunks {
-					logger.LogDebugUI("FILTERED_SPLIT_SENT:\n" + gopodPronounceCommandPacket(commandPacketFromFilteredChunk(chunk)))
-				}
-				gopodSessionLogAnswer(esnOf[a.Brobot], q.Ask, gopodStreamResult{Raw: say, FilteredPacket: result.FilteredPacket})
-			}
-			for _, l := range q.After {
-				GopodChatFeedAdd(l.Who, l.Text)
-			}
-		}
-		GopodRunEnd("interview", "done")
-	}
-
 	song := func(command, runName, songID string) {
 		operator("Brobots", command)
 		songDir, err := gopodFindSong(songID)

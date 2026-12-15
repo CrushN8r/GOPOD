@@ -482,7 +482,7 @@ func gopodReminderLine(userMessage string) string {
 
 // gopodReminderLineFor: the reminder, its invite in the speaking Brobot's own shapes first.
 func gopodReminderLineFor(esn, userMessage string) string {
-	vp, ic := gopodBrobotsSettings.ValuePoints, gopodBrobotsSettings.InterviewChapters
+	vp, ic := gopodBrobotsSettings.ValuePoints, gopodBrobotsSettings.Chapters
 	var order []string
 	chapterAt := map[string]int{}
 	lastOfChapter := map[string]bool{}
@@ -726,7 +726,7 @@ func gopodCoverageNewQuestion() {
 	gopodCoverage.Unlock()
 }
 
-// gopodWhatElseFacts answers "what else can we talk about?": the next chapters, in interview order,
+// gopodWhatElseFacts answers "what else can we talk about?": the next chapters, in order,
 // with points not covered yet, and the score so far.
 func gopodWhatElseFacts(content []byte) []byte {
 	_, counts := gopodPackPointCounts()
@@ -735,7 +735,7 @@ func gopodWhatElseFacts(content []byte) []byte {
 		want = 3
 	}
 	var left []string
-	for _, c := range gopodBrobotsSettings.InterviewChapters.Chapters {
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, t := range c.Topics {
 			if !gopodTopicCovered(t, counts[t]) {
 				line := "- " + c.Title

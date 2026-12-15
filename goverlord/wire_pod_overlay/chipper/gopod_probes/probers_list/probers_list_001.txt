@@ -58,7 +58,7 @@ Where's the launch pad? How does the community path work? | community_path
 Pip gets it wrong on purpose? Show me the workbook and Doc's answer key. | doc_and_pip_workbook
 Who's Gangster Granny, and why does she get due credit? | due_credit
 Golden, dinner before dessert, what's with all the funny words? | gopod_words
-Interview over. Sum it up, what have we learned? | gopod_yourself
+Sum it up, what have we learned? | gopod_yourself
 Bad day at work. Can a healthy distraction actually cheer me up? | healthy_distraction
 Bubbles lighting up, numpad keys, how does this chat work? | how_the_chat_works
 When the lights go out, what's your legacy? What's the point of all this? | legacy

@@ -505,7 +505,7 @@ func gopodSharedFeedNote(lines []gopodChatFeedEvent) string {
 // gopodPageOnlyRole: a feed line the page shows (or plays) that the Brobots never remember.
 func gopodPageOnlyRole(who string) bool {
 	s := gopodBrobotsSettings
-	for _, role := range []string{s.Countdown.Role, s.BingoBall.Role, s.InterviewChapters.Role, s.TopicPictures.Role, s.ReporterVoices.Role, s.ValuePoints.ScoreRole, s.SignOff.SystemRole, s.ReporterVoices.SongAudioRole, s.ReporterVoices.NarratorRole} {
+	for _, role := range []string{s.Countdown.Role, s.BingoBall.Role, s.Chapters.Role, s.TopicPictures.Role, s.ReporterVoices.Role, s.ValuePoints.ScoreRole, s.SignOff.SystemRole, s.ReporterVoices.SongAudioRole, s.ReporterVoices.NarratorRole} {
 		if role != "" && who == role {
 			return true
 		}

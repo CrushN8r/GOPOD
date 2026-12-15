@@ -15,17 +15,12 @@ import (
 // gopodClosingOut: a thanks is waiting for a draft or song to stop.
 var gopodClosingOut atomic.Bool
 
-// gopodStopRuns asks a playing draft and a running song to stop at their next safe spot.
+// gopodStopRuns asks a running song to stop at their next safe spot.
 var gopodStopSeq atomic.Int64
 
 func gopodStopRuns(why string) bool {
 	gopodStopSeq.Add(1)
 	stopped := false
-	if gopodScriptPlaying.Load() {
-		gopodScriptStop.Store(true)
-		logger.Println("GOPOD_STOP_RUN " + why + ": the draft stops after the line being said")
-		stopped = true
-	}
 	if gopodSongRunning() {
 		ss := gopodBrobotsSettings.SongStop
 		script := filepath.Join(gopodChipperRoot(), ss.SafeScript)
@@ -61,7 +56,7 @@ func gopodStopRuns(why string) bool {
 func gopodWaitRunsStopped() {
 	most := gopodSecondsToDuration(gopodBrobotsSettings.SongStop.WaitSeconds) + 8*time.Minute
 	deadline := time.Now().Add(most)
-	for (gopodScriptPlaying.Load() || gopodSongRunning()) && time.Now().Before(deadline) {
+	for (gopodSongRunning()) && time.Now().Before(deadline) {
 		time.Sleep(500 * time.Millisecond)
 	}
 	logger.Println("GOPOD_STOP_RUN runs closed out")
@@ -71,7 +66,7 @@ func gopodWaitRunsStopped() {
 // stop run does, and Goverlord says session.
 func GopodEscape() bool {
 	defer gopodTurnOwn(0)()
-	songRun := gopodRunActive() || gopodScriptPlaying.Load()
+	songRun := gopodRunActive()
 	if !gopodStopRuns("Esc") {
 		return false
 	}
@@ -120,10 +115,10 @@ func gopodStopRunCommand(text string) bool {
 // gopodThanksCloseOut: a thanks while a draft or song is going closes them out first, then the
 // thanks goes on (again) - true when it took the line.
 func gopodThanksCloseOut(esn, text, how string) bool {
-	if !gopodIsThanks(text) || gopodScriptAsking(text) {
+	if !gopodIsThanks(text) {
 		return false
 	}
-	if !gopodScriptPlaying.Load() && !gopodSongRunning() {
+	if !gopodSongRunning() {
 		return false
 	}
 	if !gopodClosingOut.CompareAndSwap(false, true) {
@@ -139,13 +134,6 @@ func gopodThanksCloseOut(esn, text, how string) bool {
 		}
 	}()
 	return true
-}
-
-// gopodScriptAsking: the playing draft is putting this line in itself.
-func gopodScriptAsking(text string) bool {
-	gopodScript.Lock()
-	defer gopodScript.Unlock()
-	return gopodScript.asking != "" && strings.TrimSpace(gopodScript.asking) == strings.TrimSpace(text)
 }
 
 // gopodThanksEnding: the ending after a thanks, once - the brother's thanks (to "All") doesn't run
@@ -169,7 +157,6 @@ func gopodThanksEnding() {
 	GopodRecordSessionThanks()
 	gopodRecordWaitDecided()
 	gopodRecordInEnding.Store(false)
-	gopodDraftRunCompleted()
 	gopodYoureWelcome()
 	GopodSessionLogEnd("thanks")
 	if gopodBrobotsSettings.Game.ResetOn == "thanks" {

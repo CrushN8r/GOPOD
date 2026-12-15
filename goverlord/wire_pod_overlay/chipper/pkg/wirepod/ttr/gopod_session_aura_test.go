@@ -76,7 +76,7 @@ func TestCommCheckCrewLive(t *testing.T) {
 
 // TestReminderLead: where the reminders' ride starts.
 func TestReminderLead(t *testing.T) {
-	labels := gopodBrobotsSettings.InterviewChapters.TopicLabels
+	labels := gopodBrobotsSettings.Chapters.TopicLabels
 	seat := func(topic string) bool { return labels[topic] != "" }
 	gopodUnknownAsks.Store(0)
 	defer gopodUnknownAsks.Store(0)

@@ -17,8 +17,7 @@
 # Each run also writes draft_performance.json/.md (operator 2026-10-07: "Do a
 # full dry run ... fully featured, fully logged ... replay a 'draft performance
 # run' to review & edit"): the whole show in order, with the Brobots' own
-# answers. Typing "start draft" in the Brobots chat plays the newest one
-# through the robots (gopod_interview_script.go). full.log is every log line.
+# answers. full.log is every log line.
 #
 # Output (private, outside the repo):
 #   ~/gopod_tts/sessions/harvest/<date>/<time>_harvest/takes.json   this run

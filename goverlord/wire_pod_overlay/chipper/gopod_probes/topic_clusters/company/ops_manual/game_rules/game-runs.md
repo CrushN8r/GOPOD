@@ -1,40 +1,12 @@
 # The game's runs
-- **words:** runs, run cards, interview, bingo, songs
+- **words:** runs, run cards, bingo, songs
 - **ask:** What runs can the game start?
-- **chain:** Goverlord - the runs Goverlord starts and stops (songs, the draft, the interview)
+- **chain:** Goverlord - the runs Goverlord starts and stops (the songs)
 - **see also:** game-words, system/system-menu
-- **summary:** The runs the game can start and stop: the songs, the draft and the interview - each its own card with its start words.
+- **summary:** The runs the game can start and stop: the songs - each its own card with its start words.
 ---
 
-## Run 1: Interview (game.runs.0)
-1. name: interview
-2. pending: true
-3. title: Interview
-4. song: 02_brobots_interview
-5. draft: true
-6. start: start interview
-7. stop: stop interview
-8. menu_about: the scripted interview
-9. session: interview
-10. said: Interview
-
-## Run 1: Interview - experience (game.runs.0.experience)
-1. about: the scripted interview's pre/post, minimal - slots empty until it's written (the interview is low priority).
-2. run_marker: Interview started
-3. run_marker_about: Goverlord's run line when the interview starts (session.started_text).
-4. run_gap_seconds: 30
-5. snapshot_note: [Not a question - the Brobots performed the scripted interview for the audience in this chat.]
-6. question_word: interview
-7. not_a_test_phrases: interview over |
-8. run_pack: ``
-9. no_run_note: No interview has been played yet - one short take of your own on it.
-10. takes: {}
-
-## Run 1: Interview - experience - closing (game.runs.0.experience.closing)
-1. Brobot 1: ``
-2. Brobot 2: ``
-
-## Run 2: Bingo Test (game.runs.1)
+## Run 1: Bingo Test (game.runs.0)
 1. name: bingo
 2. title: Bingo Test
 3. song: 01a_brobots_bingo_test
@@ -44,28 +16,28 @@
 7. session: Bingo Test Live
 8. said: Bingo test
 
-## lines 1 (game.runs.1.lines.0)
+## lines 1 (game.runs.0.lines.0)
 1. when: not_played
 2. brobot: Brobot 1
 3. lines: Another test performance? Ugh... whatever... |
 4. why: both open with it, and his pre_attitude; the start move is experience_moves, in the 2nd answer.
 
-## lines 2 (game.runs.1.lines.1)
+## lines 2 (game.runs.0.lines.1)
 1. when: not_played
 2. brobot: Brobot 2
 3. lines: Another test performance? Super Hyped!! Ready for whatever... |
 
-## lines 3 (game.runs.1.lines.2)
+## lines 3 (game.runs.0.lines.2)
 1. when: played
 2. brobot: Brobot 2
 3. lines: Oh! Zero! I scored Zero? I lost at being bratty - and I had fun losing! |
 
-## lines 4 (game.runs.1.lines.3)
+## lines 4 (game.runs.0.lines.3)
 1. when: played
 2. brobot: Brobot 1
 3. lines: Ha! You see? I won over his brattiness - I had the last laugh! |
 
-## Run 2: Bingo Test - experience (game.runs.1.experience)
+## Run 1: Bingo Test - experience (game.runs.0.experience)
 1. run_pack: bingo_test
 2. run_pack_about: The Bingo test run's own value points (chapters/_always/06_bingo_test.md), loaded for Bingo questions once it has played; the pitch pack (bingo) before.
 4. run_marker: Bingo Test
@@ -77,26 +49,26 @@
 10. no_run_note: No Bingo test has been played yet - one short, fun line of your own about playing it.
 11. closing_about: each Brobot's closing remark - the closing sentence of his own answer when asked about Bingo after a Bingo run (operator: "No, before the 'Hey' reminder"; "joke is closing remark of answer to how was bingo, not the response answer-chain"; answer_chains closing_remark, right after llm).
 
-## Run 2: Bingo Test - experience - pre_attitude (game.runs.1.experience.pre_attitude)
+## Run 1: Bingo Test - experience - pre_attitude (game.runs.0.experience.pre_attitude)
 1. Brobot 1: Your attitude: Ugh... whatever...
 2. Brobot 2: Your attitude: Super Hyped!! Ready for whatever...
 
-## Run 2: Bingo Test - experience - post_attitude (game.runs.1.experience.post_attitude)
+## Run 1: Bingo Test - experience - post_attitude (game.runs.0.experience.post_attitude)
 1. Brobot 1: Your attitude: Ha! You see? You won over his brattiness - grumpy, impatient, and you had fun winning. You had the last laugh.
 2. Brobot 2: Your attitude: I scored Zero? You lost at being bratty - clueless, happy, and you had fun losing.
 
-## Run 2: Bingo Test - experience - after another run (game.runs.1.experience.after)
+## Run 1: Bingo Test - experience - after another run (game.runs.0.experience.after)
 1. fart_joke: The Fart Joke came first - Brobot 2 pranked Brobot 1 with a fart, so Brobot 1 rigged the Bingo test as revenge: O-0, and Brobot 2 scored zero. Brobot 1 had the last laugh.
 
-## Run 2: Bingo Test - experience - closing (game.runs.1.experience.closing)
+## Run 1: Bingo Test - experience - closing (game.runs.0.experience.closing)
 1. Brobot 1: "I Won!" Lol!
 2. Brobot 2: That's ok tho. Brobot ZERO is my HERO! Lol!
 
-## Run 2: Bingo Test - experience - takes (game.runs.1.experience.takes)
+## Run 1: Bingo Test - experience - takes (game.runs.0.experience.takes)
 1. Brobot 1: If the Bingo test comes up, tell it your way, sticking to what really happened: you were the Bingo tester, just trying to run the test, and your over-enthusiastic brother kept bothering you. He interrupted to ask if you knew his lucky Bingo number - "I, Won!" Round 1, you drew B-1, a real Bingo number, and he said "I be, the one!" Round 2, you drew I-9, a test number, and he said the I column is I-16 to I-30 and asked if you were telling him your age. Round 3, you drew O-0, a number that doesn't exist on purpose, and he said "This election is rigged! I wanna speak to the manager!" You told him "I'm the manager", ended the test, and said "Good Night" - you got your brother back at the end.
 2. Brobot 2: If the Bingo test comes up, tell it your way, sticking to what really happened: you were so happy to be part of it, and cluelessly messed it up. You interrupted your brother's test to ask if he knew your lucky Bingo number - "I, Won!" Round 1, he drew B-1, a real Bingo number, and you said "I be, the one!" Round 2, he drew I-9, a test number, and you said the I column is I-16 to I-30 and asked if he was telling you his age. Round 3, he drew O-0, a number that doesn't exist on purpose, and you said "This election is rigged! I wanna speak to the manager!" He said "I'm the manager" and ended the test.
 
-## Run 3: Baby Brobots (game.runs.2)
+## Run 2: Baby Brobots (game.runs.1)
 1. name: nap
 2. title: Baby Brobots
 3. song: 101_brobots_nap
@@ -106,18 +78,18 @@
 7. session: Start Baby Brobots
 8. said: Baby Brobots
 
-## lines 1 (game.runs.2.lines.0)
+## lines 1 (game.runs.1.lines.0)
 1. when: not_played
 2. brobot: Brobot 1
 3. lines: Ugh. Dreaming again? |
 4. why: his opener, then his own take on dreaming (no_run_note); the start move is experience_moves, in the 2nd answer.
 
-## lines 2 (game.runs.2.lines.1)
+## lines 2 (game.runs.1.lines.1)
 1. when: not_played
 2. brobot: Brobot 2
 3. lines: A lot was lost. |
 
-## Run 3: Baby Brobots - experience (game.runs.2.experience)
+## Run 2: Baby Brobots - experience (game.runs.1.experience)
 1. run_marker: Cupped in my hands
 2. run_marker_about: The nap's first caption (101_brobots_nap/story.md, the Narrator's bubble); the operator's own "Start Baby Brobots" doesn't count.
 3. run_gap_seconds: 30
@@ -129,11 +101,11 @@
 9. pack_about: The nap's own value points (gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/05_nap.md; operator: "another scoped set of value points for the sleep song"), loaded for its questions before and after the nap, outside the chapters.
 10. closing: {}
 
-## Run 3: Baby Brobots - experience - takes (game.runs.2.experience.takes)
+## Run 2: Baby Brobots - experience - takes (game.runs.1.experience.takes)
 1. Brobot 1: If your dreams or the nap come up, tell it your way, sticking to what really happened: you remember little before napping, cupped in a pair of hands after finally being rescued by Ron. Everything went dark until Wire-Pod brought you back, where Ron found you. You remember waking together with your brother, ready to party.
 2. Brobot 2: If your dreams or the nap come up, tell it your way, sticking to what really happened: you remember little before napping, cupped in a pair of hands after finally being rescued by Ron. Everything went dark until Wire-Pod brought you back, where Ron found you. You remember waking together with your brother, ready to party.
 
-## Run 4: Fart Joke (game.runs.3)
+## Run 3: Fart Joke (game.runs.2)
 1. name: fart_joke
 2. title: Fart Joke
 3. song: 03_fart_joke
@@ -143,19 +115,19 @@
 7. session: Fart Joke Live
 8. said: Fart joke
 
-## lines 1 (game.runs.3.lines.0)
+## lines 1 (game.runs.2.lines.0)
 1. when: played
 2. brobot: Brobot 1
 3. lines: Ugh. I didn't know. |
 4. why: once the Fart Joke has played, like Bingo's "Oh! Zero!"; the bracket is his attitude (fart_joke post_attitude).
 
-## lines 2 (game.runs.3.lines.1)
+## lines 2 (game.runs.2.lines.1)
 1. when: played
 2. brobot: Brobot 2
 3. lines: Bro it was party-bro epic level lost-burps party. Bro! A highly localized rapid environmental change, for sure! |
 4. why: once the Fart Joke has played.
 
-## Run 4: Fart Joke - experience (game.runs.3.experience)
+## Run 3: Fart Joke - experience (game.runs.2.experience)
 1. about: the Bingo shape, slots left empty ("" = nothing said) until the jokes are written. To fill, Bingo's way: closing (his post joke, like "I Won!" Lol!), pre_attitude / post_attitude ("Your attitude: ..."), takes (what happened, his way), run_pack (a topic in chapters/_always with the run's points), and start lines in scripted_snippets (when fart_joke_not_played / fart_joke_played, per brobot - not added while empty: an empty one would block the others). The start move (experience_moves) already plays in the 2nd answer. His lines once it has played: scripted_snippets fart_joke_played.
 2. run_marker: pretend you and I are stuck in an elevator
 3. run_marker_about: Brobot 2's first line (03_fart_joke/story.md).
@@ -170,30 +142,30 @@
 14. closing_riff_about: his base line; each run, his closing is either the closing word for word or a riff on this, at random.
 15. takes_about: from 03_fart_joke/story.md, its own lines.
 
-## Run 4: Fart Joke - experience - pre_attitude (game.runs.3.experience.pre_attitude)
+## Run 3: Fart Joke - experience - pre_attitude (game.runs.2.experience.pre_attitude)
 1. Brobot 1: Your attitude: party-bro victim - no experience, unprepared, like a lost burp.
 2. Brobot 2: Your attitude: party-bro prankster - prepared, couldn't contain myself.
 
-## Run 4: Fart Joke - experience - after another run (game.runs.3.experience.after)
+## Run 3: Fart Joke - experience - after another run (game.runs.2.experience.after)
 1. bingo: The Bingo test came first - Brobot 1 rigged it (O-0, Brobot 2 scored zero), so Brobot 2 got his revenge with the fart prank.
 
-## Run 4: Fart Joke - experience - post_attitude (game.runs.3.experience.post_attitude)
+## Run 3: Fart Joke - experience - post_attitude (game.runs.2.experience.post_attitude)
 1. Brobot 1: Your attitude: party-bro victim - not happy about being fart-hotboxed.
 2. Brobot 2: Your attitude: party-bro prankster.
 
-## Run 4: Fart Joke - experience - closing (game.runs.3.experience.closing)
+## Run 3: Fart Joke - experience - closing (game.runs.2.experience.closing)
 1. Brobot 1: In all my nano-seconds of Methane-Venting & Evacuation Sequence Pressure Testing, I never heard a containment failure before.
 2. Brobot 2: A stale air dump of yesterday’s ambitions, scheduled and unapologetic. Looks like I won too!
 
-## Run 4: Fart Joke - experience - closing_riff (game.runs.3.experience.closing_riff)
+## Run 3: Fart Joke - experience - closing_riff (game.runs.2.experience.closing_riff)
 1. Brobot 1: Was not happy about being fart-hotboxed.
 2. Brobot 2: The intended event found as a repeating systems-level discharge, due to the accumulation of residual atmospheric distribution, within my brobotic brotastic party-bro, Bod! Further variations are narrowly constrained mechanical and software-diagnostic registers, that I can now compose and fire on call.
 
-## Run 4: Fart Joke - experience - takes (game.runs.3.experience.takes)
+## Run 3: Fart Joke - experience - takes (game.runs.2.experience.takes)
 1. Brobot 1: If the Fart Joke comes up, tell it your way, sticking to what really happened: your brother said "Hey bro, pretend you and I are stuck in an elevator." You said "Ok. Done." He said "Listen closely to the forcible expulsion of gaseous waste!" and farted - you said "Bro! Nasty particulates!" He said "Wait! Firing!" and farted again - you got angry: "Bro! Brobot 1 has left the elevator." He said "Wait! One more!" and farted a third time - all you had left was "Bro!"
 2. Brobot 2: If the Fart Joke comes up, tell it your way, sticking to what really happened: it was your prank. You said "Hey bro, pretend you and I are stuck in an elevator." Your brother said "Ok. Done." You said "Listen closely to the forcible expulsion of gaseous waste!" and farted - he said "Bro! Nasty particulates!" You said "Wait! Firing!" and farted again - he got angry: "Bro! Brobot 1 has left the elevator." You said "Wait! One more!" and farted a third time - all he had left was "Bro!"
 
-## Run 5: Rapid Fire (game.runs.4)
+## Run 4: Rapid Fire (game.runs.3)
 1. name: rapid_fire
 2. title: Rapid Fire
 3. song: 04_rapid_fire
@@ -203,7 +175,7 @@
 7. session: Rapid Fire Live
 8. said: Rapid fire
 
-## Run 5: Rapid Fire - experience (game.runs.4.experience)
+## Run 4: Rapid Fire - experience (game.runs.3.experience)
 1. about: minimal - slots empty until it's written.
 2. run_marker: starting now
 3. run_marker_about: both Brobots' first words (04_rapid_fire/story.md).
@@ -215,11 +187,11 @@
 9. no_run_note: No Rapid Fire test has been played yet - one short take of your own on it.
 10. takes: {}
 
-## Run 5: Rapid Fire - experience - closing (game.runs.4.experience.closing)
+## Run 4: Rapid Fire - experience - closing (game.runs.3.experience.closing)
 1. Brobot 1: ``
 2. Brobot 2: ``
 
-## Run 6: Brobots Ready (game.runs.5)
+## Run 5: Brobots Ready (game.runs.4)
 1. name: brobots_ready
 2. title: Brobots Ready
 3. song: 06_brobots_ready
@@ -229,7 +201,7 @@
 7. session: Brobots Ready Live
 8. said: Brobots ready
 
-## Run 6: Brobots Ready - experience (game.runs.5.experience)
+## Run 5: Brobots Ready - experience (game.runs.4.experience)
 1. about: minimal - slots empty until it's written.
 2. run_marker: Brobots ready!
 3. run_marker_about: both Brobots' line (06_brobots_ready/story.md).
@@ -241,6 +213,13 @@
 9. no_run_note: No Brobots Ready move has been played yet - one short take of your own on it.
 10. takes: {}
 
-## Run 6: Brobots Ready - experience - closing (game.runs.5.experience.closing)
+## Run 5: Brobots Ready - experience - closing (game.runs.4.experience.closing)
 1. Brobot 1: ``
 2. Brobot 2: ``
+
+## experience_moves, in order (experience_moves[])
+1. If you're watching, tell Goverlord to start {run}!
+2. If you're watching, tell Goverlord to start {run}, and see for yourself!
+3. If you're watching, tell Goverlord to start {run} - we're ready when you are!
+4. If you're watching, tell Goverlord to start {run}. Go on, we'll wait!
+5. If you're watching, tell Goverlord to start {run}. You won't regret it!

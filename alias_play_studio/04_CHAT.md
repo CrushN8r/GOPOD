@@ -35,7 +35,7 @@ The one door. Reveal these, in order, in your own words:
 
 All lines meet in one door, `gopodOperatorLine` (`gopod_typed_input.go`), checked in this order:
 
-Record Session's answer → `start interview` → `stop run` → the warm-up gate → the run gate →
+Record Session's answer → `stop run` → the warm-up gate → the run gate →
 thanks → GOPOD Yourself → a voice command's words (`start bingo test`, `start baby brobots`) → a
 live question.
 
@@ -43,7 +43,7 @@ live question.
 
 | Lane | What it is |
 |---|---|
-| **Voice** | "Hey Vector" or the backpack button. A custom voice command (`customIntents.json`: START_BINGO_TEST, START_INTERVIEW, START_BABY_BROBOTS, STOP_RUN, GOPOD_YOURSELF, REMEMBER_MY_FACE) runs its script, which hands its words to the door; anything else is a live question (`kgsim.go`, the same gates). |
+| **Voice** | "Hey Vector" or the backpack button. A custom voice command (`customIntents.json`: START_BINGO_TEST, START_BABY_BROBOTS, STOP_RUN, GOPOD_YOURSELF, REMEMBER_MY_FACE) runs its script, which hands its words to the door; anything else is a live question (`kgsim.go`, the same gates). |
 | **Typed** | The typing line, aimed by its radio: 1, 2 or All (All at every page load). Enter sends; Esc leaves the box. A typed line shows as an Operator bubble, read out in the Operator voice. |
 | **Numpad** | Push-to-talk while the numpad is on and the chat is open (below). |
 | **Native** | Wire-Pod's own "Hey Vector" answers (the time, the weather, volume…). |

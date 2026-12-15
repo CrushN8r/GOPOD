@@ -117,7 +117,7 @@ func gopodVoiceMade(host, file, text string) {
 		kind = "system"
 	case host == gopodOperatorVoiceHost:
 		kind = "live"
-	case gopodVoicesAtStart.Load() || gopodScriptPlaying.Load():
+	case gopodVoicesAtStart.Load():
 		kind = "scripted"
 	}
 	gopodVoiceProfileMade(name, kind, host, gopodReporterVoice(host), text)

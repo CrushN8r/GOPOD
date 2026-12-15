@@ -54,7 +54,7 @@ func gopodReadOpenerSong(dir string) ([]gopodOpenerStep, error) {
 	if err != nil {
 		return nil, err
 	}
-	texts, err := gopodInterviewStory(string(story))
+	texts, err := gopodSongStory(string(story))
 	if err != nil {
 		return nil, err
 	}
