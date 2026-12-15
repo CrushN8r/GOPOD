@@ -509,6 +509,30 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/README.md
 - words: answers, answers are built
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/00_brain_gomad.md
+- words: brain gomad, brain bubble gomad arrange, brain s lines in order, guided task flow
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/01_who_am_i.md
+- words: am i
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/02_where_am_i.md
+- words: where am i
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/03_my_role.md
+- words: my role
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/04_whats_needed.md
+- words: whats needed
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/05_already_answered.md
+- words: already answered
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/06_what_i_can_add.md
+- words: i can add
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/README.md
+- words: brain bubble, brain bubble thinking scaffolding
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-answers.md
 - words: brobot answers, brobots answer, answer shapes marks, brobots setup, brothers, greetings, host persona frames, openers, persona profiles, point bubbles, point bubbles hype, reply examples, response chains duo, answers 1, answers 2, session memory, shared chat, topic groups brobots math, gopod yourself lines, thanks, reply mentions, reminder, newsletter, spoken symbols words, probers make shapes, help lookup
 
@@ -526,9 +550,6 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/here-and-now.md
 - words: here and now, genders, voice genders, cast in order
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/lookup-order.md
-- words: lookup order, lookup order six layers
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
 - words: reply rules, word lists, brand words from to, clean politics, clean politics words
@@ -678,7 +699,7 @@
 - words: goverlord
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/goverlord-brain.md
-- words: goverlord brain, brain bubble, brain s lines in order, guided task flow
+- words: goverlord brain, brain bubble
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md
 - words: hosts

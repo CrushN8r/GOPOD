@@ -11,5 +11,5 @@
 4. [Bubble notices](bubble-notices.md)
 5. [The group chat intro (GOLDEN, locked)](group-chat-intro.md)
 6. [Here and now](here-and-now.md)
-7. [The lookup order - six layers](lookup-order.md)
+7. [Brain bubble thinking scaffolding](brain_bubble/README.md)
 8. [Reply rules](reply-rules.md)

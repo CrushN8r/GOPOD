@@ -172,13 +172,20 @@ Tell me about group interns | goverlord/wire_pod_overlay/chipper/gopod_probes/to
 Tell me about group security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-security-guards.md
 Tell me about ops manual | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md
 Tell me about answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/README.md
+Tell me about brain gomad | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/00_brain_gomad.md
+Tell me about am i | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/01_who_am_i.md
+Tell me about where am i | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/02_where_am_i.md
+Tell me about my role | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/03_my_role.md
+Tell me about whats needed | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/04_whats_needed.md
+Tell me about already answered | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/05_already_answered.md
+Tell me about i can add | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/06_what_i_can_add.md
+Tell me about brain bubble | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/README.md
 Tell me about brobot answers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-answers.md
 Tell me about brobot brain | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-brain.md
 Tell me about brobot bubbles | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-bubbles.md
 Tell me about bubble notices | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/bubble-notices.md
 Tell me about group chat intro | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/group-chat-intro.md
 Tell me about here and now | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/here-and-now.md
-Tell me about lookup order | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/lookup-order.md
 Tell me about reply rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 Tell me about game rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/README.md

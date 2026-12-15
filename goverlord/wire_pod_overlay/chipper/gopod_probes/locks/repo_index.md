@@ -1071,6 +1071,38 @@
 - How answers are built
 - Cards
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/00_brain_gomad.md
+- The brain bubble Gomad - Arrange
+- The look-up order - who am I? / where am I? > job > company > chat
+- The brain's lines, in order
+- The guided task flow
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/01_who_am_i.md
+- Brain bubble Gominion 1 - Who am I?
+- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/02_where_am_i.md
+- Brain bubble Gominion 2 - Where am I?
+- The session's aura - the code fills it from what the session knows, the same for every persona this turn
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/03_my_role.md
+- Brain bubble Gominion 3 - What is my role?
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/04_whats_needed.md
+- Brain bubble Gominion 4 - What is needed to answer?
+- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo
+- Words too common to pick a card on their own
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/05_already_answered.md
+- Brain bubble Gominion 5 - What has already been answered?
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/06_what_i_can_add.md
+- Brain bubble Gominion 6 - What can I contribute?
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brain_bubble/README.md
+- Brain bubble thinking scaffolding
+- Cards
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/brobot-answers.md
 - How the Brobots answer
 - answer_shapes marks
@@ -1140,9 +1172,6 @@
 - Genders
 - Voice genders
 - The cast, in order
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/lookup-order.md
-- The lookup order - six layers
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/answers/reply-rules.md
 - Reply rules
@@ -1580,13 +1609,6 @@
 - Lingo
 - My settings (managers.personas.GOVERLORD)
 - The brain bubble
-- An intro's FACT, its pieces in order, looked up from my card - the code says it, word for word
-- The look-up's pool - every md file here is a card, picked by the words a question says; only the files git tracks - the public repo
-- Words too common to pick a card on their own
-- The look-up order - who am I? / where am I? > job > company > chat
-- The brain's lines, in order
-- The session's aura - the code fills it from what the session knows, the same for every persona this turn
-- The guided task flow
 - My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/README.md

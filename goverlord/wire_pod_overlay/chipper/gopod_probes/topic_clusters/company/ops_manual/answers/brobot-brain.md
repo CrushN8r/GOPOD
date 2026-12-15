@@ -18,7 +18,7 @@ A normal answer's brain is four parts, one plain line each: TIME, TASK, FACT, ME
 
 
 ## The brain chain - moved to Goverlord's card
-1. Every persona's brain bubble, its lines, its TASK flow and the look-up now live on Goverlord's card: goverlord-brain.md - GOPOD's brain is his.
+1. Every persona's brain bubble: its look-up order, lines and TASK flow on the brain bubble Gomad (brain_bubble/00_brain_gomad.md), each sweep on its brain bubble Gominion card; the rest of the brain chain on Goverlord's card: goverlord-brain.md - GOPOD's brain is his.
 
 ## A vague ask - the wide sweep's first pass (vague_asks)
 1. line: I found {n} matches - {labels}. Which one do you want more on?
