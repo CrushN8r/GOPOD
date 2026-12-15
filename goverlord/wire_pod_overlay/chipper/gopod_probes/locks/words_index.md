@@ -464,6 +464,30 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 - words: go for it
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/01_what_else.md
+- words: else, what else, what can we talk about, what should we talk about, other topics, another topic, new topic, what's left, anything else, what haven't we, suggest a topic
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/02_roast_battle.md
+- words: roast battle, roast battles, roast me, roast him, roast each other
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/03_halloween.md
+- words: halloween, happy halloween, trick or treat, trick-or-treat, spooky, pumpkin, pumpkins, jack-o-lantern, costume, costumes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/04_camera_feeds.md
+- words: camera feeds, camera feed, cam feed, cam feeds, camera feeds please, show me your cameras, what do your cameras see
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/05_nap.md
+- words: nap, dream, dreams, dreaming, dreamed, napping, baby brobots
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/06_bingo_test.md
+- words: bingo test, the bingo test, bingo test run, bingo
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/07_fart_joke.md
+- words: fart joke, fart, farts, farted, farting, prank, prankster
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/README.md
+- words: always
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/README.md
 - words: groups
 

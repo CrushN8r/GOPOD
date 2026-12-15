@@ -74,7 +74,7 @@ Doc's DocBS answers, as recipes. Each recipe is one chain (`docbs.chains`, from 
 | 46. State-space transition to sarcasm | share 100 | 2 |
 | 47. Terminal condition 420690 | share 100 | 1 |
 | 48. Impossibility couplet on any false claim | share 100 | 2 |
-| 49. Squawkadoodle Save after burn | share 100 | 7 |
+| 49. Spewer Save after burn | share 100 | 7 |
 | 50. Crew hype closer | share 100 | 2 |
 
 ### equation roast
@@ -153,7 +153,7 @@ On the menu from share **110**.
 10. **colour**: gemma's one escalated-metaphor line (asked ahead)
 11. **gutshots**: a gut-shot - e.g. "Think, or sink—your choice, but the math don’t float fools."
 12. **crew**: crew hype - e.g. "CrushN8r Crew, assemble! We’re not solving problems—we’re squawking ’em into submission!"
-13. **signoffs**: a sign-off - e.g. "Billions and billions of stars, but only one Squawkadoodle to roast ’em all. Pale blue dot? More like pale-brained plot."
+13. **signoffs**: a sign-off - e.g. "Billions and billions of stars, but only one Spewer to roast ’em all. Pale blue dot? More like pale-brained plot."
 14. **his reply** (the value point)
 15. **the ending**
 

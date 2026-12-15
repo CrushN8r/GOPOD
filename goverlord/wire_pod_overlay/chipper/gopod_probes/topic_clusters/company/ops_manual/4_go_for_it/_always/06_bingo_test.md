@@ -1,6 +1,6 @@
 # the Bingo test
 
-- **words:** bingo
+- **words:** bingo test, the bingo test, bingo test run, bingo
 - **summary:** the Bingo test | a test before the real Bingo game | B-1, I-9, O-0 | Brobot 1 won, Brobot 2 scored zero
 
 ---

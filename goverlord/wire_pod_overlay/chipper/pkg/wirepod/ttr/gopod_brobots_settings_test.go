@@ -363,8 +363,8 @@ func TestLEDPronunciation(t *testing.T) {
 	if got != "The ellee-dee, the ellee-deez and ellee-deez - he led the way." {
 		t.Errorf("got %q", got)
 	}
-	got = gopodReplaceWholeWords("Doctrine Barfallonyou Squawkadoodle, or Squawkadoodle.", loadedGOPODPronunciations)
-	if got != "Doctrine Bar-fahlonyoo, Squawka-doodle, or Squawka-doodle." {
+	got = gopodReplaceWholeWords("Doctrine Barfallonyou Spewer, or Barfallonyou.", loadedGOPODPronunciations)
+	if got != "Doctrine Bar-fahlonyoo, Spew-er, or Bar-fahlonyoo." {
 		t.Errorf("Doc's name: %q", got)
 	}
 }

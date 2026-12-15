@@ -110,9 +110,9 @@ func TestJoinedPiecesBreakAtSentenceEnds(t *testing.T) {
 	saved := gopodBrobotsSettings.LiveSplit.JoinUpToWords
 	defer func() { gopodBrobotsSettings.LiveSplit.JoinUpToWords = saved }()
 	gopodBrobotsSettings.LiveSplit.JoinUpToWords = 14
-	in := "Doc is Doctrine Barfallonyou, Squawkadoodle. Doc, or DocBS if you're in a hurry. Gruff, sure of himself, and he swings at delay, committee brain, and fake caution. Never at people."
+	in := "Doc is Doctrine Barfallonyou, Spewer. Doc, or DocBS if you're in a hurry. Gruff, sure of himself, and he swings at delay, committee brain, and fake caution. Never at people."
 	want := []string{
-		"Doc is Doctrine Barfallonyou, Squawkadoodle. Doc, or DocBS if you're in a hurry.",
+		"Doc is Doctrine Barfallonyou, Spewer. Doc, or DocBS if you're in a hurry.",
 		"Gruff, sure of himself, and he swings at delay, committee brain, and fake caution.",
 		"Never at people.",
 	}

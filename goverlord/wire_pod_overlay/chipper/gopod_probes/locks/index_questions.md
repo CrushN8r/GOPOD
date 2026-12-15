@@ -157,6 +157,14 @@ Tell me about health workshops | goverlord/wire_pod_overlay/chipper/gopod_probes
 Tell me about wfht for providers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
 Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
 Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
+Tell me about else | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/01_what_else.md
+Tell me about roast battle | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/02_roast_battle.md
+Tell me about halloween | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/03_halloween.md
+Tell me about camera feeds | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/04_camera_feeds.md
+Tell me about nap | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/05_nap.md
+Tell me about bingo test | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/06_bingo_test.md
+Tell me about fart joke | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/07_fart_joke.md
+Tell me about always | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/README.md
 Tell me about groups | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/README.md
 Tell me about group doc and pip | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-doc-and-pip.md
 Tell me about group gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gomads.md

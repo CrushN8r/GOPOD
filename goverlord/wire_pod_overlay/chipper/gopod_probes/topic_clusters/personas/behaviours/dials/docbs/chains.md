@@ -275,10 +275,10 @@
 2. min_share: 100
 3. beats: paradoxes | library/48_impossibility_couplet_on_any#1
 
-## 49. Squawkadoodle Save after burn (docbs.chains.54)
-1. name: 49. Squawkadoodle Save after burn
+## 49. Spewer Save after burn (docbs.chains.54)
+1. name: 49. Spewer Save after burn
 2. min_share: 100
-3. beats: roasts | leadins | riddles|paradoxes | equations | plugins | corrected | library/49_squawkadoodle_save_after_burn#1
+3. beats: roasts | leadins | riddles|paradoxes | equations | plugins | corrected | library/49_spewer_save_after_burn#1
 
 ## 50. Crew hype closer (docbs.chains.55)
 1. name: 50. Crew hype closer

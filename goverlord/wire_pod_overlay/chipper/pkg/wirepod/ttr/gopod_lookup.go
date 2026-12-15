@@ -68,7 +68,8 @@ func gopodLookupCards() []gopodLookupCard {
 			continue
 		}
 		_ = filepath.WalkDir(path, func(p string, d fs.DirEntry, err error) error {
-			if err == nil && d.IsDir() && (strings.HasPrefix(d.Name(), "_") || d.Name() == "locks") {
+			// a "_" folder is a template - except _always, the cards always in play
+			if err == nil && d.IsDir() && ((strings.HasPrefix(d.Name(), "_") && d.Name() != "_always") || d.Name() == "locks") {
 				return fs.SkipDir
 			}
 			if err == nil && !d.IsDir() {
