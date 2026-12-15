@@ -141,7 +141,7 @@
 ## README.md
 - GOPOD
 - Working today / In progress / Planned
-- Pick your door
+- Where do you want to go?
 - I want this!
 - What GOPOD really is
 - How to play, not what to play
@@ -222,9 +222,9 @@
 
 ## alias_play_studio/04_CHAT.md
 - The Brobots chat: ways in, a live reply, the page
-- the one door
+- how your words reach the Brobots
 - 7. Ways in: talking to the Brobots
-- 7.1 The one door
+- 7.1 One way in
 - 7.2 The lanes
 - 7.3 Numpad push-to-talk
 - 7.4 Native Wire-Pod answers
@@ -789,6 +789,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 - The company
+- Mission
 - Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md

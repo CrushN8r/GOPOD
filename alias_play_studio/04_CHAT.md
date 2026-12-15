@@ -6,24 +6,24 @@
 
 Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/README.md) · [Songs](02_SONGS.md) · [The session and runs](03_SESSION.md) · [The Brobots chat](04_CHAT.md) · [Voices and sound](05_VOICES_AND_SOUND.md) · [The cast and the game](06_CAST_AND_GAME.md) · [The system menu, your stuff, the settings](07_SYSTEM.md) · [Golden rules, troubleshooting, tests](08_RULES_AND_TESTS.md) · [The gears](09_GEARS.md)
 
-<details><summary>Game card: the one door</summary>
-<!-- gopod topic: 09_the_one_door -->
+<details><summary>Game card: how your words reach the Brobots</summary>
+<!-- gopod topic: 09_how_words_reach_the_brobots -->
 
-# the one door
+# how your words reach the Brobots
 - **chapter:** Show and tell
 
-- **words:** the one door, ways in, answer chain, thought bubbles, live reply
+- **words:** how words reach the brobots, one way in, ways in, answer chain, thought bubbles, live reply
 - **ask:** How does a line reach the Brobots?
-- **summary:** every line meets in one door | a live reply is built from the answer chain | every bubble on one template
+- **summary:** every line comes in one way | a live reply is built from the answer chain | every bubble on one template
 - **source:** alias_play_studio/04_CHAT.md
-- **ask 1:** Brobot 1, tell me about the one door
+- **ask 1:** Brobot 1, how do my words reach you?
 - **ask 2:** Brobot 2, how is a live reply built - the answer chain?
 - **ask 3:** Brobot 1, thought bubbles - is every bubble built on one template?
 
 ---
 
-The one door. Reveal these, in order, in your own words:
-1. Every line meets in one door - typed, numpad, mic or said to the robot himself - checked in one order.
+How your words reach the Brobots. Reveal these, in order, in your own words:
+1. Every line comes in one way - typed, numpad, mic or said to the robot himself - checked in one order.
 2. A live reply is built from the answer chain - a list in the settings, not code order.
 3. Every bubble is built on one template, made whole before it shows.
 
@@ -31,9 +31,9 @@ The one door. Reveal these, in order, in your own words:
 
 ## 7. Ways in: talking to the Brobots
 
-### 7.1 The one door
+### 7.1 One way in
 
-All lines meet in one door, `gopodOperatorLine` (`gopod_typed_input.go`), checked in this order:
+All lines come in one way, `gopodOperatorLine` (`gopod_typed_input.go`), checked in this order:
 
 Record Session's answer → `stop run` → the warm-up gate → the run gate →
 thanks → GOPOD Yourself → a voice command's words (`start bingo test`, `start baby brobots`) → a
@@ -43,7 +43,7 @@ live question.
 
 | Lane | What it is |
 |---|---|
-| **Voice** | "Hey Vector" or the backpack button. A custom voice command (`customIntents.json`: START_BINGO_TEST, START_BABY_BROBOTS, STOP_RUN, GOPOD_YOURSELF, REMEMBER_MY_FACE) runs its script, which hands its words to the door; anything else is a live question (`kgsim.go`, the same gates). |
+| **Voice** | "Hey Vector" or the backpack button. A custom voice command (`customIntents.json`: START_BINGO_TEST, START_BABY_BROBOTS, STOP_RUN, GOPOD_YOURSELF, REMEMBER_MY_FACE) runs its script, which hands its words to the one way in; anything else is a live question (`kgsim.go`, the same gates). |
 | **Typed** | The typing line, aimed by its radio: 1, 2 or All (All at every page load). Enter sends; Esc leaves the box. A typed line shows as an Operator bubble, read out in the Operator voice. |
 | **Numpad** | Push-to-talk while the numpad is on and the chat is open (below). |
 | **Native** | Wire-Pod's own "Hey Vector" answers (the time, the weather, volume…). |
@@ -831,7 +831,7 @@ reaches the chat and nothing else - Wire-Pod's settings and logs are refused - a
 run. Every other page is a silent mirror of it, bubble by bubble, highlights and all, with its own
 scroll.
 
-**One way in, one feed, one bubble.** Every Operator line goes through one door; everything the page
+**One way in, one feed, one bubble.** Every Operator line comes in one way; everything the page
 shows comes from Wire-Pod's one numbered feed, in order; every bubble is built one way, hidden
 until whole.
 

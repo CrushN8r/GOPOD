@@ -1,6 +1,6 @@
 # GOPOD
 
-- **words:** what is gopod, what am i looking at, what is this, what's this, where do i start, meet the cast, your first five minutes, pick your door, explain the math
+- **words:** what is gopod, what am i looking at, what is this, what's this, where do i start, meet the cast, your first five minutes, where do i go, explain the math
 - **summary:** Now that you're here, you can GOPOD Yourself!
 
 ---
@@ -32,9 +32,9 @@ Now that you're here, you can GOPOD Yourself! Lol
 | The system window, the comm check, the system audit | | |
 | Two Vectors | One Vector: built, not live-tested yet | |
 
-## Pick your door
+## Where do you want to go?
 
-| Door | Where it goes |
+| Pick one | Where it goes |
 |---|---|
 | **Watch it** | The livestream and its contest, *AI Wordplay! Explain the MAth!* - and the clips. [LIVESTREAM.md](LIVESTREAM.md) · [SOCIAL_MEDIA.md](SOCIAL_MEDIA.md) |
 | **Book it** | Two real robots at your bingo night, birthday, classroom, bar or BBQ - live or scripted. [BOOKING.md](BOOKING.md) |
@@ -195,7 +195,7 @@ How: [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md#how-many-robots).
 
 ## Where it leads
 
-GOPOD is the build behind a lot of doors. These are the ones I'm chasing - the same build works
+GOPOD can be built into a lot of things. These are the ones I'm chasing - the same build works
 for yours:
 
 - **Local gigs** - birthdays and BBQs to start, paid and volunteer: [BOOKING.md](BOOKING.md).

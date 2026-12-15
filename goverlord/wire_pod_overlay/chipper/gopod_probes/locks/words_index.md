@@ -36,7 +36,7 @@
 - words: mobile gear, gopod mobile, travels with gopod, rig, three networking modes, where it deploys, gopod layer, power modes, one deployment produces, offline first doctrine, running offline, vehicle as a staging area, current state, gopod yahmm, no internet, offline, battery, power, outdoors, park, basement, in a car, where can you go, anywhere, gear, crate, crates, dolly, jetson, power station, hardware, setup, mobile, gig, gigs, equipment, junk, session, sessions, booking, bookings, assignment
 
 ## README.md
-- words: gopod, working today in progress planned, pick your door, i want this, gopod really is, first five minutes, meet the cast, rest of the cast, rig, build it with me, where it leads, privacy and safety, where it stands, builders, credits, other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, gear, equipment, junk
+- words: gopod, working today in progress planned, i want this, gopod really is, first five minutes, meet the cast, rest of the cast, rig, build it with me, where it leads, privacy and safety, where it stands, builders, credits, other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, gear, equipment, junk
 
 ## SOCIAL_MEDIA.md
 - words: social media, channel, socials, one platform one job, niche pillars, help wanted, call for help, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle, niche pillar, content pillars, pinterest, niche content, need help, looking for help, hiring, social media help, livestream help, volunteer, join the team, work with you
@@ -54,7 +54,7 @@
 - words: session, session and runs, runs, every run s warm up, page away, stop skip replay, record session, thanks ending, mic usb and battery watches, the session, a session, replay a session, the thanks ending, stop run, gig, gigs, sessions, booking, bookings, assignment
 
 ## alias_play_studio/04_CHAT.md
-- words: chat, one door, lanes, numpad push to talk, native wire pod answers, face recognition, answers addressing and all, live reply, steps of a reply, reply clean up, brobots math, explain the math, weather, search, pictures described to the brobots, chat page and its bubbles, chat bubbles window the machine, bubble kinds and headers, chat rules, golden the generating template, highlight and word reveal, pictures, system window, more cool parts, the one door, ways in, answer chain, thought bubbles
+- words: chat, words reach the brobots, one way in, lanes, numpad push to talk, native wire pod answers, face recognition, answers addressing and all, live reply, steps of a reply, reply clean up, brobots math, explain the math, weather, search, pictures described to the brobots, chat page and its bubbles, chat bubbles window the machine, bubble kinds and headers, chat rules, golden the generating template, highlight and word reveal, pictures, system window, more cool parts, how words reach the brobots, ways in, answer chain, thought bubbles
 
 ## alias_play_studio/05_VOICES_AND_SOUND.md
 - words: voices and sound, speaks with which voice, volume, the voices, who speaks, master volume
@@ -249,7 +249,7 @@
 - words: system texts, gopod system texts, system reload, robot call, system edit, system extras, system locate, system more, system play, system robots, system search, system set, system tests, system tour, system voices, system window more, thinking line, lingo improver, scrolls, value points golden, voice profiles, typed system, system check, system status, voices report, probers make, robots off, run check, system alias
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
-- words: company
+- words: company, mission
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
 - words: crushn8r crewd news station, crushn8r crew d news station, about, crew here, history
