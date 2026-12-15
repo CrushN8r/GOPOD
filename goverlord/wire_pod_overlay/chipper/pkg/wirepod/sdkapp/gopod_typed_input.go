@@ -21,7 +21,7 @@ func gopodTypedInputHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	wirepod_ttr.GopodAllFirstPick(r.FormValue("text"), r.FormValue("first"))
 	logger.Println("GOPOD_PICK typed to=" + wirepod_ttr.GopodESNLabel(r.FormValue("serial")))
-	if !wirepod_ttr.GopodIsAdmin(r.RemoteAddr) {
+	if !wirepod_ttr.GopodIsAdminRequest(r) {
 		pass, how, note := wirepod_ttr.GopodVisitorLine(r.RemoteAddr, r.FormValue("visitor"), r.UserAgent(), r.FormValue("text"))
 		w.Header().Set("Content-Type", "application/json")
 		if !pass {
@@ -201,7 +201,7 @@ func gopodPageShownHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	shown := r.FormValue("shown") != "0"
-	admin := wirepod_ttr.GopodIsAdmin(r.RemoteAddr) && r.FormValue("viewer") != "1"
+	admin := wirepod_ttr.GopodIsAdminRequest(r) && r.FormValue("viewer") != "1"
 	if !admin {
 		wirepod_ttr.GopodVisitorSeen(r.RemoteAddr, r.FormValue("visitor"), r.UserAgent())
 	}
@@ -223,7 +223,7 @@ func gopodPageShownHandler(w http.ResponseWriter, r *http.Request) {
 // gopodEscapeHandler: the page's Esc - whatever is running stops (wirepod_ttr.GopodEscape); with
 // nothing running, the page skips instead.
 func gopodEscapeHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost || !wirepod_ttr.GopodIsAdmin(r.RemoteAddr) {
+	if r.Method != http.MethodPost || !wirepod_ttr.GopodIsAdminRequest(r) {
 		http.Error(w, "admin POST only", http.StatusForbidden)
 		return
 	}
@@ -234,7 +234,7 @@ func gopodEscapeHandler(w http.ResponseWriter, r *http.Request) {
 // gopodBrobotOrderHandler: Brobot 1's and Brobot 2's serials, in order, for the admin page's
 // battery icons (Wire-Pod's own page names each by its serial).
 func gopodBrobotOrderHandler(w http.ResponseWriter, r *http.Request) {
-	if !wirepod_ttr.GopodIsAdmin(r.RemoteAddr) {
+	if !wirepod_ttr.GopodIsAdminRequest(r) {
 		http.Error(w, "admin only", http.StatusForbidden)
 		return
 	}
