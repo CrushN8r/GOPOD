@@ -47,8 +47,9 @@ COPY --from=builder /opt/GOPOD /opt/GOPOD
 
 RUN chmod +x /opt/wire-pod/setup.sh /opt/wire-pod/chipper/start.sh /opt/wire-pod/docker/entrypoint.sh
 
-# The admin list (the addresses that get the admin page) lives in the saved data, so a rebuild keeps it.
-RUN ln -s /data/gopod_admin_addresses /opt/.gopod_admin_addresses
+# GOPOD's "~/" files are root's home (/opt here, as HOME). The admin list (the addresses and devices
+# that get the admin page) lives in the saved data, so a rebuild keeps it.
+RUN usermod -d /opt root && ln -s /data/gopod_admin_addresses /opt/.gopod_admin_addresses
 
 WORKDIR /opt/wire-pod
 VOLUME ["/data"]
