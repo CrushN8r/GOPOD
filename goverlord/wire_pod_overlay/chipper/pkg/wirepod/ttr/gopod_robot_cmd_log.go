@@ -239,14 +239,31 @@ func gopodSoundsToPage() {
 			logger.Println("GOPOD_SOUND_PAGE not found (private media not on this machine?): " + f)
 		}
 	}
+	_ = gopodMkdirAll(folder, 0o755)
 	for _, f := range files {
-		data, err := os.ReadFile(f)
-		if err == nil {
-			_ = gopodMkdirAll(folder, 0o755)
-			err = gopodWriteFile(filepath.Join(folder, filepath.Base(f)), data, 0o644)
-		}
-		if err != nil {
-			logger.Println("GOPOD_SOUND_PAGE copy failed: " + err.Error())
+		if err := gopodSoundLink(f, filepath.Join(folder, filepath.Base(f))); err != nil {
+			logger.Println("GOPOD_SOUND_PAGE link failed: " + err.Error())
 		}
 	}
+}
+
+// gopodSoundLink: the page's entry for a sound is a link to its one source file (a song's own
+// folder, the shared sounds folder) - never a copy, and never written through: an old copy or
+// link is removed first, so the source stays untouched.
+func gopodSoundLink(src, entry string) error {
+	abs, err := filepath.Abs(src)
+	if err != nil {
+		return err
+	}
+	if cur, err := os.Readlink(entry); err == nil && cur == abs {
+		return nil
+	}
+	if err := os.Remove(entry); err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if err := os.Symlink(abs, entry); err != nil {
+		return err
+	}
+	gopodOwn(entry)
+	return nil
 }
