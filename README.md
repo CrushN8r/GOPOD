@@ -144,7 +144,7 @@ Two robot bodies, four Brobot personas, and a whole crew of voices - every one o
 
 ---
 
-The rest of the cast - each one a voice in the chat, on a numpad key. Reveal these, in order, in your own words:
+The rest of the cast - each one a voice in the chat, on a numpad key:
 1. CHALK BORED and PLAYHEAD ZUMINTU, the news crew - CHALK runs the display on KP7, PLAYHEAD runs the session on KP8 - Gomads indoors, and reporters on location.
 2. The interns: Git Repo, the tech intern, and Cache PYC, the display and social media intern - KP3 and KP4. Their voices are live now; their Cozmo robot bodies are coming.
 3. The security guards: Intel 404 PNFH and Intel 404 PNFT, watching the Brobots' batteries - KP5 and KP6. Voices live now, Moorebot Scout bodies coming. And Cameo, the social media Gomad, is on KP9.

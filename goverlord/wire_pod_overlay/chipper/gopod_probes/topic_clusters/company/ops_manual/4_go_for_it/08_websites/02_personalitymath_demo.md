@@ -14,7 +14,7 @@
 
 ---
 
-Personality math. Reveal these, in order, in your own words:
+Personality math:
 1. Pick an idea. Have a website by dinner.
 2. personalitymath.crushn8r.net is the trick, not a real website - a made-up niche corner about how people are wired, seven "Is this you?" lines, like "You Read the Room Before the Room Knows It's Been Read." You slow down on one: that little huh is the content working, not the site.
 3. The build is trivial. The content is the engine.

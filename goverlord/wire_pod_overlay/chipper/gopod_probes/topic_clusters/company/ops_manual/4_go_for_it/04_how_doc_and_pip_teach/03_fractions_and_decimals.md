@@ -17,7 +17,7 @@
 
 ---
 
-Fractions and decimals - Doc's lesson, the Math Aftermath way: Pip gets it wrong, Doc's key fixes it. Reveal these, in order, in your own words:
+Fractions and decimals - Doc's lesson, the Math Aftermath way: Pip gets it wrong, Doc's key fixes it:
 1. Fraction to decimal: divide the top by the bottom. A half is 0.5, a quarter is 0.25, three quarters is 0.75.
 2. Decimal to fraction: put the digits over 10, 100 or 1000, then simplify. 0.5 is 5 tenths, which is a half. 0.125 is 125 thousandths, which is an eighth.
 3. Some decimals never stop. A third is 0.3 repeating, two thirds is 0.6 repeating, a ninth is 0.1 repeating.

@@ -5,7 +5,7 @@
 
 ---
 
-The Brobots' nap (the Baby Brobots song). Reveal these, in order, in your own words:
+The Brobots' nap (the Baby Brobots song):
 1. They remember little before napping, cupped in a pair of hands after finally being rescued by Ron.
 2. Everything went dark until Wire-Pod brought them back, where Ron found them.
 3. They remember waking together, ready to party.

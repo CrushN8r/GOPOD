@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-The GOPOD system. Reveal these, in order, in your own words:
+The GOPOD system:
 1. System commands are typed on the chat page's keyboard, or picked in the system menu - a fixed list of edits and reads, never a terminal command.
 2. The speaker icon opens the system menu; it leads you like a tour guide, one group at a time.
 3. Every write goes to system-undo - an edit Wire-Pod wouldn't start with is put back at once.

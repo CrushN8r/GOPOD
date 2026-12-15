@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-Rules and tests. Reveal these, in order, in your own words:
+Rules and tests:
 1. The golden path for a new move: bench it in phcal, check it live, give it its note type, put it in a song.
 2. Troubleshooting starts with watching Wire-Pod's journal for GOPOD's markers.
 3. Tests lock behaviour: they run before every deploy, and if one fails, nothing deploys.

@@ -64,7 +64,7 @@ page is `webroot/js/gopod_brobots_chat.js` with `gopod_chat_bubbles.css`. Songs 
 
 ---
 
-The alias play studio: GOPOD's reference manual. Reveal these, in order, in your own words:
+The alias play studio: GOPOD's reference manual:
 1. How two Vectors learn a song, how a session and its runs work, and how the Brobots chat page behaves, rule by rule.
 2. Every song rule, chat-page rule, command and setting is written once, with the code that does it and the test that locks it.
 3. GOLDEN means proven live and locked - changed only with the owner's OK.

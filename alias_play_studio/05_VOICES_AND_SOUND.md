@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-Voices and sound. Reveal these, in order, in your own words:
+Voices and sound:
 1. Each persona speaks with its own voice; a host's robot voice effects sit on top of its pitch.
 2. One master volume: every sound the chat page plays - voices, the djent, the sting, songs, weather - plays at it.
 3. Speech starts 0.4 s after an animation.

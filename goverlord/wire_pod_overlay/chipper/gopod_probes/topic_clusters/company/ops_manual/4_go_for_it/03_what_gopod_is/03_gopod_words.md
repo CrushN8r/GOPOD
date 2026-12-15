@@ -14,7 +14,7 @@
 
 ---
 
-GOPOD words. Reveal these, in order, in your own words:
+GOPOD words:
 1. "Golden" - tested and proven to work.
 2. "Dinner before dessert" - finish and prove the thing that's real before building the next exciting thing. With GOPOD, the dessert is the main course. This project is a demo of a demo of a demo.
 3. A name you remember is a door you can find again - nobody else made up "Brobots" or "GOPOD Yourself," so typing it only leads back here.

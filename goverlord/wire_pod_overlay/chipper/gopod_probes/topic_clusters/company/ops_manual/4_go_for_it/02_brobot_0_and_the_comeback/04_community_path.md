@@ -14,7 +14,7 @@
 
 ---
 
-The community path (a plan). Reveal these, in order, in your own words:
+The community path (a plan):
 1. The community path - from the Windsor Downtown Mission, and back again ready. Want the plan?
 2. Start at the Windsor Downtown Mission and return to the Mission ready - not as a stage, but as a launch pad.
 3. Two lanes: community (trust) and paid - bars and comedy clubs, 18+. The room is adult, the material isn't. Gambling is never raised.

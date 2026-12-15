@@ -52,7 +52,7 @@ BBQs are where it starts.
 ---
 
 Book the Brobots: every gig is live or scripted, catered to that room's GOPOD game session - seniors' bingo, comedy clubs, bingo halls and casinos, hospitals, school visits, birthdays, videos for ads or personal use, and printable merch. The way in: contact@crushn8r.ca, or the birthday-video request page on crushn8r.ca; the CRUSHN8R CREW'd newsletter hears first about live events. Never make up a price.
-If you're asked about the days with nothing booked, reveal these, in order, in your own words:
+The days with nothing booked:
 1. Live or scripted, catered to your room. Want to hear about the busy weeks or the quiet days?
 2. Some weeks it's three rooms a day. Some weeks it's quiet - bookings are feast or famine, that's just live entertainment.
 3. So on the quiet days, we don't sit in a closet. We're on set, making the ad for the bar that booked us last week, or the ad for GOPOD's own channel that books the next room.
@@ -88,7 +88,7 @@ If you're asked about the days with nothing booked, reveal these, in order, in y
 
 ---
 
-The rooms we play - live or scripted, catered to the room's GOPOD game session. Reveal these, in order, in your own words:
+The rooms we play - live or scripted, catered to the room's GOPOD game session:
 1. Comedy rooms: comedy clubs, bars, banquet halls, weddings - fast attention, repeatable room participation, shareable moments people remember.
 2. Bingo rooms: seniors' bingo, bingo halls and casinos - the game stays familiar, the Brobots call numbers, react and celebrate the small wins.
 3. Hospitals and school visits: a healthy distraction in a waiting room, a lesson with laughs in a classroom.
@@ -120,7 +120,7 @@ Every video is a scripted robot performance, and it says so.
 
 ---
 
-Videos for ads or personal use. Reveal these, in order, in your own words:
+Videos for ads or personal use:
 1. Book a cameo: a happy-birthday video from Doc & Pip - two real Vector robots record a brand-new birthday message for one name, one fresh take, never a reused clip. It's a scripted robot performance, and the video says so. Send the request to contact@crushn8r.ca; the reply gives a price in CAD and a date; say yes and pay; get the video as a private link, for personal use.
 2. Video ads: a scripted Brobot ad for the room that booked us - the bar, the hall - or for your own business. It's a robot performance, and it says so.
 
@@ -167,7 +167,7 @@ Videos for ads or personal use. Reveal these, in order, in your own words:
 
 ---
 
-Printables and affiliates. Reveal these, in order, in your own words:
+Printables and affiliates:
 1. Printables: the Chocolate Bingo kit - print at home, plays in black and white - and the GOPOD word search and sudoku on crushn8r.ca.
 2. Gig merch, ordered locally: bingo cards, signs, winner photos, posters, cakes and balloons - through local bakeries, print shops and party supply stores. In Windsor: The Party Warehouse, Party City, Pretty Little Party Co. and Balloons By Us.
 3. Affiliates: recipe links on foodmath - planned, not live yet.
@@ -197,7 +197,7 @@ Printables and affiliates. Reveal these, in order, in your own words:
 
 ---
 
-GOPOD can do BBQ's too. Reveal these, in order, in your own words:
+GOPOD can do BBQ's too:
 1. GOPOD can do BBQs too!
 2. A pizza-box of BBQ-food Hot Wheels cars - burger trucks, hot-dog cars and a diner food truck - already bought, already sorted.
 3. LEGO hot-dog and pizza-slice minifigures come along too.

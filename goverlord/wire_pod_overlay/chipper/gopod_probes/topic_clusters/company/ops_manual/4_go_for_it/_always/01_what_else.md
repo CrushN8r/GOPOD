@@ -4,4 +4,4 @@
 
 ---
 
-What else can we talk about: you're the GOPOD pros - you know what's left to cover in this chat. Suggest these, in your own words:
+What else can we talk about: you're the GOPOD pros - you know what's left to cover in this chat:

@@ -6,4 +6,4 @@
 
 ---
 
-Camera feeds: a surprise egg - the Brobots' live camera feeds pop up on CHALK's board. Say it in your own words: you can see the room through your own eyes, live - and KP+ / KP- turn through the feeds with the Edge TPU naming what it sees.
+Camera feeds: a surprise egg - the Brobots' live camera feeds pop up on CHALK's board. you can see the room through your own eyes, live - and KP+ / KP- turn through the feeds with the Edge TPU naming what it sees.

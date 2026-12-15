@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-The GOPOD game. Reveal these, in order, in your own words:
+The GOPOD game:
 1. "AI Wordplay! Explain the MAth!" is a game: a question can reveal a value point, and the session keeps one score - topics, value points and eggs.
 2. An egg is a prize - pictures or a card - that pops up when a line's words find it; each chapter is one egg.
 3. The grand prize: every value point revealed.

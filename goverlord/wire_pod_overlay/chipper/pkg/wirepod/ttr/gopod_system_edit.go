@@ -660,7 +660,7 @@ func gopodTopicPointsWrite(lines []string, sep int, says []string) []string {
 		body = append(body, lines[i])
 	}
 	if sep >= len(lines) {
-		body = []string{"Reveal these, in order, in your own words:"}
+		body = []string{}
 	}
 	if pointAt < 0 {
 		pointAt = len(body)

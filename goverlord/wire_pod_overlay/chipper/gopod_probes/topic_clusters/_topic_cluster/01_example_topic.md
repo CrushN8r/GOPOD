@@ -20,7 +20,7 @@
 
 ---
 
-The rig: mobile gear for local gigs. Reveal these, in order, in your own words:
+The rig: mobile gear for local gigs:
 1. One dolly, two crates: Lower Crate 1 is the power station, the Anker Solix C1000. Upper Crate 2 is GOPOD Compute.
 2. GOPOD Compute: the Jetson Orin NX 16GB that runs the local AI and Wire-Pod, the Wi-Fi hotspot that links the two Vectors, the Coral Edge TPU, the mic and the numpad.
 3. No internet needed - roll in, plug in, party.

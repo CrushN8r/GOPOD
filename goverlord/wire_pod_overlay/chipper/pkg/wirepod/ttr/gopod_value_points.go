@@ -374,9 +374,6 @@ func gopodArrangeSummary(summary string) string {
 func gopodArrange(fact string) string {
 	a := gopodBrobotsSettings.Arrange
 	t := strings.TrimSpace(fact)
-	if note := strings.TrimSpace(gopodBrobotsSettings.BrainChain.TwoMatchesLine); note != "" {
-		t = strings.TrimSpace(strings.TrimPrefix(t, note))
-	}
 	if i := strings.Index(t, "Its topics:"); i >= 0 {
 		t = strings.TrimSpace(t[:i])
 	}

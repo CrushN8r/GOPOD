@@ -583,7 +583,6 @@ type gopodBrobotsSettingsFile struct {
 		LookupSkip        []string          `json:"lookup_skip"`
 		NonsenseLine      string            `json:"nonsense_line"`
 		SameWords         string            `json:"same_words"`
-		TwoMatchesLine    string            `json:"two_matches_line"`
 		RouteRep          string            `json:"route_rep"`
 		RouteOther        string            `json:"route_other"`
 		RouteAgain        string            `json:"route_again"`

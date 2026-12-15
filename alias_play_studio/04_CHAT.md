@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-How your words reach the Brobots. Reveal these, in order, in your own words:
+How your words reach the Brobots:
 1. Every line comes in one way - typed, numpad, mic or said to the robot himself - checked in one order.
 2. A live reply is built from the answer chain - a list in the settings, not code order.
 3. Every bubble is built on one template, made whole before it shows.

@@ -642,11 +642,6 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 			}
 		}
 	}
-	if len(picked) >= 2 {
-		if line := strings.TrimSpace(gopodBrobotsSettings.BrainChain.TwoMatchesLine); line != "" {
-			facts = append(facts, line)
-		}
-	}
 	for _, c := range picked {
 		take(c, chars, false)
 		queue = append(queue, c)

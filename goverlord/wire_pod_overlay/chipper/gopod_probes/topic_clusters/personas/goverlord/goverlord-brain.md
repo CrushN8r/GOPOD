@@ -66,7 +66,6 @@
 21. nonsense_line: What is '{asked}'? I don't know - let's start at README.md.
 22. real_words: what, who, where, when, why, how, which, whose, do, does, did, is, are, was, were, can, could, will, would, should, have, has, had, you, your, i, me, my, we, our, us, he, she, they, it, this, that, the, a, an, and, or, but, not, no, yes, of, to, in, on, at, for, with, about, from, hi, hello, hey, thanks, please, ok, okay, tell, show, give, say, start, stop, go, get, make, like, good, bad
 23. same_words: rig, gear, equipment, junk / gig, gigs, session, sessions, booking, bookings, assignment
-24. two_matches_line: Two things match this question - answer both, briefly, only as far as your job allows; for the rest, name who does it.
 25. route_rep: Brobot 1
 26. route_other: Not my job - {owner} handles this: say so in one line, send them to {owner}, and stop.
 27. route_again: Asked again, still not my job: send them to {rep}, our GOPOD rep, or README.md - one line, and stop.

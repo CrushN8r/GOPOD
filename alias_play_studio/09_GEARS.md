@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-The gears. Reveal these, in order, in your own words:
+The gears:
 1. GOPOD's game engine is built like a geared bicycle: the gears are fixed parts.
 2. The chain binds the gears, and the derailleurs shift the chain between gears live - every run goes through the same chain.
 3. Once a gear is locked, only its teeth - the values - are tuned. The gear stays the gear.

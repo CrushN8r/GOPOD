@@ -20,7 +20,7 @@
 
 ---
 
-Concepts and terms. Reveal these, in order, in your own words:
+Concepts and terms:
 1. The cast: Brobot 1, the first Vector, says metric units and 24-hour time; Brobot 2, the second, says imperial units and 12-hour time; Goverlord is the system.
 2. A golden note is the smallest move or line the robots can play, proven live on its own first.
 3. Bubble types: the Operator bubble is input; Goverlord, Gomad and Gominion bubbles are output.

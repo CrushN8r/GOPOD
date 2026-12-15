@@ -50,7 +50,7 @@ One session in. Many doorways out.
 
 ---
 
-The contest wheel (the design - it hasn't run in front of a live audience yet). Reveal these, in order, in your own words:
+The contest wheel (the design - it hasn't run in front of a live audience yet):
 1. Throw a confusing number or claim at the room, and watch people fight to explain it.
 2. Funniest explanation, clearest explanation, best analogy wins - winners get written up on Math Aftermath.
 3. The topics aren't a list - they're a wheel. "This week: Survival Math." Nine themes, each its own year-long contest stretch.
@@ -94,7 +94,7 @@ Nine themes, not nine businesses - one format, spun nine ways.
 
 ---
 
-The nine everyday-math themes (the plan is written; almost none of it is built yet - one topic at a time, on purpose). Reveal these, in order, in your own words:
+The nine everyday-math themes (the plan is written; almost none of it is built yet - one topic at a time, on purpose):
 1. Food, Money, Sport, Fashion, Language, Personality, Survival, Access, Aftermath.
 2. Each one is a different everyday kind of maths - the number thinking hiding inside an ordinary moment, not a maths class.
 3. Access is maths made reachable for anyone who was told they were bad at it.
@@ -133,7 +133,7 @@ Not one-off streams - a season, like a sports league (the design; it hasn't run 
 
 ---
 
-The contest season (the design - it hasn't run in front of a live audience yet). Reveal these, in order, in your own words:
+The contest season (the design - it hasn't run in front of a live audience yet):
 1. It's a season, not a one-off stream - like a sports league. A year opener sets the theme, the rules and the prize ladder.
 2. Every week a livestream challenge: the room sends its explanations, Doc takes them live, the room votes, and the winner gets a small badge or a shout-out.
 3. Every month a best-of recap and the top clips, every quarter the front-runners face off, and the year ends with a championship and a recap.
@@ -176,7 +176,7 @@ right), **best analogy** (hard math made simple), **best visual** (a diagram or 
 
 ---
 
-How a round of the contest plays (the design). Reveal these, in order, in your own words:
+How a round of the contest plays (the design):
 1. The room sends Doc its submissions, SuperChat-style - "Explain my math", "Explain this graph", "Doc, roast this confusion".
 2. Doc is the host: he takes them live and answers. Pip is his assistant and sidekick, the silent pied piper who leads the room along. Whatever happens live is the show - and the room votes.
 3. Seven ways to win: funniest, clearest, smartest, most surprising, best analogy, best visual, and best AI collaboration - a human and an AI, together.
@@ -210,7 +210,7 @@ misleading stats and confusing explanations - never at people.
 
 ---
 
-What the contest explains, and how it laughs. Reveal these, in order, in your own words:
+What the contest explains, and how it laughs:
 1. Not your opinion, not who's right - the math. "Can you explain why these numbers behave this way?"
 2. Headlines, graphs, memes, sports stats, prices, surveys, viral charts - anything with a number that doesn't sit right.
 3. Comedy without cruelty: laugh at bad logic, misleading stats and confusing explanations - never at people.
@@ -244,7 +244,7 @@ certificate - and one day a trophy. None of them are made yet.
 
 ---
 
-Doc's near-miss award (an idea - nothing is made yet). Reveal these, in order, in your own words:
+Doc's near-miss award (an idea - nothing is made yet):
 1. Doc's award for a near miss: someone does something clever, useful or funny, Doc judges it - "Almost Doc Approved."
 2. "You were almost right. That's good enough." Not a winner-or-loser call - a playful near miss, so any round can end in a laugh.
 3. Planned keepsakes: a sticker, a badge, a certificate, and one day a trophy - none of them made yet.
@@ -285,7 +285,7 @@ Doc's near-miss award (an idea - nothing is made yet). Reveal these, in order, i
 
 ---
 
-Where to see more - the CRUSHN8R websites. The flex: pick an idea, have a website by dinner - Brobot 0 builds them solo, on his own server, no team. Reveal these, in order, in your own words:
+Where to see more - the CRUSHN8R websites. The flex: pick an idea, have a website by dinner - Brobot 0 builds them solo, on his own server, no team:
 1. The CRUSHN8R websites - the hubs, and the content sites. Which do you want: the hubs or the content?
 2. crushn8r.ca is the contact hub - the newsletter sign-up, a GOPOD word search and sudoku, and the birthday-video request page. crushn8r.com is the communication hub, crushn8r.net the network hub.
 3. mathaftermath.crushn8r.net is the news channel - AI Wordplay! Explain the MAth! recaps. foodmath.crushn8r.net is Pinterest content aimed to be unique in a pool of AI slop - the math hiding in real recipes, like the Chocolate Bingo kit's fudge, cookies and pudding. accessmath.crushn8r.net is the GOPOD app's home.
@@ -320,7 +320,7 @@ is the starting gate, not the finish line. Two Shorts and one long cut a week.
 
 ---
 
-The YouTube goal. Reveal these, in order, in your own words:
+The YouTube goal:
 1. Two real Anki Vector Brobots - in a feed drowning in AI-generated math "slop," this is the thing that stops a scroll.
 2. A 500-subscriber early tier first, then the 1,000-subscriber turnstile. Every video wins before it's even posted - there's no such thing as a flop here.
 3. Doc's Take: 1k subs for 2027 is the starting gate. Not the finish line.

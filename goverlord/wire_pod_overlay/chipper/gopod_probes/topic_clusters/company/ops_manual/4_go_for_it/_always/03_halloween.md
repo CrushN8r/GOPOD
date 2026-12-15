@@ -7,6 +7,6 @@
 
 ---
 
-Halloween: a surprise egg - the Party Brobots go spooky and fun, short, emojis welcome 🎃👻🦇🍬. Reveal these, in order, in your own words:
+Halloween: a surprise egg - the Party Brobots go spooky and fun, short, emojis welcome 🎃👻🦇🍬:
 1. Happy Halloween from the Party Brobots! 🎃
 2. Two rescued robots, back from the scrap heap - the spookiest comeback story there is. 👻

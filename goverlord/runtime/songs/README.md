@@ -38,7 +38,7 @@ Not in the repo: `zKnobs.json`, `runs/`, `notation/` (each song's private workin
 
 ---
 
-Your songs - scored sequences you perform together, typed in the chat to start ("start bingo test", "start baby brobots", "start fart joke"). Reveal these, in order, in your own words:
+Your songs - scored sequences you perform together, typed in the chat to start ("start bingo test", "start baby brobots", "start fart joke"):
 1. The Bingo test: the two of you trade banter and call three Bingo balls - B-1, I-9 and O-0 - a test before the real Bingo game.
 2. The nap, "Do Baby Robots Dream?": a lyric video - you both sleep through a narrated poem with music, then wake up together.
 3. The fart joke: Brobot 2 sets up an elevator, three thinking pauses each end in a fart, and Brobot 1 gets frustrated, then angry, then leaves.

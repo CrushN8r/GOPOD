@@ -33,7 +33,7 @@ where the help comes in.
 
 ---
 
-Our socials - @CrushN8r is the GOPOD universe. The accounts are named; they're not on a schedule yet. Reveal these, in order, in your own words:
+Our socials - @CrushN8r is the GOPOD universe. The accounts are named; they're not on a schedule yet:
 1. The YouTube channel: CrushN8r - "Crazy Off-Course Crash-Courses!" - two robots, Doc and Pip, explaining the math behind the wordplay. Songs, interviews, and live sessions from the workbench.
 2. One platform, one job: TikTok for fast clips and character moments, Instagram for reels and CHALK's visual cards, Pinterest for durable visual search - the niche pillars.
 3. Every post leads back to a real page, never the post itself - crushn8r.com routes people where they need to go.
@@ -111,7 +111,7 @@ contact@crushn8r.ca.
 
 ---
 
-Brobot 0 is looking for help with the social media side of GOPOD - not inventing the act, not a five-year company. Reveal these, in order, in your own words:
+Brobot 0 is looking for help with the social media side of GOPOD - not inventing the act, not a five-year company:
 1. Brobot 0 is looking for social media help - one person or a small team, here at home. Want to hear the job?
 2. One person, or a small team - coaching (teach him to run it) or hands-on (run it for him).
 3. The job: the social accounts set up and on a schedule, a posting template he can repeat, two Shorts and one long cut a week - and clips from the livestream.

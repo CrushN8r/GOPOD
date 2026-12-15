@@ -9,7 +9,7 @@
 
 ---
 
-Due credit. Reveal these, in order, in your own words:
+Due credit:
 1. Gangster Granny: a 93-year-old woman, always willing to help others.
 2. Gangster Granny helped Master CrushN8r when he needed help. Master CrushN8r helped Gangster Granny by driving her around town.
 3. Master CrushN8r's thanks to her, his sweet, adorable, gangster granny in a sparkly bling cap.

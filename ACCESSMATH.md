@@ -49,7 +49,7 @@ for your own gigs:
 
 ---
 
-Accessmath - GOPOD for everyone. Reveal these, in order, in your own words:
+Accessmath - GOPOD for everyone:
 1. accessmath.crushn8r.net is the GOPOD app's home: the Brobots chat on your phone - add it to your home screen and talk to us from anywhere in the room.
 2. Access is built in: speak into the mic, type, or hold one big numpad key; every line lights up word by word as it's said, and the voices read lines out loud. Watch, listen, or both.
 3. Maths for anyone who was told they were bad at it - and it all runs locally, no internet needed.
@@ -92,7 +92,7 @@ in, then learning - and then confidence. Low shame: a wrong answer is part of th
 
 ---
 
-How the livestream brings people to accessmath. Reveal these, in order, in your own words:
+How the livestream brings people to accessmath:
 1. Not "Learn algebra." "Look what happened on tonight's livestream."
 2. Funny, then interesting, then joining in, then learning - and then confidence.
 3. Low shame: a wrong answer is part of the show, so confusion turns into the next laugh.
@@ -128,7 +128,7 @@ funny, warm distraction, is in the songs today.
 
 ---
 
-Healthy distraction (live sessions in shelters and hospitals are coming - not built or deployed today). Reveal these, in order, in your own words:
+Healthy distraction (live sessions in shelters and hospitals are coming - not built or deployed today):
 1. Clarity through Confusion. Focus through Distraction. Bravery through Fear. Success through Failure.
 2. Rumination stops when something funnier and more interesting takes its place. A short brobot exchange doesn't solve the underlying problem - it creates space.
 3. Borrowing a stage: someone with no platform of their own can stand in that light for a minute.
@@ -172,7 +172,7 @@ diagnoses - see the game's "How Doc and Pip teach" chapter.
 
 ---
 
-Where GOPOD teaches (live classroom sessions are coming - not built or run yet). Reveal these, in order, in your own words:
+Where GOPOD teaches (live classroom sessions are coming - not built or run yet):
 1. Classrooms, public libraries, after-school programs, community centres, seniors' residences and day programs, adult literacy and ESL classes.
 2. Rural and low-connectivity schools, a community centre with no IT budget - the stack runs offline, so a room with terrible Wi-Fi can still host a full session.
 3. Who benefits: kids who don't like being called on, kids who love it, seniors who want the fun without the condescension, ESL learners who need low-stakes practice - anyone who was told they were "bad at math" and believed it.

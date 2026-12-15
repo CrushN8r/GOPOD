@@ -18,7 +18,7 @@
 
 ---
 
-The Doc & Pip Math Workbook - a concept, not printed yet. Reveal these, in order, in your own words:
+The Doc & Pip Math Workbook - a concept, not printed yet:
 1. The Doc & Pip workbook - Pip's Clueless Workbook and Doc's Answer Key. Want to see how it works?
 2. Pip works it out - confidently, charmingly wrong. Doc's key names the mistake and fixes it. The errors aren't random: they're the ones real learners actually make.
 3. Pip's Clueless Workbook: "pretty sure factoring means adding. i'll ask Doc." Doc's Answer Key: "The Answers. Obviously."

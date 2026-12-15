@@ -670,9 +670,6 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 					rawRespText = gopodDropWebLinks(rawRespText)
 					rawRespText = gopodDropLLMReminder(rawRespText)
 					rawRespText = gopodDropQuestionEcho(rawRespText, transcribedText)
-					if note := strings.TrimRight(strings.TrimSpace(gopodBrobotsSettings.BrainChain.TwoMatchesLine), "."); note != "" {
-						rawRespText = strings.TrimSpace(strings.ReplaceAll(rawRespText, note, "")) // the brain's note read back
-					}
 					rawRespText = gopodCleanPolitics(rawRespText, transcribedText)
 					cue, body := gopodSplitCue(rawRespText) // the face cue stays in front
 					rawRespText = cue + gopodDropSelfAddress(esn, gopodDropSpeakerLabels(strings.TrimSpace(body)))

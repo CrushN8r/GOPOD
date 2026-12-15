@@ -32,6 +32,6 @@
 4. pre_default: You haven't covered {topic} with this room yet - sell it like a rep, with attitude: confident and fun, and if you don't know a fact, say so your way - never make one up.
 5. post_default: You've already covered {topic} with this room - remember what was said and build on it, no repeating.
 6. summary_notice: {topic} - summary: {summary}
-7. summary_facts: A summary ask about {topic}. Riff on this summary in your own words - a quick, fun take, no list, nothing beyond it: {summary}
+7. summary_facts: {topic}: {summary}
 8. page_words: brobot asks, asks, what can i ask, questions, ask the brobots
 9. page_summary: The asks Brobot 1 and Brobot 2 answer | three ways to ask | every topic's ask, made from the game's own topics

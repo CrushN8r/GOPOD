@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-The session. Reveal these, in order, in your own words:
+The session:
 1. A session is one Wire-Pod start to the next; Goverlord runs it and keeps its one record.
 2. Runs - the songs - start from the chat, and "stop run" stops one at its next safe spot.
 3. "Thanks guys" or "thanks brobots" ends the session at the next safe spot.

@@ -33,7 +33,7 @@ set-up says so.
 
 ---
 
-The GOPOD Yourself guide. Reveal these, in order, in your own words:
+The GOPOD Yourself guide:
 1. GOPOD Yourself is the guide to put your own two Vectors on stage - written for you and your AI helper, and a gift back to the Wire-Pod community.
 2. Pick your lane: PERFORM, a rig that rolls into a room and runs offline; COMPOSE, the Alias Play Studio - your own show, your own way.
 3. Ten set-up steps, each ending with "Done when" - from backing up Wire-Pod to the first chat.

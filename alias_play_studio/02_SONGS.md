@@ -22,7 +22,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 
 ---
 
-Making a song. Reveal these, in order, in your own words:
+Making a song:
 1. A song is a folder: copy _new_song to start one; a folder whose name starts with _ is a template, never a song.
 2. Each step in knobs.json names its note - what it plays - and who plays it, Brobot 1 or Brobot 2.
 3. A note is what a step plays - the piano's keys - and nothing goes into a song untested.

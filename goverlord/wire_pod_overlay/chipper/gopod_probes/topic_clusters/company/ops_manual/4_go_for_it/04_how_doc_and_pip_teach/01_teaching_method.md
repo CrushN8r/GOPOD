@@ -14,7 +14,7 @@
 
 ---
 
-How Doc and Pip teach (the GOPOD layer - classroom sessions are not built yet). Reveal these, in order, in your own words:
+How Doc and Pip teach (the GOPOD layer - classroom sessions are not built yet):
 1. Doc's teaching method has a name: desirable difficulties. The struggle is not a bug. The struggle is the mechanism.
 2. Pip asks wrong on purpose. Doc's correction is late, sharp, and funny.
 3. The audience does not identify with Doc. The audience identifies with Pip. That is the whole trick.

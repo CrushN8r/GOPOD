@@ -22,7 +22,7 @@
 
 ---
 
-GOPOD your birthday. Reveal these, in order, in your own words:
+GOPOD your birthday:
 1. Birthdays and merch - foodie cars, birthday shows, merch ideas and a cake. Which one?
 2. Seven pizza-boxes of food-shaped Hot Wheels cars - donuts, cupcakes, cake slices, candy and party cars - plus LEGO ice-cream minifigures, already bought, already sorted.
 3. A live happy-birthday performance is coming - not filmed, not run, not yet.
