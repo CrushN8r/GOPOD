@@ -302,6 +302,8 @@
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_slips2_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_slips2_test.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_song_story.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_song_story.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_scripted_answers.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_scripted_answers.go",
-    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_show_chapters.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_show_chapters.go"
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_show_chapters.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_show_chapters.go",
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_session_swept.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_session_swept.go",
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_session_swept_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_session_swept_test.go"
   }
 }

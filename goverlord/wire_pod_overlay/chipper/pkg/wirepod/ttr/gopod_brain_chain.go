@@ -219,6 +219,7 @@ func gopodBrainReset(keepPerformed ...bool) {
 	}
 	gopodBrainChain.recs = kept
 	gopodBrainChain.Unlock()
+	gopodSweptReset()    // a new session's experience
 	gopodJobRouteReset() // a new session, no strikes
 	gopodUnknownAsks.Store(0)
 }
@@ -359,7 +360,12 @@ func gopodBrainFacts(self, question string) map[string]string {
 	} else {
 		m["{fact}"] = gopodBrainFact(self)
 		if m["{fact}"] == "" && !gopodHasQuestionFacts(self) {
-			m["{fact}"], _ = gopodLookupFact(self, question)
+			// what the session already swept first: drill past it, or answer from it
+			fact, _, swept := gopodLookupFactSwept(self, question, gopodSweptRecall())
+			m["{fact}"] = fact
+			for card, points := range swept {
+				gopodSweptAdd(card, points)
+			}
 		}
 	}
 	return m

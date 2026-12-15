@@ -494,7 +494,17 @@ func gopodLookupFor(c gopodLookupCard, self string) bool {
 // other lines that say the question's words, no line twice, at most brain_chain.lookup_chars a
 // card; and their names, for LOOKED UP.
 func gopodLookupFact(self, question string) (fact string, sources []string) {
+	fact, sources, _ = gopodLookupFactSwept(self, question, nil)
+	return fact, sources
+}
+
+// gopodLookupFactSwept: gopodLookupFact, drilling past what the session already swept - recalled
+// is card -> the points already given (gopodSweptRecall; nil: none). A card's points already given
+// are left out, so it gives its next ones; with none new, it gives the ones already given (the
+// brain has enough to answer). sweptBy: card -> the points this look-up gave.
+func gopodLookupFactSwept(self, question string, recalled map[string][]string) (fact string, sources []string, sweptBy map[string][]string) {
 	question = gopodFollowUpAsk(question)
+	sweptBy = map[string][]string{}
 	chars := gopodBrobotsSettings.BrainChain.LookupChars
 	skipCard := map[string]bool{}
 	if self != "" {
@@ -508,12 +518,17 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 	words := gopodLookupMeaningful(question)
 	var facts []string
 	said := map[string]bool{}
+	for _, points := range recalled {
+		for _, p := range points {
+			said[strings.ToLower(p)] = true
+		}
+	}
 	byName := map[string]gopodLookupCard{}
 	for _, c := range gopodLookupCards() {
 		byName[strings.ToLower(filepath.Base(c.Path))] = c
 	}
 	listed := map[string]bool{}
-	cardText := func(c gopodLookupCard, chars int, swept bool) string {
+	cardText := func(c gopodLookupCard, chars int, swept bool) (string, []string) {
 		var lines []string // the card's flat value points, each said once in the whole look-up
 		n := 0             // the card's lines that gave a point
 		add := func(l string) {
@@ -572,13 +587,13 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 			}
 		}
 		if len(lines) == 0 {
-			return ""
+			return "", nil
 		}
 		t := strings.Join(lines, " | ")
 		if chars > 0 && len(t) > chars {
 			t = gopodCut(t, chars)
 		}
-		return "[" + strings.TrimSpace(gopodPersonaFill("", t)) + "]"
+		return "[" + strings.TrimSpace(gopodPersonaFill("", t)) + "]", lines
 	}
 	take := func(c gopodLookupCard, chars int, swept bool) {
 		name := filepath.Clean(c.Path)
@@ -590,8 +605,16 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 		if skipCard[name] || chars < 0 { // listed only: the link budget is spent
 			return
 		}
-		if t := cardText(c, chars, swept); t != "" {
+		t, points := cardText(c, chars, swept)
+		base := filepath.Base(c.Path)
+		if t == "" && len(recalled[base]) > 0 {
+			t, points = "["+strings.Join(recalled[base], " | ")+"]", nil
+		}
+		if t != "" {
 			facts = append(facts, t)
+		}
+		if len(points) > 0 {
+			sweptBy[base] = points
 		}
 	}
 	most := gopodBrobotsSettings.BrainChain.LookupChainMax
@@ -644,7 +667,7 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 			}
 		}
 	}
-	return strings.Join(facts, " "), sources
+	return strings.Join(facts, " "), sources, sweptBy
 }
 
 // gopodLookupMachineRE: a line that's a setting (a key: value), a build note or a path - not a fact
