@@ -49,7 +49,7 @@ RUN chmod +x /opt/wire-pod/setup.sh /opt/wire-pod/chipper/start.sh /opt/wire-pod
 
 # GOPOD's "~/" files are root's home (/opt here, as HOME). The admin list (the addresses and devices
 # that get the admin page) lives in the saved data, so a rebuild keeps it.
-RUN usermod -d /opt root && ln -s /data/gopod_admin_addresses /opt/.gopod_admin_addresses
+RUN sed -i "s#^root:\([^:]*\):0:0:\([^:]*\):/root:#root:\1:0:0:\2:/opt:#" /etc/passwd && grep -q "^root:.*:/opt:" /etc/passwd && ln -s /data/gopod_admin_addresses /opt/.gopod_admin_addresses
 
 WORKDIR /opt/wire-pod
 VOLUME ["/data"]
