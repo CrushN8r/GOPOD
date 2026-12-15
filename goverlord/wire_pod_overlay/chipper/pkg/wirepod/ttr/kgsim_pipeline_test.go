@@ -163,8 +163,8 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	if !(brobotIndex < esnIndex && esnIndex < auraIndex && auraIndex < coreIndex && coreIndex < shapeIndex && shapeIndex < guardIndex && scenarioIndex < questionIndex) {
 		t.Fatalf("prompt order brobot=%d esn=%d aura=%d core=%d shape=%d guard=%d; last message: facts=%d question=%d", brobotIndex, esnIndex, auraIndex, coreIndex, shapeIndex, guardIndex, scenarioIndex, questionIndex)
 	}
-	if strings.Count(systemPrompt, "AURA:") != 1 {
-		t.Fatal("the AURA line belongs once, at where am I - not again in the brain")
+	if strings.Count(systemPrompt, "WHERE: ") != 1 {
+		t.Fatal("the WHERE line belongs once, at where am I - not again in the brain")
 	}
 	if strings.Contains(systemPrompt, "GOPOD turns Bingo") {
 		t.Fatal("this question's facts are in the system block too - they go last, with the question")

@@ -19,8 +19,8 @@ func TestSessionAura(t *testing.T) {
 	if strings.Contains(line, "Visitors here") {
 		t.Fatalf("no visitors, yet the aura names some: %q", line)
 	}
-	// flat: [part of day, vibe] - no sentences
-	if want := "[" + gopodDayPart(time.Now().Hour()) + ", " + a["vibe_chat"] + "]"; line != want {
+	// flat: [where] [part of day, vibe] - no sentences
+	if want := "[" + a["where"] + "] [" + gopodDayPart(time.Now().Hour()) + ", " + a["vibe_chat"] + "]"; line != want {
 		t.Fatalf("fresh session's aura %q, want %q", line, want)
 	}
 }

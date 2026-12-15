@@ -118,16 +118,18 @@
 5. chat
 
 ## The brain's lines, in order (brain_chain.lines)
-1. AURA: {aura}
-2. FACT: {fact}
-3. RELEVANT MEMORY FOUND: {memory}
-4. ROOM: {room}
-5. ROUTE: {route}
-6. In the chat: voices heard this session - {voices}
+1. WHO: {who}
+2. WHERE: {aura}
+3. WHAT: {what}
+4. FACT: {fact}
+5. RELEVANT MEMORY FOUND: {memory}
+6. ROOM: {room}
+7. ROUTE: {route}
+8. In the chat: voices heard this session - {voices}
 
 ## The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
 <!-- The session aura: when and where, who's here, what's happening, the topics in play, the vibe, and Doc and Pip's tension when both are on stage. -->
-1. line: [{part}, {vibe}]
+1. line: [{where}] [{part}, {vibe}]
 2. where: live at GOPOD, in the room
 3. first: a fresh session - nobody's spoken yet
 4. chat: open chat - anyone can ask anyone

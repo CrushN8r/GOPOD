@@ -335,6 +335,8 @@ func gopodBrainFacts(self, question string) map[string]string {
 		"{my_works_with}":    gopodBrainCardSection(self, "Who works with me", "I work with "),
 		"{my_answers_to_me}": gopodBrainCardSection(self, "Who answers to me", ""),
 		"{full_self}":        gopodBrainFullSelf(self),
+		"{who}":              gopodBrainWho(self),
+		"{what}":             gopodBrainWhat(self),
 		"{fact}":             "",
 		"{memory}":           gopodBrainMemory(question),
 		"{time}":             gopodBrainTime(),
@@ -347,7 +349,8 @@ func gopodBrainFacts(self, question string) map[string]string {
 	if !gopodIsIntro(question) {
 		m["{aura}"] = gopodSessionAura()
 	} else {
-		m["{voices}"] = "" // an intro's brain is its FACT line alone
+		m["{voices}"] = "" // an intro's brain is its FACT line alone - it already says who and what
+		m["{who}"], m["{what}"] = "", ""
 	}
 	if gopodCommCheckRunning.Load() || gopodIsIntro(question) {
 		m["{fact}"] = gopodBrainIntroFact(m)
@@ -869,6 +872,58 @@ func gopodBrainCardSection(who, section, start string) string {
 		out = append(out, strings.TrimSuffix(p, "."))
 	}
 	return strings.Join(out, "; ")
+}
+
+// gopodBrainFlat: value points, flat - "[a | b]", the empty ones left out ("" with none).
+func gopodBrainFlat(parts ...string) string {
+	var kept []string
+	for _, p := range parts {
+		if p = strings.TrimSpace(p); p != "" {
+			kept = append(kept, p)
+		}
+	}
+	if len(kept) == 0 {
+		return ""
+	}
+	return "[" + strings.Join(kept, " | ") + "]"
+}
+
+// gopodBrainCardPoints: his card section's points, flat - each cut at its " - " (the point, not its
+// sentence), the start words dropped, "(to come)" left out; joined with ", ".
+func gopodBrainCardPoints(who, section, start string) string {
+	var out []string
+	for _, p := range strings.Split(gopodBrainCardSection(who, section, start), "; ") {
+		if at := strings.Index(p, " - "); at > 0 {
+			p = p[:at]
+		}
+		if p = strings.TrimSpace(p); p != "" {
+			out = append(out, p)
+		}
+	}
+	return strings.Join(out, ", ")
+}
+
+// gopodBrainWho: who am I - [name | nickname] [the people I work with], from his card.
+func gopodBrainWho(self string) string {
+	return strings.TrimSpace(gopodBrainFlat(gopodBrainCardPart(self, "My name"), gopodBrainCardPart(self, "My informal name (nickname)")) +
+		" " + gopodBrainFlat(gopodBrainCardPoints(self, "Who works with me", "I work with ")))
+}
+
+// gopodBrainWhat: what's my job - [job title] [answers to > answering to me], the chain of command
+// from his card: it sets the job, whatever the look-up found.
+func gopodBrainWhat(self string) string {
+	up := gopodBrainCardPoints(self, "Who I answer to", "I answer to ")
+	down := gopodBrainCardPoints(self, "Who answers to me", "")
+	chain := ""
+	switch {
+	case up != "" && down != "":
+		chain = "answers to " + up + " > answering to me: " + down
+	case up != "":
+		chain = "answers to " + up
+	case down != "":
+		chain = "answering to me: " + down
+	}
+	return strings.TrimSpace(gopodBrainFlat(gopodBrainCardPart(self, "My job title")) + " " + gopodBrainFlat(chain))
 }
 
 // gopodPersonaCompany: the company every persona works for - the label of the persona file with "##

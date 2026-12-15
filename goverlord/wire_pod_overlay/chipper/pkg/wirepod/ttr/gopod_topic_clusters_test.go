@@ -90,7 +90,7 @@ func TestBrainFromClusters(t *testing.T) {
 	if bc.CastMe != " (me)" || !strings.HasPrefix(bc.RemindersPart, " Reminders:") {
 		t.Errorf("backticked texts lost their space: %q %q", bc.CastMe, bc.RemindersPart)
 	}
-	if len(bc.IntroFact) != 5 || bc.IntroFact[0] != "I'm the proud {my_job_title}." || len(bc.Lines) != 6 || bc.Lines[0] != "AURA: {aura}" || bc.Lines[1] != "FACT: {fact}" || bc.Lines[2] != "RELEVANT MEMORY FOUND: {memory}" || bc.Lines[3] != "ROOM: {room}" || bc.Lines[4] != "ROUTE: {route}" || !strings.HasPrefix(bc.Lines[5], "In the chat:") {
+	if len(bc.IntroFact) != 5 || bc.IntroFact[0] != "I'm the proud {my_job_title}." || len(bc.Lines) != 8 || bc.Lines[0] != "WHO: {who}" || bc.Lines[1] != "WHERE: {aura}" || bc.Lines[2] != "WHAT: {what}" || bc.Lines[3] != "FACT: {fact}" || bc.Lines[4] != "RELEVANT MEMORY FOUND: {memory}" || bc.Lines[5] != "ROOM: {room}" || bc.Lines[6] != "ROUTE: {route}" || !strings.HasPrefix(bc.Lines[7], "In the chat:") {
 		t.Errorf("brain lines: %q %q", bc.IntroFact, bc.Lines)
 	}
 	if len(gopodBrobotsSettings.ReplyTighten.NotSentenceEnds) == 0 || !strings.Contains(gopodBrobotsSettings.Summary.FactsNote, "\n") {
