@@ -13,7 +13,7 @@
 
 ## Optional
 1. ask N: each value point's own question, so the point can be won
-2. value points - `say N`, `notes N`, or numbered points after `---`; a card with none is an explainer, nothing to win
+2. value points - `say N`, `notes N`, or numbered points after `---`; a card with none is an explainer, nothing to win; misc detail is a plain line after the list - can still be part of an answer if it comes up, but not a game playable value point (0 value)
 3. ask
 4. pictures
 5. reminder

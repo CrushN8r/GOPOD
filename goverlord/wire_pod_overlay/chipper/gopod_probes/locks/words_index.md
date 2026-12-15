@@ -312,7 +312,7 @@
 - words: brobot 0 and the comeback
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
-- words: gopod, goverlord, gominions, under the hood, how does gopod work, gopod works, managers, workers, gominion, how do i start, where to start, get started, what is all this, what's gopod, what's goverlord
+- words: gopod, goverlord, gominions, under the hood, how does gopod work, gopod works, managers, workers, gominion, how do i start, where to start, get started, what is all this, what's gopod, what's goverlord, tell me all about gopod, tell me about gopod
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/02_gomads.md
 - words: gomads, gomad, go mad, go mads, gonads
@@ -438,7 +438,7 @@
 - words: windsor police service
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
-- words: windsor family health team, windsor fht, wfht, family health team, jackson park health centre, mcdougall street, mcdougall st, windsorfht.ca, appointment only, walk-in, coordinated care, health care connect, new patients, become a patient, rostered patient, rostered patients, booking appointments, urgent care, team-based primary care, team based primary care, lifespan care, nurse practitioners, nurse practitioner, hospitals and specialists, team care centre, team care center, eat4life, one team recovery, allied health, foot care, mental health supports, chronic conditions, dietitian, health workshops, group workshops, self-management, healthy living programs, community sessions, partnerships, referrals, solo physicians, model of health and wellbeing, interprofessional approach, affiliate with the team care centre, quality improvement, primary care system
+- words: windsor family health team, windsor fht, wfht, family health team, jackson park health centre, mcdougall street, mcdougall st, windsorfht.ca, appointment only, walk-in, coordinated care, health care connect, new patients, become a patient, rostered patient, rostered patients, booking appointments, urgent care, team-based primary care, team based primary care, lifespan care, nurse practitioners, nurse practitioner, hospitals and specialists, team care centre, team care center, eat4life, one team recovery, allied health, mental health supports, chronic conditions, dietitian, health workshops, group workshops, self-management, healthy living programs, community sessions, partnerships, referrals, solo physicians, model of health and wellbeing, interprofessional approach, affiliate with the team care centre, quality improvement, primary care system
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/02_becoming_a_patient.md
 - words: becoming a patient

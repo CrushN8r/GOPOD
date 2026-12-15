@@ -445,7 +445,7 @@ func TestLookupFullChain(t *testing.T) {
 			t.Errorf("no %s in %v", w, src)
 		}
 	}
-	if strings.Contains(fact, ". .") || len(src) > gopodBrobotsSettings.BrainChain.LookupChainMax {
+	if strings.Contains(fact, ". .") || len(src) > gopodBrobotsSettings.BrainChain.LookupChainMax+gopodBrobotsSettings.BrainChain.LookupMax {
 		t.Errorf("chain: %d cards, %q", len(src), fact)
 	}
 }

@@ -118,6 +118,7 @@ func gopodWeatherAbout(text string) bool {
 		return false
 	}
 	first := strings.Trim(words[0], ",.!?'\"")
+	first = strings.TrimSuffix(strings.TrimSuffix(first, "'s"), "’s") // "who's" asks who
 	for _, w := range gopodBrobotsSettings.WeatherAbout.Words {
 		if strings.EqualFold(strings.TrimSpace(w), first) {
 			return true

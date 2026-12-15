@@ -114,6 +114,9 @@ func TestWeatherAbout(t *testing.T) {
 	if gopodIsWeatherAsk(gopodBrobot1ESN, "who gets the weather?") || gopodIsWeatherAsk(gopodBrobot1ESN, "Brobot 1, who does the weather?") {
 		t.Error("a who-question about the weather ran the weather")
 	}
+	if gopodIsWeatherAsk(gopodBrobot1ESN, "Who's responsible for the weather?") {
+		t.Error("a who's-question about the weather ran the weather")
+	}
 	if !gopodIsWeatherAsk(gopodBrobot1ESN, "Brobot 1, what's the weather?") {
 		t.Error("a weather ask isn't one")
 	}

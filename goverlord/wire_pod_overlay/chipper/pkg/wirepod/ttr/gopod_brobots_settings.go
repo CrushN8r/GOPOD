@@ -576,6 +576,7 @@ type gopodBrobotsSettingsFile struct {
 		LookedUp          string            `json:"looked_up"`
 		LookupFiles       []string          `json:"lookup_files"`
 		LookupMax         int               `json:"lookup_max"`
+		LookupDecideMax   int               `json:"lookup_decide_max"`
 		LookupChars       int               `json:"lookup_chars"`
 		LookupChainMax    int               `json:"lookup_chain_max"`
 		LookupDefault     string            `json:"lookup_default"`

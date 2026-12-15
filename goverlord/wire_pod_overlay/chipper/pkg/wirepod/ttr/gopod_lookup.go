@@ -328,9 +328,16 @@ func gopodLookupTokens(text string) []string {
 // gopodLookup: the cards a question asks about - a card's phrase counts when its words come in the
 // question in a row (endings aside), by its meaningful letters (not the little words, not
 // lookup_skip's common ones); up to lookup_max cards, the best, and any as near it.
-func gopodLookup(question string) []gopodLookupCard {
+func gopodLookup(question string) []gopodLookupCard { return gopodLookupPick(question, false) }
+
+// gopodLookupWide: the brain bubble's cards - up to lookup_max, every match, not only the near-best,
+// so each topic in a question brings its own card.
+func gopodLookupWide(question string) []gopodLookupCard { return gopodLookupPick(question, true) }
+
+func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 	// the question's own words, uncut: a name counts whole only when it's said as is ("keys", not "key")
 	raw := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodFollowUpAsk(question)), " ")), " ") + " "
+	asked := strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodAddressStrip(gopodFollowUpAsk(question))), " ")), " ") // the question as asked, no address
 	question = gopodWithoutDetailWords(gopodFollowUpAsk(question))
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
 	skip := map[string]bool{}
@@ -350,7 +357,8 @@ func gopodLookup(question string) []gopodLookupCard {
 		}
 		for _, w := range c.Words {
 			toks := gopodLookupTokens(w)
-			if len(toks) == 0 || !strings.Contains(q, " "+strings.Join(toks, " ")+" ") {
+			asWhole := strings.TrimSpace(asked) == strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(w), " ")), " ")
+			if len(toks) == 0 || !asWhole && !strings.Contains(q, " "+strings.Join(toks, " ")+" ") {
 				continue
 			}
 			skipName := false
@@ -367,7 +375,7 @@ func gopodLookup(question string) []gopodLookupCard {
 			score := 0
 			phrase := gopodLookupPhraseReal(toks, skip)
 			// the whole question is this phrase ("what's gopod"): it counts, skip words and all
-			whole := len(toks) > 1 && strings.TrimSpace(q) == strings.Join(toks, " ")
+			whole := len(toks) > 1 && strings.TrimSpace(q) == strings.Join(toks, " ") || asWhole
 			for _, t := range toks {
 				// lookup_skip words don't pick a card on their own; in a phrase with a real word they count
 				if len(t) >= 3 && (!skip[t] || phrase || whole) && !gopodLookupLittle[t] {
@@ -466,7 +474,7 @@ func gopodLookup(question string) []gopodLookupCard {
 	most := gopodBrobotsSettings.BrainChain.LookupMax
 	var out []gopodLookupCard
 	for _, h := range hits {
-		if most > 0 && len(out) >= most || h.score < hits[0].score-2 {
+		if most > 0 && len(out) >= most || !wide && (len(out) >= gopodBrobotsSettings.BrainChain.LookupDecideMax || h.score < hits[0].score-2) {
 			break
 		}
 		out = append(out, h.card)
@@ -625,7 +633,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 	// once, at most lookup_chain_max of them; a linked card gives only its lines that say the
 	// question's words.
 	var queue []gopodLookupCard
-	picked := gopodLookup(question)
+	picked := gopodLookupWide(question)
 	welcome := gopodJobRouteWelcome(self)
 	if welcome {
 		picked = nil
@@ -651,6 +659,9 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 	for _, c := range picked {
 		take(c, chars, false)
 		queue = append(queue, c)
+	}
+	if most > 0 { // the picked cards don't use up the chain: lookup_chain_max linked cards past them
+		most += len(listed)
 	}
 	for len(queue) > 0 && (most <= 0 || len(listed) < most) {
 		c := queue[0]
