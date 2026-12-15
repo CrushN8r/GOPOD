@@ -346,7 +346,7 @@ type gopodBrobotsSettingsFile struct {
 		SystemStings      map[string]struct {
 			File   string          `json:"file"`
 			Volume json.RawMessage `json:"volume"`
-		} `json:"system_stings"`
+		} `json:"djent"`
 		Opening []gopodHostLine `json:"opening"`
 		Closing []gopodHostLine `json:"closing"`
 	} `json:"reporter_voices"`

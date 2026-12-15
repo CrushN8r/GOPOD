@@ -27,6 +27,7 @@ CTX="$(mktemp -d)"
 trap 'rm -rf "$CTX"' EXIT
 mkdir -p "$CTX/GOPOD" "$CTX/wire-pod" "$CTX/libvosk"
 git -C "$REPO" archive HEAD | tar -x -C "$CTX/GOPOD"
+git -C "$REPO" ls-files > "$CTX/GOPOD/.gopod_files"  # the cards' file list: no git in the package
 git -C "$WIREPOD_DIR" archive HEAD | tar -x -C "$CTX/wire-pod"
 cp "$VOSK_LIB/libvosk.so" "$VOSK_LIB/vosk_api.h" "$CTX/libvosk/"
 cp "$HERE/Dockerfile" "$CTX/Dockerfile"

@@ -745,7 +745,7 @@
     "scripted_keep_days": 0,
     "live_keep_days": 3,
     "live_min_plays": 2,
-    "system_stings": {
+    "djent": {
       "default": {"file": "dJent3b.wav", "volume": ""}
     },
     "speed": 0.98,

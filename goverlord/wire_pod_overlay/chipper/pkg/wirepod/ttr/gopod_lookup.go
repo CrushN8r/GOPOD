@@ -5,7 +5,6 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -82,19 +81,17 @@ func gopodLookupCards() []gopodLookupCard {
 	return cards
 }
 
-// gopodLookupTracked: the repo's tracked files (git ls-files), by full path.
+// gopodLookupTracked: the repo's tracked files (gopodRepoListed), by full path.
 func gopodLookupTracked() map[string]bool {
 	root := gopodRepoRoot()
-	out, err := gopodAsOperator(exec.Command("git", "-C", root, "ls-files", "-z")).Output()
+	files, err := gopodRepoListed(root)
 	tracked := map[string]bool{}
 	if err != nil {
 		logger.Println("GOPOD_LOOKUP no tracked-file list, no cards: " + err.Error())
 		return tracked
 	}
-	for _, f := range strings.Split(string(out), "\x00") {
-		if f != "" {
-			tracked[filepath.Clean(filepath.Join(root, f))] = true
-		}
+	for _, f := range files {
+		tracked[filepath.Clean(filepath.Join(root, f))] = true
 	}
 	return tracked
 }

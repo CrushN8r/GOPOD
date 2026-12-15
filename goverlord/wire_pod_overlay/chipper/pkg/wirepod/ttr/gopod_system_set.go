@@ -28,7 +28,8 @@ var gopodSystemSetKnobs = map[string]gopodSystemSetKnob{
 	"loop-volume":    {[]string{"background_loop", "volume"}, "share", "F5", "the background loop"},
 	"weather-volume": {[]string{"weather_card", "volume"}, "share", "F5", "the weather sound"},
 	"key-volume":     {[]string{"numpad_ptt", "key_sound", "volume"}, "share", "F5", "the numpad key sound"},
-	"sting-volume":   {[]string{"reporter_voices", "system_stings", "default", "volume"}, "share", "wpr 2", "the system sting"},
+	"djent-volume":   {[]string{"reporter_voices", "djent", "default", "volume"}, "share", "wpr 2", "the djent"},
+	"grunge-volume":  {[]string{"bubble_sounds", "Operator", "error", "volume"}, "share", "F5", "the sting (grunge), on a wonky mic line"},
 }
 
 // gopodSystemSetFields: the step fields system-set writes, and their kind.

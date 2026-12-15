@@ -622,7 +622,7 @@ line:
 - One template: `voiceWaitOn` / `voiceWaitEnd`, keyed by voice file.
 - A voice asked for while Kokoro is still starting waits for it (up to `start_wait_seconds`)
   instead of failing.
-- The stings (grunge, dJent3b) and the numpad key sound are loaded once and replayed; the
+- The sting (grunge) and the djent (dJent3b) and the numpad key sound are loaded once and replayed; the
   background loop is decoded once and looped.
 - Code: `gopodReporterFileShown`, `reporter_voices.generating_text`/`generating_marker`.
 

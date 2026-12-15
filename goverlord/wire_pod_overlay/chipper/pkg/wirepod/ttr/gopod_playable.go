@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -92,17 +91,14 @@ func gopodPlayableCard(path string) bool {
 }
 
 // gopodPlayableGaps: the repo's .md files that aren't cards, and its folders with no head card
-// (the tracked files, git ls-files).
+// (the repo's files, gopodRepoListed).
 func gopodPlayableGaps(root string) (cards, folders []string) {
-	out, err := gopodAsOperator(exec.Command("git", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard")).Output()
+	files, err := gopodRepoListed(root, "--cached", "--others", "--exclude-standard")
 	if err != nil {
 		return nil, nil
 	}
 	inFolder := map[string][]string{}
-	for _, f := range strings.Split(strings.TrimSpace(string(out)), "\n") {
-		if f == "" {
-			continue
-		}
+	for _, f := range files {
 		dir := filepath.Dir(f)
 		inFolder[dir] = append(inFolder[dir], filepath.Base(f))
 		if strings.HasSuffix(f, ".md") && !gopodPlayableCard(filepath.Join(root, f)) {
@@ -130,15 +126,12 @@ func gopodPlayableGaps(root string) (cards, folders []string) {
 // card has a summary (what the wide sweep reads), and its say N and ask N lines point at numbered
 // points it has (the deep drill). One line per problem: "path: what".
 func gopodCardFormatProblems(root string) []string {
-	out, err := gopodAsOperator(exec.Command("git", "-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "*.md")).Output()
+	files, err := gopodRepoListed(root, "--cached", "--others", "--exclude-standard", "*.md")
 	if err != nil {
 		return nil
 	}
 	var probs []string
-	for _, f := range strings.Split(strings.TrimSpace(string(out)), "\n") {
-		if f == "" {
-			continue
-		}
+	for _, f := range files {
 		data, err := os.ReadFile(filepath.Join(root, f))
 		if err != nil {
 			continue

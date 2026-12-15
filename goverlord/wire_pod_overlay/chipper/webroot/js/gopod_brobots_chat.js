@@ -1318,8 +1318,8 @@
             }
             if (settings.bubble_sounds) { bubbleSounds = settings.bubble_sounds; }
             if (typeof settings.animation_lead_in === "string") { leadInText = settings.animation_lead_in.trim(); }
-            if (settings.reporter_voices && settings.reporter_voices.system_stings) {
-              var stings = settings.reporter_voices.system_stings;
+            if (settings.reporter_voices && settings.reporter_voices.djent) {
+              var stings = settings.reporter_voices.djent;
               preloadStings(Object.keys(stings).map(function (k) { return stings[k] && stings[k].file; }).filter(Boolean));
             }
             if (settings.topic_pictures && settings.topic_pictures.role) {
