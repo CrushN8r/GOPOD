@@ -137,7 +137,7 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 			if cluster && strings.HasPrefix(t, "# ") {
 				c.Body = append(c.Body, strings.TrimPrefix(t, "# "))
 			}
-			if k, v, ok := gopodTopicHeadKV(t); ok && cluster && k != "words" && k != "ask" && !strings.HasPrefix(k, "ask ") && k != "about" && k != "owner" && k != "looked up by" && k != "see also" && strings.TrimSpace(v) != "" {
+			if k, v, ok := gopodTopicHeadKV(t); ok && cluster && k != "words" && k != "reminder" && k != "ask" && !strings.HasPrefix(k, "ask ") && k != "about" && k != "owner" && k != "looked up by" && k != "see also" && strings.TrimSpace(v) != "" {
 				c.Body = append(c.Body, strings.TrimSpace(v))
 			}
 			if k, v, ok := gopodTopicHeadKV(t); ok && k == "see also" && cluster {
@@ -514,10 +514,10 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 	}
 	listed := map[string]bool{}
 	cardText := func(c gopodLookupCard, chars int, swept bool) string {
-		var lines []string
+		var lines []string // the card's flat value points, each said once in the whole look-up
+		n := 0             // the card's lines that gave a point
 		add := func(l string) {
 			l = strings.TrimSpace(strings.NewReplacer("**", "", "`", "").Replace(l))
-			key := strings.ToLower(l)
 			l = strings.TrimRight(l, ". ")
 			if v, ok := strings.CutPrefix(l, "My job title:"); ok {
 				l = strings.TrimLeft(strings.TrimSpace(v), "- ")
@@ -525,11 +525,22 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 			if gopodLookupEmptyLabelRE.MatchString(l) || gopodLookupNameLabelRE.MatchString(l) {
 				return
 			}
-			if l == "" || said[key] || gopodLookupMachineRE.MatchString(l) {
+			if l == "" || gopodLookupMachineRE.MatchString(l) || gopodLookupAskLabelRE.MatchString(l) {
 				return
 			}
-			said[key] = true
-			lines = append(lines, l)
+			got := false
+			for _, p := range gopodFlatPoints(gopodLookupLabelRE.ReplaceAllString(l, "")) {
+				key := strings.ToLower(p)
+				if said[key] {
+					continue
+				}
+				said[key] = true
+				lines = append(lines, p)
+				got = true
+			}
+			if got {
+				n++
+			}
 		}
 		for _, l := range c.Body {
 			for _, w := range gopodLookupTokens(l) {
@@ -548,12 +559,14 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 				if len(h) > 8 {
 					h = h[:8]
 				}
-				add("Its topics: " + strings.Join(h, ", "))
+				for _, x := range h {
+					add(x)
+				}
 			}
 		}
 		if len(lines) == 0 && !swept {
 			for _, l := range c.Body {
-				if len(lines) < 2 {
+				if n < 2 {
 					add(l)
 				}
 			}
@@ -561,11 +574,11 @@ func gopodLookupFact(self, question string) (fact string, sources []string) {
 		if len(lines) == 0 {
 			return ""
 		}
-		t := strings.NewReplacer("**", "", "`", "").Replace(strings.Join(lines, ". ") + ".")
+		t := strings.Join(lines, " | ")
 		if chars > 0 && len(t) > chars {
 			t = gopodCut(t, chars)
 		}
-		return strings.TrimSpace(gopodPersonaFill("", t))
+		return "[" + strings.TrimSpace(gopodPersonaFill("", t)) + "]"
 	}
 	take := func(c gopodLookupCard, chars int, swept bool) {
 		name := filepath.Clean(c.Path)
@@ -644,6 +657,27 @@ var gopodLookupKeyRE = regexp.MustCompile(`\s*\(([a-z][a-z0-9]*[_.])+[a-z0-9_.\[
 
 // gopodLookupEmptyLabelRE: a label line whose value is empty.
 var gopodLookupEmptyLabelRE = regexp.MustCompile(`^[^:]{1,40}:\s*\.?\s*$`)
+
+// gopodLookupAskLabelRE: a card's ask line ("ask 3: ...") - a question to ask, not a fact.
+var gopodLookupAskLabelRE = regexp.MustCompile(`(?i)^ask( \d+)?:`)
+
+// gopodLookupLabelRE: a card's head label on a line ("notes 3: ") - the points after it are the facts.
+var gopodLookupLabelRE = regexp.MustCompile(`(?i)^(notes|summary)( \d+)?:\s*`)
+
+// gopodFlatPointCutRE: where a line cuts into its value points.
+var gopodFlatPointCutRE = regexp.MustCompile(`\s+\|\s+|[.;:!]\s+|,\s+|\s+-\s+`)
+
+// gopodFlatPoints: a line as its flat value points ("Foodmath: the math in party food, the kit" ->
+// Foodmath, the math in party food, the kit) - so the same point from two lines is said once.
+func gopodFlatPoints(l string) []string {
+	var out []string
+	for _, p := range gopodFlatPointCutRE.Split(l, -1) {
+		if p = strings.Trim(strings.TrimSpace(p), ".,;:! "); p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
+}
 
 // gopodLookupNameLabelRE: a card's own name labels - said for him, not a fact.
 var gopodLookupNameLabelRE = regexp.MustCompile(`^My (informal name|name)\b`)

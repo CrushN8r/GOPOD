@@ -123,8 +123,8 @@
 3. WHAT: {what}
 4. FACT: {fact}
 5. RELEVANT MEMORY FOUND: {memory}
-6. ROOM: {room}
-7. ROUTE: {route}
+6. ROUTE: {route}
+7. ROOM: {room}
 8. In the chat: voices heard this session - {voices}
 
 ## The session's aura - the code fills it from what the session knows, the same for every persona this turn (brain_chain.aura)
