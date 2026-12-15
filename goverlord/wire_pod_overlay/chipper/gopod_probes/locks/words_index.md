@@ -249,7 +249,7 @@
 - words: system texts, gopod system texts, system reload, robot call, system edit, system extras, system locate, system more, system play, system robots, system search, system set, system tests, system tour, system voices, system window more, thinking line, lingo improver, scrolls, value points golden, voice profiles, typed system, system check, system status, voices report, probers make, robots off, run check, system alias
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
-- words: company, mission
+- words: company, mission, clarity through confusion, focus through distraction, success through failure, bravery through fear
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
 - words: crushn8r crewd news station, crushn8r crew d news station, about, crew here, history

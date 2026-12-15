@@ -790,6 +790,10 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md
 - The company
 - Mission
+- Clarity through Confusion
+- Focus through Distraction
+- Success through Failure
+- Bravery through Fear
 - Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
