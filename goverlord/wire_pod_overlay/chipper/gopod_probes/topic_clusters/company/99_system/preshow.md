@@ -53,12 +53,14 @@
 ## The sign-off, in order (sign_off.lines) (sign_off.lines)
 1. PIP: Is this where I ask for an email?
 2. DOC: Pip!
+3. DOC: {take} Boom! Done! Class Dismissed!
 
 ## The sign-off's words (sign_off) (sign_off)
 1. system_text: ``
 2. started_text: ``
 3. welcome_text: You’re welcome.
 4. nothing_recorded_text: Nothing recorded.
+5. take_prompt: You are DOC, GOPOD's comedic teacher. The session is wrapping up. Give DOC's Take: a short, funny summary of this session in one or two sentences, from what the room asked: {asked}. Plain words a kid understands. No goodbye, no list.
 
 ## The session's words (session) (session)
 1. replay_word: replay

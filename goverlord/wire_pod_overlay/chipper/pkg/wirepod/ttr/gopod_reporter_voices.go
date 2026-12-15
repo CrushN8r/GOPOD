@@ -923,16 +923,52 @@ func gopodSignOffLines() {
 	}
 	gopodReporter.signedOff = true
 	gopodReporter.Unlock()
+	gopodAskAhead(gopodDocsTakeKey, gopodDocsTakePrompt(), 80)
 	for i := 0; i < 60 && gopodReplyBusy(); i++ {
 		time.Sleep(time.Second)
 	}
 	for _, l := range gopodBrobotsSettings.SignOff.Lines {
+		text := l.Text
+		if strings.Contains(text, gopodDocsTakeSlot) {
+			text = strings.TrimSpace(strings.ReplaceAll(text, gopodDocsTakeSlot, gopodDocsTake(gopodAskAheadGet(gopodDocsTakeKey, 30*time.Second))))
+		}
 		if host := gopodReporterHost(l.Who); host != "" {
-			gopodReporterSay(host, l.Text, true, true)
+			gopodReporterSay(host, text, true, true)
 		} else if gopodBrobotESN(l.Who) != "" {
-			gopodBodySay(l.Who, l.Text)
+			gopodBodySay(l.Who, text)
 		}
 	}
+}
+
+// DOC's Take: the closer's live line - DOC's take on this session, asked for as the sign-off starts.
+const (
+	gopodDocsTakeKey  = "docs-take"
+	gopodDocsTakeSlot = "{take}"
+)
+
+// gopodDocsTakePrompt: sign_off.take_prompt, filled with what the room asked this session.
+func gopodDocsTakePrompt() string {
+	p := gopodBrobotsSettings.SignOff.TakePrompt
+	if strings.TrimSpace(p) == "" {
+		return ""
+	}
+	var asked []string
+	recs := gopodBrainSnapshot()
+	for i := len(recs) - 1; i >= 0 && len(asked) < 8; i-- {
+		if q := strings.TrimSpace(recs[i].Question); q != "" {
+			asked = append(asked, q)
+		}
+	}
+	return strings.ReplaceAll(p, "{asked}", strings.Join(asked, " | "))
+}
+
+// gopodDocsTake: the model's take as one spoken line - no name tag, no quotes; "" when none came back.
+func gopodDocsTake(s string) string {
+	s = strings.TrimSpace(strings.Join(strings.Fields(s), " "))
+	for _, p := range []string{"DOC:", "Doc:", "DOC's Take:", "Doc's Take:"} {
+		s = strings.TrimSpace(strings.TrimPrefix(s, p))
+	}
+	return strings.Trim(s, "\"' ")
 }
 
 // gopodSpokenChunks: a line as spoken chunks: one sentence a chunk; a sentence under

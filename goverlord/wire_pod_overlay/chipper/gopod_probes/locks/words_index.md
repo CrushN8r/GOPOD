@@ -360,7 +360,7 @@
 - words: bingo and foodmath
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
-- words: personalitymath demo, personality math, personalitymath, how people are wired, is this you, website by dinner
+- words: personalitymath demo, personality math, personalitymath, how people are wired, is this you, website by dinner, aha moment, engagement tactics
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/03_newsletter.md
 - words: newsletter, keeping up with us, keep up, subscribe, email, crew, crew'd, mailing list, keep up with

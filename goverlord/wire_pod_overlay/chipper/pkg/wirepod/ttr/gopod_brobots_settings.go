@@ -869,6 +869,7 @@ type gopodBrobotsSettingsFile struct {
 		WelcomeText         string  `json:"welcome_text"`
 		NothingRecordedText string  `json:"nothing_recorded_text"`
 		SafeSpotSeconds     float64 `json:"safe_spot_seconds"`
+		TakePrompt          string  `json:"take_prompt"`
 	} `json:"sign_off"`
 	SoundsOn       string   `json:"sounds_on"`
 	PageSoundFiles []string `json:"page_sound_files"`

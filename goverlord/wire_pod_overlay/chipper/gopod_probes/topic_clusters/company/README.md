@@ -32,7 +32,7 @@ Scenario 1: the Bingo test
 - Brobot 2 got punked & vows comedic revenge
 - how was your experience?
 
-Scenario 2: the elevator
+Scenario 2: the Fart Joke
 - how was your experience?
 - Brobot 2 sets up an imaginary elevator scene for Brobot 1
 - Brobot 1 goes along with the imaginary elevator scene
@@ -41,6 +41,8 @@ Scenario 2: the elevator
 - how was your experience?
 
 Which came first, scenario 1 or 2? That's the joke - the chicken or the egg.
+
+Why it matters: GOPOD doesn't only sequence a performance for video - it chains sequences, two independent storylines that feed each other (a demo of a demo of a demo, healthy distraction). It's a personalitymath AHA moment: one of many engagement tactics, not an end goal to chase. Engagement leads to social media, which leads to ... (the merry-go-round).
 
 ### Bravery through Fear
 - the Brobots sharing their experiences (how was your experience?)

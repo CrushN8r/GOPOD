@@ -72,4 +72,27 @@ func TestMissionLock(t *testing.T) {
 	})
 }
 
+// The closer ends on DOC's Take: a live take, then "Boom! Done! Class Dismissed!" - with no take
+// back from the model, the line is the ending alone.
+func TestDocsTakeCloser(t *testing.T) {
+	var line string
+	for _, l := range gopodBrobotsSettings.SignOff.Lines {
+		if strings.Contains(l.Text, gopodDocsTakeSlot) {
+			line = l.Text
+		}
+	}
+	if !strings.HasSuffix(line, "Boom! Done! Class Dismissed!") {
+		t.Fatalf("no DOC's Take line ending the sign-off: %q", line)
+	}
+	if got := strings.TrimSpace(strings.ReplaceAll(line, gopodDocsTakeSlot, gopodDocsTake(""))); got != "Boom! Done! Class Dismissed!" {
+		t.Errorf("no take: %q", got)
+	}
+	if got := gopodDocsTake("  DOC's Take: \"Numbers lie less than people do.\"\n"); got != "Numbers lie less than people do." {
+		t.Errorf("take cleaned = %q", got)
+	}
+	if p := gopodDocsTakePrompt(); p == "" || strings.Contains(p, "{asked}") {
+		t.Errorf("take prompt = %q", p)
+	}
+}
+
 // ## EOF
