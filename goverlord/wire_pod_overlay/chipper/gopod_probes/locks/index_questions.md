@@ -199,6 +199,22 @@ Tell me about topic pictures | goverlord/wire_pod_overlay/chipper/gopod_probes/t
 Tell me about topics map | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/topics-map.md
 Tell me about jobs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/README.md
 Tell me about duo handoff | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/duo-handoff.md
+Tell me about job descriptions | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/README.md
+Tell me about barfallonyou spewer job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/barfallonyou-spewer-job.md
+Tell me about brobot 1 job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/brobot-1-job.md
+Tell me about brobot 2 job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/brobot-2-job.md
+Tell me about cache pyc job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/cache-pyc-job.md
+Tell me about cameo looks job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/cameo-looks-job.md
+Tell me about chalk bored job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/chalk-bored-job.md
+Tell me about elle elle ehm gemma job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/elle-elle-ehm-gemma-job.md
+Tell me about git repo job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/git-repo-job.md
+Tell me about goverlord brain job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/goverlord-brain-job.md
+Tell me about intel 404 pnfh job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/intel-404-pnfh-job.md
+Tell me about intel 404 pnft job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/intel-404-pnft-job.md
+Tell me about keynote vale job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/keynote-vale-job.md
+Tell me about master crushn8r job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/master-crushn8r-job.md
+Tell me about pippen stall job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/pippen-stall-job.md
+Tell me about playhead zuminto job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/playhead-zuminto-job.md
 Tell me about manager takes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
 Tell me about photos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/photos.md
 Tell me about security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/security-guards.md

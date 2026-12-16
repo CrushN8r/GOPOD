@@ -335,6 +335,7 @@ func gopodBrainFacts(self, question string) map[string]string {
 		"{my_answer_to}":     gopodBrainCardSection(self, "Who I answer to", "I answer to "),
 		"{my_works_with}":    gopodBrainCardSection(self, "Who works with me", "I work with "),
 		"{my_answers_to_me}": gopodBrainCardSection(self, "Who answers to me", ""),
+		"{my_history}":       gopodBrainFlat(gopodBrainCardPoints(self, "Our history", "")),
 		"{full_self}":        gopodBrainFullSelf(self),
 		"{who}":              gopodBrainWho(self),
 		"{what}":             gopodBrainWhat(self),
@@ -909,14 +910,16 @@ func gopodBrainCardPoints(who, section, start string) string {
 	return strings.Join(out, ", ")
 }
 
-// gopodBrainWho: who am I - [name | nickname] [the people I work with], from his card.
+// gopodBrainWho: who am I - [name | nickname] [the people I work with] [our history], from his card,
+// his job card and his folder's README.
 func gopodBrainWho(self string) string {
 	return strings.TrimSpace(gopodBrainFlat(gopodBrainCardPart(self, "My name"), gopodBrainCardPart(self, "My informal name (nickname)")) +
-		" " + gopodBrainFlat(gopodBrainCardPoints(self, "Who works with me", "I work with ")))
+		" " + gopodBrainFlat(gopodBrainCardPoints(self, "Who works with me", "I work with ")) +
+		" " + gopodBrainFlat(gopodBrainCardPoints(self, "Our history", "")))
 }
 
-// gopodBrainWhat: what's my job - [job title] [answers to > answering to me], the chain of command
-// from his card: it sets the job, whatever the look-up found.
+// gopodBrainWhat: what's my job - [job title] [duties] [answers to > answering to me], from his job
+// card: the chain of command sets the job, whatever the look-up found.
 func gopodBrainWhat(self string) string {
 	up := gopodBrainCardPoints(self, "Who I answer to", "I answer to ")
 	down := gopodBrainCardPoints(self, "Who answers to me", "")
@@ -929,7 +932,8 @@ func gopodBrainWhat(self string) string {
 	case down != "":
 		chain = "answering to me: " + down
 	}
-	return strings.TrimSpace(gopodBrainFlat(gopodBrainCardPart(self, "My job title")) + " " + gopodBrainFlat(chain))
+	return strings.TrimSpace(gopodBrainFlat(gopodBrainCardPart(self, "My job title")) + " " +
+		gopodBrainFlat(strings.Split(gopodBrainCardSection(self, "Duties", ""), "; ")...) + " " + gopodBrainFlat(chain))
 }
 
 // gopodPersonaCompany: the company every persona works for - the label of the persona file with "##

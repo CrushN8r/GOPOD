@@ -144,11 +144,15 @@ func gopodBatteryCheck(esn string) {
 	}
 	gopodNetworkBack(esn)
 	if gopodBatteryBack(esn, true) {
+		if last := gopodBatteryTempLast(esn); last != "" {
+			logger.Println("GOPOD_BATTERY_WATCH " + name + " back - his last temperature before: " + last)
+		}
 		if line := strings.TrimSpace(gopodBrobotsSettings.BatteryWatch.BackLines[name]); line != "" {
 			logger.Println("GOPOD_BATTERY_WATCH " + name + " back (freeze, reboot or drained battery): " + line)
 			go gopodBatterySafeSay(name, line)
 		}
 	}
+	gopodBatteryTemp(esn, name)
 	volts := float64(b.GetBatteryVolts())
 	gopodBatteryRemember(esn, fmt.Sprintf("%.2f V, %s%s", volts, strings.TrimPrefix(b.GetBatteryLevel().String(), "BATTERY_LEVEL_"),
 		map[bool]string{true: ", on the charger", false: ""}[b.GetIsOnChargerPlatform()]+map[bool]string{true: ", charging", false: ""}[b.GetIsCharging()]))

@@ -1275,6 +1275,115 @@
 - Duo hand-offs - who hands what to whom
 - The hand-offs
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/README.md
+- Job descriptions
+- Cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/barfallonyou-spewer-job.md
+- DOCTRINE BARFALLONYOU SPEWER's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/brobot-1-job.md
+- Brobot 1's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/brobot-2-job.md
+- Brobot 2's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/cache-pyc-job.md
+- Cache PYC's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/cameo-looks-job.md
+- CAMEO LOOKS's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/chalk-bored-job.md
+- CHALK BORED's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/elle-elle-ehm-gemma-job.md
+- ELLE-ELLE EHM GEMMA's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/git-repo-job.md
+- Git Repo's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/goverlord-brain-job.md
+- GOVERLORD's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/intel-404-pnfh-job.md
+- Intel 404 PNFH's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/intel-404-pnft-job.md
+- Intel 404 PNFT's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/keynote-vale-job.md
+- KEYNOTE VALE's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/master-crushn8r-job.md
+- MASTER CRUSHN8R's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/pippen-stall-job.md
+- PIPPEN STALL's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/playhead-zuminto-job.md
+- PLAYHEAD ZUMINTU's job
+- Duties
+- Who I answer to
+- Who works with me
+- Who answers to me
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
 - Manager takes
 - Take 1: weather (CACHE PYC)
@@ -1295,6 +1404,7 @@
 - Not detected: his guard switches him to his page voice, and back
 - The guards' folder check, with each battery reading: new cards are played at once
 - Off the network: the key to reach his robot
+- With each battery reading: his robot's temperature, logged
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/state_capitals.md
 - State and province capitals
@@ -1531,9 +1641,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-1.md
 - Brobot 1
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Who I am
 - The robot
@@ -1546,9 +1653,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
 - Brobot 2
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Who I am
 - The robot
@@ -1566,9 +1670,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
 - KEYNOTE VALE
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1592,9 +1693,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/cameo-looks.md
 - CAMEO LOOKS
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1609,9 +1707,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/goverlord-brain.md
 - GOVERLORD
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1627,9 +1722,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/barfallonyou-spewer.md
 - DOCTRINE BARFALLONYOU SPEWER
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Who I am
 - Role
 - My way through an answer
@@ -1644,9 +1736,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/hosts/pippen-stall.md
 - PIPPEN STALL
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Who I am
 - Role
 - My way through an answer
@@ -1670,9 +1759,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
 - MASTER CRUSHN8R
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1685,9 +1771,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/cache-pyc.md
 - Cache PYC
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1698,9 +1781,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
 - Git Repo
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1710,14 +1790,12 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - Reporters
+- Our history
 - Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/chalk-bored.md
 - CHALK BORED
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1728,9 +1806,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/playhead-zuminto.md
 - PLAYHEAD ZUMINTU
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1745,9 +1820,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnfh.md
 - Intel 404 PNFH
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1758,9 +1830,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnft.md
 - Intel 404 PNFT
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name
@@ -1775,9 +1844,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/wordplayers/elle-elle-ehm-gemma.md
 - ELLE-ELLE EHM GEMMA
 - Self
-- Who I answer to
-- Who works with me
-- Who answers to me
 - Voice
 - Banter
 - The name

@@ -101,8 +101,36 @@ func gopodPersonaProfileReadOne(path string) (head map[string]string, sections m
 				head["body"] = pc.Body
 			}
 		}
+		// The work side: his job card (company), named after his card ("git-repo.md" ->
+		// "git-repo-job.md"). The shared personal side: his folder's README (its sections but Cards).
+		extra := []string{filepath.Join(filepath.Dir(path), "README.md")}
+		if !strings.HasSuffix(path, "-job.md") && filepath.Base(path) != "README.md" {
+			extra = append(extra, gopodPersonaJobFile(path))
+		} else {
+			extra = nil
+		}
+		for _, x := range extra {
+			if x == "" {
+				continue
+			}
+			xh, xs := gopodPersonaProfileReadFile(x)
+			if head["partners"] == "" && xh["partners"] != "" {
+				head["partners"] = xh["partners"]
+			}
+			for k, pts := range xs {
+				if _, mine := sections[k]; !mine && k != "Cards" {
+					sections[k] = pts
+				}
+			}
+		}
 	}
 	return head, sections
+}
+
+// gopodPersonaJobFile: a persona card's job card in the company - its name plus "-job.md", found
+// wherever it sits ("" with none).
+func gopodPersonaJobFile(card string) string {
+	return gopodTopicTreeFind(strings.TrimSuffix(filepath.Base(card), ".md") + "-job.md")
 }
 
 // gopodPersonaCards: persona_cards, set before the cards are read (settings load).

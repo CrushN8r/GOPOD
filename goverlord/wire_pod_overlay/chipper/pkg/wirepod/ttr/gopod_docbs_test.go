@@ -224,7 +224,7 @@ func TestBrainChain(t *testing.T) {
 	release := gopodAnswerAs(gopodBrobot2ESN, gopodLineTake(gopodBrobot2ESN, "Hey Pip! Introduce yourself fully"))
 	b := gopodBrainText("Brobot 2", "Hey Pip! Introduce yourself fully")
 	release()
-	for _, want := range []string{"#1 Master CrushN8r to Keys", "#2 Master CrushN8r to Doc", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to the Gomads, KEYNOTE, then Goverlord.", "Recent chat (newest last):"} {
+	for _, want := range []string{"#1 Master CrushN8r to Keys", "#2 Master CrushN8r to Doc", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to KEYNOTE, then Goverlord.", "Recent chat (newest last):"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("brain has no %q:\n%s", want, b)
 		}

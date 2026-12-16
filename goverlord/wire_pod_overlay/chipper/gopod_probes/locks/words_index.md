@@ -590,6 +590,54 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/duo-handoff.md
 - words: duo handoff, hand offs
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/README.md
+- words: job descriptions
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/barfallonyou-spewer-job.md
+- words: barfallonyou spewer job, doctrine barfallonyou spewer s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/brobot-1-job.md
+- words: brobot 1 job, brobot 1 s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/brobot-2-job.md
+- words: brobot 2 job, brobot 2 s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/cache-pyc-job.md
+- words: cache pyc job, cache pyc s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/cameo-looks-job.md
+- words: cameo looks job, cameo looks s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/chalk-bored-job.md
+- words: chalk bored job, chalk bored s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/elle-elle-ehm-gemma-job.md
+- words: elle elle ehm gemma job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/git-repo-job.md
+- words: git repo job, git repo s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/goverlord-brain-job.md
+- words: goverlord brain job, goverlord s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/intel-404-pnfh-job.md
+- words: intel 404 pnfh job, intel 404 pnfh s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/intel-404-pnft-job.md
+- words: intel 404 pnft job, intel 404 pnft s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/keynote-vale-job.md
+- words: keynote vale job, keynote vale s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/master-crushn8r-job.md
+- words: master crushn8r job, master crushn8r s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/pippen-stall-job.md
+- words: pippen stall job, pippen stall s job
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/playhead-zuminto-job.md
+- words: playhead zuminto job, playhead zumintu s job
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
 - words: manager takes, take 1 weather, take 2 url qr, take 3 usb, take 4 time place, managers
 
@@ -729,7 +777,7 @@
 - words: git repo
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
-- words: reporters
+- words: reporters, history
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/chalk-bored.md
 - words: chalk bored

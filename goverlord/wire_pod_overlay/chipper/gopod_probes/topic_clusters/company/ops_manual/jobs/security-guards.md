@@ -27,3 +27,7 @@
 
 ## Off the network: the key to reach his robot (battery_watch)
 1. ssh_key: ~/.ssh/vector_unlock/ssh_root_key
+
+## With each battery reading: his robot's temperature, logged (battery_watch)
+1. temp_every_seconds: 60
+2. temp_change_c: 1

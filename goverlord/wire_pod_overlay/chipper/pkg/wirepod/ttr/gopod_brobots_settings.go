@@ -1025,35 +1025,37 @@ type gopodBrobotsSettingsFile struct {
 		DialZeroBlocks []string   `json:"dial_zero_blocks"`
 	} `json:"brobots_prompt"`
 	BatteryWatch struct {
-		Enabled         bool                `json:"enabled"`
-		IntervalSeconds float64             `json:"interval_seconds"`
-		LowVolts        float64             `json:"low_volts"`
-		RecoverVolts    float64             `json:"recover_volts"`
-		DipVolts        float64             `json:"dip_volts"`
-		Lines           map[string][]string `json:"lines"`
-		HomeLines       map[string]string   `json:"home_lines"`
-		BackLines       map[string]string   `json:"back_lines"`
-		BackAfterMisses int                 `json:"back_after_misses"`
-		Guards          map[string]string   `json:"guards"`
-		AskWords        []string            `json:"ask_words"`
-		AskNote         string              `json:"ask_note"`
-		AskLine         string              `json:"ask_line"`
-		AskStates       map[string]string   `json:"ask_states"`
-		AskNoteGuard    string              `json:"ask_note_guard"`
-		AskNoteOthers   string              `json:"ask_note_others"`
-		GuardWarning    string              `json:"guard_warning"`
-		GuardHandover   string              `json:"guard_handover"`
-		SweepClear      string              `json:"sweep_clear"`
-		SweepMissing    string              `json:"sweep_missing"`
-		SweepLow        string              `json:"sweep_low"`
-		SweepFull       string              `json:"sweep_full"`
-		SSHKey          string              `json:"ssh_key"`
-		SweepStop       string              `json:"sweep_stop"`
-		GuardDown       string              `json:"guard_down"`
-		GuardBack       string              `json:"guard_back"`
-		FolderNew       string              `json:"folder_new"`
-		FolderGap       string              `json:"folder_gap"`
-		Reply           string              `json:"reply"`
+		Enabled          bool                `json:"enabled"`
+		IntervalSeconds  float64             `json:"interval_seconds"`
+		LowVolts         float64             `json:"low_volts"`
+		RecoverVolts     float64             `json:"recover_volts"`
+		DipVolts         float64             `json:"dip_volts"`
+		Lines            map[string][]string `json:"lines"`
+		HomeLines        map[string]string   `json:"home_lines"`
+		BackLines        map[string]string   `json:"back_lines"`
+		BackAfterMisses  int                 `json:"back_after_misses"`
+		Guards           map[string]string   `json:"guards"`
+		AskWords         []string            `json:"ask_words"`
+		AskNote          string              `json:"ask_note"`
+		AskLine          string              `json:"ask_line"`
+		AskStates        map[string]string   `json:"ask_states"`
+		AskNoteGuard     string              `json:"ask_note_guard"`
+		AskNoteOthers    string              `json:"ask_note_others"`
+		GuardWarning     string              `json:"guard_warning"`
+		GuardHandover    string              `json:"guard_handover"`
+		SweepClear       string              `json:"sweep_clear"`
+		SweepMissing     string              `json:"sweep_missing"`
+		SweepLow         string              `json:"sweep_low"`
+		SweepFull        string              `json:"sweep_full"`
+		SSHKey           string              `json:"ssh_key"`
+		TempEverySeconds float64             `json:"temp_every_seconds"`
+		TempChangeC      float64             `json:"temp_change_c"`
+		SweepStop        string              `json:"sweep_stop"`
+		GuardDown        string              `json:"guard_down"`
+		GuardBack        string              `json:"guard_back"`
+		FolderNew        string              `json:"folder_new"`
+		FolderGap        string              `json:"folder_gap"`
+		Reply            string              `json:"reply"`
 	} `json:"battery_watch"`
 	Math struct {
 		Enabled              bool              `json:"enabled"`

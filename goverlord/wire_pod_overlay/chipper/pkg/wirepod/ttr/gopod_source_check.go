@@ -278,7 +278,23 @@ func gopodSchemaCheck(whos map[string]bool) ([]string, int) {
 			p := gopodPersonaProfileFile(who)
 			files[p] = true
 		}
+		jobSchema, jobOK := gopodSchemaShapeOf(gopodTopicTreeFind("job-schema.md"))
 		for p := range files {
+			if jobOK {
+				n++
+				job := gopodPersonaJobFile(p)
+				jobShape, ok := gopodSchemaShapeOf(job)
+				if job == "" || !ok {
+					out = append(out, "schema "+filepath.Base(p)+": no job card ("+strings.TrimSuffix(filepath.Base(p), ".md")+"-job.md, job-schema.md)")
+				} else {
+					for _, sec := range jobSchema.sections {
+						n++
+						if !has(jobShape.sections, sec) {
+							out = append(out, "schema "+filepath.Base(job)+": no \"## "+sec+"\" section (job-schema.md)")
+						}
+					}
+				}
+			}
 			shape, ok := gopodSchemaShapeOf(p)
 			n++
 			if !ok {

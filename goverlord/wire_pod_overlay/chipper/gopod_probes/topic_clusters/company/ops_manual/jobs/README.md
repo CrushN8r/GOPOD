@@ -12,3 +12,4 @@
 5. [State and province capitals](state_capitals.md)
 6. [Weather - who does what](weather.md)
 7. [The weather run (GOLDEN, locked)](weather_run.md)
+8. [Job descriptions - each persona's job, duties and chain of command](job_descriptions/README.md)

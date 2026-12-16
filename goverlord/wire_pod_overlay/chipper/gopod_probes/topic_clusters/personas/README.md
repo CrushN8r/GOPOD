@@ -12,7 +12,9 @@ dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name w
 - Under `company/`, the folder a card sits in is its crew: the top folder the crew, the folders
   under it its part. KEYS' crew bubble reads them live (`{crews}`); move or rename a folder and it
   follows.
-- Each card names its one boss in **Who I answer to**; each names its group's shared root
+- Each persona's job card in the company (`company/ops_manual/jobs/job_descriptions/`, named after
+  the card: `git-repo-job.md`) holds the work side: duties, work partners, who I answer to, who works
+  with me, who answers to me. Each card names its group's shared root
   (`- **root:**`, the `group-*.md` in `company/4_groups/`). The root's lines come first, then the
   persona's own.
 - `behaviours/` holds how personas are (addressing, dials, nicknames, spice ...); `brobots.md` there is
@@ -25,15 +27,13 @@ dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name w
   (`{name}`, `{nickname}`, `{job}`; other cards use `{DOC.name}`, `{BUTLER.nickname}` ...).
 - `---`
 - **Self** - nickname (banter only), formal name, job title.
-- **Who I answer to** - one boss line.
-- **Who works with me** - names, and what for.
 - **Voice** - how I talk.
 - **Banter** - nicknames and their stories. Company time is formal names.
 - **The name** - what it means and how it's said (not said in answers).
 - **Lingo** - how my names are said: `word = said` (`CHALK = chock`).
 
-Points are numbered `1.` `2.` ...; a point ending "(to come)" is never said. The brain bubble's
-"My relationships:" is **Who I answer to** and **Who works with me**. Edit a line, then `wpr 2`.
+Points are numbered `1.` `2.` ...; a point ending "(to come)" is never said. A group folder's README holds what its personas share (`## Our history`).
+The brain bubble's "My relationships:" is the job card's **Who I answer to** and **Who works with me**. Edit a line, then `wpr 2`.
 
 ## Four personas, two robots
 - `brobot-1.md`, `brobot-2.md` - the Brobots themselves, party-bro GOPOD reps, at the dial's 0%.

@@ -15,3 +15,4 @@
 3. I answer to {my_answer_to}.
 4. I work with {my_works_with}.
 5. Answering to me: {my_answers_to_me}.
+6. {my_history}
