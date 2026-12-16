@@ -1,4 +1,5 @@
 # GOPOD Yourself - the QR sequence (GOLDEN, locked)
+- **summary:** GOPOD Yourself: keeping up, subscribing or contacting us | his own line, then the golden line word for word | its QRs on CHALK's board in order, each once
 - **words:** keep up, subscribe, newsletter, contact us, contact info, GOPOD Yourself
 - **ask:** Brobot 2, how do I keep up with you guys?
 - **about:** The golden QR sequence any persona calls when asked about keeping up, subscribing or contacting us: his own line, then the golden line word for word, its QRs on CHALK's board in order, each once. From the Bingo test's closing ("Wait what? Now be a good Brobot and GOPOD Yourself! ..."). Locked by TestGopodYourselfGoldenLock: a change here fails the deploy until the operator's relock.

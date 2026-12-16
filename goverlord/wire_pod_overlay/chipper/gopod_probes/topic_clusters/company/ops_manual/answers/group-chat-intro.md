@@ -1,4 +1,5 @@
 # The group chat intro (GOLDEN, locked)
+- **summary:** the group chat intro: GOPOD has called everyone in | each persona introduces themselves to the group | the opening, then what they do and who they work with
 - **words:** intro, introduce yourself, tell me about yourself
 - **ask:** Hey Keys, intro
 - **about:** GOPOD's company persona orientation introduction group chat: GOPOD has called everyone in, and given them the chat details; each persona introduces themselves to the group. The one source for every intro - the code says the opening, the model a line or two of what they do and who they work with. An intro with the weather asked too ("Hey Doc, intro & weather") loads this file, then the weather run (weather_run.md): his intro first, then his weather. Locked by TestGroupChatIntroLock: a change here fails the deploy until the operator says so and deploys with GOPOD_RELOCK=1.

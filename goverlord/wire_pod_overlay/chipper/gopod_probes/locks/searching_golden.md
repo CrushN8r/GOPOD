@@ -1,4 +1,5 @@
 # The searching sequence (GOLDEN, locked)
+- **summary:** the searching sequence: what a Brobot's robot does while his answer is being made | the searching clip, one at a time | then one get-out
 - **about:** What a Brobot's robot does while his answer is being made: the searching clip, one at a time, then one get-out. The one source - the code reads these values from here and nowhere else (gopod_thinking_line.go, gopodSearchingGolden). Locked by TestSearchingGoldenLock: a change here fails the deploy until the operator says so and runs the deploy with GOPOD_RELOCK=1.
 - **locked:** 2026-11-03 (operator: "searching animation is breaking again. please isolate into a robust golden note and fucking lock it and refer only to it")
 ---

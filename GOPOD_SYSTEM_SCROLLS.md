@@ -119,6 +119,7 @@ Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test
 | `preshow` | the pre-show pass, simulated: the comm check's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply, a voltage dip dizzy off the charger only (no robots, no model) |
 | `probers-list` | the probers list - the operator's own probers from his saved sessions, through the topic loader: the right topic first, lightning against the word triggers (no robots, no model) |
 | `lookups` | the lookups list - each persona's question looks up the cards it should, in order: look-up drift caught (no robots, no model) |
+| `topic-cluster-format` | test part 1: every card's own first ask, sent to KEYS with no robots and no model, finds its card and carries its headline in the flat line; gibberish goes to README.md; every card follows the topic cluster format |
 | `eggvoice` | an Easter egg voice is made from its kept pieces and a live title, joined |
 | `replay` | the chat page plays every egg kind, both prizes and the Operator voices, and a visitor's page mirrors it, with no robots |
 | `llm` | the language model answers (Ollama has the model) |
@@ -129,7 +130,7 @@ Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test
 | `tpu` | the Edge TPU worker is ready and names what's in a picture |
 | `robots` | both Brobots answered the battery watch in the last 10 minutes |
 
-The audit's order: files, python, voices, audio, tpu, llm, search, weather-live, weather-offline, time-place, takes, qr, personas, eggs, game, admin-run, replay, page, robots.
+The audit's order: files, python, voices, audio, tpu, llm, search, weather-live, weather-offline, time-place, takes, qr, personas, eggs, game, topic-cluster-format, admin-run, replay, page, robots.
 
 ## The Runs
 

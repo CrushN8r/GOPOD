@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
+	"time"
 )
 
 // gopodPersonaProfileFile: who's profile ("CACHE PYC" -> cache-pyc.md).
@@ -140,6 +142,49 @@ var gopodPersonaCards map[string]struct {
 }
 
 func gopodPersonaProfileReadFile(path string) (head map[string]string, sections map[string][]string) {
+	fi, err := os.Stat(path)
+	if err != nil {
+		return nil, nil
+	}
+	gopodPersonaProfileCache.Lock()
+	c, ok := gopodPersonaProfileCache.m[path]
+	gopodPersonaProfileCache.Unlock()
+	if !ok || !c.mod.Equal(fi.ModTime()) || c.size != fi.Size() {
+		c.head, c.sections = gopodPersonaProfileParse(path)
+		c.mod, c.size = fi.ModTime(), fi.Size()
+		gopodPersonaProfileCache.Lock()
+		gopodPersonaProfileCache.m[path] = c
+		gopodPersonaProfileCache.Unlock()
+	}
+	if c.head == nil {
+		return nil, nil
+	}
+	head, sections = make(map[string]string, len(c.head)), make(map[string][]string, len(c.sections))
+	for k, v := range c.head {
+		head[k] = v
+	}
+	for k, v := range c.sections {
+		sections[k] = append([]string(nil), v...)
+	}
+	return head, sections
+}
+
+// gopodPersonaProfileCache: each card read once, until its file changes on disk (an edit or a
+// dropped-in folder is seen at the next read).
+var gopodPersonaProfileCache = struct {
+	sync.Mutex
+	m map[string]gopodPersonaProfileCached
+}{m: map[string]gopodPersonaProfileCached{}}
+
+type gopodPersonaProfileCached struct {
+	mod      time.Time
+	size     int64
+	head     map[string]string
+	sections map[string][]string
+}
+
+// gopodPersonaProfileParse: a card's head and sections, read from disk.
+func gopodPersonaProfileParse(path string) (head map[string]string, sections map[string][]string) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, nil

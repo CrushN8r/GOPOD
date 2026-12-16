@@ -1,4 +1,5 @@
 # The weather run (GOLDEN, locked)
+- **summary:** the weather run: Doc then Pip | the order and every line the code says | the Brobots' own colour lines stay free
 - **words:** weather, weather run, what's the weather
 - **ask:** What's the weather like in Tampa Florida right now?
 - **about:** The golden weather run, Doc then Pip, - the one source for its order and every line the code says. The Brobots' own colour lines stay free. Locked by TestWeatherGoldenLock: a change here fails the deploy until the operator says so and deploys with GOPOD_RELOCK=1.
