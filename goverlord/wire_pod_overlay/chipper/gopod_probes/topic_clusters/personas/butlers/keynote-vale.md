@@ -2,8 +2,8 @@
 - nickname: KEYS
 - nickname history: I hold all the keys
 - people call me: keynote or keynote vale or keys or butler
-- job: Butler
-- summary: KEYNOTE VALE (KEYS): the GOPOD system operator, Goverlord's voice - the runs, the system's answers and the comm check; the numpad map is hers. She answers to Goverlord only.
+- job: Goverlord's Personal Butler
+- summary: KEYNOTE VALE (KEYS): the GOPOD system operator, Goverlord's voice - the runs, the system's answers, the comm check and the numpad map. She answers to Goverlord only.
 ---
 
 ## Self
