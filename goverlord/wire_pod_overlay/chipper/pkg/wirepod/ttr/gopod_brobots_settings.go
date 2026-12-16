@@ -998,6 +998,26 @@ type gopodBrobotsSettingsFile struct {
 		Folder    string   `json:"folder"`
 		HeadCards []string `json:"head_cards"`
 	} `json:"topic_clusters"`
+	OfficeBuilding struct {
+		Title        string   `json:"title"`
+		Tag          string   `json:"tag"`
+		TowerTag     string   `json:"tower_tag"`
+		Penthouse    string   `json:"penthouse"`
+		Floor        string   `json:"floor"`
+		Basement     string   `json:"basement"`
+		CityBasement string   `json:"city_basement"`
+		More         string   `json:"more"`
+		NoReadme     string   `json:"no_readme"`
+		Skyline      string   `json:"skyline"`
+		Skip         []string `json:"skip"`
+		MaxFloors    int      `json:"max_floors"`
+		MaxRooms     int      `json:"max_rooms"`
+		Buildings    []struct {
+			Name    string   `json:"name"`
+			Slug    string   `json:"slug"`
+			Folders []string `json:"folders"`
+		} `json:"buildings"`
+	} `json:"office_building"`
 	NumpadMap     json.RawMessage            `json:"numpad_map"`
 	NumpadMaps    map[string]json.RawMessage `json:"numpad_maps"`
 	BrobotsPrompt struct {

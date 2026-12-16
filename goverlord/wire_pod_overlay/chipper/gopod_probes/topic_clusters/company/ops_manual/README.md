@@ -13,3 +13,4 @@
 6. [Jobs](jobs/README.md)
 7. [Booking the Brobots](booking.md)
 8. [Math Aftermath News](math-aftermath-news-channel.md)
+9. [The GOPOD office buildings](office_building.md)

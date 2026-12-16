@@ -1339,6 +1339,15 @@
 - Our outline
 - The company, as KEYS introduces it - said by the code after his opening, before the rest of his intro
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/office_building.md
+- The GOPOD office buildings
+- The office building page
+- Building 1: Alias Play Studio
+- Building 2: GOPOD System
+- Building 3: GOPOD Game Engine
+- Building 4: GOPOD Templates
+- Building 5: Wire-Pod & Overlays
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/schemas/README.md
 - Schemas
 - Cards

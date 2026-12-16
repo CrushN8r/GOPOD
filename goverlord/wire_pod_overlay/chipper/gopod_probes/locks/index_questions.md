@@ -206,6 +206,7 @@ Tell me about state capitals | goverlord/wire_pod_overlay/chipper/gopod_probes/t
 Tell me about weather | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather.md
 Tell me about weather run | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md
 Tell me about math aftermath news channel | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
+Tell me about office building | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/office_building.md
 Tell me about schemas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/schemas/README.md
 Tell me about personas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md
 Tell me about behaviours | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
