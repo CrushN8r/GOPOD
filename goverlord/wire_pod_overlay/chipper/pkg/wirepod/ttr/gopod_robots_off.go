@@ -257,8 +257,7 @@ func gopodIsBodiedBrobot(host string) bool {
 }
 
 // The silent run-check: system-run-check off - the sound off: robots off for the run (not saved),
-// the chat page muted (every voice plays at volume 0, so the page keeps its timing), the feed
-// marked; start any run.
+// no voice files made (the words only, shown at once), the feed marked; start any run.
 var gopodRunCheck = struct {
 	sync.Mutex
 	on, wasOff bool

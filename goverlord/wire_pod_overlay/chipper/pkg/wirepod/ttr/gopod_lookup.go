@@ -536,6 +536,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 	cardText := func(c gopodLookupCard, chars int, swept bool) (string, []string) {
 		var lines []string // the card's flat value points, each said once in the whole look-up
 		n := 0             // the card's lines that gave a point
+		lead := ""         // " " while adding the headline
 		add := func(l string) {
 			l = strings.TrimSpace(strings.NewReplacer("**", "", "`", "").Replace(l))
 			l = gopodLookupLinkRE.ReplaceAllString(l, "$1") // a link reads as its text
@@ -549,7 +550,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 			if gopodLookupEmptyLabelRE.MatchString(l) || gopodLookupNameLabelRE.MatchString(l) {
 				return
 			}
-			if l == "" || gopodLookupMachineRE.MatchString(l) || gopodLookupAskLabelRE.MatchString(l) {
+			if l == "" || gopodLookupMachineRE.MatchString(lead+l) || gopodLookupAskLabelRE.MatchString(l) {
 				return
 			}
 			got := false
@@ -568,7 +569,9 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 		}
 		if !swept { // the headline first (newspaper order), then the lines the question's words pick
 			for _, l := range c.Lines {
+				lead = " " // the headline: its "word:" start is a point, not a settings line
 				add(l)
+				lead = ""
 			}
 		}
 		for _, l := range c.Body {

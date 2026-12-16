@@ -183,6 +183,9 @@ func gopodSayLinesInBubble(host string, lines []string, wait bool, display ...st
 		shown = display[0]
 	}
 	GopodChatFeedAdd(host, "lines:"+shown)
+	if gopodRunCheckSilent() { // a silent check: the words only, no voice files
+		return
+	}
 	says := make([]string, len(keep))
 	for i, l := range keep {
 		says[i] = gopodSaysFor(host, l)

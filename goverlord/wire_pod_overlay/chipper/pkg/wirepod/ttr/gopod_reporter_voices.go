@@ -498,6 +498,12 @@ func gopodReporterSayTo(host, to, text string, show, wait bool) bool {
 			return true
 		}
 	}
+	if gopodRunCheckSilent() { // a silent check: the words only, no voice files
+		if show {
+			gopodChatFeedAddEventVia(host, to, "", "", text)
+		}
+		return true
+	}
 	var page string
 	var seconds float64
 	var ok bool
