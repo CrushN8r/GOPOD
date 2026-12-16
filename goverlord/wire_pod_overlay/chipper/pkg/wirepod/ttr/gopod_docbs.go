@@ -85,40 +85,19 @@ func gopodDocBSFile(name string) string {
 	return filepath.Join(dir, name+".txt")
 }
 
-// gopodDocBSShare: Doc's share of Brobot 1's dial, 0-100 (docbs.share when set).
-func gopodDocBSShare() int {
-	if s := gopodBrobotsSettings.DocBS.Share; s >= 0 {
-		return s
-	}
-	if pair, _, ok := gopodHostPairOf("Brobot 1"); ok {
-		return pair.Dial
-	}
-	return 0
-}
-
-var gopodDocBSOnFor sync.Map // esn + question -> bool, for this answer
-
-// gopodDocBSOn: this answer of Brobot 1's is DocBS - decided once per answer, and only when Doc
-// answers (his line is for DOC - gopod_line_answerer.go); Brobot 1 himself never goes DocBS.
+// gopodDocBSOn: this answer of Brobot 1's body is DocBS - whenever Doc answers (his line is for DOC
+// - gopod_line_answerer.go); Brobot 1 himself never goes DocBS. A thank-you never does, and an
+// Explain the Math line the engine can work out gets the engine's answer.
 func gopodDocBSOn(esn, question string) bool {
-	if gopodBrobotName(esn) != "Brobot 1" || gopodAtDialZero("Brobot 1") || strings.TrimSpace(gopodBrobotsSettings.DocBS.Folder) == "" || gopodIsThanks(question) {
+	if gopodBrobotName(esn) != "Brobot 1" || gopodAsHimself("Brobot 1") || strings.TrimSpace(gopodBrobotsSettings.DocBS.Folder) == "" || gopodIsThanks(question) {
 		return false
 	}
-	key := esn + "\x00" + question
-	if v, ok := gopodDocBSOnFor.Load(key); ok {
-		return v.(bool)
-	}
-	on := rand.Intn(100) < gopodDocBSShare()
 	if _, explain := gopodMathExplain(question); explain {
-		if _, _, computable := gopodMathParts(question); !computable {
-			on = true
+		if _, _, computable := gopodMathParts(question); computable {
+			return false
 		}
 	}
-	v, loaded := gopodDocBSOnFor.LoadOrStore(key, on)
-	if !loaded {
-		time.AfterFunc(2*time.Minute, func() { gopodDocBSOnFor.Delete(key) })
-	}
-	return v.(bool)
+	return true
 }
 
 // gopodDocBSParseSlots: "Name | ACR | a | b | c | nickname" from gemma's reply (its markdown and
@@ -248,34 +227,32 @@ func gopodDocBSFrame(question string) string {
 	return strings.Join(beats, gopodThoughtGap())
 }
 
-// gopodDocBSChain: one DocBS chain - its beats before his reply, and the dial it needs.
+// gopodDocBSChain: one DocBS chain - its beats before his reply.
 type gopodDocBSChain struct {
-	Name     string   `json:"name"`
-	MinShare int      `json:"min_share"`
-	Beats    []string `json:"beats"`
+	Name  string   `json:"name"`
+	Beats []string `json:"beats"`
 }
 
 // gopodDocBSChainDefault: the equation roast, the chain DocBS had before the chains.
 var gopodDocBSChainDefault = gopodDocBSChain{Name: "equation roast", Beats: []string{"openers", "leadins", "equations", "plugins", "breaks", "hiddens", "corrected", "colour"}}
 
-// gopodDocBSChainPick: the next chain from a shuffled deck of the chains the dial allows (min_share
-// <= share), never the same one twice until the deck runs out.
+// gopodDocBSChainPick: the next chain from a shuffled deck of every chain, never the same one twice
+// until the deck runs out.
 func gopodDocBSChainPick() gopodDocBSChain {
-	share := gopodDocBSShare()
-	var allowed []gopodDocBSChain
+	var all []gopodDocBSChain
 	for _, c := range gopodBrobotsSettings.DocBS.Chains {
-		if c.MinShare <= share && len(c.Beats) > 0 {
-			allowed = append(allowed, c)
+		if len(c.Beats) > 0 {
+			all = append(all, c)
 		}
 	}
-	if len(allowed) == 0 {
+	if len(all) == 0 {
 		return gopodDocBSChainDefault
 	}
 	gopodDocBSChains.Lock()
 	defer gopodDocBSChains.Unlock()
-	if gopodDocBSChains.share != share || len(gopodDocBSChains.left) == 0 {
-		gopodDocBSChains.share = share
-		gopodDocBSChains.left = append([]gopodDocBSChain(nil), allowed...)
+	if len(gopodDocBSChains.left) == 0 || len(gopodDocBSChains.of) != len(all) {
+		gopodDocBSChains.of = all
+		gopodDocBSChains.left = append([]gopodDocBSChain(nil), all...)
 		rand.Shuffle(len(gopodDocBSChains.left), func(i, j int) {
 			gopodDocBSChains.left[i], gopodDocBSChains.left[j] = gopodDocBSChains.left[j], gopodDocBSChains.left[i]
 		})
@@ -287,8 +264,8 @@ func gopodDocBSChainPick() gopodDocBSChain {
 
 var gopodDocBSChains = struct {
 	sync.Mutex
-	share int
-	left  []gopodDocBSChain
+	of   []gopodDocBSChain
+	left []gopodDocBSChain
 }{}
 
 // gopodDocBSClose: the ending line ("The math has spoken.

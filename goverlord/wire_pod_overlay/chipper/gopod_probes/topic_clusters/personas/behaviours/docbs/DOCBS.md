@@ -8,7 +8,7 @@ Doc's DocBS answers, as recipes. Each recipe is one chain (`docbs.chains`, from 
 
 ## How every recipe is served
 
-1. **The dial decides.** `docbs.share` (0-100, 110 = 11/10) is how often Brobot 1's answer is DocBS, and which recipes are on the menu: a recipe needs its `min_share`.
+1. **Doc answers, it's DocBS.** Every answer of Doc's is DocBS (Brobot 1 himself never is), and every recipe is on the menu.
 2. **One recipe per answer,** from a shuffled deck: never the same recipe twice until the deck runs out. Every pool line works the same way.
 3. **The recipe's beats,** each its own thought bubble.
 4. **His reply:** the value point, in his colour - the kill shot.
@@ -191,10 +191,10 @@ Tokens a line can carry, filled for each answer: `{nickname} {name} {acr} {a} {b
 
 ## The library's 50
 
-The [Master Library](DOCBS_LIBRARY.md)'s **50 formulaic chains of thought** (section 6) are recipes 1-50 above, on the menu at the dial's 100%. Each one's own lines are its pool in [`library/`](library/), one file per chain, said in order (`library/NN_name#2` is its second line); its other beats come from the pools below.
+The [Master Library](DOCBS_LIBRARY.md)'s **50 formulaic chains of thought** (section 6) are recipes 1-50 above. Each one's own lines are its pool in [`library/`](library/), one file per chain, said in order (`library/NN_name#2` is its second line); its other beats come from the pools below.
 
 ## Adding a recipe
 
 1. Put its lines in pools here (one line per entry; `_clean` / `_18`).
-2. Add its chain to [chains.md](chains.md) (`docbs.chains`): `{"name": "...", "min_share": 0, "beats": ["roasts", "riddles|paradoxes", "corrected"]}`.
-3. `wpr 2`. Locked by `TestDocBSChainsByDial`.
+2. Add its chain to [chains.md](chains.md) (`docbs.chains`): `{"name": "...", "beats": ["roasts", "riddles|paradoxes", "corrected"]}`.
+3. `wpr 2`. Locked by `TestDocBSChainsDeck`.

@@ -45,7 +45,7 @@ func TestBrobotEyesFromCards(t *testing.T) {
 	if c := gopodBrobotsSettings.PersonaColours["DOC"].Border; c != "#ff3b30" {
 		t.Errorf("DOC: %q", c)
 	}
-	if !gopodAtDialZero("Brobot 1") && gopodBrobotEyeHex("Brobot 1", true) != "#ff3b30" {
+	if !gopodAsHimself("Brobot 1") && gopodBrobotEyeHex("Brobot 1", true) != "#ff3b30" {
 		t.Errorf("DOC answering: %s", gopodBrobotEyeHex("Brobot 1", true))
 	}
 	if gopodBrobotEyeHex("Brobot 1", false) != "#c9a227" {
@@ -351,7 +351,7 @@ func TestAnyPersonaKey(t *testing.T) {
 	if o := gopodAnyOwner("how do I replay a session from the scrolls?"); o != "" && o != gopodBrobotsSettings.SystemBubble.VoicePersona && o != "Brobot 1" {
 		t.Errorf("a system topic's owner: %q", o)
 	}
-	if gopodAnyTarget("CHALK") != gopodPersonaMark+"CHALK" || !strings.HasPrefix(gopodAnyTarget("Brobot 1"), gopodDialZeroMark) {
+	if gopodAnyTarget("CHALK") != gopodPersonaMark+"CHALK" || !strings.HasPrefix(gopodAnyTarget("Brobot 1"), gopodHimselfMark) {
 		t.Errorf("targets: %q %q", gopodAnyTarget("CHALK"), gopodAnyTarget("Brobot 1"))
 	}
 }

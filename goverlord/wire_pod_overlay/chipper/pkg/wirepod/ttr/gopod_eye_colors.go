@@ -33,7 +33,7 @@ func gopodSetBrobotEyes(robot *vector.Vector, esn string, answering bool) {
 	var ok bool
 	hex := "default"
 	if answering {
-		if gopodAtDialZero(gopodBrobotName(esn)) {
+		if gopodAsHimself(gopodBrobotName(esn)) {
 			return
 		}
 		hex = gopodBrobotEyeHex(gopodBrobotName(esn), true)

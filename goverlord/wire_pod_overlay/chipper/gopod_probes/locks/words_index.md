@@ -767,26 +767,23 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobots.md
 - words: brobots, brobots the shared persona, we are, vibe, job, before every answer, we talk, overall, send off
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
-- words: docbs, every recipe is served, recipes, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, pantry every pool, library s 50, adding a recipe
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS_LIBRARY.md
-- words: docbs library, doctrine spewer, locked profile, catchphrase bank, best final prompts, golden formulas, formulaic chains of thought, usage notes
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/README.md
-- words: docbs, docbs doc s brain wiring, master library
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/chains.md
-- words: chains, docbs chains, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, attitude error 420 690, big o myth kill, sql select roast, recursion without base case, division by zero courage, rayleigh scattering sky color, overfitting as memorized answer key, python loop missing colon, procrastination timebox, gpu under utilization, nft speculative jpeg, resume as crash log, deployment fail env mismatch, linter nits, api that bites, push to prod without rollback, code suck honesty, comment thread rage, solder joint cold, belief still zero correction, local maximum of effort, inverse proportion confidence accuracy, phase transition to docbs, eigenvalue of the ego, taylor expansion of the premise, steady state sarcasm, impulse response to insult, transfer function of humor, lyapunov instability of claim, fourier of the rant
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
-- words: library, docbs library
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
-- words: pipta, pipta pip s brain wiring
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
 - words: dizzy brobots, are you, he is asked
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS.md
+- words: docbs, every recipe is served, recipes, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, pantry every pool, library s 50, adding a recipe
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS_LIBRARY.md
+- words: docbs library, doctrine spewer, locked profile, catchphrase bank, best final prompts, golden formulas, formulaic chains of thought, usage notes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/README.md
+- words: docbs, docbs doc s brain wiring, master library
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/chains.md
+- words: chains, docbs chains, equation roast, shorts roast riddle reveal, roast ratio riddle, chaos calculus loop, attitude error 420 690, big o myth kill, sql select roast, recursion without base case, division by zero courage, rayleigh scattering sky color, overfitting as memorized answer key, python loop missing colon, procrastination timebox, gpu under utilization, nft speculative jpeg, resume as crash log, deployment fail env mismatch, linter nits, api that bites, push to prod without rollback, code suck honesty, comment thread rage, solder joint cold, belief still zero correction, local maximum of effort, inverse proportion confidence accuracy, phase transition to docbs, eigenvalue of the ego, taylor expansion of the premise, steady state sarcasm, impulse response to insult, transfer function of humor, lyapunov instability of claim, fourier of the rant
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/library/README.md
+- words: library, docbs library
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 - words: host pairs
@@ -806,6 +803,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photo.md
 - words: photo, quick look, quick look enhance
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/pipta/README.md
+- words: pipta, pipta pip s brain wiring
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 - words: roast dial, clean, roast, public 18, paid 18 afterburner, roast dial sensitive words
 
@@ -819,10 +819,10 @@
 - words: brobots
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-1.md
-- words: brobot 1, robot
+- words: brobot 1, robot, shared brobots persona
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
-- words: brobot 2, robot, my game welcome
+- words: brobot 2, robot, shared brobots persona, my game welcome
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
 - words: butlers

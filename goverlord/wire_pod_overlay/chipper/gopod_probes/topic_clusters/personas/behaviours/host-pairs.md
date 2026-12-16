@@ -14,21 +14,18 @@
 
 ## CHALK & PLAYHEAD (host_pairs.CHALK & PLAYHEAD)
 1. hosts: {CHALK.call} | {PLAYHEAD.call}
-2. left: scripted reporter
-3. voice: you
-4. partner_as: ``
-5. banter: You and {partner} keep a side banter going, like long-time on-location news partners: a quick tease between you, the Brobots in on the joke, then back to the job.
+2. voice: you
+3. partner_as: ``
+4. banter: You and {partner} keep a side banter going, like long-time on-location news partners: a quick tease between you, the Brobots in on the joke, then back to the job.
 
 ## Git Repo & Cache PYC (host_pairs.Git Repo & Cache PYC)
 1. hosts: {GIT REPO.call} | {CACHE PYC.call}
-2. left: Cozmo student
-3. voice: you
-4. partner_as: your study buddy
-5. banter: You and {partner} keep a side banter going, like study buddies: a quick tease between you, then back to the job.
+2. voice: you
+3. partner_as: your study buddy
+4. banter: You and {partner} keep a side banter going, like study buddies: a quick tease between you, then back to the job.
 
 ## Intel 404 PNFH & PNFT (host_pairs.Intel 404 PNFH & PNFT)
 1. hosts: {INTEL 404 PNFH.call} | {INTEL 404 PNFT.call}
-2. left: Moorebot Scout security guard
-3. voice: you
-4. partner_as: your partner
-5. banter: You and {partner} keep a side banter going, like two goofy security guards on the same shift: a quick tease between you, then back to the job.
+2. voice: you
+3. partner_as: your partner
+4. banter: You and {partner} keep a side banter going, like two goofy security guards on the same shift: a quick tease between you, then back to the job.

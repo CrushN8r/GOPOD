@@ -80,7 +80,7 @@ var gopodPersonaChainDecks = struct {
 	left map[string][]gopodDocBSChain
 }{left: map[string][]gopodDocBSChain{}}
 
-// gopodPersonaChainPick: who's next chain the dial allows, from its deck.
+// gopodPersonaChainPick: who's next chain, from its deck.
 func gopodPersonaChainPick(who string) (gopodDocBSChain, bool) {
 	pc, ok := gopodBrobotsSettings.PersonaChains.Personas[who]
 	if !ok {
@@ -88,7 +88,7 @@ func gopodPersonaChainPick(who string) (gopodDocBSChain, bool) {
 	}
 	var allowed []gopodDocBSChain
 	for _, c := range pc.Chains {
-		if c.MinShare <= pc.Share && len(c.Beats) > 0 {
+		if len(c.Beats) > 0 {
 			allowed = append(allowed, c)
 		}
 	}
@@ -107,7 +107,7 @@ func gopodPersonaChainPick(who string) (gopodDocBSChain, bool) {
 }
 
 // gopodPersonaChainLines: one answer's chain for who - the lines before its reply and after it ("",
-// "" when it isn't one, by its dial or its pools).
+// "" when it isn't one, by its pools).
 func gopodPersonaChainLines(who string) (before, after string) {
 	pc, ok := gopodBrobotsSettings.PersonaChains.Personas[who]
 	if !ok || pc.Share <= 0 || rand.Intn(100) >= pc.Share {

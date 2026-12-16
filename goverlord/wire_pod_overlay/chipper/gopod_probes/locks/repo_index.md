@@ -1499,8 +1499,8 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
 - Math Aftermath News
 - Our roles
-- Our employees - Gominions: GOPOD hosts and performers, on the two Brobots (the dial at 100%)
-- Our employees - Gominions: GOPOD party-brobot reps (the dial at 0%)
+- Our employees - Gominions: GOPOD hosts and performers, on the two Brobots
+- Our employees - Gominions: GOPOD party-brobot reps
 - Our employees - CRUSHN8R CREW'd news station Gomads mentoring interns
 - Our employees - CRUSHN8R CREW'd news station Interns in training
 - Our employees - GOPOD security guards
@@ -1556,9 +1556,18 @@
 - How we talk
 - Overall
 - The send-off
-- The Brobots' own persona, at the dial's 0% only
+- The Brobots' own persona, only when a Brobot answers as himself
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
+- Dizzy Brobots
+- Before a freeze, reboot or battery drain: his dizzy line
+- Said after it only when he's off the charger
+- After a freeze, reboot or battery drain: back, his line
+- His robot didn't answer an answer's control request in time: a silent note in his bubble
+- "Are you (feeling) dizzy?" - the catchphrase, everyone asked
+- How he is, asked
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS.md
 - DOCBS: the master cookbook of response recipes
 - How every recipe is served
 - The recipes
@@ -1572,7 +1581,7 @@
 - The library's 50
 - Adding a recipe
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS_LIBRARY.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS_LIBRARY.md
 - Doctrine Spewer (DocBS) Master Library
 - 1. Locked Profile
 - 2. Response Pipeline (mandatory order)
@@ -1582,11 +1591,11 @@
 - 6. 50 Formulaic Chains of Thought
 - 7. Usage Notes
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/README.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/README.md
 - DocBS - Doc's brain wiring
 - The Master Library
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/chains.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/chains.md
 - DocBS chains
 - equation roast
 - shorts: roast, riddle, reveal
@@ -1628,20 +1637,8 @@
 - 32. Lyapunov instability of claim
 - 33. Fourier of the rant
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/library/README.md
 - DocBS library
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
-- PipTA - Pip's brain wiring
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
-- Dizzy Brobots
-- Before a freeze, reboot or battery drain: his dizzy line
-- Said after it only when he's off the charger
-- After a freeze, reboot or battery drain: back, his line
-- His robot didn't answer an answer's control request in time: a silent note in his bubble
-- "Are you (feeling) dizzy?" - the catchphrase, everyone asked
-- How he is, asked
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 - Host pairs
@@ -1679,6 +1676,9 @@
 - The quick look - enhance
 - The camera's exposure for a photo
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/pipta/README.md
+- PipTA - Pip's brain wiring
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 - The roast dial
 - The roast dial
@@ -1710,7 +1710,7 @@
 - Who I am
 - The robot
 - Banter
-- The DocBS dial at zero - the shared Brobots persona
+- The shared Brobots persona
 - The name
 - Lingo
 - My intro guide
@@ -1722,7 +1722,7 @@
 - Who I am
 - The robot
 - Banter
-- The PipTA dial at zero - the shared Brobots persona
+- The shared Brobots persona
 - My game welcome
 - The name
 - Lingo
@@ -1811,10 +1811,9 @@
 - Lingo
 - What PipTA stands for
 - What PipTA does - DocBS roasts a line with a fake equation; PipTA...
-- The dial - DocBS's share is its dial; PipTA's
 - PipTA chains - one for each DocBS chain
 - PipTA's prompts - DocBS has slot_prompt, colour_prompt and colour_prompt_18
-- PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/dials/docbs/
+- PipTA's line pools - DocBS's are in gopod_probes/topic_clusters/personas/behaviours/docbs/
 - My intro guide
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/README.md

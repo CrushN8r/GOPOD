@@ -1276,7 +1276,7 @@ func TestWordsLiveInTheSettings(t *testing.T) {
 	for name, v := range map[string]string{
 		"chain_prompts.weather_take": s.ChainPrompts["weather_take"], "chain_prompts.weather_take_next": s.ChainPrompts["weather_take_next"],
 		"chain_prompts.weather_now": s.ChainPrompts["weather_now"], "chain_prompts.weather_brother": s.ChainPrompts["weather_brother"],
-		"host_persona_frames.name": f.Name, "host_persona_frames.steps": f.Steps, "host_persona_frames.signature": f.Signature, "host_persona_frames.dial": f.Dial,
+		"host_persona_frames.name": f.Name, "host_persona_frames.steps": f.Steps, "host_persona_frames.signature": f.Signature,
 		"session_memory.empty_text": sm.EmptyText,
 	} {
 		if strings.TrimSpace(v) == "" {

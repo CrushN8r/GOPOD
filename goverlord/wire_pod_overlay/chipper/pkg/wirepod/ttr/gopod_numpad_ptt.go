@@ -215,7 +215,7 @@ func gopodNumpadBrobotIn(layout, key string) (string, string, error) {
 				brobot = "Brobot 1"
 			}
 			if esn := gopodBrobotESN(brobot); esn != "" {
-				return strings.TrimSpace(entry.Persona), gopodDialZeroMark + esn, nil
+				return strings.TrimSpace(entry.Persona), gopodHimselfMark + esn, nil
 			}
 			return "", "", errors.New(key + "'s body " + entry.Body + " is no Brobot")
 		}
@@ -251,8 +251,8 @@ const gopodPersonaMark = "persona:"
 // gopodCalledMark: a numpad "ESN" that is a robot with his hosted persona called (DOC, PIP).
 const gopodCalledMark = "called:"
 
-// gopodDialZeroMark: a numpad "ESN" that is a robot as himself, at the dial's 0%.
-const gopodDialZeroMark = "dial0:"
+// gopodHimselfMark: a numpad "ESN" that is a robot as himself.
+const gopodHimselfMark = "self:"
 
 func gopodNumpadKeyLabelIn(layout, key string) (string, bool) {
 	label, target, err := gopodNumpadBrobotIn(layout, key)
@@ -262,8 +262,8 @@ func gopodNumpadKeyLabelIn(layout, key string) (string, bool) {
 	switch {
 	case target == gopodTypedAll, target == gopodTypedSystem, target == gopodTypedAny:
 		return label, true
-	case strings.HasPrefix(target, gopodDialZeroMark):
-		return gopodPersonaNickname(gopodBrobotName(strings.TrimPrefix(target, gopodDialZeroMark)), false), true
+	case strings.HasPrefix(target, gopodHimselfMark):
+		return gopodPersonaNickname(gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark)), false), true
 	case strings.HasPrefix(target, gopodCalledMark):
 		return gopodPersonaNickname(gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark)), true), true
 	case strings.HasPrefix(target, gopodPersonaReporterMark):
@@ -319,15 +319,15 @@ func gopodNumpadLiveKeys() []string {
 }
 
 // gopodKeyReaches: the persona a map target reaches - a voice persona, its reporter suit, a Brobot
-// as himself (the dial's 0%), or the persona on a body (DOC, PIP); "" for the line to all.
+// as himself, or the persona on a body (DOC, PIP); "" for the line to all.
 func gopodKeyReaches(target string) string {
 	switch {
 	case strings.HasPrefix(target, gopodPersonaReporterMark):
 		return gopodBrobotsSettings.Managers.Personas[strings.TrimPrefix(target, gopodPersonaReporterMark)].Reporter
 	case strings.HasPrefix(target, gopodPersonaMark):
 		return strings.TrimPrefix(target, gopodPersonaMark)
-	case strings.HasPrefix(target, gopodDialZeroMark):
-		return gopodBrobotName(strings.TrimPrefix(target, gopodDialZeroMark))
+	case strings.HasPrefix(target, gopodHimselfMark):
+		return gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark))
 	case strings.HasPrefix(target, gopodCalledMark):
 		if p := gopodHostedPersona(gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark))); p != "" {
 			return p
@@ -342,7 +342,7 @@ func gopodKeyReaches(target string) string {
 }
 
 // gopodKeyLine: one path for a key's line, typed or held - to wherever the map's target says: a
-// voice-only persona, a persona in its reporter suit, a robot as himself (the dial's 0%, for this
+// voice-only persona, a persona in its reporter suit, a robot as himself (for this
 // line only), or a robot's hosted persona.
 func gopodKeyLine(target, text, how string) error {
 	if gopodNeverIn(text, how) {
@@ -391,8 +391,8 @@ func gopodKeyLine(target, text, how string) error {
 	case strings.HasPrefix(target, gopodCalledMark):
 		esn := strings.TrimPrefix(target, gopodCalledMark)
 		return gopodOperatorLineAs(esn, gopodHostedPersona(gopodBrobotName(esn)), text, how)
-	case strings.HasPrefix(target, gopodDialZeroMark):
-		esn := strings.TrimPrefix(target, gopodDialZeroMark)
+	case strings.HasPrefix(target, gopodHimselfMark):
+		esn := strings.TrimPrefix(target, gopodHimselfMark)
 		return gopodOperatorLineAs(esn, gopodBrobotName(esn), text, how)
 	}
 	return gopodOperatorLine(target, text, how)
@@ -576,8 +576,8 @@ func gopodTargetName(target string) string {
 		return gopodBrobotsSettings.Managers.Personas[strings.TrimPrefix(target, gopodPersonaReporterMark)].Reporter
 	case strings.HasPrefix(target, gopodPersonaMark):
 		return strings.TrimPrefix(target, gopodPersonaMark)
-	case strings.HasPrefix(target, gopodDialZeroMark):
-		return gopodBrobotName(strings.TrimPrefix(target, gopodDialZeroMark))
+	case strings.HasPrefix(target, gopodHimselfMark):
+		return gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark))
 	case strings.HasPrefix(target, gopodCalledMark):
 		return gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark))
 	}

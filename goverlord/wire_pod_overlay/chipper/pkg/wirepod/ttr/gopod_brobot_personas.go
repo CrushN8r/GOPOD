@@ -4,7 +4,6 @@ package wirepod_ttr
 import (
 	"reflect"
 	"regexp"
-	"strconv"
 	"strings"
 	"sync/atomic"
 )
@@ -31,11 +30,9 @@ type gopodHostPersona struct {
 	} `json:"handover"`
 }
 
-// gopodHostPair: two hosts - their banter and stereo dial (host_pairs).
+// gopodHostPair: two hosts - their banter (host_pairs).
 type gopodHostPair struct {
 	Hosts     []string `json:"hosts"`
-	Left      string   `json:"left"`
-	Dial      int      `json:"dial"`
 	Voice     string   `json:"voice"`
 	PartnerAs string   `json:"partner_as"`
 	Banter    string   `json:"banter"`
@@ -56,7 +53,7 @@ func gopodHostPairOf(host string) (gopodHostPair, string, bool) {
 	return gopodHostPair{}, "", false
 }
 
-// gopodHostPersonaText renders a host's persona and his pair's banter and stereo dial as a few
+// gopodHostPersonaText renders a host's persona and his pair's banter as a few
 // plain sentences, added after base (his own text).
 func gopodHostPersonaText(host, base string) string {
 	h := gopodBrobotsSettings.HostPersonas[host]
@@ -85,9 +82,6 @@ func gopodHostPersonaText(host, base string) string {
 		}
 		if t := strings.TrimSpace(pair.Banter); t != "" && !(gopodSolo() && (host == "Brobot 1" || host == "Brobot 2")) {
 			parts = append(parts, strings.ReplaceAll(t, "{partner}", as))
-		}
-		if n := strings.TrimSpace(h.Name); n != "" && strings.TrimSpace(pair.Left) != "" && pair.Dial >= 0 && pair.Dial <= 100 {
-			parts = append(parts, strings.NewReplacer("{left_pct}", strconv.Itoa(100-pair.Dial), "{left}", strings.TrimSpace(pair.Left), "{right_pct}", strconv.Itoa(pair.Dial), "{name}", n).Replace(gopodPersonaFrame(gopodBrobotsSettings.HostPersonaFrames.Dial, i, my, "", "")))
 		}
 	}
 	return strings.Join(parts, " ")
@@ -131,7 +125,7 @@ func gopodPrebuildContext(esn, question string) string {
 		"steps":     strings.Join(h.Steps, ", then "),
 		"role":      strings.TrimSpace(h.JobName),
 	}
-	if gopodAtDialZero(brobot) || fill["role"] == "" {
+	if gopodAsHimself(brobot) || fill["role"] == "" {
 		fill["role"] = strings.TrimSpace(pc.RepRole)
 	}
 	score, _ := gopodCoverageScoreText()

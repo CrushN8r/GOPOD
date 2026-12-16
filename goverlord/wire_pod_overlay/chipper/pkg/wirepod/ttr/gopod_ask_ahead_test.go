@@ -14,9 +14,7 @@ func TestAskAhead(t *testing.T) {
 	savedAsk, savedDocBS := gopodOllamaAsk, gopodBrobotsSettings.DocBS
 	defer func() { gopodOllamaAsk, gopodBrobotsSettings.DocBS = savedAsk, savedDocBS }()
 	gopodGameReset("test")
-	gopodDocBSOnFor.Range(func(k, _ any) bool { gopodDocBSOnFor.Delete(k); return true }) // a clean slate
 	gopodGivenSet(gopodBrobot1ESN, nil)
-	gopodBrobotsSettings.DocBS.Share = 100
 	gopodBrobotsSettings.DocBS.Chains = nil // the equation roast, the chain this test checks
 	asks := 0
 	gopodOllamaAsk = func(prompt string, n int, temp float64) string {
@@ -29,7 +27,7 @@ func TestAskAhead(t *testing.T) {
 	}
 	q := "Tell me about the rig"
 	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called: only Doc goes DocBS
-	gopodPrebuildContext(gopodBrobot1ESN, q) // asks go out here
+	gopodPrebuildContext(gopodBrobot1ESN, q)      // asks go out here
 	time.Sleep(200 * time.Millisecond)
 	before := asks
 	got := gopodShapeBrobotAnswer(gopodBrobot1ESN, q, "thinking___ One dolly, two crates, bro.")

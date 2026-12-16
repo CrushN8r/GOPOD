@@ -13,10 +13,8 @@ func TestDocBS(t *testing.T) {
 	saved := gopodBrobotsSettings.DocBS
 	defer func() { gopodBrobotsSettings.DocBS = saved }()
 	gopodGameReset("test")
-	gopodDocBSOnFor.Range(func(k, _ any) bool { gopodDocBSOnFor.Delete(k); return true }) // a clean slate
 	gopodGivenSet(gopodBrobot1ESN, nil)
 	gopodGivenSet(gopodBrobot2ESN, nil)
-	gopodBrobotsSettings.DocBS.Share = 100
 	gopodGameWelcomePending.Store(false)          // an earlier comm check's welcome may still hold
 	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called: only Doc goes DocBS
 	gopodBrobotsSettings.DocBS.Chains = nil       // the equation roast, the chain this test checks
@@ -42,7 +40,6 @@ func TestDocBS(t *testing.T) {
 	if gopodDocBSOn(gopodBrobot1ESN, "thanks Brobots") {
 		t.Errorf("a thank-you went DocBS")
 	}
-	gopodBrobotsSettings.DocBS.Share = 0
 	if !gopodDocBSOn(gopodBrobot1ESN, "Believe the sky is green all you want. It doesn't make it any less blue!! Explain the Math!!") {
 		t.Errorf("an Explain the Math line the engine can't work out isn't DocBS")
 	}
@@ -65,33 +62,22 @@ func TestDocBS(t *testing.T) {
 
 // ## EOF
 
-// the dial sets which chains a DocBS answer can be - the short ones from 0, the full pipeline high,
-// 11/10 at 110 - each picked from a deck, never the same twice until it runs out; with no chains
-// set, the equation roast.
-func TestDocBSChainsByDial(t *testing.T) {
+// every chain is on DocBS's menu, each picked from a deck, never the same twice until it runs out;
+// with no chains set, the equation roast.
+func TestDocBSChainsDeck(t *testing.T) {
 	old := gopodBrobotsSettings
 	defer func() { gopodBrobotsSettings = old }()
 	gopodBrobotsSettings.DocBS.Chains = []gopodDocBSChain{
-		{Name: "short", MinShare: 0, Beats: []string{"roasts"}},
-		{Name: "full", MinShare: 80, Beats: []string{"roasts", "gutshots"}},
-		{Name: "11/10", MinShare: 110, Beats: []string{"crew"}},
+		{Name: "short", Beats: []string{"roasts"}},
+		{Name: "full", Beats: []string{"roasts", "gutshots"}},
+		{Name: "11/10", Beats: []string{"crew"}},
 	}
-	pick := func(share, n int) map[string]int {
-		gopodBrobotsSettings.DocBS.Share = share
-		seen := map[string]int{}
-		for i := 0; i < n; i++ {
-			seen[gopodDocBSChainPick().Name]++
-		}
-		return seen
+	seen := map[string]int{}
+	for i := 0; i < 3; i++ {
+		seen[gopodDocBSChainPick().Name]++
 	}
-	if s := pick(20, 4); s["short"] != 4 {
-		t.Errorf("share 20: only the short chain, got %v", s)
-	}
-	if s := pick(100, 4); s["short"] != 2 || s["full"] != 2 || s["11/10"] != 0 {
-		t.Errorf("share 100: short and full in turn, not 11/10, got %v", s)
-	}
-	if s := pick(110, 3); s["short"] != 1 || s["full"] != 1 || s["11/10"] != 1 {
-		t.Errorf("share 110: every chain once per deck, got %v", s)
+	if seen["short"] != 1 || seen["full"] != 1 || seen["11/10"] != 1 {
+		t.Errorf("every chain once per deck, got %v", seen)
 	}
 	gopodBrobotsSettings.DocBS.Chains = nil
 	if c := gopodDocBSChainPick(); c.Name != gopodDocBSChainDefault.Name {

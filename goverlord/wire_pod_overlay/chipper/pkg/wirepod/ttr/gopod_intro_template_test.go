@@ -236,7 +236,7 @@ func TestGotItNamed(t *testing.T) {
 }
 
 // a Brobot is himself, BRUH!, unless his persona is called (KP1 Doc) - then his persona.
-func TestDialZeroBrobots(t *testing.T) {
+func TestBrobotsAsThemselves(t *testing.T) {
 	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {
 		t.Errorf("not called: %q", got)
 	}

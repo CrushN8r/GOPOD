@@ -196,9 +196,7 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 			return gopodStitchSnippet(line, raw)
 		}
 	case "docbs":
-		on := gopodDocBSOn(esn, question)
-		gopodDocBSOnFor.Delete(esn + "\x00" + question)
-		if on {
+		if gopodDocBSOn(esn, question) {
 			if frame := gopodDocBSFrame(question); frame != "" {
 				logger.Println("BROBOT_DOCBS frame " + gopodBrobotName(esn))
 				return gopodStitchSnippet(frame, raw)

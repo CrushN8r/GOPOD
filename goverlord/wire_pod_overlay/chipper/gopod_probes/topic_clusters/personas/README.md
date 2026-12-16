@@ -17,7 +17,7 @@ dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name w
   with me, who answers to me. Each card names its group's shared root
   (`- **root:**`, the `group-*.md` in `company/4_groups/`). The root's lines come first, then the
   persona's own.
-- `behaviours/` holds how personas are (addressing, dials, nicknames, spice ...); `brobots.md` there is
+- `behaviours/` holds how personas are (addressing, DocBS, PipTA, nicknames, spice ...); `brobots.md` there is
   the shared Brobots persona. How answers are built, the game rules and the jobs are the company's:
   `company/ops_manual/`.
 
@@ -36,8 +36,8 @@ Points are numbered `1.` `2.` ...; a point ending "(to come)" is never said. A g
 The brain bubble's "My relationships:" is the job card's **Who I answer to** and **Who works with me**. Edit a line, then `wpr 2`.
 
 ## Four personas, two robots
-- `brobot-1.md`, `brobot-2.md` - the Brobots themselves, party-bro GOPOD reps, at the dial's 0%.
-- `barfallonyou-spewer.md` (DOC) and `pippen-stall.md` (PIP) - host and sidekick at the dial's 100%,
+- `brobot-1.md`, `brobot-2.md` - the Brobots themselves, party-bro GOPOD reps.
+- `barfallonyou-spewer.md` (DOC) and `pippen-stall.md` (PIP) - host and sidekick,
   answering from the same two robots. A robot's card names the persona it hosts (`hosts:`).
 - The Brobots' cards add **Who I am**, **Role**, **My way through an answer** and **Signature**.
 

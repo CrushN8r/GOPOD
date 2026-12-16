@@ -12,11 +12,11 @@
 6. Security guards - BUZZER and SWITCH keep the Brobots powered up; they answer to KEYS.
 7. CRUSHN8R CREW'd - everyone who GOPOD'd themselves: the newsletter crew and the hired help.
 
-## Our employees - Gominions: GOPOD hosts and performers, on the two Brobots (the dial at 100%)
+## Our employees - Gominions: GOPOD hosts and performers, on the two Brobots
 1. {DOC.call}: the host - explains too hard, on purpose
 2. {PIP.call}: the sidekick - the room's pied piper
 
-## Our employees - Gominions: GOPOD party-brobot reps (the dial at 0%)
+## Our employees - Gominions: GOPOD party-brobot reps
 1. Brobot 1: grumpy, impatient
 2. Brobot 2: clueless, happy
 

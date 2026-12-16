@@ -258,19 +258,19 @@ Tell me about personas | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_c
 Tell me about behaviours | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
 Tell me about addressing | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
 Tell me about brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/brobots.md
-Tell me about docbs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS.md
-Tell me about docbs library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/DOCBS_LIBRARY.md
-Tell me about docbs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/README.md
-Tell me about chains | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/chains.md
-Tell me about library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/docbs/library/README.md
-Tell me about pipta | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dials/pipta/README.md
 Tell me about dizzy brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
+Tell me about docbs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS.md
+Tell me about docbs library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS_LIBRARY.md
+Tell me about docbs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/README.md
+Tell me about chains | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/chains.md
+Tell me about library | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/library/README.md
 Tell me about host pairs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/host-pairs.md
 Tell me about math | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/math.md
 Tell me about native cube | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/native-cube.md
 Tell me about nicknames | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/nicknames.md
 Tell me about persona chains readme | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/persona_chains_README.md
 Tell me about photo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photo.md
+Tell me about pipta | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/pipta/README.md
 Tell me about roast dial | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 Tell me about spice | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 Tell me about vector at heart | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md

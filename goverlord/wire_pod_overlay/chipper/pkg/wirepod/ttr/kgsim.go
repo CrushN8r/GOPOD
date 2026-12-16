@@ -211,7 +211,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 		if line, ok := gopodBrobotPersonaLines[gopodAnswerer(gopodBrobotName(esn))]; ok {
 			whoIAm = line
 		}
-		if !gopodAtDialZero(gopodBrobotName(esn)) {
+		if !gopodAsHimself(gopodBrobotName(esn)) {
 			smsg.Content = gopodBrobotsPersonaFor(smsg.Content)
 			if card := gopodPersonaProfileText(gopodAnswerer(gopodBrobotName(esn))); card != "" {
 				whoIAm += "\n\n" + card
@@ -273,7 +273,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 
 	nChat = append(nChat, smsg)
 	if vars.APIConfig.Knowledge.SaveChat {
-		shared := gopodSharedBrobotChatFor(transcribedText, gopodAtDialZero(gopodBrobotName(esn)))
+		shared := gopodSharedBrobotChatFor(transcribedText, gopodAsHimself(gopodBrobotName(esn)))
 		logger.Println("Using shared Brobots chat, length of " + fmt.Sprint(len(shared)) + " messages")
 		nChat = append(nChat, shared...)
 	}

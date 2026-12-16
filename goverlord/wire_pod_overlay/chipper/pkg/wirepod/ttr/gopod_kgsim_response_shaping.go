@@ -1038,11 +1038,11 @@ func gopodHelpLookup(text string) string {
 	return strings.Join(lines, "\n")
 }
 
-// gopodBrobotsPersonaFor: the shared Brobots prompt without its dial-0% persona blocks
-// (brobots_prompt.dial_zero_blocks, by number) - for DOC and PIP.
+// gopodBrobotsPersonaFor: the shared Brobots prompt without the Brobots' own persona blocks
+// (brobots_prompt.own_blocks, by number) - for DOC and PIP.
 func gopodBrobotsPersonaFor(prompt string) string {
 	bp := gopodBrobotsSettings.BrobotsPrompt
-	for _, n := range bp.DialZeroBlocks {
+	for _, n := range bp.OwnBlocks {
 		i, err := strconv.Atoi(strings.TrimSpace(n))
 		if err != nil || i < 0 || i >= len(bp.Blocks) {
 			continue

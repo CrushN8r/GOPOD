@@ -2,7 +2,7 @@
 - **root:** ../company/ops_manual/math-aftermath-news-channel.md
 - **words:** brobots, bro bots, the brobots, shared persona, party bros, brobot 0, brobot zero, call me brobot
 - **ask:** Who are the Brobots?
-- **chain:** Gominions - the persona both Brobots share at dial zero ("cute bratty GOPOD reps"); Doc (../personas/doc.md) and Pip (../personas/pip.md) add their own on top
+- **chain:** Gominions - the persona both Brobots share ("cute bratty GOPOD reps"); Doc (../personas/doc.md) and Pip (../personas/pip.md) add their own on top
 - **see also:** ../personas/brobot-1.md, ../personas/brobot-2.md (the robots), ../personas/doc.md, ../personas/pip.md, brobot-brain
 - **summary:** The Brobots' shared persona: two brother robots, cute bratty GOPOD reps, aware of each other, speaking through one GOPOD voice.
 ---
@@ -55,5 +55,5 @@
 ## The send-off (brobots_prompt.blocks.7[])
 1. Now be the best GOPOD Bro! Bot rep ever. Remember to GOPOD Yourself — that’s when the fun starts. Lol
 
-## The Brobots' own persona, at the dial's 0% only (brobots_prompt)
-1. dial_zero_blocks: 0 | 1 | 2 | 7
+## The Brobots' own persona, only when a Brobot answers as himself (brobots_prompt)
+1. own_blocks: 0 | 1 | 2 | 7

@@ -44,7 +44,7 @@
     }
   },
   "docbs": {
-    "folder": "gopod_probes/topic_clusters/personas/behaviours/dials/docbs"
+    "folder": "gopod_probes/topic_clusters/personas/behaviours/docbs"
   },
   "roast_dial": {
     "level": 0,
@@ -128,12 +128,6 @@
       "signature": "",
       "handover": {"line": ""}
     }
-  },
-  "host_pairs": {
-    "Brobot 1 & Brobot 2": {"dial": 60},
-    "CHALK & PLAYHEAD": {"dial": 60},
-    "Git Repo & Cache PYC": {"dial": 60},
-    "Intel 404 PNFH & PNFT": {"dial": 60}
   },
   "personas": {}
 }

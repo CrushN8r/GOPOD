@@ -29,16 +29,13 @@ func gopodPreshowLine() (bool, string) {
 		problems = append(problems, fmt.Sprintf("comm check reaches %d of 9 keys", len(keys)))
 	}
 	saved := gopodBrobotsSettings.DocBS
-	gopodBrobotsSettings.DocBS.Share = 100
 	gopodBrobotsSettings.DocBS.SlotPrompt = "" // no model: the fallback slots
-	gopodDocBSOnFor.Range(func(k, _ any) bool { gopodDocBSOnFor.Delete(k); return true })
 	q, raw := "Tell me about the rig", "thinking___ One dolly, two crates, bro."
+	asDoc := gopodAnswerAs(gopodBrobot1ESN, "DOC") // Doc answering: DocBS
 	got := gopodShapeBrobotAnswer(gopodBrobot1ESN, q, raw)
-	gopodBrobotsSettings.DocBS.Share = 0
-	gopodDocBSOnFor.Range(func(k, _ any) bool { gopodDocBSOnFor.Delete(k); return true })
-	plain := gopodShapeBrobotAnswer(gopodBrobot1ESN, q, raw)
+	asDoc()
+	plain := gopodShapeBrobotAnswer(gopodBrobot1ESN, q, raw) // Brobot 1 himself: never DocBS
 	gopodBrobotsSettings.DocBS = saved
-	gopodDocBSOnFor.Range(func(k, _ any) bool { gopodDocBSOnFor.Delete(k); return true })
 	if !strings.Contains(got, "One dolly") || len(got) <= len(plain)+40 {
 		problems = append(problems, "Doc's BS: the beats aren't all there, in order")
 	} else {

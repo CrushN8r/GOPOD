@@ -1,10 +1,10 @@
 # DocBS - Doc's brain wiring
 
-- **summary:** Doc's answer shape for every line he says at the DocBS dial's 100% - his brain wiring.
+- **summary:** Doc's answer shape for every line he says - his brain wiring.
 
 ---
 
-Doc's answer shape for every line he says at the DocBS dial's 100% - his brain wiring.
+Doc's answer shape for every line he says - his brain wiring.
 
 One file per beat, one entry per line - shuffled, never repeated until the deck runs out (gopod_docbs.go).
 `_clean` files are for the clean roast levels; `_18` files for the 18+ levels (roast_dial human_swears).
@@ -24,4 +24,4 @@ thought. Public copy starred; the uncensored `zDOCBS_LIBRARY.md` is private and 
 Its catchphrase bank is in pools, one per bank section: `roasts`, `riddles`, `insights`,
 `dismissals`, `crew`, `paradoxes`, `taunts`, `signoffs`, `gutshots` - `_clean` (the lines with no
 swear), `_18` (all of them, starred), `z..._18` (all of them, uncensored, private). Not wired into
-an answer yet: the next steps pick them by chain and dial.
+an answer yet: the next steps pick them by chain.

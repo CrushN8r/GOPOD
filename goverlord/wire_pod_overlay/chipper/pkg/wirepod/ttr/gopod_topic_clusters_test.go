@@ -99,7 +99,7 @@ func TestBrainFromClusters(t *testing.T) {
 }
 
 // spice, here and now, host pairs): spice.md, here-and-now.md and host-pairs.md fill them; each
-// pair's dial stays in the settings, laid under its words; "; " keeps its space.
+// pair's words; "; " keeps its space.
 func TestCastWordsFromClusters(t *testing.T) {
 	if len(gopodBrobotsSettings.Spice.Exclamations) == 0 || gopodBrobotsSettings.Spice.Text == "" {
 		t.Error("spice not read from spice.md")
@@ -108,8 +108,8 @@ func TestCastWordsFromClusters(t *testing.T) {
 		t.Errorf("here and now: %q %q", gopodBrobotsSettings.HereNow.CastJoin, gopodBrobotsSettings.HereNow.Genders)
 	}
 	p := gopodBrobotsSettings.HostPairs["Brobot 1 & Brobot 2"]
-	if len(p.Hosts) != 2 || p.Banter == "" || p.Dial == 0 {
-		t.Errorf("the brothers' pair (words and dial): %+v", p)
+	if len(p.Hosts) != 2 || p.Banter == "" {
+		t.Errorf("the brothers' pair: %+v", p)
 	}
 }
 

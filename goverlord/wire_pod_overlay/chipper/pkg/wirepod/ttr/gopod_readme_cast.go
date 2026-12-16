@@ -51,7 +51,7 @@ func gopodReadmeCastTable() string {
 		switch {
 		case target == gopodTypedSystem:
 			row(shown, "**"+label+"** - GOPOD's brain", what(label))
-		case strings.HasPrefix(target, gopodDialZeroMark):
+		case strings.HasPrefix(target, gopodHimselfMark):
 			row(shown, "**"+nick+"** - "+label, what(label))
 		case strings.HasPrefix(target, gopodPersonaReporterMark):
 			host := strings.TrimPrefix(target, gopodPersonaReporterMark)

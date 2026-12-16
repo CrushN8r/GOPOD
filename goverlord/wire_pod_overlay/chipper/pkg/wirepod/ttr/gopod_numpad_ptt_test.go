@@ -119,8 +119,8 @@ func TestFourPersonasTwoBodies(t *testing.T) {
 	for key, want := range map[string][2]string{
 		"KP1":    {"DOC", gopodCalledMark + gopodBrobot1ESN},
 		"KP2":    {"PIP", gopodCalledMark + gopodBrobot2ESN},
-		"KP1off": {"Brobot 1", gopodDialZeroMark + gopodBrobot1ESN},
-		"KP2off": {"Brobot 2", gopodDialZeroMark + gopodBrobot2ESN},
+		"KP1off": {"Brobot 1", gopodHimselfMark + gopodBrobot1ESN},
+		"KP2off": {"Brobot 2", gopodHimselfMark + gopodBrobot2ESN},
 	} {
 		label, target, err := gopodNumpadBrobot(key)
 		if err != nil || target != want[1] || (strings.HasSuffix(key, "off") && label != want[0]) {
@@ -152,7 +152,7 @@ func TestPersonaShownOneName(t *testing.T) {
 	end()
 	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
 	if got := gopodPersonaShown("Brobot 1"); got != "Brobot 1" {
-		t.Errorf("dial at 0%%: %q, want Brobot 1", got)
+		t.Errorf("Brobot 1 as himself: %q, want Brobot 1", got)
 	}
 	if got := gopodPersonaShown("CHALK"); got != "CHALK" {
 		t.Errorf("a persona's own name: %q", got)

@@ -435,7 +435,6 @@ type gopodBrobotsSettingsFile struct {
 		Name      string `json:"name"`
 		Steps     string `json:"steps"`
 		Signature string `json:"signature"`
-		Dial      string `json:"dial"`
 	} `json:"host_persona_frames"`
 	BrotherRepeat struct {
 		PlainWords []string `json:"plain_words"`
@@ -536,7 +535,6 @@ type gopodBrobotsSettingsFile struct {
 	} `json:"line_queue"`
 	DocBS struct {
 		Folder         string            `json:"folder"`
-		Share          int               `json:"share"`
 		SlotPrompt     string            `json:"slot_prompt"`
 		Fallback       string            `json:"fallback"`
 		NumPredict     int               `json:"num_predict"`
@@ -1024,8 +1022,8 @@ type gopodBrobotsSettingsFile struct {
 	NumpadMap     json.RawMessage            `json:"numpad_map"`
 	NumpadMaps    map[string]json.RawMessage `json:"numpad_maps"`
 	BrobotsPrompt struct {
-		Blocks         [][]string `json:"blocks"`
-		DialZeroBlocks []string   `json:"dial_zero_blocks"`
+		Blocks    [][]string `json:"blocks"`
+		OwnBlocks []string   `json:"own_blocks"`
 	} `json:"brobots_prompt"`
 	BatteryWatch struct {
 		Enabled          bool                `json:"enabled"`

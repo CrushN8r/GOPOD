@@ -396,8 +396,8 @@ func gopodSystemCommCheck() string {
 				answerer = strings.TrimPrefix(target, gopodPersonaMark)
 			case strings.HasPrefix(target, gopodPersonaReporterMark):
 				answerer = gopodBrobotsSettings.Managers.Personas[strings.TrimPrefix(target, gopodPersonaReporterMark)].Reporter
-			case strings.HasPrefix(target, gopodDialZeroMark):
-				answerer = gopodBrobotName(strings.TrimPrefix(target, gopodDialZeroMark))
+			case strings.HasPrefix(target, gopodHimselfMark):
+				answerer = gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark))
 			case strings.HasPrefix(target, gopodCalledMark):
 				answerer = gopodHostedPersona(gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark)))
 			}

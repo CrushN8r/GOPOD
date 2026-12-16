@@ -7,18 +7,13 @@ import (
 )
 
 // TestDocBSLibraryChainsPlay: every DocBS chain (chains.md) plays - each beat has a line, a chain's
-// own lines ("library/NN_name#2") are there in order, and the library's 50 are on the menu at the
-// dial's 100%.
+// own lines ("library/NN_name#2") are there in order, and the library's 50 are on the menu.
 func TestDocBSLibraryChainsPlay(t *testing.T) {
 	chains := gopodBrobotsSettings.DocBS.Chains
 	if len(chains) == 0 {
 		t.Skip("no DocBS chains here")
 	}
-	at100 := 0
 	for _, c := range chains {
-		if c.MinShare <= 100 {
-			at100++
-		}
 		for _, beat := range c.Beats {
 			for _, pool := range strings.Split(beat, "|") {
 				pool = strings.TrimSpace(pool)
@@ -37,8 +32,8 @@ func TestDocBSLibraryChainsPlay(t *testing.T) {
 			}
 		}
 	}
-	if at100 < 55 {
-		t.Errorf("at the dial's 100%%: %d chains on the menu, want the 5 below 11/10 plus the library's 50", at100)
+	if len(chains) < 56 {
+		t.Errorf("%d chains on the menu, want the 6 recipes plus the library's 50", len(chains))
 	}
 }
 

@@ -5,7 +5,7 @@
 - **see also:** keynote-vale.md (KEYS owns the map), the personas folder (each persona card), brobot-bubbles, chat-page-words
 - **voices:** each key's voice is set in the chat page's Numpad voices panel, which saves it in 05_voices_and_robots.json (reporter_voices.hosts for every persona - the Brobots' page voices too, used when their robots can't speak) - it stays there so the panel keeps working.
 - **the keys today, NumLock on:** KP0 Butler (Keys) - KP1 Doc - KP2 Pip - KP3 Git Repo - KP4 Cache PYC - KP5 Buzzer - KP6 Switch - KP7 CHALK - KP8 PLAYHEAD - KP9 CAMEO - * all the Brobots - / skip - 000 exit.
-- **NumLock off:** KP7 CHALK and KP8 PLAYHEAD on location, as their reporters, the dial at 0% (live; NumLock on: the Gomads, indoors, the dial at 100%); KP1 Brobot 1 and KP2 Brobot 2 at dial zero; KP3 GEMMA, the language model (live); KP4-KP6 and KP9 free (reserved).
+- **NumLock off:** KP7 CHALK and KP8 PLAYHEAD on location, as their reporters (live; NumLock on: the Gomads, indoors); KP1 Brobot 1 and KP2 Brobot 2 as themselves; KP3 GEMMA, the language model (live); KP4-KP6 and KP9 free (reserved).
 - **summary:** The numpad mapper: each key, NumLock on and off, to one persona and a body; the . key is any persona, the * key is the Brobots.
 ---
 ## The "." key - any persona: name who you ask; no name, the topic's owner answers (numpad_ptt.any)
@@ -132,14 +132,14 @@
 2. body: Vector 1
 3. suit: robot
 4. status: live
-5. _note: Brobot 1 at the DocBS dial at zero - the shared Brobots persona, no Doc (personas/brobot-1.md); KP1 with NumLock on is Doc. Reserved, not built.
+5. _note: Brobot 1 himself - the shared Brobots persona, no Doc (personas/brobot-1.md); KP1 with NumLock on is Doc. Reserved, not built.
 
 ## USB numpad - KP2, NumLock off - Brobot 2 (numpad_maps.usb.numlock_off.KP2)
 1. persona: Brobot 2
 2. body: Vector 2
 3. suit: robot
 4. status: live
-5. _note: Brobot 2 at the PipTA dial at zero - the shared Brobots persona, no Pip (personas/brobot-2.md); KP2 with NumLock on is Pip. Reserved, not built.
+5. _note: Brobot 2 himself - the shared Brobots persona, no Pip (personas/brobot-2.md); KP2 with NumLock on is Pip. Reserved, not built.
 
 ## USB numpad - KP3, NumLock off - GEMMA (numpad_maps.usb.numlock_off.KP3)
 1. persona: GEMMA
@@ -167,14 +167,14 @@
 2. body: voice-only
 3. suit: reporter
 4. status: live
-5. _note: CHALK on location - the same persona and voice, the dial at 0%, answering as her reporter (managers.personas.CHALK.reporter); NumLock on is CHALK the Gomad, indoors, the dial at 100%.
+5. _note: CHALK on location - the same persona and voice, answering as her reporter (managers.personas.CHALK.reporter); NumLock on is CHALK the Gomad, indoors.
 
 ## USB numpad - KP8, NumLock off - PLAYHEAD (numpad_maps.usb.numlock_off.KP8)
 1. persona: PLAYHEAD
 2. body: voice-only
 3. suit: reporter
 4. status: live
-5. _note: PLAYHEAD on location - the same persona and voice, the dial at 0%, answering as his reporter (managers.personas.PLAYHEAD.reporter); NumLock on is PLAYHEAD the Gomad, indoors, the dial at 100%.
+5. _note: PLAYHEAD on location - the same persona and voice, answering as his reporter (managers.personas.PLAYHEAD.reporter); NumLock on is PLAYHEAD the Gomad, indoors.
 
 ## USB numpad - KP9, NumLock off - - (numpad_maps.usb.numlock_off.KP9)
 1. persona: -
@@ -279,14 +279,14 @@
 2. body: Vector 1
 3. suit: robot
 4. status: live
-5. _note: Brobot 1 at the DocBS dial at zero - the shared Brobots persona, no Doc (personas/brobot-1.md); KP1 with NumLock on is Doc. Reserved, not built.
+5. _note: Brobot 1 himself - the shared Brobots persona, no Doc (personas/brobot-1.md); KP1 with NumLock on is Doc. Reserved, not built.
 
 ## PC keyboard - KP2, NumLock off - Brobot 2 (numpad_maps.pc.numlock_off.KP2)
 1. persona: Brobot 2
 2. body: Vector 2
 3. suit: robot
 4. status: live
-5. _note: Brobot 2 at the PipTA dial at zero - the shared Brobots persona, no Pip (personas/brobot-2.md); KP2 with NumLock on is Pip. Reserved, not built.
+5. _note: Brobot 2 himself - the shared Brobots persona, no Pip (personas/brobot-2.md); KP2 with NumLock on is Pip. Reserved, not built.
 
 ## PC keyboard - KP3, NumLock off - GEMMA (numpad_maps.pc.numlock_off.KP3)
 1. persona: GEMMA
@@ -314,14 +314,14 @@
 2. body: voice-only
 3. suit: reporter
 4. status: live
-5. _note: CHALK on location - the same persona and voice, the dial at 0%, answering as her reporter (managers.personas.CHALK.reporter); NumLock on is CHALK the Gomad, indoors, the dial at 100%.
+5. _note: CHALK on location - the same persona and voice, answering as her reporter (managers.personas.CHALK.reporter); NumLock on is CHALK the Gomad, indoors.
 
 ## PC keyboard - KP8, NumLock off - PLAYHEAD (numpad_maps.pc.numlock_off.KP8)
 1. persona: PLAYHEAD
 2. body: voice-only
 3. suit: reporter
 4. status: live
-5. _note: PLAYHEAD on location - the same persona and voice, the dial at 0%, answering as his reporter (managers.personas.PLAYHEAD.reporter); NumLock on is PLAYHEAD the Gomad, indoors, the dial at 100%.
+5. _note: PLAYHEAD on location - the same persona and voice, answering as his reporter (managers.personas.PLAYHEAD.reporter); NumLock on is PLAYHEAD the Gomad, indoors.
 
 ## PC keyboard - KP9, NumLock off - - (numpad_maps.pc.numlock_off.KP9)
 1. persona: -

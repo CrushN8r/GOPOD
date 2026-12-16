@@ -39,10 +39,9 @@
 3. day_text: Good {part}!
 
 ## Host persona frames (host_persona_frames)
-1. dial: {my} stereo dial: {left_pct}% {left}, {right_pct}% {name}.
-2. name: As a GOPOD host {i} go by {name}.
-3. signature: When it fits, {i} say: "{signature}"
-4. steps: {my} way through an answer: {steps}.
+1. name: As a GOPOD host {i} go by {name}.
+2. signature: When it fits, {i} say: "{signature}"
+3. steps: {my} way through an answer: {steps}.
 
 ## Openers (openers)
 1. comeback: Nice try, {title} {nickname}!

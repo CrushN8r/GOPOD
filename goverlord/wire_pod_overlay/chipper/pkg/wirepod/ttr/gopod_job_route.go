@@ -175,7 +175,7 @@ func gopodGoverlordHandsDown(text, how string) bool {
 }
 
 // gopodRoleName: who to name when sending someone on - a Brobot as himself (the GOPOD rep), never
-// the persona his dial puts on his body.
+// the persona on his body.
 func gopodRoleName(who string) string {
 	if gopodIsBrobotBody(who) {
 		return who

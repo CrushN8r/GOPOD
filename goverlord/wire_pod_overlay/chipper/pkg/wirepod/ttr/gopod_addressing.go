@@ -150,9 +150,9 @@ var gopodAllFirstAnswer sync.Map
 // operator '"All" = Brobot 1 \'answers\', Brobot 2 \'follows up\', no repeats'.
 var gopodFollowingUp sync.Map
 
-// gopodAtDialZero: the Brobot body by this name is answering as himself (the dial's 0%) - not as a
+// gopodAsHimself: the Brobot body by this name is answering as himself - not as a
 // persona he hosts (gopodAnswerer).
-func gopodAtDialZero(name string) bool {
+func gopodAsHimself(name string) bool {
 	return gopodIsBrobotBody(name) && gopodAnswerer(name) == name
 }
 
@@ -171,7 +171,7 @@ func gopodAnswerer(name string) string {
 // gopodIsBrobotBody: the name is one of the two robot bodies.
 func gopodIsBrobotBody(name string) bool { return name == "Brobot 1" || name == "Brobot 2" }
 
-// gopodHostedPersona: the persona a body hosts at the dial's 100% - the persona (not the Brobot
+// gopodHostedPersona: the persona a body hosts - the persona (not the Brobot
 // himself) whose card says "body: <this body>" ("DOC"); "" for none.
 func gopodHostedPersona(body string) string {
 	var found []string

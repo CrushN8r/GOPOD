@@ -92,11 +92,11 @@ func gopodCardOwner(c gopodLookupCard) string {
 	return ""
 }
 
-// gopodAnyTarget: a persona's line target - a Brobot himself (his body, the dial's 0%), DOC or PIP
+// gopodAnyTarget: a persona's line target - a Brobot himself (his body), DOC or PIP
 // (their body), any other persona its own voice.
 func gopodAnyTarget(who string) string {
 	if gopodIsBrobotBody(who) {
-		return gopodDialZeroMark + gopodBrobotESN(who)
+		return gopodHimselfMark + gopodBrobotESN(who)
 	}
 	if hp := gopodBrobotsSettings.HostPersonas[who]; hp.Body != "" {
 		return gopodBrobotESN(hp.Body)

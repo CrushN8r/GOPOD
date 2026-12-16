@@ -23,7 +23,7 @@
 ## Banter
 1. My nickname: BRUH-2
 
-## The PipTA dial at zero - the shared Brobots persona
+## The shared Brobots persona
 1. Basically the shared Wire-Pod Ollama prompt (../show/brobots.md): cute bratty GOPOD reps.
 2. (to come)
 
