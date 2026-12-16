@@ -79,6 +79,7 @@ system commands (typed on this keyboard):
   system-status                     Wire-Pod, language model, page, run, Brobots' battery
   system-find <word>                where a word shows up: the log (6 hours), settings, songs
   system-search <words>             GOPOD's own web search, the results (to the Brobots: "search <words>")
+  system-office-building            the GOPOD office buildings page: each part of GOPOD as an office tower
   system-check                      every file the settings, chapters and songs name - all there?
   system-voices-rebuild [go]        check, back up every voice, then wpr 2 + F5 makes them all again
   system-test-list                  the tests: system-test-<name>, several in a row, system-test-all (the audit)

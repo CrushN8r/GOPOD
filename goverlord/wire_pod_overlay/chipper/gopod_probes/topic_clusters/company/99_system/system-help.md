@@ -51,20 +51,21 @@
 43.   system-status                     Wire-Pod, language model, page, run, Brobots' battery
 44.   system-find <word>                where a word shows up: the log (6 hours), settings, songs
 45.   system-search <words>             GOPOD's own web search, the results (to the Brobots: "search <words>")
-46.   system-check                      every file the settings, chapters and songs name - all there?
-47.   system-voices-rebuild [go]        check, back up every voice, then wpr 2 + F5 makes them all again
-48.   system-test-list                  the tests: system-test-<name>, several in a row, system-test-all (the audit)
-49.   system-test-game                  every topic, value point and Easter egg found by its own words (no robots, no model)
-50.   system-record on|off              Record Session on or off (the page's Record? box)
-51.   system-brain                      the brain chain: every answer's record (who asked, who answered, the line, its kind), and the session so far
-52.   system-robots-off on|off          robots off: nothing reaches the Brobots; their says play on the page in their numpad voices, says and animations captured for a replay
-53.   system-run-check off|on|replay    run check: off = sound off (robots off, page muted, the chat drawn as ever); on = sound back, its chat lines saved; replay plays them at normal volume
-54.   system-docbs [<pool> [add|remove <line>]]   DocBS's lines - the pools, one pool's lines, or add / remove one
-55.   system-probers-make               the probe maker: a prober for every value point, checked - probers_made_001.txt, to mic-record for the demo
-56.   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
-57.   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
-58.   system-comm-check                 the pre-show comm check: the whole numpad held in turn (KP0 the Butler, KP1-KP9, * All), live - who they are, about vs all about, each other, the interns
-59.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
-60.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
-61.   system-reload                     the cards read again now - a card change is live without a restart
-62.   system-help                       this list
+46.   system-office-building            the GOPOD office buildings page: each part of GOPOD as an office tower
+47.   system-check                      every file the settings, chapters and songs name - all there?
+48.   system-voices-rebuild [go]        check, back up every voice, then wpr 2 + F5 makes them all again
+49.   system-test-list                  the tests: system-test-<name>, several in a row, system-test-all (the audit)
+50.   system-test-game                  every topic, value point and Easter egg found by its own words (no robots, no model)
+51.   system-record on|off              Record Session on or off (the page's Record? box)
+52.   system-brain                      the brain chain: every answer's record (who asked, who answered, the line, its kind), and the session so far
+53.   system-robots-off on|off          robots off: nothing reaches the Brobots; their says play on the page in their numpad voices, says and animations captured for a replay
+54.   system-run-check off|on|replay    run check: off = sound off (robots off, page muted, the chat drawn as ever); on = sound back, its chat lines saved; replay plays them at normal volume
+55.   system-docbs [<pool> [add|remove <line>]]   DocBS's lines - the pools, one pool's lines, or add / remove one
+56.   system-probers-make               the probe maker: a prober for every value point, checked - probers_made_001.txt, to mic-record for the demo
+57.   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
+58.   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
+59.   system-comm-check                 the pre-show comm check: the whole numpad held in turn (KP0 the Butler, KP1-KP9, * All), live - who they are, about vs all about, each other, the interns
+60.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
+61.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
+62.   system-reload                     the cards read again now - a card change is live without a restart
+63.   system-help                       this list

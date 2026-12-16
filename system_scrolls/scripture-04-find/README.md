@@ -1,5 +1,5 @@
 # Scripture 4, Find
-- **words:** scripture 4 find, scripture 4, find, system-locate, system-find, system-score, system-locate-list, system-search, system-chats, system-chat-save
+- **words:** scripture 4 find, scripture 4, find, system-locate, system-find, system-score, system-locate-list, system-search, system-chats, system-chat-save, system-office-building
 - **ask:** What's in Scripture 4, Find?
 - **summary:** Scripture 4, Find: Don't know where something lives? Find it first.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
@@ -18,6 +18,7 @@
 5. system-search, GOPOD's own web search
 6. system-chats, <words> [operator|brobots|managers] - search every saved session's chat
 7. system-chat-save, a readable chat.md of the newest session (or name one)
+8. system-office-building, the GOPOD office buildings: each part of GOPOD as an office tower, the tip up top
 
 ## Next
 1. Found it? Back to 3 to change it.

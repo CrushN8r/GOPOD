@@ -93,6 +93,7 @@
 5. system-search, GOPOD's own web search
 6. system-chats, <words> [operator|brobots|managers] - search every saved session's chat
 7. system-chat-save, a readable chat.md of the newest session (or name one) · run: true
+8. system-office-building, the GOPOD office buildings: each part of GOPOD as an office tower, the tip up top
 
 ## 5. Apply (system_menu.groups.4)
 1. title: 5. Apply
