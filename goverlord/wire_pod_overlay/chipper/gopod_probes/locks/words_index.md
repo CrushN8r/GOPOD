@@ -6,13 +6,13 @@
 
 
 ## ACCESSMATH.md
-- words: accessmath, app access built in, healthy distraction, laugh first learn after, where gopod teaches, where we teach, gopod yourself, accessibility, accessible, disability, disabilities, the app, gopod app, phone app, install the app, on my phone, distraction, cheer up, bad day, feel better, stress, stressed, borrow a stage, borrowing a stage, shelter, shelters, hospital, hospitals, who benefits, where do you teach, library, libraries, community centre, community centres, esl, adult literacy, rural schools, low connectivity, homeschool, after-school, after school, laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math
+- words: accessmath, app access built in, healthy distraction, where gopod teaches, gopod yourself, accessibility, accessible, disability, disabilities, the app, gopod app, phone app, install the app, on my phone, distraction, cheer up, bad day, feel better, stress, stressed, borrow a stage, borrowing a stage, shelter, shelters, hospital, hospitals, who benefits, where do you teach, library, libraries, community centre, community centres, esl, adult literacy, rural schools, low connectivity, homeschool, after-school, after school, laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math
 
 ## ALIAS-PLAY-STUDIO.md
 - words: alias play studio, contents, play studio, alias studio, the manual, reference manual, golden rules
 
 ## BOOKING.md
-- words: booking, book the brobots, booking us, rooms we play, birthdays bbqs printables and affiliates, printables and affiliates, bbqs, book, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings, session, sessions, bookings, assignment, bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor, book a cameo, birthday video, happy birthday video, birthday message, personal video, video for my, shout out, shoutout, video ad, video ads, an ad, make an ad, commercial, printable, printables, print at home, word search, sudoku, print shop, affiliate, affiliates, merch to print, party supplies, balloons, bakery, local businesses, bbq, barbecue, barbecues, cookout, cookouts, burger, burgers, hot dog, hot dogs, wiener, wieners
+- words: booking, book the brobots, rooms we play, birthdays bbqs printables and affiliates, book, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings, session, sessions, bookings, assignment, bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor, book a cameo, birthday video, happy birthday video, birthday message, personal video, video for my, shout out, shoutout, video ad, video ads, an ad, make an ad, commercial, printable, printables, print at home, word search, sudoku, print shop, affiliate, affiliates, merch to print, party supplies, balloons, bakery, local businesses, bbq, bbqs, barbecue, barbecues, cookout, cookouts, burger, burgers, hot dog, hot dogs, wiener, wieners
 
 ## BOOT_AND_STARTUP.md
 - words: boot and startup, brobots boot, session starts goinit, wire pod starts the opener, while the session runs, check it
@@ -27,25 +27,25 @@
 - words: gopod system scrolls, scriptures, tests, runs, looks
 
 ## GOPOD_YOURSELF.md
-- words: gopod yourself, gopod yourself guide, pick your lane, before you start, can run it, many robots, set up start to finish, step 0 back up, step 2 the brain, step 4 name your brobots, step 5 install the pieces, step 7 build deploy restart, step 8 the first chat, step 9 the way back, compose play it your way, share the glow, stuck, build your own, your own robots, gift back, perform or compose
+- words: gopod yourself, pick your lane, before you start, can run it, many robots, set up start to finish, step 0 back up, step 2 the brain, step 4 name your brobots, step 5 install the pieces, step 7 build deploy restart, step 8 the first chat, step 9 the way back, compose play it your way, share the glow, stuck, gopod yourself guide, build your own, your own robots, gift back, perform or compose
 
 ## LIVESTREAM.md
-- words: livestream, loop, contest, contest wheel, nine themes, contest season, round plays, gets explained, almost doc approved, where it lands, channel, website, websites, site, sites, online, foodmath, food math, mathaftermath, math aftermath, crushn8r.com, crushn8r.net, see more, learn more, contests, competition, who wins, the wheel, funniest explanation, this week's theme, wordplay, ai wordplay, themes, pillars, kinds of math, everyday math, money math, moneymath, sport math, sports math, sportsmath, fashion math, fashionmath, survival math, survivalmath, access math, language math, languagemath, bad at math, youtube, subscribers, subs, 1000 subs, 1k, viral, go viral, ai math, season, weekly winner, weekly winners, monthly winner, quarterly, championship, year opener, year-end, league, prize ladder, how a round plays, a round, rounds, explain my math, explain this graph, the room votes, superchat, superchats, submissions, ways to win, best visual, smartest, most surprising, what gets explained, explain the math, headlines, headline, graphs, graph, memes, meme, sports stats, statistics, surveys, survey, viral chart, misleading, bad logic, who's right, your opinion, doc approved, award, awards, trophy, near miss, almost right, good enough
+- words: livestream, loop, contest wheel, contest season, round plays, gets explained, almost doc approved, where it lands, website, websites, site, sites, online, foodmath, food math, mathaftermath, math aftermath, crushn8r.com, crushn8r.net, see more, learn more, contest, contests, competition, who wins, the wheel, funniest explanation, this week's theme, wordplay, ai wordplay, nine themes, themes, pillars, kinds of math, everyday math, money math, moneymath, sport math, sports math, sportsmath, fashion math, fashionmath, survival math, survivalmath, access math, language math, languagemath, bad at math, youtube, subscribers, subs, channel, 1000 subs, 1k, viral, go viral, ai math, season, weekly winner, weekly winners, monthly winner, quarterly, championship, year opener, year-end, league, prize ladder, how a round plays, a round, rounds, explain my math, explain this graph, the room votes, superchat, superchats, submissions, ways to win, best visual, smartest, most surprising, what gets explained, explain the math, headlines, headline, graphs, graph, memes, meme, sports stats, statistics, surveys, survey, viral chart, misleading, bad logic, who's right, your opinion, doc approved, award, awards, trophy, near miss, almost right, good enough
 
 ## MOBILE_GEAR.md
-- words: mobile gear, gopod mobile, travels with gopod, rig, three networking modes, where it deploys, gopod layer, power modes, one deployment produces, offline first doctrine, running offline, vehicle as a staging area, current state, gopod yahmm, no internet, offline, battery, power, outdoors, park, basement, in a car, where can you go, anywhere, gear, crate, crates, dolly, jetson, power station, hardware, setup, mobile, gig, gigs, equipment, junk, session, sessions, booking, bookings, assignment
+- words: mobile gear, gopod mobile, travels with gopod, three networking modes, where it deploys, gopod layer, power modes, one deployment produces, offline first doctrine, vehicle as a staging area, current state, gopod yahmm, no internet, offline, battery, power, outdoors, park, basement, in a car, where can you go, anywhere, rig, gear, crate, crates, dolly, jetson, power station, hardware, setup, mobile, gig, gigs, equipment, junk, session, sessions, booking, bookings, assignment
 
 ## README.md
-- words: gopod, working today in progress planned, i want this, gopod really is, first five minutes, meet the cast, rest of the cast, rig, build it with me, where it leads, privacy and safety, where it stands, builders, credits, other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, gear, equipment, junk
+- words: gopod, working today in progress planned, i want this, gopod really is, first five minutes, meet the cast, rig, build it with me, where it leads, privacy and safety, where it stands, builders, credits, other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, gear, equipment, junk
 
 ## SOCIAL_MEDIA.md
-- words: social media, channel, socials, one platform one job, niche pillars, help wanted, call for help, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle, niche pillar, content pillars, pinterest, niche content, need help, looking for help, hiring, social media help, livestream help, volunteer, join the team, work with you
+- words: social media, one platform one job, help wanted, socials, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle, niche pillars, niche pillar, content pillars, pinterest, niche content, need help, looking for help, hiring, social media help, livestream help, volunteer, join the team, work with you
 
 ## THIRD_PARTY_LICENSES.md
 - words: third party licenses, wire pod, vectorx, vector go sdk, katex, vector weather pictures and sounds, kokoro
 
 ## WIRED-POD.md
-- words: wired pod, contents, this chat works, nine native files gopod changes, build deploy and test, part 2 the chat page, part 3 the offline llm, local brain, brobots on wireos, gopod ota, where this stands, cloud, internet, brain, your brain, ai, local, offline, what brain, run on, who built you, who made you, under the hood, wifi, wi-fi, wi fi, no cloud, monthly, monthly bill, bill, plug, plugged in, ota, ota version, os version, what version, firmware version, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed, how does this work, how does the chat work, how do you work, how does it work, chat window, bubbles, highlight, numpad, push to talk, touch you, interrupt, memory, remember, how do you hear, how do you talk, this chat, chat work, how this works
+- words: wired pod, contents, nine native files gopod changes, build deploy and test, part 2 the chat page, part 3 the offline llm, brobots on wireos, where this stands, cloud, internet, brain, your brain, ai, local, offline, what brain, run on, who built you, who made you, under the hood, wifi, wi-fi, wi fi, no cloud, monthly, monthly bill, bill, plug, plugged in, ota, gopod ota, ota version, os version, what version, firmware version, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed, how does this work, how does the chat work, how do you work, how does it work, chat window, bubbles, highlight, numpad, push to talk, touch you, interrupt, memory, remember, how do you hear, how do you talk, this chat, chat work, how this works
 
 ## alias_play_studio/02_SONGS.md
 - words: songs, making a song, song is a folder, editing a song, making a new song, llm warm song, timing that works, check, make a song, song folder, knobs json, song engine
@@ -276,12 +276,15 @@
 - words: session, gig, gigs, sessions, booking, bookings, assignment
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/README.md
-- words: social media
+- words: social media, headlines
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/README.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/README.md
 - words: system
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/README.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/llm/README.md
+- words: llm
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/README.md
 - words: security
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
@@ -347,8 +350,32 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
 - words: on gopod, being on gopod, are you on, you on, are you chatgpt, are you chat gpt, are you gpt, are you alexa, are you siri, are you an ai, are you ai
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/02_local_ai.md
+- words: local ai, local brain
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/03_offline_modes.md
+- words: offline modes, running offline
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/04_mobile_gear.md
+- words: mobile gear, rig, gear, equipment, junk
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/05_alias_play_studio.md
+- words: alias play studio
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/06_build_your_own.md
+- words: build your own, gopod yourself guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
+- words: gopod ota
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - words: brain and the rig
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/01_how_the_chat_works.md
+- words: chat works, this chat works
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/03_future_cast.md
+- words: future cast, rest of the cast
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/chapter.md
 - words: show and tell
@@ -362,6 +389,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/chapter.md
 - words: bingo and foodmath
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/01_websites.md
+- words: websites
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
 - words: personalitymath demo, personality math, personalitymath, how people are wired, is this you, website by dinner, aha moment, engagement tactics
 
@@ -371,20 +401,77 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
 - words: websites
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/01_AIWP_livestream.md
+- words: aiwp livestream, contest
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/02_nine_pillars.md
+- words: nine pillars, nine themes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/03_youtube_goal.md
+- words: youtube goal
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/04_contest_season.md
+- words: contest season
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/05_how_a_round_plays.md
+- words: round plays
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/06_what_gets_explained.md
+- words: gets explained
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/07_almost_doc_approved.md
+- words: almost doc approved
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/chapter.md
 - words: livestream
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/01_socials.md
+- words: socials
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/02_niche_pillars.md
+- words: niche pillars
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/03_call_for_help.md
+- words: call for help
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/chapter.md
 - words: social media
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/01_accessmath.md
+- words: accessmath
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/02_healthy_distraction.md
+- words: healthy distraction
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/03_where_we_teach.md
+- words: where we teach
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/04_laugh_first.md
+- words: laugh first, laugh first learn after
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
 - words: accessmath
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/01_booking.md
+- words: booking, booking us, gig, gigs, session, sessions, bookings, assignment
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/02_bookings.md
 - words: bookings, bookings a day of parties, party, let's go, let's do it, fun, hang out, normal day, typical day, your day, day in the life, rapid fire, walk me through, morning sessions, afternoon sessions, evening sessions, morning gigs, afternoon gigs, evening gigs, morning shows, afternoon shows, evening shows, mornings, afternoons, evenings, morning bookings, afternoon bookings, evening bookings, morning & afternoon, morning and afternoon, at night, nights, custom events, events, in the evening, times of day, custom event, gig, gigs, session, sessions, booking, assignment
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/03_nightclub.md
+- words: nightclub, rooms we play
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/04_cameo.md
+- words: cameo
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/05_birthday_and_merch.md
 - words: birthday and merch, birthdays and merch, birthday, birthdays, hot wheels, merch, t-shirt, t-shirts, tee, tees, mug, mugs, cameo, gift, gifts
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/06_printables_and_affiliates.md
+- words: printables and affiliates
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/07_bbq.md
+- words: bbq, bbqs
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/chapter.md
 - words: booking, gig, gigs, session, sessions, bookings, assignment

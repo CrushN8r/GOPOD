@@ -1,6 +1,9 @@
 package wirepod_ttr
 
 import (
+	"io/fs"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -102,6 +105,58 @@ func TestChainBelowFromTree(t *testing.T) {
 	}
 	if who := gopodJobRoute(keys, "tell me about bingo"); who != keys || gopodJobRouteNote(keys) != "" {
 		t.Errorf("%s hands off: %s %q", keys, who, gopodJobRouteNote(keys))
+	}
+}
+
+// the company folders and the job cards agree: whoever is assigned a folder answers, on his job
+// card, to someone assigned the nearest folder above it.
+func TestFoldersAgreeWithJobCards(t *testing.T) {
+	assigned := map[string][]string{} // folder -> its personas
+	root := filepath.Join(gopodTopicRoot(), "company")
+	filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || !d.IsDir() {
+			return nil
+		}
+		if strings.HasPrefix(d.Name(), "_") {
+			return fs.SkipDir
+		}
+		data, _ := os.ReadFile(filepath.Join(path, "README.md"))
+		for _, line := range strings.Split(string(data), "\n") {
+			if strings.TrimSpace(line) == "---" {
+				break
+			}
+			if k, v, ok := gopodTopicHeadKV(strings.TrimSpace(line)); ok && k == "assigned to" {
+				for _, n := range strings.Split(v, ",") {
+					if p := gopodAnyNamed(n); p != "" {
+						assigned[path] = append(assigned[path], p)
+					}
+				}
+			}
+		}
+		return nil
+	})
+	checked := 0
+	for dir, people := range assigned {
+		var bosses []string
+		for up := filepath.Dir(dir); strings.HasPrefix(up, root) && bosses == nil; up = filepath.Dir(up) {
+			bosses = assigned[up]
+		}
+		if bosses == nil {
+			continue
+		}
+		for _, p := range people {
+			ok := false
+			for _, b := range bosses {
+				ok = ok || gopodChainBelow(b)[p]
+			}
+			if !ok {
+				t.Errorf("%s sits in %s, under %v, but his job card doesn't answer to them", p, dir, bosses)
+			}
+			checked++
+		}
+	}
+	if checked < 10 {
+		t.Errorf("only %d folder assignments checked", checked)
 	}
 }
 

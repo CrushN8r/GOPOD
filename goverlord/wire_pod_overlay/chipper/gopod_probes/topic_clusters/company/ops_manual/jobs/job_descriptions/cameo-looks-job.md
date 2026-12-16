@@ -1,7 +1,7 @@
 # CAMEO LOOKS's job
 
 - **words:** cameo job, cameo's job, chammy job, what does cameo do, cameo duties
-- **summary:** CAMEO LOOKS's job: CRUSHN8R CREW Content Gomad | clips, captions and posts, GOPOD's social media
+- **summary:** CAMEO LOOKS's job: Social Media Gomad | clips, captions and posts, GOPOD's social media
 - **partners:** CHALKRA
 - **see also:** ../../../../personas/content_creators/cameo-looks.md
 

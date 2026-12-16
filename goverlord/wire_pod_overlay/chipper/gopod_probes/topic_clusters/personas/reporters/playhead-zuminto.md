@@ -2,7 +2,7 @@
 - nickname: ZOOMY
 - nickname history: ZUMINTU sounds like 'zoom into', so my long-time partner CHALK nicknamed me Zoomy
 - people call me: playhead or play head or zumintu or zoomy
-- job: CRUSHN8R CREW Session Gomad
+- job: Session Gomad
 - summary: PLAYHEAD ZUMINTU (ZOOMY): the Session Gomad at the CRUSHN8R CREW'd news station - every run from point A to point B, the time and the place; he assigns the weather.
 ---
 

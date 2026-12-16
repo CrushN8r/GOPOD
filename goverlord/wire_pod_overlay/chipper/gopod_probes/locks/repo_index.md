@@ -8,30 +8,20 @@
 ## ACCESSMATH.md
 - Accessmath: GOPOD for everyone
 - The app, access built in
-- accessmath
 - A healthy distraction
-- laugh first, learn after
-- healthy distraction
 - Where GOPOD teaches
-- where we teach
 - GOPOD Yourself
 - The game knows it
 
 ## ALIAS-PLAY-STUDIO.md
 - ALIAS-PLAY-STUDIO
 - Contents
-- the alias play studio
 
 ## BOOKING.md
 - Book the Brobots
-- booking us
 - The rooms we play
-- the rooms we play
 - Videos, for ads or personal use
-- videos for ads or personal use
 - Birthdays, BBQs, printables and affiliates
-- printables and affiliates
-- BBQs
 - The game knows it
 
 ## BOOT_AND_STARTUP.md
@@ -80,7 +70,6 @@
 
 ## GOPOD_YOURSELF.md
 - GOPOD Yourself
-- the GOPOD Yourself guide
 - Pick your lane
 - Before you start
 - What can run it
@@ -105,34 +94,24 @@
 ## LIVESTREAM.md
 - Livestream: AI Wordplay! Explain the MAth!
 - The loop
-- the contest
 - The contest wheel
-- the nine themes
 - A contest season
-- the contest season
 - How a round plays
-- how a round plays
 - What gets explained
-- what gets explained
-- Almost Doc Approved
 - Almost Doc Approved
 - Where it lands
-- the websites
 - The channel
-- the channel
 - The game knows it
 
 ## MOBILE_GEAR.md
 - GOPOD Mobile
 - What travels with GOPOD
-- the rig
 - Three networking modes
 - Where it deploys
 - GOPOD layer (Point B — not built yet): where this could go
 - Power modes
 - What one deployment produces
 - The offline-first doctrine
-- running offline
 - The vehicle as a staging area
 - Portable AI production, not portable hardware
 - Current state
@@ -147,7 +126,6 @@
 - How to play, not what to play
 - Your first five minutes
 - Meet the cast
-- the rest of the cast
 - The rig
 - Build it with me
 - Where it leads
@@ -159,11 +137,8 @@
 ## SOCIAL_MEDIA.md
 - Social media
 - The channel
-- our socials
 - One platform, one job
-- niche pillars
 - Help wanted
-- the call for help
 - The game knows it
 
 ## THIRD_PARTY_LICENSES.md
@@ -181,7 +156,6 @@
 - WIRED-POD
 - Contents
 - 1. What's new for Wire-Pod owners
-- how this chat works
 - 2. Stay thin: how GOPOD touches Wire-Pod
 - The nine native files GOPOD changes
 - 3. Build, deploy and test
@@ -190,9 +164,7 @@
 - Part 1: the alias play studio
 - Part 2: the chat page
 - Part 3: the offline LLM
-- our local brain
 - 6. The Brobots on WireOS
-- the GOPOD OTA
 - 7. Where this stands
 
 ## alias_play_studio/02_SONGS.md
@@ -826,11 +798,16 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/social_media/README.md
 - Social media
+- The headlines
+- The cards
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/README.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/README.md
 - System
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/system/security/README.md
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/llm/README.md
+- LLM
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/README.md
 - Security
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
@@ -896,8 +873,32 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
 - being on GOPOD
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/02_local_ai.md
+- our local brain
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/03_offline_modes.md
+- running offline
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/04_mobile_gear.md
+- the rig
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/05_alias_play_studio.md
+- the alias play studio
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/06_build_your_own.md
+- the GOPOD Yourself guide
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
+- the GOPOD OTA
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - The brain and the rig
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/01_how_the_chat_works.md
+- how this chat works
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/03_future_cast.md
+- the rest of the cast
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/chapter.md
 - Show and tell
@@ -911,6 +912,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/chapter.md
 - Bingo and foodmath
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/01_websites.md
+- the websites
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
 - personality math
 
@@ -920,20 +924,77 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
 - Websites
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/01_AIWP_livestream.md
+- the contest
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/02_nine_pillars.md
+- the nine themes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/03_youtube_goal.md
+- the channel
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/04_contest_season.md
+- the contest season
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/05_how_a_round_plays.md
+- how a round plays
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/06_what_gets_explained.md
+- what gets explained
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/07_almost_doc_approved.md
+- Almost Doc Approved
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/chapter.md
 - Livestream: AI Wordplay! Explain the MAth!
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/01_socials.md
+- our socials
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/02_niche_pillars.md
+- niche pillars
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/03_call_for_help.md
+- the call for help
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/chapter.md
 - Social media
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/01_accessmath.md
+- accessmath
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/02_healthy_distraction.md
+- healthy distraction
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/03_where_we_teach.md
+- where we teach
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/04_laugh_first.md
+- laugh first, learn after
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
 - Accessmath: GOPOD for everyone
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/01_booking.md
+- booking us
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/02_bookings.md
 - bookings - a day of parties
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/03_nightclub.md
+- the rooms we play
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/04_cameo.md
+- videos for ads or personal use
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/05_birthday_and_merch.md
 - birthdays and merch
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/06_printables_and_affiliates.md
+- printables and affiliates
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/07_bbq.md
+- BBQs
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/chapter.md
 - Booking

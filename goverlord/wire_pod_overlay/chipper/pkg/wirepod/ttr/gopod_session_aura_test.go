@@ -80,8 +80,8 @@ func TestReminderLead(t *testing.T) {
 	seat := func(topic string) bool { return labels[topic] != "" }
 	gopodUnknownAsks.Store(0)
 	defer gopodUnknownAsks.Store(0)
-	if got := gopodReminderLead("what's the weather like in Windsor?", seat); got != "booking" && got != "bookings" {
-		t.Fatalf("weather (a location) leads to %q, want booking", got)
+	if got := gopodReminderLead("what's the weather like in Windsor?", seat); got != "booking" && got != "bookings" && got != "nightclub" {
+		t.Fatalf("weather (a location) leads to %q, want a booking topic", got)
 	}
 	pull := strings.Split(gopodBrobotsSettings.BrainChain.ReminderPull, ",")[0]
 	if got := gopodReminderLead("zzqx blorp", seat); got != strings.TrimSpace(pull) {

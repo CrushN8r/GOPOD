@@ -370,7 +370,7 @@ func gopodTopicRegistry() []scenarioPacketEntry {
 	chapters, always, _ := gopodReadChaptersFolder()
 	var out []scenarioPacketEntry
 	add := func(t gopodTopicFile) {
-		out = append(out, scenarioPacketEntry{Name: t.Name, File: t.Path, Triggers: append(append([]string{}, t.Words...), gopodDocNameWords(t.Path)...)})
+		out = append(out, scenarioPacketEntry{Name: t.Name, File: t.Path, Triggers: append(append([]string{}, t.Words...), gopodDocNameWords(t)...)})
 	}
 	for _, t := range always {
 		add(t)
@@ -527,12 +527,17 @@ func gopodChaptersReload() {
 	logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reloaded: %d chapters", len(s.Chapters.Chapters)))
 }
 
-// gopodDocNameWords: a root doc's game card is also found by its file name ("wired-pod.md") - the
-// name as written, so a plain "social media" question stays with its own card.
-func gopodDocNameWords(path string) []string {
-	doc, _, ok := strings.Cut(path, gopodTopicExt+"#")
-	if !ok {
-		return nil
+// gopodDocNameWords: a card is also found by the file name of the page it's sourced from
+// ("wired-pod.md") - the name as written, so a plain "social media" question stays with its own card.
+func gopodDocNameWords(t gopodTopicFile) []string {
+	var out []string
+	for _, s := range t.Sources {
+		if doc := strings.TrimSpace(strings.SplitN(s, "#", 2)[0]); doc != "" {
+			out = append(out, strings.ToLower(filepath.Base(doc)))
+		}
 	}
-	return []string{strings.ToLower(filepath.Base(doc) + gopodTopicExt)}
+	if doc, _, ok := strings.Cut(t.Path, gopodTopicExt+"#"); ok {
+		out = append(out, strings.ToLower(filepath.Base(doc)+gopodTopicExt))
+	}
+	return out
 }

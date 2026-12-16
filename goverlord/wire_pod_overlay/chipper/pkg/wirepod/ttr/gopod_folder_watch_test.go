@@ -39,8 +39,21 @@ func TestFolderWatchSeesNewCards(t *testing.T) {
 		t.Error("the new card's gap (no summary) is named for the guard")
 	}
 	withCard := gopodFolderLook()
+	gopodFolderSeen.Lock()
+	first := gopodFolderFirstSeen(false, added, withCard)
+	gopodFolderSeen.Unlock()
+	if len(first) != 1 {
+		t.Errorf("a card seen for the first time is new: %v", first)
+	}
 	os.RemoveAll(dir)
 	if _, changed := gopodFolderDiff(withCard, gopodFolderLook()); len(changed) != 1 {
 		t.Errorf("a card removed is a change: %v", changed)
+	}
+	// moved out and back in: read again, but not new
+	gopodFolderSeen.Lock()
+	again := gopodFolderFirstSeen(false, []string{card}, withCard)
+	gopodFolderSeen.Unlock()
+	if len(again) != 0 {
+		t.Errorf("a card moved out and back isn't new: %v", again)
 	}
 }

@@ -23,8 +23,8 @@
 ## Our employees - CRUSHN8R CREW'd news station Gomads mentoring interns
 1. CHALK: Display Gomad, the display and the board
 2. PLAYHEAD: Session Gomad, the runs and the session
-3. CAMEO: Content Gomad, social media
-4. {GEMMA.call}: LLM Gomad - maximum wordplay fun
+3. CAMEO: Social Media Gomad
+4. {GEMMA.call}: System Gomad - maximum wordplay fun
 
 ## Our employees - CRUSHN8R CREW'd news station Interns in training
 1. GIT REPO: Tech Intern - the USB ports & getting weather info

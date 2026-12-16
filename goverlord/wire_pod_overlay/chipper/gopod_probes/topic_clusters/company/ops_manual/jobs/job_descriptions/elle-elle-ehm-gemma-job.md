@@ -1,7 +1,7 @@
 # ELLE-ELLE EHM GEMMA's job
 
 - **words:** gemma job, gemma's job, llm job, what does gemma do, gemma duties
-- **summary:** ELLE-ELLE EHM GEMMA's job: LLM Gomad | optimizing for maximum wordplay fun | each one's card, voice and flavour are mine to word
+- **summary:** ELLE-ELLE EHM GEMMA's job: System Gomad | optimizing for maximum wordplay fun | each one's card, voice and flavour are mine to word
 - **partners:** everyone
 - **see also:** ../../../../personas/wordplayers/elle-elle-ehm-gemma.md
 

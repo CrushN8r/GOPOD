@@ -23,7 +23,8 @@ var gopodFolderSeen = struct {
 	sync.Mutex
 	files map[string]string
 	gaps  map[string]bool
-}{gaps: map[string]bool{}}
+	ever  map[string]bool // every card seen since start: one moved out and back isn't new
+}{gaps: map[string]bool{}, ever: map[string]bool{}}
 
 // gopodFolderLook: every card on the playing field - path -> size and time. Template folders
 // (named "_...") are skipped: they're copied from, never played.
@@ -80,17 +81,33 @@ func gopodFolderDiff(was, now map[string]string) (added, changed []string) {
 	return added, changed
 }
 
+// gopodFolderFirstSeen: of the cards added, the ones never seen since start (a card moved out and
+// back in isn't new); every card now on the field is seen. Called with gopodFolderSeen locked.
+func gopodFolderFirstSeen(baseline bool, added []string, now map[string]string) []string {
+	var fresh []string
+	for _, p := range added {
+		if !baseline && !gopodFolderSeen.ever[p] {
+			fresh = append(fresh, p)
+		}
+	}
+	for p := range now {
+		gopodFolderSeen.ever[p] = true
+	}
+	return fresh
+}
+
 // gopodFolderCheck: one look, with the battery reading. The first look is the baseline.
 func gopodFolderCheck() {
 	now := gopodFolderLook()
 	gopodFolderSeen.Lock()
 	was := gopodFolderSeen.files
 	gopodFolderSeen.files = now
+	added, changed := gopodFolderDiff(was, now)
+	added = gopodFolderFirstSeen(was == nil, added, now)
 	gopodFolderSeen.Unlock()
 	if was == nil {
 		return
 	}
-	added, changed := gopodFolderDiff(was, now)
 	if len(changed) == 0 {
 		return
 	}

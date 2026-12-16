@@ -61,7 +61,7 @@ func TestLinkedCardsShareOneBudget(t *testing.T) {
 func TestRepsTourTheRepo(t *testing.T) {
 	q := "tell me about the rig"
 	packets := gopodTopicPackets(q)
-	if len(packets) == 0 || !strings.Contains(packets[0].File, "MOBILE_GEAR.md") {
+	if len(packets) == 0 || !strings.Contains(packets[0].File, "04_mobile_gear.md") {
 		t.Errorf("game topic for %q: %v", q, packets)
 	}
 	if _, src := gopodLookupFact("Brobot 1", q); len(src) == 0 || src[0] != "MOBILE_GEAR.md" {

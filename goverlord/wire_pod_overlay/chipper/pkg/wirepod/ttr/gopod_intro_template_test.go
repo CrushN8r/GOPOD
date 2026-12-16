@@ -298,11 +298,11 @@ func TestHelpLookup(t *testing.T) {
 	}
 }
 
-// TestDocLookup: naming a root doc by its file name loads its game cards (gopodDocNameWords).
+// TestDocLookup: naming a root page by its file name loads the cards sourced from it (gopodDocNameWords).
 func TestDocLookup(t *testing.T) {
 	for ask, want := range map[string]string{
-		"Hey, brobot 1, tell me about WIRED-POD.md":                "WIRED-POD.md#",
-		"Hey, brobot 2, tell me about the GOPOD alias play studio": "ALIAS-PLAY-STUDIO.md#",
+		"Hey, brobot 1, tell me about WIRED-POD.md":                "05_the_brain_and_the_rig/",
+		"Hey, brobot 2, tell me about the GOPOD alias play studio": "05_alias_play_studio.md",
 	} {
 		found := false
 		for _, p := range loadScenarioPacketsForMessage(ask) {

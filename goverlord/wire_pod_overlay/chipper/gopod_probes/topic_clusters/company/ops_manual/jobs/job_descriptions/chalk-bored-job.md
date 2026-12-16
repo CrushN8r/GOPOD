@@ -1,7 +1,7 @@
 # CHALK BORED's job
 
 - **words:** chalk job, chalk's job, chalkra job, what does chalk do, chalk duties
-- **summary:** CHALK BORED's job: CRUSHN8R CREW Display Gomad | the QR codes | the surprise eggs | the visual board
+- **summary:** CHALK BORED's job: Display Gomad | the QR codes | the surprise eggs | the visual board
 - **partners:** ZOOMY
 - **see also:** ../../../../personas/reporters/chalk-bored.md
 

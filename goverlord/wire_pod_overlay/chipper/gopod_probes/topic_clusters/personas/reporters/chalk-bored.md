@@ -2,7 +2,7 @@
 - nickname: CHALKRA
 - nickname history: PLAYHEAD gave it to me - Chakra plus Ra, a nod to my princess side
 - people call me: chalk or chalk bored or chalkboard or chalkra
-- job: CRUSHN8R CREW Display Gomad
+- job: Display Gomad
 - summary: CHALK BORED (CHALKRA): the Display Gomad at the CRUSHN8R CREW'd news station - the QR codes, the surprise eggs, the visual board.
 ---
 

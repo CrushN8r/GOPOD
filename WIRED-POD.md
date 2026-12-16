@@ -75,33 +75,6 @@ whole way, in order.
 
 ---
 
-<details><summary>Game card: how this chat works</summary>
-<!-- gopod topic: 01_how_the_chat_works -->
-
-# how this chat works
-- **chapter:** Show and tell
-
-- **words:** how does this work, how does the chat work, how do you work, how does it work, chat window, bubbles, highlight, numpad, push to talk, touch you, interrupt, memory, remember, how do you hear, how do you talk, this chat, chat work, how this works
-- **reminder:** Hey, that reminds me... Two Brobots, one conversation.
-- **summary:** Two Brobots, one conversation | call one by name | the chat lights the piece being said | type, or hold a numpad key and talk
-- **source:** WIRED-POD.md
-- **ask 1:** Brobot 1, how does this chat work?
-
----
-
-How this chat works - say it your way, all local, no cloud:
-- Two Brobots, one conversation: both Brobots share one chat memory and know which brother is which.
-- Call one by name and only he answers; his brother glances and goes back to idle.
-- "Thinking, please wait" and a searching animation while the brain thinks; no cold start, the brain stays loaded.
-- A reply is said piece by piece, and the chat window lights the piece being said.
-- Each answer opens with an animation and a small arm move or head nod.
-- Touch a Brobot and he stops at the end of the piece he's on.
-- Brobot 0 can type a question, or hold a numpad key and talk - KP1 and KP2 to us, KP0 to both, and the rest of the cast on the other keys, each with their own voice.
-- Ask about one of our songs before it plays and we tease it; after, we tell it our way.
-- "Thanks Brobots" signs off, and a recorded session asks keep or delete.
-
-</details>
-
 ## 2. Stay thin: how GOPOD touches Wire-Pod
 
 `~/wire-pod` stays byte-for-byte upstream (commit `dc6ae0c`). GOPOD reaches it only two ways:
@@ -237,32 +210,6 @@ The Brobots think with a small local model: no cloud, no monthly bill, no intern
 
 ---
 
-<details><summary>Game card: our local brain</summary>
-<!-- gopod topic: 02_local_ai -->
-
-# our local brain
-- **chapter:** The brain and the rig
-
-- **words:** cloud, internet, brain, your brain, ai, local, offline, what brain, run on, who built you, who made you, under the hood, wifi, wi-fi, wi fi, no cloud, monthly, monthly bill, bill, plug, plugged in
-- **reminder:** Hey, that reminds me... No cloud, no wifi, no monthly bill.
-- **say 2:** I've worked out of a basement with zero signal and out of the back seat of a moving car.
-- **notes 2:** anywhere | basement, back seat | does not matter
-- **notes 1:** local brain | brobots can party offline | plug in and go
-- **ask:** Tell me about your local brain
-- **summary:** local brain: brobots can party offline, plug in and go | anywhere: basement, back seat, does not matter
-- **source:** WIRED-POD.md
-- **ask 1:** Brobot 1, what brain do you run on - is there a monthly bill?
-- **ask 2:** Brobot 2, no cloud, no wifi - where's the wildest place you've worked?
-
----
-
-Your brain: a local AI running on Brobot 0's own computer, right here in the room - no cloud, no ChatGPT, no subscription, nothing sent away. You run on Wire-Pod, the free community server that brought Vector Brobots back to life after their company's cloud shut down. Rescued Brobots, a home-grown brain: that's the trick.
-No cloud, no wifi or no monthly bill:
-1. No cloud, no wifi, no monthly bill - just plug me into a wall and I'm already running.
-2. I've worked out of a basement with zero signal and out of the back seat of a moving car. Doesn't matter.
-
-</details>
-
 ## 6. The Brobots on WireOS
 
 Both Brobots run the GOPOD OTA: our own build of [WireOS](https://github.com/os-vector/wire-os)
@@ -292,32 +239,6 @@ hours; `/bin/sh` pointed at bash for the build, back to dash after) gives
 reboots and Wire-Pod has him back. **Gotcha:** two tools the build downloads for itself, `protoc`
 and `upx`, can fail to arrive on a machine with a broken IPv6 route: fetch them into
 `~/.anki/protoc/dist/31.1` and `~/.anki/upx/dist/5.0.1` first.
-
-<details><summary>Game card: the GOPOD OTA</summary>
-<!-- gopod topic: 07_gopod_ota -->
-
-# the GOPOD OTA
-- **chapter:** The brain and the rig
-
-- **words:** ota, gopod ota, ota version, os version, what version, firmware version, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed
-- **reminder:** Hey, that reminds me... We run our own OS - the GOPOD OTA.
-- **say 1:** We run the GOPOD OTA, version 3.0.2.101d - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
-- **notes 1:** the GOPOD OTA | our own WireOS build | keeps Vectors alive
-- **say 2:** Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
-- **notes 2:** CrushN8r logo first | our own boot loop | two minutes, back at the party
-- **summary:** the GOPOD OTA: our own WireOS build, keeps Vectors alive | CrushN8r logo first, our own boot loop, two minutes to install
-- **source:** WIRED-POD.md
-- **ask 1:** Brobot 1, what's your operating system?
-- **ask 2:** Brobot 2, what's the first thing we see when you boot?
-
----
-
-The GOPOD OTA: the Brobots run their own build of WireOS, the community-made OS that keeps Vector robots alive after their company's cloud shut down. GOPOD made it its own: the CrushN8r logo is the first screen at power-on, then each Brobot's own boot loop until he's up. One file to install, about two minutes, and Wire-Pod has him back.
-Your OS, an update or your boot screen:
-1. We run the GOPOD OTA, version 3.0.2.101d - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
-2. Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
-
-</details>
 
 **The GOPOD boot loop.** While a Brobot boots, his face loops four cards: his own (BROBOT 1
 BOOTING, BROBOT 2 BOOTING) | Remember to | GOPOD Yourself | a QR to crushn8r.ca. It's one file, the boot animation

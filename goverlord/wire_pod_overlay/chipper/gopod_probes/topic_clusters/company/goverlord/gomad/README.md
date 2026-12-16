@@ -1,7 +1,7 @@
 # Gomad
 
 - **assigned to:** KEYS
-- **summary:** KEYNOTE VALE (KEYS), the supreme Gomad, and the Gomads under KEYS in gomads/.
+- **summary:** KEYNOTE VALE (KEYS), the supreme Gomad: the system in system/ (the LLM, GEMMA, and the security guards), and the Gomads under KEYS in gomads/.
 
 ---
 

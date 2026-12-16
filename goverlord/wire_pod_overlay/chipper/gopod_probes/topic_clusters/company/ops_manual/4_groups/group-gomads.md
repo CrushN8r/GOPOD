@@ -12,5 +12,5 @@
 ## Our members
 1. {CHALK.call} - the Display Gomad
 2. {PLAYHEAD.call} - the Session Gomad
-3. {CAMEO.call} - the Content Gomad
-4. {GEMMA.call} - the LLM Gomad
+3. {CAMEO.call} - the Social Media Gomad
+4. {GEMMA.call} - the System Gomad
