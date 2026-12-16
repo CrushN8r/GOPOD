@@ -95,6 +95,11 @@ func TestChainBelowFromTree(t *testing.T) {
 	if below[gopodGoverlordHost] || gopodChainBelow("CHALK")[keys] {
 		t.Error("the chain runs down, never up")
 	}
+	for _, g := range []string{"INTEL 404 PNFH", "INTEL 404 PNFT"} {
+		if who := gopodAnyNamed(g); gopodChainBelow("GEMMA")[who] {
+			t.Errorf("%s answers to KEYS, not GEMMA", g)
+		}
+	}
 	if who := gopodJobRoute(keys, "tell me about bingo"); who != keys || gopodJobRouteNote(keys) != "" {
 		t.Errorf("%s hands off: %s %q", keys, who, gopodJobRouteNote(keys))
 	}

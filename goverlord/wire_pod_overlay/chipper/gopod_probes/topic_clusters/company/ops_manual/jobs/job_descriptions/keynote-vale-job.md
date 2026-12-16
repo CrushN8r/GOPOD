@@ -20,4 +20,4 @@
 1. I work with no one - I work alone.
 
 ## Who answers to me
-1. the Gomads ({CHALK.call}, {PLAYHEAD.call}, {CAMEO.call}), the guards ({INTEL 404 PNFH.call}, {INTEL 404 PNFT.call}) and the hosts ({DOC.call}, {PIP.call})
+1. the Gomads ({CHALK.call}, {PLAYHEAD.call}, {CAMEO.call}, {GEMMA.call}), the guards ({INTEL 404 PNFH.call}, {INTEL 404 PNFT.call}) and the hosts ({DOC.call}, {PIP.call})

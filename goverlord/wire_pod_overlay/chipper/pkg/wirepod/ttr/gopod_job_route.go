@@ -2,9 +2,6 @@
 package wirepod_ttr
 
 import (
-	"io/fs"
-	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -93,56 +90,33 @@ func gopodJobRoute(host, text string) string {
 	return host
 }
 
-// gopodChainBelow: everyone under who in the chain of command - the company's folder tree: each
-// folder's README says who it is assigned to; whoever is assigned a folder is over everyone
-// assigned the folders inside it, all the way down.
+// gopodChainBelow: everyone under who in the chain of command - the company's job cards: each
+// one's "Who I answer to" names his bosses; who is over them and everyone under them. The folders
+// group topics; they don't set the chain.
 func gopodChainBelow(who string) map[string]bool {
-	assigned := map[string][]string{} // folder -> its personas
-	root := gopodTopicRoot()
-	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
-		if err != nil || !d.IsDir() {
-			return nil
-		}
-		if path != root && strings.HasPrefix(d.Name(), "_") {
-			return fs.SkipDir
-		}
-		data, err := os.ReadFile(filepath.Join(path, "README.md"))
-		if err != nil {
-			return nil
-		}
-		for _, line := range strings.Split(string(data), "\n") {
-			t := strings.TrimSpace(line)
-			if t == "---" {
-				break
-			}
-			if k, v, ok := gopodTopicHeadKV(t); ok && k == "assigned to" {
-				for _, n := range strings.Split(v, ",") {
-					if p := gopodAnyNamed(n); p != "" {
-						assigned[path] = append(assigned[path], p)
-					}
+	bosses := map[string][]string{}
+	for x := range gopodBrobotsSettings.HostPersonas {
+		for _, line := range gopodPersonaProfileSections(x)["Who I answer to"] {
+			for _, b := range gopodNamedInOrder(gopodPersonaFill("", line)) {
+				if b != x {
+					bosses[x] = append(bosses[x], b)
 				}
 			}
 		}
-		return nil
-	})
+	}
 	out := map[string]bool{}
-	for dir, bosses := range assigned {
-		mine, peers := false, map[string]bool{}
-		for _, b := range bosses {
-			mine = mine || b == who
-			peers[b] = true // assigned the same folder: equals, not under him
-		}
-		if !mine {
-			continue
-		}
-		for sub, people := range assigned {
-			if strings.HasPrefix(sub, dir+string(filepath.Separator)) {
-				for _, x := range people {
-					if !peers[x] {
-						out[x] = true
-					}
-				}
+	for x := range bosses {
+		seen, todo := map[string]bool{}, append([]string{}, bosses[x]...)
+		for len(todo) > 0 {
+			b := todo[0]
+			todo = todo[1:]
+			if !seen[b] {
+				seen[b] = true
+				todo = append(todo, bosses[b]...)
 			}
+		}
+		if seen[who] && x != who {
+			out[x] = true
 		}
 	}
 	return out
