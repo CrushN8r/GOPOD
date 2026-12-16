@@ -29,7 +29,15 @@ func gopodFuelSave(esn, question string, msgs []openai.ChatCompletionMessage) {
 	if keep <= 0 || testing.Testing() && os.Getenv("GOPOD_SESSION_DIR") == "" { // tests never write the real folder
 		return
 	}
-	who := gopodAnswerer(gopodBrobotName(esn))
+	gopodFuelSaveWho(gopodAnswerer(gopodBrobotName(esn)), question, msgs)
+}
+
+// gopodFuelSaveWho: the same file, for any persona answering (who: his call name).
+func gopodFuelSaveWho(who, question string, msgs []openai.ChatCompletionMessage) {
+	keep := gopodBrobotsSettings.BrainChain.FuelKeep
+	if keep <= 0 || testing.Testing() && os.Getenv("GOPOD_SESSION_DIR") == "" {
+		return
+	}
 	total := 0
 	for _, m := range msgs {
 		total += len(m.Content)

@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"github.com/sashabaranov/go-openai"
 	"net/http"
 	"regexp"
 	"strings"
@@ -155,7 +156,8 @@ var (
 func gopodPersonaMessages(host, text string) []map[string]string {
 	msgs := []map[string]string{{"role": "system", "content": gopodPersonaPromptFor(host, gopodIsIntro(text))}}
 	hn := gopodBrobotsSettings.HereNow
-	if b := gopodBrainText(host, text); b != "" {
+	b, facts := gopodFactsOut(gopodBrainText(host, text))
+	if b != "" {
 		msgs = append(msgs, map[string]string{"role": "user", "content": b})
 	}
 	var lines []string
@@ -178,10 +180,36 @@ func gopodPersonaMessages(host, text string) []map[string]string {
 	if _, note := gopodDizzy(host, text); note != "" {
 		msgs = append(msgs, map[string]string{"role": "user", "content": note})
 	}
+	question := text
 	if intro := gopodIntroRecipe(host, text); intro != "" {
-		text += "\n\n" + intro
+		question += "\n\n" + intro
 	}
-	return append(msgs, map[string]string{"role": "user", "content": text})
+	if facts != "" { // what the sweep found, right before the question - the Brobots' way (kgsim)
+		question = gopodBrobotsSettings.QuestionFactsHeader + "\n" + facts + "\n\n" + question
+	}
+	msgs = append(msgs, map[string]string{"role": "user", "content": question})
+	var fuel []openai.ChatCompletionMessage
+	for _, m := range msgs {
+		fuel = append(fuel, openai.ChatCompletionMessage{Role: m["role"], Content: m["content"]})
+	}
+	gopodFuelSaveWho(gopodCallName(host), text, fuel)
+	return msgs
+}
+
+// gopodFactsOut: the brain text without its FACT lines, and those lines' facts - they go last,
+// with the question.
+func gopodFactsOut(brain string) (string, string) {
+	var keep, facts []string
+	for _, l := range strings.Split(brain, "\n") {
+		if f, ok := strings.CutPrefix(strings.TrimSpace(l), "FACT:"); ok {
+			if f = strings.TrimSpace(f); f != "" {
+				facts = append(facts, f)
+			}
+			continue
+		}
+		keep = append(keep, l)
+	}
+	return strings.TrimSpace(strings.Join(keep, "\n")), strings.Join(facts, "\n")
 }
 
 // gopodPersonaReply: the operator's line to a persona, and its answer.
