@@ -89,6 +89,7 @@
     "recover_volts": 3.8,
     "dip_volts": 0.15,
     "back_after_misses": 2,
+    "go_home_intent": "intent_system_charger",
     "guards": {"Brobot 1": "INTEL 404 PNFH", "Brobot 2": "INTEL 404 PNFT"}
   },
   "sleep_beats": {

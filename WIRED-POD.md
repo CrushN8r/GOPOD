@@ -132,7 +132,7 @@ GOPOD_OVERLAY_CHIPPER=<overlay>/chipper go test -tags nolibopusfile -overlay=<ov
 | "start baby brobots" | Runs the nap's lyric video: its soundtrack and captions in the chat while the Brobots sleep, then "Brobots Ready!". |
 | "stop run" | Stops the running song at its next safe spot. |
 | "GOPOD Yourself" | The wake phrase. Brobot 1 answers with the newsletter, Brobot 2 with crushn8r.ca. |
-| "remember my face" | The robot scans and saves your face (Wire-Pod's own "my name is CrushN8r"). Voice only. |
+| "remember my face" | The robot scans and saves your face as Brobot 0 (Wire-Pod's own face save). Voice only. |
 
 Typed in the chat, the same phrases do the same thing.
 

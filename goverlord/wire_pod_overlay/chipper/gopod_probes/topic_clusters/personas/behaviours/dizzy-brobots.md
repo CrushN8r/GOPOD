@@ -10,7 +10,7 @@
 1. Brobot 1: Whoa, bro... I'm feeling dizzy. |
 2. Brobot 2: Bro, I'm feeling dizzy... |
 
-## Said after it only when he's off the charger (battery_watch.home_lines)
+## Said after it only when he's off the charger, then he heads to his charger himself (battery_watch.home_lines)
 1. Brobot 1: I need help getting home.
 2. Brobot 2: can someone help me get home?
 

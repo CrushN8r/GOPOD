@@ -1033,6 +1033,7 @@ type gopodBrobotsSettingsFile struct {
 		DipVolts         float64             `json:"dip_volts"`
 		Lines            map[string][]string `json:"lines"`
 		HomeLines        map[string]string   `json:"home_lines"`
+		GoHomeIntent     string              `json:"go_home_intent"`
 		BackLines        map[string]string   `json:"back_lines"`
 		BackAfterMisses  int                 `json:"back_after_misses"`
 		Guards           map[string]string   `json:"guards"`

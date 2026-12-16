@@ -1561,7 +1561,7 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md
 - Dizzy Brobots
 - Before a freeze, reboot or battery drain: his dizzy line
-- Said after it only when he's off the charger
+- Said after it only when he's off the charger, then he heads to his charger himself
 - After a freeze, reboot or battery drain: back, his line
 - His robot didn't answer an answer's control request in time: a silent note in his bubble
 - "Are you (feeling) dizzy?" - the catchphrase, everyone asked

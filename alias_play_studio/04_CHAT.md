@@ -163,8 +163,8 @@ The commands and their words: [`native-cube.md`](../goverlord/wire_pod_overlay/c
 ### 7.6 Face recognition (a starter)
 
 Say "Hey Vector, remember my face": the custom intent `REMEMBER_MY_FACE` (`customIntents.json`)
-hands the robot Wire-Pod's own "my name is CrushN8r", and the robot scans and saves the face
-itself; "who am I" works as before. Voice only (a typed line goes to the chat). Needs `wpr 2`
+runs Wire-Pod's own face save (add_face, the app's Meet Victor): the robot who heard it scans the
+face in front of him and saves it as Brobot 0 (the name is the second execarg); "who am I" works as before. Voice only (a typed line goes to the chat). Needs `wpr 2`
 after an edit. The face photo as a prize is not built yet. `system-faces` lists faces.
 
 ### 7.7 Who answers: addressing and All

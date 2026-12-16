@@ -176,7 +176,7 @@ func gopodBatteryCheck(esn string) {
 	}
 	gopodBatteryLow.Unlock()
 	if sayNow {
-		go gopodBatterySay(name, volts, b.GetIsOnChargerPlatform())
+		go gopodBatterySay(esn, name, volts, b.GetIsOnChargerPlatform())
 	}
 }
 
@@ -195,7 +195,7 @@ func gopodBatteryRemember(esn, text string) {
 
 // gopodBatterySay: once no reply and no run is going, the Brobot says one of his lines
 // (gopodRecordSay: his bubble and his voice).
-func gopodBatterySay(name string, volts float64, onCharger bool) {
+func gopodBatterySay(esn, name string, volts float64, onCharger bool) {
 	said := gopodBatteryDizzyWords(name, onCharger)
 	if said == "" {
 		return
@@ -207,6 +207,24 @@ func gopodBatterySay(name string, volts float64, onCharger bool) {
 		line = reply
 	}
 	gopodBodySay(name, line)
+	if !onCharger {
+		gopodBatteryGoHome(esn, name)
+	}
+}
+
+// gopodBatteryGoHome: off his charger, he heads home (battery_watch.go_home_intent; "" = stays put).
+func gopodBatteryGoHome(esn, name string) {
+	intent := strings.TrimSpace(gopodBrobotsSettings.BatteryWatch.GoHomeIntent)
+	if intent == "" {
+		return
+	}
+	out := gopodRobotCall(esn, false, func(robot *vector.Vector, ctx context.Context) string {
+		if _, err := robot.Conn.AppIntent(ctx, &vectorpb.AppIntentRequest{Intent: intent}); err != nil {
+			return "not sent - " + err.Error()
+		}
+		return "sent"
+	})
+	logger.Println("GOPOD_BATTERY_WATCH " + name + " go home (" + intent + "): " + out)
 }
 
 // gopodBatterySafeSpot: live chat only, between replies - never while a reply, a run or a draft is
