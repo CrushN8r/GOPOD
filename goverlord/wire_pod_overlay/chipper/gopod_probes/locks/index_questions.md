@@ -89,6 +89,7 @@ Tell me about company | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_cl
 Tell me about crushn8r crewd news station | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/crushn8r_crewd_news_station.md
 Tell me about goverlord | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
 Tell me about gomad | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/README.md
+Tell me about gomads | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/README.md
 Tell me about display | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 Tell me about gominions | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/gominions/README.md
 Tell me about interns | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/interns/README.md

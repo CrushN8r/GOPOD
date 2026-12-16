@@ -592,6 +592,9 @@ type gopodBrobotsSettingsFile struct {
 		RouteStaffWords   string            `json:"route_staff_words"`
 		RouteGoverlord    string            `json:"route_goverlord"`
 		RouteWelcomeLine  string            `json:"route_welcome_line"`
+		SelfWords         string            `json:"self_words"`
+		SelfSkipWords     string            `json:"self_skip_words"`
+		NothingFoundLine  string            `json:"nothing_found_line"`
 		ExperienceYes     string            `json:"experience_yes"`
 		ExperienceNo      string            `json:"experience_no"`
 		ExperienceAsks    string            `json:"experience_asks"`

@@ -258,7 +258,10 @@
 - words: goverlord
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/README.md
-- words: gomad
+- words: gomad, supreme gomad
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/README.md
+- words: gomads
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 - words: display
@@ -492,7 +495,7 @@
 - words: group doc and pip, doc and pip
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gomads.md
-- words: group gomads, gomads
+- words: group gomads
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_groups/group-gopod-system.md
 - words: group gopod system, gopod system

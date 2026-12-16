@@ -81,3 +81,36 @@ func TestContactLine(t *testing.T) {
 		t.Fatalf("weather got a golden line: %q", got)
 	}
 }
+
+// the chain of command is the company's folder tree: KEYS (the gomad folder) is over every persona
+// in gomads/, and whoever is over the owner answers the line himself.
+func TestChainBelowFromTree(t *testing.T) {
+	keys := gopodBrobotsSettings.SystemBubble.VoicePersona
+	below := gopodChainBelow(keys)
+	for who := range gopodBrobotsSettings.HostPersonas {
+		if who != keys && who != gopodGoverlordHost && !below[who] {
+			t.Errorf("%s isn't under %s", who, keys)
+		}
+	}
+	if below[gopodGoverlordHost] || gopodChainBelow("CHALK")[keys] {
+		t.Error("the chain runs down, never up")
+	}
+	if who := gopodJobRoute(keys, "tell me about bingo"); who != keys || gopodJobRouteNote(keys) != "" {
+		t.Errorf("%s hands off: %s %q", keys, who, gopodJobRouteNote(keys))
+	}
+}
+
+// a question about the one asked is answered from his own cards; a part still "(to come)" is the
+// nothing-found line; a question not about him is the look-up's.
+func TestSelfSectionFact(t *testing.T) {
+	nothing := gopodBrobotsSettings.BrainChain.NothingFoundLine
+	if f, ok := gopodSelfSectionFact("CHALK", "what is your history?"); !ok || !strings.Contains(f, "News Anchors") {
+		t.Errorf("CHALK's history: %v %q", ok, f)
+	}
+	if f, ok := gopodSelfSectionFact("DOC", "who answers to you?"); !ok || f != nothing || nothing == "" {
+		t.Errorf("DOC's (to come): %v %q", ok, f)
+	}
+	if _, ok := gopodSelfSectionFact("CHALK", "what is GOPOD?"); ok {
+		t.Error("what is GOPOD? isn't about CHALK")
+	}
+}

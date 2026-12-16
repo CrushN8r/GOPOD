@@ -2,6 +2,9 @@
 package wirepod_ttr
 
 import (
+	"io/fs"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -25,8 +28,7 @@ func gopodJobRoute(host, text string) string {
 	delete(gopodJobRouteState.note, gopodCallName(host))
 	gopodJobRouteState.Unlock()
 	rep := gopodAnyNamed(bc.RouteRep)
-	// KEYS holds all the keys: every line sent to him, he answers himself
-	if rep == "" || host == rep || gopodIsBrobotBody(host) || host == gopodGoverlordHost || host == gopodBrobotsSettings.SystemBubble.VoicePersona ||
+	if rep == "" || host == rep || gopodIsBrobotBody(host) || host == gopodGoverlordHost ||
 		gopodCommCheckRunning.Load() || gopodIsIntro(text) || gopodIsThanks(text) {
 		return host
 	}
@@ -57,7 +59,9 @@ func gopodJobRoute(host, text string) string {
 			owner = rep
 		}
 	}
-	if owner == "" || owner == host {
+	// KEYS, the supreme Gomad, carries every job under him and answers it himself; the other Gomads
+	// may know, but the game is the Gominions' to answer - they send it to the GOPOD rep
+	if owner == "" || owner == host || (host == gopodBrobotsSettings.SystemBubble.VoicePersona && gopodChainBelow(host)[owner]) {
 		return host
 	}
 
@@ -87,6 +91,61 @@ func gopodJobRoute(host, text string) string {
 		return rep
 	}
 	return host
+}
+
+// gopodChainBelow: everyone under who in the chain of command - the company's folder tree: each
+// folder's README says who it is assigned to; whoever is assigned a folder is over everyone
+// assigned the folders inside it, all the way down.
+func gopodChainBelow(who string) map[string]bool {
+	assigned := map[string][]string{} // folder -> its personas
+	root := gopodTopicRoot()
+	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || !d.IsDir() {
+			return nil
+		}
+		if path != root && strings.HasPrefix(d.Name(), "_") {
+			return fs.SkipDir
+		}
+		data, err := os.ReadFile(filepath.Join(path, "README.md"))
+		if err != nil {
+			return nil
+		}
+		for _, line := range strings.Split(string(data), "\n") {
+			t := strings.TrimSpace(line)
+			if t == "---" {
+				break
+			}
+			if k, v, ok := gopodTopicHeadKV(t); ok && k == "assigned to" {
+				for _, n := range strings.Split(v, ",") {
+					if p := gopodAnyNamed(n); p != "" {
+						assigned[path] = append(assigned[path], p)
+					}
+				}
+			}
+		}
+		return nil
+	})
+	out := map[string]bool{}
+	for dir, bosses := range assigned {
+		mine, peers := false, map[string]bool{}
+		for _, b := range bosses {
+			mine = mine || b == who
+			peers[b] = true // assigned the same folder: equals, not under him
+		}
+		if !mine {
+			continue
+		}
+		for sub, people := range assigned {
+			if strings.HasPrefix(sub, dir+string(filepath.Separator)) {
+				for _, x := range people {
+					if !peers[x] {
+						out[x] = true
+					}
+				}
+			}
+		}
+	}
+	return out
 }
 
 // gopodOwnJob: the line is about the host's own job - its words are in his card's summary or job

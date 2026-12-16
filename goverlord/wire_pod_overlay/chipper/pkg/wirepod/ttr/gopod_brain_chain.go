@@ -358,6 +358,8 @@ func gopodBrainFacts(self, question string) map[string]string {
 		m["{fact}"] = gopodBrainIntroFact(m)
 	} else if e := gopodExperienceFacts(gopodBrobotESN(self), question); len(e) > 0 {
 		m["{fact}"] = e[0]
+	} else if f, ok := gopodSelfSectionFact(self, question); ok {
+		m["{fact}"] = f
 	} else {
 		m["{fact}"] = gopodBrainFact(self)
 		if m["{fact}"] == "" && !gopodHasQuestionFacts(self) {

@@ -72,6 +72,9 @@
 39. reminder_pull: booking, bookings, gopod_yourself
 40. unknown_pull: gopod, who_we_are
 41. unknown_pull_after: `2`
+42. nothing_found_line: Nothing found on that - say so in one line, and move on.
+43. self_words: you, your, yours, yourself
+44. self_skip_words: who, i, me, my, to, the, our, with, what, is, do, does, about, tell, are, a, of, you, your
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->
