@@ -25,7 +25,8 @@ func gopodJobRoute(host, text string) string {
 	delete(gopodJobRouteState.note, gopodCallName(host))
 	gopodJobRouteState.Unlock()
 	rep := gopodAnyNamed(bc.RouteRep)
-	if rep == "" || host == rep || gopodIsBrobotBody(host) || host == gopodGoverlordHost ||
+	// KEYS holds all the keys: every line sent to him, he answers himself
+	if rep == "" || host == rep || gopodIsBrobotBody(host) || host == gopodGoverlordHost || host == gopodBrobotsSettings.SystemBubble.VoicePersona ||
 		gopodCommCheckRunning.Load() || gopodIsIntro(text) || gopodIsThanks(text) {
 		return host
 	}
