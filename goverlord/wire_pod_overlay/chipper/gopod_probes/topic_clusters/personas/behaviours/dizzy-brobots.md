@@ -22,10 +22,10 @@
 1. down_title: Network error
 2. down_note: {brobot}'s robot didn't answer - his words post here, in his page voice.
 
-## "Are you (feeling) dizzy?" - the catchphrase, everyone asked (battery_watch)
-1. ask_words: are you dizzy | are you feeling dizzy
+## "Are you (feeling) dizzy?", "How's your power level?", "How you doin'?" - the check-up, everyone asked (battery_watch)
+1. ask_words: are you dizzy | are you feeling dizzy | how's your power level | how is your power level | what's your power level | how you doin | how you doing
 2. ask_line: My power level is {volts} volts. {state}
-3. ask_note: You were asked if you're dizzy. Your power level is said for you at the start of your answer - you are {state}. React to it your own way, in your own voice; never repeat the number.
+3. ask_note: You were asked how you are. Your power level is said for you at the start of your answer - you are {state}. React to it your own way, in your own voice; never repeat the number.
 4. ask_note_guard: You were asked if your Brobot is dizzy. Your security report is said for you first: {report} React to it in your own voice, one short line; never repeat the number.
 5. ask_note_others: You were asked if a Brobot is dizzy. The Brobots' batteries are the guards' job: {guards}. Say so your own way, and hand it to them.
 

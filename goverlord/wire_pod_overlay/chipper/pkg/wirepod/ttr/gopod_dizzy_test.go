@@ -19,6 +19,11 @@ func TestDizzyAsk(t *testing.T) {
 	if !gopodDizzyAsk("Brobot 1, are you dizzy?") || !gopodDizzyAsk("Are you feeling dizzy?") || gopodDizzyAsk("Brobot 1, tell me about the gears") {
 		t.Fatal("the catchphrase: 'are you (feeling) dizzy' asks, the gears don't")
 	}
+	for _, q := range []string{"Brobot 1, how's your power level?", "Hey bro, how you doin', buddy?", "Brobot 2, how you doing?"} {
+		if !gopodDizzyAsk(q) {
+			t.Fatalf("the check-up %q asks", q)
+		}
+	}
 	esn := gopodBrobot1ESN
 	gopodBatteryLow.Lock()
 	kept := [4]any{gopodBatteryLow.prev[esn], gopodBatteryLow.said[esn], gopodBatteryLow.full[esn], gopodBatteryLow.home[esn]}

@@ -1577,7 +1577,7 @@
 - Said after it only when he's off the charger, then he heads to his charger himself
 - After a freeze, reboot or battery drain: back, his line
 - His robot didn't answer an answer's control request in time: a silent note in his bubble
-- "Are you (feeling) dizzy?" - the catchphrase, everyone asked
+- "Are you (feeling) dizzy?", "How's your power level?", "How you doin'?" - the check-up, everyone asked
 - How he is, asked
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/DOCBS.md
