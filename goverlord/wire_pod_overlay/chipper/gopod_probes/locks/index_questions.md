@@ -127,6 +127,7 @@ Tell me about alias play studio | goverlord/wire_pod_overlay/chipper/gopod_probe
 Tell me about build your own | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/06_build_your_own.md
 Tell me about gopod ota | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
 Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/08_the_scouts.md
+Tell me about cozmos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/09_the_cozmos.md
 Tell me about brain and the rig | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 Tell me about chat works | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/01_how_the_chat_works.md
 Tell me about future cast | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/03_future_cast.md

@@ -374,6 +374,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/08_the_scouts.md
 - words: scouts
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/09_the_cozmos.md
+- words: cozmos
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - words: brain and the rig
 
@@ -873,7 +876,7 @@
 - words: cache pyc
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
-- words: git repo
+- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - words: reporters, history
