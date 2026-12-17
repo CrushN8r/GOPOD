@@ -320,8 +320,8 @@ func gopodRecalled(ask, text string) bool {
 	return n >= need
 }
 
-// gopodSharedBrobotChatFor: the shared chat for one ask - its latest exchange and the lines after
-// it always (the turn going on, a follow-up), the rest shelved unless the ask calls it up.
+// gopodSharedBrobotChatFor: the shared chat for one ask - what the ask calls up (the latest exchange
+// too, for a bare follow-up), the rest shelved.
 func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMessage {
 	cutoff := time.Now().Add(-gopodSharedBrobotChatMaxAge)
 	if gopodSharedBrobotChatStart.After(cutoff) {
@@ -422,14 +422,15 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 		}
 	}
 	fi := 0
+	followUp := ask != "" && gopodFollowUpAsk(ask) != ask // a bare follow-up keeps the latest exchange
 	for i, ex := range recent {
 		for fi < len(feed) && time.UnixMilli(feed[fi].TimeMS).Before(ex.Timestamp) {
 			block = append(block, feed[fi])
 			fi++
 		}
 		flush(false)
-		if i < len(recent)-1 && !gopodRecalled(ask, ex.UserMessage+" "+ex.RawResponse) {
-			continue // shelved: not about this ask
+		if !(i == len(recent)-1 && followUp) && !gopodRecalled(ask, ex.UserMessage+" "+ex.RawResponse) {
+			continue // shelved: not about this ask (the brain's rule too: gopodBrainText)
 		}
 		place(func(t time.Time) bool { return t.Before(ex.Timestamp) })
 		if flat := strings.TrimSpace(ex.FlatLine); flat != "" && i < len(recent)-1 {

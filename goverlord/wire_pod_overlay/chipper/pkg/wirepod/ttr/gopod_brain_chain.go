@@ -742,9 +742,10 @@ func gopodBrainText(self, question string) string {
 	if gopodBrainIsWeather(question) {
 		recs = gopodBrainWithoutWeather(recs)
 	}
-	var called []gopodBrainRecord // shelved memory: the latest, and the rest only when this ask calls them up
+	var called []gopodBrainRecord // shelved memory: only what this ask calls up (the latest too, for a bare follow-up)
+	followUp := gopodFollowUpAsk(question) != question
 	for i, r := range recs {
-		if i == len(recs)-1 || gopodRecalled(question, r.Question+" "+gopodBrainAnswerPart(r)) {
+		if (i == len(recs)-1 && followUp) || gopodRecalled(question, r.Question+" "+gopodBrainAnswerPart(r)) {
 			called = append(called, r)
 		}
 	}

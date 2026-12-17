@@ -210,7 +210,10 @@ func TestBrainChain(t *testing.T) {
 	release := gopodAnswerAs(gopodBrobot2ESN, gopodLineTake(gopodBrobot2ESN, "Hey Pip! Introduce yourself fully"))
 	b := gopodBrainText("Brobot 2", "Hey Pip! Introduce yourself fully")
 	release()
-	for _, want := range []string{"#1 Master CrushN8r to Keys", "#2 Master CrushN8r to Doc", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to KEYNOTE, then Goverlord.", "Recent chat (newest last):"} {
+	if strings.Contains(b, "#2 Master CrushN8r to Doc") {
+		t.Errorf("an unrelated older question leaked into the brain:\n%s", b)
+	}
+	for _, want := range []string{"#1 Master CrushN8r to Keys", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to KEYNOTE, then Goverlord.", "Recent chat (newest last):"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("brain has no %q:\n%s", want, b)
 		}
@@ -257,7 +260,10 @@ func TestBrainAfterAnswerNotes(t *testing.T) {
 	gopodGiven.Unlock()
 	defer func() { gopodGiven.Lock(); gopodGiven.points[esn] = saved; gopodGiven.Unlock() }()
 	gopodBrainAdd("Brobot 1", "What's the weather like in Milan Italy right now?", "answer", "Milan's sunny, 13 degrees,⁣ perfect pizza weather!")
-	b := gopodBrainText("Brobot 2", "hey")
+	if b := gopodBrainText("Brobot 2", "hey"); strings.Contains(b, "Milan") {
+		t.Errorf("an unrelated ask got the Milan answer:\n%s", b)
+	}
+	b := gopodBrainText("Brobot 2", "how's Milan, Italy?")
 	if !strings.Contains(b, `Brobot 1: "Milan's sunny, 13 degrees, perfect pizza weather!"`) {
 		t.Errorf("the note isn't in the recent chat:\n%s", b)
 	}
