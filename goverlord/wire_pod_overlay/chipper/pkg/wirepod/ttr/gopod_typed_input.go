@@ -674,7 +674,7 @@ func gopodTypedCommandMatch(text string) bool {
 			continue
 		}
 		for _, u := range c.Utterances {
-			if seek := strings.ToLower(strings.TrimSpace(u)); seek != "" && strings.Contains(lower, seek) {
+			if seek := strings.ToLower(strings.TrimSpace(u)); seek != "" && gopodIntentIsLine(lower, seek) {
 				return true
 			}
 		}

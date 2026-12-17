@@ -49,7 +49,7 @@
 ## Persona profiles (persona_profiles)
 1. sections: Our roles | House rules | Our group | Self | Who I answer to | Who works with me | Our history | Voice | Banter
 2. intro_sections: Voice | My intro guide
-3. text: Your profile, in your own words: {lines}
+3. text: Your profile: {lines}
 
 ## Point bubbles (point_bubbles)
 1. prompt: Party on your value point, {title}. Answer in exactly {count} short lines, one per line, in this order: first, one plain line that tells someone new what this is about and why it matters; then one line for each - {numbered}. Each line is a whole sentence with its note's own words in it, said your way - context first, never a bare label.

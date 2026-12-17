@@ -35,7 +35,7 @@ func TestGopodTypedCommandRuns(t *testing.T) {
 	if gopodRunTypedCommand(gopodBrobot2ESN, "what is gopod") {
 		t.Fatalf("a question matched a command")
 	}
-	if gopodRunTypedCommand(gopodBrobot2ESN, "Tell me about the kill bingo test") {
+	if gopodTypedCommandMatch("Tell me about the kill bingo test") || gopodRunTypedCommand(gopodBrobot2ESN, "Tell me about the kill bingo test") {
 		t.Fatalf("an ask with the command's words in it matched the command")
 	}
 	// the ops manual's custom-intents card, its two examples
