@@ -311,9 +311,13 @@ func gopodRecalled(ask, text string) bool {
 		return true
 	}
 	words := gopodPickWords(text)
+	common := map[string]bool{} // too common to pick a card on their own: too common to call up a memory
+	for _, w := range gopodBrobotsSettings.BrainChain.LookupSkip {
+		common[strings.ToLower(strings.TrimSpace(w))] = true
+	}
 	n := 0
 	for w := range gopodPickWords(ask) {
-		if words[w] {
+		if words[w] && !common[w] {
 			n++
 		}
 	}
@@ -429,7 +433,7 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 			fi++
 		}
 		flush(false)
-		if !(i == len(recent)-1 && followUp) && !gopodRecalled(ask, ex.UserMessage+" "+ex.RawResponse) {
+		if !(i == len(recent)-1 && followUp) && !gopodRecalled(ask, ex.UserMessage) {
 			continue // shelved: not about this ask (the brain's rule too: gopodBrainText)
 		}
 		place(func(t time.Time) bool { return t.Before(ex.Timestamp) })

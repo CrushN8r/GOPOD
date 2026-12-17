@@ -745,7 +745,7 @@ func gopodBrainText(self, question string) string {
 	var called []gopodBrainRecord // shelved memory: only what this ask calls up (the latest too, for a bare follow-up)
 	followUp := gopodFollowUpAsk(question) != question
 	for i, r := range recs {
-		if (i == len(recs)-1 && followUp) || gopodRecalled(question, r.Question+" "+gopodBrainAnswerPart(r)) {
+		if (i == len(recs)-1 && followUp) || gopodRecalled(question, r.Question) {
 			called = append(called, r)
 		}
 	}
