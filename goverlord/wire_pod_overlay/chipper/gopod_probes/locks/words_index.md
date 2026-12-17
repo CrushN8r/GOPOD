@@ -218,6 +218,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - words: gopoddirect, gopod direct
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md
+- words: scouts
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 - words: system, system cards
 
@@ -367,6 +370,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
 - words: gopod ota
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/08_the_scouts.md
+- words: scouts
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - words: brain and the rig
@@ -879,7 +885,7 @@
 - words: security guards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnfh.md
-- words: intel 404 pnfh
+- words: intel 404 pnfh, scout, scouts, moorebot, moorebot scout, moorebot scouts, guard robots, security robots, buzzer, switch, pnfh, pnft, intel 404, robot bodies, danger sound
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnft.md
 - words: intel 404 pnft

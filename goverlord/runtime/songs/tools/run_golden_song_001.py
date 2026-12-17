@@ -7,6 +7,7 @@ import os
 import queue
 import re
 import shutil
+import socket
 import subprocess
 import wave
 import sys
@@ -755,12 +756,45 @@ def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN"
     if not live or not path:
         print(f"{prefix}{tag}_SOUND {name} volume={volume} seconds={seconds:.2f} {'missing' if not path else 'dry'}", flush=True)
         return {"ok": bool(path), "mode": "dry", "seconds": seconds}
-    rv = load_brobots_settings()["reporter_voices"]
+    settings = load_brobots_settings()
+    rv = settings["reporter_voices"]
     share = volume_share(volume)
+    scouts = scouts_found(settings) if name in settings.get("scouts", {}).get("song_sounds", []) else []
+    if scouts:  # the guards' Scouts play it, near together; the page's copy keeps the timing, silent
+        sc = settings["scouts"]
+        tool = mod.GOPOD_CHIPPER_ROOT / sc["tool"]
+        lead = float(sc.get("lead_in_seconds", 0))
+        for addr in scouts:
+            subprocess.Popen(["python3", str(tool), addr, str(path), f"{share:g}", f"{lead:g}"],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(lead)
+        share = 0
     posted = post_chat_line(mod, live, rv["role"], f"/gopod_reporter_audio/{path.name}" + (f"#vol={share:g}" if share != 1 else ""), robots)
     time.sleep(seconds + float(rv.get("page_lag_seconds", 0)))
-    print(f"{prefix}{tag}_SOUND {name} volume={volume} seconds={seconds:.2f}", flush=True)
-    return {"ok": posted.get("ok", False), "mode": "page", "seconds": seconds}
+    print(f"{prefix}{tag}_SOUND {name} volume={volume} seconds={seconds:.2f}{' on ' + str(len(scouts)) + ' Scout(s)' if scouts else ''}", flush=True)
+    return {"ok": posted.get("ok", False), "mode": "scouts" if scouts else "page", "seconds": seconds}
+
+
+def scouts_found(settings):
+    """The guards' Scouts answering on their robot port right now (settings: scouts; each
+    address in local_config, never the repo)."""
+    sc = settings.get("scouts", {})
+    try:
+        text = Path(os.path.expanduser(sc.get("local_config", ""))).read_text()
+    except OSError:
+        return []
+    vals = dict(re.findall(r'^\s*(?:export\s+)?([A-Za-z_]\w*)=["\']?([^"\'\s#]+)', text, re.M))
+    found = []
+    for guard in sorted(sc.get("hosts", {})):
+        addr = vals.get(sc["hosts"][guard], "")
+        if not addr:
+            continue
+        try:
+            socket.create_connection((addr, 11311), timeout=2).close()
+            found.append(addr)
+        except OSError:
+            pass
+    return found
 
 
 def show_song_picture(mod, live, picture, robots=None, tag="GOLDEN"):

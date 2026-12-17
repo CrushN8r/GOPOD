@@ -92,6 +92,13 @@
     "go_home_intent": "intent_system_charger",
     "guards": {"Brobot 1": "INTEL 404 PNFH", "Brobot 2": "INTEL 404 PNFT"}
   },
+  "scouts": {
+    "local_config": "~/.gopod_alias_lib/local_config.sh",
+    "hosts": {"INTEL 404 PNFH": "GOPOD_SCOUT_PNFH_HOST", "INTEL 404 PNFT": "GOPOD_SCOUT_PNFT_HOST"},
+    "tool": "gopod_probes/tools/scouts/scout_play.py",
+    "lead_in_seconds": 1.5,
+    "song_sounds": ["danger-will-robinson.wav"]
+  },
   "sleep_beats": {
     "families": {
       "sleep": [

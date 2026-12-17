@@ -1059,6 +1059,16 @@ type gopodBrobotsSettingsFile struct {
 		FolderGap        string              `json:"folder_gap"`
 		Reply            string              `json:"reply"`
 	} `json:"battery_watch"`
+	// Scouts: the guards' own robot bodies (Moorebot Scouts). Each guard's Scout address lives in
+	// local_config (this machine only, never the repo); found by the guards' quiet check, his
+	// voice plays on his Scout - not found, on the page.
+	Scouts struct {
+		LocalConfig   string            `json:"local_config"`
+		Hosts         map[string]string `json:"hosts"`
+		Tool          string            `json:"tool"`
+		LeadInSeconds float64           `json:"lead_in_seconds"`
+		SongSounds    []string          `json:"song_sounds"`
+	} `json:"scouts"`
 	Math struct {
 		Enabled              bool              `json:"enabled"`
 		Trigger              string            `json:"trigger"`

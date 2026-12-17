@@ -538,7 +538,12 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 			seconds += djentSeconds + rv.GapSeconds
 		}
 	}
-	GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(page))
+	scout, scoutAddr := gopodScoutFor(host) // a guard whose Scout is found: his Scout says it, the page stays silent
+	if scout != "" {
+		GopodChatFeedAdd(rv.Role, gopodScoutMuted(page))
+	} else {
+		GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(page))
+	}
 	if system && musicLast {
 		if djent, djentSeconds := gopodMusicDjent(); djent != "" {
 			GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(djent))
@@ -547,6 +552,10 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 		}
 	}
 	ends := gopodVoiceQueueAdd(seconds + rv.GapSeconds)
+	if scout != "" {
+		at := ends.Add(-gopodSecondsToDuration(seconds+rv.GapSeconds) + gopodSecondsToDuration(rv.PageLagSeconds))
+		go gopodScoutSay(scout, scoutAddr, gopodScoutFile(page), at)
+	}
 	if !wait {
 		return true
 	}

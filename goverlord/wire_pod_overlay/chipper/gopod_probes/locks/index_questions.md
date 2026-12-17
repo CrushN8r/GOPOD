@@ -75,6 +75,7 @@ Tell me about section packets | goverlord/wire_pod_overlay/chipper/gopod_probes/
 Tell me about template 1 speech data | goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
 Tell me about tools | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 Tell me about gopoddirect | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
+Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md
 Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 Tell me about chat page words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
 Tell me about comm check | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
@@ -125,6 +126,7 @@ Tell me about mobile gear | goverlord/wire_pod_overlay/chipper/gopod_probes/topi
 Tell me about alias play studio | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/05_alias_play_studio.md
 Tell me about build your own | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/06_build_your_own.md
 Tell me about gopod ota | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
+Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/08_the_scouts.md
 Tell me about brain and the rig | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 Tell me about chat works | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/01_how_the_chat_works.md
 Tell me about future cast | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/03_future_cast.md

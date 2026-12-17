@@ -594,6 +594,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - GOPOD direct
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md
+- Scouts
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 - System cards
 - Cards
@@ -890,6 +893,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
 - the GOPOD OTA
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/08_the_scouts.md
+- the Scouts
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - The brain and the rig

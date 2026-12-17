@@ -89,6 +89,7 @@ func gopodBatteryWatch() {
 			gopodBatteryCheck(esn)
 		}
 		gopodFolderCheck() // the guards' folder check (gopod_folder_watch.go)
+		gopodScoutCheck()  // the guards' Scouts (gopod_scouts.go)
 	}
 }
 
