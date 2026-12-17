@@ -1,11 +1,12 @@
 # the rooms we play
 
-- **words:** bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor
+- **words:** bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor, perfect rooms, rooms perfect
 - **notes 1:** comedy rooms | comedy clubs, bars, banquet halls, weddings | fast attention, shareable moments
 - **notes 2:** bingo rooms | seniors' bingo | bingo halls and casinos | a familiar game, alive
 - **notes 3:** hospitals and schools | a healthy distraction | a lesson with laughs
-- **ask:** Tell me about the rooms you play
-- **summary:** comedy rooms: comedy clubs, bars, banquet halls, weddings | bingo rooms: seniors' bingo, bingo halls and casinos | hospitals and schools: a healthy distraction, a lesson with laughs
+- **notes 4:** perfect for the City of Windsor's | Bars and Comedy Clubs | Bingo Games & Casinos | Chocolate Bingo with Seniors | Hospital Care Facilities | and for those in need of a healthy distraction from daily mental stress | Remember to GOPOD Yourself — that’s when the fun really starts. Lol!
+- **ask:** What rooms are perfect for GOPOD?
+- **summary:** comedy rooms: comedy clubs, bars, banquet halls, weddings | bingo rooms: seniors' bingo, bingo halls and casinos | hospitals and schools: a healthy distraction, a lesson with laughs | perfect for the City of Windsor's: Bars and Comedy Clubs, Bingo Games & Casinos, Chocolate Bingo with Seniors, Hospital Care Facilities, and for those in need of a healthy distraction from daily mental stress, Remember to GOPOD Yourself — that’s when the fun really starts. Lol!
 - **source:** BOOKING.md
 - **ask 1:** Brobot 2, what about comedy clubs and bars in Windsor?
 - **ask 2:** Brobot 1, do you play bingo halls and casinos too?

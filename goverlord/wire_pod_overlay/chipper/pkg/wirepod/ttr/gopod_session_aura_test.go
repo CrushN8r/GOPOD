@@ -80,7 +80,8 @@ func TestReminderLead(t *testing.T) {
 	seat := func(topic string) bool { return labels[topic] != "" }
 	gopodUnknownAsks.Store(0)
 	defer gopodUnknownAsks.Store(0)
-	if got := gopodReminderLead("what's the weather like in Windsor?", seat); got != "booking" && got != "bookings" && got != "nightclub" {
+	// the rooms card's Windsor point ends "Remember to GOPOD Yourself": its link, the GOPOD Yourself guide, is a lead too
+	if got := gopodReminderLead("what's the weather like in Windsor?", seat); got != "booking" && got != "bookings" && got != "nightclub" && got != "build_your_own" {
 		t.Fatalf("weather (a location) leads to %q, want a booking topic", got)
 	}
 	pull := strings.Split(gopodBrobotsSettings.BrainChain.ReminderPull, ",")[0]

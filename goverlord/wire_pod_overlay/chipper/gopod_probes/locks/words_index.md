@@ -6,13 +6,13 @@
 
 
 ## ACCESSMATH.md
-- words: accessmath, app access built in, healthy distraction, where gopod teaches, gopod yourself, accessibility, accessible, disability, disabilities, the app, gopod app, phone app, install the app, on my phone, distraction, cheer up, bad day, feel better, stress, stressed, borrow a stage, borrowing a stage, shelter, shelters, hospital, hospitals, who benefits, where do you teach, library, libraries, community centre, community centres, esl, adult literacy, rural schools, low connectivity, homeschool, after-school, after school, laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math
+- words: accessmath, app access built in, healthy distraction, where gopod teaches, gopod yourself, accessibility, accessible, disability, disabilities, the app, gopod app, phone app, install the app, on my phone, distraction, cheer up, bad day, feel better, stress, stressed, borrow a stage, borrowing a stage, shelter, shelters, hospital, hospitals, who benefits, edutain, edutains, edutainment, where do you edutain, library, libraries, community centre, community centres, esl, adult literacy, rural schools, low connectivity, homeschool, after-school, after school, laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math
 
 ## ALIAS-PLAY-STUDIO.md
 - words: alias play studio, contents, play studio, alias studio, the manual, reference manual, golden rules
 
 ## BOOKING.md
-- words: booking, book the brobots, rooms we play, birthdays bbqs printables and affiliates, book, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings, session, sessions, bookings, assignment, bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor, book a cameo, birthday video, happy birthday video, birthday message, personal video, video for my, shout out, shoutout, video ad, video ads, an ad, make an ad, commercial, printable, printables, print at home, word search, sudoku, print shop, affiliate, affiliates, merch to print, party supplies, balloons, bakery, local businesses, bbq, bbqs, barbecue, barbecues, cookout, cookouts, burger, burgers, hot dog, hot dogs, wiener, wieners
+- words: booking, book the brobots, rooms we play, birthdays bbqs printables and affiliates, book, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings, session, sessions, bookings, assignment, bar, bars, club, clubs, nightclub, nightclubs, comedy club, comedy clubs, nightlife, comedy, casino, casinos, bingo hall, bingo halls, seniors' residence, school visit, school visits, hospital visit, hospital visits, windsor, perfect rooms, rooms perfect, book a cameo, birthday video, happy birthday video, birthday message, personal video, video for my, shout out, shoutout, video ad, video ads, an ad, make an ad, commercial, printable, printables, print at home, word search, sudoku, print shop, affiliate, affiliates, merch to print, party supplies, balloons, bakery, local businesses, bbq, bbqs, barbecue, barbecues, cookout, cookouts, burger, burgers, hot dog, hot dogs, wiener, wieners
 
 ## BOOT_AND_STARTUP.md
 - words: boot and startup, brobots boot, session starts goinit, wire pod starts the opener, while the session runs, check it
@@ -306,7 +306,7 @@
 - words: warm up
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
-- words: brobot zero, brobot 0, behind you, who's behind, who is behind, master crushn8r, crushn8r, ron, real talk
+- words: brobot zero, brobot 0, input device, input devices, keyboard, numpad, mic, behind you, who's behind, who is behind, master crushn8r, crushn8r, ron, real talk
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/02_background.md
 - words: background, whole story, all about you, all about yourself, all about yourselves, everything about you, your story, the story, who built, built you, give up, gave up, then what, what happened next, came back, comeback, 2020, pandemic, covid, who made you, made you, end up doing this, ended up doing this, how did you two
@@ -321,7 +321,7 @@
 - words: brobot 0 and the comeback
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
-- words: gopod, goverlord, gominions, under the hood, how does gopod work, gopod works, managers, workers, gominion, how do i start, where to start, get started, what is all this, what's gopod, what's goverlord, tell me all about gopod, tell me about gopod
+- words: gopod, goverlord, gominions, under the hood, how does gopod work, gopod works, managers, workers, gominion, how do i start, where to start, get started, what is all this, what's gopod, what is gopod, what's goverlord, tell me all about gopod, tell me about gopod
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/02_gomads.md
 - words: gomads, gomad, go mad, go mads, gonads
@@ -450,7 +450,7 @@
 - words: healthy distraction
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/03_where_we_teach.md
-- words: where we teach
+- words: where we teach, where we edutain
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/04_laugh_first.md
 - words: laugh first, laugh first learn after

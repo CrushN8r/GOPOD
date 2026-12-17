@@ -228,6 +228,19 @@ func gopodLookupPhraseReal(toks []string, skip map[string]bool) bool {
 	return false
 }
 
+// gopodLookupNumber: a token that's all digits ("0", "404").
+func gopodLookupNumber(t string) bool {
+	if t == "" {
+		return false
+	}
+	for _, r := range t {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
+}
+
 // gopodWithoutDetailWords: the question without the game's detail words (topic_asks.detail_words) -
 // "tell me more" asks for depth on the last topic, it picks no card of its own.
 // gopodLastAsk: the chat's last ask with words of its own - a bare follow-up ("keep going", "tell me
@@ -338,6 +351,7 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 	// the question's own words, uncut: a name counts whole only when it's said as is ("keys", not "key")
 	raw := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodFollowUpAsk(question)), " ")), " ") + " "
 	asked := strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodAddressStrip(gopodFollowUpAsk(question))), " ")), " ") // the question as asked, no address
+	askedToks := " " + strings.Join(gopodLookupTokens(asked), " ") + " " // the same, endings cut like a card's words
 	question = gopodWithoutDetailWords(gopodFollowUpAsk(question))
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
 	skip := map[string]bool{}
@@ -361,6 +375,13 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 			if len(toks) == 0 || !asWhole && !strings.Contains(q, " "+strings.Join(toks, " ")+" ") {
 				continue
 			}
+			numbered := false
+			for _, t := range toks {
+				numbered = numbered || gopodLookupNumber(t)
+			}
+			if numbered && !asWhole && !strings.Contains(askedToks, " "+strings.Join(toks, " ")+" ") {
+				continue // a numbered name counts when the question names it, not when it's only who's asked ("Brobot 1, ...")
+			}
 			skipName := false
 			for _, t := range toks {
 				skipName = skipName || skip[t] || gopodLookupLittle[t]
@@ -373,7 +394,7 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 				continue
 			}
 			score := 0
-			phrase := gopodLookupPhraseReal(toks, skip)
+			phrase := gopodLookupPhraseReal(toks, skip) || numbered && !names[w] // a number makes a name of a common word ("brobot 0"); a persona's own name goes by the rule above
 			// the whole question is this phrase ("what's gopod"): it counts, skip words and all
 			whole := len(toks) > 1 && strings.TrimSpace(q) == strings.Join(toks, " ") || asWhole
 			for _, t := range toks {

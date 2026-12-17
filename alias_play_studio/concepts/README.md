@@ -1,6 +1,6 @@
 # Concepts
 - **words:** concepts, terms, glossary, what does it mean
-- **ask:** What do GOPOD's words mean?
+- **ask:** Tell me about the concepts and terms
 - **summary:** What GOPOD's words mean: the cast and who is who, a golden note as the smallest move, the bubble types.
 ---
 
