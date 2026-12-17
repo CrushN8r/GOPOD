@@ -558,9 +558,6 @@
 ## goverlord/runtime/songs/tools/README.md
 - song tools
 
-## goverlord/runtime/voices/README.md
-- Voices
-
 ## goverlord/wire_pod_overlay/README.md
 - Wire-Pod overlay
 - Cards
@@ -580,12 +577,13 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/probers_list/README.md
 - Probers list
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/README.md
-- Section packets
+## goverlord/wire_pod_overlay/chipper/gopod_probes/speech/README.md
+- Speech
 - Cards
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
-- Template 1: speech data
+## goverlord/wire_pod_overlay/chipper/gopod_probes/speech/speech_rules.md
+- Speech rules
+- EOF
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 - Probe tools

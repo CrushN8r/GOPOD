@@ -19,7 +19,7 @@ from pathlib import Path
 from knobs_envelope_001 import load_knobs_envelope, apply_knob_layers, global_runner_value
 from song_folders_001 import find_song_dir
 
-RUNNER_PATH = Path(__file__).resolve().parent / "run_section1_full_live_001.py"
+RUNNER_PATH = Path(__file__).resolve().parent / "song_robots_001.py"
 CONTROL_SONG_RUNNER_PATH = Path(__file__).resolve().parent / "run_robot_control_song_001.py"
 SONGS_DIR = Path(os.getenv("GOPOD_REPO_ROOT", "/home/goverlord/crushn8r_git/GOPOD")).expanduser() / "goverlord" / "runtime" / "songs"
 
@@ -197,7 +197,7 @@ def _derive_note_tag(step):
 class _TeeStdout:
     """Same save-to-disk shim as run_songs_runner_001.py's own _TeeStdout -
     duplicates every write to real stdout and an open log file, so
-    Robots.say()'s own prints (run_section1_full_live_001.py, not touched
+    Robots.say()'s own prints (song_robots_001.py, not touched
     here) land in the saved score too."""
 
     def __init__(self, real_stdout, log_file):
@@ -223,7 +223,7 @@ def _load_module(path, name):
 
 
 def _load_runner_module():
-    return _load_module(RUNNER_PATH, "run_section1_full_live_001")
+    return _load_module(RUNNER_PATH, "song_robots_001")
 
 
 def _load_control_song_module():
@@ -1814,7 +1814,7 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             print(f"{tag}_SECTION_FILTER_EMPTY target={target_section!r} - no steps matched that section name.", flush=True)
         song = {**song, "steps": filtered_steps}
 
-    scaffold = mod.load_interview_scaffold(mod.INTERVIEW_SCAFFOLD_PATH)
+    scaffold = mod.load_song_speech_rules(mod.SONG_SPEECH_RULES_PATH)
     robots = mod.Robots(live, scaffold, voice_destination, console_rich_display=True, console_timestamps=True)
     robots.sentence_highlight = True
     global _SLEEPY

@@ -53,7 +53,7 @@ Play it with `start bingo test` in the Brobots chat, or with
 - **Section** = a block of the song (from `knobs.json`'s `section`). Each one holds a
   🎬 **stage set / round open** (mechanics and solo lines, no responder) and/or
   🔁 **exchanges**.
-- **Exchange card** — the interview card's fields, the ones a scripted song uses:
+- **Exchange card** — the fields a scripted song uses:
   - **Type** — Opener · Q&A · Ball call · Closer (Ball call is Bingo's own).
   - **Speaker → Responder** — who starts, who answers.
   - **Arc point** — one plain line: what this exchange does in the story.

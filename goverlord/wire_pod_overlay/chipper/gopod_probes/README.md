@@ -14,8 +14,8 @@ GOPOD's content and tools for the Brobots chat. Wire-Pod reads them from here.
   `chapters/`. Its README explains every line.
 - `foundation_packs/gopod_core.txt` — GOPOD's facts, in every Brobot prompt.
 - The questions a dry run asks are on the topic cards themselves, as `ask 1:`, `ask 2:` head lines (read at load as `game_questions`).
-- `section_packets/` — Template 1 (the pronunciation list) and the Section 1 card the song
-  engine reads.
+- `speech/speech_rules.md` — the pronunciation list and the song speech rules the songs and the
+  chat read.
 - `stage_directions.json`, `actionParameter-failures-list.txt`
   — speech rules the Go code reads.
 - `locks/persona_soft_lock.json` — the soft-locked personas (the Brobots' and the Gomads'),

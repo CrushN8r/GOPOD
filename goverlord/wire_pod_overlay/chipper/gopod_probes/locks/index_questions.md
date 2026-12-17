@@ -64,15 +64,14 @@ Tell me about images | goverlord/runtime/songs/101_brobots_nap/images/README.md
 Tell me about brobots nap | goverlord/runtime/songs/101_brobots_nap/story.md
 Tell me about songs | goverlord/runtime/songs/README.md
 Tell me about tools | goverlord/runtime/songs/tools/README.md
-Tell me about voices | goverlord/runtime/voices/README.md
 Tell me about wire pod overlay | goverlord/wire_pod_overlay/README.md
 Tell me about chipper | goverlord/wire_pod_overlay/chipper/README.md
 Tell me about gopod probes | goverlord/wire_pod_overlay/chipper/gopod_probes/README.md
 Tell me about admin run | goverlord/wire_pod_overlay/chipper/gopod_probes/admin_run/README.md
 Tell me about foundation packs | goverlord/wire_pod_overlay/chipper/gopod_probes/foundation_packs/README.md
 Tell me about probers list | goverlord/wire_pod_overlay/chipper/gopod_probes/probers_list/README.md
-Tell me about section packets | goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/README.md
-Tell me about template 1 speech data | goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
+Tell me about speech | goverlord/wire_pod_overlay/chipper/gopod_probes/speech/README.md
+Tell me about speech rules | goverlord/wire_pod_overlay/chipper/gopod_probes/speech/speech_rules.md
 Tell me about tools | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 Tell me about gopoddirect | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md

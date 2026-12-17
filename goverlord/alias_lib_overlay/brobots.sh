@@ -3,7 +3,7 @@
 GOPOD_LOCAL_CONFIG_PATH="${GOPOD_LOCAL_CONFIG_PATH:-$HOME/.gopod_alias_lib/local_config.sh}"
 [ -f "$GOPOD_LOCAL_CONFIG_PATH" ] && . "$GOPOD_LOCAL_CONFIG_PATH"
 
-_GOPOD_NOTE_RUNNER_PATH="/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools/run_section1_full_live_001.py"
+_GOPOD_NOTE_RUNNER_PATH="/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools/song_robots_001.py"
 
 _BROBOTS_WHEEL_WAKE_RELEASE_SETTLE_SECONDS=2.5
 _BROBOTS_WHEEL_WAKE_POST_REASSUME_SETTLE_SECONDS=0.5
@@ -958,7 +958,7 @@ gobingo() {
 gohockey() {
   local who="Brobot 1"
   [ "$1" = "2" ] && who="Brobot 2"
-  ~/miniforge3/envs/gopod-coral39/bin/python /home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py --player "$who"
+  ~/miniforge3/envs/gopod-coral39/bin/python ~/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py --player "$who"
 }
 
 _gopod_robot_ip() {
@@ -1026,17 +1026,17 @@ gopower() {
 
 # goinit - a session's start: gorepo, gopower balanced, gofps, wpr 2
 goinit() {
-    cd /home/goverlord/crushn8r_git/GOPOD || return 1
+    cd ~/crushn8r_git/GOPOD || return 1
     gopower balanced
     gofps
     wpr 2
 }
 
 _GOPOD_HOCKEY_PY=~/miniforge3/envs/gopod-coral39/bin/python
-_GOPOD_HOCKEY=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py
+_GOPOD_HOCKEY=~/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py
 _GOPOD_STAGE_DIR=~/crushn8r_git/gopod_notes/stage
-_GOPOD_VR_CORE=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_core.py
-_GOPOD_VR_STAGE=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_stage.py
+_GOPOD_VR_CORE=~/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_core.py
+_GOPOD_VR_STAGE=~/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_stage.py
 
 # gosnap - one overhead picture of the stage
 gosnap() {
@@ -1118,4 +1118,23 @@ gohost() {
   echo "Jetson Wire-Pod: $(systemctl is-active wire-pod)"
   local l; l="$(ssh -o ConnectTimeout=8 "$GOPOD_LAPTOP_SSH" 'systemctl is-active wire-pod; true' 2>/dev/null)"
   echo "Laptop Wire-Pod: ${l:-not reached}"
+}
+
+# Scouts (security guards): danger sound on PNFH, then PNFT
+scoutdanger() {
+  local d="$HOME/.gopod_alias_lib/scouts"
+  local w="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/sounds/danger-will-robinson.wav"
+  (cd "$d" && python3 scout_play.py "$GOPOD_SCOUT_PNFH_HOST" "$w" && python3 scout_play.py "$GOPOD_SCOUT_PNFT_HOST" "$w")
+}
+
+# Scouts: PNFH says "test 1 2 3", then PNFT says "test 4 5 6" (their Kokoro voices)
+scoutvoices() {
+  local d="$HOME/.gopod_alias_lib/scouts"
+  (cd "$d" && python3 scout_play.py "$GOPOD_SCOUT_PNFH_HOST" pnfh_test.wav && python3 scout_play.py "$GOPOD_SCOUT_PNFT_HOST" pnft_test.wav)
+}
+
+# Scouts: record both mics at once (default 10 s) into ~/.gopod_alias_lib/scouts/recordings/
+scoutmic() {
+  local d="$HOME/.gopod_alias_lib/scouts"
+  (cd "$d" && python3 scout_record.py "${1:-10}" "$GOPOD_SCOUT_PNFH_HOST=pnfh" "$GOPOD_SCOUT_PNFT_HOST=pnft")
 }

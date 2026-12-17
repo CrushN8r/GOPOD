@@ -7,12 +7,12 @@ import re
 import time
 from pathlib import Path
 
-RUNNER_PATH = Path(__file__).resolve().parent / "run_section1_full_live_001.py"
+RUNNER_PATH = Path(__file__).resolve().parent / "song_robots_001.py"
 WEATHER_MODULE_PATH = Path(os.getenv("GOPOD_REPO_ROOT", "/home/goverlord/crushn8r_git/GOPOD")).expanduser() / "goverlord" / "runtime" / "songs" / "tools" / "gopod_weather_fetch_001.py"
 
 
 def _load_runner_module():
-    spec = importlib.util.spec_from_file_location("run_section1_full_live_001", str(RUNNER_PATH))
+    spec = importlib.util.spec_from_file_location("song_robots_001", str(RUNNER_PATH))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -366,7 +366,7 @@ def run_single_note(note, live, robot="1", voice_destination="robot", location=N
     elif note == "fireworks":
         result = fire_fireworks(mod, serial, live)
     elif note == "weather":
-        scaffold = mod.load_interview_scaffold(mod.INTERVIEW_SCAFFOLD_PATH)
+        scaffold = mod.load_song_speech_rules(mod.SONG_SPEECH_RULES_PATH)
         robots = mod.Robots(live, scaffold, voice_destination)
         try:
             if live:
@@ -386,7 +386,7 @@ def run_single_note(note, live, robot="1", voice_destination="robot", location=N
     elif note == "say_phrase":
         if not phrase:
             raise RuntimeError("BLOCKED: say_phrase requires a non-empty phrase")
-        scaffold = mod.load_interview_scaffold(mod.INTERVIEW_SCAFFOLD_PATH)
+        scaffold = mod.load_song_speech_rules(mod.SONG_SPEECH_RULES_PATH)
         robots = mod.Robots(live, scaffold, voice_destination)
         try:
             if live:

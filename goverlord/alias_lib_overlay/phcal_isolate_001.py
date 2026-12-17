@@ -41,7 +41,7 @@ GOPOD_DIRECT_TOOLS_DIR = GOPOD_REPO_ROOT / "goverlord/wire_pod_overlay/chipper/g
 
 
 def _resolve_brobot_serials():
-    """Brobot 1/2 ESN resolution, in priority order: phcal_config.json's robots.candidates (new, N-capable - the list a future detect-first pass will probe) if it has at least 2 entries; else the same GOPOD_BROBOT_1_SERIAL/GOPOD_BROBOT_2_SERIAL env vars run_section1_full_live_001.py has always read; else the same hardcoded defaults that module has always fallen back to."""
+    """Brobot 1/2 ESN resolution, in priority order: phcal_config.json's robots.candidates (new, N-capable - the list a future detect-first pass will probe) if it has at least 2 entries; else the same GOPOD_BROBOT_1_SERIAL/GOPOD_BROBOT_2_SERIAL env vars song_robots_001.py has always read; else the same hardcoded defaults that module has always fallen back to."""
     candidates = _PHCAL_CONFIG.get("robots", {}).get("candidates", [])
     if len(candidates) >= 2:
         return candidates[0]["esn"], candidates[1]["esn"]
@@ -53,7 +53,7 @@ def _resolve_brobot_serials():
 
 BROBOT_1_SERIAL, BROBOT_2_SERIAL = _resolve_brobot_serials()
 
-RUNNER_PATH = GOPOD_REPO_ROOT / "goverlord/runtime/songs/tools/run_section1_full_live_001.py"
+RUNNER_PATH = GOPOD_REPO_ROOT / "goverlord/runtime/songs/tools/song_robots_001.py"
 
 TEMPO_SET_PATH = Path(__file__).resolve().parent / "tempo_set_001.py"
 CONTROL_SONG_RUNNER_PATH = GOPOD_REPO_ROOT / "goverlord/runtime/songs/tools/run_robot_control_song_001.py"
@@ -235,7 +235,7 @@ PHCAL_RESTART_WIREPOD_ENV = "GOPOD_RESTART_WIREPOD_BEFORE_RUN"
 
 
 def run_restart_wirepod_preflight(mod, clock, live):
-    """Calls run_section1_full_live_001.py's own restart_wirepod_preflight(live)
+    """Calls song_robots_001.py's own restart_wirepod_preflight(live)
     exactly as written - see the comment block above PHCAL_RESTART_WIREPOD_ENV
     for why this exists and why phcal defaults its own env var on. Wrapped in
     try/except: restart_wirepod_preflight raises RuntimeError if the service
@@ -279,9 +279,9 @@ def _load_module(path, name):
 
 class _Clock:
     """Same "[HH:MM:SS.mmm +X.XXXs] " shape as Robots.timing_prefix() in
-    run_section1_full_live_001.py - reproduced standalone here rather than
-    constructing a full Robots() (which needs load_interview_scaffold() and
-    other interview-only state this isolated tool has no use for)."""
+    song_robots_001.py - reproduced standalone here rather than
+    constructing a full Robots() (which needs load_song_speech_rules() and
+    other song state this isolated tool has no use for)."""
 
     def __init__(self):
         self._last = None
@@ -931,7 +931,7 @@ def _phcal_session_checkin(clock):
     if _PHCAL_CHECKED_IN or os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") != "1":
         return True
     try:
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         result = mod.wirepod_web_send_form("/api-sdk/gopod_run", {"action": "start", "name": "phcal", "kind": "phcal", "pid": str(os.getpid())}, timeout=10)
         reply = json.loads(result.get("body") or "{}")
     except Exception as exc:  # noqa: BLE001 - no Wire-Pod: phcal goes on
@@ -949,7 +949,7 @@ def _phcal_session_checkin(clock):
 
 def _phcal_session_checkout():
     try:
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         mod.wirepod_web_send_form("/api-sdk/gopod_run", {"action": "end", "name": "phcal", "reason": "done"}, timeout=10)
     except Exception:  # noqa: BLE001 - Wire-Pod clears a run whose process is gone anyway
         pass
@@ -960,7 +960,7 @@ def cmd_animation(mod, clock, serial, robot, live, animation_token, hold_seconds
     (kgSuccess/searching/answering) standalone, via the same
     {{playAnimationWI||TOKEN}}-over-say_text dispatch
     run_golden_song_001.py's own run_animation_only() uses - ported here
-    verbatim (not imported - phcal loads run_section1_full_live_001.py as
+    verbatim (not imported - phcal loads song_robots_001.py as
     `mod`, not the golden engine module that function lives in).
     searching/answering loop the dispatch every
     _ANIMATION_LOOP_INTERVAL_SECONDS until hold_seconds elapses; kgSuccess
@@ -1524,7 +1524,7 @@ def main():
 
     live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
     os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-    mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+    mod = _load_module(RUNNER_PATH, "song_robots_001")
     serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
     clock = _Clock()
 
@@ -2375,7 +2375,7 @@ def _dispatch_primitive(primitive):
             rc = cmd_brobots_ready_single(clock, which, label, live, phrase)
             last_which = which
         else:
-            mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+            mod = _load_module(RUNNER_PATH, "song_robots_001")
             rc = cmd_brobots_ready(mod, clock, live, phrase)
             last_which = "both"
         for w in _resolve_last_whichs(last_which):
@@ -2392,7 +2392,7 @@ def _dispatch_primitive(primitive):
             return _row_disabled_fire_null(primitive)
         live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
         clock = _Clock()
         restart_preflight = run_restart_wirepod_preflight(mod, clock, live)
@@ -2439,7 +2439,7 @@ def _dispatch_primitive(primitive):
             return _row_disabled_fire_null(primitive)
         live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
         clock = _Clock()
         restart_preflight = run_restart_wirepod_preflight(mod, clock, live)
@@ -2462,7 +2462,7 @@ def _dispatch_primitive(primitive):
             return _row_disabled_fire_null(primitive)
         live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
         clock = _Clock()
         restart_preflight = run_restart_wirepod_preflight(mod, clock, live)
@@ -2482,7 +2482,7 @@ def _dispatch_primitive(primitive):
             return _row_disabled_fire_null(primitive)
         live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
         clock = _Clock()
         restart_preflight = run_restart_wirepod_preflight(mod, clock, live)
@@ -2513,7 +2513,7 @@ def _dispatch_primitive(primitive):
             print("PHCAL_NO_DRY_MODE robot_info has no simulate path (no --dry exists in the binary) - re-run with GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 to fire it")
             return 1
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         clock = _Clock()
         return cmd_robot_info(mod, clock, which)
 
@@ -2523,7 +2523,7 @@ def _dispatch_primitive(primitive):
             return _row_disabled_fire_null(primitive)
         live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
         clock = _Clock()
         restart_preflight = run_restart_wirepod_preflight(mod, clock, live)
@@ -2556,7 +2556,7 @@ def _dispatch_primitive(primitive):
             print("PHCAL_NO_DRY_MODE sleep_wake has no simulate path (no --dry exists in the binary) - re-run with GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 to fire it")
             return 1
         os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-        mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+        mod = _load_module(RUNNER_PATH, "song_robots_001")
         clock = _Clock()
         if mode_choice == "1":
             rc = cmd_sleep_wake_set_time(mod, clock, which, wait_seconds)
@@ -2593,7 +2593,7 @@ def _dispatch_primitive(primitive):
 
     live = os.getenv("GOPOD_ALLOW_LIVE_ROBOT_SPEECH") == "1"
     os.environ.setdefault(PHCAL_RESTART_WIREPOD_ENV, "1")
-    mod = _load_module(RUNNER_PATH, "run_section1_full_live_001")
+    mod = _load_module(RUNNER_PATH, "song_robots_001")
     serial = BROBOT_2_SERIAL if robot == "2" else BROBOT_1_SERIAL
     clock = _Clock()
 

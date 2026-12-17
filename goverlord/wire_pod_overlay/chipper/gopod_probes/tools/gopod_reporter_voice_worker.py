@@ -2,29 +2,30 @@
 """Reporter voices for the Brobots chat page."""
 from __future__ import annotations
 
-import importlib.util
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import wave
 from pathlib import Path
 
-ANNOUNCER = (
-    Path(__file__).resolve().parents[5]
-    / "goverlord/runtime/voices/interview_status_kokoro_announcer_001.py"
-)
+SAMPLE_RATE = 24000  # Kokoro's output rate
 
 
-def load_announcer():
-    spec = importlib.util.spec_from_file_location("gopod_kokoro_announcer", ANNOUNCER)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def wav_duration_seconds(path: Path) -> float:
+    try:
+        with wave.open(str(path), "rb") as handle:
+            return handle.getnframes() / float(handle.getframerate())
+    except wave.Error:
+        import soundfile as sf
+
+        info = sf.info(str(path))
+        return info.frames / float(info.samplerate)
 
 
-def synthesize(announcer, pipeline, text, voice, out_wav, speed):
-    """The announcer's synthesize(), with the talking speed from Wire-Pod."""
+def synthesize(pipeline, text, voice, out_wav, speed):
+    """One voice line, at the talking speed from Wire-Pod; its word times."""
     import numpy as np
     import soundfile as sf
 
@@ -36,11 +37,11 @@ def synthesize(announcer, pipeline, text, voice, out_wav, speed):
                 continue
             words.append({"t": token.text, "s": round(offset + token.start_ts, 3), "e": round(offset + token.end_ts, 3)})
         parts.append(audio)
-        offset += len(audio) / announcer.SAMPLE_RATE
+        offset += len(audio) / SAMPLE_RATE
     if not parts:
         raise RuntimeError(f"Kokoro produced no audio for {text!r}")
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    sf.write(str(out_wav), np.concatenate(parts), announcer.SAMPLE_RATE)
+    sf.write(str(out_wav), np.concatenate(parts), SAMPLE_RATE)
     if out_wav.stat().st_size <= 44:
         raise RuntimeError(f"empty voice WAV: {out_wav}")
     return words
@@ -181,14 +182,13 @@ def heard_words(wav):
 
 
 def main() -> int:
-    announcer = load_announcer()
     from kokoro import KPipeline
 
     pipeline = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
     load_vosk()
     with tempfile.TemporaryDirectory(prefix="gopod_reporter_warm_") as tmp:
         try:
-            announcer.synthesize(pipeline, "Ready.", "af_bella", Path(tmp) / "warm.wav")
+            synthesize(pipeline, "Ready.", "af_bella", Path(tmp) / "warm.wav", 1.0)
         except Exception:  # noqa: BLE001 - a failed warm-up only means a slower first line.
             pass
     print(json.dumps({"ready": True}), flush=True)
@@ -202,10 +202,10 @@ def main() -> int:
                 wav = Path(job["align"])
                 words = heard_words(wav) if VOSK.get("model") is not None else []
                 wav.with_suffix(".words.json").write_text(json.dumps({"aligner": "vosk", "words": words}))
-                print(json.dumps({"ok": True, "seconds": announcer.wav_duration_seconds(wav)}), flush=True)
+                print(json.dumps({"ok": True, "seconds": wav_duration_seconds(wav)}), flush=True)
                 continue
             out = Path(job["out"])
-            words = synthesize(announcer, pipeline, job["text"], job["voice"], out, float(job.get("speed") or 1.03))
+            words = synthesize(pipeline, job["text"], job["voice"], out, float(job.get("speed") or 1.03))
             pitch = float(job.get("pitch_cents") or 0)
             if pitch:
                 shifted = out.with_name(out.stem + ".pitch.wav")
@@ -221,7 +221,7 @@ def main() -> int:
                 fx.unlink(missing_ok=True)
                 mixed.replace(out)
             finish_voice(out, words)
-            seconds = announcer.wav_duration_seconds(out)
+            seconds = wav_duration_seconds(out)
             print(json.dumps({"ok": True, "seconds": seconds}), flush=True)
         except Exception as exc:  # noqa: BLE001 - never leave Wire-Pod waiting.
             print(json.dumps({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), flush=True)

@@ -185,9 +185,6 @@
 ## goverlord/runtime/songs/tools/README.md
 - words: tools, song tools
 
-## goverlord/runtime/voices/README.md
-- words: voices
-
 ## goverlord/wire_pod_overlay/README.md
 - words: wire pod overlay
 
@@ -206,11 +203,11 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/probers_list/README.md
 - words: probers list
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/README.md
-- words: section packets
+## goverlord/wire_pod_overlay/chipper/gopod_probes/speech/README.md
+- words: speech
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/section_packets/brobots_wirepod_interview_section_card_template_1_001.md
-- words: template 1 speech data
+## goverlord/wire_pod_overlay/chipper/gopod_probes/speech/speech_rules.md
+- words: speech rules, eof
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 - words: tools, probe tools

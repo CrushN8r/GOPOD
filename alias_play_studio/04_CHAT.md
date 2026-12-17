@@ -287,7 +287,7 @@ There are three lingos. A pronunciation goes only to the lingo it is for.
 
 | Lingo | Who | Where |
 |---|---|---|
-| **Brobots** (party lingo, the default for a new pronunciation) | Brobot 1 and 2 | the pronunciation registry in `brobots_wirepod_interview_section_card_template_1_001.md` |
+| **Brobots** (party lingo, the default for a new pronunciation) | Brobot 1 and 2 | the pronunciation registry in `gopod_probes/speech/speech_rules.md` |
 | **Reporters** | CHALK, PLAYHEAD and the Gomads | `reporter_voices.say_words` |
 | **Butler** | Goverlord | `system_say_words` |
 

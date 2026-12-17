@@ -11,7 +11,7 @@ _wpr_check() {
 import importlib.util
 import os
 os.environ['GOPOD_RESTART_WIREPOD_BEFORE_RUN'] = '1'
-spec = importlib.util.spec_from_file_location('run_section1_full_live_001', '$_GOPOD_NOTE_RUNNER_PATH')
+spec = importlib.util.spec_from_file_location('song_robots_001', '$_GOPOD_NOTE_RUNNER_PATH')
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 result = mod.restart_wirepod_preflight(True)
@@ -58,7 +58,7 @@ _wps_check() {
 import importlib.util
 import os
 os.environ['GOPOD_RESTART_WIREPOD_BEFORE_RUN'] = '1'
-spec = importlib.util.spec_from_file_location('run_section1_full_live_001', '$_GOPOD_NOTE_RUNNER_PATH')
+spec = importlib.util.spec_from_file_location('song_robots_001', '$_GOPOD_NOTE_RUNNER_PATH')
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 result = mod.start_wirepod_preflight(True)
@@ -93,5 +93,5 @@ wpu() {
   sudo systemctl start wire-pod
 }
 
-alias gorepo='cd /home/goverlord/crushn8r_git/GOPOD'
+alias gorepo='cd ~/crushn8r_git/GOPOD'
 

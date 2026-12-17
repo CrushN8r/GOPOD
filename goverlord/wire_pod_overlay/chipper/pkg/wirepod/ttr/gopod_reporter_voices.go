@@ -55,6 +55,10 @@ func GopodReporterVoicesStart() {
 		return
 	}
 	gopodReporterStarting.Store(true)
+	if gopodReporterBookendsCached() {
+		logger.Println("GOPOD_REPORTER_VOICES opening and closing lines on hand - no wait for the voice engine")
+		gopodReporterBookendsDone()
+	}
 	go func() {
 		defer gopodReporterBookendsDone()
 		defer func() {
@@ -118,6 +122,27 @@ func GopodReporterVoicesStart() {
 		gopodReporterPrune()
 		go func() { _ = cmd.Wait() }()
 	}()
+}
+
+// gopodReporterBookendsCached: the file check first - every opening, closing and system line's voice
+// file is on hand (gopodReporterCached), so the opening plays from them without waiting for the voice
+// engine to start.
+func gopodReporterBookendsCached() bool {
+	for _, l := range append(gopodBookends(true), gopodBookends(false)...) {
+		if _, _, ok := gopodReporterCached(l.Host, gopodSaysFor(l.Host, l.Text)); !ok {
+			return false
+		}
+	}
+	role := gopodBrobotsSettings.SignOff.SystemRole
+	for _, text := range gopodSystemLines() {
+		if strings.TrimSpace(text) == "" {
+			continue
+		}
+		if _, _, ok := gopodReporterCached(role, gopodSaysFor(role, text)); !ok {
+			return false
+		}
+	}
+	return true
 }
 
 // gopodReporterVoice: a reporter's Kokoro voice, or the system voice for the system role.
