@@ -222,6 +222,7 @@ Tell me about reply rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topi
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/booking.md
 Tell me about game rules | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/README.md
 Tell me about big picture | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/big-picture.md
+Tell me about custom intents | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/custom-intents.md
 Tell me about easter eggs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/easter_eggs.md
 Tell me about game runs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-runs.md
 Tell me about game words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md

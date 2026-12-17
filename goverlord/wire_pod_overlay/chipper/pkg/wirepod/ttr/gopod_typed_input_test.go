@@ -35,6 +35,16 @@ func TestGopodTypedCommandRuns(t *testing.T) {
 	if gopodRunTypedCommand(gopodBrobot2ESN, "what is gopod") {
 		t.Fatalf("a question matched a command")
 	}
+	if gopodRunTypedCommand(gopodBrobot2ESN, "Tell me about the kill bingo test") {
+		t.Fatalf("an ask with the command's words in it matched the command")
+	}
+	// the ops manual's custom-intents card, its two examples
+	if !gopodIntentIsLine("Brobots, GOPOD yourself", "gopod yourself") {
+		t.Fatalf(`"Brobots, GOPOD yourself" didn't set off the custom intent`)
+	}
+	if gopodIntentIsLine("Tell me about the GOPOD Yourself guide", "gopod yourself") {
+		t.Fatalf(`"Tell me about the GOPOD Yourself guide" set off the custom intent`)
+	}
 	if !gopodRunTypedCommand(gopodBrobot2ESN, "Kill Bingo Test") {
 		t.Fatalf("the command phrase didn't match")
 	}

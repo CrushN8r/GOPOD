@@ -1,6 +1,6 @@
 # Game rules
 
-- **summary:** The GOPOD game's rules: its words and score, its runs, the Easter eggs, the topics' map, the big picture, the golden answers, the topic pictures and the QR sequence.
+- **summary:** The GOPOD game's rules: its words and score, its runs, the Easter eggs, the topics' map, the big picture, the golden answers, the topic pictures, the QR sequence and when a custom intent goes off.
 
 ---
 
@@ -13,3 +13,4 @@
 6. [GOPOD Yourself - the QR sequence (GOLDEN, locked)](gopod_yourself_qr.md)
 7. [Topic pictures](topic-pictures.md)
 8. [The topics' map](topics-map.md)
+9. [Custom intents](custom-intents.md)

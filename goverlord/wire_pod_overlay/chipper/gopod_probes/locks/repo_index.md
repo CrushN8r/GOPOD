@@ -1265,6 +1265,10 @@
 - The big picture
 - The summary (summary)
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/custom-intents.md
+- Custom intents
+- The rule
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/easter_eggs.md
 - GOPOD Easter eggs
 - The eggs

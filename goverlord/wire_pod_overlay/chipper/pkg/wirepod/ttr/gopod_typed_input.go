@@ -682,6 +682,18 @@ func gopodTypedCommandMatch(text string) bool {
 	return false
 }
 
+// gopodIntentIsLine: a custom intent goes off when the line is the command itself, who it's said to
+// aside ("Brobots, GOPOD yourself"); its words inside a longer ask are an ask ("Tell me about the
+// GOPOD Yourself guide") - the ops manual's custom-intents card.
+func gopodIntentIsLine(line, utterance string) bool {
+	norm := func(s string) string {
+		s = strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(s), " ")), " ")
+		return strings.TrimSpace(gopodAddressStrip(s))
+	}
+	u := norm(utterance)
+	return u != "" && norm(line) == u
+}
+
 func gopodRunTypedCommand(esn, text string) bool {
 	if !vars.CustomIntentsExist {
 		return false
@@ -693,7 +705,7 @@ func gopodRunTypedCommand(esn, text string) bool {
 		}
 		for _, u := range c.Utterances {
 			seek := strings.ToLower(strings.TrimSpace(u))
-			if seek == "" || !strings.Contains(lower, seek) {
+			if seek == "" || !gopodIntentIsLine(lower, seek) {
 				continue
 			}
 			var args []string

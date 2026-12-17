@@ -659,6 +659,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/big-picture.md
 - words: big picture, summary
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/custom-intents.md
+- words: custom intents, rule
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/easter_eggs.md
 - words: easter eggs, gopod easter eggs, eggs, egg names, eggs found by their phrase, photo egg
 
