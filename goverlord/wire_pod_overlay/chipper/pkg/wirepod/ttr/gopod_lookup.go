@@ -560,6 +560,9 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 		lead := ""         // " " while adding the headline
 		add := func(l string) {
 			l = strings.TrimSpace(strings.NewReplacer("**", "", "`", "").Replace(l))
+			if gopodLookupMenuLine(l) { // a line of links to other pages is a menu, not a fact
+				return
+			}
 			l = gopodLookupLinkRE.ReplaceAllString(l, "$1") // a link reads as its text
 			if strings.ContainsAny(l, "├└│") {              // a folder-tree drawing is not a fact
 				return
@@ -707,6 +710,17 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 // to say.
 // gopodLookupLinkRE: a markdown link - [text](target)
 var gopodLookupLinkRE = regexp.MustCompile(`\[([^\]]+)\]\([^)]*\)`)
+
+// gopodLookupMenuLine: a line that's three or more links and little else ("Part of X - A · B · C")
+// - a page's menu, not a fact.
+func gopodLookupMenuLine(l string) bool {
+	if len(gopodLookupLinkRE.FindAllString(l, -1)) < 3 {
+		return false
+	}
+	rest := gopodLookupLinkRE.ReplaceAllString(l, "")
+	rest = strings.NewReplacer("·", "", "|", "", "-", "", ",", "", "Part of", "", "See also", "", "see also", "").Replace(rest)
+	return len(strings.TrimSpace(rest)) < 20
+}
 
 var gopodLookupMachineRE = regexp.MustCompile(`^_?[a-z][a-z0-9_.\[\]]*:\s|\b20\d\d-\d\d-\d\d\b|operator:|[\w-]+/[\w./-]+\.(md|go|js|json|py)\b|\b[\w-]+\.(jpg|jpeg|png|gif|webp|wav|mp3|mp4|txt)\b`)
 
