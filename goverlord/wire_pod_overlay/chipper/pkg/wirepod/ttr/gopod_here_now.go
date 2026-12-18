@@ -19,9 +19,13 @@ func gopodHereNow(self string) string {
 			batteries = strings.ReplaceAll(hn.BatteryNote, "{batteries}", gopodHereNowBatteries())
 		}
 	}
+	text := hn.Text
+	if gopodHereNowGender(self) == "" { // no gender on his card: no empty brackets
+		text = strings.ReplaceAll(text, " ({gender})", "")
+	}
 	return strings.Join(strings.Fields(strings.NewReplacer(
 		"{time}", clock, "{self}", gopodHereNowName(self), "{gender}", gopodHereNowGender(self),
-		"{place}", place, "{cast}", gopodHereNowCast(self), "{batteries}", batteries).Replace(hn.Text)), " ")
+		"{place}", place, "{cast}", gopodHereNowCast(self), "{batteries}", batteries).Replace(text)), " ")
 }
 
 func gopodHereNowName(who string) string {
