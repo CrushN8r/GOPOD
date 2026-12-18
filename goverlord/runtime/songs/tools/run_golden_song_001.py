@@ -9,6 +9,7 @@ import re
 import shutil
 import socket
 import subprocess
+import tempfile
 import wave
 import sys
 import threading
@@ -416,12 +417,17 @@ def lineup_from_code(code, default=LINEUP_DEFAULT):
     return {f"spot_{code[i + 1]}": LINEUP_ROBOTS[code[i]] for i in range(0, 8, 2)}
 
 
+_LINEUP_ASKED = {}  # a run asks once: the song is loaded more than once per run
+
+
 def ask_lineup(knobs):
     """a song with a lineup asks which robot stands where: GOPOD_LINEUP, else typed at the terminal,
     else (GOPOD_LINEUP_ASK=1, a chat start) KEYS asks in the chat; no answer - the default."""
     if not knobs.get("lineup_ask"):
         return knobs.get("lineup", {})
     default = knobs.get("lineup_default", LINEUP_DEFAULT)
+    if default in _LINEUP_ASKED:
+        return _LINEUP_ASKED[default]
     code = os.getenv("GOPOD_LINEUP", "")
     if not code and sys.stdin.isatty():
         try:
@@ -433,6 +439,7 @@ def ask_lineup(knobs):
     code = lineup_digits(code, default)
     lineup = lineup_from_code(code, default)
     print(f"LINEUP {code} " + " ".join(f"{k}={v}" for k, v in sorted(lineup.items())), flush=True)
+    _LINEUP_ASKED[default] = lineup
     return lineup
 
 
@@ -466,6 +473,28 @@ def _cozmo_bridge(speaker):
     return ""
 
 
+def _cozmo_ssh(bridge):
+    """ssh to a Cozmo's bridge over one shared connection: the first call opens it, every move after
+    reuses it - a new login costs a slow bridge over a second, longer than a wave's beat."""
+    path = os.path.join(tempfile.gettempdir(), "gopod_cozmo_ssh_%C")
+    return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no",
+            "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR", "-o", "ControlMaster=auto",
+            "-o", f"ControlPath={path}", "-o", "ControlPersist=600", bridge]
+
+
+def open_cozmo_links(song, live):
+    """before the first step: open each lined-up Cozmo's shared connection, so its first move is on the beat."""
+    if not live:
+        return
+    for speaker in sorted(set((song.get("lineup") or {}).values()) & set(COZMO_SPEAKERS)):
+        bridge = _cozmo_bridge(speaker)
+        if bridge:
+            try:
+                subprocess.run(_cozmo_ssh(bridge) + ["true"], capture_output=True, timeout=20)
+            except subprocess.TimeoutExpired:
+                pass
+
+
 def run_cozmo_move(speaker, move, step, live):
     """a nod or arm cue on a Cozmo: its stay-connected helper does it (cozmo_keep.py nod1/arm1, the
     step's speed and hold); no bridge or no Cozmo - not done, the song goes on."""
@@ -476,9 +505,7 @@ def run_cozmo_move(speaker, move, step, live):
         return {"ok": False, "error": f"{speaker}: no bridge in local_config"}
     cz = load_brobots_settings().get("cozmos", {})
     tool = os.path.join(cz.get("remote_dir", ".gopod_cozmo"), os.path.basename(cz.get("tool", "cozmo_keep.py")))
-    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no",
-           "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR", bridge,
-           f"python3 {tool} {move} {step.get('speed', 2)} {step.get('hold_seconds', 0.35)}"]
+    cmd = _cozmo_ssh(bridge) + [f"python3 {tool} {move} {step.get('speed', 2)} {step.get('hold_seconds', 0.35)}"]
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
@@ -1980,6 +2007,7 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
     captions_stop = threading.Event()
     cube_job = None
     cube_light = None  # a wake_sleepy's "cube_ready" (start_cube_light)
+    open_cozmo_links(song, live)
     for step in song["steps"]:
         step_id = step["step_id"]
         note = note_aliases.get(step["note"], step["note"])

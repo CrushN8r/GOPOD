@@ -86,14 +86,17 @@ func gopodCozmoSync(bridge string) {
 	want := hex.EncodeToString(sum[:])
 	dir := strings.TrimSpace(cz.RemoteDir)
 	name := filepath.Base(tool)
+	// the helper's own line, as a pattern that can't match these commands' own text ("[c]ozmo_keep.py serve";
+	// the start says "$m", not the word)
+	seek := "'[" + name[:1] + "]" + name[1:] + " serve'"
 	have, _ := gopodCozmoRun(bridge, "md5sum "+dir+"/"+name+" 2>/dev/null | cut -d' ' -f1", nil, 15*time.Second)
 	if have != want {
 		if _, err := gopodCozmoRun(bridge, "mkdir -p "+dir+" && cat > "+dir+"/"+name, data, 20*time.Second); err != nil {
 			return
 		}
-		_, _ = gopodCozmoRun(bridge, "pkill -f '"+name+" serve'", nil, 10*time.Second)
+		_, _ = gopodCozmoRun(bridge, "pkill -f "+seek, nil, 10*time.Second)
 	}
-	_, _ = gopodCozmoRun(bridge, "pgrep -f '"+name+" serve' >/dev/null || (cd "+dir+" && setsid nohup python3 "+name+" serve > keep.log 2>&1 < /dev/null &)", nil, 15*time.Second)
+	_, _ = gopodCozmoRun(bridge, "pgrep -f "+seek+" >/dev/null || (m=serve; cd "+dir+" && setsid nohup python3 "+name+" $m > keep.log 2>&1 < /dev/null &)", nil, 15*time.Second)
 	gopodCozmos.Lock()
 	gopodCozmos.synced[bridge] = true
 	gopodCozmos.Unlock()
