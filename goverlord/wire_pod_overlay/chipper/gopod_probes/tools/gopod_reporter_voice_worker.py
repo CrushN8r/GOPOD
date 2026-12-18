@@ -24,12 +24,33 @@ def wav_duration_seconds(path: Path) -> float:
         return info.frames / float(info.samplerate)
 
 
+# The mouth shape of each of Kokoro's sounds (the Cozmos' eight: cozmo_keep.py SHAPES); any other consonant is E.
+MOUTH = {sound: shape for shape, sounds in {
+    "M": "mbp", "F": "fv", "T": "\u03b8\u00f0", "L": "l", "O": "\u0254OYQu\u028a\u025cw\u0279\u0283\u0292\u02a7\u02a4",
+    "A": "\u00e6\u0251a\u0259\u028c\u0250IWh", "R": ".,;:!?\u2014\u2026"}.items() for sound in sounds}
+NOT_SOUNDS = " \u02c8\u02cc\u02d0\"()\u201c\u201d"  # a space, a stress mark: the mouth stays as it was
+
+
+def mouth_shapes(result):
+    """the mouth through a voice line, one letter per 1/40 s: each sound's shape for as long as Kokoro gives that sound."""
+    durations, sounds = result.pred_dur, result.phonemes
+    if durations is None or len(durations) != len(sounds) + 2:  # its start and end count too
+        return ""
+    durations = [int(n) for n in durations]
+    out, now = ["R" * durations[0]], "R"
+    for sound, n in zip(sounds, durations[1:]):
+        if sound not in NOT_SOUNDS:
+            now = MOUTH.get(sound, "E")
+        out.append(now * n)
+    return "".join(out) + "R" * durations[-1]
+
+
 def synthesize(pipeline, text, voice, out_wav, speed):
-    """One voice line, at the talking speed from Wire-Pod; its word times."""
+    """One voice line, at the talking speed from Wire-Pod; its word times and its mouth."""
     import numpy as np
     import soundfile as sf
 
-    parts, words, offset = [], [], 0.0
+    parts, words, mouth, offset = [], [], "", 0.0
     for result in pipeline(text, voice=voice, speed=speed, split_pattern=r"\n+"):
         audio = np.asarray(result.audio)
         for token in (getattr(result, "tokens", None) or []):
@@ -37,6 +58,7 @@ def synthesize(pipeline, text, voice, out_wav, speed):
                 continue
             words.append({"t": token.text, "s": round(offset + token.start_ts, 3), "e": round(offset + token.end_ts, 3)})
         parts.append(audio)
+        mouth += mouth_shapes(result)
         offset += len(audio) / SAMPLE_RATE
     if not parts:
         raise RuntimeError(f"Kokoro produced no audio for {text!r}")
@@ -44,10 +66,10 @@ def synthesize(pipeline, text, voice, out_wav, speed):
     sf.write(str(out_wav), np.concatenate(parts), SAMPLE_RATE)
     if out_wav.stat().st_size <= 44:
         raise RuntimeError(f"empty voice WAV: {out_wav}")
-    return words
+    return words, mouth
 
 
-def finish_voice(out_wav, words):
+def finish_voice(out_wav, words, mouth):
     """every new voice, after its pitch and robot effect, is levelled (sox norm -3), then timed by ear on that finished file - Vosk (Wire-Pod's speech model) listens, each word takes the heard word's times (align_heard)."""
     try:
         levelled = out_wav.with_name(out_wav.stem + ".level.wav")
@@ -62,7 +84,7 @@ def finish_voice(out_wav, words):
             aligner = "vosk"
         except Exception:  # noqa: BLE001 - Kokoro's times then.
             pass
-    out_wav.with_suffix(".words.json").write_text(json.dumps({"aligner": aligner, "levelled": True, "words": words}))
+    out_wav.with_suffix(".words.json").write_text(json.dumps({"aligner": aligner, "levelled": True, "words": words, "mouth": mouth}))
 
 
 VOSK = {"model": None}
@@ -205,7 +227,7 @@ def main() -> int:
                 print(json.dumps({"ok": True, "seconds": wav_duration_seconds(wav)}), flush=True)
                 continue
             out = Path(job["out"])
-            words = synthesize(pipeline, job["text"], job["voice"], out, float(job.get("speed") or 1.03))
+            words, mouth = synthesize(pipeline, job["text"], job["voice"], out, float(job.get("speed") or 1.03))
             pitch = float(job.get("pitch_cents") or 0)
             if pitch:
                 shifted = out.with_name(out.stem + ".pitch.wav")
@@ -220,7 +242,7 @@ def main() -> int:
                 subprocess.run(["sox", "-m", "-v", f"{max(0.0, 1 - wet):.2f}", str(out), "-v", f"{min(wet, 1.0):.2f}", str(fx), str(mixed), "norm", "-3"], check=True, capture_output=True)
                 fx.unlink(missing_ok=True)
                 mixed.replace(out)
-            finish_voice(out, words)
+            finish_voice(out, words, mouth)
             seconds = wav_duration_seconds(out)
             print(json.dumps({"ok": True, "seconds": seconds}), flush=True)
         except Exception as exc:  # noqa: BLE001 - never leave Wire-Pod waiting.

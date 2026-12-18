@@ -2,6 +2,7 @@
 package wirepod_ttr
 
 import (
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -29,6 +30,26 @@ func TestGopodCozmoLooks(t *testing.T) {
 		if cz.Looks[moment] == "" {
 			t.Errorf("no look for %s", moment)
 		}
+	}
+}
+
+// A made voice's mouth shapes go with it to the Cozmo; none, or anything but the shapes' letters, sends none.
+func TestGopodCozmoMouth(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "line.wav")
+	for words, want := range map[string]string{
+		`{"words": [], "mouth": "RRAALLOORR"}`: "RRAALLOORR",
+		`{"words": []}`:                        "",
+		`{"mouth": "RR; reboot"}`:              "",
+	} {
+		if err := os.WriteFile(strings.TrimSuffix(file, ".wav")+".words.json", []byte(words), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if got := gopodCozmoMouth(file); got != want {
+			t.Errorf("%s: %q, want %q", words, got, want)
+		}
+	}
+	if got := gopodCozmoMouth(file + "x"); got != "" {
+		t.Errorf("no words file: %q", got)
 	}
 }
 

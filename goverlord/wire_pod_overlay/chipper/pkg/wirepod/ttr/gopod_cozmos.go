@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/md5"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"os"
 	"os/exec"
@@ -191,6 +192,18 @@ func gopodCozmoLook(moment string) {
 	}
 }
 
+// gopodCozmoMouth: the mouth's shapes through a voice file (the voice worker's letters, in its .words.json) - "" when it has none.
+func gopodCozmoMouth(file string) string {
+	var made struct {
+		Mouth string `json:"mouth"`
+	}
+	b, err := os.ReadFile(strings.TrimSuffix(file, ".wav") + ".words.json")
+	if err != nil || json.Unmarshal(b, &made) != nil || strings.Trim(made.Mouth, "RMFAEOLT") != "" {
+		return ""
+	}
+	return made.Mouth
+}
+
 // gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the
 // Cozmo effect on the page's voice (same length - the bubble's timing holds), then the helper plays it.
 func gopodCozmoSay(intern, bridge, file string, at time.Time) {
@@ -221,7 +234,7 @@ func gopodCozmoSay(intern, bridge, file string, at time.Time) {
 	gopodCozmos.Unlock()
 	m.Lock()
 	defer m.Unlock()
-	out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+filepath.Base(cz.Tool)+" play", wav, 3*time.Minute)
+	out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+filepath.Base(cz.Tool)+" play "+gopodCozmoMouth(file), wav, 3*time.Minute)
 	if err != nil {
 		logger.Println("GOPOD_COZMO " + intern + ": not played (" + err.Error() + ") " + out)
 		return

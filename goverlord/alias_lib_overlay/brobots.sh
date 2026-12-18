@@ -1020,6 +1020,12 @@ _brobot_mouth() {  # <1|2> [on|off|words]
         *"not found"*) echo "Brobot $n: its WireOS has no mouth"; return 1 ;;
     esac
     case "${*,,}" in
+        shapes)  # each of the eight on its own, then back to the voice's
+            echo "Brobot $n: rest, MBP, FV, AA, EE, OH, L, TH"
+            for val in 0 1 2 3 4 5 6 7 -1; do
+                curl -s -m 6 "$web/consolevarset?key=ProcFace_MouthShape&value=$val" >/dev/null || { echo "Brobot $n: not reached"; return 1; }
+                [ "$val" = -1 ] || sleep 1.5
+            done ;;
         on|off)
             [ "${1,,}" = on ] && val=1 || val=0
             case "$(curl -s -m 6 "$web/consolevarset?key=ProcFace_Mouth&value=$val")" in
@@ -1185,9 +1191,11 @@ _cozmo_move() {
   local h; h="$(_cozmo_host "$1")"
   _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py $2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
 }
+# a sound's mouth shapes, made with the voice (<sound>.mouth beside it); none: the mouth goes by loudness
+_cozmo_mouth() { cat "$HOME/.gopod_alias_lib/cozmos/${1%.wav}.mouth" 2>/dev/null; }
 _cozmo_say() {
   local h; h="$(_cozmo_host "$1")"
-  _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py play" < "$HOME/.gopod_alias_lib/cozmos/$2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
+  _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py play $(_cozmo_mouth "$2")" < "$HOME/.gopod_alias_lib/cozmos/$2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
 }
 cozmo11() { _cozmo_move 1 nod; }
 cozmo12() { _cozmo_move 1 arm; }
@@ -1200,12 +1208,13 @@ cozmo23() { _cozmo_say 2 kp4_test.wav; }
 #   cozmo1 2 nods        cozmo2 wake 1 sleep 2 nods 1 sleep 1 arm lift 1 sleep 1 audio        scouts wake 1 sleep 1 audio
 # Steps: wake | nods | arms (arm lifts) | sleeps (seconds) | audio ("Hello! I am <persona name>!"). Nothing typed = the full run.
 # A Cozmo's eyes: any look the helper has - "cozmo1 happy", "cozmos 5 sleepy" (N seconds, 10 if none), then neutral. Its wake
-# call looks excited; a full run ends happy.
+# call looks excited; a full run ends happy. "cozmos mouth" shows the mouth's eight shapes.
+# "cozmo1 release" - GOPOD lets go of the Cozmo so a phone's Cozmo app can connect; "cozmo1 back" - GOPOD takes it back.
 # The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|back${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1248,6 +1257,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       for i in 1 2 3 4 5 6; do
         out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
         case "$out" in
+          *released*) echo "Cozmo $1: released to your phone - \"cozmo$1 back\" takes it back"; return 1 ;;
           COZMO_UP*) echo "Cozmo $1: awake, ${out#COZMO_UP }"; _cozmo_look "$1" excitement 10; return 0 ;;
           COZMO_NO_HELPER*) ssh -n $_cozmo_ssh_opts "$h" "pgrep -f '[c]ozmo_keep.py serve' >/dev/null || (m=serve; cd .gopod_cozmo; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null &)" ;;
         esac
@@ -1255,12 +1265,32 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       done
       echo "Cozmo $1: asleep - lift its arm up and down until its face shows the network screen, then run this again"; return 1 ;;
     nod|arm) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep ${2}1 $(_cozmo_golden "$2")" 2>&1)" ;;
-    audio) out="$(ssh $_cozmo_ssh_opts "$h" "$keep play" < "$HOME/.gopod_alias_lib/cozmos/$wav" 2>&1)" ;;
+    mouth) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep mouth" 2>&1)" ;;
+    release)
+      _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
+      for i in 1 2 3 4 5 6 7 8; do
+        sleep 1
+        [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]] && { echo "Cozmo $1: released - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then cozmo$1 back"; return 0; }
+      done
+      echo "Cozmo $1: not released (${out:-no answer})"; return 1 ;;
+    back)
+      ssh -n $_cozmo_ssh_opts "$h" "$keep back" >/dev/null 2>&1
+      for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        sleep 3
+        out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
+        [[ "$out" == COZMO_UP* ]] && { echo "Cozmo $1: back with GOPOD, ${out#COZMO_UP }"; return 0; }
+      done
+      echo "Cozmo $1: not back yet (${out:-no answer}) - close the phone's Cozmo app; GOPOD keeps trying by itself"; return 1 ;;
+    audio) out="$(ssh $_cozmo_ssh_opts "$h" "$keep play $(_cozmo_mouth "$wav")" < "$HOME/.gopod_alias_lib/cozmos/$wav" 2>&1)" ;;
   esac
   case "$out" in
     *_OK*) echo "Cozmo $1: $2, ${out#*_OK }" ;;
     *) echo "Cozmo $1: $2 not done (${out:-no answer})"; return 1 ;;
   esac
+}
+
+_cozmo_fresh() {  # <bridge> - its running helper is the file there, else started again from it
+  ssh -n $_cozmo_ssh_opts "$1" "cd .gopod_cozmo && now=\$(md5sum < cozmo_keep.py) && if ! pgrep -f '[c]ozmo_keep.py serve' >/dev/null || [ \"\$now\" != \"\$(cat running.md5 2>/dev/null)\" ]; then pkill -f '[c]ozmo_keep.py serve'; echo \"\$now\" > running.md5; m=serve; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null & fi" 2>/dev/null
 }
 
 _cozmo_golden() {  # the wave call's "speed hold" for nod or arm

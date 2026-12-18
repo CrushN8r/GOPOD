@@ -1,8 +1,8 @@
 # Scouts and Cozmos
-- **words:** cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, guard robots, intern robots
+- **words:** cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo phone app, guard robots, intern robots
 - **ask:** What are the Scouts and Cozmos aliases?
 - **about:** the terminal's aliases for the guards' and interns' robot bodies (~/.gopod_alias_lib/brobots.sh); their addresses sit in the private local_config.sh
-- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
+- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (back); scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
 ---
 
 ## Tour
@@ -17,6 +17,8 @@
 8. A run: “cozmo1” alone - wake call, 1 s, 2 nods, 1 s, 1 arm lift, 1 s, then “Hello! I am Git Repo!”. “scout1” alone - wake call, 1 s, then Buzzer's hello.
 9. One step: “cozmo1 2 nods”. Your own run: “cozmo2 wake 1 sleep 3 nods 2 arm lifts 1 audio” - the steps in the order typed.
 10. Their eyes: “cozmos happy” - both Cozmos look happy for 10 s; “cozmo1 5 sleepy” - Cozmo 1 for 5 s. The wake call looks excited; a full run ends happy.
+11. Their mouth: “cozmos mouth” - its eight shapes one after another: rest, MBP, FV, AA, EE, OH, L (tongue up), TH (tongue out).
+12. A Cozmo on your phone: “cozmo1 release” - GOPOD lets go of it and leaves it alone; join its Wi-Fi on the phone, open the Cozmo app. Finished: close the app, then “cozmo1 back”.
 
 ## Steps
 | Step | Cozmos | Scouts | Does |
@@ -26,6 +28,9 @@
 | [N] arm lifts | yes | no | an arm lift, the wave call's golden speed and hold |
 | [N] sleeps | yes | yes | waits N seconds |
 | [N] [look] | yes | no | the Cozmo's eyes for N seconds (10 if none), then neutral: neutral, happy, excitement, looking, blink, squint, sleepy, bored, skeptical, annoyed, confused, sad, alert |
+| mouth | yes | no | the mouth's eight shapes, 1.5 s each |
+| release | yes | no | GOPOD lets go of the Cozmo, so a phone's Cozmo app can connect; it stays released until back |
+| back | yes | no | GOPOD takes the Cozmo back; the phone's Cozmo app has to be closed |
 | [N] audio | yes | yes | “Hello! I am [persona name]!” in the persona's own voice |
 
 ## Commandments

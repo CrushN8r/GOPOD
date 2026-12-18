@@ -4,10 +4,14 @@ GOPOD asks, one thing at a time.
 
   python3 cozmo_keep.py serve        the helper: connects, stays connected, reconnects if dropped
   python3 cozmo_keep.py status       "COZMO_UP battery 4.20 V" / "COZMO_DOWN ..." (exit 1) / no helper (exit 2)
-  python3 cozmo_keep.py play < wav   plays a 22,050 Hz mono 16-bit WAV from stdin
+  python3 cozmo_keep.py play [M] < wav   plays a 22,050 Hz mono 16-bit WAV from stdin; M: the mouth's shapes
+                                     through it, one letter each (R M F A E O L T), evenly spaced
+  python3 cozmo_keep.py mouth [M]    shows those mouth shapes in silence, 1.5 s each (all eight)
   python3 cozmo_keep.py nod | arm    the Vectors' head nod / arm lift (their test moves)
   python3 cozmo_keep.py nod1 S H     a song's nod (speed, hold); arm1 S H - a song's arm cue
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
+  python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
+  python3 cozmo_keep.py back         connects to it again
 
 play, nod and arm go through the helper when it's running, else connect on their own."""
 import array
@@ -21,6 +25,7 @@ import time
 import wave
 
 SOCK = os.path.join(tempfile.gettempdir(), "gopod_cozmo_keep.sock")
+RELEASED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "released")  # this file here: the Cozmo is let go
 VOLUME = 65535  # 0..65535, loudest
 
 # The Vectors' test moves (run_robot_control_song_001.py), same speeds and holds.
@@ -35,13 +40,17 @@ def do(cli, what, arg=()):
     import pycozmo
     if what == "play":
         cli.set_volume(VOLUME)
-        sound, speech = pycozmo.audio.load_wav(arg[0]), mouth_opens(arg[0])
+        sound, speech = pycozmo.audio.load_wav(arg[0]), mouth_frames(*arg)
         SPEECH.extend(speech)  # with the sound: each frame sends one slice of it and one picture
         cli.anim_controller.play_audio(sound)
         try:
             cli.wait_for(pycozmo.event.EvtAudioCompleted, timeout=120)
         finally:
             SPEECH.clear()
+    elif what == "mouth":  # the eight shapes, to look at
+        letters = [m for m in (arg[0].upper() if arg else "RMFAEOLT") if m in SHAPES]
+        SPEECH.extend((m, 1.0) for m in letters for _ in range(45))
+        time.sleep(1.5 * len(letters) + 0.2)
     elif what == "nod":
         for speed, hold in NOD:
             cli.move_head(float(speed))
@@ -75,7 +84,7 @@ def do(cli, what, arg=()):
 # it speaks, a mouth under them. A look changes the eye's size (w, h), its lids - the lines each covers at the outer and
 # inner end (up, low) - a smile's cheek, where the pupil rests (look) and how far it wanders (glance),
 # its pace (hold: frames between glances; blink: one glance in N; shut: frames the eyes stay shut),
-# and the mouth it speaks with: width, curve (+ smile, - frown), tilt.
+# and how its mouth sits while it speaks: width at rest, curve (+ smile, - frown), tilt.
 EYE = {"w": 40, "h": 20, "up": (0, 0), "low": (0, 0), "cheek": 0, "look": (0, 0), "dy": 0,
        "glance": (5, 1), "hold": (15, 75), "blink": 3, "shut": 2, "mouth": (24, 0, 0)}
 LOOKS = {  # one eye's changes, or (left, right); the mouth is the left's
@@ -95,8 +104,19 @@ LOOKS = {  # one eye's changes, or (left, right); the mouth is the left's
 }
 LOOK_WORDS = {"idle": "neutral", "amazement": "excitement", "half-blink": "squint", "tired": "sleepy", "side-eye": "skeptical",
               "focused": "annoyed", "scanning": "alert"}
-MOUTH_OPEN = 6  # lines, at a voice's loudest
-SPEECH = collections.deque()  # the voice playing now: how far the mouth opens, frame by frame
+# The mouth's shapes, one per group of sounds (the Vectors' eight), drawn from line 22 down; R, rest, is the look's own line.
+SHAPES = {
+    "R": (),
+    "M": ("", "", "", "", "  ############  ", " ############## ", "  ############  "),  # m b p
+    "F": ("", "", " ################ ", "## ### #### ### ##", "## ### #### ### ##", "## ### #### ### ##", " ################ ", "  ##############  ", "    ##########    "),  # f v: teeth on the lower lip
+    "A": ("      ################      ", "   ####              ####   ", " ###                    ### ", "##                        ##", "##                        ##", "##                        ##", "##                        ##", " ###                    ### ", "   ####              ####   ", "      ################      "),
+    "E": ("", "", " ################################ ", "##  ### ### ### ## ### ### ###  ##", "##  ### ### ### ## ### ### ###  ##", "##                              ##", "##                              ##", " ################################ "),
+    "O": ("   ########   ", " ####    #### ", "###        ###", "##          ##", "##          ##", "##          ##", "##          ##", "###        ###", " ####    #### ", "   ########   "),  # oh oo w r sh
+    "L": ("      ################      ", "   ####     ####     ####   ", " ###       ######       ### ", "##         ######         ##", "##        ########        ##", "##        ########        ##", "##        ########        ##", " ###     ##########     ### ", "   ####  ##########  ####   ", "      ################      "),  # the tongue's tip up
+    "T": ("     ##################     ", "  ###  ## ### ## ### ##  ### ", " ##    ## ### ## ### ##    ##", " ##                        ##", " ##      ############      ##", "  ###   ##############   ### ", "    ##  ##############  ##  ", "        ##############      ", "         ############       ", "           ########         "),  # th: the tongue out
+}
+SEEN_FIRST = "LTFMOAER"  # two shapes in one picture's time: the quick ones aren't missed
+SPEECH = collections.deque()  # the voice playing now: (shape, how loud 0 - 1), frame by frame
 EYE_DRIFT, EYE_STEPS = 3, 4  # how far the pair drifts; frames (30 a second) a glance takes
 LOOK = {"name": "neutral", "until": 0.0}  # the look now; until: back to neutral then (0: it stays)
 
@@ -121,8 +141,9 @@ def look_eyes(name):
     return [{**EYE, **one} for one in (look if isinstance(look, tuple) else (look, look))]
 
 
-def mouth_opens(wav):
-    """a voice file as mouth openings, one per frame sent to the Cozmo, by how loud each is."""
+def mouth_frames(wav, letters=""):
+    """a voice file's mouth, (shape, how loud) for each frame sent to the Cozmo: the shapes its maker gave
+    (letters, evenly spaced through it); none given, open when it's loud, closed in the pauses."""
     loud = []
     with wave.open(wav) as w:
         size = 744 * w.getframerate() // 22050  # one frame's sound
@@ -132,30 +153,37 @@ def mouth_opens(wav):
                 break
             loud.append((sum(v * v for v in part) / len(part)) ** 0.5)
     top = max(sorted(loud)[len(loud) * 9 // 10], 1) if loud else 1
-    opens = []
+    letters = "".join(m for m in letters.upper() if m in SHAPES)
+    frames = []
     for i in range(0, len(loud), 2):  # two frames each: a mouth, not a flicker
-        part = sum(loud[i:i + 2]) / len(loud[i:i + 2]) / top
-        opens += [0 if part < 0.12 else min(MOUTH_OPEN, 2 + round(part * (MOUTH_OPEN - 2)))] * len(loud[i:i + 2])
-    return opens
+        here = loud[i:i + 2]
+        part = min(1.0, sum(here) / len(here) / top)
+        now = letters[i * len(letters) // len(loud):max((i + 2) * len(letters) // len(loud), i * len(letters) // len(loud) + 1)]
+        shape = min(now, key=SEEN_FIRST.index) if now else "R" if part < 0.12 else "A"
+        frames += [(shape, part)] * len(here)
+    return frames
 
 
 def draw_mouth(d, mouth, cx, speech):
-    """speech: how far a voice opens it now (0: closed, a pause); None when nothing plays - no mouth."""
+    """speech: the voice's (shape, how loud) now; None when nothing plays - no mouth."""
     if speech is None:
         return
-    wide, curve, tilt = mouth
-    if speech:
-        curve, wide = curve / 2, max(wide, 16)
-    line = []
-    for i in range(wide):
-        t = i / (wide - 1)
-        bow = 1 - (2 * t - 1) ** 2
-        line.append((cx - wide // 2 + i, 27 + curve * (bow - 0.5) + tilt * (t - 0.5), speech * bow / 2))
-    if speech:
-        d.polygon([(x, round(y - o)) for x, y, o in line] + [(x, round(y + o)) for x, y, o in line[::-1]], fill=0, outline=1)
-    else:
-        for x, y, _ in line:
-            d.line((x, round(y), x, round(y) + 1), fill=1)
+    shape, loud = speech
+    rows, (wide, curve, tilt) = SHAPES[shape], mouth
+    if not rows:
+        for i in range(wide):
+            t = i / (wide - 1)
+            y = round(27 + curve * (0.5 - (2 * t - 1) ** 2) + tilt * (t - 0.5))
+            d.line((cx - wide // 2 + i, y, cx - wide // 2 + i, y + 1), fill=1)
+        return
+    top = 22
+    if shape in "AO" and loud < 0.6:  # quieter: not as far open
+        less = 1 if loud > 0.35 else 2
+        rows, top = rows[:5 - less] + rows[5 + less:], top + less
+    for y, row in enumerate(rows, top):
+        for i, dot in enumerate(row):
+            if dot == "#":
+                d.point((cx - len(row) // 2 + i, y), fill=1)
 
 
 def face_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0, speech=None):
@@ -270,16 +298,20 @@ def serve():
         while True:
             with lock:
                 cli = state["cli"]
+                released = os.path.exists(RELEASED)
                 alive = cli is not None and time.time() - getattr(cli, "_gopod_seen", 0) < 20
-                if cli is not None and not alive:
-                    print(time.strftime("%H:%M:%S") + " COZMO_KEEP dropped - no word from the Cozmo for 20 s", flush=True)
+                if cli is not None and (released or not alive):
+                    why = "released" if released else "dropped - no word from the Cozmo for 20 s"
+                    print(time.strftime("%H:%M:%S") + " COZMO_KEEP " + why, flush=True)
                     try:
                         cli.disconnect()
                         cli.stop()
                     except Exception:  # noqa: BLE001
                         pass
                     state["cli"] = None
-                if state["cli"] is None:
+                if released:
+                    state["err"] = "released"
+                elif state["cli"] is None:
                     try:
                         cli = connect()
                         cli._gopod_seen = time.time()
@@ -290,8 +322,10 @@ def serve():
                     except Exception as e:  # noqa: BLE001
                         state["err"] = str(e) or type(e).__name__
                         print(time.strftime("%H:%M:%S") + " COZMO_KEEP not connected: " + state["err"], flush=True)
-            time.sleep(5)
+            look_again.wait(5)
+            look_again.clear()
 
+    look_again = threading.Event()
     threading.Thread(target=keep, daemon=True).start()
     while True:
         conn, _ = srv.accept()
@@ -304,6 +338,10 @@ def serve():
                 data += chunk
             line, _, _ = data.partition(b"\n")
             what, *arg = line.decode().strip().split(" ")
+            if what in ("release", "back"):
+                look_again.set()
+                conn.sendall(b"COZMO_OK\n")
+                continue
             with lock:
                 cli = state["cli"]
                 if what == "look":
@@ -343,18 +381,25 @@ def main():
     if what == "looks":
         print(" ".join(LOOKS))
         return
+    if what == "release":
+        open(RELEASED, "w").close()
+    elif what == "back" and os.path.exists(RELEASED):
+        os.unlink(RELEASED)
+    elif os.path.exists(RELEASED) and what != "status":
+        print("COZMO_DOWN released")
+        sys.exit(1)
     wav = None
     arg = sys.argv[2:]
     if what == "play":
         fd, wav = tempfile.mkstemp(suffix=".wav", prefix="gopod_cozmo_")
         with os.fdopen(fd, "wb") as f:
             f.write(sys.stdin.buffer.read())
-        arg = [wav]
+        arg = [wav] + arg[:1]
     try:
         try:
             reply = ask(" ".join([what] + arg))
         except (FileNotFoundError, ConnectionRefusedError):
-            if what in ("status", "look"):
+            if what in ("status", "look", "release", "back"):
                 print("COZMO_NO_HELPER")
                 sys.exit(2)
             import pycozmo
