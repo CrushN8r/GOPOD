@@ -1005,9 +1005,11 @@ gofps() {
     done
 }
 
-# mouth1 - Brobot 1's mouth, under its own eyes while it speaks (its WireOS build): on | off, or the words for it to say;
-# nothing typed: a test line. Off lasts until Brobot 1 restarts.
+# mouth1, mouth2, mouths - a Brobot's mouth, under its own eyes while it speaks (its WireOS build): on | off, or the
+# words for it to say; nothing typed: a test line. Off lasts until the Brobot restarts. mouths: Brobot 1, then Brobot 2.
 mouth1() { _brobot_mouth 1 "$@"; }
+mouth2() { _brobot_mouth 2 "$@"; }
+mouths() { mouth1 "$@"; mouth2 "$@"; }
 _brobot_mouth() {  # <1|2> [on|off|words]
     local n="$1" ip serial web val; shift
     ip="$(_gopod_robot_ip "$n")"; ip="${ip%%:*}"; web="http://$ip:8889"

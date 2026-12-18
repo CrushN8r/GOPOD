@@ -71,27 +71,27 @@ def do(cli, what, arg=()):
 
 
 # The face, at the Cozmo's screen size (128 x 32, each line shown double height): two white square
-# eyes with stepped corners, a dark ring inside each, a dark pupil with two shines - and a mouth
-# under them. A look changes the eye's size (w, h), its lids - the lines each covers at the outer and
+# eyes with stepped corners, a dark ring inside each, a dark pupil with two shines - and, only while
+# it speaks, a mouth under them. A look changes the eye's size (w, h), its lids - the lines each covers at the outer and
 # inner end (up, low) - a smile's cheek, where the pupil rests (look) and how far it wanders (glance),
 # its pace (hold: frames between glances; blink: one glance in N; shut: frames the eyes stay shut),
-# and the mouth: width, curve (+ smile, - frown), tilt, how far it is open at rest.
+# and the mouth it speaks with: width, curve (+ smile, - frown), tilt.
 EYE = {"w": 40, "h": 20, "up": (0, 0), "low": (0, 0), "cheek": 0, "look": (0, 0), "dy": 0,
-       "glance": (5, 1), "hold": (15, 75), "blink": 3, "shut": 2, "mouth": (24, 0, 0, 0)}
+       "glance": (5, 1), "hold": (15, 75), "blink": 3, "shut": 2, "mouth": (24, 0, 0)}
 LOOKS = {  # one eye's changes, or (left, right); the mouth is the left's
     "neutral": {},
-    "happy": {"w": 43, "cheek": 7, "look": (0, -2), "glance": (2, 0), "mouth": (32, 5, 0, 0)},
-    "excitement": {"w": 44, "h": 22, "glance": (3, 1), "hold": (8, 40), "mouth": (32, 5, 0, 4)},
-    "looking": {"glance": (6, 2), "hold": (20, 40), "mouth": (18, 0, 0, 0)},
+    "happy": {"w": 43, "cheek": 7, "look": (0, -2), "glance": (2, 0), "mouth": (32, 5, 0)},
+    "excitement": {"w": 44, "h": 22, "glance": (3, 1), "hold": (8, 40), "mouth": (32, 5, 0)},
+    "looking": {"glance": (6, 2), "hold": (20, 40), "mouth": (18, 0, 0)},
     "blink": {"glance": (0, 0), "hold": (10, 20), "blink": 1},
-    "squint": {"up": (5, 5), "low": (4, 4), "glance": (4, 0), "mouth": (20, 0, 0, 0)},
-    "sleepy": {"up": (11, 10), "h": 18, "dy": 1, "look": (0, 3), "glance": (2, 0), "hold": (60, 120), "blink": 1, "shut": 24, "mouth": (12, 0, 0, 3)},
-    "bored": {"up": (8, 8), "look": (5, 2), "glance": (2, 0), "hold": (45, 120), "mouth": (24, -2, 0, 0)},
-    "skeptical": ({"up": (2, 2), "look": (4, 0), "glance": (2, 0), "mouth": (24, 0, -4, 0)}, {"up": (9, 9), "low": (2, 2), "look": (4, 1), "glance": (2, 0)}),
-    "annoyed": {"up": (4, 11), "low": (2, 2), "look": (0, 1), "glance": (2, 0), "mouth": (24, -3, 0, 0)},
-    "confused": ({"w": 41, "h": 22, "look": (2, -1), "glance": (2, 1), "mouth": (16, 2, 4, 0)}, {"w": 35, "h": 15, "dy": 2, "look": (-2, 1), "glance": (2, 1)}),
-    "sad": {"up": (10, 2), "h": 18, "dy": 1, "look": (0, 2), "glance": (2, 0), "hold": (45, 100), "mouth": (26, -5, 0, 0)},
-    "alert": {"w": 42, "h": 22, "glance": (6, 1), "hold": (3, 12), "blink": 8, "mouth": (12, 0, 0, 4)},
+    "squint": {"up": (5, 5), "low": (4, 4), "glance": (4, 0), "mouth": (20, 0, 0)},
+    "sleepy": {"up": (11, 10), "h": 18, "dy": 1, "look": (0, 3), "glance": (2, 0), "hold": (60, 120), "blink": 1, "shut": 24, "mouth": (12, 0, 0)},
+    "bored": {"up": (8, 8), "look": (5, 2), "glance": (2, 0), "hold": (45, 120), "mouth": (24, -2, 0)},
+    "skeptical": ({"up": (2, 2), "look": (4, 0), "glance": (2, 0), "mouth": (24, 0, -4)}, {"up": (9, 9), "low": (2, 2), "look": (4, 1), "glance": (2, 0)}),
+    "annoyed": {"up": (4, 11), "low": (2, 2), "look": (0, 1), "glance": (2, 0), "mouth": (24, -3, 0)},
+    "confused": ({"w": 41, "h": 22, "look": (2, -1), "glance": (2, 1), "mouth": (16, 2, 4)}, {"w": 35, "h": 15, "dy": 2, "look": (-2, 1), "glance": (2, 1)}),
+    "sad": {"up": (10, 2), "h": 18, "dy": 1, "look": (0, 2), "glance": (2, 0), "hold": (45, 100), "mouth": (26, -5, 0)},
+    "alert": {"w": 42, "h": 22, "glance": (6, 1), "hold": (3, 12), "blink": 8, "mouth": (12, 0, 0)},
 }
 LOOK_WORDS = {"idle": "neutral", "amazement": "excitement", "half-blink": "squint", "tired": "sleepy", "side-eye": "skeptical",
               "focused": "annoyed", "scanning": "alert"}
@@ -140,17 +140,18 @@ def mouth_opens(wav):
 
 
 def draw_mouth(d, mouth, cx, speech):
-    """speech: how far a voice opens it now; None when nothing plays (it rests as the look has it)."""
-    wide, curve, tilt, rest = mouth
-    open_ = rest if speech is None else speech
-    if open_:
+    """speech: how far a voice opens it now (0: closed, a pause); None when nothing plays - no mouth."""
+    if speech is None:
+        return
+    wide, curve, tilt = mouth
+    if speech:
         curve, wide = curve / 2, max(wide, 16)
     line = []
     for i in range(wide):
         t = i / (wide - 1)
         bow = 1 - (2 * t - 1) ** 2
-        line.append((cx - wide // 2 + i, 27 + curve * (bow - 0.5) + tilt * (t - 0.5), open_ * bow / 2))
-    if open_:
+        line.append((cx - wide // 2 + i, 27 + curve * (bow - 0.5) + tilt * (t - 0.5), speech * bow / 2))
+    if speech:
         d.polygon([(x, round(y - o)) for x, y, o in line] + [(x, round(y + o)) for x, y, o in line[::-1]], fill=0, outline=1)
     else:
         for x, y, _ in line:
