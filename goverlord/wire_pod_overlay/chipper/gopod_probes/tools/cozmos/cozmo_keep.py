@@ -7,15 +7,18 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py play < wav   plays a 22,050 Hz mono 16-bit WAV from stdin
   python3 cozmo_keep.py nod | arm    the Vectors' head nod / arm lift (their test moves)
   python3 cozmo_keep.py nod1 S H     a song's nod (speed, hold); arm1 S H - a song's arm cue
-  python3 cozmo_keep.py look L [N]   its eyes' look (for N seconds, then neutral); looks - every look's name
+  python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
 
 play, nod and arm go through the helper when it's running, else connect on their own."""
+import array
+import collections
 import os
 import socket
 import sys
 import tempfile
 import threading
 import time
+import wave
 
 SOCK = os.path.join(tempfile.gettempdir(), "gopod_cozmo_keep.sock")
 VOLUME = 65535  # 0..65535, loudest
@@ -32,8 +35,13 @@ def do(cli, what, arg=()):
     import pycozmo
     if what == "play":
         cli.set_volume(VOLUME)
-        cli.play_audio(arg[0])
-        cli.wait_for(pycozmo.event.EvtAudioCompleted, timeout=120)
+        sound, speech = pycozmo.audio.load_wav(arg[0]), mouth_opens(arg[0])
+        SPEECH.extend(speech)  # with the sound: each frame sends one slice of it and one picture
+        cli.anim_controller.play_audio(sound)
+        try:
+            cli.wait_for(pycozmo.event.EvtAudioCompleted, timeout=120)
+        finally:
+            SPEECH.clear()
     elif what == "nod":
         for speed, hold in NOD:
             cli.move_head(float(speed))
@@ -62,30 +70,33 @@ def do(cli, what, arg=()):
     return "COZMO_%s_OK battery %.2f V" % (what.upper(), cli.battery_voltage)
 
 
-# The eyes, at the Cozmo's screen size (128 x 32, each line shown double height): a white square eye
-# with stepped corners, a dark ring inside it, a dark pupil with two shines. A look changes the eye's
-# size (w, h), its lids - the lines each covers at the outer and inner end (up, low) - a smile's
-# cheek, where the pupil rests (look) and how far it wanders (glance), and its pace (hold: frames
-# between glances; blink: one glance in N; shut: frames the eyes stay shut).
-EYE = {"w": 50, "h": 26, "up": (0, 0), "low": (0, 0), "cheek": 0, "look": (0, 0), "dy": 0,
-       "glance": (6, 2), "hold": (15, 75), "blink": 3, "shut": 2}
-LOOKS = {  # one eye's changes, or (left, right)
+# The face, at the Cozmo's screen size (128 x 32, each line shown double height): two white square
+# eyes with stepped corners, a dark ring inside each, a dark pupil with two shines - and a mouth
+# under them. A look changes the eye's size (w, h), its lids - the lines each covers at the outer and
+# inner end (up, low) - a smile's cheek, where the pupil rests (look) and how far it wanders (glance),
+# its pace (hold: frames between glances; blink: one glance in N; shut: frames the eyes stay shut),
+# and the mouth: width, curve (+ smile, - frown), tilt, how far it is open at rest.
+EYE = {"w": 40, "h": 20, "up": (0, 0), "low": (0, 0), "cheek": 0, "look": (0, 0), "dy": 0,
+       "glance": (5, 1), "hold": (15, 75), "blink": 3, "shut": 2, "mouth": (24, 0, 0, 0)}
+LOOKS = {  # one eye's changes, or (left, right); the mouth is the left's
     "neutral": {},
-    "happy": {"w": 54, "cheek": 9, "look": (0, -2), "glance": (3, 0)},
-    "excitement": {"w": 54, "h": 32, "look": (0, -1), "glance": (3, 1), "hold": (8, 40)},
-    "looking": {"glance": (8, 3), "hold": (20, 40)},
+    "happy": {"w": 43, "cheek": 7, "look": (0, -2), "glance": (2, 0), "mouth": (32, 5, 0, 0)},
+    "excitement": {"w": 44, "h": 22, "glance": (3, 1), "hold": (8, 40), "mouth": (32, 5, 0, 4)},
+    "looking": {"glance": (6, 2), "hold": (20, 40), "mouth": (18, 0, 0, 0)},
     "blink": {"glance": (0, 0), "hold": (10, 20), "blink": 1},
-    "squint": {"up": (6, 6), "low": (6, 6), "glance": (5, 0)},
-    "sleepy": {"up": (15, 13), "h": 24, "dy": 1, "look": (0, 3), "glance": (2, 0), "hold": (60, 120), "blink": 1, "shut": 24},
-    "bored": {"up": (11, 11), "look": (6, 2), "glance": (2, 0), "hold": (45, 120)},
-    "skeptical": ({"up": (3, 3), "look": (5, 0), "glance": (2, 0)}, {"up": (12, 12), "low": (3, 3), "look": (5, 1), "glance": (2, 0)}),
-    "annoyed": {"up": (5, 14), "low": (3, 3), "look": (0, 1), "glance": (2, 0)},
-    "confused": ({"w": 52, "h": 30, "look": (2, -2), "glance": (2, 1)}, {"w": 44, "h": 18, "dy": 3, "look": (-3, 1), "glance": (2, 1)}),
-    "sad": {"up": (13, 3), "h": 24, "dy": 1, "look": (0, 3), "glance": (2, 0), "hold": (45, 100)},
-    "alert": {"w": 52, "h": 28, "look": (0, -1), "glance": (8, 1), "hold": (3, 12), "blink": 8},
+    "squint": {"up": (5, 5), "low": (4, 4), "glance": (4, 0), "mouth": (20, 0, 0, 0)},
+    "sleepy": {"up": (11, 10), "h": 18, "dy": 1, "look": (0, 3), "glance": (2, 0), "hold": (60, 120), "blink": 1, "shut": 24, "mouth": (12, 0, 0, 3)},
+    "bored": {"up": (8, 8), "look": (5, 2), "glance": (2, 0), "hold": (45, 120), "mouth": (24, -2, 0, 0)},
+    "skeptical": ({"up": (2, 2), "look": (4, 0), "glance": (2, 0), "mouth": (24, 0, -4, 0)}, {"up": (9, 9), "low": (2, 2), "look": (4, 1), "glance": (2, 0)}),
+    "annoyed": {"up": (4, 11), "low": (2, 2), "look": (0, 1), "glance": (2, 0), "mouth": (24, -3, 0, 0)},
+    "confused": ({"w": 41, "h": 22, "look": (2, -1), "glance": (2, 1), "mouth": (16, 2, 4, 0)}, {"w": 35, "h": 15, "dy": 2, "look": (-2, 1), "glance": (2, 1)}),
+    "sad": {"up": (10, 2), "h": 18, "dy": 1, "look": (0, 2), "glance": (2, 0), "hold": (45, 100), "mouth": (26, -5, 0, 0)},
+    "alert": {"w": 42, "h": 22, "glance": (6, 1), "hold": (3, 12), "blink": 8, "mouth": (12, 0, 0, 4)},
 }
 LOOK_WORDS = {"idle": "neutral", "amazement": "excitement", "half-blink": "squint", "tired": "sleepy", "side-eye": "skeptical",
               "focused": "annoyed", "scanning": "alert"}
+MOUTH_OPEN = 6  # lines, at a voice's loudest
+SPEECH = collections.deque()  # the voice playing now: how far the mouth opens, frame by frame
 EYE_DRIFT, EYE_STEPS = 3, 4  # how far the pair drifts; frames (30 a second) a glance takes
 LOOK = {"name": "neutral", "until": 0.0}  # the look now; until: back to neutral then (0: it stays)
 
@@ -110,7 +121,43 @@ def look_eyes(name):
     return [{**EYE, **one} for one in (look if isinstance(look, tuple) else (look, look))]
 
 
-def eyes_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0):
+def mouth_opens(wav):
+    """a voice file as mouth openings, one per frame sent to the Cozmo, by how loud each is."""
+    loud = []
+    with wave.open(wav) as w:
+        size = 744 * w.getframerate() // 22050  # one frame's sound
+        while True:
+            part = array.array("h", w.readframes(size))[::8]
+            if not part:
+                break
+            loud.append((sum(v * v for v in part) / len(part)) ** 0.5)
+    top = max(sorted(loud)[len(loud) * 9 // 10], 1) if loud else 1
+    opens = []
+    for i in range(0, len(loud), 2):  # two frames each: a mouth, not a flicker
+        part = sum(loud[i:i + 2]) / len(loud[i:i + 2]) / top
+        opens += [0 if part < 0.12 else min(MOUTH_OPEN, 2 + round(part * (MOUTH_OPEN - 2)))] * len(loud[i:i + 2])
+    return opens
+
+
+def draw_mouth(d, mouth, cx, speech):
+    """speech: how far a voice opens it now; None when nothing plays (it rests as the look has it)."""
+    wide, curve, tilt, rest = mouth
+    open_ = rest if speech is None else speech
+    if open_:
+        curve, wide = curve / 2, max(wide, 16)
+    line = []
+    for i in range(wide):
+        t = i / (wide - 1)
+        bow = 1 - (2 * t - 1) ** 2
+        line.append((cx - wide // 2 + i, 27 + curve * (bow - 0.5) + tilt * (t - 0.5), open_ * bow / 2))
+    if open_:
+        d.polygon([(x, round(y - o)) for x, y, o in line] + [(x, round(y + o)) for x, y, o in line[::-1]], fill=0, outline=1)
+    else:
+        for x, y, _ in line:
+            d.line((x, round(y), x, round(y) + 1), fill=1)
+
+
+def face_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0, speech=None):
     """at: where in its glance the pupil is, -1 to 1 across and down."""
     from PIL import Image, ImageDraw
     im = Image.new("1", (128, 32), 0)
@@ -119,14 +166,14 @@ def eyes_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0):
     def stepped(x1, y1, x2, y2, fill):  # a box with two steps at each corner
         for i, j in ((2, 0), (1, 1), (0, 2)):
             if y2 - j >= y1 + j:
-                d.rectangle((x1 + i * 3, y1 + j, x2 - i * 3, y2 - j), fill=fill)
+                d.rectangle((x1 + i * 2, y1 + j, x2 - i * 2, y2 - j), fill=fill)
 
     for side, e in enumerate(look_eyes(name)):
         w, h = e["w"], max(2, round(e["h"] * open_))
-        cx, cy = (35, 93)[side] + drift, 16 + e["dy"]
+        cx, cy = (38, 90)[side] + drift, 11 + e["dy"]
         x1, y1 = cx - w // 2, cy - h // 2
         x2, y2 = x1 + w - 1, y1 + h - 1
-        if h < 12:  # nearly shut: a bar, where the lids meet
+        if h < 9:  # nearly shut: a bar, where the lids meet
             down = (sum(e["up"]) - sum(e["low"])) // 4
             y1, y2 = y1 + down, y2 + down
             d.rectangle((x1, y1, x2, y2), fill=1)
@@ -134,14 +181,14 @@ def eyes_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0):
         stepped(x1, y1, x2, y2, 1)
         stepped(x1 + 3, y1 + 2, x2 - 3, y2 - 2, 0)
         stepped(x1 + 6, y1 + 3, x2 - 6, y2 - 3, 1)
-        if h < 18:
+        if h < 13:
             continue
-        pw, ph = (22, 12) if h >= 24 else (18, 9)
+        pw, ph = (18, 10) if h >= 18 else (15, 7)
         px = cx - pw // 2 + e["look"][0] + round(at[0] * e["glance"][0])
         py = cy - ph // 2 + e["look"][1] + round(at[1] * e["glance"][1])
         stepped(px, py, px + pw - 1, py + ph - 1, 0)
-        d.rectangle((px + 4, py + 2, px + 9, py + 4), fill=1)
-        d.rectangle((px + pw - 8, py + ph - 4, px + pw - 6, py + ph - 3), fill=1)
+        d.rectangle((px + 3, py + 2, px + 7, py + 3), fill=1)
+        d.rectangle((px + pw - 6, py + ph - 3, px + pw - 5, py + ph - 3), fill=1)
         if open_ < 1:  # on its way shut: no lids of its own
             continue
         for lid, edge, beyond in (("up", y1, -1), ("low", y2, 32)):
@@ -155,38 +202,48 @@ def eyes_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0):
             d.rectangle((x1, y2 - 2, x2, 31), fill=0)
             d.ellipse((x1, y2 - e["cheek"], x2, y2 + e["cheek"]), fill=0)
             d.arc((x1, y2 - e["cheek"], x2, y2 + e["cheek"]), 190, 350, fill=1, width=2)
+    draw_mouth(d, look_eyes(name)[0]["mouth"], 64 + drift, speech)
     return im
 
 
 def eyes():
-    """one picture per frame, or None to keep the last one: glance, pause, sometimes blink - in the look now."""
+    """what the eyes do, frame by frame: glance, pause, sometimes blink - in the look now."""
     import random
-    at, drift, shown = (0.0, 0.0), 0, None
+    at, drift = (0.0, 0.0), 0
     while True:
         name = look_now()
         e = look_eyes(name)[0]
-        if name != shown:
-            shown = name
-            yield eyes_picture(name, at, drift)
         to, to_drift = (random.uniform(-1, 1), random.uniform(-1, 1)), random.randint(-EYE_DRIFT, EYE_DRIFT)
         for i in range(1, EYE_STEPS + 1):
             part = i / EYE_STEPS
-            yield eyes_picture(name, tuple(a + (b - a) * part for a, b in zip(at, to)), round(drift + (to_drift - drift) * part))
+            yield name, tuple(a + (b - a) * part for a, b in zip(at, to)), round(drift + (to_drift - drift) * part), 1.0
         at, drift = to, to_drift
         for _ in range(random.randint(*e["hold"])):
             if look_now() != name:
                 break
-            yield None
+            yield name, at, drift, 1.0
         if look_now() == name and random.randrange(e["blink"]) == 0:
             half = [] if any(e["up"]) else [0.6]  # lids already part shut close straight down
             for open_ in (*half, *[0.1] * e["shut"], *half, 1.0):
-                yield eyes_picture(name, at, drift, open_)
+                yield name, at, drift, open_
+
+
+def face():
+    """one picture per frame sent, or None to keep the last one: the eyes, and the mouth with the voice."""
+    shown = None
+    for now in eyes():
+        try:
+            now += (SPEECH.popleft(),)
+        except IndexError:
+            now += (None,)
+        yield face_picture(*now) if now != shown else None
+        shown = now
 
 
 def connect():
     import pycozmo
     cli = pycozmo.Client(enable_procedural_face=True)  # a Cozmo only shows what it is sent
-    cli.anim_controller.face_generator = eyes()
+    cli.anim_controller.face_generator = face()
     cli.start()
     cli.connect()
     cli.wait_for_robot(timeout=15)  # the robot finishes starting up first, so the first move is not dropped
@@ -301,7 +358,7 @@ def main():
                 sys.exit(2)
             import pycozmo
             with pycozmo.connect(enable_procedural_face=True, log_level="WARNING") as cli:
-                cli.anim_controller.face_generator = eyes()
+                cli.anim_controller.face_generator = face()
                 cli.wait_for_robot()
                 time.sleep(0.5)
                 reply = do(cli, what, arg)
