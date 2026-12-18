@@ -1138,3 +1138,27 @@ scoutmic() {
   local d="$HOME/.gopod_alias_lib/scouts"
   (cd "$d" && python3 scout_record.py "${1:-10}" "$GOPOD_SCOUT_PNFH_HOST=pnfh" "$GOPOD_SCOUT_PNFT_HOST=pnft")
 }
+
+# Cozmos (interns' bodies): the Vectors' head nod / arm lift, same moves.
+# cozmonod / cozmoarm = both; add git or cache for one (cozmonod git).
+_cozmo_move() {
+  local m="$1" w="${2:-both}" s="$HOME/.gopod_alias_lib/cozmos/cozmo_move.py" o="-o BatchMode=yes -o ConnectTimeout=8"
+  (
+    if [ "$w" = both ] || [ "$w" = git ]; then
+      { ssh $o "$GOPOD_COZMO_GIT_REPO_HOST" "python3 - $m" < "$s" 2>&1 | grep COZMO_ | sed 's/^/Git Repo: /' || echo "Git Repo: not reached"; } &
+    fi
+    if [ "$w" = both ] || [ "$w" = cache ]; then
+      { ssh $o -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "$GOPOD_COZMO_CACHE_PYC_HOST" "python3 - $m" < "$s" 2>&1 | grep COZMO_ | sed 's/^/Cache PYC: /' || echo "Cache PYC: not reached"; } &
+    fi
+    wait
+  )
+}
+cozmonod() { _cozmo_move nod "$1"; }
+cozmoarm() { _cozmo_move arm "$1"; }
+
+# Cozmos: Git Repo says "test 1 2 3", then Cache PYC says "test 4 5 6" (their Kokoro voices)
+cozmovoices() {
+  local d="$HOME/.gopod_alias_lib/cozmos" o="-o BatchMode=yes -o ConnectTimeout=8" k="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+  { scp -q $o "$d/cozmo_say.py" "$d/kp3_test.wav" "$GOPOD_COZMO_GIT_REPO_HOST:/tmp/" && ssh $o "$GOPOD_COZMO_GIT_REPO_HOST" "python3 /tmp/cozmo_say.py /tmp/kp3_test.wav" 2>&1 | grep COZMO_ | sed 's/^/Git Repo: /'; } || echo "Git Repo: not reached"
+  { scp -q $o $k "$d/cozmo_say.py" "$d/kp4_test.wav" "$GOPOD_COZMO_CACHE_PYC_HOST:/tmp/" && ssh $o $k "$GOPOD_COZMO_CACHE_PYC_HOST" "python3 /tmp/cozmo_say.py /tmp/kp4_test.wav" 2>&1 | grep COZMO_ | sed 's/^/Cache PYC: /'; } || echo "Cache PYC: not reached"
+}

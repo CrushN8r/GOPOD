@@ -312,6 +312,12 @@
 - The workbench words
 - Desk start
 
+## alias_play_studio/scouts-and-cozmos/README.md
+- Scouts and Cozmos
+- Tour
+- Commandments
+- Next
+
 ## alias_play_studio/songs/README.md
 - Songs
 - Tour

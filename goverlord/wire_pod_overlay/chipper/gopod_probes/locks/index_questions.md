@@ -35,6 +35,7 @@ Tell me about chat words | alias_play_studio/concepts/the-chat-words.md
 Tell me about show words | alias_play_studio/concepts/the-show-words.md
 Tell me about three words | alias_play_studio/concepts/the-three-words.md
 Tell me about workbench words | alias_play_studio/concepts/the-workbench-words.md
+Tell me about scouts and cozmos | alias_play_studio/scouts-and-cozmos/README.md
 Tell me about songs | alias_play_studio/songs/README.md
 Tell me about start and wire pod | alias_play_studio/start-and-wire-pod/README.md
 Tell me about goverlord | goverlord/README.md

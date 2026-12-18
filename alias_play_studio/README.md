@@ -19,3 +19,4 @@
 11. [Concepts](concepts/README.md)
 12. [Songs](songs/README.md)
 13. [Start and Wire-Pod](start-and-wire-pod/README.md)
+14. [Scouts and Cozmos](scouts-and-cozmos/README.md)

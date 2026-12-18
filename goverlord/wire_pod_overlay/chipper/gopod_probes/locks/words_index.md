@@ -98,6 +98,9 @@
 ## alias_play_studio/concepts/the-workbench-words.md
 - words: workbench words, desk start
 
+## alias_play_studio/scouts-and-cozmos/README.md
+- words: scouts and cozmos
+
 ## alias_play_studio/songs/README.md
 - words: songs
 
@@ -873,7 +876,7 @@
 - words: cache pyc
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
-- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box
+- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box, cozmo nod, cozmo arm
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - words: reporters, history
