@@ -25,3 +25,6 @@ Its catchphrase bank is in pools, one per bank section: `roasts`, `riddles`, `in
 `dismissals`, `crew`, `paradoxes`, `taunts`, `signoffs`, `gutshots` - `_clean` (the lines with no
 swear), `_18` (all of them, starred), `z..._18` (all of them, uncensored, private). Not wired into
 an answer yet: the next steps pick them by chain.
+
+## Folders
+1. [DocBS library](library/README.md)

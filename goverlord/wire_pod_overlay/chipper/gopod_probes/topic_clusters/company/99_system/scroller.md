@@ -3,16 +3,18 @@
 - **ask:** How does the chat window scroll?
 - **chain:** Goverlord - the chat page's one scroller, on the admin, visitor and app pages alike (the same page code)
 - **see also:** brobot-bubbles (the bubble order it follows), chat-page-words
-- **rule - one scroller:** one controller is the only thing that moves the chat; each move eases in and out over scroll_ms; a new target mid-move carries on smoothly into it.
-- **rule - a new bubble:** built hidden, its pictures loaded, then placed - the chat scrolls once and the bubble shows; the next bubble waits its turn (the baton) until the one above has finished, at most baton_max_ms; a reply shows reply_delay_ms after its question.
-- **rule - where it lands:** an operator line goes to the top (top_gap_px above it), or as high as the chat below lets it; lines after it keep the newest line's end in view.
-- **rule - a tall bubble:** holds at its top until the line being said reaches the lower threshold, then follows the highlight, like the Brobots' bubbles.
-- **rule - the highlight:** the chat holds still until the piece being said is focus_dead_zone (highlight_scroll.dead_zone) of the window below its centre, then one smooth move puts it back at the centre - never past the chat's end; it never scrolls back up on its own.
-- **rule - growing bubbles:** the newest bubble that grows while in view is placed again, whole.
-- **rule - the scroll bar:** the chat's own (scroll_bar): drag the thumb to scroll, drag its ends to make it longer or shorter, double-click for its natural size; the chat keeps room for it on the right at all times.
-- **rule - the log:** with scroll_log on, every scroll decision and where the chat comes to rest go to the journal (GOPOD_PAGE scroll ...).
 - **summary:** How the chat window scrolls: one scroller on every page - its timings, gaps and the baton that waits for each bubble.
 ---
+
+## The rules
+1. one scroller: one controller is the only thing that moves the chat; each move eases in and out over scroll_ms; a new target mid-move carries on smoothly into it.
+2. a new bubble: built hidden, its pictures loaded, then placed - the chat scrolls once and the bubble shows; the next bubble waits its turn (the baton) until the one above has finished, at most baton_max_ms; a reply shows reply_delay_ms after its question.
+3. where it lands: an operator line goes to the top (top_gap_px above it), or as high as the chat below lets it; lines after it keep the newest line's end in view.
+4. a tall bubble: holds at its top until the line being said reaches the lower threshold, then follows the highlight, like the Brobots' bubbles.
+5. the highlight: the chat holds still until the piece being said is focus_dead_zone (highlight_scroll.dead_zone) of the window below its centre, then one smooth move puts it back at the centre - never past the chat's end; it never scrolls back up on its own.
+6. growing bubbles: the newest bubble that grows while in view is placed again, whole.
+7. the scroll bar: the chat's own (scroll_bar): drag the thumb to scroll, drag its ends to make it longer or shorter, double-click for its natural size; the chat keeps room for it on the right at all times.
+8. the log: with scroll_log on, every scroll decision and where the chat comes to rest go to the journal (GOPOD_PAGE scroll ...).
 
 ## The scroll timings and places (chat_window)
 1. scroll_ms: 1000

@@ -38,6 +38,17 @@ Tell me about workbench words | alias_play_studio/concepts/the-workbench-words.m
 Tell me about scouts and cozmos | alias_play_studio/scouts-and-cozmos/README.md
 Tell me about songs | alias_play_studio/songs/README.md
 Tell me about start and wire pod | alias_play_studio/start-and-wire-pod/README.md
+Tell me about gopod projects | gopod_projects/README.md
+Tell me about air hockey and virtual stage | gopod_projects/air-hockey-and-virtual-stage.md
+Tell me about beyond linux | gopod_projects/beyond-linux.md
+Tell me about cozmos | gopod_projects/cozmos.md
+Tell me about game tests | gopod_projects/game-tests.md
+Tell me about gopod wireos | gopod_projects/gopod-wireos.md
+Tell me about livestream | gopod_projects/livestream.md
+Tell me about repo first five minutes | gopod_projects/repo-first-five-minutes.md
+Tell me about scouts | gopod_projects/scouts.md
+Tell me about sleep video | gopod_projects/sleep-video.md
+Tell me about weather run | gopod_projects/weather-run.md
 Tell me about goverlord | goverlord/README.md
 Tell me about sdk | goverlord/SDK/README.md
 Tell me about alias lib overlay | goverlord/alias_lib_overlay/README.md

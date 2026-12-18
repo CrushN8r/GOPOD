@@ -44,3 +44,10 @@ Your songs - scored sequences you perform together, typed in the chat to start (
 3. The fart joke: Brobot 2 sets up an elevator, three thinking pauses each end in a fart, and Brobot 1 gets frustrated, then angry, then leaves.
 
 </details>
+
+## Folders
+1. [Brobots Bingo game (work in progress)](01b_brobots_bingo_game/README.md)
+2. [Fart sounds](03_fart_joke/fart%20sfx/README.md)
+3. [Baby Brobots timing](101_brobots_nap/baby_brobots/README.md)
+4. [Nap pictures](101_brobots_nap/images/README.md)
+5. [song tools](tools/README.md)

@@ -27,3 +27,10 @@ GOPOD's content and tools for the Brobots chat. Wire-Pod reads them from here.
 
 Run output (`demo_runs/`) and compiled binaries are not tracked. No secrets
 live here.
+
+## Folders
+1. [Admin run](admin_run/README.md)
+2. [Foundation packs](foundation_packs/README.md)
+3. [Probers list](probers_list/README.md)
+4. [Speech](speech/README.md)
+5. [Probe tools](tools/README.md)

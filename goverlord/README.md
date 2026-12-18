@@ -15,3 +15,6 @@ GOPOD's working parts - everything that runs the show.
 | `gopod_paths.sh` | Changes this machine's paths to yours, in one go. |
 
 New here? [GOPOD_YOURSELF.md](../GOPOD_YOURSELF.md) walks the whole way.
+
+## Folders
+1. [Word lists](word_lists/README.md)

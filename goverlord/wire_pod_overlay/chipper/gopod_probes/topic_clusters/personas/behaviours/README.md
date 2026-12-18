@@ -17,3 +17,6 @@
 10. [The roast dial](roast-dial.md)
 11. [Spice](spice.md)
 12. [Vector at heart](vector-at-heart.md)
+
+## Folders
+1. [PipTA - Pip's brain wiring](pipta/README.md)

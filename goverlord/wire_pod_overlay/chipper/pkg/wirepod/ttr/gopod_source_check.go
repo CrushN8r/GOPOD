@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -347,7 +348,115 @@ func gopodSchemaCheck(whos map[string]bool) ([]string, int) {
 		})
 	}
 	more, m := gopodSchemaCheckGame()
-	return append(out, more...), n + m
+	cards, c := gopodSchemaCheckCards()
+	return append(append(out, more...), cards...), n + m + c
+}
+
+var gopodSchemaLinkRE = regexp.MustCompile(`\]\(([^)#\s]+)`)
+
+// gopodSchemaCheckCards: every card in the look-up's pool against card-schema.md (a persona card's
+// Self holds its summary - persona-schema.md), and every folder's README.md reached from the repo's
+// README.md, link by link (card-schema.md's Folders).
+func gopodSchemaCheckCards() ([]string, int) {
+	req := gopodSchemaRequired(gopodTopicTreeFind("card-schema.md"))["Required"]
+	if req == nil {
+		return nil, 0
+	}
+	var out []string
+	n := 0
+	root := gopodRepoRoot()
+	rel := func(p string) string {
+		if r, err := filepath.Rel(root, p); err == nil {
+			return filepath.ToSlash(r)
+		}
+		return p
+	}
+	sep := string(filepath.Separator)
+	for _, c := range gopodLookupCards() {
+		data, err := os.ReadFile(c.Path)
+		if err != nil {
+			continue
+		}
+		var heads []string
+		for _, l := range strings.Split(string(data), "\n") {
+			if t := strings.TrimSpace(l); t != "" {
+				if heads = append(heads, t); len(heads) == 2 {
+					break
+				}
+			}
+		}
+		if len(heads) < 2 || !strings.HasPrefix(heads[0], "# ") || !strings.HasPrefix(heads[1], "- ") {
+			continue // a page, not a card (a song's story.md)
+		}
+		if strings.Contains(c.Path, sep+"personas"+sep) && filepath.Base(c.Path) != "README.md" {
+			continue
+		}
+		if strings.Contains(c.Path, sep+"_always"+sep) && filepath.Base(c.Path) != "README.md" {
+			continue // an always-in-play card's answer is built live (What else: the topics left)
+		}
+		head := gopodSchemaHead(c.Path)
+		for _, k := range req {
+			n++
+			if strings.TrimSpace(head[k]) == "" {
+				out = append(out, "schema card "+rel(c.Path)+": no "+k+" line (card-schema.md)")
+			}
+		}
+	}
+	files, err := gopodRepoListed(root)
+	if err != nil {
+		return out, n
+	}
+	tracked := map[string]bool{}
+	for _, f := range files {
+		tracked[filepath.ToSlash(f)] = true
+	}
+	seen := map[string]bool{}
+	todo := []string{"README.md"}
+	for len(todo) > 0 {
+		f := todo[len(todo)-1]
+		todo = todo[:len(todo)-1]
+		if seen[f] || !tracked[f] {
+			continue
+		}
+		seen[f] = true
+		data, err := os.ReadFile(filepath.Join(root, f))
+		if err != nil {
+			continue
+		}
+		for _, m := range gopodSchemaLinkRE.FindAllStringSubmatch(string(data), -1) {
+			link := strings.ReplaceAll(m[1], "%20", " ")
+			if strings.Contains(link, "://") || strings.HasPrefix(link, "mailto:") {
+				continue
+			}
+			t := path.Clean(path.Join(path.Dir(f), link))
+			switch {
+			case tracked[t] && strings.HasSuffix(t, ".md"):
+				todo = append(todo, t)
+			case tracked[path.Join(t, "README.md")]:
+				todo = append(todo, path.Join(t, "README.md"))
+			}
+		}
+	}
+	for f := range tracked {
+		if path.Base(f) != "README.md" || f == "README.md" {
+			continue
+		}
+		skip := false
+		for _, d := range strings.Split(path.Dir(f), "/") {
+			if (strings.HasPrefix(d, "_") && d != "_always") || d == "locks" || strings.HasPrefix(d, "z") {
+				skip = true
+			}
+		}
+		if skip {
+			continue
+		}
+		n++
+		if !seen[f] {
+			out = append(out, "schema folder "+path.Dir(f)+": its README.md isn't linked from the README.md above it (card-schema.md)")
+		}
+	}
+	sort.Strings(out)
+	return out, n
 }
 
 // gopodSchemaRequired: a schema file's listed lines - the points of its "## Required..." and "##

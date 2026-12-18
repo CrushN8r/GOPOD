@@ -6,3 +6,6 @@
 
 ## Cards
 1. [GOPOD direct](gopoddirect/README.md)
+
+## Folders
+1. [Scouts](scouts/README.md)

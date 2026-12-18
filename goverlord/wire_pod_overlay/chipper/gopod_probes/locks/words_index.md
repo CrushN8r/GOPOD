@@ -107,6 +107,39 @@
 ## alias_play_studio/start-and-wire-pod/README.md
 - words: start and wire pod
 
+## gopod_projects/README.md
+- words: gopod projects, plan, gopod v1, gopod v2
+
+## gopod_projects/air-hockey-and-virtual-stage.md
+- words: air hockey and virtual stage, pinned
+
+## gopod_projects/beyond-linux.md
+- words: beyond linux, next in order, watch for
+
+## gopod_projects/cozmos.md
+- words: cozmos, cozmos project, pinned
+
+## gopod_projects/game-tests.md
+- words: game tests
+
+## gopod_projects/gopod-wireos.md
+- words: gopod wireos, gopod wireos project
+
+## gopod_projects/livestream.md
+- words: livestream, livestream project, in order
+
+## gopod_projects/repo-first-five-minutes.md
+- words: repo first five minutes, repo s first five minutes, ideas
+
+## gopod_projects/scouts.md
+- words: scouts, scouts project
+
+## gopod_projects/sleep-video.md
+- words: sleep video, baby brobots sleep video
+
+## gopod_projects/weather-run.md
+- words: weather run, weather run project
+
 ## goverlord/README.md
 - words: goverlord
 
@@ -240,7 +273,7 @@
 - words: preshow, opening in order, closing in order, reporters labels and words, their bubble labels, sign off in order, sign off s words, session s words
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
-- words: scroller, scroll timings and places, chat s own scroll bar, scroll bar s note, highlight scroll
+- words: scroller, rules, scroll timings and places, chat s own scroll bar, scroll bar s note, highlight scroll
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-help.md
 - words: system help, gopod system help, help list in order

@@ -134,6 +134,7 @@
 - Where it stands
 - For builders
 - Credits
+- Folders
 
 ## SOCIAL_MEDIA.md
 - Social media
@@ -332,8 +333,74 @@
 - Commandments
 - Next
 
+## gopod_projects/README.md
+- GOPOD Projects
+- The plan
+- GOPOD v1
+- GOPOD v2
+
+## gopod_projects/air-hockey-and-virtual-stage.md
+- Air hockey and the virtual stage project
+- Is
+- Now
+- Next
+- Pinned
+
+## gopod_projects/beyond-linux.md
+- Beyond Linux
+- Is
+- Now
+- Next, in order
+- Watch for
+
+## gopod_projects/cozmos.md
+- The Cozmos project
+- Is
+- Now
+- Next
+- Pinned
+
+## gopod_projects/game-tests.md
+- The game tests
+- Is
+- Now
+- Next
+
+## gopod_projects/gopod-wireos.md
+- The GOPOD WireOS project
+- Is
+- Now
+
+## gopod_projects/livestream.md
+- The livestream project
+- In order
+
+## gopod_projects/repo-first-five-minutes.md
+- The repo's first five minutes
+- Is
+- Ideas
+- Next
+
+## gopod_projects/scouts.md
+- The Scouts project
+- Is
+- Now
+- Next
+
+## gopod_projects/sleep-video.md
+- The Baby Brobots sleep video
+- Is
+- Now
+- Next
+
+## gopod_projects/weather-run.md
+- The weather run project
+- Is
+- Next
+
 ## goverlord/README.md
 - goverlord
+- Folders
 
 ## goverlord/SDK/README.md
 - SDK
@@ -353,6 +420,7 @@
 
 ## goverlord/runtime/room_mic/README.md
 - Room mic
+- Folders
 
 ## goverlord/runtime/room_mic/config/README.md
 - Room mic config
@@ -415,6 +483,7 @@
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
 - Brobots Bingo game (work in progress)
+- Folders
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/bin/README.md
 - Bingo game binary
@@ -561,6 +630,7 @@
 ## goverlord/runtime/songs/README.md
 - songs
 - our songs
+- Folders
 
 ## goverlord/runtime/songs/tools/README.md
 - song tools
@@ -571,9 +641,11 @@
 
 ## goverlord/wire_pod_overlay/chipper/README.md
 - Chipper
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/README.md
 - gopod_probes
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/admin_run/README.md
 - Admin run
@@ -595,6 +667,7 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 - Probe tools
 - Cards
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - GOPOD direct
@@ -694,6 +767,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/scroller.md
 - The scroller
+- The rules
 - The scroll timings and places
 - The chat's own scroll bar
 - The scroll bar's note
@@ -784,13 +858,16 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/README.md
 - Goverlord
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/README.md
 - Gomad
 - The supreme Gomad
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/README.md
 - Gomads
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/gomads/display/README.md
 - Display
@@ -811,6 +888,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/README.md
 - System
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/llm/README.md
 - LLM
@@ -1108,6 +1186,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 - Go for it
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/01_what_else.md
 - What else
@@ -1577,6 +1656,7 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md
 - Behaviours
 - Cards
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/addressing.md
 - Addressing
@@ -1633,6 +1713,7 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/README.md
 - DocBS - Doc's brain wiring
 - The Master Library
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/chains.md
 - DocBS chains
@@ -1977,12 +2058,14 @@
 
 ## goverlord/wire_pod_overlay/chipper/webroot/README.md
 - Webroot
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/webroot/app/README.md
 - App
 
 ## goverlord/wire_pod_overlay/chipper/webroot/assets/README.md
 - Assets
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/webroot/assets/flags/ATTRIBUTION.md
 - Flags
@@ -2001,12 +2084,14 @@
 
 ## goverlord/wire_pod_overlay/chipper/webroot/lib/katex/README.md
 - KaTeX
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/webroot/lib/katex/fonts/README.md
 - KaTeX fonts
 
 ## goverlord/wire_pod_overlay/chipper/webroot/pictures/README.md
 - Pictures
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/webroot/pictures/app/README.md
 - App pictures
@@ -2046,6 +2131,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/webroot/weather/README.md
 - Vector weather kit
+- Folders
 
 ## goverlord/wire_pod_overlay/chipper/webroot/weather/digits/README.md
 - Weather digits

@@ -20,3 +20,8 @@ owners of a Vector, used with Vector.
 
 "Cold" has no face of its own on Vector (its weather map is empty): it shows the
 temperature only.
+
+## Folders
+1. [Weather digits](digits/README.md)
+2. [Weather faces](faces/README.md)
+3. [Weather sounds](sounds/README.md)

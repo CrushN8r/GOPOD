@@ -24,3 +24,9 @@ Chocolate Bingo, hosted live by Brobot 1. Not the scripted Bingo test song (that
 
 Based on [vectorx](https://github.com/fforchino/vectorx) by Filippo Forchino, MIT licensed:
 see `LICENSE` here and [THIRD_PARTY_LICENSES.md](../../../../THIRD_PARTY_LICENSES.md).
+
+## Folders
+1. [Bingo game binary](bin/README.md)
+2. [Bingo reactor](bingo_reactor/README.md)
+3. [Bingo game entry](cmd/README.md)
+4. [Bingo game intents](pkg/intents/README.md)
