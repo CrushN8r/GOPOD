@@ -8,8 +8,11 @@
 1. label: `# <title>` - the card's name
 2. summary: one line on what the card covers - the wide sweep's answer
 
+## Required on playable cards (company/, alias_play_studio/, gopod_projects/ - a chapter.md is a chapter)
+1. words: the words in a question that pick the card (a persona's "people call me" counts)
+
 ## Optional
-1. words: the words in a question that pick the card
+1. words: on every other card - the code and picture folders
 2. ask: the questions the card answers
 3. about: one line on what the card is for
 

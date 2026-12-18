@@ -1,5 +1,6 @@
 # Songs: the folder, the notes, making one
 
+- **words:** songs, song folder, song notes, make a song, new song
 - **summary:** Songs: the folder, the notes, making one
 
 ---

@@ -1,5 +1,6 @@
 # Game rules
 
+- **words:** game rules, the score, easter eggs
 - **summary:** The GOPOD game's rules: its words and score, its runs, the Easter eggs, the topics' map, the big picture, the golden answers, the topic pictures, the QR sequence and when a custom intent goes off.
 
 ---

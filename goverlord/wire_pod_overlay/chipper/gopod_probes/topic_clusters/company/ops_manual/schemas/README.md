@@ -1,5 +1,6 @@
 # Schemas
 
+- **words:** schemas, card format
 - **summary:** The Ops manual's schemas: the required and optional lines every kind of card and folder fills in - the format check measures every folder against them.
 
 ---

@@ -1,5 +1,6 @@
 # Ops manual
 
+- **words:** ops manual, operations manual, company rules
 - **summary:** The company's operations manual: the company's rules (Math Aftermath News), the schemas every card and folder is built from, the game rules, how answers are built, the jobs, the full game (go for it), the groups and booking.
 
 ---

@@ -1,5 +1,6 @@
 # How answers are built
 
+- **words:** how answers are built, answer parts, lookup order
 - **summary:** How every answer is built, for any persona: the six-layer lookup order, the brain, the answer's parts, the reply rules, the bubbles, the notices, the here-and-now line and the group chat intro.
 
 ---

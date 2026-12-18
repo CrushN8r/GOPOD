@@ -1,5 +1,6 @@
 # Golden rules, troubleshooting, tests
 
+- **words:** golden rules, troubleshooting, tests
 - **summary:** Golden rules, troubleshooting, tests
 
 ---

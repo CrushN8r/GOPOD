@@ -1,5 +1,6 @@
 # Gomads
 
+- **words:** gomads folder, the managers
 - **summary:** The Gomads: Goverlord's managers at the CRUSHN8R CREW'd news station, under KEYS - CHALK (display), PLAYHEAD (session), CAMEO (social media), with the interns and the Gominions in gomads/.
 
 ---

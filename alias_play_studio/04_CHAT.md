@@ -1,5 +1,6 @@
 # The Brobots chat: ways in, a live reply, the page
 
+- **words:** brobots chat, chat page, live reply, ways in
 - **summary:** The Brobots chat: ways in, a live reply, the page
 
 ---

@@ -1,5 +1,6 @@
 # Doc and Pip
 
+- **words:** doc and pip, host and sidekick
 - **summary:** {DOC.call} and {PIP.call}: GOPOD's host and his sidekick.
 
 ---

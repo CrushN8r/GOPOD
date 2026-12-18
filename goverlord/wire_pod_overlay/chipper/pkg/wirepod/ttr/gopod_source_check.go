@@ -358,7 +358,14 @@ var gopodSchemaLinkRE = regexp.MustCompile(`\]\(([^)#\s]+)`)
 // Self holds its summary - persona-schema.md), and every folder's README.md reached from the repo's
 // README.md, link by link (card-schema.md's Folders).
 func gopodSchemaCheckCards() ([]string, int) {
-	req := gopodSchemaRequired(gopodTopicTreeFind("card-schema.md"))["Required"]
+	schema := gopodSchemaRequired(gopodTopicTreeFind("card-schema.md"))
+	req := schema["Required"]
+	var playReq []string
+	for sec, keys := range schema {
+		if strings.HasPrefix(sec, "Required on playable cards") {
+			playReq = keys
+		}
+	}
 	if req == nil {
 		return nil, 0
 	}
@@ -399,6 +406,17 @@ func gopodSchemaCheckCards() ([]string, int) {
 			n++
 			if strings.TrimSpace(head[k]) == "" {
 				out = append(out, "schema card "+rel(c.Path)+": no "+k+" line (card-schema.md)")
+			}
+		}
+		r := rel(c.Path)
+		playable := (strings.Contains(r, "/topic_clusters/company/") || strings.HasPrefix(r, "alias_play_studio/") || strings.HasPrefix(r, "gopod_projects/")) && path.Base(r) != "chapter.md"
+		for _, k := range playReq {
+			if !playable {
+				break
+			}
+			n++
+			if strings.TrimSpace(head[k]) == "" && strings.TrimSpace(head["people call me"]) == "" && strings.TrimSpace(head["people call us"]) == "" {
+				out = append(out, "schema card "+r+": no "+k+" line - a playable card (card-schema.md)")
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 # Alias library (copy)
 
+- **words:** alias library, terminal aliases
 - **summary:** A copy of GOPOD's terminal alias library.
 
 ---

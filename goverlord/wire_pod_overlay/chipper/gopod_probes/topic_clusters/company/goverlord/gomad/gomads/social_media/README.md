@@ -1,5 +1,6 @@
 # Social media
 
+- **words:** social media folder
 - **assigned to:** CAMEO
 - **summary:** GOPOD's social media, run by CAMEO: @CrushN8r is the GOPOD universe | the channel: CrushN8r - "Crazy Off-Course Crash-Courses!" | one platform, one job | every post leads home: crushn8r.com | help wanted
 

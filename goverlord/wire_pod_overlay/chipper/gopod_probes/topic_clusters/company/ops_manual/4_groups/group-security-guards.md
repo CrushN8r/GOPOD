@@ -1,5 +1,6 @@
 # The Security Guards
 
+- **words:** security guards, here and there, same shift
 - **summary:** The security guards: GOPOD's guards, on the same shift - Here and There.
 
 ---

@@ -1,5 +1,6 @@
 # The system menu, your stuff, the settings
 
+- **words:** system menu, your stuff, the settings
 - **summary:** The system menu, your stuff, the settings
 
 ---

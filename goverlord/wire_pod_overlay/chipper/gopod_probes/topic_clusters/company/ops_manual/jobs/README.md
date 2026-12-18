@@ -1,5 +1,6 @@
 # Jobs
 
+- **words:** jobs, who does which job, hand-offs
 - **summary:** Who does which job and hands it to whom: the duo hand-offs, the manager takes, the weather and its golden run, the security guards, the photos and the capitals.
 
 ---
