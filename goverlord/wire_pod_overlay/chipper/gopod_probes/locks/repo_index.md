@@ -52,6 +52,7 @@
 - Paradise Gaming Centre
 - Windsor Police Service - Thank You for Your Service
 - Windsor Family Health Team - Comprehensive Primary Care in Windsor
+- Windsor Jewish Community Centre - Culture and Continuity in Windsor
 
 ## CONTRIBUTING.md
 - Contributing to GOPOD
@@ -1083,6 +1084,27 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
 - Windsor Family Health Team - Comprehensive Primary Care in Windsor
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/01_windsor_jewish_community_centre.md
+- Windsor Jewish Community Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/02_the_centre.md
+- the Centre's facilities
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/03_room_rentals.md
+- room rentals at the Centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/04_programs.md
+- the Centre's programs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/05_holocaust_education.md
+- Holocaust education
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/06_history.md
+- the Centre's history
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/chapter.md
+- Windsor Jewish Community Centre - Culture and Continuity in Windsor
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 - Go for it

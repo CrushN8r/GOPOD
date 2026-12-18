@@ -188,6 +188,13 @@ Tell me about team care centre | goverlord/wire_pod_overlay/chipper/gopod_probes
 Tell me about health workshops | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/05_health_workshops.md
 Tell me about wfht for providers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/06_wfht_for_providers.md
 Tell me about windsor family health team | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
+Tell me about windsor jewish community centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/01_windsor_jewish_community_centre.md
+Tell me about centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/02_the_centre.md
+Tell me about room rentals | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/03_room_rentals.md
+Tell me about programs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/04_programs.md
+Tell me about holocaust education | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/05_holocaust_education.md
+Tell me about history | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/06_history.md
+Tell me about windsor jewish community centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/chapter.md
 Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 Tell me about else | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/01_what_else.md
 Tell me about roast battle | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/02_roast_battle.md

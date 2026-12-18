@@ -557,6 +557,27 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
 - words: windsor family health team
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/01_windsor_jewish_community_centre.md
+- words: windsor jewish community centre, windsor jewish community center, jewish community centre, jcc, wjcc, windsor jewish federation, jewish federation, jewish windsor, jewishwindsor.org, ouellette avenue, ouellette ave, jewish community centre facilities, jcc facilities, jcc fitness centre, jcc gymnasium, jcc pool, outdoor pool, kiddy pool, sauna, steam room, jewish community centre room rentals, jcc room rentals, room rental hours, after-hours bookings, room rental discounts, zekelman room, benjamin yuffy boardroom, freed orman gymnasium, outdoor parkette, jewish community centre programs, jcc programs, camp yomee, windsor jewish film festival, jewish film festival, jcc golf tournament, jcc seniors, jcc senior social club, flagship programs, holocaust education, holocaust education committee, yom hashoah, holocaust remembrance, student forum for social justice, jewish community centre history, jcc history, jcc renovation, jewish council, shaar hashomayim, shaarey zedek, mercer street
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/02_the_centre.md
+- words: centre, centre s facilities
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/03_room_rentals.md
+- words: room rentals, room rentals at the centre
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/04_programs.md
+- words: programs, centre s programs
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/05_holocaust_education.md
+- words: holocaust education
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/06_history.md
+- words: history, centre s history
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/chapter.md
+- words: windsor jewish community centre
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 - words: go for it
 
