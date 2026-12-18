@@ -1139,7 +1139,7 @@ scoutmic() {
   (cd "$d" && python3 scout_record.py "${1:-10}" "$GOPOD_SCOUT_PNFH_HOST=pnfh" "$GOPOD_SCOUT_PNFT_HOST=pnft")
 }
 
-# Cozmos (interns' bodies): Cozmo 1 = Git Repo (white, on the laptop), Cozmo 2 = Cache PYC (silver, on the T95).
+# Cozmos (interns' bodies): Cozmo 1 = Git Repo (white, on the T95), Cozmo 2 = Cache PYC (silver, on the laptop).
 # cozmo11 nod / cozmo12 arm lift / cozmo13 "Test 1 2 3" - Cozmo 1
 # cozmo21 nod / cozmo22 arm lift / cozmo23 "Test 4 5 6" - Cozmo 2
 _cozmo_host() { [ "$1" = 1 ] && echo "$GOPOD_COZMO_GIT_REPO_HOST" || echo "$GOPOD_COZMO_CACHE_PYC_HOST"; }
