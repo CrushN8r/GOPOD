@@ -729,7 +729,7 @@
 - words: easter eggs, gopod easter eggs, eggs, egg names, eggs found by their phrase, photo egg
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-runs.md
-- words: game runs, game s runs, run 1 bingo test, lines 1, lines 2, lines 3, lines 4, run 1 bingo test experience, run 2 baby brobots, run 2 baby brobots experience, run 3 fart joke, run 3 fart joke experience, run 4 rapid fire, run 4 rapid fire experience, run 5 brobots ready, run 5 brobots ready experience, experience moves in order
+- words: game runs, game s runs, run 1 bingo test, lines 1, lines 2, lines 3, lines 4, run 1 bingo test experience, run 2 baby brobots, run 2 baby brobots experience, run 3 fart joke, run 3 fart joke experience, run 4 rapid fire, run 4 rapid fire experience, run 5 brobots ready, run 5 brobots ready experience, run 6 wave call, run 6 wave call experience, experience moves in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md
 - words: game words, game s words, game, value points, value points score bar, topic asks
@@ -927,7 +927,7 @@
 - words: humans
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
-- words: master crushn8r
+- words: master crushn8r, i build, lessons i m working on, lessons learned
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
 - words: interns

@@ -705,6 +705,7 @@ func BeginServer() {
 	http.HandleFunc("/api-sdk/gopod_page_note", gopodPageNoteHandler)
 	http.HandleFunc("/api-sdk/gopod_lingo", gopodLingoHandler)
 	http.HandleFunc("/api-sdk/gopod_system_say", gopodSystemSayHandler)
+	http.HandleFunc("/api-sdk/gopod_run_ask", gopodRunAskHandler)
 	http.HandleFunc("/api-sdk/gopod_voice_heard", gopodVoiceHeardHandler)
 	http.HandleFunc("/api-sdk/gopod_run", gopodRunHandler)
 	http.HandleFunc("/api-sdk/gopod_native", gopodNativeHandler)

@@ -1463,6 +1463,9 @@
 - Run 5: Brobots Ready
 - Run 5: Brobots Ready - experience
 - Run 5: Brobots Ready - experience - closing
+- Run 6: Wave Call
+- Run 6: Wave Call - experience
+- Run 6: Wave Call - experience - closing
 - experience_moves, in order
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/game_rules/game-words.md
@@ -1988,6 +1991,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
 - MASTER CRUSHN8R
 - Self
+- How I build
+- Lessons I'm working on
+- Lessons learned
 - Voice
 - Banter
 - The name

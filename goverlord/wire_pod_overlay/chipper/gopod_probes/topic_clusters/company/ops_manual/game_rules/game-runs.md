@@ -217,6 +217,32 @@
 1. Brobot 1: ``
 2. Brobot 2: ``
 
+## Run 6: Wave Call (game.runs.5)
+1. name: wave_call
+2. title: Wave Call
+3. song: 07_wave_call
+4. start: start wave call
+5. stop: stop wave call
+6. menu_about: the audience wave - nods, then arm lifts, down the line and back
+7. session: Wave Call Live
+8. said: Wave call
+
+## Run 6: Wave Call - experience (game.runs.5.experience)
+1. about: minimal - slots empty until it's written.
+2. run_marker: Wave call line-up
+3. run_marker_about: KEYS's line-up question (07_wave_call/knobs.json lineup_ask_text).
+4. run_gap_seconds: 30
+5. snapshot_note: [Not a question - the robots performed the Wave Call for the audience in this chat.]
+6. question_word: wave call
+7. not_a_test_phrases: []
+8. run_pack: ``
+9. no_run_note: No Wave Call has been played yet - one short take of your own on it.
+10. takes: {}
+
+## Run 6: Wave Call - experience - closing (game.runs.5.experience.closing)
+1. Brobot 1: ``
+2. Brobot 2: ``
+
 ## experience_moves, in order (experience_moves[])
 1. If you're watching, tell Goverlord to start {run}!
 2. If you're watching, tell Goverlord to start {run}, and see for yourself!

@@ -13,6 +13,7 @@ import wave
 import sys
 import threading
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -400,23 +401,24 @@ LINEUP_ROBOTS = {"1": "brobot_1", "2": "brobot_2", "3": "cozmo_1", "4": "cozmo_2
 LINEUP_DEFAULT = "11223344"
 
 
-def lineup_from_code(code):
-    """a line-up code: four [robot 1-4][position 1-4] pairs (robot 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1,
-    4 Cozmo 2; position 1-4 left to right), e.g. 11223344. Not four clean pairs - the default."""
-    code = "".join(ch for ch in str(code or "") if ch.isdigit())
-    pairs = [code[i:i + 2] for i in range(0, len(code), 2)]
-    if len(pairs) != 4 or len({p[0] for p in pairs}) != 4 or len({p[1] for p in pairs}) != 4 \
-            or not all(p[0] in LINEUP_ROBOTS and p[1] in "1234" for p in pairs):
-        if code:
-            print(f"LINEUP {code!r} isn't four robot-position pairs - using {LINEUP_DEFAULT}", flush=True)
-        code = LINEUP_DEFAULT
-        pairs = [code[i:i + 2] for i in range(0, 8, 2)]
-    return {f"spot_{p[1]}": LINEUP_ROBOTS[p[0]] for p in pairs}
+def lineup_digits(code, default=LINEUP_DEFAULT):
+    """the line-up's 8 digits: the typed digits, each clamped to 1-4, over the default from the left
+    ("31" -> 31223344) - always a full wave."""
+    typed = [min(4, max(1, int(ch))) for ch in str(code or "") if ch.isdigit()][:8]
+    return "".join(str(d) for d in typed) + default[len(typed):]
+
+
+def lineup_from_code(code, default=LINEUP_DEFAULT):
+    """a line-up: four [robot 1-4][position 1-4] pairs, left to right (robot 1 Brobot 1, 2 Brobot 2,
+    3 Cozmo 1, 4 Cozmo 2), e.g. 11223344. Two robots on one spot: the later one stands there; a spot
+    no robot stands on keeps its beat empty."""
+    code = lineup_digits(code, default)
+    return {f"spot_{code[i + 1]}": LINEUP_ROBOTS[code[i]] for i in range(0, 8, 2)}
 
 
 def ask_lineup(knobs):
-    """a song with a lineup asks which robot stands where (GOPOD_LINEUP, else typed at the terminal);
-    no answer - the song's default (11223344)."""
+    """a song with a lineup asks which robot stands where: GOPOD_LINEUP, else typed at the terminal,
+    else (GOPOD_LINEUP_ASK=1, a chat start) KEYS asks in the chat; no answer - the default."""
     if not knobs.get("lineup_ask"):
         return knobs.get("lineup", {})
     default = knobs.get("lineup_default", LINEUP_DEFAULT)
@@ -426,9 +428,26 @@ def ask_lineup(knobs):
             code = input(f"Line-up, robot then position, left to right (Enter = {default}): ").strip()
         except EOFError:
             code = ""
-    lineup = lineup_from_code(code or default)
-    print("LINEUP " + " ".join(f"{k}={v}" for k, v in sorted(lineup.items())), flush=True)
+    elif not code and os.getenv("GOPOD_LINEUP_ASK") == "1":
+        code = _chat_ask(knobs.get("lineup_ask_text", ""), knobs.get("lineup_ask_seconds", 60))
+    code = lineup_digits(code, default)
+    lineup = lineup_from_code(code, default)
+    print(f"LINEUP {code} " + " ".join(f"{k}={v}" for k, v in sorted(lineup.items())), flush=True)
     return lineup
+
+
+def _chat_ask(text, seconds):
+    """KEYS asks in the chat (Wire-Pod's run ask); his answer back, "" = none."""
+    if not text:
+        return ""
+    base = os.getenv("GOPOD_WIREPOD_BASE_URL", "http://127.0.0.1:8080").rstrip("/")
+    data = urllib.parse.urlencode({"text": text, "wait_seconds": seconds}).encode()
+    try:
+        with urllib.request.urlopen(base + "/api-sdk/gopod_run_ask", data=data, timeout=seconds + 15) as r:
+            return r.read().decode().strip()
+    except OSError as e:
+        print(f"LINEUP_ASK not asked ({e}) - the default", flush=True)
+        return ""
 
 
 def _cozmo_bridge(speaker):
@@ -471,6 +490,8 @@ def run_cozmo_move(speaker, move, step, live):
 def _serial_and_name(mod, speaker):
     if speaker in COZMO_SPEAKERS:
         return "", COZMO_SPEAKERS[speaker][1]
+    if speaker == "empty_spot":
+        return "", "empty spot"
     if speaker == "brobot_2":
         return mod.BROBOT_2_SERIAL, "Brobot 2"
     return mod.BROBOT_1_SERIAL, "Brobot 1"
@@ -1999,7 +2020,8 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             robots.close()
             return _finalize(log, tag)
         speaker = synthesized_speaker if synthesized_speaker else (step.get("speaker") or "brobot_1")
-        speaker = (song.get("lineup") or {}).get(speaker, speaker)  # a spot ("spot_1") is the robot standing there
+        if speaker.startswith("spot_"):  # a spot ("spot_1") is the robot standing there; none - its beat stays empty
+            speaker = (song.get("lineup") or {}).get(speaker, "empty_spot")
         serial, name = _serial_and_name(mod, speaker)
         entry = {"step_id": step_id, "note": note, "speaker": speaker}
         step_filtered = (
@@ -2209,6 +2231,8 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
 
         elif note == "arm_cue":
             def arm_move():
+                if speaker == "empty_spot":
+                    return {"ok": True, "mode": "empty spot"}
                 if speaker in COZMO_SPEAKERS:
                     return run_cozmo_move(speaker, "arm1", step, live)
                 return control_mod.run_arm_cue(
@@ -2225,6 +2249,8 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
 
         elif note == "nod":
             def nod_move():
+                if speaker == "empty_spot":
+                    return {"ok": True, "mode": "empty spot"}
                 if speaker in COZMO_SPEAKERS:
                     return run_cozmo_move(speaker, "nod1", step, live)
                 return control_mod.run_nod(

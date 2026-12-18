@@ -1,5 +1,5 @@
 # Scripture 2, Play
-- **words:** scripture 2 play, scripture 2, play, start bingo test, start baby brobots, start fart joke, start rapid fire, start brobots ready, system-play, replay, stop run
+- **words:** scripture 2 play, scripture 2, play, start bingo test, start baby brobots, start fart joke, start rapid fire, start brobots ready, start wave call, system-play, replay, stop run
 - **ask:** What's in Scripture 2, Play?
 - **summary:** Scripture 2, Play: Run a song or a saved session. One at a time.
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
@@ -16,9 +16,10 @@
 3. start fart joke, the Fart Joke
 4. start rapid fire, the rapid fire exchanges test
 5. start brobots ready, the Brobots ready move
-6. system-play, a song or part of it: <song> [from <step>] [to <step>] [robot 1|2] [dry] (steps: system-score)
-7. replay, a saved session - add its name
-8. stop run, stops the song playing
+6. start wave call, the audience wave - nods, then arm lifts, down the line and back
+7. system-play, a song or part of it: <song> [from <step>] [to <step>] [robot 1|2] [dry] (steps: system-score)
+8. replay, a saved session - add its name
+9. stop run, stops the song playing
 
 ## Next
 1. Something to change? Go to scripture 3.

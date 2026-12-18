@@ -223,6 +223,9 @@ func gopodTypedToKey(key, text, how string) error {
 	if text == "" {
 		return errors.New("empty text")
 	}
+	if gopodRunAskAnswer(text, how) {
+		return nil
+	}
 	if gopodSystemCommandMatch(text) {
 		if _, target, err := gopodNumpadBrobot(key); err == nil {
 			defer gopodCommandFrom(target)()
@@ -289,7 +292,7 @@ func gopodOperatorLineAs(esn, as, text, how string) error {
 	if gopodWarmupHold(esn, text, how) {
 		return nil
 	}
-	if GopodRecordSessionAnswer(text, how) {
+	if gopodRunAskAnswer(text, how) || GopodRecordSessionAnswer(text, how) {
 		return nil
 	}
 	if gopodStopSessionMatch(text) {

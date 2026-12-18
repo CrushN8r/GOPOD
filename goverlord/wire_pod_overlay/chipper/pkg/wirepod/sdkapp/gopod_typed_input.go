@@ -341,3 +341,17 @@ func gopodLingoHandler(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]string{"said": said, "audio": audio, "note": note})
 	}
 }
+
+// gopodRunAskHandler: POST as, text, wait_seconds - a run asks the operator (KEYS by default) and
+// gets the next line back ("" = no answer in time).
+func gopodRunAskHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "POST only", http.StatusMethodNotAllowed)
+		return
+	}
+	wait, _ := strconv.ParseFloat(r.FormValue("wait_seconds"), 64)
+	if wait <= 0 {
+		wait = 60
+	}
+	w.Write([]byte(wirepod_ttr.GopodRunAsk(r.FormValue("as"), r.FormValue("text"), time.Duration(wait*float64(time.Second)))))
+}

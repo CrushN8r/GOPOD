@@ -143,6 +143,7 @@ One card per run (`game.runs`) - start it, stop it, its song.
 | Fart Joke | `start fart joke` | `stop fart joke` | 03_fart_joke |
 | Rapid Fire | `start rapid fire` | `stop rapid fire` | 04_rapid_fire |
 | Brobots Ready | `start brobots ready` | `stop brobots ready` | 06_brobots_ready |
+| Wave Call | `start wave call` | `stop wave call` | 07_wave_call |
 
 ## The Looks
 

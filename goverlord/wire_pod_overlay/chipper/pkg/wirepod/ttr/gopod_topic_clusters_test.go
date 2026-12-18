@@ -225,7 +225,12 @@ func TestNestedGroupsFromClusters(t *testing.T) {
 	if err := json.Unmarshal(merged, &s); err != nil {
 		t.Fatal(err)
 	}
-	if len(s.Game.Runs) != 5 || len(s.ValuePoints.Funnels) != 3 || len(s.ValuePoints.CoreTopics) == 0 {
+	for i, r := range s.Game.Runs { // every run the cards hold, however many: each has its name
+		if n, _ := r["name"].(string); n == "" {
+			t.Errorf("game run %d has no name", i)
+		}
+	}
+	if len(s.Game.Runs) == 0 || len(s.ValuePoints.Funnels) != 3 || len(s.ValuePoints.CoreTopics) == 0 {
 		t.Errorf("runs %d, funnels %d, core topics %d", len(s.Game.Runs), len(s.ValuePoints.Funnels), len(s.ValuePoints.CoreTopics))
 	}
 	if exp, _ := s.Game.Runs[0]["experience"].(map[string]any); exp == nil || exp["takes"] == nil {
