@@ -63,7 +63,7 @@ def do(cli, what, arg=()):
 
 def connect():
     import pycozmo
-    cli = pycozmo.Client(enable_procedural_face=False)
+    cli = pycozmo.Client(enable_procedural_face=True)  # its eyes: a Cozmo only shows what it is sent
     cli.start()
     cli.connect()
     cli.wait_for_robot(timeout=15)  # the robot finishes starting up first, so the first move is not dropped
@@ -172,7 +172,7 @@ def main():
                 print("COZMO_NO_HELPER")
                 sys.exit(2)
             import pycozmo
-            with pycozmo.connect(enable_procedural_face=False, log_level="WARNING") as cli:
+            with pycozmo.connect(enable_procedural_face=True, log_level="WARNING") as cli:
                 cli.wait_for_robot()
                 time.sleep(0.5)
                 reply = do(cli, what, arg)
