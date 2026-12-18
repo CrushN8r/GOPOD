@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/md5"
 	"encoding/hex"
+	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -13,6 +14,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"testing"
 	"time"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
@@ -63,6 +65,9 @@ func gopodCozmoBridges() map[string]string {
 
 // gopodCozmoRun: a command on a bridge, its output.
 func gopodCozmoRun(bridge, remote string, stdin []byte, limit time.Duration) (string, error) {
+	if testing.Testing() { // tests never reach a real Cozmo
+		return "", errors.New("no Cozmos in tests")
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	cmd := gopodAsOperator(exec.CommandContext(ctx, "ssh", append(append([]string{}, gopodCozmoSSH...), bridge, remote)...))
