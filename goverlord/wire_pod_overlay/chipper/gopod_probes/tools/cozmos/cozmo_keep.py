@@ -49,12 +49,13 @@ def do(cli, what, arg=()):
         cli.move_head(speed)
         time.sleep(hold)
         cli.move_head(0.0)
-    elif what == "arm1":  # a song's arm cue: up, hold, down, hold - the Vectors' run_arm_cue, its hold
-        hold = float(arg[1])
-        cli.set_lift_height(ARM_UP_MM)
+    elif what == "arm1":  # a song's arm cue: up, then down, each for the hold at the speed - the Vectors' run_arm_cue
+        speed, hold = float(arg[0]), float(arg[1])
+        cli.move_lift(speed)
         time.sleep(hold)
-        cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
+        cli.move_lift(-speed)
         time.sleep(hold)
+        cli.move_lift(0.0)
     else:
         raise ValueError("no such move: " + what)
     return "COZMO_%s_OK battery %.2f V" % (what.upper(), cli.battery_voltage)
@@ -90,6 +91,7 @@ def serve():
                 cli = state["cli"]
                 alive = cli is not None and time.time() - getattr(cli, "_gopod_seen", 0) < 20
                 if cli is not None and not alive:
+                    print(time.strftime("%H:%M:%S") + " COZMO_KEEP dropped - no word from the Cozmo for 20 s", flush=True)
                     try:
                         cli.disconnect()
                         cli.stop()
@@ -103,9 +105,10 @@ def serve():
                         cli.add_handler(__import__("pycozmo").event.EvtRobotStateUpdated,
                                         lambda c, *a, **k: setattr(c, "_gopod_seen", time.time()))
                         state["cli"], state["err"] = cli, ""
-                        print("COZMO_KEEP connected", flush=True)
+                        print(time.strftime("%H:%M:%S") + " COZMO_KEEP connected", flush=True)
                     except Exception as e:  # noqa: BLE001
                         state["err"] = str(e) or type(e).__name__
+                        print(time.strftime("%H:%M:%S") + " COZMO_KEEP not connected: " + state["err"], flush=True)
             time.sleep(5)
 
     threading.Thread(target=keep, daemon=True).start()
