@@ -1,6 +1,6 @@
 # the Cozmos
 
-- **words:** cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, git repo, cache pyc, t95, bridge box, cozmo nod, cozmo arm
+- **words:** cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, git repo, cache pyc, t95, bridge box, cozmo 1, cozmo 2
 - **reminder:** Hey, that reminds me... Our interns are getting robot bodies too - two Cozmos.
 - **say 1:** Our interns get two Cozmos - Git Repo, the tech intern, on KP3, and Cache PYC, the display and social media intern, on KP4. Both Cozmos nod and lift their arms like the Brobots; their voices still play on the page.
 - **notes 1:** two Cozmos | Git Repo, tech intern, KP3 | Cache PYC, display and social media intern, KP4 | nod and arm lift like the Brobots, voices on the page

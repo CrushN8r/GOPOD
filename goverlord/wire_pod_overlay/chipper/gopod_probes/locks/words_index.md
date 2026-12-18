@@ -897,7 +897,7 @@
 - words: cache pyc
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
-- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box, cozmo nod, cozmo arm
+- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box, cozmo 1, cozmo 2
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - words: reporters, history
