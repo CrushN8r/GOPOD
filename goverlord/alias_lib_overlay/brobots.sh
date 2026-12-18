@@ -1005,6 +1005,36 @@ gofps() {
     done
 }
 
+# mouth1 - Brobot 1's mouth, under its own eyes while it speaks (its WireOS build): on | off, or the words for it to say;
+# nothing typed: a test line. Off lasts until Brobot 1 restarts.
+mouth1() { _brobot_mouth 1 "$@"; }
+_brobot_mouth() {  # <1|2> [on|off|words]
+    local n="$1" ip serial web val; shift
+    ip="$(_gopod_robot_ip "$n")"; ip="${ip%%:*}"; web="http://$ip:8889"
+    [ -n "$ip" ] || { echo "Brobot $n: no address yet - start Wire-Pod first"; return 1; }
+    val="$(curl -s -m 6 "$web/consolevarget?key=ProcFace_Mouth")"
+    case "$val" in
+        "") echo "Brobot $n: not reached"; return 1 ;;
+        *"not found"*) echo "Brobot $n: its WireOS has no mouth"; return 1 ;;
+    esac
+    case "${*,,}" in
+        on|off)
+            [ "${1,,}" = on ] && val=1 || val=0
+            case "$(curl -s -m 6 "$web/consolevarset?key=ProcFace_Mouth&value=$val")" in
+                true*) echo "Brobot $n: mouth on" ;;
+                false*) echo "Brobot $n: mouth off" ;;
+                *) echo "Brobot $n: not reached"; return 1 ;;
+            esac ;;
+        *)
+            serial="$(_gopod_robot_serial "ESN0$n")"; web="$GOPOD_WIREPOD_BASE_URL/api-sdk"
+            curl -s -m 20 "$web/assume_behavior_control?serial=$serial&priority=high" >/dev/null || { echo "Brobot $n: Wire-Pod isn't answering"; return 1; }
+            sleep 1
+            val="$(curl -s -m 60 -G "$web/say_text" --data-urlencode "serial=$serial" --data-urlencode "text=${*:-One, two, three. Testing the mouth. Four, five, six.}")"
+            curl -s -m 10 "$web/release_behavior_control?serial=$serial" >/dev/null
+            echo "Brobot $n: said it ($val)" ;;
+    esac
+}
+
 # gopower - the performance profile: normal|balanced|high [1|2]
 gopower() {
     local want="$1" which="${2:-1 2}" n ip f
