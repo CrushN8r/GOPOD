@@ -61,9 +61,64 @@ def do(cli, what, arg=()):
     return "COZMO_%s_OK battery %.2f V" % (what.upper(), cli.battery_voltage)
 
 
+# The eyes, at the Cozmo's screen size (128 x 32, each line shown double height): a white square eye
+# with stepped corners, a dark ring inside it, a dark pupil with two shines.
+EYE_W, EYE_H, EYE_LEFTS, EYE_TOP = 50, 26, (10, 68), 3
+EYE_LOOK_X, EYE_LOOK_Y, EYE_DRIFT = 6, 2, 3  # how far the pupils look; how far the pair drifts
+EYE_STEPS, EYE_HOLD, EYE_BLINK_ONE_IN = 4, (15, 75), 3  # frames (30 a second): a glance, a pause
+
+
+def eyes_picture(look=(0, 0), drift=0, open_=1.0):
+    from PIL import Image, ImageDraw
+    im = Image.new("1", (128, 32), 0)
+    d = ImageDraw.Draw(im)
+
+    def stepped(x1, y1, x2, y2, sx, sy, fill):  # a box with two steps at each corner
+        for i, j in ((2, 0), (1, 1), (0, 2)):
+            if y2 - j * sy >= y1 + j * sy:
+                d.rectangle((x1 + i * sx, y1 + j * sy, x2 - i * sx, y2 - j * sy), fill=fill)
+
+    high = max(2, round(EYE_H * open_))
+    for left in EYE_LEFTS:
+        x1, y1 = left + drift, EYE_TOP + (EYE_H - high) // 2
+        x2, y2 = x1 + EYE_W - 1, y1 + high - 1
+        if high < 12:  # nearly shut: a bar
+            d.rectangle((x1, y1, x2, y2), fill=1)
+            continue
+        stepped(x1, y1, x2, y2, 3, 1, 1)
+        stepped(x1 + 3, y1 + 2, x2 - 3, y2 - 2, 3, 1, 0)
+        stepped(x1 + 6, y1 + 3, x2 - 6, y2 - 3, 3, 1, 1)
+        if high < 20:
+            continue
+        px, py = x1 + 14 + look[0], y1 + 7 + look[1]
+        stepped(px, py, px + 21, py + 11, 3, 1, 0)
+        d.rectangle((px + 4, py + 2, px + 9, py + 4), fill=1)
+        d.rectangle((px + 14, py + 8, px + 16, py + 9), fill=1)
+    return im
+
+
+def eyes():  # one picture per frame, or None to keep the last one: glance, pause, sometimes blink
+    import random
+    look, drift = (0, 0), 0
+    yield eyes_picture()
+    while True:
+        to = (random.randint(-EYE_LOOK_X, EYE_LOOK_X), random.randint(-EYE_LOOK_Y, EYE_LOOK_Y))
+        to_drift = random.randint(-EYE_DRIFT, EYE_DRIFT)
+        for i in range(1, EYE_STEPS + 1):
+            at = i / EYE_STEPS
+            yield eyes_picture(tuple(round(a + (b - a) * at) for a, b in zip(look, to)), round(drift + (to_drift - drift) * at))
+        look, drift = to, to_drift
+        for _ in range(random.randint(*EYE_HOLD)):
+            yield None
+        if random.randrange(EYE_BLINK_ONE_IN) == 0:
+            for open_ in (0.6, 0.1, 0.1, 0.6, 1.0):
+                yield eyes_picture(look, drift, open_)
+
+
 def connect():
     import pycozmo
-    cli = pycozmo.Client(enable_procedural_face=True)  # its eyes: a Cozmo only shows what it is sent
+    cli = pycozmo.Client(enable_procedural_face=True)  # a Cozmo only shows what it is sent
+    cli.anim_controller.face_generator = eyes()
     cli.start()
     cli.connect()
     cli.wait_for_robot(timeout=15)  # the robot finishes starting up first, so the first move is not dropped
@@ -173,6 +228,7 @@ def main():
                 sys.exit(2)
             import pycozmo
             with pycozmo.connect(enable_procedural_face=True, log_level="WARNING") as cli:
+                cli.anim_controller.face_generator = eyes()
                 cli.wait_for_robot()
                 time.sleep(0.5)
                 reply = do(cli, what, arg)
