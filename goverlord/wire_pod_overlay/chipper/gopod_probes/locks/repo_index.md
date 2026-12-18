@@ -317,6 +317,7 @@
 ## alias_play_studio/scouts-and-cozmos/README.md
 - Scouts and Cozmos
 - Tour
+- Steps
 - Commandments
 - Next
 

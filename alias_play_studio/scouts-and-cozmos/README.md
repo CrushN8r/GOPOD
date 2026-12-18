@@ -1,8 +1,8 @@
 # Scouts and Cozmos
-- **words:** scoutdanger, scoutvoices, scoutmic, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo voices, guard robots, intern robots
+- **words:** cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo voices, guard robots, intern robots
 - **ask:** What are the Scouts and Cozmos aliases?
 - **about:** the terminal's aliases for the guards' and interns' robot bodies (~/.gopod_alias_lib/brobots.sh); their addresses sit in the private local_config.sh
-- **summary:** The Scouts and Cozmos aliases: scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
+- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
 ---
 
 ## Tour
@@ -14,14 +14,32 @@
 6. “cozmo12” - Cozmo 1 raises the arm, holds it, lowers it; “cozmo22” for Cozmo 2.
 7. “cozmo13” - Git Repo says “test 1 2 3” from Cozmo 1; “cozmo23” - Cache PYC says “test 4 5 6” from Cozmo 2.
 
+8. A run: “cozmo1” alone - wake call, 1 s, 2 nods, 1 s, 1 arm lift, 1 s, then “Hello! I am Git Repo!”. “scout1” alone - wake call, 1 s, then Buzzer's hello.
+9. One step: “cozmo1 2 nods”. Your own run: “cozmo2 wake 1 sleep 3 nods 2 arm lifts 1 audio” - the steps in the order typed.
+
+## Steps
+| Step | Cozmos | Scouts | Does |
+|---|---|---|---|
+| wake | yes | yes | finds the robot and holds it ready; a Cozmo asleep needs its arm lifted by hand first |
+| [N] nods | yes | no | a nod, the wave call's golden speed and hold |
+| [N] arm lifts | yes | no | an arm lift, the wave call's golden speed and hold |
+| [N] sleeps | yes | yes | waits N seconds |
+| [N] audio | yes | yes | “Hello! I am [persona name]!” in the persona's own voice |
+
 ## Commandments
-1. scoutdanger, the danger sound on both Scouts, PNFH then PNFT
-2. scoutvoices, each guard's voice from his own Scout
-3. scoutmic, both Scouts' mics at once: [seconds] (10 if none)
-4. cozmo11 / cozmo21, the head nod on Cozmo 1 / Cozmo 2; prints OK and the Cozmo's battery
-5. cozmo12 / cozmo22, the arm lift on Cozmo 1 / Cozmo 2; up, hold 1.2 s, down
-6. cozmo13 / cozmo23, the intern's own voice with the Cozmo effects, from Cozmo 1 / Cozmo 2
-7. A Cozmo takes one connection at a time: with the Cozmo phone app on it, its alias can't reach it
+1. cozmo1, a run on Cozmo 1 (Git Repo): [N] [step] ... in the order typed; no steps: the full run
+2. cozmo2, the same on Cozmo 2 (Cache PYC)
+3. cozmos, the same on Cozmo 1, then Cozmo 2
+4. scout1, a run on Scout 1 (PNFH, Buzzer): wake, sleeps, audio; no steps: the full run
+5. scout2, the same on Scout 2 (PNFT, Switch)
+6. scouts, the same on Scout 1, then Scout 2
+7. scoutdanger, the danger sound on both Scouts, PNFH then PNFT
+8. scoutvoices, each guard's voice from his own Scout
+9. scoutmic, both Scouts' mics at once: [seconds] (10 if none)
+10. cozmo11 / cozmo21, the head nod on Cozmo 1 / Cozmo 2; prints OK and the Cozmo's battery
+11. cozmo12 / cozmo22, the arm lift on Cozmo 1 / Cozmo 2; up, hold 1.2 s, down
+12. cozmo13 / cozmo23, the intern's own voice with the Cozmo effects, from Cozmo 1 / Cozmo 2
+13. A Cozmo takes one connection at a time: with the Cozmo phone app on it, its alias can't reach it
 
 ## Next
 1. The Brobots set for the show? Go to brobots-settings.

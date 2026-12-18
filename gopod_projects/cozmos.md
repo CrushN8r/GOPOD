@@ -11,7 +11,7 @@
 Two Cozmos as the interns' robot bodies: Git Repo (KP3) and Cache PYC (KP4). A Cozmo talks only on its own Wi-Fi, so each gets its own bridge box - a T95 with a cable to the home network and a USB Wi-Fi stick to its Cozmo, running PyCozmo.
 
 ## Now
-1. Both Cozmos nod, lift their arms and talk in their intern's own voice with a Cozmo-style sound (aliases cozmo11-13 and cozmo21-23, see [Scouts and Cozmos](../alias_play_studio/scouts-and-cozmos/README.md)).
+1. Both Cozmos nod, lift their arms and talk in their intern's own voice with a Cozmo-style sound (aliases cozmo1, cozmo2 and cozmos play one step or a whole run, see [Scouts and Cozmos](../alias_play_studio/scouts-and-cozmos/README.md)).
 2. One bridge box is set up; a laptop stands in for the second.
 
 ## Next

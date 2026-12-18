@@ -99,7 +99,7 @@
 - words: workbench words, desk start
 
 ## alias_play_studio/scouts-and-cozmos/README.md
-- words: scouts and cozmos
+- words: scouts and cozmos, steps
 
 ## alias_play_studio/songs/README.md
 - words: songs

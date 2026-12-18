@@ -1143,7 +1143,8 @@ scoutmic() {
 # cozmo11 nod / cozmo12 arm lift / cozmo13 "Test 1 2 3" - Cozmo 1
 # cozmo21 nod / cozmo22 arm lift / cozmo23 "Test 4 5 6" - Cozmo 2
 _cozmo_host() { [ "$1" = 1 ] && echo "$GOPOD_COZMO_GIT_REPO_HOST" || echo "$GOPOD_COZMO_CACHE_PYC_HOST"; }
-_cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+# one shared connection per bridge, the songs' own (run_golden_song_001.py): a new login costs the T95 over a second
+_cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ControlMaster=auto -o ControlPath=/tmp/gopod_cozmo_ssh_%C -o ControlPersist=600 -o ServerAliveInterval=5"
 # Each Cozmo's bridge keeps its stay-connected helper (cozmo_keep.py, GOPOD's own tool) - the
 # aliases go through it, so they never fight GOPOD for the Cozmo; no helper running, it connects itself.
 _cozmo_tool="$HOME/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/cozmo_keep.py"
@@ -1162,3 +1163,88 @@ cozmo13() { _cozmo_say 1 kp3_test.wav; }
 cozmo21() { _cozmo_move 2 nod; }
 cozmo22() { _cozmo_move 2 arm; }
 cozmo23() { _cozmo_say 2 kp4_test.wav; }
+
+# The robots' runs: one step or many, in the order typed - "[N] [step]", N left out is 1.
+#   cozmo1 2 nods        cozmo2 wake 1 sleep 2 nods 1 sleep 1 arm lift 1 sleep 1 audio        scouts wake 1 sleep 1 audio
+# Steps: wake | nods | arms (arm lifts) | sleeps (seconds) | audio ("Hello! I am <persona name>!"). Nothing typed = the full run.
+# The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
+_robot_run() {  # <cozmo|scout> <1|2> [steps]
+  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" count=1 w i
+  shift 2
+  if [ "$kind" = cozmo ]; then steps="wake|nod|arm|sleep|audio"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio"; fi
+  [ $# -eq 0 ] && set -- $full
+  local -a todo=()
+  for w in "$@"; do  # every word is checked before anything moves
+    w="${w,,}"
+    case "$w" in
+      lift|lifts|call|play) continue ;;  # "arm lift", "wake call", "audio play"
+      nods|arms|sleeps|audios) w="${w%s}" ;;
+      second|seconds) w=sleep ;;
+    esac
+    if [[ "$w" =~ ^[0-9]+([.][0-9]+)?$ ]]; then count="$w"; continue; fi
+    if [[ ! "|$steps|" == *"|$w|"* ]] || { [ "$w" != sleep ] && [[ ! "$count" =~ ^[0-9]+$ ]]; }; then
+      echo "$label: don't know \"$count $w\" - nothing done. Steps: [N] ${steps//|/, }"; return 1
+    fi
+    todo+=("$count $w"); count=1
+  done
+  for w in "${todo[@]}"; do
+    count="${w% *}"; w="${w#* }"
+    if [ "$w" = sleep ]; then echo "$label: sleep $count s"; sleep "$count"; continue; fi
+    for ((i = 0; i < count; i++)); do "_${kind}_step" "$n" "$w" || return 1; done
+  done
+}
+
+_cozmo_step() {  # <1|2> <wake|nod|arm|audio>
+  local h out keep="python3 .gopod_cozmo/cozmo_keep.py" wav=kp3_hello.wav i; h="$(_cozmo_host "$1")"
+  [ "$1" = 2 ] && wav=kp4_hello.wav
+  case "$2" in
+    wake)  # its helper running and the Cozmo connected; a sleeping Cozmo needs a hand
+      _cozmo_put "$h" 2>/dev/null || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
+      for i in 1 2 3 4 5 6; do
+        out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
+        case "$out" in
+          COZMO_UP*) echo "Cozmo $1: awake, ${out#COZMO_UP }"; return 0 ;;
+          COZMO_NO_HELPER*) ssh -n $_cozmo_ssh_opts "$h" "pgrep -f '[c]ozmo_keep.py serve' >/dev/null || (m=serve; cd .gopod_cozmo && setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null &)" ;;
+        esac
+        sleep 5
+      done
+      echo "Cozmo $1: asleep - lift its arm up and down until its face shows the network screen, then run this again"; return 1 ;;
+    nod|arm) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep ${2}1 $(_cozmo_golden "$2")" 2>&1)" ;;
+    audio) out="$(ssh $_cozmo_ssh_opts "$h" "$keep play" < "$HOME/.gopod_alias_lib/cozmos/$wav" 2>&1)" ;;
+  esac
+  case "$out" in
+    *_OK*) echo "Cozmo $1: $2, ${out#*_OK }" ;;
+    *) echo "Cozmo $1: $2 not done (${out:-no answer})"; return 1 ;;
+  esac
+}
+
+_cozmo_golden() {  # the wave call's "speed hold" for nod or arm
+  python3 -c '
+import json, sys
+m = json.load(open(sys.argv[1]))["moves"][{"nod": "nod", "arm": "arm_cue"}[sys.argv[2]]]
+print(m["speed"], m["hold_seconds"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/07_wave_call/knobs.json" "$1"
+}
+
+_scout_step() {  # <1|2> <wake|audio>
+  local h="$GOPOD_SCOUT_PNFH_HOST" wav=pnfh_hello.wav i
+  if [ "$1" = 2 ]; then h="$GOPOD_SCOUT_PNFT_HOST"; wav=pnft_hello.wav; fi
+  if [ "$2" = wake ]; then  # on the network and its speaker's side answering
+    for i in 1 2 3 4 5; do
+      timeout 3 bash -c "exec 3<>/dev/tcp/$h/11311" 2>/dev/null && { echo "Scout $1: awake"; return 0; }
+      sleep 2
+    done
+    echo "Scout $1: not on the network - switch it off and on, then run this again"; return 1
+  fi
+  if (cd "$HOME/.gopod_alias_lib/scouts" && python3 scout_play.py "$h" "$wav" >/dev/null 2>&1); then
+    echo "Scout $1: audio"
+  else
+    echo "Scout $1: audio not done"; return 1
+  fi
+}
+
+cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
+cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
+cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
+scout1() { _robot_run scout 1 "$@"; }          # INTEL 404 PNFH
+scout2() { _robot_run scout 2 "$@"; }          # INTEL 404 PNFT
+scouts() { scout1 "$@"; scout2 "$@"; }         # one after the other
