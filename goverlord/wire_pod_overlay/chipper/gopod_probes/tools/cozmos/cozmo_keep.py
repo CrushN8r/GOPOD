@@ -1,0 +1,184 @@
+"""A Cozmo's stay-connected helper - its wake call. Runs on the machine joined to the Cozmo's Wi-Fi
+(the T95 for Cozmo 1, the laptop for Cozmo 2), keeps the Cozmo connected and awake, and does what
+GOPOD asks, one thing at a time.
+
+  python3 cozmo_keep.py serve        the helper: connects, stays connected, reconnects if dropped
+  python3 cozmo_keep.py status       "COZMO_UP battery 4.20 V" / "COZMO_DOWN ..." (exit 1) / no helper (exit 2)
+  python3 cozmo_keep.py play < wav   plays a 22,050 Hz mono 16-bit WAV from stdin
+  python3 cozmo_keep.py nod | arm    the Vectors' head nod / arm lift (their test moves)
+  python3 cozmo_keep.py nod1 S H     a song's nod (speed, hold); arm1 S H - a song's arm cue
+
+play, nod and arm go through the helper when it's running, else connect on their own."""
+import os
+import socket
+import sys
+import tempfile
+import threading
+import time
+
+SOCK = os.path.join(tempfile.gettempdir(), "gopod_cozmo_keep.sock")
+VOLUME = 65535  # 0..65535, loudest
+
+# The Vectors' test moves (run_robot_control_song_001.py), same speeds and holds.
+NOD_SPEED, NOD_LEAD_IN_SPEED, NOD_LEG = 3, 2, 0.36
+NOD = [(0, 0.3), (NOD_LEAD_IN_SPEED, 0.3), (0, 0.4), (-NOD_SPEED, NOD_LEG), (NOD_SPEED, NOD_LEG), (0, 0.5),
+       (-NOD_SPEED, NOD_LEG), (NOD_SPEED, NOD_LEG), (0, 0.6)]
+ARM_UP_MM = 55.0
+ARM = [("rest", 0.3), ("up", 0.6), ("up", 1.2), ("rest", 0.8)]
+
+
+def do(cli, what, arg=()):
+    import pycozmo
+    if what == "play":
+        cli.set_volume(VOLUME)
+        cli.play_audio(arg[0])
+        cli.wait_for(pycozmo.event.EvtAudioCompleted, timeout=120)
+    elif what == "nod":
+        for speed, hold in NOD:
+            cli.move_head(float(speed))
+            time.sleep(hold)
+        cli.move_head(0.0)
+    elif what == "arm":
+        for where, hold in ARM:
+            cli.set_lift_height(ARM_UP_MM if where == "up" else pycozmo.MIN_LIFT_HEIGHT.mm)
+            time.sleep(hold)
+    elif what == "nod1":  # a song's nod: one down, one up - the Vectors' run_nod, its speed and hold
+        speed, hold = float(arg[0]), float(arg[1])
+        cli.move_head(-speed)
+        time.sleep(hold)
+        cli.move_head(speed)
+        time.sleep(hold)
+        cli.move_head(0.0)
+    elif what == "arm1":  # a song's arm cue: up, hold, down, hold - the Vectors' run_arm_cue, its hold
+        hold = float(arg[1])
+        cli.set_lift_height(ARM_UP_MM)
+        time.sleep(hold)
+        cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
+        time.sleep(hold)
+    else:
+        raise ValueError("no such move: " + what)
+    return "COZMO_%s_OK battery %.2f V" % (what.upper(), cli.battery_voltage)
+
+
+def connect():
+    import pycozmo
+    cli = pycozmo.Client(enable_procedural_face=False)
+    cli.start()
+    cli.connect()
+    cli.wait_for_robot(timeout=15)  # the robot finishes starting up first, so the first move is not dropped
+    time.sleep(0.5)
+    return cli
+
+
+def serve():
+    import logging
+    logging.getLogger("pycozmo").setLevel(logging.WARNING)
+    try:
+        os.unlink(SOCK)
+    except FileNotFoundError:
+        pass
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    srv.bind(SOCK)
+    os.chmod(SOCK, 0o600)
+    srv.listen(4)
+    state = {"cli": None, "err": "starting"}
+    lock = threading.Lock()
+
+    def keep():  # connect, and reconnect when the Cozmo drops off
+        while True:
+            with lock:
+                cli = state["cli"]
+                alive = cli is not None and time.time() - getattr(cli, "_gopod_seen", 0) < 20
+                if cli is not None and not alive:
+                    try:
+                        cli.disconnect()
+                        cli.stop()
+                    except Exception:  # noqa: BLE001
+                        pass
+                    state["cli"] = None
+                if state["cli"] is None:
+                    try:
+                        cli = connect()
+                        cli._gopod_seen = time.time()
+                        cli.add_handler(__import__("pycozmo").event.EvtRobotStateUpdated,
+                                        lambda c, *a, **k: setattr(c, "_gopod_seen", time.time()))
+                        state["cli"], state["err"] = cli, ""
+                        print("COZMO_KEEP connected", flush=True)
+                    except Exception as e:  # noqa: BLE001
+                        state["err"] = str(e) or type(e).__name__
+            time.sleep(5)
+
+    threading.Thread(target=keep, daemon=True).start()
+    while True:
+        conn, _ = srv.accept()
+        with conn:
+            data = b""
+            while b"\n" not in data:
+                chunk = conn.recv(4096)
+                if not chunk:
+                    break
+                data += chunk
+            line, _, _ = data.partition(b"\n")
+            what, *arg = line.decode().strip().split(" ")
+            with lock:
+                cli = state["cli"]
+                if cli is None:
+                    reply = "COZMO_DOWN " + state["err"]
+                elif what == "status":
+                    reply = "COZMO_UP battery %.2f V" % cli.battery_voltage
+                else:
+                    try:
+                        reply = do(cli, what, arg)
+                    except Exception as e:  # noqa: BLE001 - drop it; keep() reconnects
+                        reply = "COZMO_DOWN " + (str(e) or type(e).__name__)
+                        cli._gopod_seen = 0
+            conn.sendall((reply + "\n").encode())
+
+
+def ask(line):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(150)
+    s.connect(SOCK)
+    s.sendall((line + "\n").encode())
+    out = b""
+    while not out.endswith(b"\n"):
+        chunk = s.recv(4096)
+        if not chunk:
+            break
+        out += chunk
+    return out.decode().strip()
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if what == "serve":
+        serve()
+        return
+    wav = None
+    arg = sys.argv[2:]
+    if what == "play":
+        fd, wav = tempfile.mkstemp(suffix=".wav", prefix="gopod_cozmo_")
+        with os.fdopen(fd, "wb") as f:
+            f.write(sys.stdin.buffer.read())
+        arg = [wav]
+    try:
+        try:
+            reply = ask(" ".join([what] + arg))
+        except (FileNotFoundError, ConnectionRefusedError):
+            if what == "status":
+                print("COZMO_NO_HELPER")
+                sys.exit(2)
+            import pycozmo
+            with pycozmo.connect(enable_procedural_face=False, log_level="WARNING") as cli:
+                cli.wait_for_robot()
+                time.sleep(0.5)
+                reply = do(cli, what, arg)
+        print(reply)
+        sys.exit(1 if reply.startswith("COZMO_DOWN") else 0)
+    finally:
+        if wav:
+            os.unlink(wav)
+
+
+if __name__ == "__main__":
+    main()

@@ -88,8 +88,14 @@ func gopodBatteryWatch() {
 		for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
 			gopodBatteryCheck(esn)
 		}
-		gopodFolderCheck() // the guards' folder check (gopod_folder_watch.go)
-		gopodScoutCheck()  // the guards' Scouts (gopod_scouts.go)
+		gopodFolderCheck()                                  // the guards' folder check (gopod_folder_watch.go)
+		gopodScoutCheck()                                   // the guards' Scouts (gopod_scouts.go)
+		if gopodCozmoChecking.CompareAndSwap(false, true) { // the interns' Cozmos (gopod_cozmos.go) - a slow bridge never holds up the watch
+			go func() {
+				defer gopodCozmoChecking.Store(false)
+				gopodCozmoCheck()
+			}()
+		}
 	}
 }
 

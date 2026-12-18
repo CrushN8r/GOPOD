@@ -569,6 +569,48 @@
 - SECTION: CLOSING
 - STEP brobots_exit_0301
 
+## goverlord/runtime/songs/07_wave_call/story.md
+- Wave call
+- SECTION: OPENING
+- STEP brobots_wake_0101
+- SECTION: NODS
+- STEP spot1_nod_0201
+- STEP gap_0202
+- STEP spot2_nod_0203
+- STEP gap_0204
+- STEP spot3_nod_0205
+- STEP gap_0206
+- STEP spot4_nod_0207
+- STEP gap_0208
+- STEP spot3_nod_0209
+- STEP gap_0210
+- STEP spot2_nod_0211
+- STEP gap_0212
+- STEP spot1_nod_0213
+- STEP gap_0214
+- STEP spot2_nod_0215
+- STEP gap_0216
+- STEP spot3_nod_0217
+- STEP gap_0218
+- STEP spot4_nod_0219
+- STEP gap_0220
+- STEP spot3_nod_0221
+- STEP gap_0222
+- STEP spot2_nod_0223
+- STEP gap_0224
+- STEP spot1_nod_0225
+- STEP gap_0301
+- SECTION: ARMS
+- STEP spot1_arm_cue_0401
+- STEP gap_0402
+- STEP spot2_arm_cue_0403
+- STEP gap_0404
+- STEP spot3_arm_cue_0405
+- STEP gap_0406
+- STEP spot4_arm_cue_0407
+- STEP gap_0408
+- STEP spot3_arm_cue_0409
+
 ## goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 - Soundtrack attribution — brobots_baby_robots_sleep
 - Get the audio
@@ -668,6 +710,9 @@
 - Probe tools
 - Cards
 - Folders
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/README.md
+- Cozmos
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - GOPOD direct

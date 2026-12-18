@@ -1144,12 +1144,17 @@ scoutmic() {
 # cozmo21 nod / cozmo22 arm lift / cozmo23 "Test 4 5 6" - Cozmo 2
 _cozmo_host() { [ "$1" = 1 ] && echo "$GOPOD_COZMO_GIT_REPO_HOST" || echo "$GOPOD_COZMO_CACHE_PYC_HOST"; }
 _cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+# Each Cozmo's bridge keeps its stay-connected helper (cozmo_keep.py, GOPOD's own tool) - the
+# aliases go through it, so they never fight GOPOD for the Cozmo; no helper running, it connects itself.
+_cozmo_tool="$HOME/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/cozmo_keep.py"
+_cozmo_put() { ssh $_cozmo_ssh_opts "$1" "mkdir -p .gopod_cozmo && cat > .gopod_cozmo/cozmo_keep.py.new && (cmp -s .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py && rm .gopod_cozmo/cozmo_keep.py.new || mv .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py)" < "$_cozmo_tool"; }
 _cozmo_move() {
-  ssh $_cozmo_ssh_opts "$(_cozmo_host "$1")" "python3 - $2" < "$HOME/.gopod_alias_lib/cozmos/cozmo_move.py" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
+  local h; h="$(_cozmo_host "$1")"
+  _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py $2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
 }
 _cozmo_say() {
-  local d="$HOME/.gopod_alias_lib/cozmos" h; h="$(_cozmo_host "$1")"
-  scp -q $_cozmo_ssh_opts "$d/cozmo_say.py" "$d/$2" "$h:/tmp/" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 /tmp/cozmo_say.py /tmp/$2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
+  local h; h="$(_cozmo_host "$1")"
+  _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py play" < "$HOME/.gopod_alias_lib/cozmos/$2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
 }
 cozmo11() { _cozmo_move 1 nod; }
 cozmo12() { _cozmo_move 1 arm; }

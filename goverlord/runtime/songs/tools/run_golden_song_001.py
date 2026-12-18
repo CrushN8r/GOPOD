@@ -119,6 +119,9 @@ SONG_REGISTRY["brobots_rapid_fire"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 
+# the wave call: any robot may be missing or drop out - nothing stops the wave (a missing spot keeps its beat empty)
+SONG_REGISTRY["wave_call"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes=set())
+
 DEFAULT_SONG_ID = "brobots_baby_robots_sleep"
 
 
@@ -351,6 +354,7 @@ def load_golden_song(song_dir, control_mod, _seen=None):
         "section_pictures": knobs.get("section_pictures", {}),
         "narrator_single": bool(knobs.get("narrator_single")),
         "narrator_words": _narrator_words(song_dir),
+        "lineup": ask_lineup(knobs),
         "steps": steps,
     }
 
@@ -390,7 +394,83 @@ def _narrator_words(song_dir):
         return {}
 
 
+COZMO_SPEAKERS = {"cozmo_1": ("GIT REPO", "Cozmo 1"), "cozmo_2": ("CACHE PYC", "Cozmo 2")}
+
+LINEUP_ROBOTS = {"1": "brobot_1", "2": "brobot_2", "3": "cozmo_1", "4": "cozmo_2"}
+LINEUP_DEFAULT = "11223344"
+
+
+def lineup_from_code(code):
+    """a line-up code: four [robot 1-4][position 1-4] pairs (robot 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1,
+    4 Cozmo 2; position 1-4 left to right), e.g. 11223344. Not four clean pairs - the default."""
+    code = "".join(ch for ch in str(code or "") if ch.isdigit())
+    pairs = [code[i:i + 2] for i in range(0, len(code), 2)]
+    if len(pairs) != 4 or len({p[0] for p in pairs}) != 4 or len({p[1] for p in pairs}) != 4 \
+            or not all(p[0] in LINEUP_ROBOTS and p[1] in "1234" for p in pairs):
+        if code:
+            print(f"LINEUP {code!r} isn't four robot-position pairs - using {LINEUP_DEFAULT}", flush=True)
+        code = LINEUP_DEFAULT
+        pairs = [code[i:i + 2] for i in range(0, 8, 2)]
+    return {f"spot_{p[1]}": LINEUP_ROBOTS[p[0]] for p in pairs}
+
+
+def ask_lineup(knobs):
+    """a song with a lineup asks which robot stands where (GOPOD_LINEUP, else typed at the terminal);
+    no answer - the song's default (11223344)."""
+    if not knobs.get("lineup_ask"):
+        return knobs.get("lineup", {})
+    default = knobs.get("lineup_default", LINEUP_DEFAULT)
+    code = os.getenv("GOPOD_LINEUP", "")
+    if not code and sys.stdin.isatty():
+        try:
+            code = input(f"Line-up, robot then position, left to right (Enter = {default}): ").strip()
+        except EOFError:
+            code = ""
+    lineup = lineup_from_code(code or default)
+    print("LINEUP " + " ".join(f"{k}={v}" for k, v in sorted(lineup.items())), flush=True)
+    return lineup
+
+
+def _cozmo_bridge(speaker):
+    """a Cozmo speaker's bridge - the machine on its Wi-Fi, from local_config (settings: cozmos)."""
+    cz = load_brobots_settings().get("cozmos", {})
+    intern = COZMO_SPEAKERS[speaker][0]
+    key = cz.get("hosts", {}).get(intern, "")
+    path = os.path.expanduser(cz.get("local_config", ""))
+    try:
+        for line in open(path):
+            m = re.match(r"\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=[\"']?([^\"'\s#]+)", line)
+            if m and m.group(1) == key:
+                return m.group(2)
+    except OSError:
+        pass
+    return ""
+
+
+def run_cozmo_move(speaker, move, step, live):
+    """a nod or arm cue on a Cozmo: its stay-connected helper does it (cozmo_keep.py nod1/arm1, the
+    step's speed and hold); no bridge or no Cozmo - not done, the song goes on."""
+    if not live:
+        return {"ok": True, "mode": "dry", "robot": speaker}
+    bridge = _cozmo_bridge(speaker)
+    if not bridge:
+        return {"ok": False, "error": f"{speaker}: no bridge in local_config"}
+    cz = load_brobots_settings().get("cozmos", {})
+    tool = os.path.join(cz.get("remote_dir", ".gopod_cozmo"), os.path.basename(cz.get("tool", "cozmo_keep.py")))
+    cmd = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no",
+           "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR", bridge,
+           f"python3 {tool} {move} {step.get('speed', 2)} {step.get('hold_seconds', 0.35)}"]
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": f"{speaker}: no answer"}
+    text = (out.stdout + out.stderr).strip()
+    return {"ok": out.returncode == 0 and "_OK" in text, "output": text[-200:]}
+
+
 def _serial_and_name(mod, speaker):
+    if speaker in COZMO_SPEAKERS:
+        return "", COZMO_SPEAKERS[speaker][1]
     if speaker == "brobot_2":
         return mod.BROBOT_2_SERIAL, "Brobot 2"
     return mod.BROBOT_1_SERIAL, "Brobot 1"
@@ -1518,7 +1598,7 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
 _WARN_ON_FAILURE_NOTES = {"rattle", "brobots_ready_together", "arm_cue", "nod", "animation", "picture"}
 
 
-STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator"}
+STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4"}  # a spot: the robot standing there (a song's lineup)
 STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "pause",
                    "wake": "wake_both", "ready": "brobots_ready_together",
                    "sleep": "sleep_both", "exit": "exit",
@@ -1919,6 +1999,7 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             robots.close()
             return _finalize(log, tag)
         speaker = synthesized_speaker if synthesized_speaker else (step.get("speaker") or "brobot_1")
+        speaker = (song.get("lineup") or {}).get(speaker, speaker)  # a spot ("spot_1") is the robot standing there
         serial, name = _serial_and_name(mod, speaker)
         entry = {"step_id": step_id, "note": note, "speaker": speaker}
         step_filtered = (
@@ -2128,6 +2209,8 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
 
         elif note == "arm_cue":
             def arm_move():
+                if speaker in COZMO_SPEAKERS:
+                    return run_cozmo_move(speaker, "arm1", step, live)
                 return control_mod.run_arm_cue(
                     mod, serial, step["cycles"], step["hold_seconds"], live,
                     speed=step["speed"], manage_control=manage_control,
@@ -2142,6 +2225,8 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
 
         elif note == "nod":
             def nod_move():
+                if speaker in COZMO_SPEAKERS:
+                    return run_cozmo_move(speaker, "nod1", step, live)
                 return control_mod.run_nod(
                     mod, serial, step["hold_seconds"], live,
                     speed=step["speed"], manage_control=manage_control,

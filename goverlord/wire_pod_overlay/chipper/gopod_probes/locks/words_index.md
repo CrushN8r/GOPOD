@@ -203,6 +203,9 @@
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - words: brobots ready, section ready, step host arm cue 0201, step brat arm cue 0202, step host nod 0203, step brat nod 0203, step brobots ready 0204
 
+## goverlord/runtime/songs/07_wave_call/story.md
+- words: wave call, section nods, step spot1 nod 0201, step gap 0202, step spot2 nod 0203, step gap 0204, step spot3 nod 0205, step gap 0206, step spot4 nod 0207, step gap 0208, step spot3 nod 0209, step gap 0210, step spot2 nod 0211, step gap 0212, step spot1 nod 0213, step gap 0214, step spot2 nod 0215, step gap 0216, step spot3 nod 0217, step gap 0218, step spot4 nod 0219, step gap 0220, step spot3 nod 0221, step gap 0222, step spot2 nod 0223, step gap 0224, step spot1 nod 0225, step gap 0301, section arms, step spot1 arm cue 0401, step gap 0402, step spot2 arm cue 0403, step gap 0404, step spot3 arm cue 0405, step gap 0406, step spot4 arm cue 0407, step gap 0408, step spot3 arm cue 0409
+
 ## goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 - words: soundtrack attribution, get the audio, chosen track, license attribution text, pixabay content license summary, audio file itself
 
@@ -247,6 +250,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/README.md
 - words: tools, probe tools
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/README.md
+- words: cozmos
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 - words: gopoddirect, gopod direct

@@ -99,6 +99,15 @@
     "lead_in_seconds": 1.5,
     "song_sounds": ["danger-will-robinson.wav"]
   },
+  "cozmos": {
+    "local_config": "~/.gopod_alias_lib/local_config.sh",
+    "hosts": {"GIT REPO": "GOPOD_COZMO_GIT_REPO_HOST", "CACHE PYC": "GOPOD_COZMO_CACHE_PYC_HOST"},
+    "tool": "gopod_probes/tools/cozmos/cozmo_keep.py",
+    "remote_dir": ".gopod_cozmo",
+    "pitch_cents": 420,
+    "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
+    "lead_in_seconds": 0.3
+  },
   "sleep_beats": {
     "families": {
       "sleep": [

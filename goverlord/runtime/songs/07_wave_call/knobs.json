@@ -1,0 +1,537 @@
+{
+  "song_id": "wave_call",
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "touch_interrupt_off": true,
+  "llm_warmup": false,
+  "lineup_ask": true,
+  "lineup_default": "11223344",
+  "lineup_about": "The runner asks which robot stands where, left to right: four [robot 1-4][position 1-4] pairs. Robots: 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1 (Git Repo), 4 Cozmo 2 (Cache PYC). 11223344 = Brobot 1, Brobot 2, Cozmo 1, Cozmo 2 - the default when nothing is given. The wave stays 1 2 3 4 3 2 1 whoever stands where.",
+  "wave_about": "One cycle 1 2 3 4 3 2 1, twice: nods (a beat of 0.4 s), then arm lifts (a beat of 1.3 s) - each move starts with the next (with_next), so the moves overlap down the line; a beat is at least half a move, so a spot's next move never starts before its last one ends. The move values are the global knobs' (global_knobs.json).",
+  "moves": {},
+  "steps": [
+    {
+      "step_id": "brobots_wake_0101",
+      "note": "wake_both",
+      "speaker": "brobot_1",
+      "settle_seconds": 1.5,
+      "buffer_after": 0.0,
+      "section": "OPENING",
+      "tempo_factor": 0.0
+    },
+    {
+      "step_id": "spot1_nod_0201",
+      "note": "nod",
+      "speaker": "spot_1",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0202",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_nod_0203",
+      "note": "nod",
+      "speaker": "spot_2",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0204",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_nod_0205",
+      "note": "nod",
+      "speaker": "spot_3",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0206",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_nod_0207",
+      "note": "nod",
+      "speaker": "spot_4",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0208",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_nod_0209",
+      "note": "nod",
+      "speaker": "spot_3",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0210",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_nod_0211",
+      "note": "nod",
+      "speaker": "spot_2",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0212",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_nod_0213",
+      "note": "nod",
+      "speaker": "spot_1",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0214",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_nod_0215",
+      "note": "nod",
+      "speaker": "spot_2",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0216",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_nod_0217",
+      "note": "nod",
+      "speaker": "spot_3",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0218",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_nod_0219",
+      "note": "nod",
+      "speaker": "spot_4",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0220",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_nod_0221",
+      "note": "nod",
+      "speaker": "spot_3",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0222",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_nod_0223",
+      "note": "nod",
+      "speaker": "spot_2",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0224",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_nod_0225",
+      "note": "nod",
+      "speaker": "spot_1",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "gap_0301",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.0,
+      "gap_label": "before_arms",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_arm_cue_0401",
+      "note": "arm_cue",
+      "speaker": "spot_1",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0402",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_arm_cue_0403",
+      "note": "arm_cue",
+      "speaker": "spot_2",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0404",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_arm_cue_0405",
+      "note": "arm_cue",
+      "speaker": "spot_3",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0406",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_arm_cue_0407",
+      "note": "arm_cue",
+      "speaker": "spot_4",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0408",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_arm_cue_0409",
+      "note": "arm_cue",
+      "speaker": "spot_3",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0410",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_arm_cue_0411",
+      "note": "arm_cue",
+      "speaker": "spot_2",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0412",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_arm_cue_0413",
+      "note": "arm_cue",
+      "speaker": "spot_1",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0414",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_arm_cue_0415",
+      "note": "arm_cue",
+      "speaker": "spot_2",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0416",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_arm_cue_0417",
+      "note": "arm_cue",
+      "speaker": "spot_3",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0418",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_arm_cue_0419",
+      "note": "arm_cue",
+      "speaker": "spot_4",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0420",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_arm_cue_0421",
+      "note": "arm_cue",
+      "speaker": "spot_3",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0422",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_arm_cue_0423",
+      "note": "arm_cue",
+      "speaker": "spot_2",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0424",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_arm_cue_0425",
+      "note": "arm_cue",
+      "speaker": "spot_1",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "brobots_exit_0601",
+      "note": "exit",
+      "speaker": "brobot_1",
+      "section": "CLOSING",
+      "tempo_factor": 0.0
+    }
+  ]
+}

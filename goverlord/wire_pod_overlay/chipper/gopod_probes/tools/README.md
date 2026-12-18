@@ -8,4 +8,5 @@
 1. [GOPOD direct](gopoddirect/README.md)
 
 ## Folders
-1. [Scouts](scouts/README.md)
+1. [Cozmos](cozmos/README.md)
+2. [Scouts](scouts/README.md)

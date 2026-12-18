@@ -1069,6 +1069,19 @@ type gopodBrobotsSettingsFile struct {
 		LeadInSeconds float64           `json:"lead_in_seconds"`
 		SongSounds    []string          `json:"song_sounds"`
 	} `json:"scouts"`
+	// Cozmos: the interns' own robot bodies. Each Cozmo's bridge (the machine on its Wi-Fi) lives
+	// in local_config; its stay-connected helper (the tool) keeps the Cozmo awake. Found by the
+	// interns' quiet check, an intern's voice plays on his Cozmo with the Cozmo effect - not
+	// found, on the page.
+	Cozmos struct {
+		LocalConfig   string            `json:"local_config"`
+		Hosts         map[string]string `json:"hosts"`
+		Tool          string            `json:"tool"`
+		RemoteDir     string            `json:"remote_dir"`
+		PitchCents    float64           `json:"pitch_cents"`
+		FxChain       string            `json:"fx_chain"`
+		LeadInSeconds float64           `json:"lead_in_seconds"`
+	} `json:"cozmos"`
 	Math struct {
 		Enabled              bool              `json:"enabled"`
 		Trigger              string            `json:"trigger"`

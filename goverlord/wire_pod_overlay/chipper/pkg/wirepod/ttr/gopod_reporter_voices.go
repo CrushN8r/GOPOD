@@ -563,8 +563,9 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 			seconds += djentSeconds + rv.GapSeconds
 		}
 	}
-	scout, scoutAddr := gopodScoutFor(host) // a guard whose Scout is found: his Scout says it, the page stays silent
-	if scout != "" {
+	scout, scoutAddr := gopodScoutFor(host)   // a guard whose Scout is found: his Scout says it, the page stays silent
+	cozmo, cozmoBridge := gopodCozmoFor(host) // an intern whose Cozmo is found: his Cozmo says it, the page stays silent
+	if scout != "" || cozmo != "" {
 		GopodChatFeedAdd(rv.Role, gopodScoutMuted(page))
 	} else {
 		GopodChatFeedAdd(rv.Role, gopodWithVolumeShare(page))
@@ -580,6 +581,10 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 	if scout != "" {
 		at := ends.Add(-gopodSecondsToDuration(seconds+rv.GapSeconds) + gopodSecondsToDuration(rv.PageLagSeconds))
 		go gopodScoutSay(scout, scoutAddr, gopodScoutFile(page), at)
+	}
+	if cozmo != "" {
+		at := ends.Add(-gopodSecondsToDuration(seconds+rv.GapSeconds) + gopodSecondsToDuration(rv.PageLagSeconds))
+		go gopodCozmoSay(cozmo, cozmoBridge, gopodScoutFile(page), at)
 	}
 	if !wait {
 		return true

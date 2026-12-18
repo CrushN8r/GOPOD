@@ -320,6 +320,7 @@
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_mission_lock_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_mission_lock_test.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_flat_check.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_flat_check.go",
     "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_flat_check_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_flat_check_test.go",
-    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_facts_last_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_facts_last_test.go"
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_facts_last_test.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_facts_last_test.go",
+    "/home/goverlord/wire-pod/chipper/pkg/wirepod/ttr/gopod_cozmos.go": "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_cozmos.go"
   }
 }

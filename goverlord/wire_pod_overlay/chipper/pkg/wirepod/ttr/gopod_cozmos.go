@@ -1,0 +1,201 @@
+package wirepod_ttr
+
+import (
+	"bytes"
+	"context"
+	"crypto/md5"
+	"encoding/hex"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"github.com/kercre123/wire-pod/chipper/pkg/logger"
+)
+
+// The interns' Cozmos (settings: cozmos): each intern's own robot body. Each Cozmo is reached
+// through its bridge - the machine on its Wi-Fi - where the stay-connected helper (cozmo_keep.py,
+// the Cozmo's wake call) keeps it connected and awake. The interns' quiet check finds them; a
+// found intern's voice plays on his Cozmo with the Cozmo effect (his page bubble keeps its timing,
+// its page sound muted) - not found, his voice plays on the page as always.
+
+var gopodCozmos = struct {
+	sync.Mutex
+	up     map[string]string      // intern -> bridge, found by the last check
+	busy   map[string]*sync.Mutex // intern -> one sound at a time on his Cozmo
+	synced map[string]bool        // bridge -> its helper is this build's
+}{up: map[string]string{}, busy: map[string]*sync.Mutex{}, synced: map[string]bool{}}
+
+// gopodCozmoChecking: a check is running (the watch starts the next one only after it ends).
+var gopodCozmoChecking atomic.Bool
+
+var gopodCozmoSSH = []string{"-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR"}
+
+// gopodCozmoBridges: each intern's Cozmo bridge, read from local_config (intern -> bridge).
+func gopodCozmoBridges() map[string]string {
+	cz := gopodBrobotsSettings.Cozmos
+	out := map[string]string{}
+	if len(cz.Hosts) == 0 || strings.TrimSpace(cz.LocalConfig) == "" {
+		return out
+	}
+	b, err := os.ReadFile(gopodHomePath(cz.LocalConfig))
+	if err != nil {
+		return out
+	}
+	vals := map[string]string{}
+	for _, line := range strings.Split(string(b), "\n") {
+		if m := gopodScoutLineRe.FindStringSubmatch(line); m != nil {
+			vals[m[1]] = m[2]
+		}
+	}
+	for intern, key := range cz.Hosts {
+		if v := vals[key]; v != "" {
+			out[intern] = v
+		}
+	}
+	return out
+}
+
+// gopodCozmoRun: a command on a bridge, its output.
+func gopodCozmoRun(bridge, remote string, stdin []byte, limit time.Duration) (string, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), limit)
+	defer cancel()
+	cmd := gopodAsOperator(exec.CommandContext(ctx, "ssh", append(append([]string{}, gopodCozmoSSH...), bridge, remote)...))
+	if stdin != nil {
+		cmd.Stdin = bytes.NewReader(stdin)
+	}
+	out, err := cmd.CombinedOutput()
+	return strings.TrimSpace(string(out)), err
+}
+
+// gopodCozmoSync: the bridge's helper is this build's tool, running - copied over and (re)started
+// when it differs or isn't running. Once per bridge per run, unless it stops.
+func gopodCozmoSync(bridge string) {
+	cz := gopodBrobotsSettings.Cozmos
+	tool := filepath.Join(gopodChipperRoot(), cz.Tool)
+	data, err := os.ReadFile(tool)
+	if err != nil {
+		return
+	}
+	sum := md5.Sum(data)
+	want := hex.EncodeToString(sum[:])
+	dir := strings.TrimSpace(cz.RemoteDir)
+	name := filepath.Base(tool)
+	have, _ := gopodCozmoRun(bridge, "md5sum "+dir+"/"+name+" 2>/dev/null | cut -d' ' -f1", nil, 15*time.Second)
+	if have != want {
+		if _, err := gopodCozmoRun(bridge, "mkdir -p "+dir+" && cat > "+dir+"/"+name, data, 20*time.Second); err != nil {
+			return
+		}
+		_, _ = gopodCozmoRun(bridge, "pkill -f '"+name+" serve'", nil, 10*time.Second)
+	}
+	_, _ = gopodCozmoRun(bridge, "pgrep -f '"+name+" serve' >/dev/null || (cd "+dir+" && setsid nohup python3 "+name+" serve > keep.log 2>&1 < /dev/null &)", nil, 15*time.Second)
+	gopodCozmos.Lock()
+	gopodCozmos.synced[bridge] = true
+	gopodCozmos.Unlock()
+}
+
+// gopodCozmoCheck: the interns' quiet check of their Cozmos - a helper that's connected to its
+// Cozmo is found; each change is logged once.
+func gopodCozmoCheck() {
+	bridges := gopodCozmoBridges()
+	cz := gopodBrobotsSettings.Cozmos
+	name := filepath.Base(cz.Tool)
+	found := map[string]string{}
+	for intern, bridge := range bridges {
+		gopodCozmos.Lock()
+		synced := gopodCozmos.synced[bridge]
+		gopodCozmos.Unlock()
+		if !synced {
+			gopodCozmoSync(bridge)
+		}
+		out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+name+" status", nil, 15*time.Second)
+		if strings.Contains(out, "COZMO_NO_HELPER") {
+			gopodCozmos.Lock()
+			gopodCozmos.synced[bridge] = false // started again next check
+			gopodCozmos.Unlock()
+		}
+		if err == nil && strings.HasPrefix(out, "COZMO_UP") {
+			found[intern] = bridge
+		}
+	}
+	gopodCozmos.Lock()
+	defer gopodCozmos.Unlock()
+	var interns []string
+	for i := range bridges {
+		interns = append(interns, i)
+	}
+	for i := range gopodCozmos.up {
+		if _, ok := bridges[i]; !ok {
+			interns = append(interns, i)
+		}
+	}
+	sort.Strings(interns)
+	for _, i := range interns {
+		_, was := gopodCozmos.up[i]
+		_, now := found[i]
+		if was != now {
+			state := "not found - his voice on the page"
+			if now {
+				state = "found - his voice on his Cozmo"
+			}
+			logger.Println("GOPOD_COZMO " + i + ": " + state)
+		}
+	}
+	gopodCozmos.up = found
+}
+
+// gopodCozmoFor: the intern (as the settings name him) and his Cozmo's bridge, when this voice is
+// an intern whose Cozmo was found - else "".
+func gopodCozmoFor(host string) (string, string) {
+	gopodCozmos.Lock()
+	defer gopodCozmos.Unlock()
+	for i, bridge := range gopodCozmos.up {
+		if strings.EqualFold(strings.TrimSpace(host), i) {
+			return i, bridge
+		}
+	}
+	return "", ""
+}
+
+// gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the
+// Cozmo effect on the page's voice (same length - the bubble's timing holds), then the helper plays it.
+func gopodCozmoSay(intern, bridge, file string, at time.Time) {
+	cz := gopodBrobotsSettings.Cozmos
+	// sox runs as the operator: it makes the file itself (a file root made first, it couldn't write)
+	tmp := filepath.Join(os.TempDir(), "gopod_cozmo_"+strconv.FormatInt(time.Now().UnixNano(), 36)+".wav")
+	defer os.Remove(tmp)
+	args := []string{file, "-r", "22050", "-c", "1", "-b", "16", tmp, "pitch", strconv.FormatFloat(cz.PitchCents, 'f', -1, 64)}
+	args = append(args, strings.Fields(cz.FxChain)...)
+	args = append(args, "norm", "-1")
+	if out, err := gopodAsOperator(exec.Command("sox", args...)).CombinedOutput(); err != nil {
+		logger.Println("GOPOD_COZMO " + intern + ": no Cozmo voice (" + err.Error() + ") " + strings.TrimSpace(string(out)))
+		return
+	}
+	wav, err := os.ReadFile(tmp)
+	if err != nil {
+		return
+	}
+	if wait := time.Until(at.Add(-gopodSecondsToDuration(cz.LeadInSeconds))); wait > 0 {
+		time.Sleep(wait)
+	}
+	gopodCozmos.Lock()
+	m := gopodCozmos.busy[intern]
+	if m == nil {
+		m = &sync.Mutex{}
+		gopodCozmos.busy[intern] = m
+	}
+	gopodCozmos.Unlock()
+	m.Lock()
+	defer m.Unlock()
+	out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+filepath.Base(cz.Tool)+" play", wav, 3*time.Minute)
+	if err != nil {
+		logger.Println("GOPOD_COZMO " + intern + ": not played (" + err.Error() + ") " + out)
+		return
+	}
+	logger.Println("GOPOD_COZMO " + intern + ": " + out)
+}
