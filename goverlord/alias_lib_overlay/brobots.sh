@@ -1167,11 +1167,13 @@ cozmo23() { _cozmo_say 2 kp4_test.wav; }
 # The robots' runs: one step or many, in the order typed - "[N] [step]", N left out is 1.
 #   cozmo1 2 nods        cozmo2 wake 1 sleep 2 nods 1 sleep 1 arm lift 1 sleep 1 audio        scouts wake 1 sleep 1 audio
 # Steps: wake | nods | arms (arm lifts) | sleeps (seconds) | audio ("Hello! I am <persona name>!"). Nothing typed = the full run.
+# A Cozmo's eyes: any look the helper has - "cozmo1 happy", "cozmos 5 sleepy" (N seconds, 10 if none), then neutral. Its wake
+# call looks excited; a full run ends happy.
 # The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
-  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" count=1 w i
+  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then steps="wake|nod|arm|sleep|audio"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1182,16 +1184,27 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
       second|seconds) w=sleep ;;
     esac
     if [[ "$w" =~ ^[0-9]+([.][0-9]+)?$ ]]; then count="$w"; continue; fi
+    if [[ " $looks " == *" $w "* ]]; then todo+=("${count:-10} $w"); count=""; continue; fi
+    count="${count:-1}"
     if [[ ! "|$steps|" == *"|$w|"* ]] || { [ "$w" != sleep ] && [[ ! "$count" =~ ^[0-9]+$ ]]; }; then
       echo "$label: don't know \"$count $w\" - nothing done. Steps: [N] ${steps//|/, }"; return 1
     fi
-    todo+=("$count $w"); count=1
+    todo+=("$count $w"); count=""
   done
   for w in "${todo[@]}"; do
     count="${w% *}"; w="${w#* }"
     if [ "$w" = sleep ]; then echo "$label: sleep $count s"; sleep "$count"; continue; fi
+    if [[ " $looks " == *" $w "* ]]; then _cozmo_look "$n" "$w" "$count" || return 1; continue; fi
     for ((i = 0; i < count; i++)); do "_${kind}_step" "$n" "$w" || return 1; done
   done
+}
+
+_cozmo_look() {  # <1|2> <look> <seconds>
+  local out; out="$(ssh -n $_cozmo_ssh_opts "$(_cozmo_host "$1")" "python3 .gopod_cozmo/cozmo_keep.py look $2 $3" 2>&1)"
+  case "$out" in
+    *_OK*) echo "Cozmo $1: $2 eyes, $3 s" ;;
+    *) echo "Cozmo $1: $2 eyes not done (${out:-no answer})"; return 1 ;;
+  esac
 }
 
 _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
@@ -1203,8 +1216,8 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       for i in 1 2 3 4 5 6; do
         out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
         case "$out" in
-          COZMO_UP*) echo "Cozmo $1: awake, ${out#COZMO_UP }"; return 0 ;;
-          COZMO_NO_HELPER*) ssh -n $_cozmo_ssh_opts "$h" "pgrep -f '[c]ozmo_keep.py serve' >/dev/null || (m=serve; cd .gopod_cozmo && setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null &)" ;;
+          COZMO_UP*) echo "Cozmo $1: awake, ${out#COZMO_UP }"; _cozmo_look "$1" excitement 10; return 0 ;;
+          COZMO_NO_HELPER*) ssh -n $_cozmo_ssh_opts "$h" "pgrep -f '[c]ozmo_keep.py serve' >/dev/null || (m=serve; cd .gopod_cozmo; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null &)" ;;
         esac
         sleep 5
       done

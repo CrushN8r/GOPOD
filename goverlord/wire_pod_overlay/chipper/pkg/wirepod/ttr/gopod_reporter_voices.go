@@ -780,8 +780,12 @@ func gopodReporterNewQuestion() {
 	gopodReporter.Lock()
 	gopodReporter.closing = nil
 	gopodReporter.signedOff = false
+	closed := gopodReporter.ended
 	gopodReporter.ended = false
 	gopodReporter.Unlock()
+	if closed {
+		gopodCozmoLook("open")
+	}
 }
 
 // gopodSystemSay says a system line in the system voice (reporter_voices.

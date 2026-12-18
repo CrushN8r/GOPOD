@@ -158,6 +158,7 @@ func gopodThanksEnding() {
 	gopodRecordWaitDecided()
 	gopodRecordInEnding.Store(false)
 	gopodYoureWelcome()
+	gopodCozmoLook("close")
 	GopodSessionLogEnd("thanks")
 	if gopodBrobotsSettings.Game.ResetOn == "thanks" {
 		gopodGameReset("thanks")

@@ -106,7 +106,8 @@
     "remote_dir": ".gopod_cozmo",
     "pitch_cents": 420,
     "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
-    "lead_in_seconds": 0.3
+    "lead_in_seconds": 0.3,
+    "looks": {"open": "neutral", "wake_call": "excitement", "good_run": "happy 20", "stopped_run": "neutral", "close": "sleepy"}
   },
   "sleep_beats": {
     "families": {

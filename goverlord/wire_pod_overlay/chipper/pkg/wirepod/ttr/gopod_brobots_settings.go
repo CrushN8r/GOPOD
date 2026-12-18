@@ -1081,6 +1081,7 @@ type gopodBrobotsSettingsFile struct {
 		PitchCents    float64           `json:"pitch_cents"`
 		FxChain       string            `json:"fx_chain"`
 		LeadInSeconds float64           `json:"lead_in_seconds"`
+		Looks         map[string]string `json:"looks"`
 	} `json:"cozmos"`
 	Math struct {
 		Enabled              bool              `json:"enabled"`

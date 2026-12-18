@@ -96,7 +96,7 @@ func gopodCozmoSync(bridge string) {
 		}
 		_, _ = gopodCozmoRun(bridge, "pkill -f "+seek, nil, 10*time.Second)
 	}
-	_, _ = gopodCozmoRun(bridge, "pgrep -f "+seek+" >/dev/null || (m=serve; cd "+dir+" && setsid nohup python3 "+name+" $m > keep.log 2>&1 < /dev/null &)", nil, 15*time.Second)
+	_, _ = gopodCozmoRun(bridge, "pgrep -f "+seek+" >/dev/null || (m=serve; cd "+dir+"; setsid nohup python3 "+name+" $m > keep.log 2>&1 < /dev/null &)", nil, 15*time.Second)
 	gopodCozmos.Lock()
 	gopodCozmos.synced[bridge] = true
 	gopodCozmos.Unlock()
@@ -145,6 +145,9 @@ func gopodCozmoCheck() {
 			state := "not found - his voice on the page"
 			if now {
 				state = "found - his voice on his Cozmo"
+				if !gopodSongRunning() {
+					go gopodCozmoLook("open") // waits for this check to finish
+				}
 			}
 			logger.Println("GOPOD_COZMO " + i + ": " + state)
 		}
@@ -163,6 +166,24 @@ func gopodCozmoFor(host string) (string, string) {
 		}
 	}
 	return "", ""
+}
+
+// gopodCozmoLook: a show moment's look on every found Cozmo's eyes (settings: cozmos.looks, moment ->
+// "look" or "look seconds" - the helper's looks; a moment left out changes nothing).
+func gopodCozmoLook(moment string) {
+	cz := gopodBrobotsSettings.Cozmos
+	look := strings.TrimSpace(cz.Looks[moment])
+	if look == "" {
+		return
+	}
+	gopodCozmos.Lock()
+	defer gopodCozmos.Unlock()
+	for intern, bridge := range gopodCozmos.up {
+		go func(intern, bridge string) {
+			out, _ := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+filepath.Base(cz.Tool)+" look "+look, nil, 15*time.Second)
+			logger.Println("GOPOD_COZMO " + intern + " eyes " + moment + ": " + out)
+		}(intern, bridge)
+	}
 }
 
 // gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the

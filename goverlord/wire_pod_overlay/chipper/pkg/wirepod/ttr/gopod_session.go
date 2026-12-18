@@ -91,6 +91,9 @@ func GopodRunStart(name, kind string, pid int) (bool, string) {
 	gopodSession.run = &gopodRun{Name: name, Kind: kind, PID: pid, Started: time.Now()}
 	gopodSession.Unlock()
 	logger.Println("GOPOD_SESSION run " + name + " (" + kind + ") started")
+	if kind == "song" {
+		gopodCozmoLook("wake_call")
+	}
 	gopodRunTurn.Store(gopodTurnBeginAtOnce("run "+name, false))
 	GopodChatFeedAdd(gopodBrobotsSettings.ReporterVoices.Role, gopodLoopPauseMark)
 	gopodSessionLogRunStart(name)
@@ -123,6 +126,11 @@ func GopodRunEndThen(name, reason string, then func()) {
 	gopodWarmingEnd()
 	logger.Println("GOPOD_SESSION run " + r.Name + " ended reason=" + reason + " took=" + time.Since(r.Started).Round(time.Second).String())
 	gopodBrainPerformed(r.Name, reason)
+	if r.Kind == "song" && reason == "done" {
+		gopodCozmoLook("good_run")
+	} else if r.Kind == "song" {
+		gopodCozmoLook("stopped_run")
+	}
 	go gopodSessionLogRunEnd(r.Started)
 	resume := func() { GopodChatFeedAdd(gopodBrobotsSettings.ReporterVoices.Role, gopodLoopResumeMark) }
 	if _, named := gopodBrobotsSettings.Session.RunNames[r.Name]; named && reason == "done" {
