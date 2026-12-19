@@ -42,13 +42,13 @@
 - words: social media, one platform one job, help wanted, socials, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle, niche pillars, niche pillar, content pillars, pinterest, niche content, need help, looking for help, hiring, social media help, livestream help, volunteer, join the team, work with you
 
 ## THIRD_PARTY_LICENSES.md
-- words: third party licenses, wire pod, vectorx, vector go sdk, katex, vector weather pictures and sounds, kokoro
+- words: third party licenses, wire pod, vectorx, vector go sdk, katex, blockly, vector weather pictures and sounds, kokoro
 
 ## WIRED-POD.md
 - words: wired pod, contents, nine native files gopod changes, build deploy and test, part 2 the chat page, part 3 the offline llm, brobots on wireos, where this stands, cloud, internet, brain, your brain, ai, local, offline, what brain, run on, who built you, who made you, under the hood, wifi, wi-fi, wi fi, no cloud, monthly, monthly bill, bill, plug, plugged in, ota, gopod ota, ota version, os version, what version, firmware version, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed, how does this work, how does the chat work, how do you work, how does it work, chat window, bubbles, highlight, numpad, push to talk, touch you, interrupt, memory, remember, how do you hear, how do you talk, this chat, chat work, how this works
 
 ## alias_play_studio/02_SONGS.md
-- words: songs, making a song, song is a folder, editing a song, making a new song, llm warm song, timing that works, check, make a song, song folder, knobs json, song engine
+- words: songs, making a song, song is a folder, blocks page, editing a song, making a new song, llm warm song, timing that works, check, make a song, song folder, knobs json, song engine
 
 ## alias_play_studio/03_SESSION.md
 - words: session, session and runs, runs, every run s warm up, page away, stop skip replay, record session, thanks ending, mic usb and battery watches, the session, a session, replay a session, the thanks ending, stop run, gig, gigs, sessions, booking, bookings, assignment
@@ -997,6 +997,15 @@
 
 ## goverlord/wire_pod_overlay/chipper/webroot/css/README.md
 - words: css, styles
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/README.md
+- words: gopod blocks, blocks
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/blockly/README.md
+- words: blockly
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/blockly/media/README.md
+- words: media, blockly pictures and sounds
 
 ## goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md
 - words: gopod settings, settings

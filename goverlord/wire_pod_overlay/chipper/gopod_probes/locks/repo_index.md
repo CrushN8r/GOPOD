@@ -150,6 +150,7 @@
 - vector-go-sdk
 - wirepod-vector-python-sdk (the anki_vector package)
 - KaTeX
+- Blockly
 - Vector weather pictures and sounds (Digital Dream Labs)
 - Kokoro (the reporter voices)
 - A note on GOPOD's own license
@@ -174,6 +175,7 @@
 - making a song
 - A song is a folder
 - Where the words for each part live
+- The blocks page
 - Editing a song
 - Making a new song
 - An LLM warm song
@@ -2127,6 +2129,17 @@
 
 ## goverlord/wire_pod_overlay/chipper/webroot/css/README.md
 - Styles
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/README.md
+- Blocks
+- Folders
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/blockly/README.md
+- Blockly
+- Folders
+
+## goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/blockly/media/README.md
+- Blockly pictures and sounds
 
 ## goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md
 - Settings

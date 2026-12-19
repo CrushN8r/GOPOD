@@ -56,6 +56,16 @@ Making a song:
   `goverlord/wire_pod_overlay/chipper/sounds/`.
 - **Each song's own pieces:** its own folder.
 
+## The blocks page
+- `http://<your Wire-Pod>:8080/gopod_blocks/` - a song put together by dragging blocks (Google's Blockly,
+  kept in [`webroot/gopod_blocks/`](../goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/), no internet
+  needed). The personas and the Cozmos' looks come from their own cards and helper each time it opens.
+- **Run** plays what's on the page with the song engine, live; the chat page has to be showing, the voices
+  play there. **Stop** ends it at its next safe spot. **Save** and **Open** keep a song in a file.
+- A line is said by anyone with a card: a guard on his Scout, an intern on their Cozmo, the rest from the
+  chat page (`system_line` with `who`). A Cozmo's eyes: `look`, with its `look` and `seconds`.
+- A block with `*` isn't in the song engine yet: Run leaves it out.
+
 ## Editing a song
 - **New words:** change the `> TEXT:` line in `story.md`, or `system-set <song> <step> text <words>`
   in the chat. A line right under `> TEXT:` (no blank line between) is the words' next line.

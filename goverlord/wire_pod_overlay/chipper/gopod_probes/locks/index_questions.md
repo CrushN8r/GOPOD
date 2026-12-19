@@ -335,6 +335,9 @@ Tell me about assets | goverlord/wire_pod_overlay/chipper/webroot/assets/README.
 Tell me about attribution | goverlord/wire_pod_overlay/chipper/webroot/assets/flags/ATTRIBUTION.md
 Tell me about flags | goverlord/wire_pod_overlay/chipper/webroot/assets/flags/README.md
 Tell me about css | goverlord/wire_pod_overlay/chipper/webroot/css/README.md
+Tell me about gopod blocks | goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/README.md
+Tell me about blockly | goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/blockly/README.md
+Tell me about media | goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/blockly/media/README.md
 Tell me about gopod settings | goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md
 Tell me about js | goverlord/wire_pod_overlay/chipper/webroot/js/README.md
 Tell me about katex | goverlord/wire_pod_overlay/chipper/webroot/lib/katex/README.md

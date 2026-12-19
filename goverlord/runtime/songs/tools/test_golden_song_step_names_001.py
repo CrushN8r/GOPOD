@@ -25,6 +25,7 @@ class StepNameTests(unittest.TestCase):
             ("soft_wake", [("wake_sleepy", "")]),  # no _SSNN: a free label
             ("narrator_line_0201", [("pause", "")]),
             ("goverlord_system_0103", [("system_line", "")]),
+            ("spot3_look_0104", [("look", "")]),
             ("brobots_soft_wake_0506", [("wake_sleepy", "")]),
             ("brobots_gap_0104", [("pause", "")]),
         ]:

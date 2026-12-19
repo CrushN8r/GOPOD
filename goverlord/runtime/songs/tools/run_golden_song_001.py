@@ -6,6 +6,7 @@ import json
 import os
 import queue
 import re
+import shlex
 import shutil
 import socket
 import subprocess
@@ -123,6 +124,9 @@ SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 # the wave call: any robot may be missing or drop out - nothing stops the wave (a missing spot keeps its beat empty)
 SONG_REGISTRY["wave_call"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes=set())
+
+# a song made on the GOPOD blocks page (gopod_blocks.go): whatever its blocks say
+SONG_REGISTRY["blocks_song"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 DEFAULT_SONG_ID = "brobots_baby_robots_sleep"
 
@@ -483,10 +487,11 @@ def _cozmo_ssh(bridge):
 
 
 def open_cozmo_links(song, live):
-    """before the first step: open each lined-up Cozmo's shared connection, so its first move is on the beat."""
+    """before the first step: open each of the song's Cozmos' shared connection, so its first move is on the beat."""
     if not live:
         return
-    for speaker in sorted(set((song.get("lineup") or {}).values()) & set(COZMO_SPEAKERS)):
+    speakers = set((song.get("lineup") or {}).values()) | {s.get("speaker") for s in song.get("steps", [])}
+    for speaker in sorted(speakers & set(COZMO_SPEAKERS)):
         bridge = _cozmo_bridge(speaker)
         if bridge:
             try:
@@ -496,8 +501,8 @@ def open_cozmo_links(song, live):
 
 
 def run_cozmo_move(speaker, move, step, live):
-    """a nod or arm cue on a Cozmo: its stay-connected helper does it (cozmo_keep.py nod1/arm1, the
-    step's speed and hold); no bridge or no Cozmo - not done, the song goes on."""
+    """a nod, arm cue or look on a Cozmo: its stay-connected helper does it (cozmo_keep.py nod1/arm1, the
+    step's speed and hold; look, the step's look and seconds); no bridge or no Cozmo - not done, the song goes on."""
     if not live:
         return {"ok": True, "mode": "dry", "robot": speaker}
     bridge = _cozmo_bridge(speaker)
@@ -505,13 +510,26 @@ def run_cozmo_move(speaker, move, step, live):
         return {"ok": False, "error": f"{speaker}: no bridge in local_config"}
     cz = load_brobots_settings().get("cozmos", {})
     tool = os.path.join(cz.get("remote_dir", ".gopod_cozmo"), os.path.basename(cz.get("tool", "cozmo_keep.py")))
-    cmd = _cozmo_ssh(bridge) + [f"python3 {tool} {move} {step.get('speed', 2)} {step.get('hold_seconds', 0.35)}"]
+    how = (step.get("look", "neutral"), step.get("seconds", 10)) if move == "look" else (step.get("speed", 2), step.get("hold_seconds", 0.35))
+    cmd = _cozmo_ssh(bridge) + [shlex.join(["python3", tool, move, *map(str, how)])]
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": f"{speaker}: no answer"}
     text = (out.stdout + out.stderr).strip()
     return {"ok": out.returncode == 0 and "_OK" in text, "output": text[-200:]}
+
+
+def run_persona_line(mod, live, who, text):
+    """a persona's line (a host, a guard, an intern, anyone with a voice): Wire-Pod shows the bubble and
+    says it - a guard on his Scout, an intern on their Cozmo, else the chat page. Never stops a run."""
+    if not live:
+        return {"ok": True, "mode": "dry", "who": who}
+    try:
+        said = mod.wirepod_web_send_form("/api-sdk/gopod_system_say", {"who": who, "text": text}, timeout=120)
+    except Exception as exc:  # noqa: BLE001 - a line never stops the song
+        return {"ok": False, "who": who, "error": repr(exc)}
+    return {"ok": (said.get("body") or "").strip() == "heard", "who": who, "said": said}
 
 
 def _serial_and_name(mod, speaker):
@@ -1643,7 +1661,7 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
     return entry
 
 
-_WARN_ON_FAILURE_NOTES = {"rattle", "brobots_ready_together", "arm_cue", "nod", "animation", "picture"}
+_WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "animation", "picture"}
 
 
 STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4"}  # a spot: the robot standing there (a song's lineup)
@@ -1652,7 +1670,7 @@ STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "
                    "sleep": "sleep_both", "exit": "exit",
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
                    "djent": "djent",
-                   "line": "pause", "system": "system_line"}
+                   "line": "pause", "system": "system_line", "look": "look"}
 STEP_NAME_THINKING = [("thinking", "")]
 STEP_NAME_SOUNDS = {"danger": "danger", "grunge": "grunge", "djent3b": "djent3b"}
 _STEP_NAME_RE = re.compile(r"^(.*)_(\d{4})$")
@@ -2173,6 +2191,24 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                 if live:
                     time.sleep(step.get("settle_seconds", 0))
             entry["ok"] = True
+
+        elif note == "system_line" and step.get("who"):  # a persona's own line, in their voice, on their own robot if found
+            def persona_line(who=step["who"], text=step["text"]):
+                return run_persona_line(mod, live, who, text)
+            if step.get("with_next"):
+                start_with_next(persona_line, entry)
+            else:
+                entry["result"] = persona_line()
+                entry["ok"] = entry["result"]["ok"]
+
+        elif note == "look":
+            def cozmo_look(who=speaker, s=step):
+                return run_cozmo_move(who, "look", s, live) if who in COZMO_SPEAKERS else {"ok": False, "error": f"{who}: only a Cozmo has looks"}
+            if step.get("with_next"):
+                start_with_next(cozmo_look, entry)
+            else:
+                entry["result"] = cozmo_look()
+                entry["ok"] = entry["result"]["ok"]
 
         elif note == "system_line":
             wait_spoken = bool(step.get("wait_spoken"))

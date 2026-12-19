@@ -1,0 +1,117 @@
+// goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_blocks.go
+package wirepod_ttr
+
+import (
+	"encoding/json"
+	"errors"
+	"net/http"
+	"os/exec"
+	"path/filepath"
+	"strings"
+
+	"github.com/kercre123/wire-pod/chipper/pkg/logger"
+)
+
+// The GOPOD blocks page (webroot/gopod_blocks): a song put together from blocks. Run writes it as an
+// ordinary song folder and the song engine plays it, as system-play does; the page's Stop is Esc's own
+// (/api-sdk/gopod_escape).
+
+// gopodBlocksSongID: the one song id the page's songs play under (SONG_REGISTRY, run_golden_song_001.py).
+const gopodBlocksSongID = "blocks_song"
+
+// gopodBlocksMax: the most a song from the page may weigh, in bytes.
+const gopodBlocksMax = 1 << 20
+
+// gopodBlocksDir: the song's folder (swapped in tests).
+var gopodBlocksDir = func() string {
+	return filepath.Join(gopodChipperRoot(), "sessions", gopodBlocksSongID)
+}
+
+// gopodBlocksStart starts the engine on the song's folder (swapped in tests: no robots there).
+var gopodBlocksStart = func(dir string) error {
+	return gopodPlayStart([]string{"GOPOD_GOLDEN_SONG_DIR=" + dir, "GOPOD_GOLDEN_ROBOT_FILTER=both", "GOPOD_PLAY_LIVE=1", "GOPOD_GOLDEN_SUPPRESS_PROMOTE=1"}, "play")
+}
+
+// gopodBlocksWrite: the page's song -> its folder (knobs.json, story.md), under the page's song id.
+func gopodBlocksWrite(knobs map[string]any, story string) (string, error) {
+	steps, _ := knobs["steps"].([]any)
+	if len(steps) == 0 || strings.TrimSpace(story) == "" {
+		return "", errors.New("the song has no steps")
+	}
+	for _, s := range steps {
+		if step, ok := s.(map[string]any); !ok || step["step_id"] == nil || step["note"] == nil {
+			return "", errors.New("a step has no name or no note")
+		}
+	}
+	knobs["song_id"] = gopodBlocksSongID
+	data, err := json.MarshalIndent(knobs, "", "  ")
+	if err != nil {
+		return "", err
+	}
+	dir := gopodBlocksDir()
+	if err := gopodMkdirAll(dir, 0o755); err != nil {
+		return "", err
+	}
+	if err := gopodWriteFile(filepath.Join(dir, "knobs.json"), append(data, '\n'), 0o644); err != nil {
+		return "", err
+	}
+	return dir, gopodWriteFile(filepath.Join(dir, "story.md"), []byte(story), 0o644)
+}
+
+// gopodBlocksRun: "" once the song is started, else why it isn't.
+func gopodBlocksRun(knobs map[string]any, story string) string {
+	if gopodWarmGateClosed.Load() {
+		return "GOPOD isn't LLM Ready yet. Open the chat page first."
+	}
+	if gopodRunActive() {
+		return gopodBrobotsSettings.Session.BusyText
+	}
+	dir, err := gopodBlocksWrite(knobs, story)
+	if err == nil {
+		err = gopodBlocksStart(dir)
+	}
+	if err != nil {
+		logger.Println("GOPOD_BLOCKS not started: " + err.Error())
+		return "Not started: " + err.Error()
+	}
+	logger.Println("GOPOD_BLOCKS started " + dir)
+	return ""
+}
+
+// gopodBlocksPersonas: the persona cards as the page's blocks (blocks_personas_001.py), read fresh.
+func gopodBlocksPersonas() ([]byte, error) {
+	return gopodAsOperator(exec.Command("python3", filepath.Join(gopodChipperRoot(), "gopod_probes", "tools", "blocks_personas_001.py"))).Output()
+}
+
+func init() {
+	http.HandleFunc("/gopod_blocks/personas.js", func(w http.ResponseWriter, r *http.Request) {
+		js, err := gopodBlocksPersonas()
+		if err != nil {
+			http.Error(w, "no personas: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write(js)
+	})
+	http.HandleFunc("/api-sdk/gopod_blocks_run", func(w http.ResponseWriter, r *http.Request) {
+		// JSON only: another site's page can't send it here unasked
+		if r.Method != http.MethodPost || !GopodIsAdminRequest(r) || !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+			http.Error(w, "admin POST only", http.StatusForbidden)
+			return
+		}
+		var song struct {
+			Knobs map[string]any `json:"knobs"`
+			Story string         `json:"story"`
+		}
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, gopodBlocksMax)).Decode(&song); err != nil {
+			http.Error(w, "not a song", http.StatusBadRequest)
+			return
+		}
+		why := gopodBlocksRun(song.Knobs, song.Story)
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"ok": why == "", "why": why})
+	})
+}
+
+// ## EOF
