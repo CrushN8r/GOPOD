@@ -11,20 +11,26 @@ import (
 	"testing"
 )
 
-// TestBlocksPersonas: every persona on the blocks page has a voice.
+// TestBlocksPersonas: every persona on the blocks page has a voice, and the robot its card names is the one
+// the settings move.
 func TestBlocksPersonas(t *testing.T) {
 	js, err := gopodBlocksPersonas()
 	if err != nil {
 		t.Fatal(err)
 	}
 	_, list, _ := strings.Cut(string(js), "const PERSONAS = ")
-	var people []struct{ ID, Call string }
+	var people []struct{ ID, Call, Body string }
 	if err := json.Unmarshal([]byte(strings.TrimSuffix(strings.TrimSpace(list), ";")), &people); err != nil || len(people) == 0 {
 		t.Fatalf("the page's personas: %v, %d of them", err, len(people))
 	}
 	for _, p := range people {
 		if gopodReporterVoice(p.Call) == "" {
 			t.Errorf("%s: %q has no voice", p.ID, p.Call)
+		}
+		_, cozmo := gopodBrobotsSettings.Cozmos.Hosts[p.Call]
+		_, scout := gopodBrobotsSettings.Scouts.Hosts[p.Call]
+		if cozmo != (p.Body == "Cozmo") || scout != (p.Body == "Scout") {
+			t.Errorf("%s: its card says robot: %s, the settings differ (cozmos.hosts, scouts.hosts)", p.ID, p.Body)
 		}
 	}
 }

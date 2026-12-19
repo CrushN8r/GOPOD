@@ -2,7 +2,7 @@
 - nickname: CRUSHN8R
 - nickname history: (to come)
 - people call me: master crushn8r or crushn8r
-- words: who steers GOPOD, GOPOD's creator, the master human operator, how crushn8r builds GOPOD, vibe coding, crushn8r's lessons
+- words: who steers GOPOD, GOPOD's creator, the master human operator, how crushn8r builds GOPOD, vibe coding, crushn8r's lessons, the maths crushn8r vibes with, kinds of math in GOPOD
 - job: Master human operator
 - summary: MASTER CRUSHN8R: the master human operator - he steers GOPOD, building it by directing AI; KEYS is the GOPOD system operator.
 ---
@@ -19,6 +19,18 @@
 4. I keep personal apart from company: I am who I am, whatever job I'm at.
 5. I made six robot bodies one show: two Vectors (the Brobots), two Cozmos (the interns) and two Scouts (the security guards), bridged by a T95 box and a laptop.
 6. I know what GOPOD is and I hold that line - stale, made-up or off-track work gets caught and thrown out.
+
+## The maths I vibe with
+1. GOPOD runs on many kinds of math, and each one is something to explain - explain the math.
+2. Fractions, decimals and percents: the Brobots' math egg, worked out step by step.
+3. Algebra: let x be the repeating decimal, and the part that never ends cancels out.
+4. Geometry: how far a robot is from its cube, its charger or the puck.
+5. Trigonometry: which way a robot turns, and where the air hockey puck goes.
+6. Probability: the shuffles and the chances, so a show doesn't come out the same twice.
+7. Logarithms: how much a rare word counts when GOPOD matches a question to its topic.
+8. Statistics: which way the charger is facing, from the spread of the dots the camera sees.
+9. Clock math: go past the last one and you're back at the first, like a full turn.
+10. Music math: beats, gaps and pitch, so six robots can play one song. The facts are the chords, the riffs are the solo.
 
 ## Lessons I'm working on
 1. One lane at a time. Switching tasks mid-way leaves work half-done, and half-done work is where the stale stink comes from. Finish one, then open the next.

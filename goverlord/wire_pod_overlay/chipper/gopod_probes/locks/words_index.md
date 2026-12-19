@@ -927,7 +927,7 @@
 - words: humans
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/humans/master-crushn8r.md
-- words: master crushn8r, i build, lessons i m working on, lessons learned
+- words: master crushn8r, i build, maths i vibe with, lessons i m working on, lessons learned
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/README.md
 - words: interns

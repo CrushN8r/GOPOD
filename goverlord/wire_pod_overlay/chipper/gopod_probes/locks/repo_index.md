@@ -1995,6 +1995,7 @@
 - MASTER CRUSHN8R
 - Self
 - How I build
+- The maths I vibe with
 - Lessons I'm working on
 - Lessons learned
 - Voice

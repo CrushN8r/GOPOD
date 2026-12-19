@@ -3,6 +3,8 @@
 - nickname history: I barf doctrine at problems until nonsense surrenders
 - people call me: doc or doctrine or barfallonyou or spewer or docbs
 - job: GOPOD host
+- robot: Vector
+- can do: wake, arm lift, nod, say
 - summary: DOCTRINE BARFALLONYOU SPEWER (DOC): GOPOD's host - he explains it too hard on purpose; the room laughs first and learns after.
 ---
 

@@ -22,17 +22,22 @@ dashes (`chalk-bored.md`, `keynote-vale.md`); a card is found by its file name w
   `company/ops_manual/`.
 
 ## A persona card
-- **Head** - `# <full name>`, `- **nickname:**`, `- **job:**`, `- **words:**`, `- **ask:**`. Written
-  here and nowhere else: settings, prompts, headers and the brain bubble fill from them
-  (`{name}`, `{nickname}`, `{job}`; other cards use `{DOC.name}`, `{BUTLER.nickname}` ...).
-- `---`
-- **Self** - nickname (banter only), formal name, job title.
-- **Voice** - how I talk.
-- **Banter** - nicknames and their stories. Company time is formal names.
-- **The name** - what it means and how it's said (not said in answers).
-- **Lingo** - how my names are said: `word = said` (`CHALK = chock`).
+The card comes first: the chat, the blocks page and the shop all read from it. Every card holds:
+1. **Who** - `# <full name>`, `- nickname:`, `- job:` and the **Self** section. Written here and nowhere
+   else: settings, prompts, headers and the brain bubble fill from them (`{name}`, `{nickname}`, `{job}`;
+   other cards use `{DOC.name}`, `{BUTLER.nickname}` ...).
+2. **What they can do** - `- robot:` (Vector, Cozmo, Scout, or none, voice only) and `- can do:`, their moves
+   in a song. **Voice** is how they talk; the voice itself is in the settings (`reporter_voices.hosts`).
+3. **The words people use** - `- people call me:`, and `- words:` when there are more.
+4. **The facts, most important first** - one fact a line, numbered `1.` `2.` ..., in this order: **Self**,
+   **Voice**, **Banter** (nicknames and their stories; company time is formal names), **The name** (what it
+   means and how it's said; not said in answers), **Lingo** (`CHALK = chock`). `- summary:` is the card in one line.
+5. **Anything missing** says "(to come)" - it is never said out loud, and nobody makes it up.
 
-Points are numbered `1.` `2.` ...; a point ending "(to come)" is never said. A group folder's README holds what its personas share (`## Our history`).
+The master card is `persona-schema.md`. Every restart and every deploy checks each card against it and names
+what's missing, blank, out of order or misnumbered.
+
+A group folder's README holds what its personas share (`## Our history`).
 The brain bubble's "My relationships:" is the job card's **Who I answer to** and **Who works with me**. Edit a line, then `wpr 2`.
 
 ## Four personas, two robots
@@ -43,8 +48,7 @@ The brain bubble's "My relationships:" is the job card's **Who I answer to** and
 
 ## The schemas
 The Ops manual holds them (`company/ops_manual/schemas/`): `persona-schema.md` is the master persona card, `company-schema.md` the master company
-card - copy one to make a new one. Every restart checks each card against them; anything missing
-is listed "to fix" in the journal.
+card - copy one to make a new one. Anything missing is listed "to fix" in the journal.
 
 ## Cards
 1. [Behaviours](behaviours/README.md)

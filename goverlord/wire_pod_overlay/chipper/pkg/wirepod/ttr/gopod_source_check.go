@@ -8,6 +8,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -226,6 +227,7 @@ func gopodReadFileString(path string) string {
 // in order, and its Self lines' labels ("My name").
 type gopodSchemaShape struct {
 	keys, sections, self []string
+	blank, misnumbered   []string // head keys with nothing after them; sections whose points don't count 1, 2, 3
 	points               map[string]int
 }
 
@@ -242,15 +244,21 @@ func gopodSchemaShapeOf(path string) (gopodSchemaShape, bool) {
 		switch {
 		case inHead && line == "---":
 			inHead = false
-		case inHead && strings.HasPrefix(line, "- **"):
-			if k, _, ok := strings.Cut(strings.TrimPrefix(line, "- **"), ":**"); ok {
+		case inHead && strings.HasPrefix(line, "- "):
+			if k, v, ok := gopodTopicHeadKV(line); ok {
 				s.keys = append(s.keys, k)
+				if v == "" {
+					s.blank = append(s.blank, k)
+				}
 			}
 		case !inHead && strings.HasPrefix(line, "## "):
 			section = strings.TrimSpace(strings.TrimPrefix(line, "## "))
 			s.sections = append(s.sections, section)
 		case !inHead && gopodProfilePointRE.MatchString(line):
 			s.points[section]++
+			if n, _, _ := strings.Cut(line, "."); n != strconv.Itoa(s.points[section]) && !slices.Contains(s.misnumbered, section) {
+				s.misnumbered = append(s.misnumbered, section)
+			}
 			if section == "Self" {
 				if label, _, ok := strings.Cut(gopodProfilePointRE.FindStringSubmatch(line)[1], ":"); ok {
 					s.self = append(s.self, label)
@@ -308,14 +316,29 @@ func gopodSchemaCheck(whos map[string]bool) ([]string, int) {
 				}
 				n++
 				if !has(shape.keys, k) {
-					out = append(out, "schema "+name+": no \"- **"+k+":**\" head line (persona-schema.md)")
+					out = append(out, "schema "+name+": no \"- "+k+":\" head line (persona-schema.md)")
+				} else if has(shape.blank, k) {
+					out = append(out, "schema "+name+": \"- "+k+":\" is blank - write it, or (to come) (persona-schema.md)")
 				}
 			}
+			at := -1
 			for _, sec := range schema.sections {
 				n++
-				if !has(shape.sections, sec) {
+				i := slices.IndexFunc(shape.sections, func(x string) bool { return strings.EqualFold(x, sec) })
+				switch {
+				case i < 0:
 					out = append(out, "schema "+name+": no \"## "+sec+"\" section (persona-schema.md)")
+				case shape.points[shape.sections[i]] == 0:
+					out = append(out, "schema "+name+": \"## "+sec+"\" is empty - write it, or 1. (to come) (persona-schema.md)")
+				case i < at:
+					out = append(out, "schema "+name+": \"## "+sec+"\" is out of order (persona-schema.md)")
 				}
+				if i > at {
+					at = i
+				}
+			}
+			for _, sec := range shape.misnumbered {
+				out = append(out, "schema "+name+": \"## "+sec+"\"'s points don't count 1, 2, 3, one fact a line (persona-schema.md)")
 			}
 			for _, label := range schema.self {
 				n++

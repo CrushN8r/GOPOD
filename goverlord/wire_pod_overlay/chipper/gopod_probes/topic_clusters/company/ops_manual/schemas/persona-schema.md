@@ -3,6 +3,8 @@
 - nickname history: (the nickname's story)
 - people call me: (first name or NICKNAME)
 - job: (the job name)
+- robot: (Vector, Cozmo, Scout, or none, voice only)
+- can do: (what I can do in a song: wake, arm lift, nod, look, say)
 - summary: The persona schema: what every persona card fills in - the personal side - who I am, whatever the job: self (with my job title), voice, banter, the name, lingo. The work side (partners, duties, chain of command) is its job card, job-schema.md.
 ---
 

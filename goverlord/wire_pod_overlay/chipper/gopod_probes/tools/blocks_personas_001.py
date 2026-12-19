@@ -13,13 +13,6 @@ CARDS = CHIPPER / "gopod_probes/topic_clusters/personas"
 SETTINGS = json.loads((CHIPPER / "webroot/gopod_settings/05_voices_and_robots.json").read_text())
 NOT_PRODUCTS = {"behaviours", "humans"}
 TO_COME = "(to come)"
-# What a body can do in a song; no body: the voice, from the chat page.
-BODIES = {
-    "Vector": ["wake", "arm lift", "nod", "say"],
-    "Cozmo": ["wake", "arm lift", "nod", "look", "say"],
-    "Scout": ["say"],
-    "voice only": ["say"],
-}
 
 
 def persona(card):
@@ -34,14 +27,13 @@ def persona(card):
     other = re.search(r"^\d+\. voice_of: (.+)$", text, re.M)  # speaks with another's voice (KEYS: Goverlord's)
     voice = voices.get(other.group(1).strip().upper() if other else call, TO_COME)
     crew = card.parent.name
-    body = ("Vector" if crew in ("brobots", "hosts") else "Cozmo" if call in SETTINGS["cozmos"]["hosts"]
-            else "Scout" if call in SETTINGS["scouts"]["hosts"] else "voice only")
+    body = head.get("robot", TO_COME)
     job = CHIPPER / f"gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/{card.stem}-job.md"
     tags = [crew.replace("_", " "), body, head.get("job", "")] + [w for w in re.split(r" or |, ", head.get("people call me", "")) if w]
     return {
         "id": card.stem, "name": name, "call": call, "nickname": head.get("nickname", TO_COME), "job": head.get("job", TO_COME),
         "crew": crew.replace("_", " "), "summary": head.get("summary", TO_COME), "body": body,
-        "voice": "Vector's own" if body == "Vector" else voice, "can": BODIES[body],
+        "voice": "Vector's own" if body == "Vector" else voice, "can": head.get("can do", TO_COME).split(", "),
         "tags": list(dict.fromkeys(t for t in tags if t)), "sessions": [],
         "card": str(card.relative_to(CHIPPER)), "job_card": job.is_file(),
     }
