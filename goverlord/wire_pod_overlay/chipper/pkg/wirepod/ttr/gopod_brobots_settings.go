@@ -556,7 +556,8 @@ type gopodBrobotsSettingsFile struct {
 	} `json:"bubble_scaffold"`
 	BrainChain struct {
 		FuelKeep          int               `json:"fuel_keep"`
-		BubbleHide        []string          `json:"bubble_hide"`
+		BubbleLines       []string          `json:"bubble_lines"`
+		BubbleFactsMax    int               `json:"bubble_facts_max"`
 		WhosHereHost      string            `json:"whos_here_host"`
 		WhosHereText      string            `json:"whos_here_text"`
 		VisitorsLabel     string            `json:"visitors_label"`
@@ -582,7 +583,6 @@ type gopodBrobotsSettingsFile struct {
 		Lines             []string          `json:"lines"`
 		LookUpOrder       []string          `json:"look_up_order"`
 		IntroFact         []string          `json:"intro_fact"`
-		LookedUp          string            `json:"looked_up"`
 		LookupFiles       []string          `json:"lookup_files"`
 		LookupMax         int               `json:"lookup_max"`
 		LookupDecideMax   int               `json:"lookup_decide_max"`

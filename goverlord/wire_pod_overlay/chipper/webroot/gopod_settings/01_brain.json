@@ -148,6 +148,7 @@
     "question_chars": 90,
     "answer_chars": 140,
     "last_answer_chars": 600,
+    "bubble_facts_max": 5,
     "asked_most_days": 30,
     "asked_top": 10,
     "asked_questions": 5,

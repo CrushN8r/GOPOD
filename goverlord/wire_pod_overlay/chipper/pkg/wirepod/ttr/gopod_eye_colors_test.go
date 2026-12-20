@@ -257,13 +257,24 @@ func TestKeepWholePhrase(t *testing.T) {
 	}
 }
 
-// the bubble names where its FACT came from; the prompt keeps the words; the score shows only when
-// it changed.
+// every brain bubble is three lines - looked up, the facts recalled, the style; the score shows only
+// when it changed.
 func TestBrainBubbleLooksUp(t *testing.T) {
 	q := "Next up, CHALKRA! Introduce yourself to the chat"
-	bubble := strings.Join(gopodBrainBubbleLines("CHALK", q), "\n")
-	if !strings.Contains(bubble, "LOOKED UP: chalk-bored.md") || strings.Contains(bubble, "FACT:") {
-		t.Errorf("the bubble: %q", bubble)
+	for who, ask := range map[string]string{"CHALK": q, "CAMEO": "What do you do here?", "KEYS": "How do I book the Brobots?", "Brobot 1": "How do I book the Brobots?"} {
+		b := gopodBrainBubbleLines(who, ask)
+		if len(b) != 3 || !strings.HasPrefix(b[0], "Looked up: ") || !strings.HasPrefix(b[1], "Recall Facts: ") || b[2] != "Respond in the style of "+gopodCallName(who) {
+			t.Errorf("%s's bubble: %q", who, b)
+		}
+	}
+	if b := gopodBrainBubbleLines("CHALK", q); !strings.Contains(b[0], "chalk-bored.md") || !strings.Contains(b[1], "I'm the proud Display Gomad") {
+		t.Errorf("the bubble: %q", b)
+	}
+	if f := gopodBrainTopFacts("[a | b | c] [d | e | f]"); f != "a | b | c | d | e ..." {
+		t.Errorf("the top facts: %q", f)
+	}
+	if b := gopodBrainBubbleLines("Brobot 1", "hey", "Bingo #1 of 9: B-1"); !strings.Contains(strings.Join(b, "\n"), "Recall Facts: Bingo #1 of 9: B-1") {
+		t.Errorf("a Brobot's value points: %q", b)
 	}
 	if prompt := gopodBrainText("CHALK", q); !strings.Contains(prompt, "FACT: I'm the proud Display Gomad") {
 		t.Errorf("the prompt lost its FACT: %q", prompt)

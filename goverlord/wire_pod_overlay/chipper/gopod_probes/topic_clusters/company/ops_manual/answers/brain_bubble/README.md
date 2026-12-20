@@ -21,6 +21,11 @@ Query or input > look up > compose flat (the brain bubble) > the persona's colou
 7. Compose flat: the facts from the six layers, in the brain bubble - no colour yet. The silent check grades this flat line on its own, before the coloured answer.
 8. Colour: the persona's flavour on the flat line, last - no new facts.
 
+What the brain bubble shows, any persona's - three steps, in order (brain_chain.bubble_lines on goverlord-brain.md):
+1. Looked up: the files the sweeps found.
+2. Recall Facts: what those files say - the first few (brain_chain.bubble_facts_max); the AI gets them all.
+3. Respond in the style of the persona's name: the colour, last.
+
 ## Cards
 1. [The brain bubble Gomad - Arrange](00_brain_gomad.md)
 2. [Brain bubble Gominion 1 - Who am I?](01_who_am_i.md)

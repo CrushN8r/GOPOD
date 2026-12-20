@@ -252,7 +252,8 @@ func gopodNoticeSet(esn, question string, parts map[string][]string) {
 	if v, ok := gopodReminderNames.LoadAndDelete(question); ok && !intro && !gopodIsThanks(question) {
 		gopodBrainReminders.Store(gopodBrobotName(esn), v)
 	}
-	parts["memory"] = gopodBrainBubbleLines(gopodBrobotName(esn), question)
+	parts["memory"] = gopodBrainBubbleLines(gopodBrobotName(esn), question, parts["points"]...)
+	parts["points"] = nil // said once, in the brain's facts line
 	parts["score"] = gopodBrainScoreRows()
 	var keep []string
 	content := false

@@ -548,41 +548,40 @@ func gopodCastGrouped(self string) string {
 	return strings.Join(parts, ". ") + "."
 }
 
-// gopodBrainBubbleLines: the brain template's lines as a brain bubble shows them - without the
-// lines starting with brain_chain.bubble_hide (the swarm list is PLAYHEAD's to say; every prompt
-// still gets it, gopodBrainText).
-func gopodBrainBubbleLines(self, question string) []string {
+// gopodBrainBubbleLines: what a brain bubble shows, any persona's - brain_chain.bubble_lines, his
+// steps in order: the files looked up, the facts recalled, the style he answers in. A step with
+// nothing in it is left out. given: the value points of a Brobot's answer, as the game shows them;
+// none, the facts are his FACT (the prompt's own, gopodBrainText).
+func gopodBrainBubbleLines(self, question string, given ...string) []string {
+	facts := strings.Join(given, " | ")
+	if strings.TrimSpace(facts) == "" {
+		facts = gopodBrainFacts(self, question)["{fact}"]
+	}
+	fill := map[string]string{"{sources}": gopodBrainSources(self, question), "{facts}": gopodBrainTopFacts(facts), "{name}": gopodCallName(self)}
 	var out []string
-	lines := gopodBrainLines(self, question)
-	hasFact := false
-	for _, l := range lines {
-		hasFact = hasFact || strings.HasPrefix(l, "FACT:")
-	}
-	if !hasFact {
-		if src := gopodBrainSources(self, question); src != "" {
-			out = append(out, strings.ReplaceAll(gopodBrobotsSettings.BrainChain.LookedUp, "{sources}", src))
-		}
-	}
-	for _, l := range lines {
-		if strings.HasPrefix(l, "FACT:") {
-			src := gopodBrainSources(self, question)
-			if src == "" {
-				continue // nothing looked up: the FACT's words stay in the prompt only
-			}
-			l = strings.ReplaceAll(gopodBrobotsSettings.BrainChain.LookedUp, "{sources}", src)
-		}
-		hide := false
-		for _, h := range gopodBrobotsSettings.BrainChain.BubbleHide {
-			if h = strings.TrimSpace(h); h != "" && strings.HasPrefix(l, h) {
-				hide = true
-				break
+lines:
+	for _, l := range gopodBrobotsSettings.BrainChain.BubbleLines {
+		for slot, v := range fill {
+			if strings.Contains(l, slot) && strings.TrimSpace(v) == "" {
+				continue lines
 			}
 		}
-		if !hide {
+		if l = strings.TrimSpace(strings.NewReplacer("{sources}", fill["{sources}"], "{facts}", fill["{facts}"], "{name}", fill["{name}"]).Replace(l)); l != "" {
 			out = append(out, l)
 		}
 	}
 	return out
+}
+
+// gopodBrainTopFacts: the first brain_chain.bubble_facts_max facts, in the order the AI gets them
+// (it gets them all); "..." when there are more.
+func gopodBrainTopFacts(facts string) string {
+	all := strings.Split(strings.ReplaceAll(strings.Join(strings.Fields(facts), " "), "] [", " | "), " | ")
+	more := ""
+	if max := gopodBrobotsSettings.BrainChain.BubbleFactsMax; max > 0 && len(all) > max {
+		all, more = all[:max], " ..."
+	}
+	return strings.TrimSuffix(strings.TrimPrefix(strings.Join(all, " | "), "["), "]") + more
 }
 
 // gopodBrainSources: the files this answer's FACT was looked up in - an intro's, his card (and the
