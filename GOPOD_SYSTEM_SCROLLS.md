@@ -58,7 +58,7 @@ system commands (typed on this keyboard):
   system-usb                        Git Repo's panel: the USB ports (live in the menu), and the weather RUN mapped to its API
   system-alias [<name> [args]]      the terminal's aliases from their cards; ✓ ones run here
   system-voices                     numpad voices: KPN > persona [voice] (change them in the menu)
-  system-voices-report [3d|week|month|year]  voice files made, played, most played (report only)
+  system-voices-report [3d|week|month|year]  most asked questions, the ones with no card, and voice files: made, played, most played (report only)
   system-tpu [restart]              the Edge TPU worker's state, or start it again
   system-photos [1|2]               a Brobot's photos
   system-cams [tpu]                 the Brobots' cameras and the webcam side by side; tpu = the Edge TPU on the selected one

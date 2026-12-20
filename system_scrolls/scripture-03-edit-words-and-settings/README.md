@@ -21,7 +21,7 @@
 8. system-set <song> tempo, a song's tempo in seconds (a step's: system-set <song> <step> tempo_factor <n>)
 9. system-set system_menu.look, this menu's own look: font_size, background, code_background, code_color, results_background
 10. system-menu-theme, dark | light | blue | green | purple (then F5)
-11. system-voices-report, voice files: made, played, most played, not played - past 3d | week | month | year (report only, nothing moves)
+11. system-voices-report, most asked questions, then voice files: made, played, most played, not played - past 3d | week | month | year (report only, nothing moves)
 12. system-voices, numpad voices: KPN > persona [voice] - pick a voice per key (bold = used twice); robot-bodied keys need none
 13. system-set-list, every setting, song and step field
 14. system-undo, puts back the last edit

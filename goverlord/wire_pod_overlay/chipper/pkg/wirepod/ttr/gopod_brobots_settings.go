@@ -607,6 +607,13 @@ type gopodBrobotsSettingsFile struct {
 		AddAsks           string            `json:"add_asks"`
 		AddLine           string            `json:"add_line"`
 		LastAnswerChars   int               `json:"last_answer_chars"`
+		AskedMostCard     string            `json:"asked_most_card"`
+		AskedMostLine     string            `json:"asked_most_line"`
+		AskedMostNone     string            `json:"asked_most_none"`
+		AskedMostDays     int               `json:"asked_most_days"`
+		AskedTop          int               `json:"asked_top"`
+		AskedQuestions    int               `json:"asked_questions"`
+		AskedKeepMin      int               `json:"asked_keep_min"`
 		NothingFoundLine  string            `json:"nothing_found_line"`
 		ExperienceYes     string            `json:"experience_yes"`
 		ExperienceNo      string            `json:"experience_no"`

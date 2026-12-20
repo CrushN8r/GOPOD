@@ -369,6 +369,8 @@ func gopodBrainFacts(self, question string) map[string]string {
 		m["{fact}"] = f
 	} else if f, ok := gopodSelfSectionFact(self, question); ok {
 		m["{fact}"] = f
+	} else if f, ok := gopodAskedMostFact(question); ok {
+		m["{fact}"] = f
 	} else {
 		m["{fact}"] = gopodBrainFact(self)
 		if m["{fact}"] == "" && !gopodHasQuestionFacts(self) {

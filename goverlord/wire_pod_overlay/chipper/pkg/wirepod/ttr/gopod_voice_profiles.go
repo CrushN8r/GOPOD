@@ -275,6 +275,19 @@ func gopodVoiceProfileKinds() map[string]string {
 	return out
 }
 
+// gopodVoiceProfileTexts: each file's words.
+func gopodVoiceProfileTexts() map[string]string {
+	p := &gopodVoiceProfiles
+	p.Lock()
+	defer p.Unlock()
+	gopodVoiceProfilesLoadLocked()
+	out := map[string]string{}
+	for name, prof := range p.files {
+		out[name] = prof.Text
+	}
+	return out
+}
+
 // gopodVoiceArchived: a file the archive moved has no profile here any more.
 func gopodVoiceArchived(name string) {
 	p := &gopodVoiceProfiles
@@ -290,8 +303,8 @@ func gopodVoiceArchived(name string) {
 // gopodVoiceReportWindows: system-voices-report's windows.
 var gopodVoiceReportWindows = map[string]int{"3d": 3, "3days": 3, "3-days": 3, "week": 7, "month": 30, "year": 365}
 
-// gopodSystemVoicesReport: "system-voices-report [3d | week | month | year]" - report only, nothing
-// moves.
+// gopodSystemVoicesReport: "system-voices-report [3d | week | month | year]" - the most asked
+// questions (gopodAskedReport), then the voice files. Report only, nothing moves.
 func gopodSystemVoicesReport(text string) string {
 	f := strings.Fields(strings.ToLower(text))
 	window, label := 7, "week"
@@ -375,6 +388,7 @@ func gopodSystemVoicesReport(text string) string {
 		}
 	}
 	var b strings.Builder
+	b.WriteString(gopodAskedReport(window, label) + "\n\n")
 	b.WriteString(gopodSystemText("voices_report.head", "period", label, "since", strings.SplitN(since, "T", 2)[0]))
 	b.WriteString(fmt.Sprintf("\n  on disk: %d files, %s; made in the %s: %d; played in the %s: %d", len(all), mb(total), label, made, label, used))
 	var kn []string

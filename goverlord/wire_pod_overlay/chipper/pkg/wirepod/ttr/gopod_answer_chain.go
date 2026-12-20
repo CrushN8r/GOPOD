@@ -154,6 +154,7 @@ func gopodShapeBrobotAnswer(esn, question, raw string) string {
 		kind = "intro"
 	}
 	gopodBrainAdd(gopodCallName(gopodBrobotName(esn)), question, kind, raw)
+	gopodAskedNote(gopodBrobotName(esn), question, kind, raw)
 	return shaped
 }
 
@@ -484,6 +485,7 @@ func gopodGomadAnswerEarly(host, sayAs, text string, early *gopodGomadEarlyAnswe
 			kind = "intro"
 		}
 		gopodBrainAdd(gopodCallName(host), text, kind, reply)
+		gopodAskedNote(host, text, kind, reply)
 		return true
 	}
 	return false

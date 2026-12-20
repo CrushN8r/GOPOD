@@ -243,6 +243,13 @@ topics: {names}
 ## Voices report (system_text)
 1. voices_report.head: Voice files, past {period} (report only - nothing moves; plays counted since {since}):
 
+## Most asked questions report (system_text)
+1. asked_report.head: Most asked, past {period} (counted since {since}):
+2. asked_report.none: Most asked, past {period}: no questions counted yet.
+3. asked_report.line: {n}x  {what}
+4. asked_report.self: {who} - the job and the name
+5. asked_report.no_card: NO CARD YET - a topic to write
+
 ## Probers make (system_text)
 1. probers_make.made: The probe maker made {made} probers for {points} value points - {file}. Mic-record them for the demo.
 2. probers_make.not_written: system-probers-make: not written - {error}

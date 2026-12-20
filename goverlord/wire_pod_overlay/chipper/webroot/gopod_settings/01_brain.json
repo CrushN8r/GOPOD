@@ -148,6 +148,10 @@
     "question_chars": 90,
     "answer_chars": 140,
     "last_answer_chars": 600,
+    "asked_most_days": 30,
+    "asked_top": 10,
+    "asked_questions": 5,
+    "asked_keep_min": 3,
     "gomads_raw_chat": false
   },
   "answer_chains": {

@@ -88,6 +88,9 @@
 50. self_asks: what do you do, what you do, doing here, your job, your role, your purpose, your duties, your name, who are you, which robot are you, why are you here, what are you here for
 51. add_asks: anything to add, anything you want to add, want to add anything, care to add, add to that, what do you think, your take, your thoughts, do you agree
 52. add_line: {to} just said: "{answer}" - add your own take on that, from your job.
+53. asked_most_card: most_asked.md
+54. asked_most_line: Most asked topics, past {days} days, the top one first: {topics}.
+55. asked_most_none: No questions counted yet - the count has just started.
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

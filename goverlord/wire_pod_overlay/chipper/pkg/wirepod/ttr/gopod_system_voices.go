@@ -150,6 +150,7 @@ func gopodVoicesArchive() {
 	lastUsed := gopodVoiceProfileLastUsed()
 	recent := gopodVoiceProfileRecentPlays(int(rv.LiveKeepDays + 0.999))
 	keep := map[string]float64{"system": rv.OperatorKeepDays, "scripted": rv.ScriptedKeepDays, "live": rv.LiveKeepDays}
+	texts, popular := gopodVoiceProfileTexts(), gopodAskedPopularAnswers()
 	moved := 0
 	for _, e := range entries {
 		name := e.Name()
@@ -170,8 +171,8 @@ func gopodVoicesArchive() {
 		days := keep[kind]
 		if kind == "live" && days > 0 {
 			// A live voice stays only while it's in use: played more than once in the last
-			// live_keep_days days, checked at every start.
-			if recent[name] >= rv.LiveMinPlays {
+			// live_keep_days days, checked at every start - or while it says a popular question's answer.
+			if recent[name] >= rv.LiveMinPlays || gopodAskedKeepsVoice(popular, texts[name]) {
 				continue
 			}
 			if os.Remove(filepath.Join(dir, name)) == nil {
