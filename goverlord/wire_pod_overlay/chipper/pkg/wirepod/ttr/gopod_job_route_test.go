@@ -205,3 +205,18 @@ func TestAskedAboutSelf(t *testing.T) {
 		t.Error("the Brobots' own card, and a topic, aren't self asks")
 	}
 }
+
+// where we are and the mood - his brain bubble's WHERE line - reach a persona's LLM too, once.
+func TestAuraReachesPersona(t *testing.T) {
+	aura := gopodBrainAuraLine("CAMEO", "What do you do here?")
+	if !strings.Contains(aura, "live at GOPOD") {
+		t.Fatalf("CAMEO's WHERE line: %q", aura)
+	}
+	all := ""
+	for _, m := range gopodPersonaMessages("CAMEO", "What do you do here?") {
+		all += m["content"] + "\n"
+	}
+	if n := strings.Count(all, "WHERE: "); n != 1 {
+		t.Errorf("WHERE said %d times to CAMEO's LLM, want once", n)
+	}
+}

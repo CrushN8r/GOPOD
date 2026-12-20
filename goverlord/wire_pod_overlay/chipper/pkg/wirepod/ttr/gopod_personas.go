@@ -157,6 +157,9 @@ func gopodPersonaMessages(host, text string) []map[string]string {
 	msgs := []map[string]string{{"role": "system", "content": gopodPersonaPromptFor(host, gopodIsIntro(text))}}
 	hn := gopodBrobotsSettings.HereNow
 	b, facts := gopodFactsOut(gopodBrainText(host, text))
+	if aura := gopodBrainAuraLine(host, text); aura != "" && !strings.HasSuffix(aura, ":") { // where am I: what his brain bubble shows, the Brobots' way (kgsim's where_am_i)
+		b = strings.TrimSpace(aura + "\n" + b)
+	}
 	if b != "" {
 		msgs = append(msgs, map[string]string{"role": "user", "content": b})
 	}
