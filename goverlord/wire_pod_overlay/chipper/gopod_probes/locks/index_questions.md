@@ -151,6 +151,7 @@ Tell me about bingo and foodmath | goverlord/wire_pod_overlay/chipper/gopod_prob
 Tell me about websites | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/01_websites.md
 Tell me about personalitymath demo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/02_personalitymath_demo.md
 Tell me about newsletter | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/03_newsletter.md
+Tell me about crushn8r ca | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/04_crushn8r_ca.md
 Tell me about websites | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
 Tell me about aiwp livestream | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/01_AIWP_livestream.md
 Tell me about nine pillars | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/02_nine_pillars.md
@@ -168,6 +169,7 @@ Tell me about accessmath | goverlord/wire_pod_overlay/chipper/gopod_probes/topic
 Tell me about healthy distraction | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/02_healthy_distraction.md
 Tell me about where we teach | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/03_where_we_teach.md
 Tell me about laugh first | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/04_laugh_first.md
+Tell me about join the chat | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/05_join_the_chat.md
 Tell me about accessmath | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
 Tell me about booking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/01_booking.md
 Tell me about bookings | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/02_bookings.md

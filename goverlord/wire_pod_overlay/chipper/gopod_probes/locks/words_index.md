@@ -6,7 +6,7 @@
 
 
 ## ACCESSMATH.md
-- words: accessmath, app access built in, healthy distraction, where gopod teaches, gopod yourself, accessibility, accessible, disability, disabilities, the app, gopod app, phone app, install the app, on my phone, distraction, cheer up, bad day, feel better, stress, stressed, borrow a stage, borrowing a stage, shelter, shelters, hospital, hospitals, who benefits, edutain, edutains, edutainment, where do you edutain, library, libraries, community centre, community centres, esl, adult literacy, rural schools, low connectivity, homeschool, after-school, after school, laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math
+- words: accessmath, app access built in, healthy distraction, where gopod teaches, gopod yourself, accessibility, accessible, disability, disabilities, the app, gopod app, phone app, install the app, on my phone, distraction, cheer up, bad day, feel better, stress, stressed, borrow a stage, borrowing a stage, shelter, shelters, hospital, hospitals, who benefits, edutain, edutains, edutainment, where do you edutain, library, libraries, community centre, community centres, esl, adult literacy, rural schools, low connectivity, homeschool, after-school, after school, laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math, join the chat, join in, get in the chat, username, waiting for approval, approved, add to home screen, certificate, gopod local, gig's wi-fi, table card, is the app safe, my privacy
 
 ## ALIAS-PLAY-STUDIO.md
 - words: alias play studio, contents, play studio, alias studio, the manual, reference manual, golden rules
@@ -446,6 +446,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/03_newsletter.md
 - words: newsletter, keeping up with us, keep up, subscribe, email, crew, crew'd, mailing list, keep up with
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/04_crushn8r_ca.md
+- words: crushn8r ca, crushn8r.ca, contact hub, sudoku, gopod word search, play while you wait
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
 - words: websites
 
@@ -496,6 +499,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/04_laugh_first.md
 - words: laugh first, laugh first learn after
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/05_join_the_chat.md
+- words: join the chat
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
 - words: accessmath
