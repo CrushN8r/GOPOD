@@ -59,9 +59,9 @@ def folders(files):
     return sorted({str(up) for f in files for up in f.parents})
 
 
-# a line of a card: what it starts with (a dash or a number, then a name in bold or a head line's own), and its words
-LINE = re.compile(r"^(\s*(?:[-*]\s+|\d+\.\s+)?(?:\*\*[^*]+\*\*\s*)?)(.*?)(\s*)$")
-HEAD_LINE = re.compile(r"^(\s*(?:[-*]\s+)?(?:\*\*[^*]+\*\*\s*|[a-z][a-z ]{0,30}:\s+)?)(.*?)(\s*)$")
+# a line of a card: what it starts with (a dash or a number, then a name in bold with a colon, or a head line's own), and its words
+LINE = re.compile(r"^(\s*(?:[-*]\s+|\d+\.\s+)?(?:\*\*[^*]+(?::\*\*|\*\*:)\s*)?)(.*?)(\s*)$")
+HEAD_LINE = re.compile(r"^(\s*(?:[-*]\s+)?(?:\*\*[^*]+(?::\*\*|\*\*:)\s*|[a-z][a-z ]{0,30}:\s+)?)(.*?)(\s*)$")
 
 
 def card_rows(text):

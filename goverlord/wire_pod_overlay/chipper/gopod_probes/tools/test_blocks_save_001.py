@@ -87,6 +87,13 @@ class Cards(unittest.TestCase):
         line["text"] = "Cozmo 2"
         self.assertEqual(list(diff(save.save_card(c)).values()), [["-- robot: Cozmo 1", "+- robot: Cozmo 2"]])
 
+    def test_every_line_can_be_changed(self):
+        for path in repo.tracked():
+            if path.suffix == ".md" and (repo.REPO / path).is_file():
+                card = repo.card(repo.REPO / path)
+                for line in card["head"] + [x for part in card["sections"] for x in part["lines"]]:
+                    self.assertFalse(line["label"] and not line["label"].endswith((":", ".", "#")) and not line["text"], (path, line))
+
     def test_take_out_and_add(self):
         c = self.now()
         at = next(i for i, x in enumerate(c["lines"]) if x.get("label") == "robot:")
