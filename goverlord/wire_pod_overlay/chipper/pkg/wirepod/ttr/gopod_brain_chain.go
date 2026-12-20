@@ -25,6 +25,7 @@ type gopodBrainRecord struct {
 	Answer   string `json:"answer,omitempty"` // the after-answer note
 	Points   string `json:"points,omitempty"` // the value points that answer carried, flat
 	Turn     int64  `json:"turn,omitempty"`   // the chat queue's turn it was said in
+	Full     string `json:"-"`                // the answer up to last_answer_chars, for "anything to add?"
 }
 
 var gopodBrainChain = struct {
@@ -48,6 +49,7 @@ func gopodBrainAdd(to, question, kind string, answer ...string) {
 	rec := gopodBrainRecord{Seq: len(gopodBrainChain.recs) + 1, At: time.Now().Format(time.RFC3339), Asked: bc.Asked, To: to, Question: q, Kind: kind, Turn: gopodTurnNow.Load()}
 	if len(answer) > 0 {
 		rec.Answer = gopodBrainNote(answer[0])
+		rec.Full = gopodBrainNoteTo(answer[0], bc.LastAnswerChars)
 		rec.Points = gopodPointCloud(gopodBrobotESN(to))
 	}
 	gopodBrainChain.recs = append(gopodBrainChain.recs, rec)
@@ -135,8 +137,13 @@ func gopodPointCloud(esn string) string {
 
 // gopodBrainNote: an answer as its note - one line, at most answer_chars.
 func gopodBrainNote(answer string) string {
+	return gopodBrainNoteTo(answer, gopodBrobotsSettings.BrainChain.AnswerChars)
+}
+
+// gopodBrainNoteTo: an answer in one line, at most n characters (0: all of it).
+func gopodBrainNoteTo(answer string, n int) string {
 	a := strings.Join(strings.Fields(strings.ReplaceAll(gopodDisplayReply(answer), "\u2063", "")), " ")
-	if n := gopodBrobotsSettings.BrainChain.AnswerChars; n > 0 && len(a) > n {
+	if n > 0 && len(a) > n {
 		a = gopodCut(a, n)
 	}
 	return a
@@ -772,6 +779,22 @@ func gopodBrainText(self, question string) string {
 	text := strings.Join(lines, "\n")
 	logger.Println("GOPOD_BRAIN fed " + gopodCallName(self) + ": " + strconv.Itoa(len(recs)) + " short-term, " + strconv.Itoa(len(text)) + " chars")
 	return text
+}
+
+// gopodBrainLastSaid: for "anything to add?" to a persona, the newest answer in the chat, whole
+// (last_answer_chars), in brain_chain.add_line - said with his facts, right before the question.
+func gopodBrainLastSaid(question string) string {
+	bc := gopodBrobotsSettings.BrainChain
+	if !gopodAsksToAdd(question) {
+		return ""
+	}
+	recs := gopodBrainWithin(gopodBrainSnapshot(), bc.RecentMinutes)
+	for i := len(recs) - 1; i >= 0; i-- {
+		if r := recs[i]; r.Full != "" && r.Kind != gopodBrainPerformedKind {
+			return strings.NewReplacer("{to}", r.To, "{answer}", r.Full).Replace(bc.AddLine)
+		}
+	}
+	return ""
 }
 
 // gopodBrainIsWeather: a weather question or answer.

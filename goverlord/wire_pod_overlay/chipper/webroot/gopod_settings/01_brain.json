@@ -147,6 +147,7 @@
     "deep_minutes": 30,
     "question_chars": 90,
     "answer_chars": 140,
+    "last_answer_chars": 600,
     "gomads_raw_chat": false
   },
   "answer_chains": {

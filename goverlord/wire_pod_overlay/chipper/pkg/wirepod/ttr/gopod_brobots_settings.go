@@ -604,6 +604,9 @@ type gopodBrobotsSettingsFile struct {
 		SelfWords         string            `json:"self_words"`
 		SelfSkipWords     string            `json:"self_skip_words"`
 		SelfAsks          string            `json:"self_asks"`
+		AddAsks           string            `json:"add_asks"`
+		AddLine           string            `json:"add_line"`
+		LastAnswerChars   int               `json:"last_answer_chars"`
 		NothingFoundLine  string            `json:"nothing_found_line"`
 		ExperienceYes     string            `json:"experience_yes"`
 		ExperienceNo      string            `json:"experience_no"`

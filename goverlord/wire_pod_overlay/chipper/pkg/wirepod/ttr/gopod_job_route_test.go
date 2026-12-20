@@ -220,3 +220,31 @@ func TestAuraReachesPersona(t *testing.T) {
 		t.Errorf("WHERE said %d times to CAMEO's LLM, want once", n)
 	}
 }
+
+// "anything to add?" to a persona: the last answer in the chat is there to add to, whole, with his
+// own job - never the Brobots' card; a topic named with it keeps its own card.
+func TestAnythingToAdd(t *testing.T) {
+	gopodBrainReset()
+	defer gopodBrainReset()
+	said := "I'm Git Repo, a Cozmo intern here at GOPOD. We build and demo our own software, live, in the room, for anyone who walks in and asks us a question. My job is the hardware: I watch the USB ports."
+	gopodBrainAdd("CHALK", "what's on the board?", "answer", "The QR code is up.")
+	gopodBrainAdd("GIT REPO", "tell me about your company", "answer", said)
+	for _, q := range []string{"hey Chammy! Anything to add?", "Cameo, what do you think?"} {
+		if who := gopodJobRoute("CAMEO", q); who != "CAMEO" || gopodJobRouteNote("CAMEO") != "" {
+			t.Errorf("%q: %s answers, ROUTE %q", q, who, gopodJobRouteNote("CAMEO"))
+		}
+		brain := gopodBrainText("CAMEO", q)
+		if !strings.Contains(brain, "I watch the USB ports") || strings.Contains(brain, "The QR code is up") {
+			t.Errorf("%q: the last answer, and only it: %s", q, brain)
+		}
+		if strings.Contains(brain, "brothers") || !strings.Contains(brain, "FACT: ") || !strings.Contains(brain, "captions") {
+			t.Errorf("%q: his own job, not the brothers card: %s", q, brain)
+		}
+	}
+	if gopodAsksSelf("CAMEO", "what do you think about chocolate bingo?") {
+		t.Error("a topic in the line keeps its own card")
+	}
+	if gopodAsksSelf("Brobot 1", "anything to add?") {
+		t.Error("the Brobots keep the brothers card")
+	}
+}

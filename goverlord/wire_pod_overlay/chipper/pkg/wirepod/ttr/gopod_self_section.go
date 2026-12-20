@@ -13,7 +13,7 @@ func gopodSelfSectionFact(self, question string) (string, bool) {
 		return "", false
 	}
 	if gopodAsksSelf(self, question) {
-		return gopodSelfFact(self), true
+		return strings.TrimSpace(gopodSelfFact(self) + " " + gopodBrainLastSaid(question)), true
 	}
 	q := gopodSelfWords(question, "")
 	about := false
@@ -53,7 +53,30 @@ func gopodSelfSectionFact(self, question string) (string, bool) {
 // (brain_chain.self_asks, whole phrases). The Brobots have their own card for it (02_who_we_are.md).
 func gopodAsksSelf(self, question string) bool {
 	return !gopodIsBrobotBody(self) && gopodPersonaProfileFile(self) != "" && !gopodIsIntro(question) &&
-		gopodAsksAny(question, gopodBrobotsSettings.BrainChain.SelfAsks)
+		(gopodAsksAny(question, gopodBrobotsSettings.BrainChain.SelfAsks) || gopodAsksToAdd(question) && !gopodAddAskTopic(question))
+}
+
+// gopodAsksToAdd: the line asks for his own take on what was just said (brain_chain.add_asks,
+// whole phrases): the last answer in the chat goes in with it (gopodBrainLastSaid).
+func gopodAsksToAdd(question string) bool {
+	return gopodAsksAny(question, gopodBrobotsSettings.BrainChain.AddAsks)
+}
+
+// gopodAddAskTopic: past its add_asks phrase the line names a topic of its own ("what do you think
+// about bingo?") - that topic's card answers; a persona's name isn't a topic.
+func gopodAddAskTopic(question string) bool {
+	q := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(question), " ")), " ") + " "
+	for _, w := range strings.Split(gopodBrobotsSettings.BrainChain.AddAsks, ",") {
+		if w = strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(w), " ")), " "); w != "" {
+			q = strings.ReplaceAll(q, " "+w+" ", " ")
+		}
+	}
+	for _, c := range gopodLookup(strings.TrimSpace(q)) {
+		if !gopodIsPersonaCard(c.Path) {
+			return true
+		}
+	}
+	return false
 }
 
 // gopodSelfFact: who he is and what he does, from his own card and his job card - [name | nickname]
