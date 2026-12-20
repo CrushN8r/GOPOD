@@ -19,7 +19,8 @@ func gopodAskedTestFresh(t *testing.T) string {
 		a.Unlock()
 	}
 	reset()
-	t.Cleanup(reset)
+	turn := gopodTurnNow.Load()
+	t.Cleanup(func() { reset(); gopodTurnNow.Store(turn) }) // the next test finds no turn going
 	return filepath.Join(dir, "most_asked.json")
 }
 
