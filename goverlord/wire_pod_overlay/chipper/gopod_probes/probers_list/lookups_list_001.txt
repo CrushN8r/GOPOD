@@ -13,7 +13,7 @@ GIT REPO | who gets the weather details? | manager-takes.md, weather.md, weather
 CACHE PYC | who shows the weather? | manager-takes.md, weather.md, weather_run.md, 04_CHAT.md, cache-pyc.md, git-repo.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md, state_capitals.md, brobot-2.md, chalk-bored.md
 Brobot 1 | how do I book the brobots? | booking.md, BOOKING.md, 01_booking.md, MOBILE_GEAR.md, 02_bookings.md, 05_birthday_and_merch.md, brobot-1.md, brobot-2.md
 Brobot 2 | what do you do at night? | 02_bookings.md, 02_who_we_are.md
-Brobot 1 | tell me about the rig | MOBILE_GEAR.md, README.md, 04_mobile_gear.md, README.md
+Brobot 1 | tell me about the rig | MOBILE_GEAR.md, 04_mobile_gear.md, README.md, README.md
 Brobot 2 | sdrtgdthgdrtgrg | README.md
 BUTLER | who does the weather? | manager-takes.md, weather.md, weather_run.md, 04_CHAT.md, cache-pyc.md, git-repo.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, brobot-1.md, crushn8r_crewd_news_station.md, state_capitals.md, brobot-2.md, chalk-bored.md
 BUTLER | who all works at the company? | math-aftermath-news-channel.md, README.md

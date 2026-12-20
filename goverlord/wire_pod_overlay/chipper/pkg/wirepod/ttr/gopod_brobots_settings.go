@@ -588,8 +588,7 @@ type gopodBrobotsSettingsFile struct {
 		LookupDecideMax   int               `json:"lookup_decide_max"`
 		LookupChars       int               `json:"lookup_chars"`
 		LookupChainMax    int               `json:"lookup_chain_max"`
-		ShopMax           int               `json:"shop_max"`
-		ShopMin           int               `json:"shop_min"`
+		LookupDrillLines  int               `json:"lookup_drill_lines"`
 		LookupDefault     string            `json:"lookup_default"`
 		LookupDefaultLine string            `json:"lookup_default_line"`
 		LookupSkip        []string          `json:"lookup_skip"`

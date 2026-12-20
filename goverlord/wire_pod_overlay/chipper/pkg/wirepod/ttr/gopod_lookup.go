@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -488,13 +489,19 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 			}
 		}
 	}
-	// a tie goes to the card over its folder's pamphlet (a head card): the pamphlet is the hub
+	// a tie goes to the card over its folder's pamphlet (a head card): the pamphlet is the hub; and
+	// to any card over the welcome card (brain_chain.lookup_default: it welcomes, a card answers)
 	pamphlet := func(p string) bool {
 		return gopodIsHeadCard(filepath.Base(p)) && filepath.Dir(p) != gopodRepoRoot()
 	}
+	welcomeCard := filepath.Clean(filepath.Join(gopodRepoRoot(), strings.TrimSpace(gopodBrobotsSettings.BrainChain.LookupDefault)))
+	atTop := func(p string) bool { return filepath.Clean(p) == welcomeCard }
 	sort.SliceStable(hits, func(i, j int) bool {
 		if hits[i].score != hits[j].score {
 			return hits[i].score > hits[j].score
+		}
+		if atTop(hits[i].card.Path) != atTop(hits[j].card.Path) {
+			return !atTop(hits[i].card.Path)
 		}
 		return !pamphlet(hits[i].card.Path) && pamphlet(hits[j].card.Path)
 	})
@@ -560,80 +567,31 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 		byName[strings.ToLower(filepath.Base(c.Path))] = c
 	}
 	listed := map[string]bool{}
-	cardText := func(c gopodLookupCard, chars int, swept bool) (string, []string) {
-		var lines []string // the card's flat value points, each said once in the whole look-up
-		n := 0             // the card's lines that gave a point
-		lead := ""         // " " while adding the headline
-		add := func(l string) {
-			l = strings.TrimSpace(strings.NewReplacer("**", "", "`", "").Replace(l))
-			if gopodLookupMenuLine(l) { // a line of links to other pages is a menu, not a fact
-				return
-			}
-			l = gopodLookupLinkRE.ReplaceAllString(l, "$1") // a link reads as its text
-			if strings.ContainsAny(l, "├└│") {              // a folder-tree drawing is not a fact
-				return
-			}
-			l = strings.TrimRight(l, ". ")
-			if v, ok := strings.CutPrefix(l, "My job title:"); ok {
-				l = strings.TrimLeft(strings.TrimSpace(v), "- ")
-			}
-			if gopodLookupEmptyLabelRE.MatchString(l) || gopodLookupNameLabelRE.MatchString(l) {
-				return
-			}
-			if l == "" || gopodLookupMachineRE.MatchString(lead+l) || gopodLookupAskLabelRE.MatchString(l) {
-				return
-			}
-			got := false
-			lines = append(lines, "\x00") // a line's points start here: shopping keeps a line whole
-			for _, p := range gopodFlatPoints(gopodLookupLabelRE.ReplaceAllString(l, "")) {
-				key := strings.ToLower(p)
-				if said[key] {
-					continue
-				}
-				said[key] = true
-				lines = append(lines, p)
-				got = true
-			}
-			if got {
-				n++
-			}
+	// clean: a card line as a fact, whole - "" for a menu, a tree drawing, a setting, a label alone.
+	clean := func(l string, headline bool) string {
+		l = strings.TrimSpace(strings.NewReplacer("**", "", "`", "").Replace(l))
+		if gopodLookupMenuLine(l) { // a line of links to other pages is a menu, not a fact
+			return ""
 		}
-		if !swept { // the headline first (newspaper order), then the lines the question's words pick
-			for _, l := range c.Lines {
-				lead = " " // the headline: its "word:" start is a point, not a settings line
-				add(l)
-				lead = ""
-			}
+		l = gopodLookupLinkRE.ReplaceAllString(l, "$1") // a link reads as its text
+		if strings.ContainsAny(l, "├└│") {              // a folder-tree drawing is not a fact
+			return ""
 		}
-		for _, l := range c.Body {
-			for _, w := range gopodLookupTokens(l) {
-				if words[w] {
-					add(l)
-					break
-				}
-			}
+		l = strings.TrimRight(l, ". ")
+		if v, ok := strings.CutPrefix(l, "My job title:"); ok {
+			l = strings.TrimLeft(strings.TrimSpace(v), "- ")
 		}
-		if !swept {
-			if len(c.Headings) > 1 {
-				h := c.Headings
-				if len(h) > 8 {
-					h = h[:8]
-				}
-				for _, x := range h {
-					add(x)
-				}
-			}
+		lead := ""
+		if headline {
+			lead = " " // the headline: its "word:" start is a point, not a settings line
 		}
-		if len(lines) == 0 && !swept {
-			for _, l := range c.Body {
-				if n < 2 {
-					add(l)
-				}
-			}
+		if l == "" || gopodLookupEmptyLabelRE.MatchString(l) || gopodLookupNameLabelRE.MatchString(l) || gopodLookupMachineRE.MatchString(lead+l) || gopodLookupAskLabelRE.MatchString(l) {
+			return ""
 		}
-		return "", lines
+		return strings.TrimSpace(gopodLookupLabelRE.ReplaceAllString(l, ""))
 	}
-	var shelf []gopodShopCard // what the sweeps gathered, in order - shopped before it's said
+	drill := gopodBrobotsSettings.BrainChain.LookupDrillLines
+	top := true // the best card is drilled into; the others give their summary
 	take := func(c gopodLookupCard, chars int, swept bool) {
 		name := filepath.Clean(c.Path)
 		if listed[name] || !gopodLookupFor(c, self) {
@@ -644,35 +602,82 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 		if skipCard[name] || chars < 0 { // listed only: the link budget is spent
 			return
 		}
-		_, points := cardText(c, chars, swept)
 		base := filepath.Base(c.Path)
-		var groups [][]string // the card's points, by the line they came from
-		for _, p := range points {
-			if p == "\x00" {
-				groups = append(groups, nil)
-			} else if len(groups) > 0 {
-				groups[len(groups)-1] = append(groups[len(groups)-1], p)
+		var lines []string // whole lines, each said once in the whole look-up
+		add := func(l string, headline bool) bool {
+			if l = clean(l, headline); l == "" || said[strings.ToLower(l)] {
+				return false
 			}
-		}
-		points = nil
-		for _, g := range groups {
-			if len(g) > 0 {
-				points = append(points, g...)
-			}
-		}
-		if len(points) == 0 && len(recalled[base]) > 0 {
-			shelf = append(shelf, gopodShopCard{Fixed: "[" + strings.Join(recalled[base], " | ") + "]"})
-			return
-		}
-		if len(points) > 0 {
-			var lines [][]string
-			for _, g := range groups {
-				if len(g) > 0 {
-					lines = append(lines, g)
+			if !headline { // a line that only says again what's already given (notes repeating the summary)
+				given, fresh := strings.ToLower(strings.Join(lines, " ")), false
+				for _, p := range gopodFlatPoints(l) {
+					fresh = fresh || !strings.Contains(given, strings.ToLower(p))
+				}
+				if !fresh {
+					return false
 				}
 			}
-			shelf = append(shelf, gopodShopCard{Card: base, Points: points, Lines: lines})
+			said[strings.ToLower(l)] = true
+			lines = append(lines, l)
+			return true
 		}
+		for _, l := range c.Lines { // the summary sweep: the card's own summary, whole
+			add(l, true)
+		}
+		if top { // the drill: the card's lines that say the most of the question, for their length
+			top = false
+			heading := map[string]bool{}
+			for _, h := range c.Headings {
+				heading[strings.ToLower(strings.TrimSpace(h))] = true
+			}
+			type line struct {
+				text  string
+				score float64
+			}
+			var picks []line
+			for _, l := range c.Body {
+				if heading[strings.ToLower(strings.TrimSpace(l))] {
+					continue
+				}
+				toks := gopodLookupTokens(l)
+				hit := map[string]bool{}
+				for _, t := range toks {
+					if words[t] {
+						hit[t] = true
+					}
+				}
+				if len(hit) > 0 {
+					picks = append(picks, line{l, float64(len(hit)) / math.Sqrt(float64(len(toks)))})
+				}
+			}
+			sort.SliceStable(picks, func(i, j int) bool { return picks[i].score > picks[j].score })
+			n := 0
+			for _, p := range picks {
+				if n < drill && add(p.text, false) {
+					n++
+				}
+			}
+			for _, l := range c.Body { // nothing says the question's words: the card's first lines
+				if len(lines) > 0 || n >= drill {
+					break
+				}
+				if !heading[strings.ToLower(strings.TrimSpace(l))] && add(l, false) {
+					n++
+				}
+			}
+		}
+		if len(lines) == 0 {
+			if len(recalled[base]) > 0 { // nothing new: what was already given
+				facts = append(facts, "["+strings.Join(recalled[base], " | ")+"]")
+			}
+			return
+		}
+		sweptBy[base] = lines
+		t := strings.Join(lines, " | ")
+		if chars > 0 && len(t) > chars {
+			t = gopodCut(t, chars)
+		}
+		facts = append(facts, "["+strings.TrimSpace(gopodPersonaFill("", t))+"]")
 	}
 	most := gopodBrobotsSettings.BrainChain.LookupChainMax
 	// the picked cards, then their "see also" cards, theirs in turn, to the chain's end - each card
@@ -695,7 +700,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 						line = w
 					}
 					if line != "" {
-						shelf = append(shelf, gopodShopCard{Fixed: line})
+						facts = append(facts, line)
 					}
 					break
 				}
@@ -722,94 +727,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 			}
 		}
 	}
-	for _, c := range gopodShop(question, shelf) {
-		if c.Fixed != "" {
-			facts = append(facts, c.Fixed)
-			continue
-		}
-		if len(c.Points) == 0 {
-			continue
-		}
-		sweptBy[c.Card] = c.Points
-		t := strings.Join(c.Points, " | ")
-		if chars > 0 && len(t) > chars {
-			t = gopodCut(t, chars)
-		}
-		facts = append(facts, "["+strings.TrimSpace(gopodPersonaFill("", t))+"]")
-	}
 	return strings.Join(facts, " "), sources, sweptBy
-}
-
-// gopodShopCard: one card's pieces the sweeps gathered (Fixed: a line kept as it is).
-type gopodShopCard struct {
-	Card   string
-	Points []string
-	Lines  [][]string // Points, by the card line each came from
-	Fixed  string
-}
-
-// gopodShop: shopping the gathered pieces for what this question wants - whole card lines, the
-// ones that say its words and add something to them, best first, at most brain_chain.shop_max
-// lines; fewer than shop_min, the cards' first lines (the summary sweep) fill in. Each card keeps
-// its kept lines in order.
-func gopodShop(question string, shelf []gopodShopCard) []gopodShopCard {
-	bc := gopodBrobotsSettings.BrainChain
-	total := 0
-	for _, c := range shelf {
-		total += len(c.Lines)
-	}
-	if bc.ShopMax <= 0 || total <= bc.ShopMax {
-		return shelf
-	}
-	words := gopodLookupMeaningful(question)
-	type line struct{ card, at, score int }
-	var all []line
-	for ci, c := range shelf {
-		for li, l := range c.Lines {
-			said, adds := map[string]bool{}, 0
-			for _, t := range gopodLookupTokens(strings.Join(l, " ")) {
-				switch {
-				case words[t]:
-					said[t] = true
-				case len(t) >= 4 && !gopodLookupLittle[t]:
-					adds++
-				}
-			}
-			score := len(said)
-			if adds == 0 {
-				score = -1 // only the question's own words back: nothing to buy
-			}
-			all = append(all, line{ci, li, score})
-		}
-	}
-	ranked := append([]line(nil), all...)
-	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].score > ranked[j].score })
-	keep := map[[2]int]bool{}
-	for _, l := range ranked {
-		if len(keep) >= bc.ShopMax || l.score <= 0 {
-			break
-		}
-		keep[[2]int{l.card, l.at}] = true
-	}
-	for _, l := range all {
-		if len(keep) >= bc.ShopMin {
-			break
-		}
-		if l.score >= 0 {
-			keep[[2]int{l.card, l.at}] = true
-		}
-	}
-	out := make([]gopodShopCard, len(shelf))
-	for ci, c := range shelf {
-		out[ci] = gopodShopCard{Card: c.Card, Fixed: c.Fixed}
-		for li, l := range c.Lines {
-			if keep[[2]int{ci, li}] {
-				out[ci].Points = append(out[ci].Points, l...)
-				out[ci].Lines = append(out[ci].Lines, l)
-			}
-		}
-	}
-	return out
 }
 
 // gopodLookupMachineRE: a line that's a setting (a key: value), a build note or a path - not a fact
