@@ -174,3 +174,34 @@ func TestSelfSectionFact(t *testing.T) {
 		t.Error("what is GOPOD? isn't about CHALK")
 	}
 }
+
+// asked about himself - his name, his job - a persona answers from his own cards: no "Not my job", no
+// Brobot's card; the Brobots keep theirs.
+func TestAskedAboutSelf(t *testing.T) {
+	if strings.TrimSpace(gopodBrobotsSettings.BrainChain.SelfAsks) == "" {
+		t.Fatal("brain_chain.self_asks is needed (Goverlord's card)")
+	}
+	gopodJobRouteReset()
+	defer gopodJobRouteReset()
+	for who := range gopodBrobotsSettings.HostPersonas {
+		if gopodIsBrobotBody(who) || gopodPersonaProfileFile(who) == "" {
+			continue
+		}
+		for _, q := range []string{"What do you do here?", "what's your job?", "what is your name?"} {
+			if to := gopodJobRoute(who, q); to != who || gopodJobRouteNote(who) != "" {
+				t.Errorf("%s, %q: %s answers, ROUTE %q", who, q, to, gopodJobRouteNote(who))
+			}
+			title := strings.TrimSpace(gopodBrainCardPart(who, "My job title"))
+			f, ok := gopodSelfSectionFact(who, q)
+			if !ok || title == "" || !strings.Contains(f, title) || strings.Contains(f, "two brother") || strings.Contains(f, "{") {
+				t.Errorf("%s, %q: fact %v %q, job title %q", who, q, ok, f, title)
+			}
+			if src := gopodBrainSources(who, q); !strings.Contains(src, "-job.md") || strings.Contains(src, "who_we_are") {
+				t.Errorf("%s, %q: looked up %q", who, q, src)
+			}
+		}
+	}
+	if gopodAsksSelf("Brobot 1", "What do you do here?") || gopodAsksSelf("CAMEO", "tell me about bingo") {
+		t.Error("the Brobots' own card, and a topic, aren't self asks")
+	}
+}

@@ -85,6 +85,7 @@
 47. body_words: body, bodies, robot
 48. body_key: ` I'm on numpad key {key} today.`
 49. key_words: numpad, which key, what key
+50. self_asks: what do you do, what you do, doing here, your job, your role, your purpose, your duties, your name, who are you, which robot are you, why are you here, what are you here for
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

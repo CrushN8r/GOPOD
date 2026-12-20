@@ -115,6 +115,9 @@ func gopodAnyPersonaLineNamed(named, text, how string) error {
 	ap := gopodBrobotsSettings.NumpadPTT.Any
 	owner := gopodAnyOwner(text)
 	logger.Println("GOPOD_PICK any persona: named=" + named + " owner=" + owner + " for: " + text)
+	if named != "" && gopodAsksSelf(named, text) {
+		owner = named // asked about himself: his own to answer
+	}
 	who := named
 	if who == "" {
 		who = owner

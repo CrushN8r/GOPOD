@@ -36,7 +36,7 @@ func gopodJobRoute(host, text string) string {
 		}
 		return rep
 	}
-	if gopodAsksContact(text) || gopodOwnJob(host, text) {
+	if gopodAsksContact(text) || gopodAsksSelf(host, text) || gopodOwnJob(host, text) {
 		return host
 	}
 	owner := gopodAnyOwner(text)
@@ -163,7 +163,7 @@ func gopodGoverlordHandsDown(text, how string) bool {
 	if keys == "" || line == "" || gopodCommCheckRunning.Load() || gopodIsIntro(text) || gopodIsThanks(text) {
 		return false
 	}
-	if gopodAnyOwner(text) == gopodGoverlordHost {
+	if gopodAnyOwner(text) == gopodGoverlordHost || gopodAsksSelf(gopodGoverlordHost, text) {
 		return false
 	}
 	logger.Println("GOPOD_JOB_ROUTE GOVERLORD hands down to " + keys + " for: " + text)

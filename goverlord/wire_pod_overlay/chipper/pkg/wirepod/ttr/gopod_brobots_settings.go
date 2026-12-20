@@ -603,6 +603,7 @@ type gopodBrobotsSettingsFile struct {
 		RouteWelcomeLine  string            `json:"route_welcome_line"`
 		SelfWords         string            `json:"self_words"`
 		SelfSkipWords     string            `json:"self_skip_words"`
+		SelfAsks          string            `json:"self_asks"`
 		NothingFoundLine  string            `json:"nothing_found_line"`
 		ExperienceYes     string            `json:"experience_yes"`
 		ExperienceNo      string            `json:"experience_no"`

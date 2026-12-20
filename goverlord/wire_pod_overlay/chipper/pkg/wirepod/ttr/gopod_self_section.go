@@ -12,6 +12,9 @@ func gopodSelfSectionFact(self, question string) (string, bool) {
 	if gopodIsIntro(question) || strings.TrimSpace(bc.SelfWords) == "" {
 		return "", false
 	}
+	if gopodAsksSelf(self, question) {
+		return gopodSelfFact(self), true
+	}
 	q := gopodSelfWords(question, "")
 	about := false
 	for _, w := range strings.Split(bc.SelfWords, ",") {
@@ -44,6 +47,25 @@ func gopodSelfSectionFact(self, question string) (string, bool) {
 		return gopodBrainFlat(strings.Split(sec, "; ")...), true
 	}
 	return strings.TrimSpace(bc.NothingFoundLine), true
+}
+
+// gopodAsksSelf: the line asks the one it's sent to about himself - his name, his job
+// (brain_chain.self_asks, whole phrases). The Brobots have their own card for it (02_who_we_are.md).
+func gopodAsksSelf(self, question string) bool {
+	return !gopodIsBrobotBody(self) && gopodPersonaProfileFile(self) != "" && !gopodIsIntro(question) &&
+		gopodAsksAny(question, gopodBrobotsSettings.BrainChain.SelfAsks)
+}
+
+// gopodSelfFact: who he is and what he does, from his own card and his job card - [name | nickname]
+// [job title] [duties] [who he works with].
+func gopodSelfFact(self string) string {
+	parts := []string{
+		gopodBrainFlat(gopodBrainCardPart(self, "My name"), gopodBrainCardPart(self, "My informal name (nickname)")),
+		gopodBrainFlat(gopodBrainCardPart(self, "My job title")),
+		gopodBrainFlat(strings.Split(gopodBrainCardSection(self, "Duties", ""), "; ")...),
+		gopodBrainFlat(strings.Split(gopodBrainCardSection(self, "Who works with me", ""), "; ")...),
+	}
+	return strings.Join(strings.Fields(strings.Join(parts, " ")), " ")
 }
 
 // gopodSelfWords: text's words, lower case, punctuation off, skip's words (a comma list) left out.

@@ -607,6 +607,12 @@ func gopodBrainSourcesLooked(self, question string) string {
 		}
 		return strings.Join(out, ", ")
 	}
+	if gopodAsksSelf(self, question) { // his own card is listed first by gopodBrainSources
+		if f := gopodPersonaJobFile(gopodPersonaProfileFile(self)); f != "" {
+			return filepath.Base(f)
+		}
+		return ""
+	}
 	esn := gopodBrobotESN(self)
 	if esn == "" || len(gopodGivenPoints(esn)) == 0 {
 		_, looked := gopodLookupFact(self, question)
