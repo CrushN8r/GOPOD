@@ -23,6 +23,7 @@ type gopodWeatherFacts struct {
 	Description string
 	TempC       float64
 	Local       time.Time
+	Answers     map[string]any // the API's own answers, by call (live_weather.api_calls)
 }
 
 type gopodWeatherCached struct {
@@ -199,6 +200,7 @@ func gopodLiveWeatherFacts(place string) (gopodWeatherFacts, error) {
 	if found == nil {
 		return gopodWeatherFacts{}, errors.New("no place found for " + place)
 	}
+	var raw json.RawMessage
 	var now struct {
 		Weather []struct {
 			Description string `json:"description"`
@@ -209,7 +211,10 @@ func gopodLiveWeatherFacts(place string) (gopodWeatherFacts, error) {
 		DT       int64 `json:"dt"`
 		Timezone int64 `json:"timezone"`
 	}
-	if err := get(fmt.Sprintf("https://api.openweathermap.org/data/2.5/weather?lat=%f&lon=%f&units=metric&appid=%s", found.Lat, found.Lon, key), &now); err != nil {
+	if err := get(fmt.Sprintf("https://api.openweathermap.org/data/2.5/weather?lat=%f&lon=%f&units=metric&appid=%s", found.Lat, found.Lon, key), &raw); err != nil {
+		return gopodWeatherFacts{}, err
+	}
+	if err := json.Unmarshal(raw, &now); err != nil {
 		return gopodWeatherFacts{}, err
 	}
 	if len(now.Weather) == 0 {
@@ -220,6 +225,14 @@ func gopodLiveWeatherFacts(place string) (gopodWeatherFacts, error) {
 		Description: now.Weather[0].Description,
 		TempC:       now.Main.Temp,
 		Local:       time.Unix(now.DT+now.Timezone, 0).UTC(),
+		Answers:     map[string]any{},
+	}
+	place1, _ := json.Marshal(found)
+	for call, data := range map[string][]byte{"geocode": place1, "weather": raw} {
+		var answer any
+		if json.Unmarshal(data, &answer) == nil {
+			facts.Answers[call] = answer
+		}
 	}
 	gopodWeatherCache.places[cacheKey] = gopodWeatherCached{facts: facts, at: time.Now()}
 	return facts, nil
@@ -454,6 +467,16 @@ func gopodWeatherReportLine(esn, place, kind string) string {
 	if err != nil {
 		return ""
 	}
+	var kv []string
+	for slot, v := range gopodWeatherSlots(esn, facts) {
+		kv = append(kv, slot, v)
+	}
+	return strings.NewReplacer(kv...).Replace(format)
+}
+
+// gopodWeatherSlots: the pieces of the weather lines ({place}, {date}, {temp}, {sky}, {time}), in this
+// robot's own unit and clock.
+func gopodWeatherSlots(esn string, facts gopodWeatherFacts) map[string]string {
 	fahrenheit, clock24 := gopodRobotWeatherFormat(esn)
 	temp := fmt.Sprintf("%d° Celsius", int(math.Round(facts.TempC)))
 	if fahrenheit {
@@ -467,8 +490,8 @@ func gopodWeatherReportLine(esn, place, kind string) string {
 		}
 	}
 	where, _ := gopodPlaceAndClock(esn, facts)
-	return strings.NewReplacer("{place}", where, "{date}", fmt.Sprintf("%s, %d", facts.Local.Format("January 2"), facts.Local.Year()),
-		"{temp}", temp, "{sky}", facts.Description, "{time}", clock).Replace(format)
+	return map[string]string{"{place}": where, "{date}": fmt.Sprintf("%s, %d", facts.Local.Format("January 2"), facts.Local.Year()),
+		"{temp}": temp, "{sky}": facts.Description, "{time}": clock}
 }
 
 // gopodPlaceAndClock: the place ("Windsor Ontario Canada 🇨🇦") and the time ("1405 Hours

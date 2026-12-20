@@ -26,8 +26,10 @@ The card comes first: the chat, the blocks page and the shop all read from it. E
 1. **Who** - `# <full name>`, `- nickname:`, `- job:` and the **Self** section. Written here and nowhere
    else: settings, prompts, headers and the brain bubble fill from them (`{name}`, `{nickname}`, `{job}`;
    other cards use `{DOC.name}`, `{BUTLER.nickname}` ...).
-2. **What they can do** - `- robot:` (Vector, Cozmo, Scout, or none, voice only) and `- can do:`, their moves
-   in a song. **Voice** is how they talk; the voice itself is in the settings (`reporter_voices.hosts`).
+2. **What they can do** - `- robot:` (the robot they have today, like a suit - `Cozmo 1`; change the line and it's theirs; or `none, voice only`), `- key:` (their numpad
+   key today: `KP3`, or `KP3 off` with NumLock off) and `- can do:`, what
+   that body has. A command goes to every robot: each one that can does it, no match - next robot
+   (`robot_commands_001.py`). **Voice** is how they talk; the voice itself is in the settings (`reporter_voices.hosts`).
 3. **The words people use** - `- people call me:`, and `- words:` when there are more.
 4. **The facts, most important first** - one fact a line, numbered `1.` `2.` ..., in this order: **Self**,
    **Voice**, **Banter** (nicknames and their stories; company time is formal names), **The name** (what it

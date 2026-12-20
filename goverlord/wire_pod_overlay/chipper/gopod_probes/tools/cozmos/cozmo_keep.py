@@ -9,6 +9,9 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py mouth [M]    shows those mouth shapes in silence, 1.5 s each (all eight)
   python3 cozmo_keep.py nod | arm    the Vectors' head nod / arm lift (their test moves)
   python3 cozmo_keep.py nod1 S H     a song's nod (speed, hold); arm1 S H - a song's arm cue
+  python3 cozmo_keep.py swivel V S   turns on the spot: the left track's mm/s, seconds
+  python3 cozmo_keep.py anim F C     the Cozmo app's own animation C, from anims/F.bin, played fully;
+                                     anim_ready F C - made ready, not played
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
   python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
   python3 cozmo_keep.py back         connects to it again
@@ -34,6 +37,44 @@ NOD = [(0, 0.3), (NOD_LEAD_IN_SPEED, 0.3), (0, 0.4), (-NOD_SPEED, NOD_LEG), (NOD
        (-NOD_SPEED, NOD_LEG), (NOD_SPEED, NOD_LEG), (0, 0.6)]
 ARM_UP_MM = 55.0
 ARM = [("rest", 0.3), ("up", 0.6), ("up", 1.2), ("rest", 0.8)]
+
+
+FRAME = 1000 / 30  # a Cozmo's frame, ms
+READY = {}  # animations made ready to play: (file, clip) -> its frames, each (picture or None, [moves])
+
+
+def animation(name, clip):
+    """a clip from anims/, frame by frame, as it is."""
+    if (name, clip) not in READY:
+        from pycozmo import anim, anim_encoder
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anims", os.path.basename(name) + ".bin")
+        if not os.path.exists(path):
+            return None
+        found = next(c for c in anim_encoder.AnimClips.from_fb_file(path).clips if c.name == clip)
+        moments = anim.PreprocessedClip.from_anim_clip(found).keyframes
+        frames = [[None, []] for _ in range(round(max(moments) / FRAME) + 1)]
+        for at in sorted(moments):
+            frame = frames[round(at / FRAME)]
+            for move in moments[at]:
+                if type(move).__name__ == "DisplayImage":
+                    frame[0] = move
+                else:
+                    frame[1].append(move)
+        READY[(name, clip)] = frames
+    return READY[(name, clip)]
+
+
+def play_animation(cli, frames):
+    """the frames on their own times (PyCozmo's player waits twice between them: half speed)."""
+    from pycozmo import protocol_encoder as p
+    show = cli.anim_controller
+    cli.cancel_anim()
+    show.play_anim_frame(None, None, (p.StartAnimation(anim_id=1),))
+    for picture, moves in frames:
+        show.play_anim_frame(None, picture, moves)
+    show.play_anim_frame(None, None, (p.EndAnimation(),))
+    time.sleep((len(frames) + 2) * FRAME / 1000)
+    show.playing_animation = False  # its own eyes again, even if the Cozmo never said it was done
 
 
 def do(cli, what, arg=()):
@@ -74,6 +115,15 @@ def do(cli, what, arg=()):
         cli.move_lift(-speed)
         time.sleep(hold)
         cli.move_lift(0.0)
+    elif what == "swivel":  # turn on the spot: the left track's mm/s (the right one's is its opposite), for so many seconds
+        speed, hold = float(arg[0]), float(arg[1])
+        cli.drive_wheels(speed, -speed, duration=hold)
+    elif what in ("anim", "anim_ready"):
+        frames = animation(*arg)
+        if frames is None:
+            return "COZMO_NO_ANIM " + arg[0]
+        if what == "anim":
+            play_animation(cli, frames)
     else:
         raise ValueError("no such move: " + what)
     return "COZMO_%s_OK battery %.2f V" % (what.upper(), cli.battery_voltage)
@@ -409,7 +459,7 @@ def main():
                 time.sleep(0.5)
                 reply = do(cli, what, arg)
         print(reply)
-        sys.exit(1 if reply.startswith(("COZMO_DOWN", "COZMO_NO_LOOK")) else 0)
+        sys.exit(1 if reply.startswith(("COZMO_DOWN", "COZMO_NO_")) else 0)
     finally:
         if wav:
             os.unlink(wav)

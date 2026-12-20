@@ -15,7 +15,8 @@
     {"name": "answering", "vector_clip": "anim_knowledgegraph_answer_01", "verified": true},
     {"name": "searching", "vector_clip": "anim_knowledgegraph_searching_01", "verified": true},
     {"name": "searchingGetout", "vector_clip": "anim_knowledgegraph_searching_getout_01", "verified": true},
-    {"name": "kgSuccess", "vector_clip": "anim_knowledgegraph_success_01", "verified": true}
+    {"name": "kgSuccess", "vector_clip": "anim_knowledgegraph_success_01", "verified": true},
+    {"name": "dizzy", "vector_clip": "anim_dizzy_shake_loop_01", "cozmo_clip": "anim_dizzy_shake anim_dizzy_shake_loop_01", "verified": false}
   ],
   "aliases": {
     "glad": "happy",

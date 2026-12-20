@@ -358,6 +358,8 @@ func gopodBrainFacts(self, question string) map[string]string {
 		m["{fact}"] = gopodBrainIntroFact(m)
 	} else if e := gopodExperienceFacts(gopodBrobotESN(self), question); len(e) > 0 {
 		m["{fact}"] = e[0]
+	} else if f := gopodRobotBodyFact(self, question); f != "" {
+		m["{fact}"] = f
 	} else if f, ok := gopodSelfSectionFact(self, question); ok {
 		m["{fact}"] = f
 	} else {
@@ -756,6 +758,9 @@ func gopodBrainText(self, question string) string {
 			lines = append(lines, strings.NewReplacer("{seq}", strconv.Itoa(r.Seq), "{asked}", r.Asked, "{to}", r.To,
 				"{question}", r.Question, "{kind}", r.Kind).Replace(bc.RecordLine)+gopodBrainAnswerPart(r))
 		}
+	}
+	if !gopodIsIntro(question) {
+		lines = append(lines, gopodRobotBody(self), gopodRobotBodies())
 	}
 	lines = append(lines, gopodBrainFill(bc.LongLine, facts))
 	text := strings.Join(lines, "\n")

@@ -15,7 +15,7 @@
 3. system-cams, every feed's photo in a row, then the TPU boxes on the selected one
 4. system-tpu, the Edge TPU worker: ready or not
 5. system-tpu restart, start the Edge TPU worker again
-6. system-usb, the USB devices plugged in, live (hot-swap)
+6. system-usb, Git Repo's panel: the USB ports, live (hot-swap), and the weather RUN mapped to its API
 7. system-brobot stats, both Brobots' statistics
 8. system-version, Wire-Pod's commit, the newest, what an update touches
 9. system-brobot volume, <0-5>

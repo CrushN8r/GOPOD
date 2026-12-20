@@ -27,7 +27,7 @@
 19.   system-faces [list|rename|delete|add] [1|2]   the faces a Brobot knows
 20.   system-value-points [lock|<topic>]   the golden value points: locked? changed? a topic's; lock on purpose
 21.   system-anim <text> [1|2|both]     the animationWI tester: {{playAnimationWI||angry}} and words, through Wire-Pod's say route
-22.   system-usb                        the USB devices plugged in (live in the menu)
+22.   system-usb                        Git Repo's panel: the USB ports (live in the menu), and the weather RUN mapped to its API
 23.   system-alias [<name> [args]]      the terminal's aliases from their cards; ✓ ones run here
 24.   system-voices                     numpad voices: KPN > persona [voice] (change them in the menu)
 25.   system-voices-report [3d|week|month|year]  voice files made, played, most played (report only)

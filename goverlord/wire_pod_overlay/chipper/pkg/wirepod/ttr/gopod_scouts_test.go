@@ -31,7 +31,7 @@ func TestScoutsFoundAndNot(t *testing.T) {
 	old := gopodBrobotsSettings.Scouts
 	defer func() { gopodBrobotsSettings.Scouts = old; gopodScouts.up = map[string]string{} }()
 	gopodBrobotsSettings.Scouts.LocalConfig = cfg
-	gopodBrobotsSettings.Scouts.Hosts = map[string]string{"INTEL 404 PNFH": "GOPOD_SCOUT_PNFH_HOST", "INTEL 404 PNFT": "GOPOD_SCOUT_PNFT_HOST"}
+	gopodBrobotsSettings.Scouts.Hosts = map[string]string{"Scout 1": "GOPOD_SCOUT_PNFH_HOST", "Scout 2": "GOPOD_SCOUT_PNFT_HOST"}
 
 	if got := gopodScoutAddrs(); got["INTEL 404 PNFH"] != "127.0.0.1" || got["INTEL 404 PNFT"] != "127.0.0.2" {
 		t.Fatalf("addresses from local_config: %v", got)
@@ -54,12 +54,12 @@ func TestScoutsFoundAndNot(t *testing.T) {
 	}
 }
 
-// TestScoutsSettings: the settings name both guards' Scouts, their tool is in the repo, and no
+// TestScoutsSettings: the settings name both Scouts' Scouts, their tool is in the repo, and no
 // address is in the settings (local_config only).
 func TestScoutsSettings(t *testing.T) {
 	sc := gopodBrobotsSettings.Scouts
-	if sc.Hosts["INTEL 404 PNFH"] == "" || sc.Hosts["INTEL 404 PNFT"] == "" {
-		t.Fatalf("scouts.hosts should name both guards: %v", sc.Hosts)
+	if sc.Hosts["Scout 1"] == "" || sc.Hosts["Scout 2"] == "" {
+		t.Fatalf("scouts.hosts should name both Scouts: %v", sc.Hosts)
 	}
 	for _, v := range sc.Hosts {
 		if net.ParseIP(v) != nil {

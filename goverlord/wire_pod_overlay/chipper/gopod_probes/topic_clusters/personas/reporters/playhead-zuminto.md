@@ -4,6 +4,7 @@
 - people call me: playhead or play head or zumintu or zoomy
 - job: Session Gomad
 - robot: none, voice only
+- key: KP8, KP8 off as reporter
 - can do: say
 - summary: PLAYHEAD ZUMINTU (ZOOMY): the Session Gomad at the CRUSHN8R CREW'd news station - every run from point A to point B, the time and the place; he assigns the weather.
 ---

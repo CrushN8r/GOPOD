@@ -168,7 +168,7 @@
 - words: llm warming, section warm up, step goverlord warm 0101, step goverlord warm 0102, step goverlord warm wait 0103, step llm song 0104, section ready, step goverlord warm ready 0105, step goverlord djent 0106
 
 ## goverlord/runtime/songs/01a_brobots_bingo_test/story.md
-- words: 01a brobots bingo test, brobots bingo test, score sections exchanges, song framing, personas, score map, to read it, section opening sync, step reporter gap 0101, step brobots ready 0101, step reporter gap 0102, step host arm cue 0102, step host say 0102, step host rattle 0102, step reporter gap 0103, section interleaved banter, step reporter gap 0201, step brat arm cue 0201, step reporter gap 0202, step host searching animation 0202, step host say 0202, step reporter gap 0203, step brat say 0203, step brat kg success 0203, step host searching animation 0203, step host say 0203, step reporter gap 0204, section round 1, step reporter gap 0301, step host say 0301, step host rattle 0301, step reporter gap 0302, step host kg success 0302, step host say 0302, step reporter gap 0303, step brat searching animation 0303, step brat say 0303, step brat kg success 0303
+- words: 01a brobots bingo test, brobots bingo test, score sections exchanges, song framing, personas, score map, to read it, section opening sync, step reporter gap 0101, step brobots ready 0101, step reporter gap 0102, step host arm cue 0102, step host say 0102, step spot3 dizzy 0102, step spot4 dizzy 0102, step host rattle 0102, step reporter gap 0103, section interleaved banter, step reporter gap 0201, step brat arm cue 0201, step reporter gap 0202, step host searching animation 0202, step host say 0202, step reporter gap 0203, step brat say 0203, step brat kg success 0203, step host searching animation 0203, step host say 0203, step reporter gap 0204, section round 1, step reporter gap 0301, step host say 0301, step spot3 dizzy 0301, step spot4 dizzy 0301, step host rattle 0301, step reporter gap 0302, step host kg success 0302, step host say 0302
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
 - words: 01b brobots bingo game, brobots bingo game
@@ -273,7 +273,7 @@
 - words: goverlord system, goverlord s system words, numpad ptt texts, page sync, line queue, record session, system menu, system menu copy, system menu copy all, system search, system tour, scrolls, visitors, doc robot, pip robot, usb c920, qr codes second
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
-- words: numpad mapper, keyboard picker s words, readme s cast table, usb numpad the map, usb numpad lane 000 exit, pc keyboard the map, pc keyboard lane 000 exit
+- words: numpad mapper, keyboard picker s words, readme s cast table, key of one layout only, usb numpad the map, usb numpad lane 000 exit, pc keyboard the map, pc keyboard lane 000 exit
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
 - words: preshow, opening in order, closing in order, reporters labels and words, their bubble labels, sign off in order, sign off s words, session s words
@@ -813,7 +813,7 @@
 - words: state capitals, state and province capitals
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather.md
-- words: weather, weather who does what, weather chain, live weather
+- words: weather, weather who does what, weather chain, live weather, api s two calls openweathermap
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md
 - words: weather run, s answer steps 2 4
@@ -880,6 +880,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
 - words: roast dial, clean, roast, public 18, paid 18 afterburner, roast dial sensitive words
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/robot-bodies.md
+- words: robot bodies, vector, cozmo, scout, one command every robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 - words: spice

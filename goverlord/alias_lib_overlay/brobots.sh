@@ -1323,3 +1323,5 @@ cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
 scout1() { _robot_run scout 1 "$@"; }          # INTEL 404 PNFH
 scout2() { _robot_run scout 2 "$@"; }          # INTEL 404 PNFT
 scouts() { scout1 "$@"; scout2 "$@"; }         # one after the other
+# robots - who has which robot today; robots "arm lift" - who would do it; robots "arm lift" --live - do it
+robots() { python3 "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/tools/robot_commands_001.py" "$@"; }

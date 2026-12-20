@@ -296,6 +296,7 @@ Tell me about persona chains readme | goverlord/wire_pod_overlay/chipper/gopod_p
 Tell me about photo | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/photo.md
 Tell me about pipta | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/pipta/README.md
 Tell me about roast dial | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/roast-dial.md
+Tell me about robot bodies | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/robot-bodies.md
 Tell me about spice | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 Tell me about vector at heart | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/vector-at-heart.md
 Tell me about brobots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/README.md

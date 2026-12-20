@@ -19,5 +19,19 @@
 1. military_label: Hours Military Time
 2. offline_text: It appears as though we're offline! Only thing left to do is step outside, then GOPOD Yourself!!
 
+## The weather RUN, mapped to the API - the run's steps (weather_run.md) > the piece said > the call > its fields (live_weather.api_map[])
+1. 1, 6 > [evening] > none > this computer's clock
+2. 2 > {place} > geocode > name, state, country
+3. 2 > {date} > weather > dt, timezone
+4. 2, 7 > {temp} > weather > main.temp
+5. 2 > {sky} > weather > weather.0.description
+6. 2, 7 > {time} > weather > dt, timezone
+7. 2 > {sky line} > weather > weather.0.description, dt, timezone
+8. 3, 8 > {for the take} > weather > weather.0.description, dt, timezone
+
+## The API's two calls, OpenWeatherMap (live_weather.api_calls)
+1. geocode: api.openweathermap.org/geo/1.0/direct
+2. weather: api.openweathermap.org/data/2.5/weather
+
 ## A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run (weather_about)
 1. words: who | which

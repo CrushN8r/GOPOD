@@ -128,6 +128,7 @@ type gopodBrobotsSettingsFile struct {
 		MicMissingText     string            `json:"mic_missing_text"`
 		MicSystemText      string            `json:"mic_system_text"`
 		NumpadUSBIDs       []string          `json:"numpad_usb_ids"`
+		USBPorts           []string          `json:"usb_ports"`
 		USBWatchSeconds    float64           `json:"usb_watch_seconds"`
 		MicFoundText       string            `json:"mic_found_text"`
 		NumpadMissingText  string            `json:"numpad_missing_text"`
@@ -568,6 +569,13 @@ type gopodBrobotsSettingsFile struct {
 		AskedBefore       string            `json:"asked_before"`
 		AnswerChars       int               `json:"answer_chars"`
 		LongLine          string            `json:"long_line"`
+		BodyLine          string            `json:"body_line"`
+		BodyNoneLine      string            `json:"body_none_line"`
+		BodiesLine        string            `json:"bodies_line"`
+		BodyAway          string            `json:"body_away"`
+		BodyWords         string            `json:"body_words"`
+		BodyKey           string            `json:"body_key"`
+		KeyWords          string            `json:"key_words"`
 		FlowLine          string            `json:"flow_line"`
 		Flow              map[string]string `json:"flow"`
 		IntroOpener       string            `json:"intro_opener"`
@@ -929,6 +937,9 @@ type gopodBrobotsSettingsFile struct {
 		OfflineText     string  `json:"offline_text"`
 		MilitaryLabel   string  `json:"military_label"`
 		FollowUpKitLine string  `json:"follow_up_kit_line"`
+		// the weather run's pieces, each to its API field, and the API's calls (jobs/weather.md)
+		APIMap   []string          `json:"api_map"`
+		APICalls map[string]string `json:"api_calls"`
 	} `json:"live_weather"`
 	Photo struct {
 		Camera struct {

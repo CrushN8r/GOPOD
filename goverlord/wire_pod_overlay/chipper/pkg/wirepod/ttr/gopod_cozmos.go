@@ -56,9 +56,9 @@ func gopodCozmoBridges() map[string]string {
 			vals[m[1]] = m[2]
 		}
 	}
-	for intern, key := range cz.Hosts {
-		if v := vals[key]; v != "" {
-			out[intern] = v
+	for robot, key := range cz.Hosts {
+		if intern := gopodRobotWearer(robot); intern != "" && vals[key] != "" {
+			out[intern] = vals[key]
 		}
 	}
 	return out

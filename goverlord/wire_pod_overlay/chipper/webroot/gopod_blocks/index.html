@@ -9,6 +9,7 @@
   body { display: flex; flex-direction: column; font: 18px sans-serif; }
   #bar { padding: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   button, select { font-size: 18px; padding: 8px 16px; }
+  select { max-width: 18em; }
   #blocks { flex: 1; min-height: 0; }
 </style>
 </head>
@@ -17,6 +18,7 @@
   <button id="save">Save</button>
   <button id="open">Open</button>
   <select id="songs"><option value="">Start from...</option></select>
+  <select id="repo"><option value="">Look through GOPOD...</option></select>
   <button id="fold">Fold parts</button>
   <button id="run">Run</button>
   <button id="stop">Stop</button>
@@ -26,7 +28,9 @@
 <div id="blocks"></div>
 <script src="blockly/blockly.min.js"></script>
 <script src="personas.js"></script>
+<script src="repo.js"></script>
 <script src="blocks.js"></script>
+<script src="shelf.js"></script>
 <script src="starter.js"></script>
 <script src="page.js"></script>
 </body>

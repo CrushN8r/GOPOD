@@ -6,11 +6,9 @@ import json
 import os
 import queue
 import re
-import shlex
 import shutil
 import socket
 import subprocess
-import tempfile
 import wave
 import sys
 import threading
@@ -21,6 +19,7 @@ from pathlib import Path
 
 from knobs_envelope_001 import load_knobs_envelope, apply_knob_layers, global_runner_value
 from song_folders_001 import find_song_dir
+import robot_commands_001 as robot_commands
 
 RUNNER_PATH = Path(__file__).resolve().parent / "song_robots_001.py"
 CONTROL_SONG_RUNNER_PATH = Path(__file__).resolve().parent / "run_robot_control_song_001.py"
@@ -257,6 +256,7 @@ def _sequence_steps(step, song_dir, control_mod, seen=None):
     inner = load_golden_song(folder, control_mod, seen)["steps"]
     for s in inner:
         s.setdefault("section", step.get("section", ""))
+        s.setdefault("from_song", target_id)
     return inner
 
 
@@ -400,8 +400,6 @@ def _narrator_words(song_dir):
         return {}
 
 
-COZMO_SPEAKERS = {"cozmo_1": ("GIT REPO", "Cozmo 1"), "cozmo_2": ("CACHE PYC", "Cozmo 2")}
-
 LINEUP_ROBOTS = {"1": "brobot_1", "2": "brobot_2", "3": "cozmo_1", "4": "cozmo_2"}
 LINEUP_DEFAULT = "11223344"
 
@@ -461,63 +459,22 @@ def _chat_ask(text, seconds):
         return ""
 
 
-def _cozmo_bridge(speaker):
-    """a Cozmo speaker's bridge - the machine on its Wi-Fi, from local_config (settings: cozmos)."""
-    cz = load_brobots_settings().get("cozmos", {})
-    intern = COZMO_SPEAKERS[speaker][0]
-    key = cz.get("hosts", {}).get(intern, "")
-    path = os.path.expanduser(cz.get("local_config", ""))
-    try:
-        for line in open(path):
-            m = re.match(r"\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=[\"']?([^\"'\s#]+)", line)
-            if m and m.group(1) == key:
-                return m.group(2)
-    except OSError:
-        pass
-    return ""
-
-
-def _cozmo_ssh(bridge):
-    """ssh to a Cozmo's bridge over one shared connection: the first call opens it, every move after
-    reuses it - a new login costs a slow bridge over a second, longer than a wave's beat."""
-    path = os.path.join(tempfile.gettempdir(), "gopod_cozmo_ssh_%C")
-    return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no",
-            "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR", "-o", "ControlMaster=auto",
-            "-o", f"ControlPath={path}", "-o", "ControlPersist=600", bridge]
-
-
 def open_cozmo_links(song, live):
-    """before the first step: open each of the song's Cozmos' shared connection, so its first move is on the beat."""
+    """before the first step: open each of the song's Cozmos' shared connection and make its animations ready, so every move is on the beat."""
     if not live:
         return
     speakers = set((song.get("lineup") or {}).values()) | {s.get("speaker") for s in song.get("steps", [])}
-    for speaker in sorted(speakers & set(COZMO_SPEAKERS)):
-        bridge = _cozmo_bridge(speaker)
+    for bot in robot_commands.robots():
+        if bot["body"] != "Cozmo" or not speakers & {bot["key"], robot_commands.ALL}:
+            continue
+        bridge = robot_commands.address(bot)
         if bridge:
             try:
-                subprocess.run(_cozmo_ssh(bridge) + ["true"], capture_output=True, timeout=20)
-            except subprocess.TimeoutExpired:
+                subprocess.run(robot_commands.cozmo_ssh(bridge) + ["true"], capture_output=True, timeout=20)
+                for token in {s.get("animation_token") for s in song.get("steps", []) if s.get("note") == "animation" and s.get("speaker") in (bot["key"], robot_commands.ALL)}:
+                    robot_commands.ready_animation(bot, token)
+            except (subprocess.TimeoutExpired, OSError):
                 pass
-
-
-def run_cozmo_move(speaker, move, step, live):
-    """a nod, arm cue or look on a Cozmo: its stay-connected helper does it (cozmo_keep.py nod1/arm1, the
-    step's speed and hold; look, the step's look and seconds); no bridge or no Cozmo - not done, the song goes on."""
-    if not live:
-        return {"ok": True, "mode": "dry", "robot": speaker}
-    bridge = _cozmo_bridge(speaker)
-    if not bridge:
-        return {"ok": False, "error": f"{speaker}: no bridge in local_config"}
-    cz = load_brobots_settings().get("cozmos", {})
-    tool = os.path.join(cz.get("remote_dir", ".gopod_cozmo"), os.path.basename(cz.get("tool", "cozmo_keep.py")))
-    how = (step.get("look", "neutral"), step.get("seconds", 10)) if move == "look" else (step.get("speed", 2), step.get("hold_seconds", 0.35))
-    cmd = _cozmo_ssh(bridge) + [shlex.join(["python3", tool, move, *map(str, how)])]
-    try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-    except subprocess.TimeoutExpired:
-        return {"ok": False, "error": f"{speaker}: no answer"}
-    text = (out.stdout + out.stderr).strip()
-    return {"ok": out.returncode == 0 and "_OK" in text, "output": text[-200:]}
 
 
 def run_persona_line(mod, live, who, text):
@@ -533,10 +490,13 @@ def run_persona_line(mod, live, who, text):
 
 
 def _serial_and_name(mod, speaker):
-    if speaker in COZMO_SPEAKERS:
-        return "", COZMO_SPEAKERS[speaker][1]
     if speaker == "empty_spot":
         return "", "empty spot"
+    if speaker == robot_commands.ALL:
+        return "", "all robots"
+    bot = robot_commands.robot(speaker)
+    if bot and bot["body"] != "Vector":
+        return "", bot["name"]
     if speaker == "brobot_2":
         return mod.BROBOT_2_SERIAL, "Brobot 2"
     return mod.BROBOT_1_SERIAL, "Brobot 1"
@@ -567,7 +527,7 @@ def run_continuous_hold_assume(mod, live):
     return {"ok": ok, "results": results, "settle_seconds": POST_ASSUME_SAY_SETTLE_SECONDS}
 
 
-CONTROL_RETAKE_NOTES = ("say_turn", "animation", "emotion_beat", "arm_cue", "nod")
+CONTROL_RETAKE_NOTES = ("say_turn", "animation", "emotion_beat", "arm_cue", "nod", "swivel")
 CONTROL_RETAKE_WAIT_SECONDS = float(global_runner_value("control_retake_wait_seconds"))  # songs/global_knobs.json
 CONTROL_RETAKE_POLL_SECONDS = float(global_runner_value("control_retake_poll_seconds"))
 
@@ -879,6 +839,11 @@ def volume_share(volume):
     except ValueError:
         return 1.0
     return max(0.0, n / 100 if text.endswith("%") else n)
+
+
+def sound_dir(step, song_dir):
+    """Where a step's own sounds are: the song it comes from ("from_song"), else this one."""
+    return (find_song_dir(step["from_song"]) if step.get("from_song") else None) or song_dir
 
 
 def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN"):
@@ -1661,16 +1626,17 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
     return entry
 
 
-_WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "animation", "picture"}
+_WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "swivel", "sideways", "night_vision", "animation", "picture"}
 
 
-STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4"}  # a spot: the robot standing there (a song's lineup)
+STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4", "robots", "scout1", "scout2"}  # a spot: the robot standing there (a song's lineup)
 STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "pause",
                    "wake": "wake_both", "ready": "brobots_ready_together",
                    "sleep": "sleep_both", "exit": "exit",
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
                    "djent": "djent",
-                   "line": "pause", "system": "system_line", "look": "look"}
+                   "line": "pause", "system": "system_line", "look": "look",
+                   "swivel": "swivel", "sideways": "sideways", "nightvision": "night_vision", "dizzy": "animation"}
 STEP_NAME_THINKING = [("thinking", "")]
 STEP_NAME_SOUNDS = {"danger": "danger", "grunge": "grunge", "djent3b": "djent3b"}
 _STEP_NAME_RE = re.compile(r"^(.*)_(\d{4})$")
@@ -2092,9 +2058,10 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
         if live and step.get("start_after"):
             time.sleep(float(step["start_after"]))
 
-        if serial in needs_control_retake and note in CONTROL_RETAKE_NOTES and not step_filtered:
-            needs_control_retake.discard(serial)
-            entry["control_retake"] = retake_robot_control(mod, serial, name, live, robots, tag)
+        if note in CONTROL_RETAKE_NOTES and not step_filtered:
+            for lost in sorted(needs_control_retake if speaker == robot_commands.ALL else needs_control_retake & {serial}):
+                needs_control_retake.discard(lost)
+                entry["control_retake"] = retake_robot_control(mod, lost, "Brobot 2" if lost == mod.BROBOT_2_SERIAL else "Brobot 1", live, robots, tag)
 
         robots.piece_offset = None
         robots.combo_display = None
@@ -2201,15 +2168,6 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                 entry["result"] = persona_line()
                 entry["ok"] = entry["result"]["ok"]
 
-        elif note == "look":
-            def cozmo_look(who=speaker, s=step):
-                return run_cozmo_move(who, "look", s, live) if who in COZMO_SPEAKERS else {"ok": False, "error": f"{who}: only a Cozmo has looks"}
-            if step.get("with_next"):
-                start_with_next(cozmo_look, entry)
-            else:
-                entry["result"] = cozmo_look()
-                entry["ok"] = entry["result"]["ok"]
-
         elif note == "system_line":
             wait_spoken = bool(step.get("wait_spoken"))
             most = float(step.get("spoken_wait_seconds", 30.0)) if wait_spoken else 0
@@ -2293,35 +2251,12 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                 entry["continuous_hold_reassume"] = reassume
                 entry["ok"] = entry["ok"] and reassume["ok"]
 
-        elif note == "arm_cue":
-            def arm_move():
-                if speaker == "empty_spot":
+        elif note in robot_commands.NOTES and not (note == "animation" and serial):  # every robot's moves: the one command pipeline
+            def command(note=note, who=speaker, s=step):
+                if who == "empty_spot":
                     return {"ok": True, "mode": "empty spot"}
-                if speaker in COZMO_SPEAKERS:
-                    return run_cozmo_move(speaker, "arm1", step, live)
-                return control_mod.run_arm_cue(
-                    mod, serial, step["cycles"], step["hold_seconds"], live,
-                    speed=step["speed"], manage_control=manage_control,
-                )
-            run = (lambda: run_move_with_line(arm_move, lambda: say_step_line(name, step["text"]))) if step.get("text") else arm_move
-            if step.get("with_next"):
-                start_with_next(run, entry)
-            else:
-                result = run()
-                entry["ok"] = result["ok"]
-                entry["result"] = result
-
-        elif note == "nod":
-            def nod_move():
-                if speaker == "empty_spot":
-                    return {"ok": True, "mode": "empty spot"}
-                if speaker in COZMO_SPEAKERS:
-                    return run_cozmo_move(speaker, "nod1", step, live)
-                return control_mod.run_nod(
-                    mod, serial, step["hold_seconds"], live,
-                    speed=step["speed"], manage_control=manage_control,
-                )
-            run = (lambda: run_move_with_line(nod_move, lambda: say_step_line(name, step["text"]))) if step.get("text") else nod_move
+                return robot_commands.run_command(note, who, s, robot_commands.Go(mod, control_mod, manage_control), live)
+            run = (lambda command=command: run_move_with_line(command, lambda: say_step_line(name, step["text"]))) if step.get("text") else command
             if step.get("with_next"):
                 start_with_next(run, entry)
             else:
@@ -2340,9 +2275,9 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
 
         elif note == "sound":
             if step.get("with_next"):
-                start_with_next(lambda s=step: play_song_sound(mod, live, song_dir, s.get("sound", ""), s.get("volume", 1.0), robots, tag), entry)
+                start_with_next(lambda s=step: play_song_sound(mod, live, sound_dir(s, song_dir), s.get("sound", ""), s.get("volume", 1.0), robots, tag), entry)
             else:
-                entry["result"] = play_song_sound(mod, live, song_dir, step.get("sound", ""), step.get("volume", 1.0), robots, tag)
+                entry["result"] = play_song_sound(mod, live, sound_dir(step, song_dir), step.get("sound", ""), step.get("volume", 1.0), robots, tag)
                 entry["ok"] = entry["result"]["ok"]
 
         elif note == "picture":
@@ -2448,7 +2383,9 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             heal = step_result.get("silent_heal")
             still_silent = bool(heal) and heal.get("retry_seconds", 0) < SAY_SILENT_SECONDS
             if not entry.get("ok") or still_silent:
-                needs_control_retake.add(serial)
+                needs_control_retake.update({serial} if speaker != robot_commands.ALL else
+                                            {mod.BROBOT_2_SERIAL if key == "brobot_2" else mod.BROBOT_1_SERIAL
+                                             for key, r in (step_result.get("robots") or {}).items() if key.startswith("brobot_") and not r["ok"]})
                 print(f"{robots.timing_prefix()}{tag}_CONTROL_RETAKE_PENDING {name}: {step_id} {'failed' if not entry.get('ok') else 'still silent'} - control is retaken before its next step", flush=True)
         if (entry.get("continuous_hold_reassume") or {}).get("ok"):
             needs_control_retake.clear()

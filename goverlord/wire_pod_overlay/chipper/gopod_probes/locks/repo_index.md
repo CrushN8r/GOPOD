@@ -456,6 +456,8 @@
 - STEP reporter_gap_0102
 - STEP host_arm_cue_0102
 - STEP host_say_0102
+- STEP spot3_dizzy_0102
+- STEP spot4_dizzy_0102
 - STEP host_rattle_0102
 - STEP reporter_gap_0103
 - SECTION: INTERLEAVED BANTER
@@ -475,14 +477,12 @@
 - SECTION: ROUND 1
 - STEP reporter_gap_0301
 - STEP host_say_0301
+- STEP spot3_dizzy_0301
+- STEP spot4_dizzy_0301
 - STEP host_rattle_0301
 - STEP reporter_gap_0302
 - STEP host_kg_success_0302
 - STEP host_say_0302
-- STEP reporter_gap_0303
-- STEP brat_searching_animation_0303
-- STEP brat_say_0303
-- STEP brat_kg_success_0303
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
 - Brobots Bingo game (work in progress)
@@ -766,41 +766,19 @@
 - The * key's name - the picker, the header and the key all say it
 - The keyboard picker's words
 - The README's cast table
+- A key of one layout only
 - USB numpad - The map
 - USB numpad - The fixed lanes - not part of the KP0-9 grid
 - USB numpad - Lane 000 - Exit
 - USB numpad - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.usb.fixed_lanes.KP0)
 - USB numpad - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.usb.fixed_lanes.*)
 - USB numpad - Lane / - Skip (numpad_maps.usb.fixed_lanes./)
-- USB numpad - KP0, NumLock on - Butler (numpad_maps.usb.numlock_on.KP0)
-- USB numpad - KP1, NumLock on - Doc (numpad_maps.usb.numlock_on.KP1)
-- USB numpad - KP2, NumLock on - Pip (numpad_maps.usb.numlock_on.KP2)
-- USB numpad - KP3, NumLock on - Git Repo (numpad_maps.usb.numlock_on.KP3)
-- USB numpad - KP4, NumLock on - Cache PYC (numpad_maps.usb.numlock_on.KP4)
-- USB numpad - KP5, NumLock on - Intel 404 PNFH (numpad_maps.usb.numlock_on.KP5)
-- USB numpad - KP6, NumLock on - Intel 404 PNFT (numpad_maps.usb.numlock_on.KP6)
-- USB numpad - KP7, NumLock on - CHALK (numpad_maps.usb.numlock_on.KP7)
-- USB numpad - KP8, NumLock on - PLAYHEAD (numpad_maps.usb.numlock_on.KP8)
-- USB numpad - KP9, NumLock on - CAMEO (numpad_maps.usb.numlock_on.KP9)
-- USB numpad - KP0, NumLock off - Goverlord (numpad_maps.usb.numlock_off.KP0)
-- USB numpad - KP1, NumLock off - Brobot 1 (numpad_maps.usb.numlock_off.KP1)
-- USB numpad - KP2, NumLock off - Brobot 2 (numpad_maps.usb.numlock_off.KP2)
-- USB numpad - KP3, NumLock off - GEMMA (numpad_maps.usb.numlock_off.KP3)
-- USB numpad - KP4, NumLock off - - (numpad_maps.usb.numlock_off.KP4)
-- USB numpad - KP5, NumLock off - - (numpad_maps.usb.numlock_off.KP5)
-- USB numpad - KP6, NumLock off - - (numpad_maps.usb.numlock_off.KP6)
-- USB numpad - KP7, NumLock off - CHALK (numpad_maps.usb.numlock_off.KP7)
-- USB numpad - KP8, NumLock off - PLAYHEAD (numpad_maps.usb.numlock_off.KP8)
-- USB numpad - KP9, NumLock off - - (numpad_maps.usb.numlock_off.KP9)
 - PC keyboard - The map
 - PC keyboard - The fixed lanes - not part of the KP0-9 grid
 - PC keyboard - Lane 000 - Exit
 - PC keyboard - Lane KP0 - the Butler (press/hold) - see numlock_on (numpad_maps.pc.fixed_lanes.KP0)
 - PC keyboard - Lane * - All Brobots - push-to-talk, in the order (numpad_maps.pc.fixed_lanes.*)
 - PC keyboard - Lane / - Skip (numpad_maps.pc.fixed_lanes./)
-- PC keyboard - KP0, NumLock on - Butler (numpad_maps.pc.numlock_on.KP0)
-- PC keyboard - KP1, NumLock on - Doc (numpad_maps.pc.numlock_on.KP1)
-- PC keyboard - KP2, NumLock on - Pip (numpad_maps.pc.numlock_on.KP2)
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md
 - The pre-show and the sign-off
@@ -1565,6 +1543,7 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/git-repo-job.md
 - Git Repo's job
 - Duties
+- The USB ports I watch, besides the mic and the numpad
 - Who I answer to
 - Who works with me
 - Who answers to me
@@ -1648,6 +1627,8 @@
 - Weather - who does what
 - The weather chain
 - Live weather
+- The weather RUN, mapped to the API - the run's steps > the piece said > the call > its fields
+- The API's two calls, OpenWeatherMap
 - A question about the weather, not for it - an ask that starts with one of these words gets this card, not a weather run
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md
@@ -1858,6 +1839,13 @@
 - public 18+
 - paid 18+ afterburner
 - The roast dial - sensitive_words
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/robot-bodies.md
+- The robot bodies
+- Vector
+- Cozmo
+- Scout
+- One command, every robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 - Spice

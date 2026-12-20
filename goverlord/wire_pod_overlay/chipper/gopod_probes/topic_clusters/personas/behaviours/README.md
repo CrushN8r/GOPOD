@@ -15,8 +15,9 @@
 8. [Persona chains - every participant's thought chains](persona_chains_README.md)
 9. [The photo](photo.md)
 10. [The roast dial](roast-dial.md)
-11. [Spice](spice.md)
-12. [Vector at heart](vector-at-heart.md)
+11. [The robot bodies](robot-bodies.md)
+12. [Spice](spice.md)
+13. [Vector at heart](vector-at-heart.md)
 
 ## Folders
 1. [PipTA - Pip's brain wiring](pipta/README.md)

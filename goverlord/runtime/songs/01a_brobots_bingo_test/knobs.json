@@ -68,6 +68,8 @@
       "section": "OPENING SYNC",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_dizzy_0102", "note": "animation", "speaker": "cozmo_1", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "OPENING SYNC"},
+    {"step_id": "spot4_dizzy_0102", "note": "animation", "speaker": "cozmo_2", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "OPENING SYNC"},
     {
       "step_id": "host_rattle_0102",
       "note": "rattle",
@@ -213,6 +215,8 @@
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_dizzy_0301", "note": "animation", "speaker": "cozmo_1", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot4_dizzy_0301", "note": "animation", "speaker": "cozmo_2", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
     {
       "step_id": "host_rattle_0301",
       "note": "rattle",
@@ -352,6 +356,8 @@
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_dizzy_0401", "note": "animation", "speaker": "cozmo_1", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_dizzy_0401", "note": "animation", "speaker": "cozmo_2", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "host_rattle_0401",
       "note": "rattle",
@@ -499,6 +505,8 @@
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_dizzy_0502", "note": "animation", "speaker": "cozmo_1", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 3"},
+    {"step_id": "spot4_dizzy_0502", "note": "animation", "speaker": "cozmo_2", "animation_token": "dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 3"},
     {
       "step_id": "host_rattle_0502",
       "note": "rattle",

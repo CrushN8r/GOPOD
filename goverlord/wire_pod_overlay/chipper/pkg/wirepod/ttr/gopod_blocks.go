@@ -43,6 +43,9 @@ func gopodBlocksWrite(knobs map[string]any, story string) (string, error) {
 			return "", errors.New("a step has no name or no note")
 		}
 	}
+	if kind, _ := knobs["song_type"].(string); kind != "" && kind != "bingo_capture" {
+		return "", errors.New("this song has its own start")
+	}
 	knobs["song_id"] = gopodBlocksSongID
 	data, err := json.MarshalIndent(knobs, "", "  ")
 	if err != nil {
@@ -78,12 +81,39 @@ func gopodBlocksRun(knobs map[string]any, story string) string {
 	return ""
 }
 
+// gopodBlocksRepo: the repo as the page's blocks (blocks_repo_001.py), read fresh: the song shelf and the
+// folders, or with args one folder's cards.
+func gopodBlocksRepo(args ...string) ([]byte, error) {
+	tool := filepath.Join(gopodChipperRoot(), "gopod_probes", "tools", "blocks_repo_001.py")
+	return gopodAsOperator(exec.Command("python3", append([]string{tool}, args...)...)).Output()
+}
+
 // gopodBlocksPersonas: the persona cards as the page's blocks (blocks_personas_001.py), read fresh.
 func gopodBlocksPersonas() ([]byte, error) {
 	return gopodAsOperator(exec.Command("python3", filepath.Join(gopodChipperRoot(), "gopod_probes", "tools", "blocks_personas_001.py"))).Output()
 }
 
 func init() {
+	http.HandleFunc("/gopod_blocks/repo.js", func(w http.ResponseWriter, r *http.Request) {
+		js, err := gopodBlocksRepo()
+		if err != nil {
+			http.Error(w, "no repo: "+err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write(js)
+	})
+	http.HandleFunc("/gopod_blocks/repo_folder", func(w http.ResponseWriter, r *http.Request) {
+		folder, err := gopodBlocksRepo("folder", r.FormValue("path"))
+		if err != nil {
+			http.Error(w, "no such folder", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write(folder)
+	})
 	http.HandleFunc("/gopod_blocks/personas.js", func(w http.ResponseWriter, r *http.Request) {
 		js, err := gopodBlocksPersonas()
 		if err != nil {

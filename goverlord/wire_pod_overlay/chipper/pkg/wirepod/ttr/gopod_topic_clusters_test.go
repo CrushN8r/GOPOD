@@ -369,7 +369,7 @@ func TestNumpadLayouts(t *testing.T) {
 		t.Errorf("layout in use: %q, want usb", gopodNumpadLayout())
 	}
 	nm, _, err := gopodNumpadMap()
-	if err != nil || nm.NumlockOn["KP1"].Persona != "Doc" || nm.NumlockOff["KP7"].Suit != "reporter" {
+	if err != nil || !strings.EqualFold(nm.NumlockOn["KP1"].Persona, "Doc") || nm.NumlockOff["KP7"].Suit != "reporter" {
 		t.Errorf("the usb layout's keys: %+v %v", nm.NumlockOn["KP1"], err)
 	}
 	if out := gopodSystemNumpadLayout("system-numpad-layout nope"); !strings.Contains(out, "pc") || !strings.Contains(out, "usb") {

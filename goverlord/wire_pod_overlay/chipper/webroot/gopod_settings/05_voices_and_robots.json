@@ -94,20 +94,25 @@
   },
   "scouts": {
     "local_config": "~/.gopod_alias_lib/local_config.sh",
-    "hosts": {"INTEL 404 PNFH": "GOPOD_SCOUT_PNFH_HOST", "INTEL 404 PNFT": "GOPOD_SCOUT_PNFT_HOST"},
+    "hosts": {"Scout 1": "GOPOD_SCOUT_PNFH_HOST", "Scout 2": "GOPOD_SCOUT_PNFT_HOST"},
     "tool": "gopod_probes/tools/scouts/scout_play.py",
     "lead_in_seconds": 1.5,
     "song_sounds": ["danger-will-robinson.wav"]
   },
   "cozmos": {
     "local_config": "~/.gopod_alias_lib/local_config.sh",
-    "hosts": {"GIT REPO": "GOPOD_COZMO_GIT_REPO_HOST", "CACHE PYC": "GOPOD_COZMO_CACHE_PYC_HOST"},
+    "hosts": {"Cozmo 1": "GOPOD_COZMO_GIT_REPO_HOST", "Cozmo 2": "GOPOD_COZMO_CACHE_PYC_HOST"},
     "tool": "gopod_probes/tools/cozmos/cozmo_keep.py",
     "remote_dir": ".gopod_cozmo",
+    "anims": "~/.gopod_alias_lib/cozmos/anims",
     "pitch_cents": 420,
     "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
     "lead_in_seconds": 0.3,
     "looks": {"open": "neutral", "wake_call": "excitement", "good_run": "happy 20", "stopped_run": "neutral", "close": "sleepy"}
+  },
+  "robot_moves": {
+    "swivel": {"Vector": {"mm_s": 60, "turn_width_mm": 48}, "Cozmo": {"mm_s": 60, "turn_width_mm": 45}, "Scout": {"rad_s": 1.0}},
+    "sideways": {"Scout": {"m_s": 0.15}}
   },
   "sleep_beats": {
     "families": {

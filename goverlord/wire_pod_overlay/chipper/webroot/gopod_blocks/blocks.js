@@ -1,11 +1,12 @@
-// The robots and what each can do (run_golden_song_001.py; a block with * isn't in the song player yet).
-const MOVERS = [["Brobot 1", "brobot_1"], ["Brobot 2", "brobot_2"], ["Cozmo 1", "cozmo_1"], ["Cozmo 2", "cozmo_2"]];
-const BROBOTS = MOVERS.slice(0, 2), COZMOS = MOVERS.slice(2);
+// The robots and what each can do, from their cards (personas.js). A command goes to all robots, or to one: each
+// that can does it, no match - next robot (robot_commands_001.py). A block with * isn't in the song player yet.
+const can = (what) => [["all robots", "all_robots"], ...ROBOTS.filter((r) => r.can.includes(what)).map((r) => [r.name, r.key])];
+const BROBOTS = ROBOTS.filter((r) => r.body === "Vector").map((r) => [r.name, r.key]);
 // Anyone with a voice can speak: a guard on his Scout, an intern on their Cozmo, the rest from the chat page (the Brobots have their own block).
 const SPEAKERS = PERSONAS.filter((p) => p.crew !== "brobots").map((p) => [p.name, p.call]);
 // GOPOD's own step names: <who>_<what>_<number>
-const WHO = { brobot_1: "host", brobot_2: "brat", cozmo_1: "spot3", cozmo_2: "spot4" };
-const WHAT = { say_turn: "say" };
+const WHO = { brobot_1: "host", brobot_2: "brat", cozmo_1: "spot3", cozmo_2: "spot4", scout_1: "scout1", scout_2: "scout2", all_robots: "robots" };
+const WHAT = { say_turn: "say", night_vision: "nightvision" };
 const NOT_YET = ["system_step", "keep_delete"];
 // The wave call's own line, beats and moves (07_wave_call/knobs.json).
 const WAVE_LINE = ["brobot_1", "brobot_2", "cozmo_1", "cozmo_2", "cozmo_1", "brobot_2", "brobot_1"];
@@ -19,33 +20,38 @@ const personaOf = (id) => PERSONAS.find((p) => p.id === id) || PERSONAS[0];
 Blockly.Extensions.register("persona_card", function () {
   const fill = (id) => {
     const p = personaOf(id);
-    const rows = { NICK: p.nickname, JOB: p.job, CREW: p.crew, BODY: p.body, VOICE: p.voice, CAN: p.can.join(", "), SESSIONS: p.sessions.join(", ") || "(to come)" };
+    const rows = { NICK: p.nickname, JOB: p.job, CREW: p.crew, BODY: p.robot, VOICE: p.voice, CAN: p.can.join(", "), SESSIONS: p.sessions.join(", ") || "(to come)" };
     for (const [field, value] of Object.entries(rows)) this.setFieldValue(value, field);
     this.setTooltip(p.summary);
   };
   this.getField("WHO").setValidator((id) => { fill(id); return id; });
   fill(this.getFieldValue("WHO"));
 });
-const label = (name) => ({ type: "field_label", name, text: "" });
+const row = (name) => ({ type: "field_label", name, text: "" });
 
 const link = { previousStatement: null, nextStatement: null };
 const robot = (options) => ({ type: "field_dropdown", name: "ROBOT", options });
 const times = { type: "field_number", name: "N", value: 1, min: 1, max: 10, precision: 1 };
+const side = { type: "field_dropdown", name: "SIDE", options: [["left", "left"], ["right", "right"]] };
 const words = (text) => ({ type: "field_input", name: "TEXT", text });
-const inside = { type: "input_statement", name: "DO" };
+const holds = { type: "input_statement", name: "DO" };
 
 Blockly.defineBlocksWithJsonArray([
   { type: "song", message0: "song %1", args0: [{ type: "field_input", name: "NAME", text: "my song" }], nextStatement: null, colour: 45 },
-  { type: "part", message0: "part: %1", args0: [{ type: "field_input", name: "NAME", text: "my part" }], message1: "%1", args1: [inside], ...link, colour: 20 },
+  { type: "part", message0: "part: %1", args0: [{ type: "field_input", name: "NAME", text: "my part" }], message1: "%1", args1: [holds], ...link, colour: 20 },
   { type: "persona", extensions: ["persona_card"], ...link, colour: 170, message0: "persona %1",
     args0: [{ type: "field_dropdown", name: "WHO", options: PERSONAS.map((p) => [p.name, p.id]) }],
-    message1: "nickname: %1", args1: [label("NICK")], message2: "job: %1", args2: [label("JOB")], message3: "crew: %1", args3: [label("CREW")],
-    message4: "body: %1", args4: [label("BODY")], message5: "voice: %1", args5: [label("VOICE")], message6: "can: %1", args6: [label("CAN")],
-    message7: "sessions: %1", args7: [label("SESSIONS")] },
-  { type: "together", message0: "at the same time", message1: "%1", args1: [inside], ...link, colour: 20 },
+    message1: "nickname: %1", args1: [row("NICK")], message2: "job: %1", args2: [row("JOB")], message3: "crew: %1", args3: [row("CREW")],
+    message4: "body: %1", args4: [row("BODY")], message5: "voice: %1", args5: [row("VOICE")], message6: "can: %1", args6: [row("CAN")],
+    message7: "sessions: %1", args7: [row("SESSIONS")] },
+  { type: "together", message0: "at the same time", message1: "%1", args1: [holds], ...link, colour: 20 },
   { type: "wake", message0: "wake both Brobots", ...link, colour: 45 },
-  { type: "arm_cue", message0: "%1 arm lift %2 times", args0: [robot(MOVERS), times], ...link, colour: 210 },
-  { type: "nod", message0: "%1 nod %2 times", args0: [robot(MOVERS), times], ...link, colour: 210 },
+  { type: "arm_cue", message0: "%1 arm lift %2 times", args0: [robot(can("arm lift")), times], ...link, colour: 210 },
+  { type: "nod", message0: "%1 nod %2 times", args0: [robot(can("nod")), times], ...link, colour: 210 },
+  { type: "animation", message0: "%1 plays %2 for %3 seconds", args0: [robot(can("animation")), { type: "field_dropdown", name: "ANIMATION", options: ANIMATIONS.map((a) => [a.replace(/([A-Z])/g, " $1").toLowerCase(), a]) }, { type: "field_number", name: "S", value: 2.5, min: 0.5, max: 30 }], ...link, colour: 210 },
+  { type: "swivel", message0: "%1 swivel %2 %3 degrees", args0: [robot(can("swivel")), side, { type: "field_number", name: "N", value: 90, min: 10, max: 360 }], ...link, colour: 210 },
+  { type: "sideways", message0: "%1 move sideways %2 %3 cm, facing front", args0: [robot(can("sideways")), side, { type: "field_number", name: "N", value: 10, min: 1, max: 30 }], ...link, colour: 210 },
+  { type: "night_vision", message0: "%1 night vision %2", args0: [robot(can("night vision")), { type: "field_dropdown", name: "SETTING", options: [["on", "on"], ["off", "off"], ["by itself", "auto"]] }], ...link, colour: 210 },
   { type: "wave", message0: "wave call: %1 down the line and back", args0: [{ type: "field_dropdown", name: "MOVE", options: [["nods", "nod"], ["arm lifts", "arm_cue"]] }], ...link, colour: 210 },
   { type: "wait", message0: "wait %1 seconds", args0: [{ type: "field_number", name: "S", value: 1, min: 0, max: 60 }], ...link, colour: 120 },
   { type: "say", message0: "%1 says %2", args0: [robot(BROBOTS), words("Hello!")], ...link, colour: 290 },
@@ -54,7 +60,7 @@ Blockly.defineBlocksWithJsonArray([
   { type: "system_step", message0: "* GOPOD: %1", args0: [{ type: "field_dropdown", name: "WHAT", options: [["close the run at its next safe spot", "close_run"], ["say the score", "score"], ["end the session log", "end_log"]] }], ...link, colour: 45 },
   { type: "keep_delete", message0: "* the recording: wait for keep or delete", message1: "keep %1", args1: [{ type: "input_statement", name: "KEEP" }],
     message2: "delete, or no answer in 10 minutes %1", args2: [{ type: "input_statement", name: "DELETE" }], message3: "nothing recorded %1", args3: [{ type: "input_statement", name: "NOTHING" }], ...link, colour: 20 },
-  { type: "cozmo_look", message0: "%1 looks %2 for %3 seconds", args0: [robot(COZMOS), { type: "field_dropdown", name: "LOOK", options: LOOKS.map((l) => [l, l]) }, { type: "field_number", name: "S", value: 10, min: 1, max: 60 }], ...link, colour: 330 },
+  { type: "cozmo_look", message0: "%1 looks %2 for %3 seconds", args0: [robot(can("look")), { type: "field_dropdown", name: "LOOK", options: LOOKS.map((l) => [l, l]) }, { type: "field_number", name: "S", value: 10, min: 1, max: 60 }], ...link, colour: 330 },
 ]);
 
 // A stack of blocks -> an ordinary GOPOD song: { knobs, story, notYet }.
@@ -62,6 +68,7 @@ function toSong(workspace) {
   const top = workspace.getBlocksByType("song")[0];
   if (!top) return null;
   const name = top.getFieldValue("NAME").trim() || "my song";
+  const own = top.data ? JSON.parse(top.data).knobs : {};  // a shelf song's own settings
   const steps = [], cast = [];
   let section = "SONG";
   const add = (note, speaker, more = {}, text = "") => {
@@ -73,10 +80,16 @@ function toSong(workspace) {
   const walk = (first) => {
     for (let b = first; b; b = b.getNextBlock()) {
       const who = b.getFieldValue("ROBOT"), text = (b.getFieldValue("TEXT") || "").trim();
-      if (b.type === "persona") cast.push(b.getFieldValue("WHO"));
+      if (b.type === "step") {  // a shelf song's step: as it was, with what its fields say now
+        const step = stepOf(b);
+        if (section !== "SONG" || step.section !== undefined) step.section = section;
+        steps.push({ ...step, text: b.getFieldValue("TEXT") ?? b.made.text, ...(step.sound && { from_song: own.song_id }) });
+      } else if (b.type === "shelf_song") steps.push({ step_id: `song_${String(steps.length + 1).padStart(4, "0")}`, note: "sequence", song_id: b.getFieldValue("SONG"), section, text: "" });
+      else if (b.type === "persona") cast.push(b.getFieldValue("WHO"));
       else if (b.type === "part") {
         const outer = section;
-        section = b.getFieldValue("NAME").trim().toUpperCase() || outer;
+        const named = b.getFieldValue("NAME").trim();
+        section = named === b.data ? b.data : named.toUpperCase() || outer;  // a shelf song's section keeps its own spelling
         walk(b.getInputTargetBlock("DO"));
         section = outer;
       } else if (b.type === "together") {  // each starts with the next; the last one ends the group
@@ -95,6 +108,10 @@ function toSong(workspace) {
       else if (b.type === "say") add("say_turn", who, {}, text);
       else if (b.type === "ready") add("brobots_ready_together", "brobot_1", { pronounce: true, buffer_after: 1, ...(b.getFieldValue("CUBE") === "TRUE" && { cube_after_wake: "brobot_2" }) }, text);
       else if (b.type === "cozmo_look") add("look", who, { look: b.getFieldValue("LOOK"), seconds: b.getFieldValue("S") });
+      else if (b.type === "animation") add("animation", who, { animation_token: b.getFieldValue("ANIMATION"), hold_seconds: b.getFieldValue("S") });
+      else if (b.type === "swivel") add("swivel", who, { degrees: b.getFieldValue("N") * (b.getFieldValue("SIDE") === "left" ? 1 : -1) });
+      else if (b.type === "sideways") add("sideways", who, { cm: b.getFieldValue("N") * (b.getFieldValue("SIDE") === "left" ? -1 : 1) });
+      else if (b.type === "night_vision") add("night_vision", who, { setting: b.getFieldValue("SETTING") });
       else if (b.type === "host_say") add("system_line", "brobot_1", { who }, text);
       else if (b.type === "system_step") add("system_step", "goverlord", { what: b.getFieldValue("WHAT") });
       else if (b.type === "keep_delete") add("keep_delete", "goverlord");
@@ -102,7 +119,7 @@ function toSong(workspace) {
     }
   };
   walk(top.getNextBlock());
-  add("exit", "brobot_1");
+  if (steps.at(-1)?.note !== "exit" && (own.song_type || "bingo_capture") === "bingo_capture") add("exit", "brobot_1");
   const story = [`# ${name}`, ""];
   let last = "";
   for (const s of steps) {
@@ -113,7 +130,7 @@ function toSong(workspace) {
   }
   const song_id = name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "my_song";
   return {
-    knobs: { song_id, song_type: "bingo_capture", story_ref: "story.md", global_tempo: 0, touch_interrupt_off: true, llm_warmup: false, ...(cast.length && { cast }), steps },
+    knobs: { song_id, song_type: "bingo_capture", story_ref: "story.md", global_tempo: 0, touch_interrupt_off: true, llm_warmup: false, ...own, ...(cast.length && { cast }), steps },
     story: story.join("\n"),
     notYet: steps.filter((s) => NOT_YET.includes(s.note)).length,
   };

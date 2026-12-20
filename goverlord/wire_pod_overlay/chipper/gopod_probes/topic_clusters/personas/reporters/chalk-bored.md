@@ -4,6 +4,7 @@
 - people call me: chalk or chalk bored or chalkboard or chalkra
 - job: Display Gomad
 - robot: none, voice only
+- key: KP7, KP7 off as reporter
 - can do: say
 - summary: CHALK BORED (CHALKRA): the Display Gomad at the CRUSHN8R CREW'd news station - the QR codes, the surprise eggs, the visual board.
 ---

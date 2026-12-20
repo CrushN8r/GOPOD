@@ -5,6 +5,10 @@
     "nod": {"hold_seconds": 0.35, "speed": 2},
     "animation": {"hold_seconds": 2.5},
     "emotion_beat": {"hold_seconds": 5.0},
+    "look": {"look": "neutral", "seconds": 10},
+    "swivel": {"degrees": 90},
+    "sideways": {"cm": 10},
+    "night_vision": {"setting": "on"},
     "wheel_nudge": {"hold_seconds": 0.5},
     "stir": {"hold_seconds": 1.0}
   },

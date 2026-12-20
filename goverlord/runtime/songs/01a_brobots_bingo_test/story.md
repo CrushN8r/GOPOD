@@ -106,6 +106,10 @@ Play it with `start bingo test` in the Brobots chat, or with
 ## STEP host_arm_cue_0102
 ## STEP host_say_0102
 > TEXT: Bingo Test Begins. Round 1! Juggling big shiny bingo balls! Please wait.
+## STEP spot3_dizzy_0102
+
+## STEP spot4_dizzy_0102
+
 ## STEP host_rattle_0102
 
 ## STEP reporter_gap_0103
@@ -163,6 +167,10 @@ Play it with `start bingo test` in the Brobots chat, or with
 
 ## STEP host_say_0301
 > TEXT: Bingo Test Begins. Round 1! Juggling big shiny bingo balls! Please wait.
+## STEP spot3_dizzy_0301
+
+## STEP spot4_dizzy_0301
+
 ## STEP host_rattle_0301
 
 ## STEP reporter_gap_0302
@@ -206,6 +214,10 @@ Play it with `start bingo test` in the Brobots chat, or with
 > TEXT: 'one'. Ugh.
 ## STEP host_say_0401
 > TEXT: Bingo Test Continues. Round 2! Juggling big shiny bingo balls. Please wait.
+## STEP spot3_dizzy_0401
+
+## STEP spot4_dizzy_0401
+
 ## STEP host_rattle_0401
 
 ## STEP reporter_gap_0402
@@ -257,6 +269,10 @@ Play it with `start bingo test` in the Brobots chat, or with
 
 ## STEP host_say_0502
 > TEXT: Round 3! Juggling big shiny bingo balls. Please wait.
+## STEP spot3_dizzy_0502
+
+## STEP spot4_dizzy_0502
+
 ## STEP host_rattle_0502
 ## STEP host_kg_success_0502
 ## STEP host_say_0502

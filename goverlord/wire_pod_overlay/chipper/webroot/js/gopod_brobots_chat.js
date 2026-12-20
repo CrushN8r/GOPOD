@@ -4792,25 +4792,28 @@
           panel.className = "system-menu-result usb-panel";
           results.appendChild(panel);
         }
-        var known = null, gone = {};
+        var known = null, gone = {}, weather = null;
         clearInterval(usbTimer);
         function poll() {
           if (!panel.isConnected) { clearInterval(usbTimer); return; }
-          fetch("/api-sdk/gopod_usb", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (list) {
-            list = list || [];
-            var now = {}, lines = ["USB devices (" + list.length + ") - live:"];
-            list.forEach(function (d) {
-              var k = d.id + " " + d.name;
+          fetch("/api-sdk/gopod_usb" + (weather ? "" : "?weather=1"), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (got) {
+            weather = got.weather || weather || [];
+            var now = {}, lines = [got.title, got.ports_title];
+            function plugged(d) {
+              var k = d.name + " (" + d.id + ")";
               now[k] = true;
-              lines.push("  " + d.id + "  " + d.name + (known && !known[k] ? "   + plugged in" : ""));
-            });
+              return k + (known && !known[k] ? "   + plugged in" : "");
+            }
+            (got.ports || []).forEach(function (p) { lines.push("  " + p.job + ": " + (p.id ? plugged(p) : got.out)); });
+            if ((got.rest || []).length) { lines.push(got.rest_title); }
+            (got.rest || []).forEach(function (d) { lines.push("  " + plugged(d)); });
             if (known) { Object.keys(known).forEach(function (k) { if (!now[k]) { gone[k] = 4; } }); }
             Object.keys(gone).forEach(function (k) {
               if (now[k] || gone[k]-- <= 0) { delete gone[k]; return; }
               lines.push("  " + k + "   - pulled out");
             });
             known = now;
-            panel.textContent = lines.join("\n");
+            panel.textContent = lines.concat("", weather).join("\n");
           }).catch(function () { panel.textContent = pageText("no_answer", { what: pageText("usb_title") }); });
         }
         poll();

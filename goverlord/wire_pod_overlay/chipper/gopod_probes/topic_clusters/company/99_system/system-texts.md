@@ -67,6 +67,13 @@ topics: {names}
 13. system_extras.numpad_layout_now: Numpad layout: {layout} (layouts: {names}) - system-numpad-layout <name> to switch.
 14. system_extras.numpad_layout_names: system-numpad-layout <{names}>
 15. system_extras.numpad_layout_set: Numpad layout: {layout} - F5 the chat page to use it.
+16. system_extras.usb_panel: {who}'s panel - {boss} assigned it
+17. system_extras.usb_ports: USB ports ({n}), live:
+18. system_extras.usb_out: not plugged in
+19. system_extras.usb_rest: also plugged in:
+20. system_extras.weather_map: Weather RUN > {api} ({place}):
+21. system_extras.weather_map_row: step {steps} {piece} > {call}: {fields}
+22. system_extras.weather_map_offline: no reading: {error}
 
 ## System locate (system_text)
 1. system_locate.can_t_read_it: {value} (can't read it)

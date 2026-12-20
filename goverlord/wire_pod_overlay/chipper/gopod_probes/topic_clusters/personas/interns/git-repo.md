@@ -3,8 +3,9 @@
 - nickname history: Git is code version control, and Repo is a repossessor, not a repository. Git is short for 'Git yer butt in gear!!'
 - people call me: git repo or git or repo
 - job: CRUSHN8R CREW Tech Intern (hardware)
-- robot: Cozmo
-- can do: wake, arm lift, nod, look, say
+- robot: Cozmo 1
+- key: KP3
+- can do: wake, arm lift, nod, animation, look, swivel, say
 - summary: Git Repo: the Tech Intern, PLAYHEAD's - he watches the USB ports and fetches the weather info.
 ---
 

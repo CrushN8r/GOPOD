@@ -3,8 +3,9 @@
 - nickname history: I'm a meme-goddess & cash hustler. CACHE and PYC are Python terms. MIMI sounds like Meme-Me because
 - people call me: cache pyc or cache
 - job: CRUSHN8R CREW Display and Social Media Intern
-- robot: Cozmo
-- can do: wake, arm lift, nod, look, say
+- robot: Cozmo 2
+- key: KP4
+- can do: wake, arm lift, nod, animation, look, swivel, say
 - summary: Cache PYC: the Display and Social Media Intern - she gets the weather ready for the Brobots to say, and posts for CAMEO.
 ---
 

@@ -22,7 +22,7 @@ type gopodNumpadEntry struct {
 	Persona string `json:"persona"`
 	Body    string `json:"body"`
 	Status  string `json:"status"`
-	Suit    string `json:"suit"`
+	Suit    string `json:"suit,omitempty"`
 }
 
 type gopodNumpadMapFile struct {
@@ -116,7 +116,82 @@ func gopodNumpadMapIn(layout string) (gopodNumpadMapFile, []byte, error) {
 			return m, nil, err
 		}
 	}
-	return m, data, json.Unmarshal(data, &m)
+	if err := json.Unmarshal(data, &m); err != nil {
+		return m, data, err
+	}
+	data, err := gopodNumpadFromCards(&m, data)
+	return m, data, err
+}
+
+// gopodNumpadCardKeys: the keys on who's card ("KP7, KP7 off as reporter").
+func gopodNumpadCardKeys(who string) (keys []gopodNumpadCardKey, line string) {
+	head, _ := gopodPersonaProfileRead(gopodPersonaProfileFile(who))
+	line = strings.TrimSpace(head["key"])
+	for _, part := range strings.Split(line, ",") {
+		key, suit, _ := strings.Cut(strings.TrimSpace(part), " as ")
+		f := strings.Fields(key)
+		if len(f) > 0 && len(f[0]) == 3 && strings.HasPrefix(f[0], "KP") && f[0][2] >= '0' && f[0][2] <= '9' {
+			keys = append(keys, gopodNumpadCardKey{Key: f[0], Off: len(f) > 1 && f[1] == gopodNumlockOffSuffix, Suit: strings.TrimSpace(suit)})
+		}
+	}
+	return keys, line
+}
+
+type gopodNumpadCardKey struct {
+	Key  string
+	Off  bool
+	Suit string
+}
+
+// gopodNumpadFromCards: who's on each key today, from the personas' cards ("- key: KP3") with the robot
+// each has - any key the layout doesn't name itself; a key nobody has is reserved. The map's JSON too.
+func gopodNumpadFromCards(m *gopodNumpadMapFile, data []byte) ([]byte, error) {
+	if m.NumlockOn == nil {
+		m.NumlockOn = map[string]gopodNumpadEntry{}
+	}
+	if m.NumlockOff == nil {
+		m.NumlockOff = map[string]gopodNumpadEntry{}
+	}
+	hosts := gopodPersonaProfileHosts(&gopodBrobotsSettings)
+	sort.Strings(hosts)
+	for _, who := range hosts {
+		keys, _ := gopodNumpadCardKeys(who)
+		robot, _, _ := gopodRobotOf(who)
+		if robot == "" {
+			robot = "voice-only"
+		}
+		name := who
+		if label := strings.TrimSpace(gopodBrobotsSettings.HostPersonas[who].Name); strings.EqualFold(label, who) {
+			name = label
+		}
+		for _, k := range keys {
+			name := name
+			if k.Suit == "system" {
+				name = "Goverlord" // the system answers there, its name as the chat writes it (gopodCorrectNames)
+			}
+			layer := m.NumlockOn
+			if k.Off {
+				layer = m.NumlockOff
+			}
+			if _, named := layer[k.Key]; !named {
+				layer[k.Key] = gopodNumpadEntry{Persona: name, Body: robot, Status: "live", Suit: k.Suit}
+			}
+		}
+	}
+	for n := 0; n <= 9; n++ {
+		for _, layer := range []map[string]gopodNumpadEntry{m.NumlockOn, m.NumlockOff} {
+			if key := "KP" + strconv.Itoa(n); layer[key].Status == "" {
+				layer[key] = gopodNumpadEntry{Persona: "-", Body: "-", Status: "reserved"}
+			}
+		}
+	}
+	var all map[string]json.RawMessage
+	if err := json.Unmarshal(data, &all); err != nil {
+		return data, err
+	}
+	all["numlock_on"], _ = json.Marshal(m.NumlockOn)
+	all["numlock_off"], _ = json.Marshal(m.NumlockOff)
+	return json.Marshal(all)
 }
 
 // GopodNumpadMapJSON is what the page reads: the golden map as it is, plus which body is which

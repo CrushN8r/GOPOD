@@ -55,7 +55,7 @@ system commands (typed on this keyboard):
   system-faces [list|rename|delete|add] [1|2]   the faces a Brobot knows
   system-value-points [lock|<topic>]   the golden value points: locked? changed? a topic's; lock on purpose
   system-anim <text> [1|2|both]     the animationWI tester: {{playAnimationWI||angry}} and words, through Wire-Pod's say route
-  system-usb                        the USB devices plugged in (live in the menu)
+  system-usb                        Git Repo's panel: the USB ports (live in the menu), and the weather RUN mapped to its API
   system-alias [<name> [args]]      the terminal's aliases from their cards; ✓ ones run here
   system-voices                     numpad voices: KPN > persona [voice] (change them in the menu)
   system-voices-report [3d|week|month|year]  voice files made, played, most played (report only)

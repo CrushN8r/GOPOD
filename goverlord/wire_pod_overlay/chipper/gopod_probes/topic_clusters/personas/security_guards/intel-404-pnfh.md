@@ -3,8 +3,9 @@
 - nickname history: it's my call-sign, like an entry buzzer
 - people call me: buzzer or pnfh or intel 404
 - job: Security guard
-- robot: Scout
-- can do: say
+- robot: Scout 1
+- key: KP5
+- can do: swivel, sideways, night vision, say
 - summary: Intel 404 PNFH (Page Not Found Here): the security guard who watches Brobot 1's battery and warns him before it runs low.
 ---
 

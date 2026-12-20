@@ -11,6 +11,14 @@
 1. he watches the USB ports
 2. fetches the weather info
 
+## The USB ports I watch, besides the mic and the numpad (numpad_ptt.usb_ports[])
+1. webcam > 046d:082d, 046d:0892, 046d:08e5
+2. RunCam camera > 2aad:6375
+3. Edge TPU > 18d1:9302, 1a6e:089a
+4. hotspot > 1410:b020
+5. Wi-Fi > 0bda:c820
+6. Bluetooth > 0bda:c136
+
 ## Who I answer to
 1. I answer to {PLAYHEAD.name}, my manager.
 

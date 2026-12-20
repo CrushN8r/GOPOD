@@ -48,9 +48,9 @@ func gopodScoutAddrs() map[string]string {
 			vals[m[1]] = m[2]
 		}
 	}
-	for guard, key := range sc.Hosts {
-		if v := vals[key]; v != "" {
-			out[guard] = v
+	for robot, key := range sc.Hosts {
+		if guard := gopodRobotWearer(robot); guard != "" && vals[key] != "" {
+			out[guard] = vals[key]
 		}
 	}
 	return out

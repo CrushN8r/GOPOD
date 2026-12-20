@@ -211,6 +211,29 @@ func gopodSourceCheckKeys() ([]string, int) {
 		}
 	}
 	try(gopodNumpadAllKey)
+	// one persona a key, one persona a Cozmo or Scout (two share each Vector)
+	has := map[string]string{}
+	hosts := gopodPersonaProfileHosts(&gopodBrobotsSettings)
+	sort.Strings(hosts)
+	for _, who := range hosts {
+		var mine []string
+		keys, line := gopodNumpadCardKeys(who)
+		for _, k := range keys {
+			mine = append(mine, fmt.Sprintf("%s off=%v", k.Key, k.Off))
+		}
+		if line != "" && len(keys) != len(strings.Split(line, ",")) && !strings.HasPrefix(line, "none") && !strings.HasPrefix(line, "(") {
+			out = append(out, "source numpad (4 the keys): "+who+"'s card: \"- key: "+line+"\" isn't a key (KP3, or KP3 off)")
+		}
+		if robot, body, _ := gopodRobotOf(who); robot != "" && body != "Vector" {
+			mine = append(mine, robot)
+		}
+		for _, x := range mine {
+			if has[x] != "" {
+				out = append(out, "source numpad (4 the keys): "+has[x]+" and "+who+" both have "+strings.TrimSuffix(strings.Replace(x, " off=true", " (NumLock off)", 1), " off=false")+" on their cards")
+			}
+			has[x] = who
+		}
+	}
 	return out, n
 }
 

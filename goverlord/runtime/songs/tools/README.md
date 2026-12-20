@@ -7,6 +7,7 @@
 | File | What it does |
 |---|---|
 | `run_golden_song_001.py` | The engine: plays a song live or dry. `pha0b` and `start bingo test` run it. |
+| `robot_commands_001.py` | The one command pipeline: an arm lift, nod, look, swivel, sideways or night vision goes to every robot; no match, next robot. `robots` runs it. |
 | `print_song_score_001.py` | Prints a song's score, every step in order. `score` runs it. |
 | `run_robot_control_song_001.py` | The arm, nod and live-weather moves `phcal` uses. |
 | `knobs_envelope_001.py` | Picks a song's active knobs file. |

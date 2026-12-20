@@ -3,8 +3,9 @@
 - nickname history: it's my call-sign, like a light or system switch
 - people call me: switch or pnft or intel 404
 - job: Security guard
-- robot: Scout
-- can do: say
+- robot: Scout 2
+- key: KP6
+- can do: swivel, sideways, night vision, say
 - summary: Intel 404 PNFT (Page Not Found There): the security guard who watches Brobot 2's battery and warns him before it runs low.
 ---
 
