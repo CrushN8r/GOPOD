@@ -35,6 +35,9 @@
   "scripted_split": {
     "segment_marker": "⁣",
     "piece_ends": ".!?,",
+    "pause_mark": "\" \"",
+    "pause_seconds": 0.5,
+    "word_seconds": 0.3,
     "join_trailing": [
       "Lol",
       "Haha",

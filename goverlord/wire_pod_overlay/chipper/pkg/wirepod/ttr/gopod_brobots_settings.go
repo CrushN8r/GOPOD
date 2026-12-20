@@ -85,6 +85,9 @@ type gopodBrobotsSettingsFile struct {
 		SegmentMarker string   `json:"segment_marker"`
 		PieceEnds     string   `json:"piece_ends"`
 		JoinTrailing  []string `json:"join_trailing"`
+		PauseMark     string   `json:"pause_mark"`
+		PauseSeconds  float64  `json:"pause_seconds"`
+		WordSeconds   float64  `json:"word_seconds"`
 	} `json:"scripted_split"`
 	LiveSplit struct {
 		SentenceEnds  string   `json:"sentence_ends"`
@@ -1155,6 +1158,7 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	check(len(s.StageDirectionEmojis) > 0, "stage_direction_emojis")
 	check(s.ScriptedSplit.SegmentMarker != "", "scripted_split.segment_marker")
 	check(s.ScriptedSplit.PieceEnds != "", "scripted_split.piece_ends")
+	check(s.ScriptedSplit.PauseMark != "" && s.ScriptedSplit.PauseSeconds > 0 && s.ScriptedSplit.WordSeconds > 0, "scripted_split.pause_mark, pause_seconds, word_seconds")
 	check(s.LiveSplit.SentenceEnds != "" && s.LiveSplit.CommaEnds != "", "live_split")
 	check(strings.TrimSpace(s.Countdown.Role) != "", "countdown.role")
 	check(strings.TrimSpace(s.TouchInterrupt.OffFile) != "", "touch_interrupt.off_file")

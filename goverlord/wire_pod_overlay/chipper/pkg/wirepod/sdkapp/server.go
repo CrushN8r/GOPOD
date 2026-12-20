@@ -275,7 +275,7 @@ func SdkapiHandler(w http.ResponseWriter, r *http.Request) {
 			}
 			logger.LogUIPlain(line)
 			logger.LogDebugUIPlain(line)
-			wirepod_ttr.GopodChatFeedAdd(displayRole, displayText)
+			wirepod_ttr.GopodChatFeedAdd(displayRole, wirepod_ttr.GopodPauseDisplay(displayText))
 			if strings.TrimSpace(text) == "" {
 				fmt.Fprintf(w, "success")
 				return

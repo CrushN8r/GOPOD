@@ -3913,7 +3913,7 @@
           if (t.trim() === openingEndText) { skippingReporters = false; skipEndScroll(); return false; }
           return /\.wav(#vol=[0-9.]+)?$/.test(t); // a voice (or quick sound) in the stretch
         }
-        if (((hostNames[e.who] || personaVoiceOf.hasOwnProperty(e.who)) && !managerHosts[e.who]) || e.who === systemRole) { return false; }
+        if ((pageSpeaks(e) && !managerHosts[e.who]) || e.who === systemRole) { return false; }
         skippingReporters = false;
         skipEndScroll();
         return false;
@@ -3924,6 +3924,12 @@
       var feedIdNow = 0; // the chat event being shown (a Brobot bubble keeps it: data-feed)
       var brobotBy = {}, hostPersonasNow = {}, settingsRunCheck = {}; // the name each Brobot answered as last; the served labels
       var brobotTo = {}; // 2026-11-14: who a line to a Brobot body reaches (its to_as)
+      // pageSpeaks: a host's or a persona's line, said from this page. A Brobot says his own from his robot
+      // (reporter_voices.hosts is only his page voice, for when the robot can't be reached).
+      function pageSpeaks(e) {
+        if (/^Brobot [12]$/.test(e.who) && !/^(generating|lines|qr):/.test(String(e.text))) { return false; }
+        return !!hostNames[e.who] || personaVoiceOf.hasOwnProperty(e.who);
+      }
       function showFeedEvent(e, done) {
         feedIdNow = e.id || 0;
         if (/^Brobot [12]$/.test(e.who)) { brobotBy[e.who] = e.by || e.who; }
@@ -4060,7 +4066,7 @@
           var bar = e.text.indexOf("|");
           if (bar > 0 && e.text.charAt(0) === "/") { lineWaits = e.text.slice(0, bar); e.text = e.text.slice(bar + 1); }
         }
-        if (e.who !== systemRole && e.who !== scoreRole && !hostNames[e.who] && !personaVoiceOf.hasOwnProperty(e.who)) { generatingGone(); }
+        if (e.who !== systemRole && e.who !== scoreRole && !pageSpeaks(e)) { generatingGone(); }
         if (e.who === countdownRole) {
           if (String(e.text).trim() === countdownEndText) { countdownHold(); }
           else { showCountdown(parseInt(e.text, 10), e.time_ms, done); return; }
@@ -4085,7 +4091,7 @@
           showPictures(String(e.text).replace(/^menu:/, ""), done);
           return;
         }
-        else if (hostNames[e.who] || personaVoiceOf.hasOwnProperty(e.who)) { showHostLine(e.who, e.text, e.to, done); return; }
+        else if (pageSpeaks(e)) { showHostLine(e.who, e.text, e.to, done); return; }
         else if (e.who === "Operator" && e.by && (hostNames[e.by] || personaVoiceOf.hasOwnProperty(e.by) || e.by === systemRole)) {
           appendBubble("Operator", e.text, undefined, e.to, hostHeader(e.by), done, e.by);
           return;
@@ -4323,24 +4329,69 @@
         });
       }
       var REVEAL_REST_MS;
-      function revealRestLater(bubble) {
-        var seq = lastSpeakingSeq;
+      function revealRestLater(bubble, esn) {
+        var seq = speakingOf[esn].seq;
         setTimeout(function () {
-          if (lastSpeakingSeq === seq && !bubble.querySelector(".brobot-say.speaking")) { revealRest(bubble); }
+          if (speakingOf[esn].seq === seq && !bubble.querySelector(".brobot-say.speaking")) { revealRest(bubble); }
         }, REVEAL_REST_MS);
       }
-      var lastSpeakingSeq = -1;
-      var lastSpeakingBubble = null;
+      var speakingOf = {}; // each robot's last line: { seq, bubble, active }
       function sayWords(text) {
         var t = String(text).toLowerCase()
           .replace(/gowp-awd/g, "gopod").replace(/ay-eye/g, "ai").replace(/goof-ball/g, "goofball");
         return t.split(/[^a-z0-9']+/).filter(Boolean);
       }
-      function clearSpeaking() {
+      function clearSpeaking(esn) {
+        var other = Object.keys(speakingOf).filter(function (k) { return k !== esn && speakingOf[k].active && speakingOf[k].bubble; });
         Array.prototype.slice.call(container.querySelectorAll(".brobot-say.speaking")).forEach(function (el) {
+          if (other.some(function (k) { return speakingOf[k].bubble.contains(el); })) { return; } // both robots talking
           el.classList.remove("speaking");
           el.classList.add("spoken");
         });
+      }
+      function lightSpeakingNow(now) {
+        var was = speakingOf[now.esn] || {};
+        var bubbles = ESN_TO_BUBBLE_CLASS[now.esn] ? container.querySelectorAll(".brobot-bubble." + ESN_TO_BUBBLE_CLASS[now.esn]) : [];
+        var newest = null;
+        var named = now.feed ? container.querySelector('.brobot-bubble[data-feed="' + now.feed + '"]') : null;
+        if (named) { newest = named; }
+        for (var b = bubbles.length - 1; !named && b >= 0; b--) {
+          if (!bubbles[b].classList.contains("popup-wrap") && ownSays(bubbles[b]).length) { newest = bubbles[b]; break; }
+        }
+        if (!named && now.active && typeof now.piece === "number" && now.piece > 0 && was.bubble && was.bubble.isConnected &&
+            newest !== was.bubble && ownSays(was.bubble)[now.piece]) {
+          newest = was.bubble;
+        }
+        if (now.seq === was.seq && newest === was.bubble) { return; }
+        speakingOf[now.esn] = { seq: now.seq, bubble: newest, active: now.active };
+        clearSpeaking(now.esn);
+        if (!now.active || !newest) {
+          if (!now.active && newest) { revealRestLater(newest, now.esn); }
+          return;
+        }
+        var spans = ownSays(newest);
+        if (typeof now.piece === "number" && now.piece >= 0) {
+          if (spans[now.piece]) { spans[now.piece].dataset.leadIn = leadInText && String(now.text || "").trim().indexOf(leadInText) === 0 ? "1" : ""; lightSpan(spans[now.piece]); }
+          return;
+        }
+        var spokenList = sayWords(now.text);
+        if (!spokenList.length) { return; }
+        var spoken = {};
+        spokenList.forEach(function (w) { spoken[w] = true; });
+        var picked = [], best = null, bestScore = 0;
+        Array.prototype.forEach.call(spans, function (span) {
+          var words = sayWords(span.textContent);
+          if (!words.length) { return; }
+          var inSpoken = words.filter(function (w) { return spoken[w]; }).length;
+          if (words.length >= 3 && inSpoken / words.length >= 0.6) { picked.push(span); }
+          var seen = {};
+          words.forEach(function (w) { seen[w] = true; });
+          var score = spokenList.filter(function (w) { return seen[w]; }).length / spokenList.length;
+          if (score > bestScore) { bestScore = score; best = span; }
+        });
+        if (!picked.length && best && bestScore >= 0.5) { picked.push(best); }
+        picked.forEach(lightSpan);
+        if (picked.length) { focusSpeaking(picked[0]); }
       }
       var speakingPolling = false;
       function pollSpeakingNow() {
@@ -4350,48 +4401,8 @@
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (now) {
             if (!now) { return; }
-            var bubbles = ESN_TO_BUBBLE_CLASS[now.esn] ? container.querySelectorAll(".brobot-bubble." + ESN_TO_BUBBLE_CLASS[now.esn]) : [];
-            var newest = null;
-            var named = now.feed ? container.querySelector('.brobot-bubble[data-feed="' + now.feed + '"]') : null;
-            if (named) { newest = named; }
-            for (var b = bubbles.length - 1; !named && b >= 0; b--) {
-              if (!bubbles[b].classList.contains("popup-wrap") && ownSays(bubbles[b]).length) { newest = bubbles[b]; break; }
-            }
-            if (!named && now.active && typeof now.piece === "number" && now.piece > 0 && lastSpeakingBubble && lastSpeakingBubble.isConnected &&
-                newest !== lastSpeakingBubble && ownSays(lastSpeakingBubble)[now.piece]) {
-              newest = lastSpeakingBubble;
-            }
-            if (now.seq === lastSpeakingSeq && newest === lastSpeakingBubble) { return; }
-            lastSpeakingSeq = now.seq;
-            lastSpeakingBubble = newest;
-            clearSpeaking();
-            if (!now.active || !newest) {
-              if (!now.active && newest) { revealRestLater(newest); }
-              return;
-            }
-            var spans = ownSays(newest);
-            if (typeof now.piece === "number" && now.piece >= 0) {
-              if (spans[now.piece]) { spans[now.piece].dataset.leadIn = leadInText && String(now.text || "").trim().indexOf(leadInText) === 0 ? "1" : ""; lightSpan(spans[now.piece]); }
-              return;
-            }
-            var spokenList = sayWords(now.text);
-            if (!spokenList.length) { return; }
-            var spoken = {};
-            spokenList.forEach(function (w) { spoken[w] = true; });
-            var picked = [], best = null, bestScore = 0;
-            Array.prototype.forEach.call(spans, function (span) {
-              var words = sayWords(span.textContent);
-              if (!words.length) { return; }
-              var inSpoken = words.filter(function (w) { return spoken[w]; }).length;
-              if (words.length >= 3 && inSpoken / words.length >= 0.6) { picked.push(span); }
-              var seen = {};
-              words.forEach(function (w) { seen[w] = true; });
-              var score = spokenList.filter(function (w) { return seen[w]; }).length / spokenList.length;
-              if (score > bestScore) { bestScore = score; best = span; }
-            });
-            if (!picked.length && best && bestScore >= 0.5) { picked.push(best); }
-            picked.forEach(lightSpan);
-            if (picked.length) { focusSpeaking(picked[0]); }
+            Object.keys(now.robots || {}).map(function (k) { return now.robots[k]; })
+              .sort(function (x, y) { return x.seq - y.seq; }).forEach(lightSpeakingNow);
           })
           .catch(function () { /* file not written yet - nothing to light up */ })
           .then(function () { speakingPolling = false; });

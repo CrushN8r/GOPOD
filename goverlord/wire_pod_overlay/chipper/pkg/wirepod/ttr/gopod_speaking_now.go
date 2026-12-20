@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"strings"
 	"sync"
@@ -36,6 +37,15 @@ type gopodSpeakingNow struct {
 	TimeMs      int64  `json:"time_ms"`
 }
 
+// gopodSpeakingRobots: what each robot says now - both can talk at once, and the page lights each
+// robot's own bubble.
+var gopodSpeakingRobots = map[string]gopodSpeakingNow{}
+
+type gopodSpeakingFile struct {
+	gopodSpeakingNow
+	Robots map[string]gopodSpeakingNow `json:"robots"`
+}
+
 func gopodWriteSpeakingNow(esn, text string, active, interrupted bool) {
 	gopodWriteSpeakingPiece(esn, text, -1, active, interrupted)
 }
@@ -56,7 +66,9 @@ func gopodWriteSpeakingPiece(esn, text string, piece int, active, interrupted bo
 	if v, ok := gopodLastBrobotFeed.Load(gopodBrobotName(esn)); ok {
 		feed, _ = v.(int)
 	}
-	data, _ := json.Marshal(gopodSpeakingNow{ESN: GopodESNLabel(esn), Text: text, Active: active, Interrupted: interrupted, Piece: piece, Seq: gopodSpeakingNowSeq, TimeMs: time.Now().UnixMilli(), Feed: feed})
+	now := gopodSpeakingNow{ESN: GopodESNLabel(esn), Text: text, Active: active, Interrupted: interrupted, Piece: piece, Seq: gopodSpeakingNowSeq, TimeMs: time.Now().UnixMilli(), Feed: feed}
+	gopodSpeakingRobots[now.ESN] = now
+	data, _ := json.Marshal(gopodSpeakingFile{now, gopodSpeakingRobots})
 	tmp := gopodSpeakingNowPath + ".tmp"
 	if err := gopodWriteFile(tmp, data, 0644); err != nil {
 		logger.Println("GOPOD speaking-now write failed: " + err.Error())
@@ -80,6 +92,10 @@ func gopodMarkSpeakingInterrupted(esn string) {
 // a time, the same split and the same file as a chat reply, so the chat page lights each sentence
 // of a Bingo bubble while it is said.
 func GopodSpeakSentences(esn, text string, offset int, say func(sentence string)) {
+	if pieces := gopodPausePieces(text); offset < 0 && len(pieces) > 0 {
+		gopodSpeakPaused(esn, text, pieces, say)
+		return
+	}
 	marked := strings.Contains(text, gopodBrobotsSettings.ScriptedSplit.SegmentMarker)
 	pieces := gopodSpeakPieces(text)
 	if offset >= 0 && !marked {
@@ -96,6 +112,74 @@ func GopodSpeakSentences(esn, text string, offset int, say func(sentence string)
 		gopodWriteSpeakingPiece(esn, sentence, piece, true, false)
 		say(sentence)
 	}
+	gopodWriteSpeakingNow(esn, "", false, false)
+}
+
+// gopodPausePiece: words between a line's pause marks, lit after seconds into the line.
+type gopodPausePiece struct {
+	text string
+	at   float64
+}
+
+// gopodPausePieces: a line timed with its own pause marks (scripted_split.pause_mark, the " " in
+// what?," ",what?) cut at them; nil for a line with none. It is still said in one go.
+func gopodPausePieces(text string) []gopodPausePiece {
+	s := gopodBrobotsSettings.ScriptedSplit
+	if s.PauseMark == "" || !strings.Contains(text, s.PauseMark) {
+		return nil
+	}
+	var out []gopodPausePiece
+	at := 0.0
+	for i, part := range strings.Split(text, s.PauseMark) {
+		if i > 0 {
+			at += s.PauseSeconds
+		}
+		part = strings.TrimSpace(strings.TrimLeft(part, ", "))
+		n := len(gopodHighlightWords(part))
+		if n == 0 {
+			continue
+		}
+		if strings.TrimRight(part, ",") != part && strings.ContainsAny(strings.TrimRight(part, ","), ".!?") {
+			part = strings.TrimRight(part, ",")
+		}
+		out = append(out, gopodPausePiece{part, at})
+		at += math.Max(s.PauseSeconds, float64(n)*s.WordSeconds)
+	}
+	return out
+}
+
+// GopodPauseDisplay: the bubble for a line with pause marks - its words, in the pieces that light,
+// no marks. Any other line is unchanged.
+func GopodPauseDisplay(text string) string {
+	pieces := gopodPausePieces(text)
+	if len(pieces) == 0 {
+		return text
+	}
+	words := make([]string, len(pieces))
+	for i, p := range pieces {
+		words[i] = p.text
+	}
+	return strings.Join(words, gopodBrobotsSettings.ScriptedSplit.SegmentMarker)
+}
+
+// gopodSpeakPaused says the line in one go and lights each piece at its time in it.
+func gopodSpeakPaused(esn, text string, pieces []gopodPausePiece, say func(sentence string)) {
+	done, lit := make(chan struct{}), make(chan struct{})
+	start := time.Now()
+	go func() {
+		defer close(lit)
+		for i, p := range pieces {
+			select {
+			case <-done:
+				return
+			case <-time.After(time.Until(start.Add(time.Duration(p.at * float64(time.Second))))):
+				gopodWriteSpeakingPiece(esn, p.text, i, true, false)
+			}
+		}
+	}()
+	say(text)
+	close(done)
+	<-lit
 	gopodWriteSpeakingNow(esn, "", false, false)
 }
 

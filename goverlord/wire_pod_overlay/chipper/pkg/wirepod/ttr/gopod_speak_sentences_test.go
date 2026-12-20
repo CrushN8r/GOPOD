@@ -2,10 +2,12 @@ package wirepod_ttr
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // A song line is said one sentence at a time, and each sentence is written to the speaking-now file
@@ -40,6 +42,46 @@ func TestGopodSpeakSentencesWritesEachSentence(t *testing.T) {
 	if read().Active {
 		t.Fatal("file still active after the line")
 	}
+}
+
+// A line with its own pause marks is said in one go; its bubble has no marks, and each piece lights in
+// turn. Two robots at once: the file holds both.
+func TestPauseMarksLightEachPiece(t *testing.T) {
+	saved, split := gopodSpeakingNowPath, gopodBrobotsSettings.ScriptedSplit
+	defer func() { gopodSpeakingNowPath = saved; gopodBrobotsSettings.ScriptedSplit = split }()
+	gopodSpeakingNowPath = filepath.Join(t.TempDir(), "speaking.json")
+	line := `starting now," ",what?," ",what?," ",what do you mean what?," "," "," ".`
+	m := split.SegmentMarker
+	if got, want := GopodPauseDisplay(line), strings.Join([]string{"starting now,", "what?", "what?", "what do you mean what?"}, m); got != want {
+		t.Errorf("the bubble: %q, want %q", got, want)
+	}
+	if got := GopodPauseDisplay("Testing my arm."); got != "Testing my arm." {
+		t.Errorf("a line with no marks changed: %q", got)
+	}
+	at := []float64{}
+	for _, p := range gopodPausePieces(line) {
+		at = append(at, p.at)
+	}
+	if fmt.Sprintf("%.1f", at) != "[0.0 1.1 2.1 3.1]" {
+		t.Errorf("the pieces light at %.1f", at)
+	}
+	gopodBrobotsSettings.ScriptedSplit.PauseSeconds, gopodBrobotsSettings.ScriptedSplit.WordSeconds = 0.02, 0.01
+	gopodWriteSpeakingPiece("ESN02", "hello", 0, true, false)
+	var said []string
+	GopodSpeakSentences("ESN01", line, -1, func(sentence string) {
+		said = append(said, sentence)
+		time.Sleep(400 * time.Millisecond)
+		var f gopodSpeakingFile
+		data, _ := os.ReadFile(gopodSpeakingNowPath)
+		_ = json.Unmarshal(data, &f)
+		if len(f.Robots) < 2 || !f.Robots[GopodESNLabel("ESN02")].Active || f.Robots[GopodESNLabel("ESN01")].Piece != 3 {
+			t.Errorf("the file: %s", data)
+		}
+	})
+	if len(said) != 1 || said[0] != line {
+		t.Errorf("said %q, want the line whole", said)
+	}
+	gopodWriteSpeakingNow("ESN02", "", false, false)
 }
 
 // A scripted song line arrives split by the song engine (segment marker); the robot says exactly
@@ -170,5 +212,17 @@ func TestEmojiJoinersNotSpoken(t *testing.T) {
 	got := removeSpecialCharacters("We're just gonna give it up on that front, bro. 🙅‍♂️ I'll tell you the place.")
 	if strings.ContainsAny(got, "‍️︎") {
 		t.Fatalf("joiner left in %q", got)
+	}
+}
+
+// A Brobot's own line is his robot's, not a host's: the page keeps its bubble a Brobot bubble (it lights
+// as he talks), though reporter_voices.hosts gives him a page voice too.
+func TestPageKeepsBrobotBubbles(t *testing.T) {
+	js := gopodReadFileString("webroot/js/gopod_brobots_chat.js")
+	if js == "" {
+		js = gopodReadFileString(filepath.Join(gopodRepoRoot(), "goverlord/wire_pod_overlay/chipper/webroot/js/gopod_brobots_chat.js"))
+	}
+	if !strings.Contains(js, "else if (pageSpeaks(e)) { showHostLine(") || strings.Contains(js, "else if (hostNames[e.who]") {
+		t.Error("a feed line goes to showHostLine without pageSpeaks: the Brobots' bubbles stop lighting")
 	}
 }
