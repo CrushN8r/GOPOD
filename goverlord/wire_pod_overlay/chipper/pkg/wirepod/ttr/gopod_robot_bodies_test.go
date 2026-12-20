@@ -64,4 +64,12 @@ func TestRobotCommandPipeline(t *testing.T) {
 	}
 }
 
+// A song's knobs.json and zKnobs.md: the one changed last is played (knobs_md_001.py).
+func TestKnobsChangedLast(t *testing.T) {
+	test := filepath.Join(gopodChipperRoot(), "..", "..", "runtime", "songs", "tools", "test_knobs_md_001.py")
+	if out, err := exec.Command("python3", test).CombinedOutput(); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+}
+
 // ## EOF

@@ -120,6 +120,10 @@ function toSong(workspace) {
   };
   walk(top.getNextBlock());
   if (steps.at(-1)?.note !== "exit" && (own.song_type || "bingo_capture") === "bingo_capture") add("exit", "brobot_1");
+  const saves = own.song_id && {  // a shelf song, to save back into GOPOD
+    kind: "song", id: own.song_id, stamp: JSON.parse(top.data).stamp, title: name, knobs: { ...own, ...(cast.length && { cast }) },
+    steps: steps.map(({ text, ...step }) => ({ step, text })),
+  };
   const story = [`# ${name}`, ""];
   let last = "";
   for (const s of steps) {
@@ -132,6 +136,7 @@ function toSong(workspace) {
   return {
     knobs: { song_id, song_type: "bingo_capture", story_ref: "story.md", global_tempo: 0, touch_interrupt_off: true, llm_warmup: false, ...own, ...(cast.length && { cast }), steps },
     story: story.join("\n"),
+    saves,
     notYet: steps.filter((s) => NOT_YET.includes(s.note)).length,
   };
 }

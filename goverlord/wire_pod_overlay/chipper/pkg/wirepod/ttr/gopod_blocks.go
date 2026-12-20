@@ -125,8 +125,7 @@ func init() {
 		w.Write(js)
 	})
 	http.HandleFunc("/api-sdk/gopod_blocks_run", func(w http.ResponseWriter, r *http.Request) {
-		// JSON only: another site's page can't send it here unasked
-		if r.Method != http.MethodPost || !GopodIsAdminRequest(r) || !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		if !gopodBlocksPost(r) {
 			http.Error(w, "admin POST only", http.StatusForbidden)
 			return
 		}

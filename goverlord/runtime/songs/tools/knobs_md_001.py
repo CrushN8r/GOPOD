@@ -68,8 +68,8 @@ def md_from_knobs(knobs, title=""):
         "# %s - knobs" % (title or song),
         "- **words:** knobs, zKnobs, %s" % song,
         "- **ask:** What are %s's knobs?" % song,
-        "- **about:** This song's zKnobs.md - the one source of its knobs. knobs.json is built from it before "
-        "each run; phcal apply, tempo-set and robot pick write back here. A value in backticks is that text "
+        "- **about:** This song's knobs, to edit by hand. It and knobs.json are made the same before each run - the "
+        "one changed last is right; phcal apply, tempo-set and robot pick write back here. A value in backticks is that text "
         "exactly; a bare number or true/false is that value; a | b is a list; a heading ending in [] is a "
         "line list; (.) is the top level, (steps.3) the fourth step.",
         "---",
@@ -166,9 +166,27 @@ def knobs_from_md(text):
     return root
 
 
+def settle(song):
+    """A song's knobs.json and its zKnobs.md, made the same: the one changed last is right - a hand edit in zKnobs.md, or an
+    update of knobs.json. Says what it did."""
+    md, clean = song / "zKnobs.md", song / "knobs.json"
+    built = knobs_from_md(md.read_text(encoding="utf-8"))
+    try:
+        knobs = json.loads(clean.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        knobs = None
+    if knobs == built:
+        return "knobs.json as it was"
+    if knobs is not None and clean.stat().st_mtime_ns > md.stat().st_mtime_ns:
+        md.write_text(md_from_knobs(knobs, song.name), encoding="utf-8")
+        return "zKnobs.md written: knobs.json was changed last"
+    clean.write_text(json.dumps(built, indent=2) + "\n", encoding="utf-8")
+    return "knobs.json built from zKnobs.md"
+
+
 def main(argv):
-    """knobs_md_001.py build <song_dir>: knobs.json built from zKnobs.md (written only
-    when it differs). knobs_md_001.py write <song_dir>: zKnobs.md rewritten from
+    """knobs_md_001.py build <song_dir>: knobs.json and zKnobs.md made the same, the one changed
+    last is right (written only when they differ). knobs_md_001.py write <song_dir>: zKnobs.md rewritten from
     knobs.json. knobs_md_001.py check <song_dir>: "same" when zKnobs.md builds
     knobs.json as it is, else "differs" (exit 1). Nothing for a song without a zKnobs.md."""
     from pathlib import Path
@@ -181,14 +199,7 @@ def main(argv):
         print("no zKnobs.md")
         return 0
     if argv[1] == "build":
-        built = knobs_from_md(md.read_text(encoding="utf-8"))
-        try:
-            same = json.loads(clean.read_text(encoding="utf-8")) == built
-        except (OSError, ValueError):
-            same = False
-        if not same:
-            clean.write_text(json.dumps(built, indent=2) + "\n", encoding="utf-8")
-        print("knobs.json " + ("as it was" if same else "built from zKnobs.md"))
+        print(settle(song))
         return 0
     knobs = json.loads(clean.read_text(encoding="utf-8"))
     if argv[1] == "write":

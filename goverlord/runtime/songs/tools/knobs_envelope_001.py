@@ -3,7 +3,7 @@ import json
 import shutil
 from pathlib import Path
 
-from knobs_md_001 import knobs_from_md, md_from_knobs
+from knobs_md_001 import md_from_knobs, settle
 
 
 def resolve_active_knobs_path(song_dir):
@@ -13,13 +13,7 @@ def resolve_active_knobs_path(song_dir):
     md_path = song_dir / "zKnobs.md"
     dirty_path = song_dir / "zKnobs.json"
     if md_path.exists():
-        built = knobs_from_md(md_path.read_text(encoding="utf-8"))
-        try:
-            same = json.loads(clean_path.read_text(encoding="utf-8")) == built
-        except (OSError, ValueError):
-            same = False
-        if not same:
-            clean_path.write_text(json.dumps(built, indent=2) + "\n", encoding="utf-8")
+        settle(song_dir)
         return clean_path
     if not clean_path.exists() and dirty_path.exists():
         shutil.copyfile(dirty_path, clean_path)
