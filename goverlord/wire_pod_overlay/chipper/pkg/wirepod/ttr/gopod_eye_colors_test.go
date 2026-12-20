@@ -261,6 +261,17 @@ func TestKeepWholePhrase(t *testing.T) {
 // when it changed.
 func TestBrainBubbleLooksUp(t *testing.T) {
 	q := "Next up, CHALKRA! Introduce yourself to the chat"
+	esn := gopodBrobotESN("Brobot 1")
+	had := gopodGivenPoints(esn)
+	defer gopodGivenSet(esn, had)
+	gopodGivenSet(esn, nil)
+	gopodQuestionHasFacts.Store(esn, true) // the question before had its own facts
+	defer gopodQuestionHasFacts.Delete(esn)
+	parts := map[string][]string{}
+	gopodNoticeSet(esn, "How do I book the Brobots?", parts)
+	if b := strings.Join(parts["memory"], "\n"); !strings.Contains(b, "\nRecall Facts: ") {
+		t.Errorf("Brobot 1 after a question with its own facts: %q", b)
+	}
 	for who, ask := range map[string]string{"CHALK": q, "CAMEO": "What do you do here?", "KEYS": "How do I book the Brobots?", "Brobot 1": "How do I book the Brobots?"} {
 		b := gopodBrainBubbleLines(who, ask)
 		if len(b) != 3 || !strings.HasPrefix(b[0], "Looked up: ") || !strings.HasPrefix(b[1], "Recall Facts: ") || b[2] != "Respond in the style of "+gopodCallName(who) {

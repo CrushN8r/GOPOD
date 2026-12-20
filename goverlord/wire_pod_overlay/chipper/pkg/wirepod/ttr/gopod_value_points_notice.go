@@ -252,7 +252,9 @@ func gopodNoticeSet(esn, question string, parts map[string][]string) {
 	if v, ok := gopodReminderNames.LoadAndDelete(question); ok && !intro && !gopodIsThanks(question) {
 		gopodBrainReminders.Store(gopodBrobotName(esn), v)
 	}
-	parts["memory"] = gopodBrainBubbleLines(gopodBrobotName(esn), question, parts["points"]...)
+	// this question's, not the last one's: a summary or a search shows on its own line
+	gopodQuestionHasFacts.Store(esn, len(parts["summary"])+len(parts["search"]) > 0)
+	parts["memory"] = gopodBrainBubbleLines(gopodBrobotName(esn), question, append(append([]string(nil), parts["points"]...), parts["weather"]...)...)
 	parts["points"] = nil // said once, in the brain's facts line
 	parts["score"] = gopodBrainScoreRows()
 	var keep []string
