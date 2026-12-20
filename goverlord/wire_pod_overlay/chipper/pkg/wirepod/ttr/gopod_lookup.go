@@ -584,6 +584,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 				return
 			}
 			got := false
+			lines = append(lines, "\x00") // a line's points start here: shopping keeps a line whole
 			for _, p := range gopodFlatPoints(gopodLookupLabelRE.ReplaceAllString(l, "")) {
 				key := strings.ToLower(p)
 				if said[key] {
@@ -630,15 +631,9 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 				}
 			}
 		}
-		if len(lines) == 0 {
-			return "", nil
-		}
-		t := strings.Join(lines, " | ")
-		if chars > 0 && len(t) > chars {
-			t = gopodCut(t, chars)
-		}
-		return "[" + strings.TrimSpace(gopodPersonaFill("", t)) + "]", lines
+		return "", lines
 	}
+	var shelf []gopodShopCard // what the sweeps gathered, in order - shopped before it's said
 	take := func(c gopodLookupCard, chars int, swept bool) {
 		name := filepath.Clean(c.Path)
 		if listed[name] || !gopodLookupFor(c, self) {
@@ -649,16 +644,34 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 		if skipCard[name] || chars < 0 { // listed only: the link budget is spent
 			return
 		}
-		t, points := cardText(c, chars, swept)
+		_, points := cardText(c, chars, swept)
 		base := filepath.Base(c.Path)
-		if t == "" && len(recalled[base]) > 0 {
-			t, points = "["+strings.Join(recalled[base], " | ")+"]", nil
+		var groups [][]string // the card's points, by the line they came from
+		for _, p := range points {
+			if p == "\x00" {
+				groups = append(groups, nil)
+			} else if len(groups) > 0 {
+				groups[len(groups)-1] = append(groups[len(groups)-1], p)
+			}
 		}
-		if t != "" {
-			facts = append(facts, t)
+		points = nil
+		for _, g := range groups {
+			if len(g) > 0 {
+				points = append(points, g...)
+			}
+		}
+		if len(points) == 0 && len(recalled[base]) > 0 {
+			shelf = append(shelf, gopodShopCard{Fixed: "[" + strings.Join(recalled[base], " | ") + "]"})
+			return
 		}
 		if len(points) > 0 {
-			sweptBy[base] = points
+			var lines [][]string
+			for _, g := range groups {
+				if len(g) > 0 {
+					lines = append(lines, g)
+				}
+			}
+			shelf = append(shelf, gopodShopCard{Card: base, Points: points, Lines: lines})
 		}
 	}
 	most := gopodBrobotsSettings.BrainChain.LookupChainMax
@@ -682,7 +695,7 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 						line = w
 					}
 					if line != "" {
-						facts = append(facts, line)
+						shelf = append(shelf, gopodShopCard{Fixed: line})
 					}
 					break
 				}
@@ -709,7 +722,94 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 			}
 		}
 	}
+	for _, c := range gopodShop(question, shelf) {
+		if c.Fixed != "" {
+			facts = append(facts, c.Fixed)
+			continue
+		}
+		if len(c.Points) == 0 {
+			continue
+		}
+		sweptBy[c.Card] = c.Points
+		t := strings.Join(c.Points, " | ")
+		if chars > 0 && len(t) > chars {
+			t = gopodCut(t, chars)
+		}
+		facts = append(facts, "["+strings.TrimSpace(gopodPersonaFill("", t))+"]")
+	}
 	return strings.Join(facts, " "), sources, sweptBy
+}
+
+// gopodShopCard: one card's pieces the sweeps gathered (Fixed: a line kept as it is).
+type gopodShopCard struct {
+	Card   string
+	Points []string
+	Lines  [][]string // Points, by the card line each came from
+	Fixed  string
+}
+
+// gopodShop: shopping the gathered pieces for what this question wants - whole card lines, the
+// ones that say its words and add something to them, best first, at most brain_chain.shop_max
+// lines; fewer than shop_min, the cards' first lines (the summary sweep) fill in. Each card keeps
+// its kept lines in order.
+func gopodShop(question string, shelf []gopodShopCard) []gopodShopCard {
+	bc := gopodBrobotsSettings.BrainChain
+	total := 0
+	for _, c := range shelf {
+		total += len(c.Lines)
+	}
+	if bc.ShopMax <= 0 || total <= bc.ShopMax {
+		return shelf
+	}
+	words := gopodLookupMeaningful(question)
+	type line struct{ card, at, score int }
+	var all []line
+	for ci, c := range shelf {
+		for li, l := range c.Lines {
+			said, adds := map[string]bool{}, 0
+			for _, t := range gopodLookupTokens(strings.Join(l, " ")) {
+				switch {
+				case words[t]:
+					said[t] = true
+				case len(t) >= 4 && !gopodLookupLittle[t]:
+					adds++
+				}
+			}
+			score := len(said)
+			if adds == 0 {
+				score = -1 // only the question's own words back: nothing to buy
+			}
+			all = append(all, line{ci, li, score})
+		}
+	}
+	ranked := append([]line(nil), all...)
+	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].score > ranked[j].score })
+	keep := map[[2]int]bool{}
+	for _, l := range ranked {
+		if len(keep) >= bc.ShopMax || l.score <= 0 {
+			break
+		}
+		keep[[2]int{l.card, l.at}] = true
+	}
+	for _, l := range all {
+		if len(keep) >= bc.ShopMin {
+			break
+		}
+		if l.score >= 0 {
+			keep[[2]int{l.card, l.at}] = true
+		}
+	}
+	out := make([]gopodShopCard, len(shelf))
+	for ci, c := range shelf {
+		out[ci] = gopodShopCard{Card: c.Card, Fixed: c.Fixed}
+		for li, l := range c.Lines {
+			if keep[[2]int{ci, li}] {
+				out[ci].Points = append(out[ci].Points, l...)
+				out[ci].Lines = append(out[ci].Lines, l)
+			}
+		}
+	}
+	return out
 }
 
 // gopodLookupMachineRE: a line that's a setting (a key: value), a build note or a path - not a fact
