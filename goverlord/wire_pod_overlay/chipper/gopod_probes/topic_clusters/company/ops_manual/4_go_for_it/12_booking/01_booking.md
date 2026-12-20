@@ -17,7 +17,7 @@
 
 ---
 
-Book the Brobots: every gig is live or scripted, catered to that room's GOPOD game session - seniors' bingo, comedy clubs, bingo halls and casinos, hospitals, school visits, birthdays, videos for ads or personal use, and printable merch. The way in: contact@crushn8r.ca, or the birthday-video request page on crushn8r.ca; the CRUSHN8R CREW'd newsletter hears first about live events. Never make up a price.
+Book the Brobots: every gig is live or scripted, catered to that room's GOPOD game session - seniors' bingo, comedy clubs, bingo halls and casinos, hospitals, school visits, birthdays, videos for ads or personal use, and printable merch. Booking has no public page or direct link. Interested people subscribe to the CRUSHN8R CREW'd Newsletter on crushn8r.ca (live events are announced there first) and email contact@crushn8r.ca with the room, the date, and the crowd. The reply gives a price in CAD. Never make up a price.
 The days with nothing booked:
 1. Live or scripted, catered to your room. Want to hear about the busy weeks or the quiet days?
 2. Some weeks it's three rooms a day. Some weeks it's quiet - bookings are feast or famine, that's just live entertainment.

@@ -18,5 +18,5 @@
 
 Where to see more - the CRUSHN8R websites. The flex: pick an idea, have a website by dinner - Brobot 0 builds them solo, on his own server, no team:
 1. The CRUSHN8R websites - the hubs, and the content sites. Which do you want: the hubs or the content?
-2. crushn8r.ca is the contact hub - the newsletter sign-up, a GOPOD word search and sudoku, and the birthday-video request page. crushn8r.com is the communication hub, crushn8r.net the network hub.
+2. crushn8r.ca is the contact hub - the newsletter sign-up, and a GOPOD word search and sudoku. crushn8r.com is the communication hub, crushn8r.net the network hub.
 3. mathaftermath.crushn8r.net is the news channel - AI Wordplay! Explain the MAth! recaps. foodmath.crushn8r.net is Pinterest content aimed to be unique in a pool of AI slop - the math hiding in real recipes, like the Chocolate Bingo kit's fudge, cookies and pudding. accessmath.crushn8r.net is the GOPOD app's home.

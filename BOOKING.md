@@ -14,12 +14,13 @@ needed.
 *The Brobots ready to party.*
 
 **How to book**
-1. Email **contact@crushn8r.ca** - the room, the date, the crowd.
-2. The reply gives a price, in CAD, and a date.
-3. Say yes, and the Brobots roll in.
+1. Subscribe to the CRUSHN8R CREW'd Newsletter on [crushn8r.ca](https://crushn8r.ca) - live events are
+   announced there first.
+2. Email **contact@crushn8r.ca** - the room, the date, the crowd.
+3. The reply gives a price, in CAD, and a date.
+4. Say yes, and the Brobots roll in.
 
-For a birthday video, use the request page on crushn8r.ca. The CRUSHN8R CREW'd newsletter hears
-first about live events.
+There's no public booking page or direct link. A birthday video is asked for the same way, by email.
 
 **When we play.** Morning, afternoon, evening and custom event sessions. At night: anything for
 a general audience, plus bars and comedy clubs, casinos and other 18+ controlled rooms. Want more
@@ -40,7 +41,7 @@ BBQs are where it starts.
 ## Videos, for ads or personal use
 
 - **A birthday video from Doc & Pip** - two real Vector robots record a brand-new birthday message
-  for one name: one fresh take, never a reused clip. Request it on crushn8r.ca; the reply gives a
+  for one name: one fresh take, never a reused clip. Email contact@crushn8r.ca; the reply gives a
   price and a date; say yes and pay; get a private link, for personal use.
 - **Video ads** - a scripted Brobot ad for the room that booked us, or for your own business.
 
