@@ -32,14 +32,14 @@ func TestSprinkleAnimationsUpToThreePerPart(t *testing.T) {
 // The native lead-in after an animation survives GOPOD's speech cleanup, which says every other
 // "..." as a comma pause (native Wire-Pod: "{{playAnimationWI||happy}}...
 func TestAnimationLeadInReachesTheVoice(t *testing.T) {
-	if got := gopodKeepLeadIn(gopodAnimationLeadIn+" Hello... there, bro.", cleanRobotSpeechText); got != gopodAnimationLeadIn+" Hello, there, bro." {
+	if got := gopodKeepLeadIn(gopodBrobotsSettings.AnimationLeadIn+" Hello... there, bro.", cleanRobotSpeechText); got != gopodBrobotsSettings.AnimationLeadIn+" Hello, there, bro." {
 		t.Fatalf("lead-in = %q", got)
 	}
 	if got := gopodKeepLeadIn("Hello... there.", cleanRobotSpeechText); got != "Hello, there." {
 		t.Fatalf("no lead-in = %q", got)
 	}
-	acts := GetActionsFromString("{{playAnimationWI||happy}}" + gopodAnimationLeadIn + " Hey there!")
-	if len(acts) != 2 || acts[0].Action != ActionPlayAnimationWI || acts[1].Parameter != gopodAnimationLeadIn+" Hey there!" {
+	acts := GetActionsFromString("{{playAnimationWI||happy}}" + gopodBrobotsSettings.AnimationLeadIn + " Hey there!")
+	if len(acts) != 2 || acts[0].Action != ActionPlayAnimationWI || acts[1].Parameter != gopodBrobotsSettings.AnimationLeadIn+" Hey there!" {
 		t.Fatalf("song beat actions = %+v", acts)
 	}
 }

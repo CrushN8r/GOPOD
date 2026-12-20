@@ -1,7 +1,7 @@
 # Security guards - their job
 
 - **words:** security, guard, guards, security sweep, not detected, buzzer, switch
-- **summary:** The security guards' job: each watches his Brobot's battery and warns him, sweeps him before every run, switches him to his page voice when his robot isn't detected and back when it is, and checks the folders for new cards with each reading.
+- **summary:** The security guards' job: each watches his Brobot's battery and warns him, sweeps him before every run, switches him to his page voice when his robot isn't detected and back when it is, and checks the folders for new, changed and removed cards every few seconds.
 
 ---
 
@@ -21,9 +21,11 @@
 1. guard_down: Security alert: {brobot} not detected. Switching him to his page voice.
 2. guard_back: Security: {brobot} detected. His own voice is back.
 
-## The guards' folder check, with each battery reading: new cards are played at once (battery_watch)
+## The guards' folder check, every few seconds: a folder added, changed or removed is in the game at once (battery_watch)
 1. folder_new: Security: {cards} new card(s) found in {folder}. They're in the game now.
 2. folder_gap: Security: {card} has a format gap - {gap}. It plays, but please fix it.
+3. folder_kept: Security: the new cards don't read - {gap}. We're playing the last good ones.
+4. folder_seconds: 3
 
 ## Off the network: the key to reach his robot (battery_watch)
 1. ssh_key: ~/.ssh/vector_unlock/ssh_root_key

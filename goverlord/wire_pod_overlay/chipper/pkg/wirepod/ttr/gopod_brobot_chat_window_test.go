@@ -113,10 +113,10 @@ func TestSharedBrobotChatSnapshotsBingoRuns(t *testing.T) {
 	if !strings.Contains(chat[2].Content, "go search: GOPOD is a stage") || strings.Contains(chat[2].Content, "B-1") {
 		t.Fatalf("go search note wrong: %q", chat[2].Content)
 	}
-	if !strings.HasPrefix(chat[3].Content, gopodBingoSnapshotNote) || strings.Contains(all, "Bingo ball captured") || strings.Contains(all, "Wait!") {
+	if !strings.HasPrefix(chat[3].Content, gopodBrobotsSettings.Bingo.SnapshotNote) || strings.Contains(all, "Bingo ball captured") || strings.Contains(all, "Wait!") {
 		t.Fatalf("Bingo run not snapshotted:\n%s", all)
 	}
-	if strings.Contains(all, gopodForgottenNote) {
+	if strings.Contains(all, gopodBrobotsSettings.SharedChat.ForgottenNote) {
 		t.Fatalf("forgotten note without anything forgotten:\n%s", all)
 	}
 }
@@ -143,14 +143,14 @@ func TestSharedBrobotChatKeepsMaxQuestionsAndTheBingoSnapshot(t *testing.T) {
 	defer func() { gopodChatFeed.Lock(); gopodChatFeed.events = savedEvents; gopodChatFeed.Unlock() }()
 
 	chat := gopodSharedBrobotChat()
-	if len(chat) != 2+gopodSharedBrobotChatExchanges*2 || chat[0].Content != gopodForgottenNote || chat[1].Content != gopodBingoSnapshotNote {
+	if len(chat) != 2+gopodBrobotsSettings.SharedChat.MaxQuestions*2 || chat[0].Content != gopodBrobotsSettings.SharedChat.ForgottenNote || chat[1].Content != gopodBrobotsSettings.Bingo.SnapshotNote {
 		var got []string
 		for _, m := range chat {
 			got = append(got, m.Content)
 		}
 		t.Fatalf("got %d messages:\n%s", len(chat), strings.Join(got, "\n"))
 	}
-	if !strings.Contains(chat[2].Content, fmt.Sprintf("question %02d", 16-gopodSharedBrobotChatExchanges)) {
+	if !strings.Contains(chat[2].Content, fmt.Sprintf("question %02d", 16-gopodBrobotsSettings.SharedChat.MaxQuestions)) {
 		t.Fatalf("oldest kept question wrong: %q", chat[2].Content)
 	}
 }

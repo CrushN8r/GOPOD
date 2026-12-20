@@ -4,11 +4,13 @@ package wirepod_ttr
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
@@ -33,6 +35,7 @@ var gopodCoverage = struct {
 	revealed map[string]int  // topic -> points revealed
 	scored   bool            // this ending's score has been shown
 	reminded map[string]bool // topics and chapters a reminder has named (not again)
+	cards    map[string]bool // the other cards an answer came from (a persona, the company): a point each
 }{revealed: map[string]int{}, reminded: map[string]bool{}}
 
 func gopodReminded(name string) bool {
@@ -246,6 +249,60 @@ func gopodPointNotes(topic string, n int) (string, []string) {
 		}
 	}
 	return strings.TrimSpace(parts[0]), notes
+}
+
+// gopodCardPoint: taking part in the chat is taking part in the game - an answer from a card outside
+// the game's chapters (a persona, the company, a job) wins that card's one value point, once a
+// session. A game card's own point is given the game's way. The notice's line, "" for none.
+func gopodCardPoint(path, question string) string {
+	for _, e := range gopodTopicRegistry() {
+		if e.File == path {
+			content, err := gopodReadTopicFacts(path)
+			if err != nil {
+				return ""
+			}
+			if _, point := gopodCoverageRevealFor(e.Name, content, question); point != "" {
+				return gopodNoticePoint(e.Name, content, point)
+			}
+			return ""
+		}
+	}
+	data, err := gopodTopicFileRead(path)
+	if err != nil {
+		return ""
+	}
+	name := strings.TrimSuffix(filepath.Base(path), gopodTopicExt)
+	if gopodIsHeadCard(filepath.Base(path)) {
+		name = filepath.Base(filepath.Dir(path))
+	}
+	name = strings.ReplaceAll(gopodTopicNumberPrefix.ReplaceAllString(name, ""), " ", "_")
+	gopodCoverage.Lock()
+	had := gopodCoverage.cards[name]
+	if !had {
+		if gopodCoverage.cards == nil {
+			gopodCoverage.cards = map[string]bool{}
+		}
+		gopodCoverage.cards[name] = true
+	}
+	gopodCoverage.Unlock()
+	if had {
+		return ""
+	}
+	label, words := name, ""
+	head, _ := gopodSplitTopicFile(string(data))
+	for _, kv := range head {
+		switch kv[0] {
+		case "label":
+			label = kv[1]
+		case "summary":
+			words, _, _ = strings.Cut(kv[1], " | ")
+		}
+	}
+	if words == "" {
+		words = label
+	}
+	logger.Println("BROBOT_VALUE_POINT card=" + name + " point=1/1")
+	return gopodNoticeFill(gopodBrobotsSettings.BubbleNotices.ValuePoints.Points, map[string]string{"id": name + "#1", "topic": label, "n": "1", "total": "1", "words": words})
 }
 
 // The points given out for each Brobot's current question ("doc_and_pip 1/3"), for its say line and
@@ -661,8 +718,12 @@ func gopodCoverageScoreWith(tmpl string) (string, string) {
 		}
 		detail = append(detail, fmt.Sprintf("%s=%d/%d", name, n, counts[name]))
 	}
-	sort.Strings(detail)
 	topicsTotal := len(names)
+	for name := range gopodCoverage.cards { // found in the chat: counted once they're found
+		points, total, topics, topicsTotal = points+1, total+1, topics+1, topicsTotal+1
+		detail = append(detail, name+"=1/1")
+	}
+	sort.Strings(detail)
 	eggs, eggsTotal := 0, 0
 	listed := map[string]bool{}
 	for _, e := range gopodEggList() {
@@ -755,7 +816,13 @@ func gopodWhatElseFacts(content []byte) []byte {
 // The scripted lines are the code's, never the LLM's.
 var gopodReminderPhrase = regexp.MustCompile(`(?is)\s*\bhey\W+that\s+reminds\s+me\b.*$`)
 
-var gopodScriptedLinePatterns = func() []*regexp.Regexp {
+var gopodScriptedLinePatterns = func() *atomic.Value {
+	v := &atomic.Value{}
+	v.Store(gopodScriptedLinePatternsNow())
+	return v
+}()
+
+func gopodScriptedLinePatternsNow() []*regexp.Regexp {
 	var lines []string
 	for _, s := range gopodBrobotsSettings.ScriptedSnippets.Lines {
 		lines = append(lines, s.Lines...)
@@ -779,12 +846,12 @@ var gopodScriptedLinePatterns = func() []*regexp.Regexp {
 		out = append(out, regexp.MustCompile(`(?i)\b`+strings.Join(w, `[^\pL\pN']+`)+`[^\pL\pN\s]*`))
 	}
 	return out
-}()
+}
 
 // gopodDropScriptedLines takes the scripted lines out of a remembered reply.
 func gopodDropScriptedLines(text string) string {
 	text = gopodReminderPhrase.ReplaceAllString(text, "")
-	for _, re := range gopodScriptedLinePatterns {
+	for _, re := range gopodScriptedLinePatterns.Load().([]*regexp.Regexp) {
 		text = re.ReplaceAllString(text, "")
 	}
 	return strings.TrimSpace(regexp.MustCompile(`[ \t]{2,}`).ReplaceAllString(text, " "))

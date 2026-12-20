@@ -633,6 +633,11 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 				}
 			}
 		}
+		if packets := loadScenarioPacketsForMessage(userMessage); len(packets) > 0 && !gopodCommCheckRunning.Load() {
+			if _, point := gopodCoverageRevealFor(packets[0].Name, packets[0].Content, userMessage); point != "" { // "introduce yourself!" wins who we are
+				notice["points"] = append(notice["points"], gopodNoticePoint(packets[0].Name, packets[0].Content, point))
+			}
+		}
 		return ""
 	}
 	if sf := gopodSummaryFacts(esn, userMessage); sf != "" {
@@ -656,6 +661,13 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	}
 	if gopodJobRouteWelcomeDue(gopodBrobotName(esn)) {
 		packets = nil
+	}
+	if e := gopodExperienceAsked(topicAsk); e != nil && e.RunPack != "" && !gopodExperienceRan(e) && !weatherAsk {
+		if card, ok := gopodTopicFileByName(e.RunPack); ok { // a song that hasn't played yet is teased, and the ask still scores
+			if line := gopodCardPoint(card.Path, topicAsk); line != "" {
+				notice["points"] = append(notice["points"], line)
+			}
+		}
 	}
 	songAsk := gopodExperienceAsked(topicAsk) != nil // a song's pre/post is whether it played, not a topic's coverage
 	for _, packet := range packets {
@@ -720,6 +732,9 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 			hits := gopodLookup(userMessage)
 			flat := ""
 			if gopodArrangeFrom(hits) {
+				if line := gopodCardPoint(hits[0].Path, topicAsk); line != "" {
+					notice["points"] = append(notice["points"], line)
+				}
 				if flat = gopodArrangeCardLine(hits[0].Path, userMessage); flat == "" {
 					flat = gopodArrange(fact)
 				}

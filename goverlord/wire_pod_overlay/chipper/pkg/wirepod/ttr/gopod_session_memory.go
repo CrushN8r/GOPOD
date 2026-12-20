@@ -274,28 +274,19 @@ func gopodBrobotName(esn string) string {
 	return "Brobot"
 }
 
-// The shared chat's limits and notes below are shared_chat (and bingo) in
-// gopod_brobots_settings.json.
-var gopodSharedBrobotChatExchanges = gopodBrobotsSettings.SharedChat.MaxQuestions
-
 // gopodSharedBrobotChatMaxAge: exchanges older than this are left out of the shared chat, and so is
 // anything from before this Wire-Pod start - so a restart or a break gives a fresh chat, and an old
 // made-up detail (an invented name) isn't fed back forever.
-var gopodSharedBrobotChatMaxAge = time.Duration(gopodBrobotsSettings.SharedChat.MaxMinutes) * time.Minute
+func gopodSharedBrobotChatMaxAge() time.Duration {
+	return time.Duration(gopodBrobotsSettings.SharedChat.MaxMinutes) * time.Minute
+}
 
 var gopodSharedBrobotChatStart = time.Now()
-
-// gopodSharedBrobotAnswerMaxRunes bounds each remembered answer.
-var gopodSharedBrobotAnswerMaxRunes = gopodBrobotsSettings.SharedChat.MaxAnswerChars
 
 // gopodTagForBrobot marks which brother a question went to: "[to Brobot 1] ...".
 func gopodTagForBrobot(esn, text string) string {
 	return "[to " + gopodBrobotName(esn) + "] " + gopodNormalizeGOPODName(text)
 }
-
-// gopodForgottenNote opens the shared chat when older exchanges since this Wire-Pod start were left
-// out (past the 13 newest, or older than 120 minutes).
-var gopodForgottenNote = gopodBrobotsSettings.SharedChat.ForgottenNote
 
 // gopodSharedBrobotChat returns the recent exchanges of both robots as one chat: the tagged
 // question, then the answer as the model wrote it (split markers removed).
@@ -327,7 +318,7 @@ func gopodRecalled(ask, text string) bool {
 // gopodSharedBrobotChatFor: the shared chat for one ask - what the ask calls up (the latest exchange
 // too, for a bare follow-up), the rest shelved.
 func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMessage {
-	cutoff := time.Now().Add(-gopodSharedBrobotChatMaxAge)
+	cutoff := time.Now().Add(-gopodSharedBrobotChatMaxAge())
 	if gopodSharedBrobotChatStart.After(cutoff) {
 		cutoff = gopodSharedBrobotChatStart
 	}
@@ -342,8 +333,8 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 		}
 	}
 	recent := fresh
-	if len(recent) > gopodSharedBrobotChatExchanges {
-		recent = recent[len(recent)-gopodSharedBrobotChatExchanges:]
+	if len(recent) > gopodBrobotsSettings.SharedChat.MaxQuestions {
+		recent = recent[len(recent)-gopodBrobotsSettings.SharedChat.MaxQuestions:]
 		forgotten = true
 	}
 
@@ -389,13 +380,13 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 			feed = append(feed, e)
 		}
 	}
-	if len(feed) > gopodSharedFeedMaxLines {
-		feed = feed[len(feed)-gopodSharedFeedMaxLines:]
+	if len(feed) > gopodBrobotsSettings.SharedChat.MaxPerformedLines {
+		feed = feed[len(feed)-gopodBrobotsSettings.SharedChat.MaxPerformedLines:]
 	}
 
 	var chat []openai.ChatCompletionMessage
 	if forgotten {
-		chat = append(chat, openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: gopodForgottenNote})
+		chat = append(chat, openai.ChatCompletionMessage{Role: openai.ChatMessageRoleUser, Content: gopodBrobotsSettings.SharedChat.ForgottenNote})
 	}
 	placed := make([]bool, len(exps))
 	for x := range exps {
@@ -450,8 +441,8 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 		if answer == "" {
 			continue
 		}
-		if runes := []rune(answer); len(runes) > gopodSharedBrobotAnswerMaxRunes {
-			answer = string(runes[:gopodSharedBrobotAnswerMaxRunes])
+		if runes := []rune(answer); len(runes) > gopodBrobotsSettings.SharedChat.MaxAnswerChars {
+			answer = string(runes[:gopodBrobotsSettings.SharedChat.MaxAnswerChars])
 		}
 		if who := strings.TrimSpace(gopodPersona(gopodBrobotName(ex.ESN)).CallName); saidBy && who != "" {
 			chat = append(chat,
@@ -471,28 +462,15 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 	return chat
 }
 
-// gopodBingoSnapshotNote stands for the Bingo test in the chat window, however many times it ran;
-// the asking brother's own take is added to it (gopodAddBingoTake).
-var gopodBingoSnapshotNote = gopodBrobotsSettings.Bingo.SnapshotNote
-
-// gopodSharedFeedMaxLines bounds the other performed lines carried in the shared chat.
-var gopodSharedFeedMaxLines = gopodBrobotsSettings.SharedChat.MaxPerformedLines
-
-// gopodSharedFeedLineMaxRunes bounds each performed line.
-var gopodSharedFeedLineMaxRunes = gopodBrobotsSettings.SharedChat.MaxPerformedLineChars
-
-// gopodSharedFeedNotePrefix opens every performed-lines note.
-var gopodSharedFeedNotePrefix = gopodBrobotsSettings.SharedChat.PerformedNote
-
 // gopodSharedFeedNote is one note for a run of performed lines - scripted, not a chat, so the model
 // reads it as something that happened, not a question to answer.
 func gopodSharedFeedNote(lines []gopodChatFeedEvent) string {
 	var b strings.Builder
-	b.WriteString(gopodSharedFeedNotePrefix)
+	b.WriteString(gopodBrobotsSettings.SharedChat.PerformedNote)
 	for _, e := range lines {
 		text := strings.Join(strings.Fields(strings.ReplaceAll(e.Text, gopodBrobotsSettings.ScriptedSplit.SegmentMarker, " ")), " ")
-		if runes := []rune(text); len(runes) > gopodSharedFeedLineMaxRunes {
-			text = string(runes[:gopodSharedFeedLineMaxRunes])
+		if runes := []rune(text); len(runes) > gopodBrobotsSettings.SharedChat.MaxPerformedLineChars {
+			text = string(runes[:gopodBrobotsSettings.SharedChat.MaxPerformedLineChars])
 		}
 		who := e.Who
 		if strings.HasPrefix(who, "Operator") {

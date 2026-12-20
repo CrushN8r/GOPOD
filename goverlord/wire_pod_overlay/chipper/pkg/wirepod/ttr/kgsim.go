@@ -264,9 +264,9 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 		}
 		smsg.Content = strings.Join(built, "\n\n")
 		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodReplyShapeSection(gopodBrobotName(esn)))))
-		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard)))
+		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard())))
 	} else {
-		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard)))
+		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard())))
 		smsg.Content += "\n\n" + esnLine
 	}
 	logger.Println(fmt.Sprintf("BROBOT_PROMPT_LOADED=%s,%s bytes=%d openai_prompt_used=%t esn_appended=%q", canonicalBrobotResponsePromptPath, canonicalBrobotIdentityPromptPath, promptBytes, usedOpenAIPrompt, esnLine))
@@ -928,11 +928,11 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 				if act.Action == ActionSayText && prevWasAnimation {
 					time.Sleep(gopodSecondsToDuration(gopodBrobotsSettings.ChatMoves.SpeechAfterAnimationSeconds))
 				}
-				if act.Action == ActionSayText && prevWasAnimation && gopodAnimationLeadIn != "" &&
-					!strings.HasPrefix(strings.TrimSpace(act.Parameter), gopodAnimationLeadIn) {
+				if act.Action == ActionSayText && prevWasAnimation && gopodBrobotsSettings.AnimationLeadIn != "" &&
+					!strings.HasPrefix(strings.TrimSpace(act.Parameter), gopodBrobotsSettings.AnimationLeadIn) {
 					// Right after an animation: the native lead-in, so the robot's
 					// voice pauses while the clip starts (gopodAnimationLeadIn).
-					act.Parameter = gopodAnimationLeadIn + " " + act.Parameter
+					act.Parameter = gopodBrobotsSettings.AnimationLeadIn + " " + act.Parameter
 				}
 				prevWasSpeech = act.Action == ActionSayText
 				prevWasAnimation = act.Action == ActionPlayAnimationWI

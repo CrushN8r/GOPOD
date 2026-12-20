@@ -11,7 +11,7 @@ import (
 // Every persona knows its own robot body, from its card, and everyone else's; a voice knows it has none.
 func TestEveryPersonaKnowsItsRobotBody(t *testing.T) {
 	bodies := 0
-	for _, who := range gopodPersonaProfileHosts(&gopodBrobotsSettings) {
+	for _, who := range gopodPersonaProfileHosts(gopodBrobotsSettings) {
 		if key := gopodNumpadKeyToday(who); key == "" || !strings.Contains(gopodRobotBody(who), key) {
 			t.Errorf("%s doesn't know its numpad key: %q", who, key)
 		}

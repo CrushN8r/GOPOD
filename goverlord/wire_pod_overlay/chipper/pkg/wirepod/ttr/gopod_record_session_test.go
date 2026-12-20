@@ -36,12 +36,12 @@ func gopodRecordTestSetup(t *testing.T) string {
 	root := filepath.Join(dir, "sessions")
 	t.Setenv("GOPOD_RECORD_SESSION_DIR", root)
 	t.Setenv("GOPOD_TAKE_SHEET", filepath.Join(dir, "take_sheet.json"))
-	oldState, oldFeed, oldSettings := gopodRecordStatePath, gopodChatFeedPath, gopodBrobotsSettings
+	oldState, oldFeed, oldSettings := gopodRecordStatePath, gopodChatFeedPath, *gopodBrobotsSettings
 	gopodRecordStatePath = filepath.Join(dir, "gopod_record_session.json")
 	gopodChatFeedPath = filepath.Join(dir, "gopod_chat_feed.json")
 	gopodBrobotsSettings.MicService.Script = "no_such_mic_service.py"
 	t.Cleanup(func() {
-		gopodRecordStatePath, gopodChatFeedPath, gopodBrobotsSettings = oldState, oldFeed, oldSettings
+		gopodRecordStatePath, gopodChatFeedPath, *gopodBrobotsSettings = oldState, oldFeed, oldSettings
 		gopodRecord.waiting, gopodRecord.wanted, gopodRecord.answeredAt = false, false, time.Time{}
 	})
 	GopodChatFeedStart()
@@ -238,8 +238,8 @@ func TestGopodRecordCleanupLeftovers(t *testing.T) {
 // GOPOD's authority carries its fence - the local network's addresses and names only - and its
 // server certificate verifies against it; an unfenced authority is kept aside and replaced.
 func TestCAFence(t *testing.T) {
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	dir := t.TempDir()
 	gopodBrobotsSettings.App.CertDir = dir
 	gopodBrobotsSettings.App.FenceDNS = []string{"localhost", "local"}

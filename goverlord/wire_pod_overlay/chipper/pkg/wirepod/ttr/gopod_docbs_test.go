@@ -65,8 +65,8 @@ func TestDocBS(t *testing.T) {
 // every chain is on DocBS's menu, each picked from a deck, never the same twice until it runs out;
 // with no chains set, the equation roast.
 func TestDocBSChainsDeck(t *testing.T) {
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	gopodBrobotsSettings.DocBS.Chains = []gopodDocBSChain{
 		{Name: "short", Beats: []string{"roasts"}},
 		{Name: "full", Beats: []string{"roasts", "gutshots"}},
@@ -88,8 +88,8 @@ func TestDocBSChainsDeck(t *testing.T) {
 // a persona's chain - its pools' lines around its reply, the beats before "reply" first; none at
 // share 0.
 func TestPersonaChains(t *testing.T) {
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	dir := t.TempDir()
 	gopodBrobotsSettings.PersonaChains.Folder = dir
 	root := gopodPersonaChainDir("CHALK")
@@ -112,8 +112,8 @@ func TestPersonaChains(t *testing.T) {
 // a persona's profile is looked up for its prompt - its Self and Voice lines, not The name; no
 // profile, nothing.
 func TestPersonaProfiles(t *testing.T) {
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	dir := t.TempDir()
 	os.WriteFile(filepath.Join(dir, "cache-pyc.md"), []byte("# Cache PYC\n- **nickname:** Cachey\n\n---\n\n## Self\n1. My name: {name}.\n2. Later (to come)\n\n## Voice\n1. Sharp.\n\n## The name\n1. Not said.\n"), 0o644)
 	gopodBrobotsSettings.PersonaProfiles.Folder = dir

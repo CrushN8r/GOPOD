@@ -29,10 +29,11 @@ import (
 
 var gopodCozmos = struct {
 	sync.Mutex
-	up     map[string]string      // intern -> bridge, found by the last check
-	busy   map[string]*sync.Mutex // intern -> one sound at a time on his Cozmo
-	synced map[string]bool        // bridge -> its helper is this build's
-}{up: map[string]string{}, busy: map[string]*sync.Mutex{}, synced: map[string]bool{}}
+	up     map[string]string        // intern -> bridge, found by the last check
+	busy   map[string]*sync.Mutex   // intern -> one sound at a time on his Cozmo
+	synced map[string]bool          // bridge -> its helper is this build's
+	how    map[string]gopodCozmoHow // intern -> how his Cozmo is, by the checks
+}{up: map[string]string{}, busy: map[string]*sync.Mutex{}, synced: map[string]bool{}, how: map[string]gopodCozmoHow{}}
 
 // gopodCozmoChecking: a check is running (the watch starts the next one only after it ends).
 var gopodCozmoChecking atomic.Bool
@@ -130,6 +131,9 @@ func gopodCozmoCheck() {
 		}
 		if err == nil && strings.HasPrefix(out, "COZMO_UP") {
 			found[intern] = bridge
+		}
+		if who, line := gopodCozmoReading(intern, out, time.Now()); line != "" {
+			go gopodCozmoWarn(intern, who, line)
 		}
 	}
 	gopodCozmos.Lock()

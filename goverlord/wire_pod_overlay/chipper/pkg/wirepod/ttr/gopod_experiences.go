@@ -25,7 +25,7 @@ var gopodExperiencePlayedAt sync.Map    // name -> time.Time, its last run's sta
 // gopodExperiencePlayed: the experience has been played since this Wire-Pod start (Bingo's is
 // gopodBingoPlayed, gopod_brobot_personas.go).
 func gopodExperiencePlayed(e *gopodExperience) *atomic.Bool {
-	if e == &gopodBrobotsSettings.Bingo {
+	if e.Name == gopodBrobotsSettings.Bingo.Name && e.RunMarker == gopodBrobotsSettings.Bingo.RunMarker {
 		return &gopodBingoPlayed
 	}
 	v, _ := gopodExperiencePlayedFlags.LoadOrStore(e.Name, new(atomic.Bool))
@@ -237,8 +237,8 @@ func gopodExperienceRunLines(e *gopodExperience) []string {
 		if text = strings.Join(strings.Fields(strings.ReplaceAll(text, s.ScriptedSplit.SegmentMarker, " ")), " "); text == "" || strings.HasPrefix(text, "/") {
 			continue
 		}
-		if runes := []rune(text); len(runes) > gopodSharedFeedLineMaxRunes {
-			text = string(runes[:gopodSharedFeedLineMaxRunes])
+		if runes := []rune(text); len(runes) > gopodBrobotsSettings.SharedChat.MaxPerformedLineChars {
+			text = string(runes[:gopodBrobotsSettings.SharedChat.MaxPerformedLineChars])
 		}
 		cur = append(cur, ev.Who+": "+text)
 	}

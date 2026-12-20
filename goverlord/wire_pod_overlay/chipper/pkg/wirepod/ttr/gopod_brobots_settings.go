@@ -1071,7 +1071,13 @@ type gopodBrobotsSettingsFile struct {
 		GuardBack        string              `json:"guard_back"`
 		FolderNew        string              `json:"folder_new"`
 		FolderGap        string              `json:"folder_gap"`
+		FolderKept       string              `json:"folder_kept"`
+		FolderSeconds    float64             `json:"folder_seconds"`
 		Reply            string              `json:"reply"`
+		CozmoLowVolts    float64             `json:"cozmo_low_volts"`
+		CozmoReleasedMin float64             `json:"cozmo_released_minutes"`
+		CozmoDown        string              `json:"cozmo_down"`
+		CozmoReleased    string              `json:"cozmo_released"`
 	} `json:"battery_watch"`
 	// Scouts: the guards' own robot bodies (Moorebot Scouts). Each guard's Scout address lives in
 	// local_config (this machine only, never the repo); found by the guards' quiet check, his
@@ -1120,8 +1126,8 @@ type gopodHostLine struct {
 	Text string `json:"text"`
 }
 
-var gopodBrobotsSettings = loadGOPODBrobotsSettings()
-
+// loadGOPODBrobotsSettings: the settings and every card, read and checked; it panics with what's
+// missing (gopodSettingsTry turns that into an error).
 func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	var s gopodBrobotsSettingsFile
 	data, err := gopodSettingsMerged()

@@ -32,7 +32,7 @@ func TestWeatherGoldenLock(t *testing.T) {
 	} else if strings.TrimSpace(string(want)) != got {
 		t.Errorf("LOCKED: the golden weather run changed (operator's word only, then GOPOD_RELOCK=1)")
 	}
-	s := gopodBrobotsSettings
+	s := *gopodBrobotsSettings
 	for _, kind := range []string{"weather", "weather_next"} {
 		want := ""
 		for _, l := range strings.Split(string(note), "\n") {
@@ -82,7 +82,7 @@ func TestWeatherBrainLock(t *testing.T) {
 	if root == "" {
 		t.Skip("GOPOD_OVERLAY_CHIPPER not set (the deploy sets it)")
 	}
-	s := gopodBrobotsSettings
+	s := *gopodBrobotsSettings
 	var take gopodManagerTake
 	for _, tk := range s.Managers.Takes {
 		if tk.Kind == "weather" {

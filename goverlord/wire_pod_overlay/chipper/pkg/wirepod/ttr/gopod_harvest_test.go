@@ -224,8 +224,7 @@ func gopodHarvestWriteJSON(t *testing.T, path string, v interface{}) {
 	}
 }
 
-// every harvest question gets its own value point - the next one in chapter order - and no other
-// topic's.
+// every harvest question wins its value point - by its own ask, or an earlier one that won two at once.
 func TestHarvestQuestionsGetTheirOwnPoint(t *testing.T) {
 	defer gopodAllPointsForTest()()
 	t.Setenv("GOPOD_SESSION_DIR", t.TempDir())
@@ -233,10 +232,10 @@ func TestHarvestQuestionsGetTheirOwnPoint(t *testing.T) {
 	gopodBingoPlayed.Store(false)
 	defer gopodBingoPlayed.Store(played)
 	gopodCoverage.Lock()
-	saved := gopodCoverage.revealed
-	gopodCoverage.revealed = map[string]int{}
+	saved, savedSaid := gopodCoverage.revealed, gopodCoverageSaid
+	gopodCoverage.revealed, gopodCoverageSaid = map[string]int{}, map[string]map[int]bool{}
 	gopodCoverage.Unlock()
-	defer func() { gopodCoverage.Lock(); gopodCoverage.revealed = saved; gopodCoverage.Unlock() }()
+	defer func() { gopodCoverage.Lock(); gopodCoverage.revealed, gopodCoverageSaid = saved, savedSaid; gopodCoverage.Unlock() }()
 	// the game's questions, from their cards ("ask N" lines).
 	var qfile struct{ Questions []gopodGameQuestion }
 	qfile.Questions = gopodBrobotsSettings.GameQuestions
@@ -275,7 +274,12 @@ func TestHarvestQuestionsGetTheirOwnPoint(t *testing.T) {
 			}
 			continue
 		}
-		if len(got) != 1 || got[0] != want[i] {
+		n := 0
+		fmt.Sscanf(strings.Fields(want[i])[1], "%d/", &n)
+		gopodCoverage.Lock()
+		won := gopodCoverageSaid[strings.Fields(want[i])[0]][n]
+		gopodCoverage.Unlock()
+		if !won {
 			var loaded []string
 			for _, p := range loadScenarioPacketsForMessage(text) {
 				loaded = append(loaded, p.Name)

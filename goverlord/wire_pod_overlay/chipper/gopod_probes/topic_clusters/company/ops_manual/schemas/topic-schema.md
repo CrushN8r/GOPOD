@@ -11,9 +11,14 @@
 4. summary: what a summary ask shows, pieces split by |
 5. source: the repo file that tells the topic in full
 
+## Value points - every topic card has them
+1. Numbered points after `---`: one value point each.
+2. No numbered points: the whole card is one value point.
+3. Taking part in the chat is taking part in the game: an answer from any card wins its value point.
+
 ## Optional
 1. ask N: each value point's own question, so the point can be won
-2. value points - `say N`, `notes N`, or numbered points after `---`; a card with none is an explainer, nothing to win; misc detail is a plain line after the list - can still be part of an answer if it comes up, but not a game playable value point (0 value)
+2. say N, notes N: how a value point is said; misc detail is a plain line after the list - can still be part of an answer if it comes up, but not a game playable value point (0 value)
 3. ask
 4. pictures
 5. reminder

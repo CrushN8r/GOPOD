@@ -1615,7 +1615,7 @@
 - His guard's warning and his answer
 - Before every run: the guards' security sweep
 - Not detected: his guard switches him to his page voice, and back
-- The guards' folder check, with each battery reading: new cards are played at once
+- The guards' folder check, every few seconds: a folder added, changed or removed is in the game at once
 - Off the network: the key to reach his robot
 - With each battery reading: his robot's temperature, logged
 
@@ -1714,6 +1714,7 @@
 - Before a freeze, reboot or battery drain: his dizzy line
 - Said after it only when he's off the charger, then he heads to his charger himself
 - After a freeze, reboot or battery drain: back, his line
+- A Cozmo's eyes: its intern's dizzy line comes before they go; gone, its security guard says which one and what to do
 - His robot didn't answer an answer's control request in time: a silent note in his bubble
 - "Are you (feeling) dizzy?", "How's your power level?", "How you doin'?" - the check-up, everyone asked
 - How he is, asked

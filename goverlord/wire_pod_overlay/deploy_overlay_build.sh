@@ -37,6 +37,8 @@ BACKUP="${OVERLAY_DIR}/chipper_backups/chipper.bak_${TS}_pre_overlay_deploy"  # 
 STAMPS="${OVERLAY_DIR}/deploy_stamps.sh"
 if bash "$STAMPS" same-tests; then
   echo "DEPLOY_STEP tests already passed on exactly these files - skipped"
+elif bash "$STAMPS" same-shipped; then
+  echo "DEPLOY_STEP tests already passed on this code - only topic folders changed here, and GOPOD checks those as it reads them"
 else
 echo "DEPLOY_STEP testing the Brobots chat..."
 if ! GOPOD_OVERLAY_CHIPPER="${OVERLAY_DIR}/chipper" "${GOPOD_GO:-go}" -C "${WIREPOD_DIR}/chipper" test -count=1 -timeout 50m -tags nolibopusfile \

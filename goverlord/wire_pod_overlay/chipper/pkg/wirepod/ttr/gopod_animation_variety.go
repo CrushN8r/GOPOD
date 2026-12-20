@@ -26,31 +26,21 @@ func gopodVaryDefaultAnimation(commandPacket, rawReply string) string {
 	return formatAnimationCommand(pick) + strings.TrimPrefix(commandPacket, defaultCue)
 }
 
-// gopodAnimationLeadIn opens the sentence right after an animation in a chat reply, the way native
-// Wire-Pod does it: the model's "{{playAnimationWI||happy}}...
-var gopodAnimationLeadIn = gopodBrobotsSettings.AnimationLeadIn
-
 // gopodKeepLeadIn runs clean on the text after a leading lead-in and puts the lead-in back, so the
 // cleanup (which drops "...") can't remove the native pause.
 func gopodKeepLeadIn(text string, clean func(string) string) string {
 	trimmed := strings.TrimLeft(text, " \t")
-	if gopodAnimationLeadIn == "" || !strings.HasPrefix(trimmed, gopodAnimationLeadIn) {
+	if gopodBrobotsSettings.AnimationLeadIn == "" || !strings.HasPrefix(trimmed, gopodBrobotsSettings.AnimationLeadIn) {
 		return clean(text)
 	}
-	rest := clean(strings.TrimPrefix(trimmed, gopodAnimationLeadIn))
+	rest := clean(strings.TrimPrefix(trimmed, gopodBrobotsSettings.AnimationLeadIn))
 	if rest == "" {
 		return ""
 	}
-	return gopodAnimationLeadIn + " " + rest
+	return gopodBrobotsSettings.AnimationLeadIn + " " + rest
 }
 
-// gopodSprinkleAnimations adds extra animations inside a longer spoken part: after its 2nd
-// sentence, when the part has 3 or more, and since a token in the middle of a sentence hung
-// say_text; speech first, then a separate animation step, ran clean.
-var gopodSprinkleVariety = gopodBrobotsSettings.ExtraAnimations.Animations
 var gopodSprinkleNext int
-
-var gopodSprinkleMinSentences = gopodBrobotsSettings.ExtraAnimations.MinSentences
 
 func gopodSprinkleAnimations(actions []RobotAction) []RobotAction {
 	sentences := 0
@@ -59,7 +49,7 @@ func gopodSprinkleAnimations(actions []RobotAction) []RobotAction {
 			sentences++
 		}
 	}
-	if sentences < gopodSprinkleMinSentences {
+	if sentences < gopodBrobotsSettings.ExtraAnimations.MinSentences {
 		return actions
 	}
 	var out []RobotAction
@@ -71,7 +61,7 @@ func gopodSprinkleAnimations(actions []RobotAction) []RobotAction {
 		}
 		said++
 		if gopodSprinkleAfter(said) && said < sentences {
-			pick := gopodSprinkleVariety[gopodSprinkleNext%len(gopodSprinkleVariety)]
+			pick := gopodBrobotsSettings.ExtraAnimations.Animations[gopodSprinkleNext%len(gopodBrobotsSettings.ExtraAnimations.Animations)]
 			gopodSprinkleNext++
 			out = append(out, RobotAction{Action: ActionPlayAnimationWI, Parameter: pick})
 		}

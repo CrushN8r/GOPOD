@@ -15,7 +15,7 @@ func TestTopicClusters(t *testing.T) {
 	if problems, n := gopodClustersCheck(); len(problems) > 0 || n < 40 {
 		t.Fatalf("clusters: %d points, problems %v", n, problems)
 	}
-	s := gopodBrobotsSettings
+	s := *gopodBrobotsSettings
 	if !strings.HasPrefix(s.Session.StartedText, "{run} started. Right away, sir.") || !strings.Contains(s.Session.CompleteText, "optimal execution") {
 		t.Errorf("the Butler's run lines: %q / %q", s.Session.StartedText, s.Session.CompleteText)
 	}
@@ -147,7 +147,7 @@ func TestSystemSetNamesTheCluster(t *testing.T) {
 // topic-pictures.md, math.md, photo.md and bubble-notices.md - a card keeps its line break, "• "
 // its space.
 func TestOtherWordsFromClusters(t *testing.T) {
-	s := gopodBrobotsSettings
+	s := *gopodBrobotsSettings
 	if s.Math.Bullet != "• " || !strings.Contains(s.TopicPictures.Cards["roast_battle"], "\n") {
 		t.Errorf("math bullet or a card's line break lost: %q %q", s.Math.Bullet, s.TopicPictures.Cards["roast_battle"])
 	}
@@ -236,7 +236,7 @@ func TestNestedGroupsFromClusters(t *testing.T) {
 	if exp, _ := s.Game.Runs[0]["experience"].(map[string]any); exp == nil || exp["takes"] == nil {
 		t.Errorf("an empty group was lost: %v", exp)
 	}
-	bs := gopodBrobotsSettings
+	bs := *gopodBrobotsSettings
 	if len(bs.DocBS.Chains) == 0 || len(bs.RoastDial.Levels) != 4 || len(bs.Addressing.Names["Brobot 1"]) == 0 || len(bs.ReplyTighten.BrandWords) != 4 {
 		t.Error("DocBS, the roast dial, addressing or the brand words not read from their files")
 	}

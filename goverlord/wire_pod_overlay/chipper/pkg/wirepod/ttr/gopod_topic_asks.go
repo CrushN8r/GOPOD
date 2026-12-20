@@ -248,8 +248,8 @@ func gopodAsksPage() string {
 	for _, c := range chapters {
 		var rows []string
 		for _, t := range c.Topics {
-			if strings.TrimSpace(t.Summary) == "" {
-				continue
+			if strings.TrimSpace(t.Summary) == "" || gopodClientFolder(t.Path) {
+				continue // nothing to show, or a client's own: played, never on a public page
 			}
 			ask := strings.TrimSpace(t.Ask)
 			if ask == "" {
@@ -269,6 +269,17 @@ func gopodAsksPage() string {
 	}
 	b.WriteString("\n---\n\nGOPOD — [README](README.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)\n")
 	return b.String()
+}
+
+// gopodClientFolder: path is in a client's private folder ("18_client_..."): in the game on this
+// machine, gitignored, never on a page that goes to GitHub.
+func gopodClientFolder(path string) bool {
+	for _, d := range strings.Split(filepath.ToSlash(filepath.Dir(path)), "/") {
+		if strings.HasPrefix(gopodTopicNumberPrefix.ReplaceAllString(d, ""), "client_") {
+			return true
+		}
+	}
+	return false
 }
 
 // gopodAskWithoutAddress: a game question without its "Brobot 2, " - the ask itself.

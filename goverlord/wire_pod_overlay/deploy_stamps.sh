@@ -11,6 +11,8 @@
 #   bash deploy_stamps.sh stamp-tests          the suite passed on this tree: remember it
 #   bash deploy_stamps.sh stamp-code           this code is the live build: remember it
 #   bash deploy_stamps.sh same-tests|same-code exit 0 when the remembered one matches
+#   bash deploy_stamps.sh same-shipped         as same-tests, the topic folders as the repo has them: only
+#                                              folders or cards were added, edited or removed here
 # GOPOD_STAMP_DIR: where the stamps live (default: chipper_backups next to this script, gitignored).
 
 set -euo pipefail
@@ -20,6 +22,8 @@ REPO="$(cd "$HERE/../.." && pwd)"
 STAMP_DIR="${GOPOD_STAMP_DIR:-$HERE/chipper_backups}"
 mkdir -p "$STAMP_DIR"
 
+in_order() { LC_ALL=C sort -k2; } # the files by name
+
 fingerprint() { # $1: tests|code
   cd "$REPO"
   if [ "$1" = code ]; then
@@ -27,7 +31,21 @@ fingerprint() { # $1: tests|code
       'goverlord/wire_pod_overlay/build_with_overlay.sh'
   else
     git ls-files -z
-  fi | xargs -0 -r sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1
+  fi | { xargs -0 -r sha256sum 2>/dev/null || true; } | in_order | sha256sum | cut -d' ' -f1
+}
+
+CARDS=goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/
+
+shipped() { # the tests fingerprint, with the topic folders' files from the repo's last commit
+  cd "$REPO"
+  local tmp; tmp="$(mktemp -d)"
+  git archive HEAD -- "$CARDS" | tar -x -C "$tmp"
+  git ls-files -z | while IFS= read -r -d '' f; do
+    case "$f" in "$CARDS"*) ;; *) printf '%s\0' "$f" ;; esac
+  done | xargs -0 -r sha256sum 2>/dev/null > "$tmp/.sums" || true
+  (cd "$tmp" && git -C "$REPO" ls-tree -r -z --name-only HEAD -- "$CARDS" | xargs -0 -r sha256sum 2>/dev/null >> .sums)
+  in_order < "$tmp/.sums" | sha256sum | cut -d' ' -f1
+  rm -rf "$tmp"
 }
 
 case "${1:-}" in
@@ -35,6 +53,7 @@ case "${1:-}" in
   stamp-tests) fingerprint tests > "$STAMP_DIR/.tests_passed" ;;
   stamp-code) fingerprint code > "$STAMP_DIR/.code_deployed" ;;
   same-tests) [ -f "$STAMP_DIR/.tests_passed" ] && [ "$(cat "$STAMP_DIR/.tests_passed")" = "$(fingerprint tests)" ] ;;
+  same-shipped) [ -f "$STAMP_DIR/.tests_passed" ] && [ "$(cat "$STAMP_DIR/.tests_passed")" = "$(shipped)" ] ;;
   same-code) [ -f "$STAMP_DIR/.code_deployed" ] && [ "$(cat "$STAMP_DIR/.code_deployed")" = "$(fingerprint code)" ] ;;
-  *) sed -n '2,15p' "${BASH_SOURCE[0]}"; exit 2 ;;
+  *) sed -n '2,17p' "${BASH_SOURCE[0]}"; exit 2 ;;
 esac

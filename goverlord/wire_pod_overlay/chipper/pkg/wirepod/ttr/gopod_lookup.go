@@ -90,6 +90,12 @@ func gopodLookupTracked() map[string]bool {
 		logger.Println("GOPOD_LOOKUP no tracked-file list, no cards: " + err.Error())
 		return tracked
 	}
+	// a topic card just dropped in counts before it's committed; a private one (gitignored) never does
+	if rel, err := filepath.Rel(root, gopodTopicRoot()); err == nil {
+		if fresh, err := gopodRepoListed(root, "--others", "--exclude-standard", "--", rel); err == nil {
+			files = append(files, fresh...)
+		}
+	}
 	for _, f := range files {
 		tracked[filepath.Clean(filepath.Join(root, f))] = true
 	}
@@ -351,7 +357,7 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 	// the question's own words, uncut: a name counts whole only when it's said as is ("keys", not "key")
 	raw := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodFollowUpAsk(question)), " ")), " ") + " "
 	asked := strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodAddressStrip(gopodFollowUpAsk(question))), " ")), " ") // the question as asked, no address
-	askedToks := " " + strings.Join(gopodLookupTokens(asked), " ") + " " // the same, endings cut like a card's words
+	askedToks := " " + strings.Join(gopodLookupTokens(asked), " ") + " "                                                                                // the same, endings cut like a card's words
 	question = gopodWithoutDetailWords(gopodFollowUpAsk(question))
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
 	skip := map[string]bool{}

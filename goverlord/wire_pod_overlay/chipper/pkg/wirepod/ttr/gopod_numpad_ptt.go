@@ -152,7 +152,7 @@ func gopodNumpadFromCards(m *gopodNumpadMapFile, data []byte) ([]byte, error) {
 	if m.NumlockOff == nil {
 		m.NumlockOff = map[string]gopodNumpadEntry{}
 	}
-	hosts := gopodPersonaProfileHosts(&gopodBrobotsSettings)
+	hosts := gopodPersonaProfileHosts(gopodBrobotsSettings)
 	sort.Strings(hosts)
 	for _, who := range hosts {
 		keys, _ := gopodNumpadCardKeys(who)

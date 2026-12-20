@@ -90,7 +90,7 @@
     "dip_volts": 0.15,
     "back_after_misses": 2,
     "go_home_intent": "intent_system_charger",
-    "guards": {"Brobot 1": "INTEL 404 PNFH", "Brobot 2": "INTEL 404 PNFT"}
+    "guards": {"Brobot 1": "INTEL 404 PNFH", "Brobot 2": "INTEL 404 PNFT", "Cozmo 1": "INTEL 404 PNFH", "Cozmo 2": "INTEL 404 PNFT"}
   },
   "scouts": {
     "local_config": "~/.gopod_alias_lib/local_config.sh",

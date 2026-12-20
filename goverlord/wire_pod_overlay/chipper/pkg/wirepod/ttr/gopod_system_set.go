@@ -82,8 +82,11 @@ func gopodSystemSetAnswer(esn, to, text, how string) {
 	} else if cmd == "system-help" {
 		answer = gopodSystemHelp()
 	} else if cmd == "system-reload" {
-		gopodChaptersReload()
-		answer = gopodSystemText("system_reload.read_again", "chapters", strconv.Itoa(len(gopodBrobotsSettings.Chapters.Chapters)))
+		if err := gopodChaptersReload(); err != nil {
+			answer = gopodFolderKeptLine(err)
+		} else {
+			answer = gopodSystemText("system_reload.read_again", "chapters", strconv.Itoa(len(gopodBrobotsSettings.Chapters.Chapters)))
+		}
 	} else if cmd == "system-check" {
 		answer = gopodSystemCheck()
 	} else if gopodSystemTestMatch(text) {

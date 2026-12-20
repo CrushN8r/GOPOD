@@ -12,7 +12,7 @@ import (
 // run_name from the card) and, for the draft, play_words; the page builds the Play menu from the
 // cards; system-check finds nothing wrong.
 func TestGameRunsFillTheSettings(t *testing.T) {
-	s := gopodBrobotsSettings
+	s := *gopodBrobotsSettings
 	if len(s.Game.Runs) < 4 {
 		t.Fatalf("game.runs: %d cards", len(s.Game.Runs))
 	}

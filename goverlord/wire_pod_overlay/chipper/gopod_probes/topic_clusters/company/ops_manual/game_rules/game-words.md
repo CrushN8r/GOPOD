@@ -9,7 +9,7 @@
 ## The game (game)
 1. win_text: Grand prize! Every value point revealed. {score}. Now GOPOD Yourself!
 2. master_text: Master Grand Prize! Every value point and every Easter egg found, hidden ones too. {score}. Now GOPOD Yourself!
-3. rules: AI Wordplay! Explain the MAth! is a game - the room asks anything, we reveal our value points our way; the score counts topics, value points and eggs; revealing every value point is the grand prize.
+3. rules: AI Wordplay! Explain the MAth! is a game - the room asks anything, we reveal our value points our way; the score counts topics, value points and eggs; every topic has value points to win, and taking part in the chat is taking part in the game; revealing every value point is the grand prize.
 
 ## Value points (value_points)
 1. score_text: Topics {topics} of {topics_total} · Value Points {points} of {points_total} · Easter Eggs {eggs} of {eggs_total}
@@ -18,8 +18,7 @@
 4. reminder_note_2026_10_07b: A topic or chapter a reminder has named isn't named again (per Wire-Pod start); the chapter form is the next chapter with its summary, then the one after by title only.
 5. reminder_topics_text: Hey, that reminds me... we've still got {topics} to get to!
 6. reminder_prober_text: To GOPOD Yourself, try asking: "{prober}"
-7. background_topics: checks | who_we_are | brothers | how_the_chat_works | on_gopod | gopod_yourself | gomads | gopod_words | future_cast | the_songs | teacher_tells | community_path | foodmath_recipes | halloween | roast_battle | camera_feeds | mission_comeback | bingo_test | fart_joke
-8. pick_skip_words: the | and | you | your | are | what | who | how | why | tell | about | this | that | with | for | our | has | have | was | his | her | its | there | here | they | them | can | does | did | brobot | brobots | bro | bros | hey | know | more | please | say | talk | lol | like | just | some | any | get | got | want
+7. pick_skip_words: the | and | you | your | are | what | who | how | why | tell | about | this | that | with | for | our | has | have | was | his | her | its | there | here | they | them | can | does | did | brobot | brobots | bro | bros | hey | know | more | please | say | talk | lol | like | just | some | any | get | got | want
 
 ## Value points: score bar (value_points.score_bar)
 1. done: =

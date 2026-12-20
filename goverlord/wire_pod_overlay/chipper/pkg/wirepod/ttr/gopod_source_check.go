@@ -213,7 +213,7 @@ func gopodSourceCheckKeys() ([]string, int) {
 	try(gopodNumpadAllKey)
 	// one persona a key, one persona a Cozmo or Scout (two share each Vector)
 	has := map[string]string{}
-	hosts := gopodPersonaProfileHosts(&gopodBrobotsSettings)
+	hosts := gopodPersonaProfileHosts(gopodBrobotsSettings)
 	sort.Strings(hosts)
 	for _, who := range hosts {
 		var mine []string

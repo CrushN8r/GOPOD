@@ -29,7 +29,7 @@ var gopodDizzyMade sync.Map // who + question -> gopodDizzyAnswer: made once an 
 
 // gopodDizzy: the one call - asked the catchphrase, what the code says first (line) and what the
 // model is told (note). A Brobot: his power level and how he is (ask_line, ask_note). His guard: the
-// security sweep's words for him (ask_note_guard). Anyone else: no line - the batteries are the
+// security sweep's words for him (ask_note_guard). An intern: his Cozmo's battery level. Anyone else: no line - the batteries are the
 // guards' job, so he hands it to them (ask_note_others). Not asked: "", "".
 func gopodDizzy(who, question string) (line, note string) {
 	if !gopodDizzyAsk(question) {
@@ -69,6 +69,9 @@ func gopodDizzyMake(who string) gopodDizzyAnswer {
 			report, _ := gopodSweepLine(esn)
 			return gopodDizzyAnswer{report, strings.ReplaceAll(bw.AskNoteGuard, "{report}", report)}
 		}
+	}
+	if a, ok := gopodCozmoDizzy(who); ok { // an intern: his Cozmo
+		return a
 	}
 	var guards []string
 	for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {

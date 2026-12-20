@@ -19,18 +19,25 @@ func TestMain(m *testing.M) {
 	gopodSpeakingNowPath = filepath.Join(dir, "gopod_speaking_now.json")
 	gopodPrivateESNsPath = filepath.Join(dir, "gopod_esns.json")
 	os.WriteFile(gopodPrivateESNsPath, []byte(`{"ESN01": "own00001", "ESN02": "own00002"}`), 0o644)
-	gopodBrobotsSettings.LineQueue.On = false
+	usb, usbErr := gopodUSBDevicesErr()
+	gopodSettingsForTest = func(s *gopodBrobotsSettingsFile) { gopodTestSettings(s, usb, usbErr) }
+	gopodTestSettings(gopodBrobotsSettings, usb, usbErr)
+	code := m.Run()
+	os.RemoveAll(dir)
+	os.Exit(code)
+}
+
+// gopodTestSettings: what every test runs with, after a reload too.
+func gopodTestSettings(s *gopodBrobotsSettingsFile, list []gopodUSBDevice, err error) {
+	s.LineQueue.On = false
 	// The rig's own mic and numpad aren't on every machine: without them, any USB device here stands
 	// in, so the opener tests check the opener and not the desk.
-	if list, err := gopodUSBDevicesErr(); err == nil && len(list) > 0 {
-		np := &gopodBrobotsSettings.NumpadPTT
+	if err == nil && len(list) > 0 {
+		np := &s.NumpadPTT
 		for _, ids := range []*[]string{&np.MicUSBIDs, &np.NumpadUSBIDs} {
 			if found, err := gopodUSBAnyOf(*ids); err == nil && !found {
 				*ids = []string{list[0].ID}
 			}
 		}
 	}
-	code := m.Run()
-	os.RemoveAll(dir)
-	os.Exit(code)
 }

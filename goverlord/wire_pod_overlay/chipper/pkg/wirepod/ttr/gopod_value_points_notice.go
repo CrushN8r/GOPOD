@@ -166,6 +166,7 @@ func gopodNoticeGame(esn, question string, parts map[string][]string) {
 		said += r
 		total += counts[n]
 	}
+	said, total = said+len(gopodCoverage.cards), total+len(gopodCoverage.cards)
 	covered := func(t string) bool { return counts[t] > 0 && gopodTopicDoneLocked(t, counts[t]) }
 	// 2.
 	var cleared []string

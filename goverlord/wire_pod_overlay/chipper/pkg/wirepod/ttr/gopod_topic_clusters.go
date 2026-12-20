@@ -642,16 +642,6 @@ func gopodSettingsFull() ([]byte, error) {
 // tool that reads the settings itself, so none of them misses a line that lives in a topic-cluster.
 const gopodSettingsSnapshotFile = "webroot/gopod_settings_full.json"
 
-// It's written at Wire-Pod's start, once the settings are loaded - not in a test run.
-func init() {
-	if strings.HasSuffix(os.Args[0], ".test") {
-		return
-	}
-	if full, err := gopodSettingsFull(); err == nil {
-		_ = gopodWriteFile(filepath.Join(gopodChipperRoot(), gopodSettingsSnapshotFile), gopodPersonaProfileLabelsJSON(full), 0o644)
-	}
-}
-
 // gopodClustersOverlay: the merged settings with the clusters laid over them.
 func gopodClustersOverlay(data []byte) []byte {
 	out, _ := gopodClustersApply(data)

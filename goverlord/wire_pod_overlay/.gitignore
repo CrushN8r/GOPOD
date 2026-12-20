@@ -25,3 +25,8 @@ chipper/webroot/qr/made/
 
 # 2026-10-14: the photo egg's photos (gopod_photo.go) - private, never in the repo.
 chipper/webroot/photos/
+
+# A client's own topic folder and pictures: played here, never in the repo.
+chipper/gopod_probes/topic_clusters/**/client_*/
+chipper/gopod_probes/topic_clusters/**/[0-9]*_client_*/
+chipper/webroot/pictures/client_*/

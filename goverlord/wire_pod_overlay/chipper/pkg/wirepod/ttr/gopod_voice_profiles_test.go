@@ -15,8 +15,8 @@ func TestVoiceProfilesUseTakeOverReport(t *testing.T) {
 	t.Setenv("GOPOD_SESSION_DIR", "")
 	dir := filepath.Join(root, "webroot", "audio")
 	os.MkdirAll(dir, 0o755)
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	gopodBrobotsSettings.ReporterVoices.AudioFolder = "audio"
 	p := &gopodVoiceProfiles
 	p.Lock()
@@ -61,8 +61,8 @@ func TestVoicesLiveKeptOnlyWhileInUse(t *testing.T) {
 	t.Setenv("GOPOD_SESSION_DIR", "")
 	dir := filepath.Join(root, "webroot", "audio")
 	os.MkdirAll(dir, 0o755)
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	rv := &gopodBrobotsSettings.ReporterVoices
 	rv.AudioFolder, rv.SystemVoice, rv.OperatorVoice = "audio", "", ""
 	rv.OperatorKeepDays, rv.ScriptedKeepDays, rv.LiveKeepDays, rv.LiveMinPlays = 0, 0, 3, 2

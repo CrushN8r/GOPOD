@@ -32,21 +32,26 @@ func gopodGameEggsFound() (game, hidden bool) {
 	return game, hidden
 }
 
-// gopodGameAllRevealed: the tour is done - every scored card in the folders has been reached (a
-// point of it revealed; its first point is the top layer the game pushes).
+// gopodGameAllRevealed: the tour is done - every topic in the chapters has been reached (a point of it
+// revealed; its first point is the top layer the game pushes). The always-in-play cards score too, but
+// the Grand Prize doesn't wait for a hidden egg or a song.
 func gopodGameAllRevealed() bool {
-	names, _ := gopodPackPointCounts()
-	if len(names) == 0 {
-		return false
-	}
+	_, counts := gopodPackPointCounts()
 	gopodCoverage.Lock()
 	defer gopodCoverage.Unlock()
-	for _, n := range names {
-		if gopodCoverage.revealed[n] < 1 {
-			return false
+	any := false
+	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
+		for _, n := range c.Topics {
+			if counts[n] == 0 {
+				continue
+			}
+			if gopodCoverage.revealed[n] < 1 {
+				return false
+			}
+			any = true
 		}
 	}
-	return true
+	return any
 }
 
 // gopodGameWinText: the win line with the score filled in, "" when there's none.
@@ -117,6 +122,7 @@ func gopodGameReset(why string) {
 	gopodCoverage.revealed = map[string]int{}
 	gopodCoverage.reminded = map[string]bool{}
 	gopodCoverage.scored = false
+	gopodCoverage.cards = nil
 	gopodCoverageSaid = map[string]map[int]bool{}
 	gopodCoverage.Unlock()
 	gopodChapterCleared.Lock()

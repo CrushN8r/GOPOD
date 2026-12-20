@@ -15,6 +15,15 @@ names the repo file that tells it in full, and shows up on [BROBOT_ASKS.md](../.
 (`NN_topic_name.md` - the name after the number is the topic's name), and fill in each line.
 This folder itself is never loaded (a folder named `_...` is a template).
 
+**Any folder can be added, edited or removed while GOPOD runs.** Once it has stopped changing it's in
+(or out of) the game within seconds, between replies, never during a run; no restart. Only a
+card with something on it plays. A missing `chapter.md` or `words` line is filled from the folder's or
+card's own name. If the cards don't read, GOPOD plays on with the last good ones and the guard says
+what's wrong.
+
+**A client's folder** is named `NN_client_<name>`: it plays on this machine, and git never takes it, so
+names and family details stay private. Its pictures go in `webroot/pictures/client_<name>/`, private too.
+
 ## The schemas
 
 All the schemas live in the Ops manual, `company/ops_manual/schemas/`: `topic-schema.md` (a game

@@ -10,12 +10,12 @@ import (
 // The live NumLock-on keys of the golden persona map talk to their Brobot; an assigned key does
 // not.
 func TestGopodNumpadBrobot(t *testing.T) {
-	old := gopodBrobotsSettings
+	old := *gopodBrobotsSettings
 	gopodBrobotsSettings.NumpadMaps = map[string]json.RawMessage{"usb": json.RawMessage(`{"numlock_on": {
 		"KP1": {"persona": "Doc", "body": "Vector 1", "status": "live"},
 		"KP2": {"persona": "Pip", "body": "Vector 2", "status": "live"},
 		"KP3": {"persona": "Git Repo", "body": "Cozmo", "status": "assigned"}}}`)}
-	defer func() { gopodBrobotsSettings = old }()
+	defer func() { *gopodBrobotsSettings = old }()
 	for key, want := range map[string]string{"KP1": gopodCalledMark + gopodBrobot1ESN, "KP2": gopodCalledMark + gopodBrobot2ESN} {
 		if _, esn, err := gopodNumpadBrobot(key); err != nil || esn != want {
 			t.Errorf("%s -> %q, %v; want %q", key, esn, err, want)
@@ -70,8 +70,8 @@ func TestGopodNumpadTargetsOnePlace(t *testing.T) {
 // KP7 with NumLock off is CHALK in its reporter suit - same persona, answering as its reporter; a
 // reserved NumLock-off key isn't live.
 func TestNumpadNumlockOffReporter(t *testing.T) {
-	old := gopodBrobotsSettings
-	defer func() { gopodBrobotsSettings = old }()
+	old := *gopodBrobotsSettings
+	defer func() { *gopodBrobotsSettings = old }()
 	gopodBrobotsSettings.NumpadMaps = map[string]json.RawMessage{"usb": json.RawMessage(`{"numlock_on":{"KP7":{"persona":"CHALK","body":"voice-only","status":"live"}},
 "numlock_off":{"KP7":{"persona":"CHALK","body":"voice-only","suit":"reporter","status":"live"},"KP8":{"persona":"-","body":"-","status":"reserved"}}}`)}
 	host := gopodPersonaFor("CHALK")

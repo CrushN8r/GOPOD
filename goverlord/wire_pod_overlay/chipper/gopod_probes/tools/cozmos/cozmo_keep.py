@@ -3,7 +3,7 @@
 GOPOD asks, one thing at a time.
 
   python3 cozmo_keep.py serve        the helper: connects, stays connected, reconnects if dropped
-  python3 cozmo_keep.py status       "COZMO_UP battery 4.20 V" / "COZMO_DOWN ..." (exit 1) / no helper (exit 2)
+  python3 cozmo_keep.py status       "COZMO_UP battery 4.20 V" (", on the charger", ", charging") / "COZMO_DOWN ..." (exit 1) / no helper (exit 2)
   python3 cozmo_keep.py play [M] < wav   plays a 22,050 Hz mono 16-bit WAV from stdin; M: the mouth's shapes
                                      through it, one letter each (R M F A E O L T), evenly spaced
   python3 cozmo_keep.py mouth [M]    shows those mouth shapes in silence, 1.5 s each (all eight)
@@ -330,6 +330,11 @@ def connect():
     return cli
 
 
+def charger(cli):
+    from pycozmo.robot import RobotStatusFlag as flag
+    return (", on the charger" if cli.robot_status & flag.IS_ON_CHARGER else "") + (", charging" if cli.robot_status & flag.IS_CHARGING else "")
+
+
 def serve():
     import logging
     logging.getLogger("pycozmo").setLevel(logging.WARNING)
@@ -399,7 +404,7 @@ def serve():
                 elif cli is None:
                     reply = "COZMO_DOWN " + state["err"]
                 elif what == "status":
-                    reply = "COZMO_UP battery %.2f V" % cli.battery_voltage
+                    reply = "COZMO_UP battery %.2f V%s" % (cli.battery_voltage, charger(cli))
                 else:
                     try:
                         reply = do(cli, what, arg)

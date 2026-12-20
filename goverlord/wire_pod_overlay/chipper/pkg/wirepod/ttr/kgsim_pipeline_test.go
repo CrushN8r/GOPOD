@@ -153,7 +153,7 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 		t.Fatal("a robot ID (ESN) is in the prompt; it gets said out loud")
 	}
 	shapeIndex := strings.Index(systemPrompt, shape)
-	guardIndex := strings.Index(systemPrompt, gopodFinalOutputGuard)
+	guardIndex := strings.Index(systemPrompt, gopodFinalOutputGuard())
 	if shape == "" || brobotIndex == -1 || coreIndex == -1 || scenarioIndex == -1 || esnIndex == -1 || shapeIndex == -1 || guardIndex == -1 {
 		t.Fatalf("system prompt is missing a section")
 	}

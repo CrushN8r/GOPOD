@@ -3,7 +3,6 @@ package wirepod_ttr
 
 import (
 	"encoding/json"
-	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -11,8 +10,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-
-	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
 // The game's topics live in a chapters folder:
@@ -104,6 +101,7 @@ func gopodReadChaptersFolder() (chapters []gopodChapterFolder, always []gopodTop
 	if data, err := os.ReadFile(filepath.Join(gopodChaptersDir(), "summary.txt")); err == nil {
 		summary = strings.TrimSpace(string(data))
 	}
+	taken := map[string]bool{}
 	entries, _ := os.ReadDir(gopodChaptersDir())
 	sort.Slice(entries, func(i, j int) bool { return entries[i].Name() < entries[j].Name() })
 	for _, e := range entries {
@@ -124,9 +122,21 @@ func gopodReadChaptersFolder() (chapters []gopodChapterFolder, always []gopodTop
 			}
 		}
 		c.Topics = gopodReadTopicFiles(dir, c.Title)
+		for i, t := range c.Topics {
+			if taken[t.Name] { // two folders can each have a "menu" card: the second keeps its folder's name too
+				c.Topics[i].Name = t.Name + "_" + gopodTopicNumberPrefix.ReplaceAllString(e.Name(), "")
+			}
+			taken[c.Topics[i].Name] = true
+		}
 		if strings.HasPrefix(e.Name(), "_") {
 			always = append(always, c.Topics...)
 			continue
+		}
+		if len(c.Topics) == 0 {
+			continue // an empty folder, or one still being made, is no chapter
+		}
+		if c.Title == "" { // no chapter.md yet: the folder's own name
+			c.Title = gopodNameWords(e.Name())
 		}
 		chapters = append(chapters, c)
 	}
@@ -134,15 +144,24 @@ func gopodReadChaptersFolder() (chapters []gopodChapterFolder, always []gopodTop
 }
 
 func gopodReadTopicFiles(dir, chapter string) []gopodTopicFile {
-	entries, _ := os.ReadDir(dir)
 	type file struct{ name, path string }
 	var files []file
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), gopodTopicExt) || e.Name() == gopodChapterFile || gopodIsHeadCard(e.Name()) {
-			continue
+	_ = filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+		name := ""
+		if err == nil {
+			name = d.Name()
 		}
-		files = append(files, file{e.Name(), filepath.Join(dir, e.Name())})
-	}
+		switch {
+		case err != nil:
+			return nil // gone while we looked
+		case d.IsDir() && path != dir && (strings.HasPrefix(name, "_") || strings.HasPrefix(name, ".")):
+			return fs.SkipDir
+		case d.IsDir() || !strings.HasSuffix(name, gopodTopicExt) || strings.HasPrefix(name, ".") || name == gopodChapterFile || gopodIsHeadCard(name):
+			return nil
+		}
+		files = append(files, file{name, path}) // a folder inside the chapter's folder is in the chapter
+		return nil
+	})
 	for _, c := range gopodTopicDocCardsAll() {
 		if strings.EqualFold(c.Chapter, chapter) {
 			files = append(files, file{c.File, c.Path})
@@ -162,7 +181,7 @@ func gopodReadTopicFiles(dir, chapter string) []gopodTopicFile {
 			SayLines: map[int]string{},
 			Notes:    map[int]string{},
 		}
-		head, _ := gopodSplitTopicFile(string(data))
+		head, body := gopodSplitTopicFile(string(data))
 		for _, kv := range head {
 			key, value := kv[0], kv[1]
 			switch {
@@ -211,9 +230,23 @@ func gopodReadTopicFiles(dir, chapter string) []gopodTopicFile {
 				}
 			}
 		}
+		if strings.TrimSpace(body) == "" && t.Summary == "" {
+			continue // nothing on it yet: not a card in play
+		}
+		if len(t.Words) == 0 { // a card that names no words is found by its own name
+			t.Words = gopodSameWordsExpand([]string{gopodNameWords(t.Name)})
+			if l := strings.ToLower(t.Label); l != "" && l != t.Words[0] {
+				t.Words = append(t.Words, l)
+			}
+		}
 		out = append(out, t)
 	}
 	return out
+}
+
+// gopodNameWords: a folder's or card's file name as words - "18_birthday_twins" is "birthday twins".
+func gopodNameWords(name string) string {
+	return strings.ReplaceAll(gopodTopicNumberPrefix.ReplaceAllString(strings.TrimSuffix(name, gopodTopicExt), ""), "_", " ")
 }
 
 // a repo-root doc (topic_clusters.root_docs) holds the game's topics as folded game cards - the
@@ -318,7 +351,11 @@ func gopodTopicFileRead(path string) ([]byte, error) {
 		}
 		return []byte(c.Text), nil
 	}
-	return os.ReadFile(path)
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	return []byte(strings.ToValidUTF8(strings.TrimPrefix(string(data), "\ufeff"), "")), nil
 }
 
 // gopodTopicFileWrite: a topic file, or the game card inside its root doc.
@@ -503,28 +540,6 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 	s.ValuePoints.Notes = notes
 	s.ValuePoints.Reminders = reminders
 	s.ReplyTighten.TopicSentences = sentences
-}
-
-// gopodChaptersReload: a new session reads the topic folders again - a topic folder added or
-// deleted since Wire-Pod started is in (or out of) the reminders, the asks and the topic lines. The
-// settings as they now are; on a bad read the session keeps what it had.
-func gopodChaptersReload() {
-	defer func() {
-		if r := recover(); r != nil {
-			logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reload skipped: %v", r))
-		}
-	}()
-	fresh := loadGOPODBrobotsSettings()
-	s := &gopodBrobotsSettings
-	s.Chapters = fresh.Chapters
-	s.GameQuestions = fresh.GameQuestions
-	s.ScriptedSnippets = fresh.ScriptedSnippets
-	s.TopicPictures = fresh.TopicPictures
-	s.ValuePoints.SayLines = fresh.ValuePoints.SayLines
-	s.ValuePoints.Notes = fresh.ValuePoints.Notes
-	s.ValuePoints.Reminders = fresh.ValuePoints.Reminders
-	s.ReplyTighten.TopicSentences = fresh.ReplyTighten.TopicSentences
-	logger.Println(fmt.Sprintf("GOPOD_CHAPTERS reloaded: %d chapters", len(s.Chapters.Chapters)))
 }
 
 // gopodDocNameWords: a card is also found by the file name of the page it's sourced from

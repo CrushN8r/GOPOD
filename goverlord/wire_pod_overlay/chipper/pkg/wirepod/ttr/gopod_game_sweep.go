@@ -64,11 +64,6 @@ func gopodGameSweep() []gopodSweepItem {
 	for _, q := range qfile.Questions {
 		nth[q.Topic]++
 		n := nth[q.Topic]
-		_, points := gopodSplitPoints(contents[q.Topic])
-		count := len(points)
-		if count == 0 {
-			count = 1
-		}
 		if gopodBackgroundTopic(q.Topic) || !gopodCorePoint(q.Topic, n) {
 			continue
 		}
@@ -79,11 +74,13 @@ func gopodGameSweep() []gopodSweepItem {
 		if esn == "" {
 			esn = gopodBrobot1ESN
 		}
-		want := fmt.Sprintf("%s %d/%d", q.Topic, n, count)
 		gopodQuestionFactsFor(esn, gopodSpellNames(q.Ask))
 		got := gopodGivenPoints(esn)
 		item := fmt.Sprintf("%s #%d", q.Topic, n)
-		if len(got) == 1 && got[0] == want {
+		gopodCoverage.Lock()
+		won := gopodCoverageSaid[q.Topic][n] // by its own ask, or by an earlier one that won two at once
+		gopodCoverage.Unlock()
+		if won {
 			out = append(out, gopodSweepItem{"value point", item, true, ""})
 		} else {
 			out = append(out, gopodSweepItem{"value point", item, false, fmt.Sprintf("\"%s\" is given %v", q.Ask, got)})

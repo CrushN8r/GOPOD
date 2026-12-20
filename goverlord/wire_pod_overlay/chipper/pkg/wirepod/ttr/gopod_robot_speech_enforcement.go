@@ -20,7 +20,9 @@ var canonicalActionParameterFailuresPath = gopodPathWithEnvOverride("GOPOD_ACTIO
 
 // The last thing the model reads before the chat: the reply shape once more, as final_output_check
 // in gopod_brobots_settings.json.
-var gopodFinalOutputGuard = gopodFillPromptTokens(gopodBrobotsSettings.FinalOutputCheck)
+func gopodFinalOutputGuard() string {
+	return gopodFillPromptTokens(gopodBrobotsSettings.FinalOutputCheck)
+}
 
 var (
 	gopodRobotSpeechLinePattern      = regexp.MustCompile(gopodRobotSpeechRegex)

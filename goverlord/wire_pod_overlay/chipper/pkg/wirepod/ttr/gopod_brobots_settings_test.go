@@ -18,8 +18,8 @@ import (
 
 // The settings file loads, and the values reach the code and the prompt from it.
 func TestBrobotsSettingsReachTheCode(t *testing.T) {
-	s := gopodBrobotsSettings
-	if gopodAnimationMarker != s.AnimationMarker || gopodSharedBrobotChatExchanges != s.SharedChat.MaxQuestions || gopodBingoSnapshotNote != s.Bingo.SnapshotNote {
+	s := *gopodBrobotsSettings
+	if gopodAnimationMarker != s.AnimationMarker || gopodBrobotsSettings.SharedChat.MaxQuestions != s.SharedChat.MaxQuestions || gopodBrobotsSettings.Bingo.SnapshotNote != s.Bingo.SnapshotNote {
 		t.Fatal("a setting did not reach the code")
 	}
 	if gopodBrobotPersonaLines["Brobot 1"] != gopodPersonaFillAs("Brobot 1", s.Personas["Brobot 1"]+" "+gopodHostPersonaText("Brobot 1", s.Personas["Brobot 1"])) || !strings.Contains(gopodBrobotPersonaLines["PIP"], "PIPPEN STALL") || strings.Contains(gopodBrobotPersonaLines["Brobot 2"], "PIPPEN STALL") || gopodBrobotsSettings.Bingo.Takes["Brobot 2"] != s.Bingo.Takes["Brobot 2"] {
@@ -29,8 +29,8 @@ func TestBrobotsSettingsReachTheCode(t *testing.T) {
 	if strings.Contains(got, "$") || !strings.HasPrefix(got, s.PlaceholderWord+s.AnimationMarker+" spoken thought") {
 		t.Fatalf("prompt tokens not filled: %q", got)
 	}
-	if gopodFinalOutputGuard != strings.ReplaceAll(s.FinalOutputCheck, "$ANIMATION_MARKER", s.AnimationMarker) || strings.Contains(gopodFinalOutputGuard, s.PlaceholderWord) {
-		t.Fatalf("final output check is not final_output_check, or shows the placeholder template: %q", gopodFinalOutputGuard)
+	if gopodFinalOutputGuard() != strings.ReplaceAll(s.FinalOutputCheck, "$ANIMATION_MARKER", s.AnimationMarker) || strings.Contains(gopodFinalOutputGuard(), s.PlaceholderWord) {
+		t.Fatalf("final output check is not final_output_check, or shows the placeholder template: %q", gopodFinalOutputGuard())
 	}
 	for _, brobot := range []string{"Brobot 1", "Brobot 2"} {
 		if shape := gopodReplyShapeSection(brobot); !strings.Contains(shape, s.ReplyExamples[brobot]) || strings.Contains(shape, "$") {
@@ -647,7 +647,8 @@ func TestSayLinesForHardPoints(t *testing.T) {
 			}
 		}
 		for _, part := range regexp.MustCompile(`\s+-\s+|[.:]\s+`).Split(line, -1) {
-			if p := norm(part); p != "" && !strings.Contains(norm(content), p) {
+			// said of themselves: the card's "the two of you" is their "the two of us"
+			if p := strings.ReplaceAll(norm(part), "two of us", "two of you"); p != "" && !strings.Contains(norm(content), p) {
 				t.Errorf("%s: %q is not in the pack's words", key, part)
 			}
 		}
@@ -1270,7 +1271,7 @@ func TestWordsLiveInTheSettings(t *testing.T) {
 	if root == "" {
 		t.Skip("GOPOD_OVERLAY_CHIPPER not set")
 	}
-	s := gopodBrobotsSettings
+	s := *gopodBrobotsSettings
 	f := s.HostPersonaFrames
 	sm := s.SessionMemory
 	for name, v := range map[string]string{

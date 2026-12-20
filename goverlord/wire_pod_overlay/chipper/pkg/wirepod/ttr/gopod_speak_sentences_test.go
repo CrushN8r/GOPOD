@@ -88,12 +88,12 @@ func TestPauseMarksLightEachPiece(t *testing.T) {
 // those pieces, through the say_text path's own cleanup.
 func TestScriptedPiecesAreSaidAsSent(t *testing.T) {
 	m := gopodBrobotsSettings.ScriptedSplit.SegmentMarker
-	acts := GetActionsFromString("{{playAnimationWI||thinking}}" + gopodAnimationLeadIn + " Bingo Test Begins." + m + "Round 1!" + m + "Ah... I like to party. Lol!")
+	acts := GetActionsFromString("{{playAnimationWI||thinking}}" + gopodBrobotsSettings.AnimationLeadIn + " Bingo Test Begins." + m + "Round 1!" + m + "Ah... I like to party. Lol!")
 	if len(acts) != 2 {
 		t.Fatalf("actions = %+v", acts)
 	}
 	got := gopodSpeakPieces(acts[1].Parameter)
-	want := []string{gopodAnimationLeadIn + " Bingo Test Begins.", "Round 1!", "Ah, I like to party. Lol!"}
+	want := []string{gopodBrobotsSettings.AnimationLeadIn + " Bingo Test Begins.", "Round 1!", "Ah, I like to party. Lol!"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Fatalf("pieces = %q, want %q", got, want)
 	}
@@ -197,7 +197,7 @@ func TestComboPartLightsItsPieceThenReleases(t *testing.T) {
 		return now
 	}
 	var pieces []int
-	GopodSpeakSentences("ESN02", gopodAnimationLeadIn+" Lol!", 5, func(string) { pieces = append(pieces, read().Piece) })
+	GopodSpeakSentences("ESN02", gopodBrobotsSettings.AnimationLeadIn+" Lol!", 5, func(string) { pieces = append(pieces, read().Piece) })
 	if len(pieces) != 1 || pieces[0] != 5 {
 		t.Fatalf("pieces lit = %v, want [5]", pieces)
 	}

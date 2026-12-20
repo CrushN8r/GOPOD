@@ -27,7 +27,7 @@ func gopodRobotOf(who string) (robot, body, can string) {
 // gopodRobotWearer: who has this robot today ("Cozmo 1" -> GIT REPO), "" when nobody does.
 func gopodRobotWearer(robot string) string {
 	var who []string
-	for _, p := range gopodPersonaProfileHosts(&gopodBrobotsSettings) {
+	for _, p := range gopodPersonaProfileHosts(gopodBrobotsSettings) {
 		if r, _, _ := gopodRobotOf(p); strings.EqualFold(r, robot) {
 			who = append(who, p)
 		}
@@ -101,7 +101,7 @@ func gopodNumpadKeyToday(who string) string {
 func gopodRobotBodies() string {
 	bc := gopodBrobotsSettings.BrainChain
 	var out []string
-	for _, who := range gopodPersonaProfileHosts(&gopodBrobotsSettings) {
+	for _, who := range gopodPersonaProfileHosts(gopodBrobotsSettings) {
 		var has []string
 		if robot, body, _ := gopodRobotOf(who); robot != "" {
 			if !gopodRobotHere(who, body) {
