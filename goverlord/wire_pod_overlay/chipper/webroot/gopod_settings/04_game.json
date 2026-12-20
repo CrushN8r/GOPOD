@@ -16,7 +16,7 @@
     "on": true,
     "top_topics": 3,
     "trigger_pull": 8.0,
-    "min_word_pull": 7.0,
+    "min_word_pull": 7.5,
     "keep_share": 0.6,
     "order_margin": 3.0,
     "pulls_tuned_at_points": 189

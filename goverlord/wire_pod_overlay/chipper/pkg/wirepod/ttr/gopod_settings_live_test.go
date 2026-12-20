@@ -157,7 +157,7 @@ func TestAnyFolderOutAndBackIn(t *testing.T) {
 func TestFolderDroppedInPlays(t *testing.T) {
 	gopodRepoCopyForTest(t)
 	whole := gopodGameTotals()
-	dir := filepath.Join(gopodChaptersDir(), "18_birthday_twins")
+	dir := filepath.Join(gopodChaptersDir(), "98_birthday_twins")
 	put := func(name, text string) {
 		p := filepath.Join(dir, name)
 		os.MkdirAll(filepath.Dir(p), 0o755)
@@ -165,8 +165,8 @@ func TestFolderDroppedInPlays(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	put("../19_client_example_party/01_candles.md", "# the candles\n\n- **words:** candles\n- **summary:** the candles\n\n---\n\n1. Blown out together.\n")
-	defer os.RemoveAll(filepath.Join(dir, "..", "19_client_example_party"))
+	put("../99_client_example_party/01_candles.md", "# the candles\n\n- **words:** candles\n- **summary:** the candles\n\n---\n\n1. Blown out together.\n")
+	defer os.RemoveAll(filepath.Join(dir, "..", "99_client_example_party"))
 	put("01_twin_cake.md", "\ufeff# the twin cake\r\n\r\n- **summary:** two cakes\r\n\r\n---\r\n\r\n1. Two cakes, one for each twin.\r\n2. Nobody shares.\r\n")
 	put("02_zebra_piñata.md", "Just words, no form at all: the zebra has candy in it.")
 	put("03_mobile_gear.md", "# their go-karts\n\n- **words:** go-karts\n- **summary:** the twins' go-karts\n\n---\n\n1. Two go-karts.\n")
@@ -208,7 +208,7 @@ func TestFolderDroppedInPlays(t *testing.T) {
 	}
 	gopodPlayAWhile()
 	os.RemoveAll(dir)
-	os.RemoveAll(filepath.Join(dir, "..", "19_client_example_party"))
+	os.RemoveAll(filepath.Join(dir, "..", "99_client_example_party"))
 	if err := gopodChaptersReload(); err != nil {
 		t.Fatal(err)
 	}
@@ -283,7 +283,7 @@ func TestLastGoodStays(t *testing.T) {
 // LOCKED: folders can change in the middle of a chat.
 func TestFoldersChangeWhileChatting(t *testing.T) {
 	gopodRepoCopyForTest(t)
-	dir := filepath.Join(gopodChaptersDir(), "18_birthday_twins")
+	dir := filepath.Join(gopodChaptersDir(), "98_birthday_twins")
 	done := make(chan bool)
 	go func() {
 		defer close(done)
