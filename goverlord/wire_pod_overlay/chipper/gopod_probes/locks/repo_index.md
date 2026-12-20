@@ -1845,6 +1845,7 @@
 - The robot bodies
 - Vector
 - Cozmo
+- The two Cozmos
 - Scout
 - One command, every robot
 

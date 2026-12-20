@@ -13,6 +13,10 @@
 ## Cozmo
 1. two tracks, a lift arm, a head that nods, a face screen, a camera and a speaker - no microphone
 
+## The two Cozmos
+1. Cozmo 1 is the White Cozmo - GIT REPO: White Angel, Ethical Hacker.
+2. Cozmo 2 is the Silver Cozmo - CACHE PYC: Silver Fox, Meme Hustler.
+
 ## Scout
 1. four wheels that also roll sideways, a camera with night vision, a microphone and a speaker - no arm, no head, no face
 

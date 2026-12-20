@@ -882,7 +882,7 @@
 - words: roast dial, clean, roast, public 18, paid 18 afterburner, roast dial sensitive words
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/robot-bodies.md
-- words: robot bodies, vector, cozmo, scout, one command every robot
+- words: robot bodies, vector, cozmo, two cozmos, scout, one command every robot
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/spice.md
 - words: spice
@@ -939,7 +939,7 @@
 - words: cache pyc
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
-- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box, cozmo 1, cozmo 2
+- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box, cozmo 1, cozmo 2, white cozmo, silver cozmo, white angel, silver fox
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - words: reporters, history
