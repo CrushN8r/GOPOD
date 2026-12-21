@@ -439,7 +439,10 @@ func gopodKeyLine(target, text, how string) error {
 			if host == gopodGoverlordHost && gopodGoverlordHandsDown(text, how) {
 				return nil
 			}
-			if who := gopodJobRoute(host, text); who != host {
+			if gopodWeatherToBrobots(host, text) {
+				logger.Println("GOPOD_JOB_ROUTE " + host + ": the weather - over to the Brobots for: " + text)
+				target = gopodTypedAll
+			} else if who := gopodJobRoute(host, text); who != host {
 				target = gopodAnyTarget(who)
 			}
 			break

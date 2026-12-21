@@ -147,6 +147,20 @@ func gopodWeatherRunCast(host, text string) (a, b string, ok bool) {
 	return host, b, true
 }
 
+// gopodWeatherToBrobots: a plain weather ask to a persona who isn't a Brobot ("INTEL 404, weather?")
+// goes to the Brobots - their run, Brobot 1 then Brobot 2. A cast named ("CHALK and PLAYHEAD,
+// what's the weather?") or "weather run" plays as asked; a who-question about the weather stays.
+func gopodWeatherToBrobots(host, text string) bool {
+	if gopodIsBrobotBody(host) || gopodIsBrobotBody(gopodBrobotsSettings.HostPersonas[host].Body) {
+		return false
+	}
+	if !gopodHasWholeWords(strings.ToLower(text), "weather") || gopodWeatherAbout(text) {
+		return false
+	}
+	_, _, cast := gopodWeatherRunCast(host, text)
+	return !cast
+}
+
 // gopodNamedInOrder: every persona a line names (host_personas keys), in the order they're said.
 func gopodNamedInOrder(text string) []string {
 	q := " " + strings.Join(gopodLookupTokens(text), " ") + " "

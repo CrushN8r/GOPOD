@@ -99,7 +99,17 @@ func TestWeatherRunAnyCast(t *testing.T) {
 		t.Errorf("cast: %q %q %v", a, b, ok)
 	}
 	if _, _, ok := gopodWeatherRunCast("CHALK", "CHALK, what's the weather?"); ok {
-		t.Error("one persona's plain weather ask is still his own job, not the run")
+		t.Error("one persona's plain weather ask isn't his own run")
+	}
+	for host, line := range map[string]string{"INTEL 404 PNFT": "weather?", "CHALK": "CHALK, what's the weather?", "KEYS": "What's the weather like?"} {
+		if !gopodWeatherToBrobots(host, line) {
+			t.Errorf("%s, %q: a plain weather ask goes to the Brobots", host, line)
+		}
+	}
+	for host, line := range map[string]string{"CHALK": "CHALK and PLAYHEAD, what's the weather?", "PLAYHEAD": "PLAYHEAD, do the weather run", "INTEL 404 PNFT": "who gets the weather?", "Brobot 1": "weather?"} {
+		if gopodWeatherToBrobots(host, line) {
+			t.Errorf("%s, %q: plays as asked, not handed to the Brobots", host, line)
+		}
 	}
 	if _, b, ok := gopodWeatherRunCast("CHALK", "CHALK, do the weather run"); !ok || b != "" {
 		t.Errorf("weather run alone: %q %v", b, ok)
