@@ -867,7 +867,7 @@
 - words: weather run, s answer steps 2 4
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md
-- words: math aftermath news channel, math aftermath news, roles, employees gopod security guards, employees gopod system, company, house rules, bubble s scaffold in order, routines, outline
+- words: math aftermath news channel, math aftermath news, roles, employees gopod system, company, house rules, bubble s scaffold in order, routines, outline
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/most_asked.md
 - words: most asked, most asked questions, it works

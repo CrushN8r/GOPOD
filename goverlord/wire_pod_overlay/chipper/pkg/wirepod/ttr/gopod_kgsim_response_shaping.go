@@ -659,9 +659,6 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 	if weatherAsk {
 		packets = nil // a weather take has no value point
 	}
-	if gopodJobRouteWelcomeDue(gopodBrobotName(esn)) {
-		packets = nil
-	}
 	if e := gopodExperienceAsked(topicAsk); e != nil && e.RunPack != "" && !gopodExperienceRan(e) && !weatherAsk {
 		if card, ok := gopodTopicFileByName(e.RunPack); ok { // a song that hasn't played yet is teased, and the ask still scores
 			if line := gopodCardPoint(card.Path, topicAsk); line != "" {

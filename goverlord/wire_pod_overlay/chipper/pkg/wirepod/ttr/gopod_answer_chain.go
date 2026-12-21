@@ -227,10 +227,6 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 			return line // he asks which one - nothing of his own around it
 		}
 	case "golden_line":
-		if line := gopodJobRouteWelcomeLine(gopodBrobotName(esn)); line != "" {
-			logger.Println("BROBOT_GOLDEN_LINE " + gopodBrobotName(esn) + " (welcome): " + line)
-			return gopodStitchSnippet(line, raw)
-		}
 		if line := gopodGoldenAnswer(esn, question); line != "" {
 			logger.Println("BROBOT_GOLDEN_LINE " + gopodBrobotName(esn) + ": " + line)
 			return gopodStitchSnippet(line, raw)

@@ -23,9 +23,8 @@ The brain bubble's own chain of command: the brain bubble Gomad > its six brain 
 3. WHAT: {what}
 4. FACT: {fact}
 5. RELEVANT MEMORY FOUND: {memory}
-6. ROUTE: {route}
-7. ROOM: {room}
-8. In the chat: voices heard this session - {voices}
+6. ROOM: {room}
+7. In the chat: voices heard this session - {voices}
 
 ## The guided task flow (brain_chain.flow)
 1. first: You're the first to speak this session - open it up.

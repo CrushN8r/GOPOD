@@ -8,54 +8,39 @@ import (
 	"testing"
 )
 
-// TestJobRouteThreeStrikes: CAMEO asked about the weather - the GOPOD rep's job - once names the
-// rep, twice the rep and README.md, a third time hands the line to the rep, whose look-up is
-// README.md's welcome.
-func TestJobRouteThreeStrikes(t *testing.T) {
+// TestJobRouteStraightToOwner: a line that's someone else's job goes straight to its owner - the
+// company's cards say whose it is - the first time; his own job, contact info and the game's cards
+// stay where the cards put them.
+func TestJobRouteStraightToOwner(t *testing.T) {
 	bc := &gopodBrobotsSettings.BrainChain
-	if bc.RouteRep == "" || bc.RouteOther == "" || bc.RouteAgain == "" || bc.RouteWelcome == "" {
-		t.Fatal("brain_chain.route_* lines are needed (Goverlord's card)")
+	if bc.RouteRep == "" {
+		t.Fatal("brain_chain.route_rep is needed (Goverlord's card)")
 	}
-	bc.RouteHandoff = "" // said on the third strike - not in a test
-	gopodJobRouteReset()
-	defer gopodJobRouteReset()
+	saved := bc.RouteHandoff
+	bc.RouteHandoff = "" // said out loud - not in a test
+	defer func() { bc.RouteHandoff = saved }()
 	q := "what's the weather like today?"
 	if owner := gopodAnyOwner(q); owner != "Brobot 1" {
 		t.Fatalf("the weather's owner = %q, want Brobot 1 (weather.md's owner line)", owner)
 	}
-	if who := gopodJobRoute("CAMEO", q); who != "CAMEO" {
-		t.Fatalf("strike 1: %q answers, want CAMEO", who)
+	for _, host := range []string{"CAMEO", "INTEL 404 PNFT"} {
+		if who := gopodJobRoute(host, q); who != "Brobot 1" {
+			t.Fatalf("%s on the weather: %q answers, want Brobot 1 the first time", host, who)
+		}
 	}
-	if n := gopodJobRouteNote("CAMEO"); !strings.Contains(n, "Brobot 1") || !strings.Contains(n, "Not my job") {
-		t.Fatalf("strike 1 ROUTE line: %q", n)
+	if who := gopodJobRoute("CAMEO", "how do I contact you?"); who != "CAMEO" {
+		t.Fatalf("contact info to CAMEO: %q answers", who)
 	}
-	gopodJobRoute("CAMEO", q)
-	if n := gopodJobRouteNote("CAMEO"); !strings.Contains(n, "README.md") {
-		t.Fatalf("strike 2 ROUTE line: %q", n)
-	}
-	if who := gopodJobRoute("CAMEO", q); who != "Brobot 1" {
-		t.Fatalf("strike 3: %q answers, want Brobot 1", who)
-	}
-	fact, sources := gopodLookupFact("Brobot 1", q)
-	if len(sources) == 0 || !strings.EqualFold(sources[0], "README.md") || !strings.Contains(fact, "welcome") {
-		t.Fatalf("strike 3's look-up: %v / %q - want README.md's welcome", sources, fact)
-	}
-	if who := gopodJobRoute("CAMEO", "how do I contact you?"); who != "CAMEO" || gopodJobRouteNote("CAMEO") != "" {
-		t.Fatalf("contact info to CAMEO: %q answers, ROUTE %q", who, gopodJobRouteNote("CAMEO"))
-	}
-	gopodJobRoute("PLAYHEAD", "Tell me about your interns")
-	if n := gopodJobRouteNote("PLAYHEAD"); n != "" {
-		t.Fatalf("PLAYHEAD on his interns got a ROUTE line: %q", n)
+	if who := gopodJobRoute("PLAYHEAD", "Tell me about your interns"); who != "PLAYHEAD" {
+		t.Fatalf("PLAYHEAD on his interns: %q answers", who)
 	}
 	// a stranger's game question to a non-rep: the game's cards are the GOPOD reps' job
-	gopodJobRoute("CHALK", "how do I start?")
-	if n := gopodJobRouteNote("CHALK"); !strings.Contains(n, bc.RouteRep) || !strings.Contains(n, "Not my job") {
-		t.Fatalf("CHALK on how to start, ROUTE line: %q", n)
+	if who := gopodJobRoute("CHALK", "how do I start?"); who != bc.RouteRep {
+		t.Fatalf("CHALK on how to start: %q answers, want %s", who, bc.RouteRep)
 	}
 	// a game card beside a rule card is still the reps' job
-	gopodJobRoute("PLAYHEAD", "tell me about bingo")
-	if n := gopodJobRouteNote("PLAYHEAD"); !strings.Contains(n, "Not my job") {
-		t.Fatalf("PLAYHEAD on bingo, ROUTE line: %q", n)
+	if who := gopodJobRoute("PLAYHEAD", "tell me about bingo"); who != bc.RouteRep {
+		t.Fatalf("PLAYHEAD on bingo: %q answers, want %s", who, bc.RouteRep)
 	}
 }
 
@@ -103,8 +88,8 @@ func TestChainBelowFromTree(t *testing.T) {
 			t.Errorf("%s answers to KEYS, not GEMMA", g)
 		}
 	}
-	if who := gopodJobRoute(keys, "tell me about bingo"); who != keys || gopodJobRouteNote(keys) != "" {
-		t.Errorf("%s hands off: %s %q", keys, who, gopodJobRouteNote(keys))
+	if who := gopodJobRoute(keys, "tell me about bingo"); who != keys {
+		t.Errorf("%s hands off: %s", keys, who)
 	}
 }
 
@@ -181,15 +166,13 @@ func TestAskedAboutSelf(t *testing.T) {
 	if strings.TrimSpace(gopodBrobotsSettings.BrainChain.SelfAsks) == "" {
 		t.Fatal("brain_chain.self_asks is needed (Goverlord's card)")
 	}
-	gopodJobRouteReset()
-	defer gopodJobRouteReset()
 	for who := range gopodBrobotsSettings.HostPersonas {
 		if gopodIsBrobotBody(who) || gopodPersonaProfileFile(who) == "" {
 			continue
 		}
 		for _, q := range []string{"What do you do here?", "what's your job?", "what is your name?"} {
-			if to := gopodJobRoute(who, q); to != who || gopodJobRouteNote(who) != "" {
-				t.Errorf("%s, %q: %s answers, ROUTE %q", who, q, to, gopodJobRouteNote(who))
+			if to := gopodJobRoute(who, q); to != who {
+				t.Errorf("%s, %q: %s answers", who, q, to)
 			}
 			title := strings.TrimSpace(gopodBrainCardPart(who, "My job title"))
 			f, ok := gopodSelfSectionFact(who, q)
@@ -230,8 +213,8 @@ func TestAnythingToAdd(t *testing.T) {
 	gopodBrainAdd("CHALK", "what's on the board?", "answer", "The QR code is up.")
 	gopodBrainAdd("GIT REPO", "tell me about your company", "answer", said)
 	for _, q := range []string{"hey Chammy! Anything to add?", "Cameo, what do you think?"} {
-		if who := gopodJobRoute("CAMEO", q); who != "CAMEO" || gopodJobRouteNote("CAMEO") != "" {
-			t.Errorf("%q: %s answers, ROUTE %q", q, who, gopodJobRouteNote("CAMEO"))
+		if who := gopodJobRoute("CAMEO", q); who != "CAMEO" {
+			t.Errorf("%q: %s answers", q, who)
 		}
 		brain := gopodBrainText("CAMEO", q)
 		if !strings.Contains(brain, "I watch the USB ports") || strings.Contains(brain, "The QR code is up") {

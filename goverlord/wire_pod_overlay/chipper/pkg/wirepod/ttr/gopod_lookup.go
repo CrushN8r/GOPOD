@@ -685,10 +685,6 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 	// question's words.
 	var queue []gopodLookupCard
 	picked := gopodLookupWide(question)
-	welcome := gopodJobRouteWelcome(self)
-	if welcome {
-		picked = nil
-	}
 	if len(picked) == 0 {
 		if d := strings.TrimSpace(gopodBrobotsSettings.BrainChain.LookupDefault); d != "" {
 			want := filepath.Clean(filepath.Join(gopodRepoRoot(), d))
@@ -696,9 +692,6 @@ func gopodLookupFactSwept(self, question string, recalled map[string][]string) (
 				if filepath.Clean(c.Path) == want {
 					take(c, chars, false)
 					line := strings.TrimSpace(gopodBrobotsSettings.BrainChain.LookupDefaultLine)
-					if w := strings.TrimSpace(gopodBrobotsSettings.BrainChain.RouteWelcome); welcome && w != "" {
-						line = w
-					}
 					if line != "" {
 						facts = append(facts, line)
 					}

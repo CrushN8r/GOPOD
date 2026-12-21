@@ -595,13 +595,9 @@ type gopodBrobotsSettingsFile struct {
 		NonsenseLine      string            `json:"nonsense_line"`
 		SameWords         string            `json:"same_words"`
 		RouteRep          string            `json:"route_rep"`
-		RouteOther        string            `json:"route_other"`
-		RouteAgain        string            `json:"route_again"`
 		RouteHandoff      string            `json:"route_handoff"`
-		RouteWelcome      string            `json:"route_welcome"`
 		RouteStaffWords   string            `json:"route_staff_words"`
 		RouteGoverlord    string            `json:"route_goverlord"`
-		RouteWelcomeLine  string            `json:"route_welcome_line"`
 		SelfWords         string            `json:"self_words"`
 		SelfSkipWords     string            `json:"self_skip_words"`
 		SelfAsks          string            `json:"self_asks"`

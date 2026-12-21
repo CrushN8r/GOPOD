@@ -227,7 +227,6 @@ func gopodBrainReset(keepPerformed ...bool) {
 	gopodBrainChain.recs = kept
 	gopodBrainChain.Unlock()
 	gopodSweptReset()    // a new session's experience
-	gopodJobRouteReset() // a new session, no strikes
 	gopodUnknownAsks.Store(0)
 }
 
@@ -351,7 +350,6 @@ func gopodBrainFacts(self, question string) map[string]string {
 		"{time}":             gopodBrainTime(),
 		"{day_part}":         gopodDayPart(time.Now().Hour()),
 		"{room}":             gopodGemmaRoomLine(),
-		"{route}":            gopodJobRouteNote(self),
 		"{aura}":             "",
 		"{voices}":           gopodAuraVoices(),
 	}

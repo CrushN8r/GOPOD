@@ -1703,8 +1703,8 @@
 - Our employees - Gominions: GOPOD hosts and performers, on the two Brobots
 - Our employees - Gominions: GOPOD party-brobot reps
 - Our employees - CRUSHN8R CREW'd news station Gomads mentoring interns
-- Our employees - CRUSHN8R CREW'd news station Interns in training
-- Our employees - GOPOD security guards
+- Our employees - Gominions: CRUSHN8R CREW'd news station Interns in training, on the two Cozmos
+- Our employees - Gominions: GOPOD security guards, on the two Scouts
 - Our employees - GOPOD System
 - Our company
 - House rules

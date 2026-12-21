@@ -2,28 +2,15 @@
 package wirepod_ttr
 
 import (
-	"strconv"
 	"strings"
-	"sync"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
-var gopodJobRouteState = struct {
-	sync.Mutex
-	strikes     map[string]int    // persona|owner -> lines asked outside his job
-	note        map[string]string // persona -> his ROUTE line for the answer he's making
-	welcome     map[string]bool   // the rep -> his next look-up is README.md's welcome
-	welcomeLine map[string]bool   // the rep -> his next answer opens with route_welcome_line
-}{strikes: map[string]int{}, note: map[string]string{}, welcome: map[string]bool{}, welcomeLine: map[string]bool{}}
-
-// gopodJobRoute: who answers a line sent to host - host himself (his ROUTE line set for it), or the
-// GOPOD rep on the third strike.
+// gopodJobRoute: who answers a line sent to host - host himself when it's his job, or straight to
+// its owner (the company's cards say whose job it is), host saying route_handoff.
 func gopodJobRoute(host, text string) string {
 	bc := gopodBrobotsSettings.BrainChain
-	gopodJobRouteState.Lock()
-	delete(gopodJobRouteState.note, gopodCallName(host))
-	gopodJobRouteState.Unlock()
 	rep := gopodAnyNamed(bc.RouteRep)
 	if rep == "" || host == rep || gopodIsBrobotBody(host) || host == gopodGoverlordHost ||
 		gopodCommCheckRunning.Load() || gopodIsIntro(text) || gopodIsThanks(text) {
@@ -62,32 +49,12 @@ func gopodJobRoute(host, text string) string {
 		return host
 	}
 
-	fill := func(t string) string {
-		return strings.TrimSpace(strings.NewReplacer("{owner}", gopodRoleName(owner), "{rep}", gopodRoleName(rep)).Replace(gopodPersonaFill(host, t)))
+	logger.Println("GOPOD_JOB_ROUTE " + host + ": owner=" + owner + " - straight over for: " + text)
+	line := strings.NewReplacer("{owner}", gopodRoleName(owner), "{rep}", gopodRoleName(rep)).Replace(gopodPersonaFill(host, bc.RouteHandoff))
+	if line = strings.TrimSpace(line); line != "" {
+		gopodAnySay(host, line)
 	}
-	key := host + "|" + owner
-	gopodJobRouteState.Lock()
-	gopodJobRouteState.strikes[key]++
-	n := gopodJobRouteState.strikes[key]
-	switch n {
-	case 1:
-		gopodJobRouteState.note[gopodCallName(host)] = fill(bc.RouteOther)
-	case 2:
-		gopodJobRouteState.note[gopodCallName(host)] = fill(bc.RouteAgain)
-	default:
-		delete(gopodJobRouteState.strikes, key)
-		gopodJobRouteState.welcome[gopodCallName(rep)] = true
-		gopodJobRouteState.welcomeLine[gopodCallName(rep)] = true
-	}
-	gopodJobRouteState.Unlock()
-	logger.Println("GOPOD_JOB_ROUTE " + host + ": owner=" + owner + " strike=" + strconv.Itoa(n) + " for: " + text)
-	if n >= 3 {
-		if line := fill(bc.RouteHandoff); line != "" {
-			gopodAnySay(host, line)
-		}
-		return rep
-	}
-	return host
+	return owner
 }
 
 // gopodChainBelow: everyone under who in the chain of command - the company's job cards: each
@@ -183,41 +150,6 @@ func gopodRoleName(who string) string {
 	return gopodCallName(who)
 }
 
-// gopodJobRouteNote: self's ROUTE line for the answer he's making ("" when it's his job).
-func gopodJobRouteNote(self string) string {
-	gopodJobRouteState.Lock()
-	defer gopodJobRouteState.Unlock()
-	return gopodJobRouteState.note[gopodCallName(self)]
-}
-
-// gopodJobRouteWelcome: self's look-up this time is README.md's welcome (taken once).
-func gopodJobRouteWelcome(self string) bool {
-	gopodJobRouteState.Lock()
-	defer gopodJobRouteState.Unlock()
-	w := gopodJobRouteState.welcome[gopodCallName(self)]
-	delete(gopodJobRouteState.welcome, gopodCallName(self))
-	return w
-}
-
-// gopodJobRouteWelcomeDue: self's look-up this time will be README.md's welcome (not taken).
-func gopodJobRouteWelcomeDue(self string) bool {
-	gopodJobRouteState.Lock()
-	defer gopodJobRouteState.Unlock()
-	return gopodJobRouteState.welcome[gopodCallName(self)]
-}
-
-// gopodJobRouteWelcomeLine: the third strike's welcome, word for word, once.
-func gopodJobRouteWelcomeLine(self string) string {
-	gopodJobRouteState.Lock()
-	due := gopodJobRouteState.welcomeLine[gopodCallName(self)]
-	delete(gopodJobRouteState.welcomeLine, gopodCallName(self))
-	gopodJobRouteState.Unlock()
-	if !due {
-		return ""
-	}
-	return strings.TrimSpace(gopodBrobotsSettings.BrainChain.RouteWelcomeLine)
-}
-
 // gopodAsksContact: a line asking for contact info, or about booking (booking is "email us") -
 // route_staff_words.
 func gopodAsksContact(text string) bool {
@@ -267,16 +199,6 @@ func gopodContactAddress(line string) string {
 		}
 	}
 	return ""
-}
-
-// gopodJobRouteReset: a new session - no strikes.
-func gopodJobRouteReset() {
-	gopodJobRouteState.Lock()
-	gopodJobRouteState.strikes = map[string]int{}
-	gopodJobRouteState.note = map[string]string{}
-	gopodJobRouteState.welcome = map[string]bool{}
-	gopodJobRouteState.welcomeLine = map[string]bool{}
-	gopodJobRouteState.Unlock()
 }
 
 // ## EOF

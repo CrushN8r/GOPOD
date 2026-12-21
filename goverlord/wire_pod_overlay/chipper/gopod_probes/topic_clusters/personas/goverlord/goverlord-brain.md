@@ -59,37 +59,33 @@
 21. real_words: what, who, where, when, why, how, which, whose, do, does, did, is, are, was, were, can, could, will, would, should, have, has, had, you, your, i, me, my, we, our, us, he, she, they, it, this, that, the, a, an, and, or, but, not, no, yes, of, to, in, on, at, for, with, about, from, hi, hello, hey, thanks, please, ok, okay, tell, show, give, say, start, stop, go, get, make, like, good, bad
 22. same_words: rig, gear, equipment, junk / gig, gigs, session, sessions, booking, bookings, assignment
 23. route_rep: Brobot 1
-24. route_other: Not my job - {owner} handles this: say so in one line, send them to {owner}, and stop.
-25. route_again: Asked again, still not my job: send them to {rep}, our GOPOD rep, or README.md - one line, and stop.
-26. route_handoff: {rep}, our GOPOD rep, takes it from here.
-27. route_welcome: Give a short GOPOD welcome from README.md - what GOPOD is - then GOPOD Yourself.
-28. route_staff_words: contact, contact info, contact you, contact us, email, reach you, reach us, get in touch, book, booking, bookings, hire
-29. route_goverlord: {keys}. See to it.
-30. route_welcome_line: Two rescued Vector robots, Brobot 1 and Brobot 2, talking out loud with a local AI. No cloud. Now that you're here, you can GOPOD Yourself!
-31. experience_yes: {run} - you played it this session. Give your own take on how it went, your way.
-32. experience_no: {run} - not played yet this session. Say so in one line, then move on.
-33. experience_asks: how was, how did, how'd, did you, have you, what was it like, your experience, had fun, have fun
-34. experience_lines: What happened in {run}, from the chat, word for word - answer from these lines, make up nothing else:
-35. experience_max_lines: `40`
-36. reminder_pull: booking, bookings, gopod_yourself
-37. unknown_pull: gopod, who_we_are
-38. unknown_pull_after: `2`
-39. nothing_found_line: Nothing found on that - say so in one line, and move on.
-40. self_words: you, your, yours, yourself
-41. self_skip_words: who, i, me, my, to, the, our, with, what, is, do, does, about, tell, are, a, of, you, your
-42. body_line: BODY: I have {robot} today, a {body} robot body, the way people wear a suit or drive a car: {parts}. I can: {can}. I never say I have, or did, what this body can't.
-43. body_none_line: BODY: I have no robot body - I'm a voice.
-44. bodies_line: Who has which robot and numpad key today, plain to see: {bodies}.
-45. body_away: ` (not here right now)`
-46. body_words: body, bodies, robot
-47. body_key: ` I'm on numpad key {key} today.`
-48. key_words: numpad, which key, what key
-49. self_asks: what do you do, what you do, doing here, your job, your role, your purpose, your duties, your name, who are you, which robot are you, why are you here, what are you here for
-50. add_asks: anything to add, anything you want to add, want to add anything, care to add, add to that, what do you think, your take, your thoughts, do you agree
-51. add_line: {to} just said: "{answer}" - add your own take on that, from your job.
-52. asked_most_card: most_asked.md
-53. asked_most_line: Most asked topics, past {days} days, the top one first: {topics}.
-54. asked_most_none: No questions counted yet - the count has just started.
+24. route_handoff: {owner} takes it from here.
+25. route_staff_words: contact, contact info, contact you, contact us, email, reach you, reach us, get in touch, book, booking, bookings, hire
+26. route_goverlord: {keys}. See to it.
+27. experience_yes: {run} - you played it this session. Give your own take on how it went, your way.
+28. experience_no: {run} - not played yet this session. Say so in one line, then move on.
+29. experience_asks: how was, how did, how'd, did you, have you, what was it like, your experience, had fun, have fun
+30. experience_lines: What happened in {run}, from the chat, word for word - answer from these lines, make up nothing else:
+31. experience_max_lines: `40`
+32. reminder_pull: booking, bookings, gopod_yourself
+33. unknown_pull: gopod, who_we_are
+34. unknown_pull_after: `2`
+35. nothing_found_line: Nothing found on that - say so in one line, and move on.
+36. self_words: you, your, yours, yourself
+37. self_skip_words: who, i, me, my, to, the, our, with, what, is, do, does, about, tell, are, a, of, you, your
+38. body_line: BODY: I have {robot} today, a {body} robot body, the way people wear a suit or drive a car: {parts}. I can: {can}. I never say I have, or did, what this body can't.
+39. body_none_line: BODY: I have no robot body - I'm a voice.
+40. bodies_line: Who has which robot and numpad key today, plain to see: {bodies}.
+41. body_away: ` (not here right now)`
+42. body_words: body, bodies, robot
+43. body_key: ` I'm on numpad key {key} today.`
+44. key_words: numpad, which key, what key
+45. self_asks: what do you do, what you do, doing here, your job, your role, your purpose, your duties, your name, who are you, which robot are you, why are you here, what are you here for
+46. add_asks: anything to add, anything you want to add, want to add anything, care to add, add to that, what do you think, your take, your thoughts, do you agree
+47. add_line: {to} just said: "{answer}" - add your own take on that, from your job.
+48. asked_most_card: most_asked.md
+49. asked_most_line: Most asked topics, past {days} days, the top one first: {topics}.
+50. asked_most_none: No questions counted yet - the count has just started.
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->
