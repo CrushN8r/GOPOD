@@ -939,6 +939,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/chapter.md
 - Warm-up
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/01_brobot_zero.md
 - Brobot 0
@@ -954,6 +955,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/02_brobot_0_and_the_comeback/chapter.md
 - Brobot 0 and the comeback
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/01_gopod.md
 - what GOPOD is
@@ -969,6 +971,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/03_what_gopod_is/chapter.md
 - What GOPOD is
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/01_teaching_method.md
 - how we teach
@@ -984,6 +987,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/04_how_doc_and_pip_teach/chapter.md
 - How Doc and Pip teach
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/01_on_gopod.md
 - being on GOPOD
@@ -1014,6 +1018,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - The brain and the rig
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/01_how_the_chat_works.md
 - how this chat works
@@ -1023,6 +1028,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/chapter.md
 - Show and tell
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/01_bingo.md
 - bingo nights
@@ -1032,6 +1038,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/07_bingo_and_foodmath/chapter.md
 - Bingo and foodmath
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/01_websites.md
 - the websites
@@ -1047,6 +1054,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/chapter.md
 - Websites
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/01_AIWP_livestream.md
 - the contest
@@ -1071,6 +1079,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/chapter.md
 - Livestream: AI Wordplay! Explain the MAth!
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/01_socials.md
 - our socials
@@ -1083,6 +1092,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/chapter.md
 - Social media
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/01_accessmath.md
 - accessmath
@@ -1101,6 +1111,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/chapter.md
 - Accessmath: GOPOD for everyone
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/01_booking.md
 - booking us
@@ -1125,6 +1136,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/chapter.md
 - Booking
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/01_legacy.md
 - our legacy
@@ -1137,6 +1149,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/13_legacy_and_wrap_up/chapter.md
 - Legacy and wrap-up
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/01_paradise_gaming_centre.md
 - Paradise Gaming Centre
@@ -1155,6 +1168,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/14_paradise_gaming_centre/chapter.md
 - Paradise Gaming Centre
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/01_windsor_police_service.md
 - Windsor Police Service
@@ -1176,6 +1190,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/15_windsor_police_service/chapter.md
 - Windsor Police Service - Thank You for Your Service
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/01_windsor_family_health_team.md
 - Windsor Family Health Team
@@ -1197,6 +1212,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/16_windsor_family_health_team/chapter.md
 - Windsor Family Health Team - Comprehensive Primary Care in Windsor
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/01_windsor_jewish_community_centre.md
 - Windsor Jewish Community Centre
@@ -1218,6 +1234,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/chapter.md
 - Windsor Jewish Community Centre - Culture and Continuity in Windsor
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/01_laptop_doctor.md
 - Laptop Doctor
@@ -1239,6 +1256,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/chapter.md
 - Laptop Doctor - Laptop, PC & MacBook Repair in Windsor
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/01_revive_beauty_and_medical_spa.md
 - Revive Beauty & Medical Spa
@@ -1260,6 +1278,7 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/chapter.md
 - Revive Beauty & Medical Spa - Hair, Nails, Skin & Wellness in Windsor
+- Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 - Go for it

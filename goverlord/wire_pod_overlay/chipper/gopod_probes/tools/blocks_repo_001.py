@@ -135,6 +135,34 @@ def cast():
     return [{"crew": f.parent.name.replace("_", " "), "path": str(f), "title": card(REPO / f)["title"]} for f in files if (REPO / f).is_file()]
 
 
+def folder_titles(paths):
+    """Each folder with its head card's title (README.md or chapter.md), else its own name."""
+    out = []
+    for p in paths:
+        title = Path(p).name.replace("_", " ") if p != "." else "GOPOD"
+        for head in ("README.md", "chapter.md"):
+            f = REPO / p / head
+            if p != "." and f.is_file():
+                found = re.search(r"^# (.+)$", f.read_text(encoding="utf-8"), re.M)
+                if found:
+                    title = found.group(1).strip()
+                break
+        out.append({"path": p, "title": title})
+    return out
+
+
+def menus():
+    """The blocks page's menu groups (blocks_menus in the settings), plus who has a robot."""
+    groups = next((s["value"] for s in settings() if s["name"] == "blocks_menus"), {})
+    robot = []
+    for f in tracked():
+        if f.suffix == ".md" and f.parent.parent == PEOPLE.relative_to(REPO) and (REPO / f).is_file():
+            found = re.search(r"^- robot:\s*(.+)$", (REPO / f).read_text(encoding="utf-8"), re.M)
+            if found and not found.group(1).strip().lower().startswith("none"):
+                robot.append(str(f))
+    return dict(groups, robot=robot)
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["folder"]:
         print(json.dumps(folder(sys.argv[2]), ensure_ascii=False))
@@ -144,4 +172,5 @@ if __name__ == "__main__":
         print("const SHELF = " + json.dumps(shelf(), ensure_ascii=False) + ";")
         print("const CAST = " + json.dumps(cast(), ensure_ascii=False) + ";")
         print("const SETTINGS = " + json.dumps(settings(), ensure_ascii=False) + ";")
-        print("const FOLDERS = " + json.dumps(folders(tracked()), ensure_ascii=False) + ";")
+        print("const FOLDERS = " + json.dumps(folder_titles(folders(tracked())), ensure_ascii=False) + ";")
+        print("const MENUS = " + json.dumps(menus(), ensure_ascii=False) + ";")

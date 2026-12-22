@@ -83,20 +83,34 @@ el("file").onchange = async () => {
   catch { load(before); alert("That file isn't a saved song from this page."); }
 };
 const choices = (title, list) => { const g = document.createElement("optgroup"); g.label = title; g.append(...list); return g; };
-el("songs").append(...Object.keys(SONGS).map((name) => new Option(name)));
-el("songs").onchange = () => {
-  const name = el("songs").value;
-  el("songs").value = "";
-  if (name && confirm(`Put "${name}" on the page? What's there now is replaced.`)) load(SONGS[name]);
-};
-// One thing to change: a song, a persona's card, or a settings group.
+// One menu to open anything: the show, the crew, how they act, the settings - grouped by what each
+// is for (blocks_menus in the settings); a setting in no group still shows, under more_settings.
 const groups = (list, by, option) => [...new Set(list.map(by))].map((name) => choices(name, list.filter((x) => by(x) === name).map(option)));
-el("change").append(choices("songs", SHELF.filter((s) => s.steps.length).map((s) => new Option(s.title, "song:" + s.id))),
-  ...groups(CAST, (c) => c.crew, (c) => new Option(c.title, "card:" + c.path)),
-  ...groups(SETTINGS.filter((s) => !isNote(s.name)), (s) => "settings: " + s.about, (s) => new Option(plain(s.name), "setting:" + s.name)));
+const stem = (path) => path.split("/").pop().replace(/\.md$/, "");
+const crewOf = (c) => {
+  for (const [title, crews] of Object.entries(MENUS.crew || {})) {
+    if (crews.includes("robot") && MENUS.robot.includes(c.path)) return title;
+    if (crews.includes(c.crew.replace(/ /g, "_"))) return title;
+  }
+  for (const [title, cards] of Object.entries(MENUS.behaviours || {})) if (cards.includes(stem(c.path))) return title;
+  return c.crew;
+};
+const order = [...Object.keys(MENUS.crew || {}), ...Object.keys(MENUS.behaviours || {})];
+const crew = [...CAST].sort((a, b) => (order.indexOf(crewOf(a)) + 99) % 99 - (order.indexOf(crewOf(b)) + 99) % 99);
+const settingGroup = (s) => Object.entries(MENUS.settings || {}).find(([, names]) => names.includes(s.name))?.[0] || MENUS.more_settings || "More settings";
+const settingOrder = [...Object.keys(MENUS.settings || {}), MENUS.more_settings];
+const shown = SETTINGS.filter((s) => !isNote(s.name)).sort((a, b) => settingOrder.indexOf(settingGroup(a)) - settingOrder.indexOf(settingGroup(b)));
+el("change").append(choices("The show - songs", SHELF.filter((s) => s.steps.length).map((s) => new Option(s.title, "song:" + s.id))),
+  choices("The show - start a new one from", Object.keys(SONGS).map((name) => new Option(name, "start:" + name))),
+  ...groups(crew, crewOf, (c) => new Option(c.title, "card:" + c.path)),
+  ...groups(shown, (s) => "Settings - " + settingGroup(s), (s) => new Option(plain(s.name), "setting:" + s.name)));
 el("change").onchange = () => {
   const [kind, ...name] = el("change").value.split(":");
   el("change").value = "";
+  if (kind === "start") {
+    if (confirm(`Put "${name.join(":")}" on the page? What's there now is replaced.`)) load(SONGS[name.join(":")]);
+    return;
+  }
   if (kind && leave() && (kind !== "song" || confirm("Put this song on the page? What's there now is replaced."))) openOne(kind, name.join(":"));
 };
 // A folder of the repo as blocks, read fresh.
@@ -108,7 +122,17 @@ const openFolder = async (path) => {
     note("Looking through GOPOD. Your song is kept.");
   } catch { note("That folder can't be read: no answer from Wire-Pod."); }
 };
-el("repo").append(new Option("Back to my song", "back"), ...FOLDERS.map((f) => new Option(f === "." ? "GOPOD" : f, f)));
+// The repo by its head cards' titles: each group's folder and the folders under it (blocks_menus.folders),
+// everything else one line each under "Code and files"; the inner workings (folders_hidden) left out.
+const hidden = (p) => p.split("/").some((part) => (MENUS.folders_hidden || []).includes(part));
+const homes = Object.entries(MENUS.folders || {});
+const homeOf = (p) => homes.filter(([, at]) => p === at || p.startsWith(at + "/")).sort((a, b) => b[1].length - a[1].length)[0];
+const depth = (p, at) => (p === at ? 0 : p.slice(at.length + 1).split("/").length);
+const folderGroups = homes.map(([title, at]) => choices(title, FOLDERS.filter((f) => !hidden(f.path) && homeOf(f.path)?.[1] === at && depth(f.path, at) <= (MENUS.folders_deep ?? 1))
+  .map((f) => new Option("\u00a0\u00a0".repeat(depth(f.path, at)) + f.title, f.path))));
+const code = FOLDERS.filter((f) => !hidden(f.path) && !homeOf(f.path) && f.path !== "." && f.path.split("/").length <= (MENUS.code_deep ?? 3) && !homes.some(([, at]) => at.startsWith(f.path + "/")));
+el("repo").append(new Option("Back to my song", "back"), new Option("GOPOD", "."), ...folderGroups,
+  choices(MENUS.code || "Code and files", code.map((f) => new Option(f.path, f.path))));
 el("repo").onchange = () => {
   const path = el("repo").value;
   el("repo").value = "";

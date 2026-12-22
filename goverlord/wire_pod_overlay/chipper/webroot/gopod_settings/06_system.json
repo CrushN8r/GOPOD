@@ -133,5 +133,235 @@
     "audit": ["files", "python", "voices", "audio", "tpu", "llm", "search", "weather-live", "weather-offline", "time-place", "takes", "qr", "personas", "eggs", "game", "topic-cluster-format", "admin-run", "replay", "page", "robots"],
     "audio": {"sink": "alsa_output.platform-sound.analog-stereo", "source_has": "usb-TTGK"},
     "full_audit": {"go_test_minutes": 40, "system_test_minutes": 15}
+  },
+  "blocks_menus": {
+    "about": "The blocks page's two menus, grouped by what each thing is for. A setting not in a group still shows, under more_settings.",
+    "crew": {
+      "Goverlord and KEYS": [
+        "goverlord",
+        "butlers"
+      ],
+      "Gomads": [
+        "reporters",
+        "content_creators",
+        "wordplayers"
+      ],
+      "Gominions - every persona with a robot": [
+        "robot"
+      ],
+      "Humans": [
+        "humans"
+      ]
+    },
+    "behaviours": {
+      "How the crew acts - talking": [
+        "addressing",
+        "nicknames",
+        "host-pairs",
+        "spice",
+        "roast-dial",
+        "math"
+      ],
+      "How the crew acts - bodies": [
+        "robot-bodies",
+        "vector-at-heart",
+        "native-cube",
+        "dizzy-brobots",
+        "photo"
+      ],
+      "How the crew acts - shared": [
+        "brobots",
+        "persona_chains_README"
+      ]
+    },
+    "settings": {
+      "What they say": [
+        "openers",
+        "greetings",
+        "sign_off",
+        "weather_lines",
+        "weather_sky_lines",
+        "reply_examples",
+        "brother_repeat",
+        "here_now",
+        "intro_recipe",
+        "display_names",
+        "gopod_yourself",
+        "gopod_yourself_qr"
+      ],
+      "How they think": [
+        "brain_chain",
+        "llm",
+        "prebuild_context",
+        "shared_chat",
+        "session_memory",
+        "summary",
+        "answer_chains",
+        "answer_shapes",
+        "response_chains",
+        "chain_prompts",
+        "colour_slots",
+        "question_facts_header",
+        "reply_tighten",
+        "clean_politics"
+      ],
+      "Who they are": [
+        "personas",
+        "host_personas",
+        "persona_cards",
+        "persona_profiles",
+        "persona_chains",
+        "host_persona_frames",
+        "managers",
+        "brothers",
+        "addressing",
+        "brobots_setup",
+        "docbs",
+        "roast_dial",
+        "spice"
+      ],
+      "Cleaning the words": [
+        "animation_marker",
+        "animation_lead_in",
+        "placeholder_word",
+        "placeholder_thought",
+        "stretched_words",
+        "merged_words",
+        "spoken_symbols",
+        "stage_direction_emojis",
+        "emoji_swaps",
+        "web_links",
+        "typed_line"
+      ],
+      "Chat page - bubbles": [
+        "bubble_kinds",
+        "brobot_bubble",
+        "system_bubble",
+        "bubble_notices",
+        "point_bubbles",
+        "persona_colours",
+        "persona_heads",
+        "bubble_sounds"
+      ],
+      "Chat page - timing": [
+        "scripted_split",
+        "live_split",
+        "countdown",
+        "chat_hold",
+        "hourglass",
+        "skip_gate",
+        "page_sync",
+        "gravity",
+        "chat_moves",
+        "word_reveal",
+        "digit_highlight"
+      ],
+      "Chat page - sound": [
+        "sounds_on",
+        "page_sound_files",
+        "chat_audio",
+        "background_loop"
+      ],
+      "Chat page - pictures and extras": [
+        "word_animations",
+        "extra_animations",
+        "photo",
+        "math",
+        "weather_card",
+        "qr_codes",
+        "visual_sources",
+        "bingo_ball",
+        "page_text",
+        "chat_window"
+      ],
+      "The game": [
+        "topic_clusters",
+        "chapters",
+        "topic_groups",
+        "topic_asks",
+        "topic_pictures",
+        "value_points",
+        "game",
+        "lightning",
+        "vague_asks",
+        "harvest",
+        "scripted_snippets",
+        "probers_make"
+      ],
+      "Robots": [
+        "robot_moves",
+        "sleep_beats",
+        "cozmos",
+        "scouts",
+        "battery_watch",
+        "robots_off",
+        "native",
+        "native_intent",
+        "native_cube",
+        "touch_interrupt",
+        "gemma_eyes",
+        "song_stop"
+      ],
+      "Voices and weather": [
+        "reporter_voices",
+        "live_weather"
+      ],
+      "Mic and keys": [
+        "mic_service",
+        "numpad_ptt",
+        "keys_command",
+        "line_queue"
+      ],
+      "System": [
+        "session",
+        "record_session",
+        "run_check",
+        "comm_check",
+        "timings",
+        "system_search",
+        "system_set",
+        "system_text",
+        "system_help",
+        "system_tour",
+        "system_menu",
+        "system_tests",
+        "readme_cast",
+        "torah",
+        "vr_markers",
+        "vr_stage",
+        "app",
+        "visitors",
+        "blocks_menus"
+      ]
+    },
+    "more_settings": "More settings",
+    "folders": {
+      "The game": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it",
+      "The company": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company",
+      "The crew's cards": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas",
+      "The songs": "goverlord/runtime/songs",
+      "Scrolls": "system_scrolls",
+      "Studio": "alias_play_studio",
+      "Projects": "gopod_projects"
+    },
+    "folders_deep": 1,
+    "folders_hidden": [
+      "_llm_song",
+      "_llm_warm",
+      "_new_song",
+      "bin",
+      "cmd",
+      "pkg",
+      "intents",
+      "images",
+      "fart sfx",
+      "baby_brobots",
+      "bingo_reactor",
+      "library",
+      "pipta",
+      "tools"
+    ],
+    "code": "Code and files",
+    "code_deep": 3
   }
 }
