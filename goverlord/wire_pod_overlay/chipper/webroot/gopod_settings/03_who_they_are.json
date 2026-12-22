@@ -1,0 +1,223 @@
+{
+  "personas": {},
+  "host_personas": {
+    "Brobot 1": {},
+    "DOC": {
+      "call_name": "BARFALLONYOU"
+    },
+    "Brobot 2": {},
+    "PIP": {
+      "call_name": "PIP"
+    },
+    "GEMMA": {
+      "call_name": "GEMMA"
+    },
+    "GOVERLORD": {
+      "call_name": "GOVERLORD"
+    },
+    "CHALK": {
+      "call_name": "CHALK",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    },
+    "PLAYHEAD": {
+      "call_name": "PLAYHEAD",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    },
+    "GIT REPO": {
+      "call_name": "GIT REPO",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    },
+    "CACHE PYC": {
+      "call_name": "CACHE PYC",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    },
+    "INTEL 404 PNFH": {
+      "call_name": "INTEL 404 PNFH",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    },
+    "INTEL 404 PNFT": {
+      "call_name": "INTEL 404 PNFT",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    },
+    "CAMEO": {
+      "call_name": "CAMEO",
+      "role": "",
+      "steps": [],
+      "signature": "",
+      "handover": {
+        "line": ""
+      }
+    }
+  },
+  "persona_cards": {
+    "chalk-bored.md": {
+      "group": "group-gomads.md"
+    },
+    "cache-pyc.md": {
+      "group": "group-interns.md"
+    },
+    "git-repo.md": {
+      "group": "group-interns.md"
+    },
+    "playhead-zuminto.md": {
+      "group": "group-gomads.md"
+    },
+    "cameo-looks.md": {
+      "group": "group-gomads.md"
+    },
+    "elle-elle-ehm-gemma.md": {
+      "group": "group-gomads.md"
+    },
+    "brobot-1.md": {
+      "group": "brobots.md",
+      "body": "Brobot 1"
+    },
+    "brobot-2.md": {
+      "group": "brobots.md",
+      "body": "Brobot 2"
+    },
+    "barfallonyou-spewer.md": {
+      "group": "group-doc-and-pip.md",
+      "body": "Brobot 1"
+    },
+    "pippen-stall.md": {
+      "group": "group-doc-and-pip.md",
+      "body": "Brobot 2"
+    },
+    "keynote-vale.md": {
+      "group": "group-gopod-system.md"
+    },
+    "intel-404-pnfh.md": {
+      "group": "group-security-guards.md"
+    },
+    "intel-404-pnft.md": {
+      "group": "group-security-guards.md"
+    },
+    "goverlord-brain.md": {
+      "group": "group-gopod-system.md"
+    },
+    "group-doc-and-pip.md": {
+      "group": "math-aftermath-news-channel.md"
+    },
+    "group-gomads.md": {
+      "group": "math-aftermath-news-channel.md"
+    },
+    "group-gopod-system.md": {
+      "group": "math-aftermath-news-channel.md"
+    },
+    "group-interns.md": {
+      "group": "math-aftermath-news-channel.md"
+    },
+    "group-security-guards.md": {
+      "group": "math-aftermath-news-channel.md"
+    }
+  },
+  "persona_profiles": {
+    "folder": "gopod_probes/topic_clusters/personas"
+  },
+  "persona_chains": {
+    "folder": "gopod_probes/topic_clusters/personas/persona_chains",
+    "personas": {
+      "Brobot 1": {
+        "share": 0,
+        "chains": []
+      },
+      "Brobot 2": {
+        "share": 0,
+        "chains": []
+      },
+      "CHALK": {
+        "share": 0,
+        "chains": []
+      },
+      "PLAYHEAD": {
+        "share": 0,
+        "chains": []
+      },
+      "GIT REPO": {
+        "share": 0,
+        "chains": []
+      },
+      "CACHE PYC": {
+        "share": 0,
+        "chains": []
+      },
+      "INTEL 404 PNFH": {
+        "share": 0,
+        "chains": []
+      },
+      "INTEL 404 PNFT": {
+        "share": 0,
+        "chains": []
+      },
+      "CAMEO": {
+        "share": 0,
+        "chains": []
+      },
+      "BUTLER": {
+        "share": 0,
+        "chains": []
+      }
+    }
+  },
+  "host_persona_frames": {},
+  "managers": {
+    "release_seconds": 120,
+    "display_host": "CHALK",
+    "answer_num_predict": 400,
+    "who_words_about": "A line to a persona with one of these gets its who_line, word for word (the operator's own words), not the language model's."
+  },
+  "brothers": {},
+  "addressing": {
+    "start_within_words": 2,
+    "first_heard_seconds": 3,
+    "all_next_wait_seconds": 120,
+    "quiet_animation": "dartingEyes"
+  },
+  "brobots_setup": {
+    "brobot_1": "",
+    "brobot_2": ""
+  },
+  "docbs": {
+    "folder": "gopod_probes/topic_clusters/personas/behaviours/docbs"
+  },
+  "roast_dial": {
+    "level": 0,
+    "jekyll_hyde": false
+  },
+  "spice": {
+    "pick": 6,
+    "pick_exclamations": 2,
+    "human_swears_private": "zgopod_human_swears.json"
+  }
+}

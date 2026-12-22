@@ -33,9 +33,9 @@ report="$notes/AUDIT_REPORT_${stamp}.md"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 pass=0; fail=0; lines=()
-# 2026-11-26: the audit's time limits live in the settings folder (06_system.json
+# 2026-11-26: the audit's time limits live in the settings folder (13_system.json
 # system_tests.full_audit) - 40 and 15 minutes when it can't be read.
-read -r go_minutes sys_minutes < <(python3 -I -c 'import json,sys; a=json.load(open(sys.argv[1]))["system_tests"].get("full_audit",{}); print(int(a.get("go_test_minutes",40)), int(a.get("system_test_minutes",15)))' "$chipper/webroot/gopod_settings/06_system.json" 2>/dev/null || echo "40 15")
+read -r go_minutes sys_minutes < <(python3 -I -c 'import json,sys; a=json.load(open(sys.argv[1]))["system_tests"].get("full_audit",{}); print(int(a.get("go_test_minutes",40)), int(a.get("system_test_minutes",15)))' "$chipper/webroot/gopod_settings/13_system.json" 2>/dev/null || echo "40 15")
 
 check() { # check <area> <name> <ok 0|1> <detail>
   local mark="PASS"

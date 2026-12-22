@@ -1,0 +1,397 @@
+{
+  "session": {
+    "pause_after_ms": 2000,
+    "page_hidden_file": "gopod_page_hidden",
+    "page_present_seconds": 20,
+    "comm_check_wait_seconds": 120,
+    "run_names": {}
+  },
+  "record_session": {
+    "sessions_dir": "~/gopod_tts/sessions",
+    "folder_suffix": "_brobots_session",
+    "max_minutes": 120,
+    "answer_wait_minutes": 10,
+    "keep_words": [
+      "keep",
+      "session",
+      "recording"
+    ],
+    "delete_words": [
+      "delete",
+      "session",
+      "recording"
+    ],
+    "answer_to": "Goverlord",
+    "ask_brobot": "Goverlord",
+    "confirm_brobot": "Brobot 2",
+    "take_sheet": "~/gopod_tts/sessions/harvest/take_sheet.json"
+  },
+  "run_check": {
+    "file": "~/crushn8r_git/gopod_notes/run_checks/run_check_last.json",
+    "mute_marker": "run_check:mute",
+    "unmute_marker": "run_check:unmute",
+    "skip_prefixes": [
+      "heard:",
+      "loop_pause",
+      "loop_resume"
+    ],
+    "replay_wait_seconds": 90
+  },
+  "comm_check": {
+    "song": "brobots_comm_check",
+    "keys": [
+      "KP0",
+      "KP1",
+      "KP2",
+      "KP3",
+      "KP4",
+      "KP5",
+      "KP6",
+      "KP7",
+      "KP8",
+      "KP9",
+      "KPmul"
+    ],
+    "all_name": "Brobots",
+    "quiet_seconds": 2,
+    "line_max_seconds": 300,
+    "record_seconds": 2
+  },
+  "timings": {
+    "llm_config_wait_seconds": 120,
+    "llm_retry_wait_seconds": 5,
+    "llm_warm_request_seconds": 600,
+    "llm_warming_max_seconds": 600,
+    "llm_check_seconds": 5,
+    "record_mic_start_seconds": 15,
+    "record_mic_stop_seconds": 180,
+    "record_reply_stale_seconds": 300,
+    "record_typed_same_window_seconds": 300,
+    "scripted_answers_max_seconds": 480,
+    "scripted_first_answer_wait_seconds": 180,
+    "scripted_next_answer_wait_seconds": 10,
+    "persona_answer_seconds": 60,
+    "ask_ahead_seconds": 30,
+    "weather_seconds": 6,
+    "robot_call_seconds": 15,
+    "picture_describe_delay_seconds": 30,
+    "audio_levels_every_seconds": 30,
+    "chat_hold_check_seconds": 15,
+    "replay_song_start_wait_seconds": 20,
+    "thanks_reply_wait_max_seconds": 300
+  },
+  "system_search": {
+    "url": "http://localhost:8055/search",
+    "results": 3,
+    "timeout_seconds": 6,
+    "line": "{sentence}",
+    "results_role": "Search Results",
+    "results_host": "CACHE PYC",
+    "handoff_host": "PLAYHEAD",
+    "reveal_ms_per_char": 6,
+    "reveal_max_seconds": 2
+  },
+  "system_set": {
+    "role": "Terminal"
+  },
+  "system_text": {},
+  "system_help": {},
+  "system_tour": {
+    "quiet_seconds": 2
+  },
+  "system_menu": {
+    "themes": {
+      "dark": {
+        "background": "#1e2633",
+        "code_background": "#141a24",
+        "code_color": "#9fd3ff",
+        "results_background": "#161c26"
+      },
+      "light": {
+        "background": "#e9edf2",
+        "code_background": "#d6dde6",
+        "code_color": "#1f4e79",
+        "results_background": "#f4f6f9"
+      },
+      "blue": {
+        "background": "#16233a",
+        "code_background": "#0f1a2c",
+        "code_color": "#8cc8ff",
+        "results_background": "#111c30"
+      },
+      "green": {
+        "background": "#1b2a22",
+        "code_background": "#122019",
+        "code_color": "#9fe0b8",
+        "results_background": "#15231c"
+      },
+      "purple": {
+        "background": "#251d33",
+        "code_background": "#1a1426",
+        "code_color": "#d2b4ff",
+        "results_background": "#1e1729"
+      },
+      "torah": {
+        "background": "#15110d",
+        "texture": "radial-gradient(ellipse at 30% 20%, rgba(255,240,210,0.05), transparent 60%), repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px), linear-gradient(160deg, #1d1712, #0e0b08)",
+        "border": "3px double #c9a24a",
+        "accent": "#d8b65a",
+        "rule": "rgba(192,196,200,0.35)",
+        "code_background": "#0d0a07",
+        "code_color": "#e2c16b",
+        "results_background": "#120e0a"
+      }
+    },
+    "look": {
+      "font_size": "50%",
+      "background": "#15110d",
+      "code_background": "#0d0a07",
+      "code_color": "#e2c16b",
+      "results_background": "#120e0a",
+      "texture": "radial-gradient(ellipse at 30% 20%, rgba(255,240,210,0.05), transparent 60%), repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px), linear-gradient(160deg, #1d1712, #0e0b08)",
+      "border": "3px double #c9a24a",
+      "accent": "#d8b65a",
+      "rule": "rgba(192,196,200,0.35)"
+    }
+  },
+  "system_tests": {
+    "admin_run": {
+      "file": "gopod_probes/admin_run/admin_run_001.txt"
+    },
+    "probers_list": {
+      "file": "gopod_probes/probers_list/probers_list_001.txt",
+      "pass_share": 0.5
+    },
+    "lookups_list": {
+      "file": "gopod_probes/probers_list/lookups_list_001.txt"
+    },
+    "tpu": {
+      "picture": "legacy/gangster_granny.jpg",
+      "expect": "person"
+    },
+    "audit": [
+      "files",
+      "python",
+      "voices",
+      "audio",
+      "tpu",
+      "llm",
+      "search",
+      "weather-live",
+      "weather-offline",
+      "time-place",
+      "takes",
+      "qr",
+      "personas",
+      "eggs",
+      "game",
+      "topic-cluster-format",
+      "admin-run",
+      "replay",
+      "page",
+      "robots"
+    ],
+    "audio": {
+      "sink": "alsa_output.platform-sound.analog-stereo",
+      "source_has": "usb-TTGK"
+    },
+    "full_audit": {
+      "go_test_minutes": 40,
+      "system_test_minutes": 15
+    }
+  },
+  "readme_cast": {},
+  "torah": {
+    "commandment": "{cmd}, {about}",
+    "next_from": "Go to "
+  },
+  "vr_markers": {
+    "about": "each Brobot's marker on his back, found by its colour in the overhead camera (gopod_vr_core.py)",
+    "brobots": {
+      "Brobot 1": {
+        "colour": "red lego",
+        "hsv": [
+          [
+            [
+              166,
+              120,
+              100
+            ],
+            [
+              179,
+              255,
+              255
+            ]
+          ],
+          [
+            [
+              0,
+              120,
+              100
+            ],
+            [
+              3,
+              255,
+              255
+            ]
+          ]
+        ]
+      },
+      "Brobot 2": {
+        "colour": "yellow lego",
+        "hsv": [
+          [
+            [
+              12,
+              110,
+              140
+            ],
+            [
+              26,
+              255,
+              255
+            ]
+          ]
+        ]
+      }
+    },
+    "size_mm": [
+      12,
+      60
+    ],
+    "fill_min": 0.45,
+    "facing": {
+      "about": "the small blue piece by his lego, at his back: his front is away from it",
+      "hsv": [
+        [
+          [
+            85,
+            60,
+            90
+          ],
+          [
+            125,
+            255,
+            255
+          ]
+        ]
+      ],
+      "near_mm": 40,
+      "min_px": 40,
+      "max_px": 400
+    }
+  },
+  "vr_stage": {
+    "about": "the virtual stage (gopod_vr_stage.py): a centre spot up the table from the ruler's middle; with the cube near it, each Brobot goes to its side, else to either side of the spot with room for the cube between",
+    "centre_mm": [
+      0,
+      150
+    ],
+    "cube_near_mm": 120,
+    "side_mm": 75,
+    "tween_mm": 60,
+    "turn_sign": -1,
+    "sides": {
+      "Brobot 2": -1,
+      "Brobot 1": 1
+    }
+  },
+  "app": {
+    "https_port": 8443,
+    "cert_dir": "~/.gopod_https",
+    "ca_name": "GOPOD local",
+    "fence_dns": [
+      "localhost",
+      "local",
+      "lan",
+      "home.arpa"
+    ],
+    "fence_ips": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "169.254.0.0/16",
+      "100.64.0.0/10"
+    ]
+  },
+  "visitors": {
+    "participation": false,
+    "admin_addresses_file": "~/.gopod_admin_addresses",
+    "profiles_file": "~/.gopod_visitors.json",
+    "seen_seconds": 30,
+    "name_max": 20,
+    "muted_text": "Muted",
+    "approved_text": "Username Approved",
+    "approved_show_ms": 4000
+  },
+  "blocks_menus": {
+    "about": "The blocks page's menus: the crew and how they act, grouped; the repo's folders by group. The settings themselves are grouped by their files, one file per group.",
+    "crew": {
+      "Goverlord and KEYS": [
+        "goverlord",
+        "butlers"
+      ],
+      "Gomads": [
+        "reporters",
+        "content_creators",
+        "wordplayers"
+      ],
+      "Gominions - every persona with a robot": [
+        "robot"
+      ],
+      "Humans": [
+        "humans"
+      ]
+    },
+    "behaviours": {
+      "How the crew acts - talking": [
+        "addressing",
+        "nicknames",
+        "host-pairs",
+        "spice",
+        "roast-dial",
+        "math"
+      ],
+      "How the crew acts - bodies": [
+        "robot-bodies",
+        "vector-at-heart",
+        "native-cube",
+        "dizzy-brobots",
+        "photo"
+      ],
+      "How the crew acts - shared": [
+        "brobots",
+        "persona_chains_README"
+      ]
+    },
+    "folders": {
+      "The game": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it",
+      "The company": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company",
+      "The crew's cards": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas",
+      "The songs": "goverlord/runtime/songs",
+      "Scrolls": "system_scrolls",
+      "Studio": "alias_play_studio",
+      "Projects": "gopod_projects"
+    },
+    "folders_deep": 1,
+    "folders_hidden": [
+      "_llm_song",
+      "_llm_warm",
+      "_new_song",
+      "bin",
+      "cmd",
+      "pkg",
+      "intents",
+      "images",
+      "fart sfx",
+      "baby_brobots",
+      "bingo_reactor",
+      "library",
+      "pipta",
+      "tools"
+    ],
+    "code": "Code and files",
+    "code_deep": 3
+  }
+}

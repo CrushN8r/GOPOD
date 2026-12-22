@@ -157,7 +157,7 @@ or `MISSING`. Step 5 tells you which ones you need.
 ### Step 4: Name your Brobots
 
 Each robot's serial (ESN) is on Wire-Pod's web page, under the robot's settings. Put your two
-picks in GOPOD's settings, `goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/02_cast.json`:
+picks in GOPOD's settings, `goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/03_who_they_are.json`:
 
 ```json
 "brobots_setup": {
@@ -185,7 +185,7 @@ the rest still runs.
 | A mic | No USB mic? GOPOD uses the system's default one. No mic at all: the numpad works dry, and you type. | Optional |
 | A camera | GEMMA's eyes: a C920, else a laptop's own camera, else a Brobot's. | Optional |
 | **Vosk model** `vosk-model-small-en-us-0.15` from [alphacephei.com/vosk/models](https://alphacephei.com/vosk/models), unzipped into `goverlord/runtime/models/vosk/` | The room mic's speech-to-text. | For the mic |
-| **Kokoro voices**: a Python venv at `~/gopod_tts/engines/kokoro_82m_001/venv` with `pip install kokoro soundfile`, plus `espeak-ng` from your package manager | The reporters, Goverlord and the numpad cast's voices. Voices download from Hugging Face on first use. Put the venv elsewhere and change `reporter_voices.python` in `05_voices_and_robots.json`. | For the voices |
+| **Kokoro voices**: a Python venv at `~/gopod_tts/engines/kokoro_82m_001/venv` with `pip install kokoro soundfile`, plus `espeak-ng` from your package manager | The reporters, Goverlord and the numpad cast's voices. Voices download from Hugging Face on first use. Put the venv elsewhere and change `reporter_voices.python` in `11_voices_and_weather.json`. | For the voices |
 | `sox` | Pitching two cast members on one voice apart. | Optional |
 | `wamerican` (the `/usr/share/dict` word list) | Better splitting of made-up merged words (GOPOD's own second list is in `goverlord/word_lists/`). A missing list is skipped. | Optional |
 | The Wire-Pod Vector Python SDK ([kercre123/wirepod-vector-python-sdk](https://github.com/kercre123/wirepod-vector-python-sdk)) | The studio's robot tuning (`phcal`) and the Bingo reactor. | For the studio |
@@ -293,7 +293,7 @@ How GOPOD is put together as a mobile performance station.
     authority called **GOPOD local** (made once, kept in `~/.gopod_https`, never in the repo) and a
     certificate for the rig's own names and addresses (made again when they change).
   - *Why it's safe to trust.* GOPOD's authority is fenced (`app.fence_dns`, `app.fence_ips` in
-    `06_system.json`): it can only vouch for local names (`localhost`, `*.local`, `*.lan`,
+    `13_system.json`): it can only vouch for local names (`localhost`, `*.local`, `*.lan`,
     `*.home.arpa`) and private addresses (`192.168.x.x`, `10.x.x.x` and the like) - never a public
     website. Its private key stays on the rig.
   - *Install it, once per phone.* On the rig's Wi-Fi, open

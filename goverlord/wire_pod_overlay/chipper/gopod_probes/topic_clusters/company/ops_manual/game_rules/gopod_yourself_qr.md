@@ -13,7 +13,7 @@
 4. CHALK's board: QR 2 - crushn8r.ca (the line's word "crushn8r.ca").
 5. Contacting us (or booking, hiring): the contact line, word for word.
 6. CHALK's board: the contact QR - Contact: contact@crushn8r.ca (scanned, it opens an email to us).
-7. The golden line's words are what put each QR up (03_chat_page.json qr_codes); each QR shows once.
+7. The golden line's words are what put each QR up (08_chat_page_pictures_and_extras.json qr_codes); each QR shows once.
 
 ## Steps 2 and 5: the golden lines and the asks that call them (gopod_yourself_qr)
 1. keep_up_words: keep up, keeping up, subscribe, subscribing, newsletter, stay in touch, follow you, gopod yourself

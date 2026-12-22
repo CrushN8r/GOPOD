@@ -1,0 +1,24 @@
+{
+  "sounds_on": "page",
+  "page_sound_files": [],
+  "chat_audio": {
+    "volume": 0.35,
+    "normalize_db": -3,
+    "loudness_lufs": -19,
+    "file_levels": {
+      "dJent3b.wav": "",
+      "grunge.wav": "",
+      "rattle.wav": "",
+      "danger-will-robinson.wav": "",
+      "BrobotsGroove-Loop-1.wav": "",
+      "fart1.wav": "",
+      "fart2.wav": "",
+      "fart3.wav": ""
+    }
+  },
+  "background_loop": {
+    "file": "BrobotsGroove-Loop-1.wav",
+    "volume": "3%",
+    "starts_on": false
+  }
+}

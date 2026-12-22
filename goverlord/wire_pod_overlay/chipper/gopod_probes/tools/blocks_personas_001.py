@@ -13,7 +13,7 @@ from pathlib import Path
 
 CHIPPER = Path(__file__).resolve().parents[2]
 CARDS = CHIPPER / "gopod_probes/topic_clusters/personas"
-SETTINGS = json.loads((CHIPPER / "webroot/gopod_settings/05_voices_and_robots.json").read_text())
+SETTINGS = {k: v for f in sorted((CHIPPER / "webroot/gopod_settings").glob("[0-9]*.json")) for k, v in json.loads(f.read_text()).items()}
 NOT_PRODUCTS = {"behaviours", "humans"}
 TO_COME = "(to come)"
 

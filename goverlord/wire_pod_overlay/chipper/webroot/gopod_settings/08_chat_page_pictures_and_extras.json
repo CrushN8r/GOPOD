@@ -1,0 +1,176 @@
+{
+  "word_animations": {
+    "play_on_words": [
+      "go mad",
+      "gomads",
+      "gohm-adds",
+      "gominions"
+    ],
+    "play_on_words_animation": "happy",
+    "swap": {}
+  },
+  "extra_animations": {
+    "min_sentences": 3,
+    "after_sentences": [
+      2,
+      4,
+      6
+    ],
+    "animations": [
+      "happy",
+      "veryHappy"
+    ]
+  },
+  "photo": {
+    "vision_model": "moondream",
+    "keep_alive": "5m",
+    "describe_max_seconds": 60,
+    "awake_seconds": 2.5
+  },
+  "math": {
+    "enabled": true,
+    "flavour_sentences": 2,
+    "max_repeat_digits": 12,
+    "long_division_max_steps": 8
+  },
+  "weather_card": {
+    "folder": "weather",
+    "pause_seconds": 3,
+    "picture": false,
+    "volume": "29%",
+    "night_from": 20,
+    "night_to": 6,
+    "faces": [
+      {
+        "words": [
+          "thunder",
+          "storm"
+        ],
+        "face": "thunderstorms",
+        "sound": "weather_thunder"
+      },
+      {
+        "words": [
+          "snow",
+          "sleet",
+          "flurr"
+        ],
+        "face": "snow",
+        "sound": "weather_snow"
+      },
+      {
+        "words": [
+          "rain",
+          "drizzle",
+          "shower"
+        ],
+        "face": "rain",
+        "sound": "weather_rain"
+      },
+      {
+        "words": [
+          "wind",
+          "squall",
+          "tornado",
+          "gust"
+        ],
+        "face": "windy",
+        "sound": "weather_windy"
+      },
+      {
+        "words": [
+          "cloud",
+          "overcast",
+          "mist",
+          "fog",
+          "haze",
+          "smoke",
+          "dust"
+        ],
+        "face": "cloudy",
+        "sound": "weather_cloudy"
+      },
+      {
+        "words": [
+          "clear",
+          "sun"
+        ],
+        "face": "sunny",
+        "sound": "weather_sunny",
+        "night_face": "stars",
+        "night_sound": "weather_stars"
+      }
+    ]
+  },
+  "qr_codes": {
+    "codes": [
+      {
+        "words": [
+          "crushn8r.ca"
+        ],
+        "not_words": [
+          "crushn8r.ca/subscribe",
+          "contact@crushn8r.ca"
+        ],
+        "url": "https://crushn8r.ca",
+        "image": "qr/crushn8r_ca.png",
+        "title": "crushn8r.ca"
+      },
+      {
+        "words": [
+          "contact@crushn8r.ca",
+          "contact info",
+          "contact us",
+          "reach us"
+        ],
+        "url": "mailto:contact@crushn8r.ca",
+        "image": "qr/contact_crushn8r_ca.png",
+        "title": "Contact: contact@crushn8r.ca",
+        "about": "any persona's own words naming the contact put its QR up on CHALK's board - scanned, it opens an email to us."
+      },
+      {
+        "words": [
+          "newsletter",
+          "crushn8r.ca/subscribe"
+        ],
+        "url": "https://crushn8r.ca/subscribe",
+        "image": "qr/crushn8r_ca_subscribe.png",
+        "title": "Newsletter: crushn8r.ca/subscribe"
+      },
+      {
+        "words": [
+          "nightlife",
+          "mississauga"
+        ],
+        "url": "https://flare4.com",
+        "image": "qr/flare4_com.png",
+        "title": "flare4.com",
+        "about": "the Brobot 0 topic's past (\"Ron used to make the nightlife look good on camera ... Mississauga and the GTA\")."
+      }
+    ]
+  },
+  "visual_sources": {},
+  "bingo_ball": {
+    "role": "Bingo Ball"
+  },
+  "page_text": {},
+  "chat_window": {
+    "max_bubbles": 3000,
+    "max_seen": 6000,
+    "countdown_hold_ms": 3000,
+    "countdown_hold_most_ms": 20000,
+    "voice_lit_wait_ms": 120000,
+    "marquee_spacing_px": 22,
+    "marquee_inset_px": 9,
+    "marquee_pattern_ms": 5000,
+    "narrator_fade_in_s": 1,
+    "narrator_fade_out_max_s": 1.5,
+    "narrator_fade_out_end_s": 2,
+    "speaking_max_ms": 30000,
+    "voice_ready_max_ms": 3000,
+    "picture_retry_ms": 1000,
+    "picture_wait_max_ms": 30000,
+    "typed_text_min_px": 200,
+    "hourglass_sprites": 5
+  }
+}

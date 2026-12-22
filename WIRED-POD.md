@@ -183,7 +183,7 @@ Everything in [What's new for Wire-Pod owners](#1-whats-new-for-wire-pod-owners)
 - **Copy:** clone this repo. The overlay is `goverlord/wire_pod_overlay/`.
 - **Change:** run `goverlord/gopod_paths.sh --apply` (every author path, in every file, at once).
   Pick your Brobots in the settings file (`brobots_setup.brobot_1` / `brobot_2` in
-  `02_cast.json`; empty takes Wire-Pod's first two robots) - never in the code. Add the `source`
+  `03_who_they_are.json`; empty takes Wire-Pod's first two robots) - never in the code. Add the `source`
   line to `~/wire-pod/chipper/source.sh`. Vosk or Wire-Pod somewhere else: `GOPOD_VOSK_LIB`,
   `GOPOD_VOSK_INC`, `GOPOD_WIREPOD_DIR` ([GOPOD_YOURSELF.md, step 6](GOPOD_YOURSELF.md#step-6-hook-gopod-into-wire-pod)).
 - **Build:** `goverlord/wire_pod_overlay/deploy_overlay_build.sh`, then restart

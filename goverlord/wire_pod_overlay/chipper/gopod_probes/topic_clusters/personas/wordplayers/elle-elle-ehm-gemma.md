@@ -35,9 +35,9 @@
 
 ## Where my settings live
 1. The model and its address: Wire-Pod's apiConfig.json (knowledge.model, knowledge.endpoint) - private, never copied here; README.md names it: gemma2:2b on Ollama.
-2. Kept warm: 01_brain.json llm - keep_alive, refresh_seconds, warmup_check_seconds; warmed at Wire-Pod's start by 00_llm_warming (llm.opener_song_id), on its schema (_new_song/_llm_warm/llm-warm-schema.md).
+2. Kept warm: 02_how_they_think.json llm - keep_alive, refresh_seconds, warmup_check_seconds; warmed at Wire-Pod's start by 00_llm_warming (llm.opener_song_id), on its schema (_new_song/_llm_warm/llm-warm-schema.md).
 3. Per run: smart warm - a song finds me still loaded and skips the loading lines (llm.smart_warm; run_golden_song_001.py song_llm_warmup).
-4. How free my words are: 01_brain.json llm.temperature and llm.say_line_temperature.
+4. How free my words are: 02_how_they_think.json llm.temperature and llm.say_line_temperature.
 5. How long a persona's answer runs: managers.answer_num_predict.
 6. What I'm told before an answer: the shared Brobots prompt (../show/brobots.md), each persona's prompt and card (persona_profiles.sections; an intro gets persona_profiles.intro_sections), the brain bubble (../show/brobot-brain.md), the answer chains (answer_chains), the intro recipe (../show/group-chat-intro.md), the help look-up (help_lookup).
 

@@ -83,8 +83,8 @@ el("file").onchange = async () => {
   catch { load(before); alert("That file isn't a saved song from this page."); }
 };
 const choices = (title, list) => { const g = document.createElement("optgroup"); g.label = title; g.append(...list); return g; };
-// One menu to open anything: the show, the crew, how they act, the settings - grouped by what each
-// is for (blocks_menus in the settings); a setting in no group still shows, under more_settings.
+// One menu to open anything: the show, the crew, how they act (blocks_menus in the settings), and the
+// settings, a group per settings file.
 const groups = (list, by, option) => [...new Set(list.map(by))].map((name) => choices(name, list.filter((x) => by(x) === name).map(option)));
 const stem = (path) => path.split("/").pop().replace(/\.md$/, "");
 const crewOf = (c) => {
@@ -97,13 +97,11 @@ const crewOf = (c) => {
 };
 const order = [...Object.keys(MENUS.crew || {}), ...Object.keys(MENUS.behaviours || {})];
 const crew = [...CAST].sort((a, b) => (order.indexOf(crewOf(a)) + 99) % 99 - (order.indexOf(crewOf(b)) + 99) % 99);
-const settingGroup = (s) => Object.entries(MENUS.settings || {}).find(([, names]) => names.includes(s.name))?.[0] || MENUS.more_settings || "More settings";
-const settingOrder = [...Object.keys(MENUS.settings || {}), MENUS.more_settings];
-const shown = SETTINGS.filter((s) => !isNote(s.name)).sort((a, b) => settingOrder.indexOf(settingGroup(a)) - settingOrder.indexOf(settingGroup(b)));
+const shown = SETTINGS.filter((s) => !isNote(s.name));
 el("change").append(choices("The show - songs", SHELF.filter((s) => s.steps.length).map((s) => new Option(s.title, "song:" + s.id))),
   choices("The show - start a new one from", Object.keys(SONGS).map((name) => new Option(name, "start:" + name))),
   ...groups(crew, crewOf, (c) => new Option(c.title, "card:" + c.path)),
-  ...groups(shown, (s) => "Settings - " + settingGroup(s), (s) => new Option(plain(s.name), "setting:" + s.name)));
+  ...groups(shown, (s) => "Settings - " + s.about, (s) => new Option(plain(s.name), "setting:" + s.name)));
 el("change").onchange = () => {
   const [kind, ...name] = el("change").value.split(":");
   el("change").value = "";

@@ -1,118 +1,23 @@
 {
-  "gemma_eyes": {
-    "skip_frames": 15,
-    "keep_minutes": 10,
-    "safeguard": false
-  },
-  "touch_interrupt": {
-    "off_file": "gopod_touch_interrupt_off"
-  },
-  "native_intent": {
-    "role": "Terminal",
-    "once_seconds": 3
-  },
-  "gopod_yourself": {
-    "phrases": ["GOPOD Yourself"],
-    "repeat_seconds": 10
-  },
-  "song_stop": {
-    "request_file": "gopod_song_stop_request",
-    "wait_seconds": 45,
-    "stop_words": ["stop run", "stop all"],
-    "safe_script": "gopod_probes/tools/stop-bingo-test-safe.sh"
-  },
-  "native": {
-    "on_at_start": true,
-    "always_on": ["intent_names_ask"],
-    "to_manager": {"intent_weather_extend": "weather", "intent_clock_time": "time_place"}
-  },
-  "mic_service": {
-    "about": "One process owns the Jetson's USB room mic for both Record Session's master and the numpad push-to-talk (the mic can only be opened once). Started by Wire-Pod on first use, as the desktop user. It reuses the golden \"Is That You\" PTT writer's mic pick, timings, 48 kHz / 16 kHz resample and Vosk model (gopod_mic_service_001.py).",
-    "script": "gopod_probes/tools/gopod_mic_service_001.py"
-  },
-  "numpad_ptt": {
-    "body_to_brobot": {
-      "Vector 1": "Brobot 1",
-      "Vector 2": "Brobot 2"
-    },
-    "min_hold_seconds": 1.0,
-    "release_tail_seconds": 0.9,
-    "max_hold_seconds": 30,
-    "exit_taps": 3,
-    "exit_window_seconds": 2.0,
-    "all_hold_seconds": 0.5,
-    "key_sound": {"file": "", "volume": "40%"},
-    "mic_usb_ids": ["3302:12e9"],
-    "numpad_usb_ids": ["1a2c:4324"],
-    "layout": "usb",
-    "usb_watch_seconds": 3,
-    "usb_host": "GIT REPO",
-    "mic_disabled_seconds": 1.2,
-    "error_texts": ["too_short", "nothing_heard", "no_mic", "not_ready", "wait_message", "error", "numlock_off", "not_live"]
-  },
-  "record_session": {
-    "sessions_dir": "~/gopod_tts/sessions",
-    "folder_suffix": "_brobots_session",
-    "max_minutes": 120,
-    "answer_wait_minutes": 10,
-    "keep_words": [
-      "keep",
-      "session",
-      "recording"
-    ],
-    "delete_words": [
-      "delete",
-      "session",
-      "recording"
-    ],
-    "answer_to": "Goverlord",
-    "ask_brobot": "Goverlord",
-    "confirm_brobot": "Brobot 2",
-    "take_sheet": "~/gopod_tts/sessions/harvest/take_sheet.json"
-  },
-  "run_check": {
-    "file": "~/crushn8r_git/gopod_notes/run_checks/run_check_last.json",
-    "mute_marker": "run_check:mute",
-    "unmute_marker": "run_check:unmute",
-    "skip_prefixes": ["heard:", "loop_pause", "loop_resume"],
-    "replay_wait_seconds": 90
-  },
-  "robots_off": {
-    "on": false,
-    "capture_file": "gopod_probes/demo_runs/robots_off_capture_{date}.jsonl",
-    "control_wait_seconds": 6
-  },
-  "battery_watch": {
-    "enabled": true,
-    "interval_seconds": 15,
-    "low_volts": 3.7,
-    "recover_volts": 3.8,
-    "dip_volts": 0.15,
-    "back_after_misses": 2,
-    "go_home_intent": "intent_system_charger",
-    "guards": {"Brobot 1": "INTEL 404 PNFH", "Brobot 2": "INTEL 404 PNFT", "Cozmo 1": "INTEL 404 PNFH", "Cozmo 2": "INTEL 404 PNFT"}
-  },
-  "scouts": {
-    "local_config": "~/.gopod_alias_lib/local_config.sh",
-    "hosts": {"Scout 1": "GOPOD_SCOUT_PNFH_HOST", "Scout 2": "GOPOD_SCOUT_PNFT_HOST"},
-    "tool": "gopod_probes/tools/scouts/scout_play.py",
-    "lead_in_seconds": 1.5,
-    "song_sounds": ["danger-will-robinson.wav"]
-  },
-  "cozmos": {
-    "local_config": "~/.gopod_alias_lib/local_config.sh",
-    "hosts": {"Cozmo 1": "GOPOD_COZMO_GIT_REPO_HOST", "Cozmo 2": "GOPOD_COZMO_CACHE_PYC_HOST"},
-    "tool": "gopod_probes/tools/cozmos/cozmo_keep.py",
-    "remote_dir": ".gopod_cozmo",
-    "anims": "~/.gopod_alias_lib/cozmos/anims",
-    "pitch_cents": 420,
-    "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
-    "lead_in_seconds": 0.3,
-    "looks": {"open": "neutral", "wake_call": "excitement", "good_run": "happy 20", "stopped_run": "neutral", "close": "sleepy"}
-  },
   "robot_moves": {
-    "swivel": {"Vector": {"mm_s": 60, "turn_width_mm": 48}, "Cozmo": {"mm_s": 60, "turn_width_mm": 45}, "Scout": {"rad_s": 1.0}},
-    "sideways": {"Scout": {"m_s": 0.15}}
+    "swivel": {
+      "Vector": {
+        "mm_s": 60,
+        "turn_width_mm": 48
+      },
+      "Cozmo": {
+        "mm_s": 60,
+        "turn_width_mm": 45
+      },
+      "Scout": {
+        "rad_s": 1.0
+      }
+    },
+    "sideways": {
+      "Scout": {
+        "m_s": 0.15
+      }
+    }
   },
   "sleep_beats": {
     "families": {
@@ -756,119 +661,88 @@
       ]
     }
   },
-  "reporter_voices": {
-    "role": "Reporter Voice",
-    "python": "/home/goverlord/gopod_tts/engines/kokoro_82m_001/venv/bin/python3",
-    "worker": "gopod_probes/tools/gopod_reporter_voice_worker.py",
-    "audio_folder": "gopod_reporter_audio",
-    "system_voice": "bm_george",
-    "operator_voice": "",
-    "unassigned_voice_host": "CAMEO",
-    "operator_keep_days": 0,
-    "scripted_keep_days": 0,
-    "live_keep_days": 3,
-    "live_min_plays": 2,
-    "djent": {
-      "default": {"file": "dJent3b.wav", "volume": ""}
-    },
-    "speed": 0.98,
-    "hf_home": "/home/goverlord/.cache/huggingface",
-    "system_say_role": "Goverlord Says",
-    "song_audio_role": "Song Audio",
-    "narrator_role": "Narrator",
-    "narrator_lead_seconds": 4.0,
-    "heard_marker": "heard:",
+  "cozmos": {
+    "local_config": "~/.gopod_alias_lib/local_config.sh",
     "hosts": {
-      "CHALK reporter": "af_heart",
-      "PLAYHEAD reporter": "am_michael",
-      "CHALK": "af_heart",
-      "PLAYHEAD": "am_michael",
-      "GIT REPO": "am_liam",
-      "CACHE PYC": "af_nova",
-      "INTEL 404 PNFH": "am_puck",
-      "INTEL 404 PNFT": "am_puck",
-      "CAMEO": "af_sky",
-      "GEMMA": "af_bella",
-      "Brobot 1": "af_sky",
-      "Brobot 2": "am_puck",
-      "DOC": "am_onyx",
-      "PIP": "am_eric",
-      "GOVERLORD": "bm_george"
+      "Cozmo 1": "GOPOD_COZMO_GIT_REPO_HOST",
+      "Cozmo 2": "GOPOD_COZMO_CACHE_PYC_HOST"
     },
-    "robot_fx_presets": {
-      "guard": {"chain": "highpass 120 lowpass 3600 synth sine amod {carrier} overdrive 6 echo 0.8 0.8 5 0.35 echo 0.7 0.7 11 0.25", "wet": 0.6},
-      "intern": {"chain": "highpass 150 lowpass 4200 synth sine amod {carrier} echo 0.8 0.8 4 0.25", "wet": 0.35},
-      "brobot": {"chain": "highpass 120 lowpass 4000 synth sine amod {carrier} overdrive 3 echo 0.8 0.85 4 0.4 echo 0.7 0.75 8 0.3", "wet": 0.5}
+    "tool": "gopod_probes/tools/cozmos/cozmo_keep.py",
+    "remote_dir": ".gopod_cozmo",
+    "anims": "~/.gopod_alias_lib/cozmos/anims",
+    "pitch_cents": 420,
+    "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
+    "lead_in_seconds": 0.3,
+    "looks": {
+      "open": "neutral",
+      "wake_call": "excitement",
+      "good_run": "happy 20",
+      "stopped_run": "neutral",
+      "close": "sleepy"
+    }
+  },
+  "scouts": {
+    "local_config": "~/.gopod_alias_lib/local_config.sh",
+    "hosts": {
+      "Scout 1": "GOPOD_SCOUT_PNFH_HOST",
+      "Scout 2": "GOPOD_SCOUT_PNFT_HOST"
     },
-    "demo_voices": {"Brobot 1 demo": "PLAYHEAD", "Brobot 2 demo": "PLAYHEAD"},
-    "voice_tweaks": {
-      "INTEL 404 PNFH": {"pitch_cents": -100, "robot_fx": "guard", "carrier": 38},
-      "INTEL 404 PNFT": {"pitch_cents": -180, "robot_fx": "guard", "carrier": 33},
-      "GIT REPO": {"pitch_cents": 100, "robot_fx": "intern", "carrier": 55},
-      "CACHE PYC": {"pitch_cents": 160, "robot_fx": "intern", "carrier": 62},
-      "Brobot 1 demo": {"pitch_cents": -60, "robot_fx": "brobot", "carrier": 45},
-      "Brobot 2 demo": {"pitch_cents": 60, "robot_fx": "brobot", "carrier": 50},
-      "GOVERLORD": {"pitch_cents": -360}
-    },
-    "system_say_words": {
-      "lifetime": "life-time",
-      "niche": "neesh",
-      "CrushN8r": "crushin-ate-uh",
-      "(music)": "",
-      "please": "pleeze",
-      "MouseOver": "mouse over",
-      "foodmath": "food math",
-      "Goverlord": "[Guverlord](/ɡˈʌvəɹlˌɔɹd/)",
-      "livestreams": "lyve-streams", "PYC": "pee-why-see", "Git Repo": "Git Ree-poe", "memester": "meem-stir"
-    },
-    "say_words": {
-      "Gomad": "Gome-add",
-      "Gomads": "Gome-adds",
-      "lifetime": "life-time",
-      "niche": "neesh",
-      "thx": "thanks",
-      "brobot": "bro-bot",
-      "brobots": "bro-bots",
-      "GOPOD": "Go Pod",
-      "Pinterest": "pin-trest",
-      "lol": "laugh out loud", "live": "lyve", "livestreams": "lyve-streams",
-      "Grabby": "grab-e",
-      "DJ": "dee-jay",
-      "MC": "emm-see", "memester": "meem-stir",
-      "photo": "foe-toe", "Goverlord": "Ghuh-verlord",
-      "CRUSHN8R": "crushin-ater", "CrushN8r": "crushin-ater",
-      "crushn8r.ca": "crushin-ater dot-see-yay", "CrushN8r.ca": "crushin-ater dot-see-yay", "CRUSHN8R.ca": "crushin-ater dot-see-yay"
-    },
-    "opening_end_text": "opening_end",
-    "gate_max_seconds": 600,
-    "operator_host": "CHALK reporter",
-    "read_by": {
-      "Brobot 1": "CHALK reporter",
-      "Brobot 2": "PLAYHEAD reporter"
-    },
-    "read_lines_from": [
-      "Typed text",
-      "Numpad text"
+    "tool": "gopod_probes/tools/scouts/scout_play.py",
+    "lead_in_seconds": 1.5,
+    "song_sounds": [
+      "danger-will-robinson.wav"
+    ]
+  },
+  "battery_watch": {
+    "enabled": true,
+    "interval_seconds": 15,
+    "low_volts": 3.7,
+    "recover_volts": 3.8,
+    "dip_volts": 0.15,
+    "back_after_misses": 2,
+    "go_home_intent": "intent_system_charger",
+    "guards": {
+      "Brobot 1": "INTEL 404 PNFH",
+      "Brobot 2": "INTEL 404 PNFT",
+      "Cozmo 1": "INTEL 404 PNFH",
+      "Cozmo 2": "INTEL 404 PNFT"
+    }
+  },
+  "robots_off": {
+    "on": false,
+    "capture_file": "gopod_probes/demo_runs/robots_off_capture_{date}.jsonl",
+    "control_wait_seconds": 6
+  },
+  "native": {
+    "on_at_start": true,
+    "always_on": [
+      "intent_names_ask"
     ],
-    "page_lag_seconds": 0.8,
-    "chunk_words": 24,
-    "chunk_min_words": 6,
-    "max_wait_seconds": 15,
-    "finish_wait_seconds": 120,
-    "heard_margin_seconds": 3,
-    "generating_marker": "generating:",
-    "gap_seconds": 0.3,
-    "start_wait_seconds": 150
+    "to_manager": {
+      "intent_weather_extend": "weather",
+      "intent_clock_time": "time_place"
+    }
   },
-  "sign_off": {
-    "system_role": "Goverlord",
-    "safe_spot_seconds": 2
+  "native_intent": {
+    "role": "Terminal",
+    "once_seconds": 3
   },
-  "native_cube": {
+  "native_cube": {},
+  "touch_interrupt": {
+    "off_file": "gopod_touch_interrupt_off"
   },
-  "live_weather": {
-    "location": "Windsor,ON,CA",
-    "cache_seconds": 120,
-    "follow_up_kit_line_where": "follow_up_kit_line lives in gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md (the golden weather run, locked)."
+  "gemma_eyes": {
+    "skip_frames": 15,
+    "keep_minutes": 10,
+    "safeguard": false
+  },
+  "song_stop": {
+    "request_file": "gopod_song_stop_request",
+    "wait_seconds": 45,
+    "stop_words": [
+      "stop run",
+      "stop all"
+    ],
+    "safe_script": "gopod_probes/tools/stop-bingo-test-safe.sh"
   }
 }

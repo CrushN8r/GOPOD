@@ -1,0 +1,144 @@
+{
+  "openers": {
+    "got_it": "{got_it}"
+  },
+  "greetings": {
+    "parts": [
+      {
+        "name": "morning",
+        "from": 5,
+        "to": 12
+      },
+      {
+        "name": "afternoon",
+        "from": 12,
+        "to": 17
+      },
+      {
+        "name": "evening",
+        "from": 17,
+        "to": 5
+      }
+    ]
+  },
+  "sign_off": {
+    "system_role": "Goverlord",
+    "safe_spot_seconds": 2
+  },
+  "weather_lines": {},
+  "weather_sky_lines": {},
+  "reply_examples": {},
+  "brother_repeat": {
+    "plain_words": [
+      "a",
+      "an",
+      "the",
+      "and",
+      "or",
+      "but",
+      "so",
+      "of",
+      "in",
+      "on",
+      "at",
+      "to",
+      "for",
+      "with",
+      "from",
+      "by",
+      "as",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "been",
+      "it",
+      "its",
+      "it's",
+      "this",
+      "that",
+      "these",
+      "those",
+      "there",
+      "here",
+      "i",
+      "i'm",
+      "me",
+      "my",
+      "you",
+      "your",
+      "you're",
+      "we",
+      "our",
+      "us",
+      "he",
+      "his",
+      "him",
+      "she",
+      "her",
+      "they",
+      "them",
+      "their",
+      "what",
+      "who",
+      "how",
+      "yeah",
+      "yes",
+      "no",
+      "not",
+      "just",
+      "like",
+      "really",
+      "very",
+      "too",
+      "also",
+      "oh",
+      "hey",
+      "bro",
+      "bros",
+      "dude",
+      "man",
+      "ha",
+      "haha",
+      "lol",
+      "well",
+      "now",
+      "then",
+      "all",
+      "some",
+      "any",
+      "can",
+      "do",
+      "does",
+      "did",
+      "got",
+      "get",
+      "gonna",
+      "wanna",
+      "about",
+      "up",
+      "out",
+      "if"
+    ]
+  },
+  "here_now": {
+    "clock_format": "3:04 PM, Monday, January 2, 2006",
+    "cast_about": "One entry per participant (who: his host or Brobot name), {gender} filled the same way."
+  },
+  "intro_recipe": {
+    "where": "the intro recipe lives in gopod_probes/topic_clusters/company/ops_manual/answers/group-chat-intro.md (the group chat intro, locked)."
+  },
+  "display_names": {
+    "default": {},
+    "fallback": "",
+    "edits": {}
+  },
+  "gopod_yourself": {
+    "phrases": [
+      "GOPOD Yourself"
+    ],
+    "repeat_seconds": 10
+  },
+  "gopod_yourself_qr": {}
+}

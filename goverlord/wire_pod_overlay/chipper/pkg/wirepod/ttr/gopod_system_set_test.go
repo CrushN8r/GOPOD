@@ -93,7 +93,7 @@ func TestSystemSetReads(t *testing.T) {
 
 // TestSystemLocate: a setting, a song step and a word are found with their file and line.
 func TestSystemLocate(t *testing.T) {
-	if s := gopodSystemLocate("system-locate master-volume"); !strings.Contains(s, "gopod_settings/03_chat_page.json:") {
+	if s := gopodSystemLocate("system-locate master-volume"); !strings.Contains(s, "gopod_settings/07_chat_page_sound.json:") {
 		t.Errorf("setting: %s", s)
 	}
 	s := gopodSystemLocate("system-locate 00_llm_warming goverlord_djent_0106 volume")

@@ -506,7 +506,7 @@ func TestIntroGuides(t *testing.T) {
 // every persona has a head (persona_heads), coloured from persona_colours; the Brobots keep the
 // eyes; the reporters' heads come from CHALK's and PLAYHEAD's.
 func TestPersonaHeads(t *testing.T) {
-	data, err := os.ReadFile(filepath.Join(gopodChipperRoot(), "webroot", "gopod_settings", "03_chat_page.json"))
+	data, err := gopodSettingsMerged()
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -3,7 +3,7 @@
 - **ask:** Which key talks to whom?
 - **chain:** Goverlord > KEYNOTE (Keys, the Butler) - his set of keys, the spine of who talks to whom: each key, both NumLock layers, to one persona and a body. The persona the key names is who answers - its name, card and brain; the body is only where it speaks.
 - **see also:** keynote-vale.md (KEYS owns the map), the personas folder (each persona card), brobot-bubbles, chat-page-words
-- **voices:** each key's voice is set in the chat page's Numpad voices panel, which saves it in 05_voices_and_robots.json (reporter_voices.hosts for every persona - the Brobots' page voices too, used when their robots can't speak) - it stays there so the panel keeps working.
+- **voices:** each key's voice is set in the chat page's Numpad voices panel, which saves it in 11_voices_and_weather.json (reporter_voices.hosts for every persona - the Brobots' page voices too, used when their robots can't speak) - it stays there so the panel keeps working.
 - **the keys today:** on each persona's card (`- key: KP3`), like the robot it has (`- robot: Cozmo 1`) - change the line and the key is theirs. The fixed ones: * all the Brobots - / skip - 000 exit.
 - **summary:** The numpad mapper: each key, NumLock on and off, to one persona and a body; the . key is any persona, the * key is the Brobots.
 ---

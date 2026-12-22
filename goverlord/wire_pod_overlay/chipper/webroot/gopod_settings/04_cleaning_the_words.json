@@ -1,0 +1,85 @@
+{
+  "animation_marker": "___",
+  "animation_lead_in": "...",
+  "placeholder_word": "actionParameter",
+  "placeholder_thought": "spoken thought",
+  "stretched_words": {
+    "min_repeat": 3,
+    "said_repeats": 3
+  },
+  "merged_words": {
+    "dictionaries": [
+      "/usr/share/dict/american-english",
+      "/home/goverlord/crushn8r_git/GOPOD/goverlord/word_lists/aspell_en_expanded.txt"
+    ],
+    "min_letters": 8,
+    "min_part": 4,
+    "word_endings": [
+      "s",
+      "es",
+      "ed",
+      "ing",
+      "er",
+      "ers",
+      "ly",
+      "ally",
+      "ist",
+      "ists",
+      "ism",
+      "able",
+      "ability",
+      "ness",
+      "ment",
+      "ful",
+      "less",
+      "ish"
+    ],
+    "keep_whole": [
+      "Brotobot",
+      "Goverlord",
+      "Gominion",
+      "crushn8r",
+      "multichat",
+      "foodmath",
+      "personalitymath",
+      "mathaftermath",
+      "accessmath",
+      "themself",
+      "blabbering",
+      "poutine",
+      "rockstar",
+      "kickstart",
+      "playdate",
+      "roleplay",
+      "rollercoaster",
+      "neverending",
+      "homebrew",
+      "dataset",
+      "shoutout",
+      "interdimensional",
+      "overcomplicated",
+      "curveball",
+      "braintrust",
+      "chatroom"
+    ]
+  },
+  "spoken_symbols": {
+    "show_as_said": [],
+    "repeating_word": "repeating",
+    "hmm_said": "hmm-m-m",
+    "negative_word": "negative"
+  },
+  "stage_direction_emojis": [
+    "📣",
+    "🎬"
+  ],
+  "emoji_swaps": {
+    "🪩": "🎉"
+  },
+  "web_links": {
+    "keep_with": "crushn8r"
+  },
+  "typed_line": {
+    "all_first": "1"
+  }
+}

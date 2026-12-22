@@ -1,0 +1,336 @@
+{
+  "brain_chain": {
+    "fuel_keep": 60,
+    "roster": "gopod_probes/topic_clusters/company/ops_manual/math-aftermath-news-channel.md",
+    "recent_minutes": 10,
+    "lookup_max": 4,
+    "lookup_decide_max": 2,
+    "lookup_chars": 600,
+    "lookup_chain_max": 10,
+    "lookup_drill_lines": 3,
+    "deep_minutes": 30,
+    "question_chars": 90,
+    "answer_chars": 140,
+    "last_answer_chars": 600,
+    "bubble_facts_max": 5,
+    "asked_most_days": 30,
+    "asked_top": 10,
+    "asked_questions": 5,
+    "asked_keep_min": 3,
+    "gomads_raw_chat": false
+  },
+  "llm": {
+    "opener_song_id": "brobots_llm_warming",
+    "warmup_check_seconds": 3,
+    "keep_alive": "-1m",
+    "refresh_seconds": 240,
+    "temperature": 1,
+    "say_line_temperature": 1,
+    "song_warmup_min_seconds": 5,
+    "expected_seconds": 120,
+    "leds": 10
+  },
+  "prebuild_context": {},
+  "shared_chat": {
+    "max_questions": 4,
+    "max_minutes": 120,
+    "max_answer_chars": 300,
+    "recall_words": 1,
+    "max_performed_lines": 12,
+    "max_performed_line_chars": 200
+  },
+  "session_memory": {},
+  "summary": {
+    "min_topics": 3,
+    "max_topics": 3
+  },
+  "answer_chains": {
+    "base": {
+      "parts": [
+        "greeting",
+        "start_snippet",
+        "docbs",
+        "persona_chain",
+        "colour:value_point",
+        "llm",
+        "contact",
+        "docbs_close",
+        "persona_chain_close",
+        "weather_kit",
+        "reminder",
+        "end_snippet",
+        "redirect"
+      ]
+    },
+    "brobots": {
+      "parts": [
+        "greeting",
+        "vague_ask",
+        "golden_line",
+        "start_snippet",
+        "docbs",
+        "persona_chain",
+        "colour:value_point",
+        "llm",
+        "closing_remark",
+        "contact",
+        "point_bubbles",
+        "docbs_close",
+        "persona_chain_close",
+        "weather_kit",
+        "reminder",
+        "end_snippet"
+      ]
+    },
+    "brobots_intro": {
+      "parts": [
+        "greeting",
+        "llm",
+        "intro_wrap"
+      ]
+    },
+    "brobots_summary": {
+      "parts": [
+        "greeting",
+        "golden_line",
+        "llm",
+        "summary_bubbles",
+        "reminder"
+      ]
+    },
+    "duo_a": {
+      "parts": [
+        "greeting",
+        "golden_line",
+        "start_snippet",
+        "docbs",
+        "persona_chain",
+        "colour:value_point",
+        "llm",
+        "closing_remark",
+        "contact",
+        "point_bubbles",
+        "summary_bubbles",
+        "docbs_close",
+        "persona_chain_close",
+        "redirect"
+      ]
+    },
+    "duo_b": {
+      "parts": [
+        "greeting",
+        "golden_line",
+        "start_snippet",
+        "docbs",
+        "persona_chain",
+        "colour:value_point",
+        "llm",
+        "closing_remark",
+        "contact",
+        "point_bubbles",
+        "summary_bubbles",
+        "docbs_close",
+        "persona_chain_close",
+        "weather_kit",
+        "reminder",
+        "end_snippet"
+      ]
+    },
+    "brobots_math": {
+      "parts": [
+        "greeting",
+        "colour:value_point",
+        "llm",
+        "contact",
+        "rule",
+        "reminder",
+        "redirect"
+      ]
+    },
+    "gomad_persona": {
+      "parts": [
+        "greeting",
+        "who_line",
+        "manager_take",
+        "llm",
+        "contact"
+      ]
+    }
+  },
+  "answer_shapes": {
+    "shapes": {
+      "topic": [
+        "point|say_line",
+        "llm?",
+        "reminder"
+      ],
+      "free": [
+        "say_line?",
+        "llm",
+        "reminder"
+      ],
+      "math": [
+        "say_line",
+        "llm?",
+        "rule?",
+        "reminder"
+      ],
+      "thanks": [
+        "llm"
+      ],
+      "intro": [
+        "llm"
+      ],
+      "summary": [
+        "summary",
+        "llm?",
+        "reminder"
+      ]
+    },
+    "mark_order": [
+      "golden",
+      "weather_report",
+      "weather_confirm",
+      "weather_kit",
+      "reminder",
+      "rule",
+      "handover"
+    ]
+  },
+  "response_chains": {
+    "single": {
+      "plan": "",
+      "answers": [
+        {
+          "chain": "brobots",
+          "opener": "got_it"
+        }
+      ]
+    }
+  },
+  "chain_prompts": {},
+  "colour_slots": {
+    "max_sentences": 4
+  },
+  "question_facts_header": "FOR THIS QUESTION, USE THESE FACTS:",
+  "reply_tighten": {
+    "budget_off": true,
+    "base_sentences": 2,
+    "per_topic_sentences": 2,
+    "more_sentences": 2,
+    "max_sentences": 8,
+    "free_max_sentences": 4,
+    "say_line_sentences": 2,
+    "drop_lists": true,
+    "drop_stage_directions": true
+  },
+  "clean_politics": {
+    "about": "Clean GOPOD. Outside a roast battle (topic roast_battle), in a Brobot's reply: a country flag is kept only when its country is named in the question or the reply; a wrong flag becomes the named country's flag when exactly one country is named, else it goes. A sentence with one of words goes. countries: the names that say which flag is right. gopod_clean_politics.go.",
+    "allowed_topics": [
+      "roast_battle"
+    ],
+    "countries": {
+      "canada": "CA",
+      "united states": "US",
+      "usa": "US",
+      "america": "US",
+      "mexico": "MX",
+      "brazil": "BR",
+      "argentina": "AR",
+      "chile": "CL",
+      "peru": "PE",
+      "colombia": "CO",
+      "venezuela": "VE",
+      "cuba": "CU",
+      "jamaica": "JM",
+      "united kingdom": "GB",
+      "uk": "GB",
+      "england": "GB",
+      "scotland": "GB",
+      "wales": "GB",
+      "britain": "GB",
+      "ireland": "IE",
+      "france": "FR",
+      "germany": "DE",
+      "italy": "IT",
+      "spain": "ES",
+      "portugal": "PT",
+      "netherlands": "NL",
+      "belgium": "BE",
+      "switzerland": "CH",
+      "austria": "AT",
+      "sweden": "SE",
+      "norway": "NO",
+      "denmark": "DK",
+      "finland": "FI",
+      "iceland": "IS",
+      "poland": "PL",
+      "ukraine": "UA",
+      "russia": "RU",
+      "greece": "GR",
+      "turkey": "TR",
+      "israel": "IL",
+      "palestine": "PS",
+      "lebanon": "LB",
+      "syria": "SY",
+      "jordan": "JO",
+      "egypt": "EG",
+      "iran": "IR",
+      "iraq": "IQ",
+      "saudi arabia": "SA",
+      "united arab emirates": "AE",
+      "uae": "AE",
+      "qatar": "QA",
+      "india": "IN",
+      "pakistan": "PK",
+      "china": "CN",
+      "japan": "JP",
+      "south korea": "KR",
+      "korea": "KR",
+      "north korea": "KP",
+      "taiwan": "TW",
+      "philippines": "PH",
+      "vietnam": "VN",
+      "thailand": "TH",
+      "indonesia": "ID",
+      "malaysia": "MY",
+      "singapore": "SG",
+      "australia": "AU",
+      "new zealand": "NZ",
+      "south africa": "ZA",
+      "nigeria": "NG",
+      "kenya": "KE",
+      "ethiopia": "ET",
+      "morocco": "MA",
+      "ghana": "GH",
+      "zimbabwe": "ZW",
+      "zambia": "ZM",
+      "tanzania": "TZ",
+      "uganda": "UG",
+      "senegal": "SN",
+      "ivory coast": "CI",
+      "cote d'ivoire": "CI",
+      "algeria": "DZ",
+      "tunisia": "TN",
+      "hawaii": "US"
+    },
+    "capitals_about": "a question naming only a country (and a continent: continents) asks for its capital's weather.",
+    "capitals": {
+      "ZW": "Harare",
+      "ZM": "Lusaka",
+      "TZ": "Dodoma",
+      "UG": "Kampala",
+      "SN": "Dakar",
+      "CI": "Yamoussoukro",
+      "DZ": "Algiers",
+      "TN": "Tunis",
+      "ZA": "Pretoria",
+      "NG": "Abuja",
+      "KE": "Nairobi",
+      "ET": "Addis Ababa",
+      "MA": "Rabat",
+      "GH": "Accra",
+      "EG": "Cairo"
+    }
+  }
+}

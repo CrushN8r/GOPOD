@@ -1,0 +1,96 @@
+{
+  "mic_service": {
+    "about": "One process owns the Jetson's USB room mic for both Record Session's master and the numpad push-to-talk (the mic can only be opened once). Started by Wire-Pod on first use, as the desktop user. It reuses the golden \"Is That You\" PTT writer's mic pick, timings, 48 kHz / 16 kHz resample and Vosk model (gopod_mic_service_001.py).",
+    "script": "gopod_probes/tools/gopod_mic_service_001.py"
+  },
+  "numpad_ptt": {
+    "body_to_brobot": {
+      "Vector 1": "Brobot 1",
+      "Vector 2": "Brobot 2"
+    },
+    "min_hold_seconds": 1.0,
+    "release_tail_seconds": 0.9,
+    "max_hold_seconds": 30,
+    "exit_taps": 3,
+    "exit_window_seconds": 2.0,
+    "all_hold_seconds": 0.5,
+    "key_sound": {
+      "file": "",
+      "volume": "40%"
+    },
+    "mic_usb_ids": [
+      "3302:12e9"
+    ],
+    "numpad_usb_ids": [
+      "1a2c:4324"
+    ],
+    "layout": "usb",
+    "usb_watch_seconds": 3,
+    "usb_host": "GIT REPO",
+    "mic_disabled_seconds": 1.2,
+    "error_texts": [
+      "too_short",
+      "nothing_heard",
+      "no_mic",
+      "not_ready",
+      "wait_message",
+      "error",
+      "numlock_off",
+      "not_live"
+    ]
+  },
+  "keys_command": {
+    "filler": [
+      "hey",
+      "hi",
+      "hello",
+      "yo",
+      "ok",
+      "okay",
+      "keys",
+      "keynote",
+      "vale",
+      "butler",
+      "please",
+      "pls",
+      "thanks",
+      "thank",
+      "you",
+      "can",
+      "could",
+      "would",
+      "will",
+      "do",
+      "a",
+      "an",
+      "the",
+      "start",
+      "system",
+      "let",
+      "lets",
+      "s",
+      "us",
+      "go",
+      "now",
+      "for",
+      "me",
+      "quick",
+      "another",
+      "again",
+      "just",
+      "time",
+      "to",
+      "bro",
+      "sir",
+      "master",
+      "crushn8r"
+    ]
+  },
+  "line_queue": {
+    "on": true,
+    "answer_max_seconds": 180,
+    "idle_seconds": 30,
+    "page_max_seconds": 90,
+    "max_waiting": 5
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "reporter_voices": {
+    "role": "Reporter Voice",
+    "python": "/home/goverlord/gopod_tts/engines/kokoro_82m_001/venv/bin/python3",
+    "worker": "gopod_probes/tools/gopod_reporter_voice_worker.py",
+    "audio_folder": "gopod_reporter_audio",
+    "system_voice": "bm_george",
+    "operator_voice": "",
+    "unassigned_voice_host": "CAMEO",
+    "operator_keep_days": 0,
+    "scripted_keep_days": 0,
+    "live_keep_days": 3,
+    "live_min_plays": 2,
+    "djent": {
+      "default": {
+        "file": "dJent3b.wav",
+        "volume": ""
+      }
+    },
+    "speed": 0.98,
+    "hf_home": "/home/goverlord/.cache/huggingface",
+    "system_say_role": "Goverlord Says",
+    "song_audio_role": "Song Audio",
+    "narrator_role": "Narrator",
+    "narrator_lead_seconds": 4.0,
+    "heard_marker": "heard:",
+    "hosts": {
+      "CHALK reporter": "af_heart",
+      "PLAYHEAD reporter": "am_michael",
+      "CHALK": "af_heart",
+      "PLAYHEAD": "am_michael",
+      "GIT REPO": "am_liam",
+      "CACHE PYC": "af_nova",
+      "INTEL 404 PNFH": "am_puck",
+      "INTEL 404 PNFT": "am_puck",
+      "CAMEO": "af_sky",
+      "GEMMA": "af_bella",
+      "Brobot 1": "af_sky",
+      "Brobot 2": "am_puck",
+      "DOC": "am_onyx",
+      "PIP": "am_eric",
+      "GOVERLORD": "bm_george"
+    },
+    "robot_fx_presets": {
+      "guard": {
+        "chain": "highpass 120 lowpass 3600 synth sine amod {carrier} overdrive 6 echo 0.8 0.8 5 0.35 echo 0.7 0.7 11 0.25",
+        "wet": 0.6
+      },
+      "intern": {
+        "chain": "highpass 150 lowpass 4200 synth sine amod {carrier} echo 0.8 0.8 4 0.25",
+        "wet": 0.35
+      },
+      "brobot": {
+        "chain": "highpass 120 lowpass 4000 synth sine amod {carrier} overdrive 3 echo 0.8 0.85 4 0.4 echo 0.7 0.75 8 0.3",
+        "wet": 0.5
+      }
+    },
+    "demo_voices": {
+      "Brobot 1 demo": "PLAYHEAD",
+      "Brobot 2 demo": "PLAYHEAD"
+    },
+    "voice_tweaks": {
+      "INTEL 404 PNFH": {
+        "pitch_cents": -100,
+        "robot_fx": "guard",
+        "carrier": 38
+      },
+      "INTEL 404 PNFT": {
+        "pitch_cents": -180,
+        "robot_fx": "guard",
+        "carrier": 33
+      },
+      "GIT REPO": {
+        "pitch_cents": 100,
+        "robot_fx": "intern",
+        "carrier": 55
+      },
+      "CACHE PYC": {
+        "pitch_cents": 160,
+        "robot_fx": "intern",
+        "carrier": 62
+      },
+      "Brobot 1 demo": {
+        "pitch_cents": -60,
+        "robot_fx": "brobot",
+        "carrier": 45
+      },
+      "Brobot 2 demo": {
+        "pitch_cents": 60,
+        "robot_fx": "brobot",
+        "carrier": 50
+      },
+      "GOVERLORD": {
+        "pitch_cents": -360
+      }
+    },
+    "system_say_words": {
+      "lifetime": "life-time",
+      "niche": "neesh",
+      "CrushN8r": "crushin-ate-uh",
+      "(music)": "",
+      "please": "pleeze",
+      "MouseOver": "mouse over",
+      "foodmath": "food math",
+      "Goverlord": "[Guverlord](/ɡˈʌvəɹlˌɔɹd/)",
+      "livestreams": "lyve-streams",
+      "PYC": "pee-why-see",
+      "Git Repo": "Git Ree-poe",
+      "memester": "meem-stir"
+    },
+    "say_words": {
+      "Gomad": "Gome-add",
+      "Gomads": "Gome-adds",
+      "lifetime": "life-time",
+      "niche": "neesh",
+      "thx": "thanks",
+      "brobot": "bro-bot",
+      "brobots": "bro-bots",
+      "GOPOD": "Go Pod",
+      "Pinterest": "pin-trest",
+      "lol": "laugh out loud",
+      "live": "lyve",
+      "livestreams": "lyve-streams",
+      "Grabby": "grab-e",
+      "DJ": "dee-jay",
+      "MC": "emm-see",
+      "memester": "meem-stir",
+      "photo": "foe-toe",
+      "Goverlord": "Ghuh-verlord",
+      "CRUSHN8R": "crushin-ater",
+      "CrushN8r": "crushin-ater",
+      "crushn8r.ca": "crushin-ater dot-see-yay",
+      "CrushN8r.ca": "crushin-ater dot-see-yay",
+      "CRUSHN8R.ca": "crushin-ater dot-see-yay"
+    },
+    "opening_end_text": "opening_end",
+    "gate_max_seconds": 600,
+    "operator_host": "CHALK reporter",
+    "read_by": {
+      "Brobot 1": "CHALK reporter",
+      "Brobot 2": "PLAYHEAD reporter"
+    },
+    "read_lines_from": [
+      "Typed text",
+      "Numpad text"
+    ],
+    "page_lag_seconds": 0.8,
+    "chunk_words": 24,
+    "chunk_min_words": 6,
+    "max_wait_seconds": 15,
+    "finish_wait_seconds": 120,
+    "heard_margin_seconds": 3,
+    "generating_marker": "generating:",
+    "gap_seconds": 0.3,
+    "start_wait_seconds": 150
+  },
+  "live_weather": {
+    "location": "Windsor,ON,CA",
+    "cache_seconds": 120,
+    "follow_up_kit_line_where": "follow_up_kit_line lives in gopod_probes/topic_clusters/company/ops_manual/jobs/weather_run.md (the golden weather run, locked)."
+  }
+}
