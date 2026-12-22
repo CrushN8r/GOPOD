@@ -218,6 +218,21 @@ Built on [Wire-Pod](https://github.com/kercre123/wire-pod) by kercre123 and its 
 the community that kept Vector alive. MIT license, see [LICENSE](LICENSE). Third-party
 licenses: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
+GOPOD also stands on, with thanks:
+1. Anki and Digital Dream Labs - Vector and Cozmo, the robots themselves.
+2. WireOS - the open Vector firmware the Brobots run.
+3. Moorebot - the Scout robots.
+4. Google - the Gemma model (GEMMA's brain) and Blockly (the blocks page).
+5. Ollama - runs the model on the Jetson.
+6. Vosk - hears the room.
+7. Kokoro and eSpeak NG - the reporters' and crew's voices.
+8. PyCozmo - talks to the Cozmos.
+9. Moondream - the live photo descriptions.
+10. SearXNG - the local web search.
+11. KaTeX - the math on the chat page.
+12. Coral Edge TPU - the vision accelerator.
+13. Claude, by Anthropic - co-wrote GOPOD's code with Master CrushN8r.
+
 ## Folders
 1. [Alias play studio](alias_play_studio/README.md)
 2. [GOPOD Projects](gopod_projects/README.md)
