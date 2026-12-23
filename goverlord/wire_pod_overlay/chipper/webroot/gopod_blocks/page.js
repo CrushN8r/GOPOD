@@ -97,11 +97,11 @@ const crewOf = (c) => {
 };
 const order = [...Object.keys(MENUS.crew || {}), ...Object.keys(MENUS.behaviours || {})];
 const crew = [...CAST].sort((a, b) => (order.indexOf(crewOf(a)) + 99) % 99 - (order.indexOf(crewOf(b)) + 99) % 99);
-const shown = SETTINGS.filter((s) => !isNote(s.name));
+const settingsShown = SETTINGS.filter((s) => !isNote(s.name));
 el("change").append(choices("The show - songs", SHELF.filter((s) => s.steps.length).map((s) => new Option(s.title, "song:" + s.id))),
   choices("The show - start a new one from", Object.keys(SONGS).map((name) => new Option(name, "start:" + name))),
   ...groups(crew, crewOf, (c) => new Option(c.title, "card:" + c.path)),
-  ...groups(shown, (s) => "Settings - " + s.about, (s) => new Option(plain(s.name), "setting:" + s.name)));
+  ...groups(settingsShown, (s) => "Settings - " + s.about, (s) => new Option(plain(s.name), "setting:" + s.name)));
 el("change").onchange = () => {
   const [kind, ...name] = el("change").value.split(":");
   el("change").value = "";
