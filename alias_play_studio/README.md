@@ -6,6 +6,10 @@
 
 ---
 
+This folder is an anchor, and so is each of its folders (air hockey, Brobots settings, concepts,
+Scouts and Cozmos, songs, start and Wire-Pod): cards outside link to a guide here or a folder's
+head card, never deeper.
+
 ## Cards
 1. [Songs: the folder, the notes, making one](02_SONGS.md)
 2. [The session and runs](03_SESSION.md)

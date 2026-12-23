@@ -104,18 +104,25 @@ func TestSongFoldersFollowTheStandard(t *testing.T) {
 	}
 }
 
-// The songs folder is the anchor: a card outside it links to the folder (its README), never to a song
-// or a file inside it, so a song folder drops in or out without editing anything else.
-func TestCardsLinkOnlyToTheSongsFolder(t *testing.T) {
+// Anchor folders: a card outside one links to the folder's head card (or, for the alias play
+// studio, one of its own guides or a folder's head card), never deeper, so what sits inside can drop
+// in or out without editing anything else.
+func TestCardsLinkOnlyToAnchors(t *testing.T) {
 	repo := filepath.Join(gopodChipperRoot(), "..", "..", "..")
-	songs := filepath.Join(repo, "goverlord", "runtime", "songs")
-	link := regexp.MustCompile(`\]\(([^)]*runtime/songs/[^)]+)\)`)
+	anchors := []struct {
+		dir string
+		ok  *regexp.Regexp
+	}{
+		{"goverlord/runtime/songs", regexp.MustCompile(`^(README\.md)?$`)},
+		{"alias_play_studio", regexp.MustCompile(`^([^/]+\.md|[^/]+/(README\.md)?)?$`)},
+	}
+	link := regexp.MustCompile(`\]\(([^)#\s]+)`)
 	_ = filepath.WalkDir(repo, func(p string, d os.DirEntry, err error) error {
 		if err != nil {
 			return nil
 		}
 		if d.IsDir() {
-			if n := d.Name(); n == ".git" || n == "locks" || n == "node_modules" || p == songs {
+			if n := d.Name(); n == ".git" || n == "locks" || n == "node_modules" {
 				return filepath.SkipDir
 			}
 			return nil
@@ -123,11 +130,24 @@ func TestCardsLinkOnlyToTheSongsFolder(t *testing.T) {
 		if !strings.HasSuffix(p, ".md") {
 			return nil
 		}
+		rel, _ := filepath.Rel(repo, p)
 		data, _ := os.ReadFile(p)
 		for _, m := range link.FindAllStringSubmatch(string(data), -1) {
-			if !strings.HasSuffix(m[1], "runtime/songs/README.md") && !strings.HasSuffix(m[1], "runtime/songs/") {
-				rel, _ := filepath.Rel(repo, p)
-				t.Errorf("%s links inside the songs folder (%s): link the songs folder's README instead", rel, m[1])
+			if strings.Contains(m[1], "://") {
+				continue
+			}
+			target, _ := filepath.Rel(repo, filepath.Join(filepath.Dir(p), m[1]))
+			target = filepath.ToSlash(target)
+			if strings.HasSuffix(m[1], "/") {
+				target += "/"
+			}
+			for _, a := range anchors {
+				if strings.HasPrefix(rel, a.dir+"/") || !strings.HasPrefix(target, a.dir+"/") {
+					continue
+				}
+				if inside := strings.TrimPrefix(target, a.dir+"/"); !a.ok.MatchString(inside) {
+					t.Errorf("%s links inside the %s anchor (%s): link its head card instead", rel, a.dir, m[1])
+				}
 			}
 		}
 		return nil
