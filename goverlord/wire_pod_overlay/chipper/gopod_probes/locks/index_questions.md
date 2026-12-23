@@ -52,6 +52,7 @@ Tell me about weather run | gopod_projects/weather-run.md
 Tell me about goverlord | goverlord/README.md
 Tell me about sdk | goverlord/SDK/README.md
 Tell me about alias lib overlay | goverlord/alias_lib_overlay/README.md
+Tell me about t95 | goverlord/alias_lib_overlay/t95/README.md
 Tell me about runtime | goverlord/runtime/README.md
 Tell me about models | goverlord/runtime/models/README.md
 Tell me about room mic | goverlord/runtime/room_mic/README.md

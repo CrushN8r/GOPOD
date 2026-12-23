@@ -149,6 +149,9 @@
 ## goverlord/alias_lib_overlay/README.md
 - words: alias lib overlay, alias library, files, not copied, take it home
 
+## goverlord/alias_lib_overlay/t95/README.md
+- words: t95, t95 bridge boxes, files
+
 ## goverlord/runtime/README.md
 - words: runtime
 
