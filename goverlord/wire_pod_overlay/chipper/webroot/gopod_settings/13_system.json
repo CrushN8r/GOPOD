@@ -3,7 +3,6 @@
     "pause_after_ms": 2000,
     "page_hidden_file": "gopod_page_hidden",
     "page_present_seconds": 20,
-    "comm_check_wait_seconds": 120,
     "run_names": {}
   },
   "record_session": {
@@ -36,26 +35,6 @@
       "loop_resume"
     ],
     "replay_wait_seconds": 90
-  },
-  "comm_check": {
-    "song": "brobots_comm_check",
-    "keys": [
-      "KP0",
-      "KP1",
-      "KP2",
-      "KP3",
-      "KP4",
-      "KP5",
-      "KP6",
-      "KP7",
-      "KP8",
-      "KP9",
-      "KPmul"
-    ],
-    "all_name": "Brobots",
-    "quiet_seconds": 2,
-    "line_max_seconds": 300,
-    "record_seconds": 2
   },
   "timings": {
     "llm_config_wait_seconds": 120,

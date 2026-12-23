@@ -13,7 +13,7 @@ func gopodJobRoute(host, text string) string {
 	bc := gopodBrobotsSettings.BrainChain
 	rep := gopodAnyNamed(bc.RouteRep)
 	if rep == "" || host == rep || gopodIsBrobotBody(host) || host == gopodGoverlordHost ||
-		gopodCommCheckRunning.Load() || gopodIsIntro(text) || gopodIsThanks(text) {
+		gopodIsIntro(text) || gopodIsThanks(text) {
 		return host
 	}
 	if gopodExperienceAsked(text) != nil {
@@ -127,7 +127,7 @@ func gopodOwnJob(host, text string) bool {
 func gopodGoverlordHandsDown(text, how string) bool {
 	keys := gopodBrobotsSettings.SystemBubble.VoicePersona
 	line := strings.TrimSpace(gopodBrobotsSettings.BrainChain.RouteGoverlord)
-	if keys == "" || line == "" || gopodCommCheckRunning.Load() || gopodIsIntro(text) || gopodIsThanks(text) {
+	if keys == "" || line == "" || gopodIsIntro(text) || gopodIsThanks(text) {
 		return false
 	}
 	if gopodAnyOwner(text) == gopodGoverlordHost || gopodAsksSelf(gopodGoverlordHost, text) {

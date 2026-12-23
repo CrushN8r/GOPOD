@@ -25,7 +25,7 @@ var gopodTurn = struct {
 	holds bool // a question asked meanwhile waits for this turn's end
 }{}
 
-// gopodTurnBegin opens a turn (kind: "run", "tour", "comm_check"); a question still being answered
+// gopodTurnBegin opens a turn (kind: "run", "tour"); a question still being answered
 // finishes first (at most line_queue.answer_max_seconds).
 func gopodTurnBegin(kind string, holds bool) int64 {
 	end := time.Now().Add(gopodSecondsToDuration(gopodBrobotsSettings.LineQueue.AnswerMaxSeconds))
@@ -65,7 +65,7 @@ func gopodTurnBeginOwn(kind string, holds bool) func() {
 	}
 }
 
-// gopodRunLane: the tour and the comm check go one at a time - typed one after the other, the
+// gopodRunLane: the tour goes one at a time - typed one after the other, the
 // second waits for the first to finish (a stop run meanwhile drops it).
 var gopodRunLane sync.Mutex
 var gopodRunLaneKind atomic.Value

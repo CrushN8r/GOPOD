@@ -80,7 +80,7 @@ func gopodChatFeedAddTurn(turn int64, who, text string) {
 // gopodChatFeedAddOperator adds an operator line to a Brobot ("Brobots" for both), and the persona
 // it's for on him (as; gopodLineAddressee) - his answer reads it back (gopodLineAnswerer).
 func gopodChatFeedAddOperator(to, as, text, via string) {
-	gopodChatFeedAddEventAs("Operator", to, as, gopodScriptQuestionReader(to, text), via, text, gopodTurnForLine())
+	gopodChatFeedAddEventAs("Operator", to, as, "", via, text, gopodTurnForLine())
 }
 
 // gopodOperatorVia: the input an operator line came in by, for its bubble's label.

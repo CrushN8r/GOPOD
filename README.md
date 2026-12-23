@@ -29,7 +29,7 @@ Now that you're here, you can GOPOD Yourself! Lol
 | Scripted runs: Bingo test, Baby Brobots, fart joke | Air hockey: one Brobot plays, the other keeps score | Robot bodies for the voice-only cast (Cozmo, Moorebot Scout) |
 | The numpad cast: a dozen voices, push-to-talk | The livestream and its contest | The GOPOD app for everyone |
 | The crowd chatting from their phones | The websites | |
-| The system window, the comm check, the system audit | | |
+| The system window, the system audit | | |
 | Two Vectors | One Vector: built, not live-tested yet | |
 
 ## Where do you want to go?

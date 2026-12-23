@@ -57,8 +57,6 @@ func gopodGoingNow() string {
 // gopodTurnKindName: a turn's kind as the page says it.
 func gopodTurnKindName(kind string) string {
 	switch kind {
-	case "comm_check":
-		return "the comm check"
 	case "tour":
 		return "the tour"
 	case "run":

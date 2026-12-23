@@ -151,20 +151,18 @@ func gopodIntroWrap(who, middle string, brobot ...bool) string {
 		selfNames := gopodIntroSelfNames(who)
 		var keep []string
 		var said []map[string]bool
-		others := gopodIntroHeardBy(who)
 		middle = gopodVoiceNarrationRE.ReplaceAllString(middle, "")
 		for i, sentence := range gopodIntroSentences(strings.ReplaceAll(middle, "*", "")) {
 			if i > 0 {
 				sentence = gopodDropSelfIntro(sentence, selfNames)
 			}
 			bare := strings.TrimSpace(sentence)
-			if bare == "" || strings.Contains(strings.ToLower(bare), "in the chat") || gopodSaysAgain(bare, said) || gopodSaysAgain(bare, others) {
+			if bare == "" || strings.Contains(strings.ToLower(bare), "in the chat") || gopodSaysAgain(bare, said) {
 				continue
 			}
 			said = append(said, gopodContentWords(bare))
 			keep = append(keep, sentence)
 		}
-		gopodIntroHeardAdd(who, said)
 		return gopodIntroGuideWithColour(who, keep)
 	}
 	opening := gopodIntroOpening(who)
@@ -429,44 +427,6 @@ func gopodSaysNameAndNickname(who, sentence string) bool {
 	name, nick := first(gopodPersonaProfileField(who, "My name")), first(gopodPersonaProfileField(who, "My informal name (nickname)"))
 	s := gopodLooseWords(sentence)
 	return name != "" && nick != "" && strings.Contains(s, name) && strings.Contains(" "+s+" ", " "+nick+" ")
-}
-
-// gopodIntroHeard: each persona's intro sentences said this session (content words), so one persona
-// never repeats another's (gopodIntroWrap).
-var gopodIntroHeard = struct {
-	sync.Mutex
-	by map[string][]map[string]bool
-}{by: map[string][]map[string]bool{}}
-
-func gopodIntroHeardBy(who string) []map[string]bool {
-	if !gopodCommCheckRunning.Load() {
-		return nil
-	}
-	gopodIntroHeard.Lock()
-	defer gopodIntroHeard.Unlock()
-	var out []map[string]bool
-	for host, s := range gopodIntroHeard.by {
-		if host != who {
-			out = append(out, s...)
-		}
-	}
-	return out
-}
-
-func gopodIntroHeardAdd(who string, said []map[string]bool) {
-	if !gopodCommCheckRunning.Load() {
-		return
-	}
-	gopodIntroHeard.Lock()
-	gopodIntroHeard.by[who] = said
-	gopodIntroHeard.Unlock()
-}
-
-// gopodIntroHeardReset: a new comm check, a clean slate.
-func gopodIntroHeardReset() {
-	gopodIntroHeard.Lock()
-	gopodIntroHeard.by = map[string][]map[string]bool{}
-	gopodIntroHeard.Unlock()
 }
 
 // gopodVoiceNarrationRE: "GOVERLORD's voice, deep and resonant:" - the model describing a voice

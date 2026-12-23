@@ -38,8 +38,7 @@ The GOPOD game:
   DOC and PIP are the host and sidekick at 100%, answering from the same two robots.
 - **Four separate personas - Brobot 1, Brobot 2, DOC, PIP:** Brobot 1 is not DOC and Brobot 2 is not
   PIP. A robot is only the body a persona speaks from. Anything that waits for, names or checks an
-  answer goes by the persona answering (the feed line's `by`), never by the body (`who`). Locked by
-  `TestCommCheckWaitsForThePersona`.
+  answer goes by the persona answering (the feed line's `by`), never by the body (`who`).
 - **A line owns its answerer:** who a line is for is decided once, when its bubble is made (the
   bubble's `to_as`): a key's persona, else the persona the line names, else the body himself. The
   line hands it to his answer, and it answers from him only while that answer lasts - nothing is

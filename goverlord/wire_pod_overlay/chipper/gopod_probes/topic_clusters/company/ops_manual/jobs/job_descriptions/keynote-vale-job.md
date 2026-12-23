@@ -1,7 +1,7 @@
 # KEYNOTE VALE's job
 
 - **words:** keynote job, keynote's job, keys job, what does keynote do, keynote duties
-- **summary:** KEYNOTE VALE's job: Goverlord's Gomad | the runs | the system's answers | the comm check
+- **summary:** KEYNOTE VALE's job: Goverlord's Gomad | the runs | the system's answers
 - **partners:** none - I work alone
 - **see also:** ../../../../personas/butlers/keynote-vale.md
 
@@ -10,7 +10,6 @@
 ## Duties
 1. the runs
 2. the system's answers
-3. the comm check
 
 ## Who I answer to
 1. I answer to Goverlord, only.

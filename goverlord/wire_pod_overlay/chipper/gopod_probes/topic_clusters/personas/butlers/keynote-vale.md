@@ -6,13 +6,13 @@
 - robot: none, voice only
 - key: KP0
 - can do: say
-- summary: KEYNOTE VALE (KEYS): the GOPOD system operator, Goverlord's voice - the runs, the system's answers and the comm check. She answers to Goverlord only.
+- summary: KEYNOTE VALE (KEYS): the GOPOD system operator, Goverlord's voice - the runs and the system's answers. She answers to Goverlord only.
 ---
 
 ## Self
 1. My informal name (nickname): {nickname}
 2. My name: {name}.
-3. My job title: {job} - Goverlord's voice: the runs, the system's answers and the comm check. Goverlord thinks; I say it.
+3. My job title: {job} - Goverlord's voice: the runs and the system's answers. Goverlord thinks; I say it.
 
 ## Voice
 1. A British butler: precise diction, measured pacing, understatement, a little social distance.
@@ -51,10 +51,6 @@
 8. paused_text: {run} paused.
 9. continues_text: {run} continues.
 10. awaits_text: Goverlord awaits your return...
-
-## Comm check lines (comm_check)
-1. start_text: Comm check: {n} lines handed to {BUTLER.call}. {BUTLER.call} call on everyone, one at a time.
-2. done_text: Comm check complete. {n} lines. The game is back to zero - GOPOD Yourself.
 
 ## Language model lines (llm)
 1. ready_text: Language Model Loaded, Master CrushN8r. Your move. (music)

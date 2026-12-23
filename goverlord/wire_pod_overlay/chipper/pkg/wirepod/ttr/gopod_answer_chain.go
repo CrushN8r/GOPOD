@@ -256,11 +256,6 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 		if r, ok := gopodDuoRule(esn); ok && r.NoReminder && !gopodContains(r.KeepReminderTypes, gopodAnswerType(esn, question)) {
 			return raw
 		}
-		if line := gopodGameWelcomeLine(esn); line != "" {
-			logger.Println("BROBOT_REMINDER " + gopodBrobotName(esn) + " (game welcome): " + line)
-			gopodReminderSaid.Store(esn, true)
-			return gopodStitchEndSnippet(line, raw)
-		}
 		if !gopodIsThanks(question) {
 			if line := gopodReminderLineFor(esn, question); line != "" && !gopodBrotherSaid(esn, line) {
 				logger.Println("BROBOT_REMINDER " + gopodBrobotName(esn) + ": " + line)
@@ -394,9 +389,6 @@ func gopodGomadReplyMade(host, text string) (string, error) {
 	if gopodGemmaEyesAsked(host, text) {
 		return gopodGemmaEyesLook(), nil
 	}
-	if gopodCommCheckHandover(host, text) {
-		return "", nil
-	}
 	if line := gopodNonsenseLine(text); line != "" {
 		return line, nil
 	}
@@ -449,15 +441,10 @@ func gopodGomadAnswerEarly(host, sayAs, text string, early *gopodGomadEarlyAnswe
 			logger.Println("GOPOD_PERSONA " + host + ": answer dropped - stop run before it was said")
 			return true
 		}
-		if got := strings.TrimSpace(gopodGotItNamed(host).Text); got != "" && !gopodCommCheckSelf.Load() {
+		if got := strings.TrimSpace(gopodGotItNamed(host).Text); got != "" {
 			gopodReporterSay(sayAs, got, true, true)
 		}
 		gopodGomadBrain(host, sayAs, text)
-		if gopodCommCheckHandover(host, text) {
-			gopodCommCheckCrew(host, sayAs)
-			gopodBrainAdd(gopodCallName(host), text, "answer", "")
-			return true
-		}
 		var reply string
 		var err error
 		seq := gopodStopSeq.Load()

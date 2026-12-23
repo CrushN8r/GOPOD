@@ -15,16 +15,14 @@
 2. where: live at GOPOD, in the room
 3. first: a fresh session - nobody's spoken yet
 4. chat: open chat - anyone can ask anyone
-5. comm_check: the comm check - everyone introduces themselves, one at a time
-6. run: {run} is running - the Brobots perform, the room watches
-7. vibe_chat: playful and curious
-8. vibe_comm_check: proud and formal, a roll call
-9. vibe_run: showtime
-10. pace_minutes: `5`
-11. lively_lines: `6`
-12. pace_lively: `, busy`
-13. pace_quiet: `, quiet`
-14. tension_doc_pip: ` Tension: Doc's authority against Pip's confusion.`
-15. no_topics: nothing yet
-16. visitors: ` Visitors here: {people}.`
-17. played: ` Just played: {run}.`
+5. run: {run} is running - the Brobots perform, the room watches
+6. vibe_chat: playful and curious
+7. vibe_run: showtime
+8. pace_minutes: `5`
+9. lively_lines: `6`
+10. pace_lively: `, busy`
+11. pace_quiet: `, quiet`
+12. tension_doc_pip: ` Tension: Doc's authority against Pip's confusion.`
+13. no_topics: nothing yet
+14. visitors: ` Visitors here: {people}.`
+15. played: ` Just played: {run}.`

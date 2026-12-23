@@ -12,6 +12,6 @@
 ## How it works
 1. Every real question counts for its topic, so the topics people care about most rise to the top.
 2. It works like a brain: a path used often gets stronger, a path left quiet fades.
-3. Only real questions count: not a song run, not a comm check, not an intro, not a thank you.
+3. Only real questions count: not a song run, not an intro, not a thank you.
 4. A question with no card is kept too: it shows what to write next.
 5. Private: people's questions stay on the Jetson. Out loud, KEYNOTE names the topics only.

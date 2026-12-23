@@ -42,8 +42,6 @@ func gopodSessionAura() string {
 	}
 	doing := a["chat"]
 	switch run, running := gopodRunNow(); {
-	case gopodCommCheckRunning.Load():
-		doing = a["comm_check"]
 	case running:
 		doing = strings.ReplaceAll(a["run"], "{run}", run.Name)
 	case len(recs) == 0:
@@ -51,8 +49,6 @@ func gopodSessionAura() string {
 	}
 	vibe := a["vibe_chat"]
 	switch {
-	case gopodCommCheckRunning.Load():
-		vibe = a["vibe_comm_check"]
 	case gopodRunActive():
 		vibe = a["vibe_run"]
 	}

@@ -51,7 +51,7 @@ func gopodSystemTour() string {
 			here := gopodPageHere()
 			gopodReporterSay(role, text, true, here)
 			if here {
-				gopodCommCheckWaitQuiet(gopodSecondsToDuration(gopodBrobotsSettings.SystemTour.QuietSeconds), 60*time.Second)
+				gopodWaitQuiet(gopodSecondsToDuration(gopodBrobotsSettings.SystemTour.QuietSeconds), 60*time.Second)
 			}
 			return true
 		}
@@ -63,7 +63,7 @@ func gopodSystemTour() string {
 			here := gopodPageHere()
 			gopodSayLinesInBubble(role, lines, here)
 			if here {
-				gopodCommCheckWaitQuiet(gopodSecondsToDuration(gopodBrobotsSettings.SystemTour.QuietSeconds), 60*time.Second)
+				gopodWaitQuiet(gopodSecondsToDuration(gopodBrobotsSettings.SystemTour.QuietSeconds), 60*time.Second)
 			}
 		}
 		say(gopodBrobotsSettings.SystemTour.EndText)

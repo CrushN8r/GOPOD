@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// The comm check's "Next up, DOC!" (KP1) was answered by Brobot 1 as himself: per-body marks
+// A numpad line's "Next up, DOC!" (KP1) was answered by Brobot 1 as himself: per-body marks
 // (called, dial at 0%) outlived their lines and crossed. A line now carries who it's for, from its
 // bubble to its answer, and nothing else decides.
 func TestLineOwnsItsAnswerer(t *testing.T) {

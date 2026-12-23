@@ -91,7 +91,7 @@ The control lane never waits for a turn. It shifts the chain the moment it's sen
 ### 20.5 The chain: the master chat queue
 
 - Everything the chat shows belongs to a **turn**: a question and its answers, a run from
-  check-in to check-out, the tour, the comm check.
+  check-in to check-out, the tour.
 - **Turns run one at a time, each to its end.** A run's own lines are its turn's nested queue,
   stamped with its number.
 - **A run's check-in takes its turn at once**, without waiting for the line that started it.
@@ -157,7 +157,7 @@ style. Every participant answers from the same clean, code-made memory:
 - **Cards fill the settings:** a card section naming a settings place in brackets
   (`## Run lines (session)`) is that place's one source; Wire-Pod lays it over at start.
 - **Clean:** a record is made by code, never by the model. Every prompt's brain is logged
-  (`GOPOD_BRAIN`); `system-brain` shows the chain; the comm check is the diagnostic run.
+  (`GOPOD_BRAIN`); `system-brain` shows the chain.
 
 ---
 

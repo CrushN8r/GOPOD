@@ -36,11 +36,6 @@ func gopodStopRuns(why string) bool {
 		logger.Println("GOPOD_STOP_RUN " + why + ": the tour stops")
 		stopped = true
 	}
-	if gopodCommCheckRunning.Load() {
-		gopodCommCheckStop.Store(true)
-		logger.Println("GOPOD_STOP_RUN " + why + ": the comm check stops")
-		stopped = true
-	}
 	if n := gopodLineQueueClear(); n > 0 {
 		logger.Println("GOPOD_STOP_RUN " + why + ": " + strconv.Itoa(n) + " waiting questions dropped")
 	}
@@ -62,7 +57,7 @@ func gopodWaitRunsStopped() {
 	logger.Println("GOPOD_STOP_RUN runs closed out")
 }
 
-// GopodEscape: the page's Esc - a run going (a song, a draft, the tour, the comm check) stops, as
+// GopodEscape: the page's Esc - a run going (a song, a draft, the tour) stops, as
 // stop run does, and Goverlord says session.
 func GopodEscape() bool {
 	defer gopodTurnOwn(0)()
@@ -80,7 +75,7 @@ func GopodEscape() bool {
 }
 
 // gopodStoppedSay: Goverlord's session.stopped_text for a stop with no song run to check out (the
-// tour, the comm check) - a song run says it at its check-out.
+// tour) - a song run says it at its check-out.
 func gopodStoppedSay() {
 	defer gopodTurnOwn(0)()
 	GopodSystemSayHeard(gopodRunText(gopodBrobotsSettings.Session.StoppedText, ""), 0)

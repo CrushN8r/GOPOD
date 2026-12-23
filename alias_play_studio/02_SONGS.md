@@ -100,7 +100,7 @@ from inside other runs.
 
 | Golden sequence | Lives in | Called by |
 |---|---|---|
-| Wake both | the `wake_both` note (`run_wake_both`, the song runner) | every Brobot song's first step; the comm check (Wire-Pod) |
+| Wake both | the `wake_both` note (`run_wake_both`, the song runner) | every Brobot song's first step |
 | Brobots ready | the `brobots_ready_together` note; and its own song, `06_brobots_ready` | the bingo test, the nap, `06_brobots_ready` |
 | Exit | the `exit` note | every Brobot song's last step |
 | LLM warming, the opener | its own song, `00_llm_warming` (from `_new_song/_llm_warm/`) | Wire-Pod at every start (`llm.opener_song_id`) |

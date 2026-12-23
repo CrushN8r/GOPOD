@@ -633,7 +633,7 @@ func gopodQuestionFactsFor(esn, userMessage string) string {
 				}
 			}
 		}
-		if packets := loadScenarioPacketsForMessage(userMessage); len(packets) > 0 && !gopodCommCheckRunning.Load() {
+		if packets := loadScenarioPacketsForMessage(userMessage); len(packets) > 0 {
 			if _, point := gopodCoverageRevealFor(packets[0].Name, packets[0].Content, userMessage); point != "" { // "introduce yourself!" wins who we are
 				notice["points"] = append(notice["points"], gopodNoticePoint(packets[0].Name, packets[0].Content, point))
 			}

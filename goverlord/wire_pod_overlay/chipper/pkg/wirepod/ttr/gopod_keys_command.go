@@ -8,8 +8,8 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/vars"
 )
 
-// One route to KEYS for every command: "system-comm-check" and "start bingo test" also work in
-// plain words - "Hey KEYS, do a comm check", "bingo test please". The line is a command only when
+// One route to KEYS for every command: "system-tour" and "start bingo test" also work in
+// plain words - "Hey KEYS, do a system tour", "bingo test please". The line is a command only when
 // it is the command's name and nothing else but filler (keys_command.filler); anything more stays
 // chat. Said to anyone else, the line goes to KEYS (keys_command.redirect_text); a one-word command
 // ("tour", "status") only when said to KEYS himself.
@@ -26,7 +26,7 @@ func gopodKeysCommandWords(text string) []string {
 	return strings.Fields(text)
 }
 
-// gopodKeysCommand: the command a plain-words line is ("system-comm-check", "start bingo test"), and
+// gopodKeysCommand: the command a plain-words line is ("system-tour", "start bingo test"), and
 // how many words its name has; "" when the line is more than a command, or already in its own form.
 func gopodKeysCommand(text string) (string, int) {
 	t := strings.TrimSpace(text)

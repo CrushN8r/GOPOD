@@ -667,29 +667,6 @@ type gopodBrobotsSettingsFile struct {
 		Folder   string                        `json:"folder"`
 		Personas map[string]gopodPersonaChains `json:"personas"`
 	} `json:"persona_chains"`
-	CommCheck struct {
-		Keys   []string `json:"keys"`
-		Rounds []struct {
-			Text  string   `json:"text"`
-			Keys  []string `json:"keys"`
-			Asker string   `json:"asker"`
-			Self  bool     `json:"self"`
-		} `json:"rounds"`
-		Crew           []string `json:"crew"`
-		QuietSeconds   float64  `json:"quiet_seconds"`
-		LineMaxSeconds float64  `json:"line_max_seconds"`
-		RecordSeconds  float64  `json:"record_seconds"`
-		StartText      string   `json:"start_text"`
-		DoneText       string   `json:"done_text"`
-		AllName        string   `json:"all_name"`
-		Song           string   `json:"song"`
-		Wake           bool     `json:"wake"`
-		GameWelcome    struct {
-			By       string              `json:"by"`
-			Base     string              `json:"base"`
-			Flavours map[string][]string `json:"flavours"`
-		} `json:"game_welcome"`
-	} `json:"comm_check"`
 	RoastDial struct {
 		Level  int `json:"level"`
 		Levels []struct {
@@ -939,7 +916,6 @@ type gopodBrobotsSettingsFile struct {
 		PageHiddenFile       string            `json:"page_hidden_file"`
 		AwaitsText           string            `json:"awaits_text"`
 		PagePresentSeconds   float64           `json:"page_present_seconds"`
-		CommCheckWaitSeconds float64           `json:"comm_check_wait_seconds"`
 		RunNames             map[string]string `json:"run_names"`
 	} `json:"session"`
 	NativeCube struct {
@@ -1173,7 +1149,6 @@ func loadGOPODBrobotsSettings() gopodBrobotsSettingsFile {
 	}
 	gopodHeadCards = s.TopicClusters.HeadCards
 	gopodApplyChaptersFolder(&s)
-	gopodApplyCommCheckSong(&s)
 	gopodApplyGameRuns(&s)
 	gopodApplyPersonaProfiles(&s)
 	gopodApplyNicknames(&s)

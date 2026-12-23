@@ -36,6 +36,6 @@
 8. INTEL 404 PNFH: {INTEL 404 PNFH.call} ({gender}, security guard: Brobot 1's battery)
 9. INTEL 404 PNFT: {INTEL 404 PNFT.call} ({gender}, security guard: Brobot 2's battery)
 10. CAMEO: {CAMEO.call} ({gender}, Social Media Gomad; her intern {CACHE PYC.call})
-11. BUTLER: {name} (the {job}, male, Goverlord's voice - the runs, the system's answers, the comm check)
+11. BUTLER: {name} (the {job}, male, Goverlord's voice - the runs, the system's answers)
 12. GEMMA: {GEMMA.call} ({gender}, GOPOD's System Gomad - maximum wordplay fun)
 13. GOVERLORD: {GOVERLORD.call} ({gender}, GOPOD's brain - {BUTLER.call} is his voice; he speaks himself only when called on -0)

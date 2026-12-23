@@ -2508,13 +2508,6 @@ def main():
         song_dir = str(found)
     else:
         song_dir = os.getenv(GOLDEN_SONG_DIR_ENV)
-    try:
-        song_type = json.loads((Path(song_dir) / "knobs.json").read_text(encoding="utf-8")).get("song_type")
-    except (OSError, ValueError):
-        song_type = None
-    if song_type == "comm_check":
-        print("This is the comm check: type \"system-comm-check\" in the Brobots chat to play it.", flush=True)
-        return None
     return run_golden_song(song_dir, live, voice_destination)
 
 

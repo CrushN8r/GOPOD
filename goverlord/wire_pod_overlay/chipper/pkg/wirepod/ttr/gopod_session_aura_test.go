@@ -47,33 +47,6 @@ func TestSpeechTidy(t *testing.T) {
 	}
 }
 
-// TestCommCheckCrewLive: the crew bubble from the company folders - whatever they're called: every
-// persona in one crew line, KEYS marked, the company named, no slot left unfilled.
-func TestCommCheckCrewLive(t *testing.T) {
-	keys := gopodBrobotsSettings.SystemBubble.VoicePersona
-	got := gopodCommCheckCrewLines(keys)
-	all := strings.Join(got, "\n")
-	if strings.Contains(all, "{") || !strings.Contains(all, "(Myself)") || !strings.Contains(all, "Company: MATH AFTERMATH NEWS") {
-		t.Fatalf("crew bubble:\n%s", all)
-	}
-	// the chain of command's top, each crew named by its folder's head card
-	if !strings.Contains(all, "--- Company Crew --- CRUSHN8R\n--- Goverlord Crew --- GOVERLORD\n--- Gomad Crew --- KEYS (Myself)") {
-		t.Fatalf("top crews:\n%s", all)
-	}
-	for _, who := range []string{"DOC", "PIP", "Brobot 1", "Brobot 2", "CHALK", "GEMMA", "INTEL 404 PNFH"} {
-		n := 0
-		for _, l := range got {
-			if strings.HasPrefix(l, "--- ") && strings.Contains(l, gopodPersonaNick(who)) {
-				n++
-			}
-		}
-		if n != 1 {
-			t.Fatalf("%s is in %d crew lines:\n%s", who, n, all)
-		}
-	}
-	t.Log("\n" + all)
-}
-
 // TestReminderLead: where the reminders' ride starts.
 func TestReminderLead(t *testing.T) {
 	labels := gopodBrobotsSettings.Chapters.TopicLabels

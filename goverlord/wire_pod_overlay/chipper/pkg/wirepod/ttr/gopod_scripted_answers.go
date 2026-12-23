@@ -267,10 +267,6 @@ func gopodReporterHost(who string) string {
 	return ""
 }
 
-// gopodScriptQuestionReader: the reporter who reads this line - the comm check's asker - or "".
-func gopodScriptQuestionReader(to, text string) string {
-	return gopodCommCheckAsker(text)
-}
 
 // gopodScriptMovePhrases: the playing draft's move phrases (gopodJoinPieces).
 func gopodScriptMovePhrases() []string {

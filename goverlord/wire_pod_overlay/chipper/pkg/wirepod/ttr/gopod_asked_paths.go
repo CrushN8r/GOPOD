@@ -109,8 +109,8 @@ func gopodAskedNorm(text string) string {
 
 // gopodAskedCounts: a real question - not a run's, a check's, an intro, a thanks, or nonsense.
 func gopodAskedCounts(question, kind string) bool {
-	return kind == "answer" && strings.TrimSpace(question) != "" && !gopodRunActive() && !gopodCommCheckRunning.Load() &&
-		!gopodCommCheckSelf.Load() && !gopodRunCheckSilent() && !gopodIsIntro(question) && !gopodIsThanks(question) &&
+	return kind == "answer" && strings.TrimSpace(question) != "" && !gopodRunActive() &&
+		!gopodRunCheckSilent() && !gopodIsIntro(question) && !gopodIsThanks(question) &&
 		gopodNonsenseLine(question) == "" && !gopodAsksMostAsked(question)
 }
 

@@ -170,8 +170,8 @@ after an edit. The face photo as a prize is not built yet. `system-faces` lists 
 
 ### 7.7 Who answers: addressing and All
 
-- **One route to KEYS for every command.** `system-comm-check` and `start bingo test` also work in
-  plain words, typed or said: "Hey KEYS, do a comm check", "bingo test please". A line is a command
+- **One route to KEYS for every command.** `system-tour` and `start bingo test` also work in
+  plain words, typed or said: "Hey KEYS, do a system tour", "bingo test please". A line is a command
   only when it is the command's name and nothing else but filler words (`keys_command.filler`);
   anything more ("I love the bingo test") stays chat. Said to anyone else, a command of two words
   or more goes to KEYS, with a Terminal note ("Brobots → KEYS: start bingo test",
@@ -597,8 +597,8 @@ line:
   Commands (system-, stop run, thanks, skip, start ...) never wait. A new line clears only the opened
   bubble of whoever it's to, so a reply still on its way keeps its own. `TestLineQueue`.
   A line that has to wait says so at once in a Terminal bubble (`line_queue.waiting_text`: "⏳
-  Waiting: {line} - after: {now}"), never silent. The tour and the comm check go one at a time: typed
-  one after the other, the second waits for the first to finish. The page replay
+  Waiting: {line} - after: {now}"), never silent. The tour goes one at a time: typed
+  twice, the second waits for the first to finish. The page replay
   lists each bubble kind with its parts in order - one kind built more than one way shows up there
   (BUBBLE TEMPLATE CHECK).
 - **The skip gate** (`skip_gate`): every skip (Esc, numpad /, the menu, typed or
@@ -611,8 +611,8 @@ line:
   and the opening not over yet = open.
   The gate stays open once opened - every skip works, not only the first. A skip shows every
   waiting voiced line whole (not the Brobots' own), Goverlord's lines included, and ends once the
-  page's queue is empty. `stop run` (or `stop all runs`) is global: it stops a run, the tour and
-  the comm check (one waiting its turn too), clears the line queue - a question already held or
+  page's queue is empty. `stop run` (or `stop all runs`) is global: it stops a run and the tour
+  (one waiting its turn too), clears the line queue - a question already held or
   being answered included - ends any wait for a line to be heard, and skips the page.
 - **GOLDEN voice start**: every made voice plays the same way - its bubble shown,
   then its length and its word times (`.words.json`) loaded (up to `VOICE_READY_MAX_MS`),

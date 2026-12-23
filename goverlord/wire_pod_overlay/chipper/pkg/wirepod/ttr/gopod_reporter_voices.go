@@ -673,19 +673,10 @@ func gopodReporterReadsOperator(text, how, to string) {
 	if gopodReporterVoice(gopodOperatorVoiceHost) != "" {
 		host = gopodOperatorVoiceHost
 	}
-	asker := gopodCommCheckAsker(text)
-	if asker != "" {
-		host = asker
-		if gopodReporterVoice(host) == "" {
-			host = gopodBrobotsSettings.SignOff.SystemRole
-		}
-	}
 	for _, from := range rv.ReadLinesFrom {
 		if from == how {
-			if asker == "" {
-				if gopodMicVoiceSay(host, text) {
-					return
-				}
+			if gopodMicVoiceSay(host, text) {
+				return
 			}
 			gopodReporterSay(host, text, false, true)
 			return

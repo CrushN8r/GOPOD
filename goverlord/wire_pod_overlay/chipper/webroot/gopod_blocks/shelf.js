@@ -35,7 +35,7 @@ const stepOf = (block) => {
 };
 const stepBlock = ({ step, text }) => ({ type: "step", extraState: { step, text } });
 
-// A song that plays from the page: an ordinary one with steps. The others have their own start (the nap video, the comm check).
+// A song that plays from the page: an ordinary one with steps. The others have their own start (the nap video).
 const plays = (s) => s.knobs.song_type === "bingo_capture" && s.steps.length > 0;
 const label = (text, most = 100) => new Blockly.FieldLabel(text.length > most ? text.slice(0, most - 3) + "..." : text);
 Blockly.Blocks.shelf_song = {

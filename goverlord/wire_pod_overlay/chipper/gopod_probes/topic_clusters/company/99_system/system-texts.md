@@ -8,11 +8,6 @@
 ## System reload (system_text)
 1. system_reload.read_again: cards read again: {chapters} chapters - the game, value points and reminders as they are now
 
-## Comm check (system_text)
-1. comm_check.system_comm_check_a_run: system-comm-check: a run is going - try again after it
-2. comm_check.system_comm_check_already_running: system-comm-check: already running
-3. comm_check.system_comm_check_comm_check: system-comm-check: comm_check.rounds is empty
-
 ## Robot call (system_text)
 1. robot_call.didn_t_wake_no_behavior: didn't wake (no behavior control in 8 s - asleep on the charger, or off?)
 2. robot_call.not_connected_to_wire_pod: not connected to Wire-Pod

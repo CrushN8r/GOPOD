@@ -99,7 +99,7 @@ func gopodBrainFact(self string) string {
 
 // gopodBrainMemory: the note of this question asked before (asked_before), "" for none.
 func gopodBrainMemory(question string) string {
-	if gopodCommCheckRunning.Load() || gopodIsIntro(question) || gopodIsThanks(question) || gopodExperienceAsked(question) != nil {
+	if gopodIsIntro(question) || gopodIsThanks(question) || gopodExperienceAsked(question) != nil {
 		return "" // an experience is answered from the run's own lines, never an earlier answer
 	}
 	r, ok := gopodBrainAskedBefore(question)
@@ -212,7 +212,7 @@ func gopodBrainWithin(recs []gopodBrainRecord, minutes float64) []gopodBrainReco
 	return out
 }
 
-// gopodBrainReset: a new chain (the thanks ending, the comm check's end).
+// gopodBrainReset: a new chain (the thanks ending).
 func gopodBrainReset(keepPerformed ...bool) {
 	gopodBrainChain.Lock()
 	var kept []gopodBrainRecord
@@ -359,7 +359,7 @@ func gopodBrainFacts(self, question string) map[string]string {
 		m["{voices}"] = "" // an intro's brain is its FACT line alone - it already says who and what
 		m["{who}"], m["{what}"] = "", ""
 	}
-	if gopodCommCheckRunning.Load() || gopodIsIntro(question) {
+	if gopodIsIntro(question) {
 		m["{fact}"] = gopodBrainIntroFact(m)
 	} else if e := gopodExperienceFacts(gopodBrobotESN(self), question); len(e) > 0 {
 		m["{fact}"] = e[0]
@@ -391,9 +391,6 @@ const gopodIntroFactAsk = "Introduce yourself"
 func gopodBrainIntroFact(m map[string]string) string {
 	var out []string
 	for _, piece := range gopodBrobotsSettings.BrainChain.IntroFact {
-		if gopodCommCheckRunning.Load() && strings.Contains(piece, "{my_company}") && len(gopodBrobotsSettings.CommCheck.Crew) > 0 {
-			continue
-		}
 		keep := true
 		for k, v := range m {
 			if strings.Contains(piece, k) && strings.TrimSpace(v) == "" {
@@ -604,7 +601,7 @@ func gopodBrainSources(self, question string) string {
 
 func gopodBrainSourcesLooked(self, question string) string {
 	var out []string
-	if gopodCommCheckRunning.Load() || gopodIsIntro(question) {
+	if gopodIsIntro(question) {
 		out = append(out, filepath.Base(gopodPersonaProfileFile(self)))
 		if self == gopodBrobotsSettings.SystemBubble.VoicePersona && len(gopodBrobotsSettings.CompanyIntro.Lines) > 0 {
 			if f := gopodTopicTreeFind("math-aftermath-news-channel.md"); f != "" {
@@ -707,7 +704,7 @@ func gopodBrainTime() string {
 // brain bubble shows and every prompt gets.
 func gopodBrainLines(self, question string, skip ...string) []string {
 	facts := gopodBrainFacts(self, question)
-	// who he is and who he works with (intro_lines) only in the comm check or an intro; any other
+	// who he is and who he works with (intro_lines) only in an intro; any other
 	// line's brain is its own thinking (lines).
 	var out []string
 lines:

@@ -125,9 +125,9 @@ func gopodGoverlordAnswer(answer string) bool {
 	return true
 }
 
-// gopodSystemTypo: a system command as typed or said, in its own form - "sysem-comm-check" (a first
-// word within two letters of "system", before its "-") and "system comm check" (said, no dashes:
-// a system menu command's words, system_menu) both read as "system-comm-check".
+// gopodSystemTypo: a system command as typed or said, in its own form - "sysem-tour" (a first
+// word within two letters of "system", before its "-") and "system tour" (said, no dashes:
+// a system menu command's words, system_menu) both read as "system-tour".
 func gopodSystemTypo(text string) string {
 	if spoken := gopodSystemSpoken(text); spoken != "" {
 		return spoken
@@ -139,7 +139,7 @@ func gopodSystemTypo(text string) string {
 	return "system-" + rest
 }
 
-// gopodSystemSpoken: "system comm check" (the mic's words) as "system-comm-check" - its first word
+// gopodSystemSpoken: "system tour" (the mic's words) as "system-tour" - its first word
 // "system" (within two letters), then a system menu command's words, the longest that fits, then
 // the rest as said; "" when it's none.
 func gopodSystemSpoken(text string) string {

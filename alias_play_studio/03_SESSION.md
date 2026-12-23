@@ -76,7 +76,7 @@ replays wait before their next step ("Goverlord awaits your return..."); a timed
 
 ## Stop, skip, replay
 - `stop run` (or `stop all runs`) stops everything going - a song at its next safe spot, the tour,
-  the comm check, waiting questions - and says "Run stopped."; `stop session` stops a replay.
+  waiting questions - and says "Run stopped."; `stop session` stops a replay.
 - **Skip** the reporters' warm-up lines: Esc, the numpad's `/`, a typed or spoken "skip", or
   `system-skip`. Managers and Brobots are never skipped.
 - `replay <name>` plays a saved session's score back through the live chat; a replay is never

@@ -79,9 +79,6 @@ func TestSongFoldersFollowTheStandard(t *testing.T) {
 				continue // a launched program, not a step song (the Bingo game)
 			}
 			known := gopodEngineNotes
-			if k.SongType == "comm_check" {
-				known = gopodCommCheckNotes
-			}
 			if k.SongType == "llm_warm" {
 				known = gopodOpenerNotes
 			}

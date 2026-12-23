@@ -14,7 +14,7 @@
 6.   system-lingo-improver             the lingo improver page: pick a voice, hear a spelling, keep it
 7.   system-topic [<topic> ...]        a chapter topic: words, points (say lines), label, reminder, pictures
 8.   system-skip                       skip the voiced lines playing - in the tour, on to the next scripture (from Voices ready on)
-9.   Esc                               exit the run going (a song, the tour, the comm check); with none, skip
+9.   Esc                               exit the run going (a song, the tour); with none, skip
 10.   system-restart                    a forced restart, like wpr 2 (speaker + mic set); the page reloads itself
 11.   system-audit                      the full audit, no robots called: files, Go tests, web page, phone app, every test, the log
 12.   system-score <song>               a song's score: every step and its words
@@ -64,8 +64,7 @@
 56.   system-probers-make               the probe maker: a prober for every value point, checked - probers_made_001.txt, to mic-record for the demo
 57.   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
 58.   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
-59.   system-comm-check                 the pre-show comm check: the whole numpad held in turn (KP0 the Butler, KP1-KP9, * All), live - who they are, about vs all about, each other, the interns
-60.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
-61.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
-62.   system-reload                     the cards read again now - a card change is live without a restart
-63.   system-help                       this list
+59.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
+60.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
+61.   system-reload                     the cards read again now - a card change is live without a restart
+62.   system-help                       this list

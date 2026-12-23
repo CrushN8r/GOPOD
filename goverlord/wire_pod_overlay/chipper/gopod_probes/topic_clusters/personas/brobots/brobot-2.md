@@ -30,9 +30,6 @@
 1. Basically the shared Wire-Pod Ollama prompt (../show/brobots.md): cute bratty GOPOD reps.
 2. (to come)
 
-## My game welcome (comm_check.game_welcome.flavours)
-1. Brobot 2: Hey, that reminds me... Congrats, bro! You made it through the whole intro without one nap!! Welcome to the GOPOD game - let's-a gooo!! | Hey, that reminds me... Party animals, you stayed awake!! That's a win already - welcome to the GOPOD game! | Hey, that reminds me... Whoa, nobody fell asleep!! Level unlocked, bro - welcome to the GOPOD game!
-
 ## The name
 1. Brobots are Bro! Bots - brother robots and party bros (../show/brobots.md).
 

@@ -79,7 +79,7 @@ func TestChunksAreWholeSentences(t *testing.T) {
 	}
 }
 
-// the comm check stopped while Git Repo's answer was being made; it came 2 minutes later and
+// a run stopped while Git Repo's answer was being made; it came 2 minutes later and
 // played): a stop run while a Gomad's answer is made drops it - nothing is said.
 func TestStopDropsGomadAnswerBeingMade(t *testing.T) {
 	ask := gopodPersonaAsk
@@ -336,21 +336,8 @@ func TestIntroDropsTheModelsRepeats(t *testing.T) {
 	}
 }
 
-// KEYS and GEMMA ended with Goverlord's "Few words, each one final."; "GOVERLORD's voice deep and
-// resonant:"): one persona's intro line is never another's, and a voice described is never said.
-func TestIntroNeverRepeatsAnother(t *testing.T) {
-	was := gopodCommCheckRunning.Swap(true)
-	defer func() { gopodIntroHeardReset(); gopodCommCheckRunning.Store(was) }()
-	gopodIntroHeardAdd("GOVERLORD", []map[string]bool{gopodContentWords("Few words, each one final.")})
-	for _, who := range []string{"BUTLER", "GEMMA"} {
-		if gopodIntroGuide(who) == "" {
-			continue
-		}
-		got := gopodIntroWrap(who, "I keep GOPOD running. Few words, each one final.")
-		if strings.Contains(got, "Few words") {
-			t.Errorf("%s kept Goverlord's line: %q", who, got)
-		}
-	}
+// "GOVERLORD's voice deep and resonant:" - a voice described is never said.
+func TestIntroNeverNarratesAVoice(t *testing.T) {
 	if got := gopodVoiceNarrationRE.ReplaceAllString("GOVERLORD's voice deep and resonant: I am the brain.", ""); got != "I am the brain." {
 		t.Errorf("narration kept: %q", got)
 	}

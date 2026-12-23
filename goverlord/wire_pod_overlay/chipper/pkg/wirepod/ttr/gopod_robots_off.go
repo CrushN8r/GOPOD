@@ -316,11 +316,8 @@ func gopodSystemRunCheck(text string) string {
 		go func() {
 			GopodChatFeedAdd(role, rc.UnmuteMarker)
 			for _, e := range lines {
-				if gopodCommCheckStop.Load() {
-					return
-				}
 				gopodChatFeedAddEventVia(e.Who, e.To, e.By, e.Via, e.Text)
-				gopodCommCheckWaitPage(gopodFeedLastID(), time.Duration(rc.ReplayWaitSeconds*float64(time.Second)))
+				gopodWaitPage(gopodFeedLastID(), time.Duration(rc.ReplayWaitSeconds*float64(time.Second)))
 			}
 		}()
 		return gopodSystemText("run_check.replay", "lines", strconv.Itoa(len(lines)))

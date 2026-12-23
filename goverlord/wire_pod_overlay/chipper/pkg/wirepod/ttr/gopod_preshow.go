@@ -9,24 +9,26 @@ import (
 // gopodPreshowLine: system-test-preshow.
 func gopodPreshowLine() (bool, string) {
 	var parts, problems []string
-	lines := gopodCommCheckLines()
-	keys := map[string]bool{}
-	for _, l := range lines {
-		_, target, err := gopodNumpadBrobot(l[0])
+	keys := map[string]bool{} // each numpad key's mapping: it routes, and a persona on it has a prompt
+	for _, k := range gopodNumpadLiveKeys() {
+		_, target, err := gopodNumpadBrobot(k)
 		if err != nil {
-			problems = append(problems, l[0]+": "+err.Error())
+			problems = append(problems, k+": "+err.Error())
 			continue
 		}
-		keys[l[0]] = true
+		if target == gopodTypedSystem || strings.EqualFold(k, gopodNumpadAllKey) {
+			continue
+		}
+		keys[k] = true
 		if strings.HasPrefix(target, gopodPersonaMark) {
 			if host := strings.TrimPrefix(target, gopodPersonaMark); strings.TrimSpace(gopodPersonaPrompt(host)) == "" {
-				problems = append(problems, l[0]+": "+host+"'s prompt is empty")
+				problems = append(problems, k+": "+host+"'s prompt is empty")
 			}
 		}
 	}
-	parts = append(parts, fmt.Sprintf("comm check: %d lines, keys %d/9 routed", len(lines), len(keys)))
+	parts = append(parts, fmt.Sprintf("numpad: keys %d/9 routed", len(keys)))
 	if len(keys) < 9 {
-		problems = append(problems, fmt.Sprintf("comm check reaches %d of 9 keys", len(keys)))
+		problems = append(problems, fmt.Sprintf("the numpad reaches %d of 9 keys", len(keys)))
 	}
 	saved := gopodBrobotsSettings.DocBS
 	gopodBrobotsSettings.DocBS.SlotPrompt = "" // no model: the fallback slots

@@ -161,7 +161,7 @@ func TestLingoImproverVoices(t *testing.T) {
 	}
 }
 
-// KP0 with NumLock off is Goverlord (the system), not asked in the comm check; a typed line to KP0
+// KP0 with NumLock off is Goverlord (the system); a typed line to KP0
 // with NumLock on reaches KEYS.
 func TestKP0OffIsGoverlord(t *testing.T) {
 	label, target, err := gopodNumpadBrobot("KP0off")
@@ -181,13 +181,13 @@ func TestKP0OffIsGoverlord(t *testing.T) {
 
 // a system command typed to KEYS (+0) runs, as on -0.
 func TestKeysTakesSystemCommands(t *testing.T) {
-	if k, ok := gopodTypedKey("kp:0"); !ok || k != "KP0" || !gopodSystemCommandMatch("system-comm-check") {
+	if k, ok := gopodTypedKey("kp:0"); !ok || k != "KP0" || !gopodSystemCommandMatch("system-tour") {
 		t.Fatalf("kp:0 -> %q %v", k, ok)
 	}
 }
 
-// LOCKED: one route to KEYS - a command in plain words is the command ("Hey KEYS, do a comm
-// check", "bingo test please"); a line with more than the command's name and filler stays chat; to
+// LOCKED: one route to KEYS - a command in plain words is the command ("Hey KEYS, do a system
+// tour", "bingo test please"); a line with more than the command's name and filler stays chat; to
 // anyone else only a command of two words or more goes, and the old forms are left as they are.
 func TestKeysPlainWordsCommands(t *testing.T) {
 	oldIntents, oldExist := vars.CustomIntents, vars.CustomIntentsExist
@@ -196,14 +196,13 @@ func TestKeysPlainWordsCommands(t *testing.T) {
 	vars.CustomIntentsExist = true
 	keys := gopodKeysTarget()
 	for line, want := range map[string]string{
-		"Hey KEYS, do a comm check":   "system-comm-check",
-		"comm check":                  "system-comm-check",
+		"Hey KEYS, do a system tour":  "system-tour",
 		"bingo test please":           "start bingo test",
 		"KEYS, start the tour":        "system-tour",
 		"status":                      "system-status",
 		"I love the bingo test":       "",
-		"how was the comm check":      "",
-		"system-comm-check":           "",
+		"how was the tour":            "",
+		"system-tour":                 "",
 		"start bingo test":            "",
 		"what's the weather in Tokyo": "",
 	} {
@@ -380,8 +379,8 @@ func TestAnyPersonaKey(t *testing.T) {
 
 // a near "system-" is read as one.
 func TestSystemTypo(t *testing.T) {
-	for in, want := range map[string]string{"sysem-comm-check": "system-comm-check", "sytsem-tour": "system-tour", "system-tour": "system-tour", "hello-there": "hello-there",
-		"system comm check": "system-comm-check", "System comm check.": "system-comm-check", "sistem tour": "system-tour", "system is cool": "system is cool"} {
+	for in, want := range map[string]string{"sysem-tour": "system-tour", "sytsem-tour": "system-tour", "system-tour": "system-tour", "hello-there": "hello-there",
+		"system tour": "system-tour", "System tour.": "system-tour", "sistem tour": "system-tour", "system is cool": "system is cool"} {
 		if got := gopodSystemTypo(in); got != want {
 			t.Errorf("%q -> %q, want %q", in, got, want)
 		}

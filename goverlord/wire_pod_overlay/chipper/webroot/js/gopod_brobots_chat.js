@@ -1231,7 +1231,6 @@
               personaVoiceOf[k] = p.voice_of || "";
             });
             if (settings.numpad_ptt) { numpad.cfg = settings.numpad_ptt; if (numpad.map) { relabelPicker(); } }
-            if (settings.comm_check && settings.comm_check.record_seconds) { commCheckRecordSeconds = settings.comm_check.record_seconds; }
             if (settings.system_menu) { systemMenuData = settings.system_menu.groups || []; systemMenuIntro = settings.system_menu.intro || ""; systemMenuLook = settings.system_menu.look || {}; systemMenuCopy = settings.system_menu.copy || systemMenuCopy; }
             var runCards = (settings.game && settings.game.runs) || [];
             systemMenuData = systemMenuData.map(function (g) {
@@ -3984,7 +3983,7 @@
             if (restoringChat) { done(); return; }
             if (/^Brobot [12]$/.test(simWho) && sim[3]) { brobotTo[simWho] = sim[3]; }
             var simSt = systemStatus(numpadText("hold", { key: simKey, brobot: simWho }), 0, simWho);
-            var holdMs = ((numpad.cfg && numpad.cfg.min_hold_seconds) || 0.5) * 1000, recMs = (commCheckRecordSeconds || 2) * 1000;
+            var holdMs = ((numpad.cfg && numpad.cfg.min_hold_seconds) || 0.5) * 1000, recMs = ((numpad.cfg && numpad.cfg.record_seconds) || 2) * 1000;
             setTimeout(function () {
               simSt.set(numpadText("recording", { brobot: simWho }));
               setTimeout(function () {
@@ -4479,7 +4478,7 @@
         if (goneAfterMs) { api.done(goneAfterMs); }
         return api;
       }
-      var numpadOpStatus = null, commCheckRecordSeconds = 2;
+      var numpadOpStatus = null;
       var visualBoard = null, visualBusy = false;
       function visualTurn(dir) {
         if (visualBusy) { return; }

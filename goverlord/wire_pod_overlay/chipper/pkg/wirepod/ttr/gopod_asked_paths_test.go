@@ -41,9 +41,6 @@ func TestAskedPathsCount(t *testing.T) {
 	nextTurn()
 	gopodAskedNote("CAMEO", "Introduce yourself", "intro", "Hi.")
 	gopodAskedNote("CAMEO", "What do people ask us most?", "answer", "Booking.")
-	gopodCommCheckRunning.Store(true)
-	gopodAskedNote("CAMEO", book, "answer", "x")
-	gopodCommCheckRunning.Store(false)
 	gopodSession.Lock()
 	gopodSession.run = &gopodRun{Name: "bingo", Kind: "song", Started: time.Now()}
 	gopodSession.Unlock()

@@ -36,7 +36,6 @@ On the rig's terminal, one word:
 | Check | How |
 |---|---|
 | Everything, no robot moved | `system-audit` in the chat |
-| Every voice on the numpad, live | `system-comm-check` in the chat (or said to KEYS) |
 | Wire-Pod's own log | `journalctl -u wire-pod` |
 | Robot powered but not ready | a Brobot can be awake before Wire-Pod, and Wire-Pod up before the model is warm: wait for "CrushN8r is Ready" |
 

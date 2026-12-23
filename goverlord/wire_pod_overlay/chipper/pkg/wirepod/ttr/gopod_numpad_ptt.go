@@ -424,7 +424,7 @@ func gopodKeyLine(target, text, how string) error {
 		return nil
 	}
 	if fixed := gopodSystemTypo(text); fixed != text && gopodSystemCommandMatch(fixed) && target == gopodPersonaMark+gopodBrobotsSettings.SystemBubble.VoicePersona {
-		// said to KEYS: "system comm check" runs as typed to him
+		// said to KEYS: "system tour" runs as typed to him
 		logger.Println("GOPOD_PTT said as a system command: " + text + " -> " + fixed)
 		defer gopodCommandFrom(target)()
 		return gopodTypedToSystem(fixed, how)

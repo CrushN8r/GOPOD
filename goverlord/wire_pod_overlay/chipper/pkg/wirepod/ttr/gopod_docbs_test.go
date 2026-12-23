@@ -15,7 +15,6 @@ func TestDocBS(t *testing.T) {
 	gopodGameReset("test")
 	gopodGivenSet(gopodBrobot1ESN, nil)
 	gopodGivenSet(gopodBrobot2ESN, nil)
-	gopodGameWelcomePending.Store(false)          // an earlier comm check's welcome may still hold
 	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called: only Doc goes DocBS
 	gopodBrobotsSettings.DocBS.Chains = nil       // the equation roast, the chain this test checks
 	gopodBrobotsSettings.DocBS.SlotPrompt = ""    // no model in the test: the fallback slots
@@ -253,8 +252,6 @@ func TestBrainChain(t *testing.T) {
 func TestBrainAfterAnswerNotes(t *testing.T) {
 	gopodBrainReset()
 	defer gopodBrainReset()
-	was := gopodCommCheckRunning.Swap(false) // a comm check still running from another test blanks every memory
-	defer gopodCommCheckRunning.Store(was)
 	esn := gopodBrobotESN("Brobot 1")
 	gopodGiven.Lock()
 	saved := gopodGiven.points[esn]

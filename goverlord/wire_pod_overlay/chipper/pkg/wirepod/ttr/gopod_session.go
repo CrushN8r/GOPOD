@@ -77,12 +77,6 @@ func GopodRunStart(name, kind string, pid int) (bool, string) {
 		gopodSessionSay(gopodBrobotsSettings.Session.BusyText)
 		return false, r.Name
 	}
-	if gopodCommCheckRunning.Load() {
-		logger.Println("GOPOD_SESSION run " + name + " waits for the comm check to close")
-		for end := time.Now().Add(time.Duration(gopodBrobotsSettings.Session.CommCheckWaitSeconds * float64(time.Second))); gopodCommCheckRunning.Load() && time.Now().Before(end); {
-			time.Sleep(500 * time.Millisecond)
-		}
-	}
 	if !gopodSecuritySweep() {
 		logger.Println("GOPOD_SESSION run " + name + " refused: security sweep")
 		return false, "security sweep"

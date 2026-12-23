@@ -70,11 +70,11 @@ func TestMasterChatQueue(t *testing.T) {
 		t.Errorf("a question alone isn't a turn of its own: %d (tour %d)", own, tour)
 	}
 	time.Sleep(400 * time.Millisecond)
-	cc := gopodTurnBegin("comm_check", false)
+	cc := gopodTurnBegin("run", false)
 	got := make(chan int64, 1)
 	gopodLineRun(gopodLineJob{text: "KP3 who are you", run: func() error { got <- gopodTurnNow.Load(); return nil }})
 	if g := <-got; g != cc {
-		t.Errorf("the comm check's question is turn %d, not the comm check's %d", g, cc)
+		t.Errorf("the run's question is turn %d, not the run's %d", g, cc)
 	}
 	func() {
 		defer gopodTurnOwn(0)()

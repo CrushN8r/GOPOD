@@ -82,4 +82,4 @@ echo "     panics: $(grep -c 'panic' <<<"$J"), searching-note problems: $(grep -
 grep 'panic' <<<"$J" | tail -3 | sed 's/^/     /'
 
 echo "== RESULT: $F problem(s) found, $FIXED fixed"
-[ "$F" = "$FIXED" ] && echo "Next: F5 the chat page, then system-comm-check" || echo "Run me again after the fixes you skipped."
+[ "$F" = "$FIXED" ] && echo "Next: F5 the chat page, then system-audit" || echo "Run me again after the fixes you skipped."

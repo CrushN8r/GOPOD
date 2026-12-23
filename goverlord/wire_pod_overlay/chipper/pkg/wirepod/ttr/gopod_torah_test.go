@@ -22,7 +22,7 @@ func TestTorahMatches(t *testing.T) {
 		}
 		return all
 	}(), "\n")
-	for _, want := range []string{"# GOPOD SYSTEM SCROLLS", "system-test-admin-run", "system-comm-check", "start bingo test", "torah"} {
+	for _, want := range []string{"# GOPOD SYSTEM SCROLLS", "system-test-admin-run", "start bingo test", "torah"} {
 		if !strings.Contains(page, want) {
 			t.Errorf("the Scrolls has no %q", want)
 		}
