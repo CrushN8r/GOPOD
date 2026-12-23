@@ -701,6 +701,9 @@
       "Scout 2": 1.0
     }
   },
+  "speaker_volume": {
+    "vectors": 4
+  },
   "battery_watch": {
     "enabled": true,
     "interval_seconds": 15,

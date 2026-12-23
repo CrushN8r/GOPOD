@@ -5,6 +5,8 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"net/url"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -87,6 +89,7 @@ func gopodBatteryWatch() {
 		}
 		for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
 			gopodBatteryCheck(esn)
+			gopodVectorVolumeOnce(esn)
 		}
 		gopodScoutCheck()                                   // the guards' Scouts (gopod_scouts.go)
 		if gopodCozmoChecking.CompareAndSwap(false, true) { // the interns' Cozmos (gopod_cozmos.go) - a slow bridge never holds up the watch
@@ -370,6 +373,25 @@ func gopodSweepLine(esn string) (string, bool) {
 		line, ok = bw.SweepLow, false
 	}
 	return strings.NewReplacer("{n}", fmt.Sprint(n), "{brobot}", gopodBrobotName(esn), "{volts}", fmt.Sprintf("%.2f", volts)).Replace(line), ok
+}
+
+// gopodVectorVolumeSet: the Vectors whose speaker volume (speaker_volume.vectors) is set this run.
+var gopodVectorVolumeSet sync.Map
+
+// gopodVectorVolumeOnce: sets a Vector's speaker to speaker_volume.vectors the first time GOPOD
+// reaches it; tried again on the next watch until it takes.
+func gopodVectorVolumeOnce(esn string) {
+	v := gopodBrobotsSettings.SpeakerVolume.Vectors
+	if esn == "" || v <= 0 || v > 5 {
+		return
+	}
+	if done, ok := gopodVectorVolumeSet.Load(esn); ok && done.(int) == v {
+		return
+	}
+	if _, err := gopodWirePodCall("volume", esn, url.Values{"volume": {strconv.Itoa(v)}}); err == nil {
+		gopodVectorVolumeSet.Store(esn, v)
+		logger.Println(fmt.Sprintf("GOPOD_VOLUME %s speaker volume %d of 5", gopodBrobotName(esn), v))
+	}
 }
 
 // ## EOF

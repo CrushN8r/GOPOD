@@ -1056,6 +1056,9 @@ type gopodBrobotsSettingsFile struct {
 		Blocks    [][]string `json:"blocks"`
 		OwnBlocks []string   `json:"own_blocks"`
 	} `json:"brobots_prompt"`
+	SpeakerVolume struct {
+		Vectors int `json:"vectors"` // each Vector's speaker, 0-5, set once when GOPOD first reaches it (0: left as it is)
+	} `json:"speaker_volume"`
 	BatteryWatch struct {
 		Enabled          bool                `json:"enabled"`
 		IntervalSeconds  float64             `json:"interval_seconds"`
