@@ -92,5 +92,10 @@
     "idle_seconds": 30,
     "page_max_seconds": 90,
     "max_waiting": 5
+  },
+  "listening": {
+    "about": "When a robot decides you've finished talking: it needs min_speech_seconds of speech first, then stops after end_silence_seconds of quiet - long enough that its own motor noise doesn't cut you off. Wire-Pod's own: 0.18 and 0.23.",
+    "min_speech_seconds": 0.3,
+    "end_silence_seconds": 0.6
   }
 }

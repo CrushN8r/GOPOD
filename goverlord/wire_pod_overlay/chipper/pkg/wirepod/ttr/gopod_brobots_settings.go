@@ -121,6 +121,10 @@ type gopodBrobotsSettingsFile struct {
 	MicService struct {
 		Script string `json:"script"`
 	} `json:"mic_service"`
+	Listening struct {
+		MinSpeechSeconds  float64 `json:"min_speech_seconds"`
+		EndSilenceSeconds float64 `json:"end_silence_seconds"`
+	} `json:"listening"`
 	NumpadPTT struct {
 		MapFile            string            `json:"map_file"`
 		Layout             string            `json:"layout"`
