@@ -1,6 +1,6 @@
 # Revive Beauty & Medical Spa
 
-- **words:** revive beauty, revive beauty and medical spa, revive beauty & medical spa, revive spa, revive salon, revivebeautyspa.ca, revive windsor, windsor ave, windsor avenue, salon windsor, spa windsor
+- **words:** revive, revive beauty, revive beauty and medical spa, revive beauty & medical spa, revive spa, revive salon, revivebeautyspa.ca, revive windsor, windsor ave, windsor avenue, salon windsor, spa windsor
 - **ask:** Tell me about Revive Beauty & Medical Spa
 - **say 1:** Revive Beauty & Medical Spa is at 1685 Windsor Avenue, Windsor - revivebeautyspa.ca.
 - **say 2:** Revive phone: 519-254-5590.

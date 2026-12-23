@@ -103,13 +103,13 @@ func gopodBlocksGameMarks(folder []byte) []byte {
 		return folder
 	}
 	chapters, always, _ := gopodReadChaptersFolder()
-	pathOf := map[string]string{}
+	pathOf := map[string]string{} // a topic's card; a section of a page ("02_SONGS.md#...") is that page
 	for _, t := range always {
-		pathOf[t.Name] = filepath.Clean(t.Path)
+		pathOf[t.Name] = filepath.Clean(strings.SplitN(t.Path, "#", 2)[0])
 	}
 	for _, c := range chapters {
 		for _, t := range c.Topics {
-			pathOf[t.Name] = filepath.Clean(t.Path)
+			pathOf[t.Name] = filepath.Clean(strings.SplitN(t.Path, "#", 2)[0])
 		}
 	}
 	asks := map[string][]string{}
