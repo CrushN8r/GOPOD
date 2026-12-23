@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -24,7 +23,6 @@ type gopodLookupCard struct {
 	By       []string // its "- **looked up by:**" head line - the only ones who look it up; none: everyone
 	Body     []string // every point and paragraph line, for the depth a question asks (gopodLookupFact)
 	SeeAlso  []string
-	Sources  []string // its "- **source:**" head line - the deep pages it is the front of
 	Headings []string
 	Names    []string // its nickname and "people call me" names - a name counts whole, whatever its length
 }
@@ -152,13 +150,6 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 					name = strings.TrimSuffix(strings.Trim(name, "()`"), ".md")
 					if name = filepath.Base(name); name != "" && name != "." {
 						c.SeeAlso = append(c.SeeAlso, name+".md")
-					}
-				}
-			}
-			if k, v, ok := gopodTopicHeadKV(t); ok && k == "source" && cluster {
-				for _, part := range strings.Split(v, ",") {
-					if name := filepath.Base(strings.TrimSpace(strings.SplitN(strings.TrimSpace(part), "#", 2)[0])); name != "" && name != "." {
-						c.Sources = append(c.Sources, name)
 					}
 				}
 			}
@@ -514,13 +505,6 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 		}
 		return !pamphlet(hits[i].card.Path) && pamphlet(hits[j].card.Path)
 	})
-	// a card answers before its own source page when they're close: the card is the front, the page its depth
-	for i := 1; i < len(hits) && hits[i].score >= hits[0].score-2; i++ {
-		if slices.Contains(hits[i].card.Sources, filepath.Base(hits[0].card.Path)) {
-			hits[0], hits[i] = hits[i], hits[0]
-			break
-		}
-	}
 	most := gopodBrobotsSettings.BrainChain.LookupMax
 	var out []gopodLookupCard
 	for _, h := range hits {
