@@ -1248,42 +1248,12 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/01_laptop_doctor.md
 - Laptop Doctor
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/02_macbook_and_laptop_repairs.md
-- MacBook and laptop repairs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/03_pc_and_imac_repairs.md
-- PC and iMac repairs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/04_data_recovery.md
-- data recovery
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/05_networking.md
-- networking and setup
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/06_drop_off_and_pickup.md
-- drop-off and pickup
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/chapter.md
 - Laptop Doctor - Laptop, PC & MacBook Repair in Windsor
 - Cards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/01_revive_beauty_and_medical_spa.md
 - Revive Beauty & Medical Spa
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/02_hair.md
-- hair at Revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/03_nails.md
-- nails at Revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/04_spa_and_skin.md
-- spa and skin at Revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/05_teeth_and_dental.md
-- teeth whitening and dental hygiene at Revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/06_appointments.md
-- appointments at Revive
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/chapter.md
 - Revive Beauty & Medical Spa - Hair, Nails, Skin & Wellness in Windsor

@@ -630,43 +630,13 @@
 - words: windsor jewish community centre
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/01_laptop_doctor.md
-- words: laptop doctor, laptopdoctor, laptopdoctor.ca, laptop doctor windsor, laptop repair, laptop repair windsor, computer repair windsor, computer repair centre, tecumseh rd, tecumseh road, tecumseh rd w, macbook repair, macbook repair windsor, logic board, logic board repair, board repair, water damage, liquid damage, laptop screen, screen replacement, keyboard replacement, cracked hinge, broken hinge, hinges, power jack, laptop battery, ssd upgrade, gaming laptop, pc repair, desktop, desktops, desktop pc, desktop pcs, desktop repair, computer repair, gaming pc, memory upgrade, ram upgrade, cpu upgrade, motherboard upgrade, virus removal, virus, spyware, malware, imac, imac repair, imac screen, data recovery, data recovery windsor, recover my data, recover data, lost files, lost my files, dead hard drive, hard drive recovery, can't access my data, networking, network setup, network drops, nas, nas setup, access point, dvr, remote assistance, remote help, network bottleneck, backup advice, laptop doctor drop off, drop off my laptop, drop-off, bench fee, diagnostic fee, turnaround, how long to fix, laptop doctor pickup, laptop parts, laptop accessories, repair guarantee
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/02_macbook_and_laptop_repairs.md
-- words: macbook and laptop repairs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/03_pc_and_imac_repairs.md
-- words: pc and imac repairs
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/04_data_recovery.md
-- words: data recovery
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/05_networking.md
-- words: networking, networking and setup
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/06_drop_off_and_pickup.md
-- words: drop off and pickup
+- words: laptop doctor, laptopdoctor, laptopdoctor.ca, laptop doctor windsor, laptop repair, laptop repair windsor, computer repair windsor, computer repair centre, tecumseh rd, tecumseh road, tecumseh rd w
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/chapter.md
 - words: laptop doctor
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/01_revive_beauty_and_medical_spa.md
-- words: revive beauty and medical spa, revive beauty medical spa, revive, revive beauty, revive beauty & medical spa, revive spa, revive salon, revivebeautyspa.ca, revive windsor, windsor ave, windsor avenue, salon windsor, spa windsor, revive hair, hair salon, hair salon windsor, haircut, hair cut, gentlemen's cut, gentleman's haircut, mens haircut, hair colour, hair color, highlights, balayage, perm, perms, hair cocktail, hair cocktails, scalp treatment, hair design, revive nails, nails, nail salon, manicure, manicures, pedicure, pedicures, shellac, acrylic, acrylic nails, acrylic fill, gel nails, builder gel, bio-gel, foot detox, ionic foot bath, japanese head spa, head spa, facial, facials, revive facial, waxing, wax, eyebrows, eyebrow wax, brow tint, lash lift, lash tint, lash lift and tint, led light therapy, led therapy, self-care, teeth whitening, whitening, tooth gem, tooth gems, whitening trays, dental hygiene, dental hygienist, teeth cleaning, dental insurance, cdcp, canadian dental care plan, revive appointment, appointment at revive, book at revive, revive booking, revive cancellation, cancellation policy, cancel my appointment, 24-hour notice, revive deposit, arrive early, hst
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/02_hair.md
-- words: hair, hair at revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/03_nails.md
-- words: nails, nails at revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/04_spa_and_skin.md
-- words: spa and skin, spa and skin at revive
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/05_teeth_and_dental.md
-- words: teeth and dental
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/06_appointments.md
-- words: appointments, appointments at revive
+- words: revive beauty and medical spa, revive beauty medical spa, revive, revive beauty, revive beauty & medical spa, revive spa, revive salon, revivebeautyspa.ca, revive windsor, windsor ave, windsor avenue, salon windsor, spa windsor
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/chapter.md
 - words: revive beauty and medical spa
