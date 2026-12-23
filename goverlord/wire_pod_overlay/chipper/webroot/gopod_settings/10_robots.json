@@ -689,9 +689,17 @@
     },
     "tool": "gopod_probes/tools/scouts/scout_play.py",
     "lead_in_seconds": 1.5,
-    "song_sounds": [
+    "echo_sounds": [
+      "rattle.wav",
+      "fart1.wav",
+      "fart2.wav",
+      "fart3.wav",
       "danger-will-robinson.wav"
-    ]
+    ],
+    "echo_seconds": {
+      "Scout 1": 0.5,
+      "Scout 2": 1.0
+    }
   },
   "battery_watch": {
     "enabled": true,

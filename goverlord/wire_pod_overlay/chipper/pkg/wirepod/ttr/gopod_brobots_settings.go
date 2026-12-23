@@ -1095,11 +1095,12 @@ type gopodBrobotsSettingsFile struct {
 	// local_config (this machine only, never the repo); found by the guards' quiet check, his
 	// voice plays on his Scout - not found, on the page.
 	Scouts struct {
-		LocalConfig   string            `json:"local_config"`
-		Hosts         map[string]string `json:"hosts"`
-		Tool          string            `json:"tool"`
-		LeadInSeconds float64           `json:"lead_in_seconds"`
-		SongSounds    []string          `json:"song_sounds"`
+		LocalConfig   string             `json:"local_config"`
+		Hosts         map[string]string  `json:"hosts"`
+		Tool          string             `json:"tool"`
+		LeadInSeconds float64            `json:"lead_in_seconds"`
+		EchoSounds    []string           `json:"echo_sounds"`  // a song's sounds the Scouts echo: the page plays it on time, each Scout after its echo_seconds
+		EchoSeconds   map[string]float64 `json:"echo_seconds"` // per Scout (Scout 1, Scout 2)
 	} `json:"scouts"`
 	// Cozmos: the interns' own robot bodies. Each Cozmo's bridge (the machine on its Wi-Fi) lives
 	// in local_config; its stay-connected helper (the tool) keeps the Cozmo awake. Found by the

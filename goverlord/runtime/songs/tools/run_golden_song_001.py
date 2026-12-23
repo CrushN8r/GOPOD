@@ -812,9 +812,10 @@ def rattle_wav_seconds():
         return w.getnframes() / float(w.getframerate())
 
 
-def play_rattle_on_speaker(robots=None, tag="GOLDEN"):
-    """the rattle on this machine's speaker (paplay, the default sink - GOPOD's own routing check keeps that the real speaker)."""
+def play_rattle_on_speaker(robots=None, tag="GOLDEN", mod=None):
+    """the rattle on this machine's speaker (paplay, the default sink - GOPOD's own routing check keeps that the real speaker); the guards' Scouts echo it (scouts_echo)."""
     try:
+        scouts_echo(mod, load_brobots_settings(), RATTLE_WAV_PATH.name, RATTLE_WAV_PATH)
         env = dict(os.environ)
         env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
         proc = subprocess.run(["paplay", str(RATTLE_WAV_PATH)], capture_output=True, text=True, timeout=15, env=env)
@@ -870,25 +871,37 @@ def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN"
     settings = load_brobots_settings()
     rv = settings["reporter_voices"]
     share = volume_share(volume)
-    scouts = scouts_found(settings) if name in settings.get("scouts", {}).get("song_sounds", []) else []
-    if scouts:  # the guards' Scouts play it, near together; the page's copy keeps the timing, silent
-        sc = settings["scouts"]
-        tool = mod.GOPOD_CHIPPER_ROOT / sc["tool"]
-        lead = float(sc.get("lead_in_seconds", 0))
-        for addr in scouts:
-            subprocess.Popen(["python3", str(tool), addr, str(path), f"{share:g}", f"{lead:g}"],
-                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(lead)
-        share = 0
+    scouts = scouts_echo(mod, settings, name, path, share)
     posted = post_chat_line(mod, live, rv["role"], f"/gopod_reporter_audio/{path.name}" + (f"#vol={share:g}" if share != 1 else ""), robots)
     time.sleep(seconds + float(rv.get("page_lag_seconds", 0)))
-    print(f"{prefix}{tag}_SOUND {name} volume={volume} seconds={seconds:.2f}{' on ' + str(len(scouts)) + ' Scout(s)' if scouts else ''}", flush=True)
-    return {"ok": posted.get("ok", False), "mode": "scouts" if scouts else "page", "seconds": seconds}
+    print(f"{prefix}{tag}_SOUND {name} volume={volume} seconds={seconds:.2f}{' echoed by ' + str(scouts) + ' Scout(s)' if scouts else ''}", flush=True)
+    return {"ok": posted.get("ok", False), "mode": "page", "seconds": seconds, "echoes": scouts}
+
+
+def scouts_echo(mod, settings, name, path, share=1.0):
+    """A sound the guards' Scouts echo (scouts.echo_sounds): the page plays it on time, each Scout
+    found the same sound its echo_seconds later (Scout 1 0.5 s, Scout 2 1.0 s). Each Scout's copy
+    starts now with the Scout's own lead-in plus its echo seconds of silence, then this waits the
+    lead-in, so the caller's page line lands first. Returns how many Scouts echo it."""
+    sc = settings.get("scouts", {})
+    if not mod or name not in sc.get("echo_sounds", []):
+        return 0
+    found = scouts_found(settings)
+    if not found:
+        return 0
+    tool = mod.GOPOD_CHIPPER_ROOT / sc["tool"]
+    lead = float(sc.get("lead_in_seconds", 0))
+    for guard, addr in found:
+        delay = lead + float(sc.get("echo_seconds", {}).get(guard, 0))
+        subprocess.Popen(["python3", str(tool), addr, str(path), f"{share:g}", f"{delay:g}"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(lead)
+    return len(found)
 
 
 def scouts_found(settings):
-    """The guards' Scouts answering on their robot port right now (settings: scouts; each
-    address in local_config, never the repo)."""
+    """The guards' Scouts answering on their robot port right now, as (guard, address) (settings:
+    scouts; each address in local_config, never the repo)."""
     sc = settings.get("scouts", {})
     try:
         text = Path(os.path.expanduser(sc.get("local_config", ""))).read_text()
@@ -902,7 +915,7 @@ def scouts_found(settings):
             continue
         try:
             socket.create_connection((addr, 11311), timeout=2).close()
-            found.append(addr)
+            found.append((guard, addr))
         except OSError:
             pass
     return found
@@ -931,9 +944,11 @@ def show_song_picture(mod, live, picture, robots=None, tag="GOLDEN"):
 
 def play_rattle_on_page(mod, live, robots=None, tag="GOLDEN"):
     """the rattle is put in the chat feed as a reporter-voice line, so the Brobots chat page plays it where its other voices play, in its queue, with the countdown shown for exactly as long."""
-    rv = load_brobots_settings()["reporter_voices"]
+    settings = load_brobots_settings()
+    rv = settings["reporter_voices"]
     try:
         seconds = rattle_wav_seconds()
+        scouts_echo(mod, settings, RATTLE_WAV_PATH.name, RATTLE_WAV_PATH)
         post_countdown(mod, live, seconds, robots)
         posted = post_chat_line(mod, live, rv["role"], "/gopod_reporter_audio/rattle.wav", robots)
         time.sleep(seconds + float(rv.get("page_lag_seconds", 0)))
@@ -970,7 +985,7 @@ def _run_rattle_play(mod, serial, live, robots, tag, on="robot"):
         return play_rattle_on_page(mod, live, robots, tag)
     if on == "speaker":
         post_countdown(mod, live, rattle_wav_seconds(), robots)
-        return play_rattle_on_speaker(robots, tag)
+        return play_rattle_on_speaker(robots, tag, mod)
     post_countdown(mod, live, rattle_countdown_seconds(), robots)
     release = mod.wirepod_web_send_form("/api-sdk/release_behavior_control", {"serial": serial}, timeout=10)
     time.sleep(RATTLE_SETTLE_SECONDS)
@@ -1106,7 +1121,7 @@ def run_brobots_ready_together(mod, live, phrase="Brobots ready!", before_speech
         rattle_before = False
     if rattle_before and rattle_on == "speaker":
         post_countdown(mod, live, rattle_wav_seconds(), None)
-        play_rattle_on_speaker()
+        play_rattle_on_speaker(mod=mod)
         post_countdown_end(mod, live, None)
         rattle_before = False
     if rattle_before:

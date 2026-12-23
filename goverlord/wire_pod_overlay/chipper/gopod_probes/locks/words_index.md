@@ -1011,7 +1011,7 @@
 - words: security guards
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnfh.md
-- words: intel 404 pnfh, scout, scouts, moorebot, moorebot scout, moorebot scouts, guard robots, security robots, buzzer, switch, pnfh, pnft, intel 404, robot bodies, danger sound
+- words: intel 404 pnfh, scout, scouts, moorebot, moorebot scout, moorebot scouts, guard robots, security robots, buzzer, switch, pnfh, pnft, intel 404, robot bodies, danger sound, scout echo, echo
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/security_guards/intel-404-pnft.md
 - words: intel 404 pnft
