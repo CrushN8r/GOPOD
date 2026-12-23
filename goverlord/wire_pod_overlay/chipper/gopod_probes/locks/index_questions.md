@@ -213,8 +213,18 @@ Tell me about holocaust education | goverlord/wire_pod_overlay/chipper/gopod_pro
 Tell me about history | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/06_history.md
 Tell me about windsor jewish community centre | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/17_windsor_jewish_community_centre/chapter.md
 Tell me about laptop doctor | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/01_laptop_doctor.md
+Tell me about macbook and laptop repairs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/02_macbook_and_laptop_repairs.md
+Tell me about pc and imac repairs | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/03_pc_and_imac_repairs.md
+Tell me about data recovery | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/04_data_recovery.md
+Tell me about networking | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/05_networking.md
+Tell me about drop off and pickup | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/06_drop_off_and_pickup.md
 Tell me about laptop doctor | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/18_laptop_doctor/chapter.md
 Tell me about revive beauty and medical spa | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/01_revive_beauty_and_medical_spa.md
+Tell me about hair | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/02_hair.md
+Tell me about nails | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/03_nails.md
+Tell me about spa and skin | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/04_spa_and_skin.md
+Tell me about teeth and dental | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/05_teeth_and_dental.md
+Tell me about appointments | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/06_appointments.md
 Tell me about revive beauty and medical spa | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/19_revive_beauty_and_medical_spa/chapter.md
 Tell me about go for it | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/README.md
 Tell me about else | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/_always/01_what_else.md
