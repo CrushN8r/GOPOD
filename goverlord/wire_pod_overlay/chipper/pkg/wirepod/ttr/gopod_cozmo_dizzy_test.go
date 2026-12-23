@@ -9,7 +9,7 @@ import (
 )
 
 // TestCozmoDizzy: an intern says his dizzy line once when his Cozmo runs low, its own security guard
-// says which Cozmo is gone (or left released too long) and what to do, once, and asked if he's dizzy
+// says which Cozmo is gone (or left released too long) and what to do, once, and that it's back, and asked if he's dizzy
 // an intern gives his Cozmo's battery level.
 func TestCozmoDizzy(t *testing.T) {
 	bw := gopodBrobotsSettings.BatteryWatch
@@ -66,6 +66,7 @@ func TestCozmoDizzy(t *testing.T) {
 		read("COZMO_DOWN timeout", "", "")
 		read("COZMO_DOWN timeout", guard, robot)
 		read("COZMO_DOWN timeout", "", "")
+		read(good, guard, "detected") // back: his guard says so, once
 		read(good, "", "")
 		read("COZMO_DOWN released", "", "")
 		now = now.Add(gopodSecondsToDuration(bw.CozmoReleasedMin*60 - 30))

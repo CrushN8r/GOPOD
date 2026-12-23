@@ -1684,7 +1684,7 @@
 - Security guards - their job
 - His guard's warning and his answer
 - Before every run: the guards' security sweep
-- Not detected: his guard switches him to his page voice, and back
+- Not detected: any robot body's guard switches its persona to the page voice, and back
 - The guards' folder check, every few seconds: a folder added, changed or removed is in the game at once
 - Off the network: the key to reach his robot
 - With each battery reading: his robot's temperature, logged

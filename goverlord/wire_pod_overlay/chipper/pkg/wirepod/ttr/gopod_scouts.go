@@ -25,9 +25,11 @@ const gopodScoutPort = "11311"
 
 var gopodScouts = struct {
 	sync.Mutex
-	up   map[string]string      // guard -> address, found by the last check
-	busy map[string]*sync.Mutex // guard -> one sound at a time on his Scout
-}{up: map[string]string{}, busy: map[string]*sync.Mutex{}}
+	up     map[string]string      // guard -> address, found by the last check
+	busy   map[string]*sync.Mutex // guard -> one sound at a time on his Scout
+	misses map[string]int         // guard -> checks in a row his Scout, once found, didn't answer
+	gone   map[string]bool        // guard -> his Scout's not-detected alert was said
+}{up: map[string]string{}, busy: map[string]*sync.Mutex{}, misses: map[string]int{}, gone: map[string]bool{}}
 
 var gopodScoutLineRe = regexp.MustCompile(`^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=["']?([^"'\s#]+)`)
 
@@ -57,8 +59,10 @@ func gopodScoutAddrs() map[string]string {
 }
 
 // gopodScoutCheck: the guards' quiet check of their Scouts - a Scout answering on its robot port
-// is found; each change is logged once.
+// is found; each change is logged once. A Scout that was found and misses two checks in a row is
+// not detected: its guard (battery_watch.guards) says so, and says when it's back.
 func gopodScoutCheck() {
+	defer gopodScoutAlerts()
 	addrs := gopodScoutAddrs()
 	found := map[string]string{}
 	for guard, addr := range addrs {
@@ -92,6 +96,51 @@ func gopodScoutCheck() {
 	}
 	gopodScouts.up = found
 }
+
+// gopodScoutAlerts: after a check - a found Scout gone two checks in a row, or back after that.
+func gopodScoutAlerts() {
+	bw := gopodBrobotsSettings.BatteryWatch
+	gopodScouts.Lock()
+	var says [][2]string
+	for robot := range gopodBrobotsSettings.Scouts.Hosts {
+		wearer := gopodRobotWearer(robot)
+		if wearer == "" {
+			continue
+		}
+		key := wearer // the check finds him by the same name (gopodScoutAddrs)
+		_, up := gopodScouts.up[key]
+		switch {
+		case up && gopodScouts.gone[key]:
+			gopodScouts.gone[key] = false
+			says = append(says, [2]string{bw.Guards[robot], gopodGuardLine(bw.GuardBack, gopodCallName(wearer))})
+		case up:
+			gopodScouts.misses[key] = 0
+		case gopodScouts.misses[key] > 0 || gopodScoutSeen[key]:
+			gopodScouts.misses[key]++
+			if gopodScouts.misses[key] >= 2 && !gopodScouts.gone[key] {
+				gopodScouts.gone[key] = true
+				says = append(says, [2]string{bw.Guards[robot], gopodGuardLine(bw.GuardDown, gopodCallName(wearer))})
+			}
+		}
+		if up {
+			gopodScoutSeen[key] = true
+		}
+	}
+	gopodScouts.Unlock()
+	for _, s := range says {
+		if guard := strings.TrimSpace(s[0]); guard != "" && s[1] != "" && !GopodRobotsOff() {
+			go func(guard, line string) {
+				logger.Println("GOPOD_SCOUT " + guard + " buzzed: " + line)
+				defer gopodBatterySafeSpot()()
+				gopodReporterSay(guard, line, true, true)
+			}(guard, s[1])
+		}
+	}
+}
+
+// gopodScoutSeen: guards whose Scout has been found since GOPOD started - a Scout never found is
+// switched off, nobody's worried.
+var gopodScoutSeen = map[string]bool{}
 
 // gopodScoutFor: the guard (as the settings name him) and his Scout's address, when this voice is
 // a guard whose Scout was found - else "".

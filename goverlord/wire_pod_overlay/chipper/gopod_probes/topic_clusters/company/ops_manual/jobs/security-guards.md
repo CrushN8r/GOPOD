@@ -1,7 +1,7 @@
 # Security guards - their job
 
 - **words:** security, guard, guards, security sweep, not detected, buzzer, switch
-- **summary:** The security guards' job: each watches his Brobot's battery and warns him, sweeps him before every run, switches him to his page voice when his robot isn't detected and back when it is, and checks the folders for new, changed and removed cards every few seconds.
+- **summary:** The security guards' job: each watches his Brobot's battery and warns him, sweeps him before every run, switches him to his page voice when his robot isn't detected and back when it is - every robot body, the Brobots, the Cozmos and each other's Scouts - and checks the folders for new, changed and removed cards every few seconds.
 
 ---
 
@@ -17,7 +17,7 @@
 4. sweep_full: Security sweep {n}: {brobot} at {volts} volts, resting full on his charger - a full Brobot reads about 3.6 volts there and stops charging. Clear to proceed.
 5. sweep_stop: Thank you, security. {who} can't go on yet, so I'm stopping the run. Charge up, then start it again.
 
-## Not detected: his guard switches him to his page voice, and back (battery_watch)
+## Not detected: any robot body's guard switches its persona to the page voice, and back (battery_watch)
 1. guard_down: Security alert: {brobot} not detected. Switching him to his page voice.
 2. guard_back: Security: {brobot} detected. His own voice is back.
 

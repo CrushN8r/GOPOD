@@ -49,13 +49,18 @@ func gopodNetworkDown(esn string, err error) {
 func gopodGuardBuzz(esn, line string) {
 	name := gopodBrobotName(esn)
 	guard := gopodBrobotsSettings.BatteryWatch.Guards[name]
-	line = strings.TrimSpace(strings.ReplaceAll(line, "{brobot}", name))
+	line = gopodGuardLine(line, name)
 	if guard == "" || line == "" || GopodRobotsOff() {
 		return
 	}
 	logger.Println("GOPOD_NETWORK " + guard + " buzzed: " + line)
 	defer gopodBatterySafeSpot()()
 	gopodReporterSay(guard, line, true, true)
+}
+
+// gopodGuardLine: a guard's not-detected or detected line for whoever wears the robot.
+func gopodGuardLine(line, who string) string {
+	return strings.TrimSpace(strings.ReplaceAll(line, "{brobot}", who))
 }
 
 // gopodNetworkUp: the Brobot isn't known to be off the network.

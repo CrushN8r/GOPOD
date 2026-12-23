@@ -13,7 +13,7 @@ import (
 
 // The Cozmos in the dizzy check (dizzy-brobots.md): low, the intern says his dizzy line before the
 // eyes go; gone, or left released too long, the Cozmo's security guard (battery_watch.guards) says
-// which one and what to do. Once each, until it's charged or back.
+// which one and what to do, and when it's back. Once each, until it's charged or back.
 
 // gopodCozmoHow: how a Cozmo is, from the interns' quiet checks.
 type gopodCozmoHow struct {
@@ -38,7 +38,11 @@ func gopodCozmoReading(intern, out string, now time.Time) (who, line string) {
 	gone := ""
 	switch {
 	case strings.HasPrefix(out, "COZMO_UP"):
+		wasGone := h.saidGone
 		h.up, h.seen, h.misses, h.saidGone, h.releasedAt = true, true, 0, false, time.Time{}
+		if wasGone { // its guard said it was gone: now it's back
+			return strings.TrimSpace(bw.Guards[robot]), gopodGuardLine(bw.GuardBack, gopodCallName(intern))
+		}
 		h.onCharger = strings.Contains(out, "on the charger")
 		if m := gopodCozmoVolts.FindStringSubmatch(out); m != nil {
 			h.volts, _ = strconv.ParseFloat(m[1], 64)
@@ -94,7 +98,7 @@ func gopodCozmoWarn(intern, who, line string) {
 	gopodCozmos.Lock()
 	h := gopodCozmos.how[intern]
 	gopodCozmos.Unlock()
-	if still := who == intern && h.saidLow && h.up || who != intern && h.saidGone; still {
+	if still := who == intern && h.saidLow && h.up || who != intern && h.saidGone != h.up; still { // gone, or back
 		gopodReporterSay(who, line, true, true)
 	}
 }

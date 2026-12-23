@@ -705,7 +705,9 @@
       "Brobot 1": "INTEL 404 PNFH",
       "Brobot 2": "INTEL 404 PNFT",
       "Cozmo 1": "INTEL 404 PNFH",
-      "Cozmo 2": "INTEL 404 PNFT"
+      "Cozmo 2": "INTEL 404 PNFT",
+      "Scout 1": "INTEL 404 PNFT",
+      "Scout 2": "INTEL 404 PNFH"
     }
   },
   "robots_off": {
