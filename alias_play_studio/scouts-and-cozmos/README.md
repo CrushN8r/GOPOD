@@ -50,7 +50,7 @@
 11. cozmo12 / cozmo22, the arm lift on Cozmo 1 / Cozmo 2; up, hold 1.2 s, down
 12. cozmo13 / cozmo23, the intern's own voice with the Cozmo effects, from Cozmo 1 / Cozmo 2
 13. A Cozmo takes one connection at a time: with the Cozmo phone app on it, its alias can't reach it
-14. t95find, the T95 bridge boxes: FOUND t95-1 and its address on the home network, FOUND t95-2 through the laptop's cable (its ssh entry, ssh t95-2)
+14. t95find, the T95 bridge boxes: FOUND t95-1 and its address on the home network, FOUND t95-2 through the Jetson's cable (its ssh entry, ssh t95-2)
 15. t95make, the T95 card in the Jetson's reader copied to an image in ~/t95_images (it only reads the card)
 16. t95write, the newest image on the one card in the reader: it shows the card and erases it after a YES
 
