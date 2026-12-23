@@ -94,9 +94,10 @@ func gopodBlocksPersonas() ([]byte, error) {
 	return gopodAsOperator(exec.Command("python3", filepath.Join(gopodChipperRoot(), "gopod_probes", "tools", "blocks_personas_001.py"))).Output()
 }
 
-// gopodBlocksGameMarks: each card the page opens says where the game's own asks for it land in the
-// lookup - all on this card (brain_chain.game_here), or the first one that lands on another
-// (game_elsewhere): the blocks page shows the game's weak spots, and a card's words are fixed right there.
+// gopodBlocksGameMarks: each card the page opens says where the game's own asks for it land by its
+// words alone (the game without its word-for-word match) - all on this card (brain_chain.game_here),
+// or the first one that lands elsewhere (game_elsewhere): the blocks page shows the game's weak
+// spots, and a card's words are fixed right there.
 func gopodBlocksGameMarks(folder []byte) []byte {
 	var f map[string]any
 	if json.Unmarshal(folder, &f) != nil {
@@ -112,30 +113,29 @@ func gopodBlocksGameMarks(folder []byte) []byte {
 			pathOf[t.Name] = filepath.Clean(strings.SplitN(t.Path, "#", 2)[0])
 		}
 	}
-	asks := map[string][]string{}
+	asks := map[string][]gopodGameQuestion{}
 	for _, q := range gopodBrobotsSettings.GameQuestions {
-		asks[pathOf[q.Topic]] = append(asks[pathOf[q.Topic]], q.Ask)
+		asks[pathOf[q.Topic]] = append(asks[pathOf[q.Topic]], q)
 	}
-	bm := gopodBrobotsSettings.BrainChain
+	bc := gopodBrobotsSettings.BrainChain
 	cards, _ := f["cards"].([]any)
 	for _, c := range cards {
 		card, _ := c.(map[string]any)
 		path, _ := card["path"].(string)
-		here := filepath.Join(gopodRepoRoot(), path)
-		mine := asks[here]
+		mine := asks[filepath.Join(gopodRepoRoot(), path)]
 		if len(mine) == 0 {
 			continue
 		}
-		mark := strings.ReplaceAll(bm.GameHere, "{n}", strconv.Itoa(len(mine)))
-		for _, ask := range mine {
+		mark := strings.ReplaceAll(bc.GameHere, "{n}", strconv.Itoa(len(mine)))
+		for _, q := range mine {
 			landed := "-"
-			if got := gopodLookup(ask); len(got) > 0 {
-				if filepath.Clean(got[0].Path) == here {
+			if got := gopodLoadPacketsByWords(strings.ToLower(q.Ask)); len(got) > 0 {
+				if got[0].Name == q.Topic {
 					continue
 				}
-				landed = filepath.Base(got[0].Path)
+				landed = filepath.Base(strings.SplitN(got[0].File, "#", 2)[0])
 			}
-			mark = strings.NewReplacer("{n}", strconv.Itoa(len(mine)), "{ask}", gopodAskWithoutAddress(ask), "{card}", landed).Replace(bm.GameElsewhere)
+			mark = strings.NewReplacer("{ask}", gopodAskWithoutAddress(q.Ask), "{card}", landed).Replace(bc.GameElsewhere)
 			break
 		}
 		card["game"] = mark

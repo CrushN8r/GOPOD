@@ -15,6 +15,7 @@ type gopodLightningTopic struct {
 	order   int     // its place in the game's order (the registry)
 	covered bool    // every point already revealed
 	trig    bool    // its own words are in the ask
+	said    int     // its longest own words the ask says
 	label   string  // how the Brobots name it
 }
 
@@ -99,11 +100,13 @@ func gopodLightningRank(message string, registry []scenarioPacketEntry, wide boo
 	// 1.
 	var out []gopodLightningTopic
 	for i, e := range registry {
-		trig := false
+		trig, said := false, 0 // said: its longest trigger the ask says - the more it says, the more it's this topic
 		for _, trigger := range e.Triggers {
 			if gopodTriggerOwnMatch(lower, strings.ToLower(trigger), e.Name, registry) {
 				trig = true
-				break
+				if len(trigger) > said {
+					said = len(trigger)
+				}
 			}
 		}
 		if !trig && (best[e.Name] <= 0 || (!wide && best[e.Name] < ls.MinWordPull)) {
@@ -113,7 +116,7 @@ func gopodLightningRank(message string, registry []scenarioPacketEntry, wide boo
 		if trig {
 			pull += ls.TriggerPull
 		}
-		out = append(out, gopodLightningTopic{entry: e, pull: pull, order: i, trig: trig, label: files[e.Name].Label,
+		out = append(out, gopodLightningTopic{entry: e, pull: pull, order: i, trig: trig, said: said, label: files[e.Name].Label,
 			covered: pointsIn[e.Name] > 0 && revealed[e.Name] >= pointsIn[e.Name]})
 	}
 	strongest := 0.0
@@ -134,7 +137,12 @@ func gopodLightningRank(message string, registry []scenarioPacketEntry, wide boo
 			j++
 		}
 		group := out[i:j]
-		sort.SliceStable(group, func(a, b int) bool { return group[a].order < group[b].order })
+		sort.SliceStable(group, func(a, b int) bool {
+			if group[a].said != group[b].said {
+				return group[a].said > group[b].said
+			}
+			return group[a].order < group[b].order
+		})
 		i = j
 	}
 	sort.SliceStable(out, func(a, b int) bool { return !out[a].covered && out[b].covered })
