@@ -1186,7 +1186,9 @@ _cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=n
 # Each Cozmo's bridge keeps its stay-connected helper (cozmo_keep.py, GOPOD's own tool) - the
 # aliases go through it, so they never fight GOPOD for the Cozmo; no helper running, it connects itself.
 _cozmo_tool="$HOME/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/cozmo_keep.py"
-_cozmo_put() { ssh $_cozmo_ssh_opts "$1" "mkdir -p .gopod_cozmo && cat > .gopod_cozmo/cozmo_keep.py.new && (cmp -s .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py && rm .gopod_cozmo/cozmo_keep.py.new || mv .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py)" < "$_cozmo_tool"; }
+# a bridge that restarted leaves a dead shared connection behind: dropped, and tried once more
+_cozmo_put() { _cozmo_put_once "$1" || { ssh $_cozmo_ssh_opts -O exit "$1" 2>/dev/null; _cozmo_put_once "$1"; }; }
+_cozmo_put_once() { ssh $_cozmo_ssh_opts "$1" "mkdir -p .gopod_cozmo && cat > .gopod_cozmo/cozmo_keep.py.new && (cmp -s .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py && rm .gopod_cozmo/cozmo_keep.py.new || mv .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py)" < "$_cozmo_tool"; }
 _cozmo_move() {
   local h; h="$(_cozmo_host "$1")"
   _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py $2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
