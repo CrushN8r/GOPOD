@@ -1209,12 +1209,13 @@ cozmo23() { _cozmo_say 2 kp4_test.wav; }
 # Steps: wake | nods | arms (arm lifts) | sleeps (seconds) | audio ("Hello! I am <persona name>!"). Nothing typed = the full run.
 # A Cozmo's eyes: any look the helper has - "cozmo1 happy", "cozmos 5 sleepy" (N seconds, 10 if none), then neutral. Its wake
 # call looks excited; a full run ends happy. "cozmos mouth" shows the mouth's eight shapes.
-# "cozmo1 release" - GOPOD lets go of the Cozmo so a phone's Cozmo app can connect; "cozmo1 back" - GOPOD takes it back.
+# "cozmo1 release" - GOPOD lets go of the Cozmo so a phone's Cozmo app can connect; "cozmo1 capture" (or back) - GOPOD takes it back, eyes on.
+# Both at once: "cozmos release", "cozmos capture".
 # The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|back${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1223,6 +1224,7 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
       lift|lifts|call|play) continue ;;  # "arm lift", "wake call", "audio play"
       nods|arms|sleeps|audios) w="${w%s}" ;;
       second|seconds) w=sleep ;;
+      back) w=capture ;;
     esac
     if [[ "$w" =~ ^[0-9]+([.][0-9]+)?$ ]]; then count="$w"; continue; fi
     if [[ " $looks " == *" $w "* ]]; then todo+=("${count:-10} $w"); count=""; continue; fi
@@ -1257,7 +1259,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       for i in 1 2 3 4 5 6; do
         out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
         case "$out" in
-          *released*) echo "Cozmo $1: released to your phone - \"cozmo$1 back\" takes it back"; return 1 ;;
+          *released*) echo "Cozmo $1: released to your phone - \"cozmo$1 capture\" takes it back"; return 1 ;;
           COZMO_UP*) echo "Cozmo $1: awake, ${out#COZMO_UP }"; _cozmo_look "$1" excitement 10; return 0 ;;
           COZMO_NO_HELPER*) ssh -n $_cozmo_ssh_opts "$h" "pgrep -f '[c]ozmo_keep.py serve' >/dev/null || (m=serve; cd .gopod_cozmo; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null &)" ;;
         esac
@@ -1270,23 +1272,31 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       for i in 1 2 3 4 5 6 7 8; do
         sleep 1
-        [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]] && { echo "Cozmo $1: released - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then cozmo$1 back"; return 0; }
+        [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]] && { echo "Cozmo $1: released - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then cozmo$1 capture"; return 0; }
       done
       echo "Cozmo $1: not released (${out:-no answer})"; return 1 ;;
-    back)
+    capture)  # back with GOPOD: the helper running, the Cozmo's Wi-Fi joined again, the Cozmo connected, its eyes on
+      _cozmo_put "$h" 2>/dev/null || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       ssh -n $_cozmo_ssh_opts "$h" "$keep back" >/dev/null 2>&1
+      _cozmo_fresh "$h"
+      echo "Cozmo $1: looking for it, up to a minute"
       for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-        sleep 3
         out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
-        [[ "$out" == COZMO_UP* ]] && { echo "Cozmo $1: back with GOPOD, ${out#COZMO_UP }"; return 0; }
+        [[ "$out" == COZMO_UP* ]] && { echo "Cozmo $1: captured, ${out#COZMO_UP }"; _cozmo_look "$1" excitement 10; return; }
+        _cozmo_join "$h"
+        sleep 4
       done
-      echo "Cozmo $1: not back yet (${out:-no answer}) - close the phone's Cozmo app; GOPOD keeps trying by itself"; return 1 ;;
+      echo "Cozmo $1: not found - set it on its charger to wake it, lift its arm up and down until its face shows the network screen, and close the phone's Cozmo app. Then cozmo$1 capture again"; return 1 ;;
     audio) out="$(ssh $_cozmo_ssh_opts "$h" "$keep play $(_cozmo_mouth "$wav")" < "$HOME/.gopod_alias_lib/cozmos/$wav" 2>&1)" ;;
   esac
   case "$out" in
     *_OK*) echo "Cozmo $1: $2, ${out#*_OK }" ;;
     *) echo "Cozmo $1: $2 not done (${out:-no answer})"; return 1 ;;
   esac
+}
+
+_cozmo_join() {  # <bridge> - joins the Cozmo's Wi-Fi if it dropped off (a bridge that may not, joins by itself when it sees it)
+  ssh -n $_cozmo_ssh_opts "$1" "nmcli -t -f NAME,AUTOCONNECT,ACTIVE con show | sed -n 's/^\\([Cc]ozmo.*\\):yes:no\$/\\1/p' | while read -r c; do nmcli dev wifi rescan; sleep 2; nmcli -w 15 con up \"\$c\"; done" >/dev/null 2>&1
 }
 
 _cozmo_fresh() {  # <bridge> - its running helper is the file there, else started again from it
@@ -1323,5 +1333,17 @@ cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
 scout1() { _robot_run scout 1 "$@"; }          # INTEL 404 PNFH
 scout2() { _robot_run scout 2 "$@"; }          # INTEL 404 PNFT
 scouts() { scout1 "$@"; scout2 "$@"; }         # one after the other
+# The T95 bridge boxes, one per Cozmo: t95find finds them on the network; t95make copies the T95 card in the
+# Jetson's reader to an image (only reads it); t95write puts the newest image on the one card in the reader (erases it).
+t95find() { bash "$HOME/.gopod_alias_lib/t95/t95_find.sh"; }
+t95make() { sudo bash "$HOME/.gopod_alias_lib/t95/t95_image.sh" make; }
+t95write() { sudo bash "$HOME/.gopod_alias_lib/t95/t95_image.sh" write "$@"; }
 # robots - who has which robot today; robots "arm lift" - who would do it; robots "arm lift" --live - do it
 robots() { python3 "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/tools/robot_commands_001.py" "$@"; }
+
+# Without Claude: gotodo shows the list; gofinish puts the waiting update on this Jetson ("gofinish check" only looks).
+gotodo() { cat "$HOME/crushn8r_git/gopod_notes/GOTODO.txt"; }
+gofinish() {
+  bash "$HOME/.gopod_alias_lib/gofinish.sh" "$@"
+  case $? in 10) goinit ;; 0) ;; *) return 1 ;; esac
+}

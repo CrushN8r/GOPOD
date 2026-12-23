@@ -413,6 +413,7 @@
 ## goverlord/alias_lib_overlay/README.md
 - Alias library (copy)
 - Files
+- Folders
 - Not copied (private)
 - Take it home
 

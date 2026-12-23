@@ -17,6 +17,9 @@ A copy of GOPOD's terminal alias library. The live one is `~/.gopod_alias_lib/`,
 - `phcal_config.example.json`, `gopod_audio_config.example.sh` - copy each without `.example`
   into `~/.gopod_alias_lib/` and put in your own values.
 
+## Folders
+1. [T95 bridge boxes](t95/README.md)
+
 ## Not copied (private)
 
 - `local_config.sh` - this machine's addresses.

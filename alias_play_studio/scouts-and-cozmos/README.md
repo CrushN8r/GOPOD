@@ -1,8 +1,8 @@
 # Scouts and Cozmos
-- **words:** cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo phone app, guard robots, intern robots
+- **words:** cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots
 - **ask:** What are the Scouts and Cozmos aliases?
 - **about:** the terminal's aliases for the guards' and interns' robot bodies (~/.gopod_alias_lib/brobots.sh); their addresses sit in the private local_config.sh
-- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (back); scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
+- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (capture); t95find, t95make and t95write find the T95 bridge boxes, copy a T95 card to an image and put it on another card; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
 ---
 
 ## Tour
@@ -18,7 +18,10 @@
 9. One step: “cozmo1 2 nods”. Your own run: “cozmo2 wake 1 sleep 3 nods 2 arm lifts 1 audio” - the steps in the order typed.
 10. Their eyes: “cozmos happy” - both Cozmos look happy for 10 s; “cozmo1 5 sleepy” - Cozmo 1 for 5 s. The wake call looks excited; a full run ends happy.
 11. Their mouth: “cozmos mouth” - its eight shapes one after another: rest, MBP, FV, AA, EE, OH, L (tongue up), TH (tongue out).
-12. A Cozmo on your phone: “cozmo1 release” - GOPOD lets go of it and leaves it alone; join its Wi-Fi on the phone, open the Cozmo app. Finished: close the app, then “cozmo1 back”.
+12. A Cozmo on your phone: “cozmo1 release” - GOPOD lets go of it and leaves it alone; join its Wi-Fi on the phone, open the Cozmo app. Finished: close the app, then “cozmo1 capture” - GOPOD takes it back, eyes on.
+13. The T95 boxes: “t95find” - where each one is. A copy of a T95 card: power the box off, its card in the
+    Jetson's reader, “t95make”. On a new card: that card alone in the reader, “t95write”, then boot a T95 with it
+    and run “sh /root/gopod_t95_role.sh 2” on it (box 2, Cozmo 2).
 
 ## Steps
 | Step | Cozmos | Scouts | Does |
@@ -30,7 +33,7 @@
 | [N] [look] | yes | no | the Cozmo's eyes for N seconds (10 if none), then neutral: neutral, happy, excitement, looking, blink, squint, sleepy, bored, skeptical, annoyed, confused, sad, alert |
 | mouth | yes | no | the mouth's eight shapes, 1.5 s each |
 | release | yes | no | GOPOD lets go of the Cozmo, so a phone's Cozmo app can connect; it stays released until back |
-| back | yes | no | GOPOD takes the Cozmo back; the phone's Cozmo app has to be closed |
+| capture | yes | no | GOPOD takes the Cozmo back, eyes on (back works too); the phone's Cozmo app has to be closed |
 | [N] audio | yes | yes | “Hello! I am [persona name]!” in the persona's own voice |
 
 ## Commandments
@@ -47,6 +50,9 @@
 11. cozmo12 / cozmo22, the arm lift on Cozmo 1 / Cozmo 2; up, hold 1.2 s, down
 12. cozmo13 / cozmo23, the intern's own voice with the Cozmo effects, from Cozmo 1 / Cozmo 2
 13. A Cozmo takes one connection at a time: with the Cozmo phone app on it, its alias can't reach it
+14. t95find, the T95 bridge boxes on the network: FOUND t95-1 and its address
+15. t95make, the T95 card in the Jetson's reader copied to an image in ~/t95_images (it only reads the card)
+16. t95write, the newest image on the one card in the reader: it shows the card and erases it after a YES
 
 ## Next
 1. The Brobots set for the show? Go to brobots-settings.
