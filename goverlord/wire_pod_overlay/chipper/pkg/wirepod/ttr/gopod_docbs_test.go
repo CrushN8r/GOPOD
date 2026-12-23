@@ -253,6 +253,8 @@ func TestBrainChain(t *testing.T) {
 func TestBrainAfterAnswerNotes(t *testing.T) {
 	gopodBrainReset()
 	defer gopodBrainReset()
+	was := gopodCommCheckRunning.Swap(false) // a comm check still running from another test blanks every memory
+	defer gopodCommCheckRunning.Store(was)
 	esn := gopodBrobotESN("Brobot 1")
 	gopodGiven.Lock()
 	saved := gopodGiven.points[esn]
