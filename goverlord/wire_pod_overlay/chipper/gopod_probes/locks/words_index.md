@@ -1028,6 +1028,9 @@
 ## goverlord/wire_pod_overlay/chipper/pkg/wirepod/sdkapp/README.md
 - words: sdkapp, sdk app
 
+## goverlord/wire_pod_overlay/chipper/pkg/wirepod/speechrequest/README.md
+- words: speechrequest, speech request
+
 ## goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md
 - words: ttr, gopod engine
 

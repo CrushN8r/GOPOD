@@ -345,6 +345,7 @@ Tell me about logger | goverlord/wire_pod_overlay/chipper/pkg/logger/README.md
 Tell me about vars | goverlord/wire_pod_overlay/chipper/pkg/vars/README.md
 Tell me about config ws | goverlord/wire_pod_overlay/chipper/pkg/wirepod/config-ws/README.md
 Tell me about sdkapp | goverlord/wire_pod_overlay/chipper/pkg/wirepod/sdkapp/README.md
+Tell me about speechrequest | goverlord/wire_pod_overlay/chipper/pkg/wirepod/speechrequest/README.md
 Tell me about ttr | goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md
 Tell me about sounds | goverlord/wire_pod_overlay/chipper/sounds/README.md
 Tell me about webroot | goverlord/wire_pod_overlay/chipper/webroot/README.md
