@@ -114,6 +114,8 @@ Tell me about social media | goverlord/wire_pod_overlay/chipper/gopod_probes/top
 Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/README.md
 Tell me about llm | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/llm/README.md
 Tell me about security | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/README.md
+Tell me about t95 boxes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/t95_boxes/README.md
+Tell me about t95 heat | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/t95_boxes/t95-heat.md
 Tell me about checks | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
 Tell me about we are | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/02_who_we_are.md
 Tell me about brothers | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/03_brothers.md
@@ -143,6 +145,7 @@ Tell me about build your own | goverlord/wire_pod_overlay/chipper/gopod_probes/t
 Tell me about gopod ota | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/07_gopod_ota.md
 Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/08_the_scouts.md
 Tell me about cozmos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/09_the_cozmos.md
+Tell me about t95 boxes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/10_the_t95_boxes.md
 Tell me about brain and the rig | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 Tell me about chat works | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/01_how_the_chat_works.md
 Tell me about future cast | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/06_show_and_tell/03_future_cast.md

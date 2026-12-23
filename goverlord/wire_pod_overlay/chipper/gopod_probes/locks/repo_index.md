@@ -933,6 +933,17 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/README.md
 - Security
+- Folders
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/t95_boxes/README.md
+- T95 boxes
+- Cards
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/t95_boxes/t95-heat.md
+- The T95 boxes' heat
+- The boxes
+- The overheating concern
+- Its guard's heat warning, with every Cozmo check
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
 - the mic check
@@ -1024,6 +1035,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/09_the_cozmos.md
 - the Cozmos
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/10_the_t95_boxes.md
+- the T95 boxes
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - The brain and the rig

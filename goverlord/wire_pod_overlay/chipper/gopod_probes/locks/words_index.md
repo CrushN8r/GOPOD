@@ -335,6 +335,12 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/README.md
 - words: security
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/t95_boxes/README.md
+- words: t95 boxes
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/goverlord/gomad/system/security/t95_boxes/t95-heat.md
+- words: t95 heat, t95 boxes heat, boxes, overheating concern, t95, t95 box, t95 boxes, bridge box, bridge boxes, overheating, box too hot, hot box
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/01_warm_up/01_checks.md
 - words: checks, mic check, can you hear me, are you there, are you here, who heard me, are you brobot, you brobot 1, you brobot 2
 
@@ -421,6 +427,9 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/09_the_cozmos.md
 - words: cozmos
+
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/10_the_t95_boxes.md
+- words: t95 boxes
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/05_the_brain_and_the_rig/chapter.md
 - words: brain and the rig
@@ -999,7 +1008,7 @@
 - words: cache pyc
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/interns/git-repo.md
-- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, t95, bridge box, cozmo 1, cozmo 2, white cozmo, silver cozmo, white angel, silver fox
+- words: git repo, cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, cache pyc, cozmo 1, cozmo 2, white cozmo, silver cozmo, white angel, silver fox
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/reporters/README.md
 - words: reporters, history
