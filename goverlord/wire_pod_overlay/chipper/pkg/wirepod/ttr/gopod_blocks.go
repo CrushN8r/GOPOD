@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
@@ -93,6 +94,59 @@ func gopodBlocksPersonas() ([]byte, error) {
 	return gopodAsOperator(exec.Command("python3", filepath.Join(gopodChipperRoot(), "gopod_probes", "tools", "blocks_personas_001.py"))).Output()
 }
 
+// gopodBlocksGameMarks: each card the page opens says where the game's own asks for it land in the
+// lookup - all on this card (brain_chain.game_here), or the first one that lands on another
+// (game_elsewhere): the blocks page shows the game's weak spots, and a card's words are fixed right there.
+func gopodBlocksGameMarks(folder []byte) []byte {
+	var f map[string]any
+	if json.Unmarshal(folder, &f) != nil {
+		return folder
+	}
+	chapters, always, _ := gopodReadChaptersFolder()
+	pathOf := map[string]string{}
+	for _, t := range always {
+		pathOf[t.Name] = filepath.Clean(t.Path)
+	}
+	for _, c := range chapters {
+		for _, t := range c.Topics {
+			pathOf[t.Name] = filepath.Clean(t.Path)
+		}
+	}
+	asks := map[string][]string{}
+	for _, q := range gopodBrobotsSettings.GameQuestions {
+		asks[pathOf[q.Topic]] = append(asks[pathOf[q.Topic]], q.Ask)
+	}
+	bm := gopodBrobotsSettings.BrainChain
+	cards, _ := f["cards"].([]any)
+	for _, c := range cards {
+		card, _ := c.(map[string]any)
+		path, _ := card["path"].(string)
+		here := filepath.Join(gopodRepoRoot(), path)
+		mine := asks[here]
+		if len(mine) == 0 {
+			continue
+		}
+		mark := strings.ReplaceAll(bm.GameHere, "{n}", strconv.Itoa(len(mine)))
+		for _, ask := range mine {
+			landed := "-"
+			if got := gopodLookup(ask); len(got) > 0 {
+				if filepath.Clean(got[0].Path) == here {
+					continue
+				}
+				landed = filepath.Base(got[0].Path)
+			}
+			mark = strings.NewReplacer("{n}", strconv.Itoa(len(mine)), "{ask}", gopodAskWithoutAddress(ask), "{card}", landed).Replace(bm.GameElsewhere)
+			break
+		}
+		card["game"] = mark
+	}
+	out, err := json.Marshal(f)
+	if err != nil {
+		return folder
+	}
+	return out
+}
+
 func init() {
 	http.HandleFunc("/gopod_blocks/repo.js", func(w http.ResponseWriter, r *http.Request) {
 		js, err := gopodBlocksRepo()
@@ -110,6 +164,7 @@ func init() {
 			http.Error(w, "no such folder", http.StatusNotFound)
 			return
 		}
+		folder = gopodBlocksGameMarks(folder)
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
 		w.Write(folder)

@@ -89,7 +89,7 @@ function folderState(f) {
     shown("folder_open", f.path === "." ? "GOPOD" : f.path, [
       ...(f.path === "." ? [] : [shown("folder", "up: " + (up === "." ? "GOPOD" : up), [], { open: up })]),
       ...f.folders.map((d) => shown("folder", d.name + (d.summary ? " - " + d.summary : ""), [], { open: d.path })),
-      ...f.cards.map((c) => ({ ...shown("card", `${c.title} (${c.file})`, [...cardLines(c.head), ...c.sections.map((s) => shown("card_part", s.name, cardLines(s.lines)))], { open: c.path }), collapsed: true })),
+      ...f.cards.map((c) => ({ ...shown("card", `${c.title} (${c.file})`, [...(c.game ? [shown("card_line", c.game)] : []), ...cardLines(c.head), ...c.sections.map((s) => shown("card_part", s.name, cardLines(s.lines)))], { open: c.path }), collapsed: true })),
       ...f.files.map((name) => shown("card_line", name)),
     ]));
 }
