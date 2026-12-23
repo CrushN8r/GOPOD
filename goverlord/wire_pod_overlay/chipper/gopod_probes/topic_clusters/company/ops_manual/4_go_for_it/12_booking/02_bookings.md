@@ -2,11 +2,6 @@
 
 - **words:** party, let's go, let's do it, fun, hang out, normal day, typical day, your day, day in the life, rapid fire, walk me through, morning sessions, afternoon sessions, evening sessions, morning gigs, afternoon gigs, evening gigs, morning shows, afternoon shows, evening shows, mornings, afternoons, evenings, morning bookings, afternoon bookings, evening bookings, morning & afternoon, morning and afternoon, at night, nights, custom events, events, in the evening, times of day, custom event
 - **reminder:** Hey, that reminds me... At a party, GOPOD means live Brobot-hosted fun.
-- **say 1:** Yes - we do sessions in the mornings, afternoons and evenings, and custom events too. Which time of day suits your crowd?
-- **say 2:** Mornings: seniors' bingo at residences and day programs - Chocolate Bingo too. Dates go out first in the CRUSHN8R CREW'd newsletter.
-- **say 3:** Afternoons: classrooms and kids' groups - they shout wordplay at us, we shout it back. Dates go out first in the CRUSHN8R CREW'd newsletter.
-- **say 4:** Evenings and nights: anything for a general audience, plus bars and comedy clubs, casinos and other 18+ controlled rooms. Dates go out first in the CRUSHN8R CREW'd newsletter.
-- **say 5:** Custom events: birthdays, BBQs, fundraisers - your room, your time. Ask about it in the CRUSHN8R CREW'd newsletter, or email contact@crushn8r.ca.
 - **notes 1:** Sessions | mornings, afternoons, evenings | custom events too | which suits you?
 - **notes 2:** Mornings | seniors' bingo | Chocolate Bingo too | the newsletter
 - **notes 3:** Afternoons | classrooms, kids' groups | wordplay back and forth | the newsletter

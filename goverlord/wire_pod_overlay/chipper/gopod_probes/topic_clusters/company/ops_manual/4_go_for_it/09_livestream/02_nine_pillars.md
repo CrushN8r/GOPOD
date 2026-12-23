@@ -2,7 +2,6 @@
 
 - **words:** nine themes, themes, pillars, kinds of math, everyday math, money math, moneymath, sport math, sports math, sportsmath, fashion math, fashionmath, survival math, survivalmath, access math, language math, languagemath, bad at math
 - **reminder:** Hey, that reminds me... Food, Money, Sport, Fashion, Language, Personality, Survival, Access, Aftermath.
-- **say 1:** Food, Money, Sport, Fashion, Language, Personality, Survival, Access, Aftermath.
 - **notes 1:** nine pillars | food, money, sport, fashion, language | personality, survival, access, aftermath
 - **notes 2:** everyday maths | hiding in ordinary moments | not a maths class
 - **notes 3:** Access | maths for anyone told they were bad at it

@@ -2,9 +2,7 @@
 
 - **source:** BOOKING.md
 - **words:** book, booking, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings
-- **say 1:** Live or scripted, catered to your room. Want to hear about the busy weeks or the quiet days?
 - **notes 1:** live or scripted | catered to your room | busy weeks or quiet days?
-- **say 2:** Some weeks it's three rooms a day. Some weeks it's quiet - bookings are feast or famine, that's just live entertainment.
 - **notes 2:** bookings | busy weeks, quiet weeks | that is live entertainment
 - **notes 3:** quiet days | on set making ads | for the rooms and the channel
 - **notes 4:** never idle | performing, or building the next show

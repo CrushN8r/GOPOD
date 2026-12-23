@@ -1,10 +1,6 @@
 # health workshops
 
 - **words:** health workshops, group workshops, self-management, healthy living programs, community sessions, partnerships, referrals
-- **say 1:** Group workshops, and community sessions.
-- **say 2:** Self-management and healthy living programs.
-- **say 3:** How referrals work, for specialized team supports.
-- **say 4:** Partnerships with local providers and organizations.
 - **summary:** Group workshops and community sessions | self-management and healthy living | how referrals work | local partners
 - **ask 1:** Brobot 1, what health workshops are there?
 - **ask 2:** Brobot 2, what about healthy living programs?

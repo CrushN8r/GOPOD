@@ -1,9 +1,6 @@
 # Paradise and the community
 
 - **words:** cgeg, community gaming and entertainment group, charitable gaming, all-star, breakaway, paradise vs caesars, paradise and the community, caesars windsor, casino charities, local charities
-- **say 1:** Play at Paradise raises money for local Windsor-Essex charities - that's Ontario's charitable gaming model.
-- **say 2:** CGEG runs other Windsor-Essex halls too: All-Star, Breakaway and more.
-- **say 3:** Paradise and Caesars Windsor: different experiences, different scale.
 - **summary:** CGEG runs it | play raises money for local charities | CGEG's other halls: All-Star, Breakaway | a different scale from Caesars Windsor
 - **ask 1:** Brobot 2, how does Paradise help local charities?
 - **ask 2:** Brobot 1, what is CGEG?

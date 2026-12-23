@@ -18,7 +18,7 @@
 
 ## Optional
 1. ask N: each value point's own question, so the point can be won
-2. say N, notes N: how a value point is said; misc detail is a plain line after the list - can still be part of an answer if it comes up, but not a game playable value point (0 value)
+2. say N, notes N: how a value point is said (say N only when the spoken words differ from point N - each fact is written once); misc detail is a plain line after the list - can still be part of an answer if it comes up, but not a game playable value point (0 value)
 3. ask
 4. pictures
 5. reminder

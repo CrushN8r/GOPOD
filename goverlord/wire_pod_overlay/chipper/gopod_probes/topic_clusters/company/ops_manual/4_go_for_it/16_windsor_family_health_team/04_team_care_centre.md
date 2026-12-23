@@ -1,11 +1,6 @@
 # the Team Care Centre
 
 - **words:** team care centre, team care center, eat4life, one team recovery, allied health, mental health supports, chronic conditions, dietitian
-- **say 1:** The Team Care Centre serves ages 16 and up, by referral.
-- **say 2:** Mental health supports, mild to moderate: assessment, counselling, medication management.
-- **say 3:** Chronic conditions care: diabetes, heart disease, asthma and COPD, musculoskeletal and more.
-- **say 4:** Dietitian and nutrition services, including the Eat4Life program.
-- **say 5:** Substance use recovery programs, like One Team Recovery.
 - **summary:** Ages 16+, by referral | mental health supports | chronic conditions care | dietitians, Eat4Life | One Team Recovery
 - **ask 1:** Brobot 2, who does the Team Care Centre serve?
 - **ask 2:** Brobot 1, what about mental health supports?

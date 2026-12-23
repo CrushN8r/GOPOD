@@ -2,8 +2,6 @@
 
 - **words:** personality math, personalitymath, how people are wired, is this you, website by dinner, aha moment, engagement tactics
 - **reminder:** Hey, that reminds me... Is this you? You Read the Room Before the Room Knows It's Been Read.
-- **say 1:** Pick an idea. Have a website by dinner.
-- **say 3:** The build is trivial. The content is the engine.
 - **notes 1:** an idea to a website | by dinner
 - **notes 2:** personalitymath.crushn8r.net | a made-up example, not a real website | "Is this you?" - you catch yourself in one
 - **notes 3:** the build is easy | the content is the engine

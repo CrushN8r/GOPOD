@@ -1,10 +1,6 @@
 # data recovery
 
 - **words:** data recovery, data recovery windsor, recover my data, recover data, lost files, lost my files, dead hard drive, hard drive recovery, can't access my data
-- **say 1:** Laptop Doctor recovers data you can't reach on a hard drive, with its own recovery hardware in the shop.
-- **say 2:** Data recovery can take a few hours to a few days.
-- **say 3:** Data recovery is paid before you get the data - cash or debit only.
-- **say 4:** Your recovered data goes on your own USB or drive, or one bought from the store.
 - **summary:** data from a drive you can't reach | in-house recovery hardware | a few hours to a few days | paid before you get the data, cash or debit | on your USB or drive, or one from the store
 - **ask 1:** Brobot 2, can Laptop Doctor recover my data?
 - **ask 2:** Brobot 1, how long does data recovery take?

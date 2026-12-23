@@ -358,15 +358,16 @@ func gopodArrangedLine(esn string) string {
 	return ""
 }
 
-// gopodArrangeCardLine: the card's own scripted line for this question - the "say N" line whose
-// "ask N" (and its own words) share the most words with the question, else "say 1"; no say lines:
-// its first numbered point. Word for word, as written - never reworded.
+// gopodArrangeCardLine: the card's own scripted line for this question - numbered point N (or its
+// "say N" line, when the spoken words differ from the point) whose "ask N" (and its own words)
+// share the most words with the question, else point 1; no say or ask lines: its first numbered
+// point. Word for word, as written - never reworded.
 func gopodArrangeCardLine(path, question string) string {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return ""
 	}
-	say, ask := map[int]string{}, map[int]string{}
+	say, ask, point := map[int]string{}, map[int]string{}, map[int]string{}
 	firstPoint := ""
 	for _, l := range strings.Split(string(data), "\n") {
 		if m := gopodArrangeHeadRE.FindStringSubmatch(l); m != nil {
@@ -378,8 +379,19 @@ func gopodArrangeCardLine(path, question string) string {
 			}
 			continue
 		}
-		if m := gopodArrangePointRE.FindStringSubmatch(l); m != nil && firstPoint == "" {
-			firstPoint = strings.TrimSpace(m[1])
+		if m := gopodArrangePointNRE.FindStringSubmatch(l); m != nil {
+			n, _ := strconv.Atoi(m[1])
+			if _, seen := point[n]; !seen {
+				point[n] = strings.TrimSpace(m[2])
+			}
+			if firstPoint == "" {
+				firstPoint = point[n]
+			}
+		}
+	}
+	for n := range ask { // a point is said as written; a say line only where the spoken words differ
+		if _, ok := say[n]; !ok && point[n] != "" {
+			say[n] = point[n]
 		}
 	}
 	if len(say) == 0 {
@@ -405,8 +417,8 @@ func gopodArrangeCardLine(path, question string) string {
 }
 
 var (
-	gopodArrangeHeadRE  = regexp.MustCompile(`^- \*\*(say|ask) (\d+):\*\*\s*(.+)$`)
-	gopodArrangePointRE = regexp.MustCompile(`^\d+\.\s+(.+)$`)
+	gopodArrangeHeadRE   = regexp.MustCompile(`^- \*\*(say|ask) (\d+):\*\*\s*(.+)$`)
+	gopodArrangePointNRE = regexp.MustCompile(`^(\d+)\.\s+(.+)$`)
 )
 
 // gopodArrangeFrom: the look-up's top card is one a stranger is told - a game card, a company card or a

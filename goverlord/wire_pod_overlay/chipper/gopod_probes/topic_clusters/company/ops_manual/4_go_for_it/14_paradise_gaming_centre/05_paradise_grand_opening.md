@@ -1,11 +1,6 @@
 # Paradise's grand opening
 
 - **words:** paradise grand opening, paradise opening, grand opening, casino opening, casino grand opening, regulars, paradise promotions, responsible play, connexontario
-- **say 1:** A grand opening or refreshed experience could bring new games, session expansions or room updates.
-- **say 2:** For the opening: a first-visit checklist, and the best times to visit around it.
-- **say 3:** Regulars already love the friendly staff and the social atmosphere.
-- **say 4:** Watch the promotions and the events calendar.
-- **say 5:** Responsible play: ConnexOntario has free help.
 - **summary:** A grand opening or refreshed experience | new games, session expansions, room updates to watch for | a first-visit checklist | friendly staff, social atmosphere
 - **ask 1:** Brobot 1, what's coming at Paradise's grand opening?
 - **ask 2:** Brobot 2, when should I visit for the opening?

@@ -2,9 +2,7 @@
 
 - **words:** ota, gopod ota, ota version, os version, what version, firmware version, firmware, wireos, wire os, operating system, boot screen, boot logo, boot loop, booting, flash, flashed
 - **reminder:** Hey, that reminds me... We run our own OS - the GOPOD OTA.
-- **say 1:** We run the GOPOD OTA, version 3.0.2.101d - our very own build of WireOS, the community OS that keeps Vector robots alive. Want to know what's in it?
 - **notes 1:** the GOPOD OTA | our own WireOS build | keeps Vectors alive
-- **say 2:** Power us on and the CrushN8r logo is the first thing you see, then our own boot loop - Brobot 1 booting, Brobot 2 booting - until we're up. One file, about two minutes to install, and we're back at the party.
 - **notes 2:** CrushN8r logo first | our own boot loop | two minutes, back at the party
 - **summary:** the GOPOD OTA: our own WireOS build, keeps Vectors alive | CrushN8r logo first, our own boot loop, two minutes to install
 - **source:** WIRED-POD.md

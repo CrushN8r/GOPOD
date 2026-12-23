@@ -4,7 +4,6 @@
 - **reminder:** Hey, that reminds me... Doc explains too hard. Pip understands too late. The audience laughs, then learns.
 - **say 1:** Doc's full name is Doctrine Barfallonyou Spewer - Doc for short, DocBS for shorter.
 - **say 2:** Pip's full name is Pippen Stall - wordplay on pip install - PipTA for shorter: Pip, Teacher's Assistant.
-- **say 3:** Doc explains too hard. Pip understands too late. The audience laughs, then learns.
 - **notes 3:** Doc & Pip | Doc explains too hard | Pip gets it too late | laugh, then learn
 - **notes 1:** Doc | Doctrine Barfallonyou Spewer | DocBS for short | gruff, rapid-fire, sure of himself | never punches down
 - **notes 2:** Pip | Pippen Stall, from terminal command, pip install | PipTA, teacher's assistant | one step behind but happy

@@ -3,7 +3,6 @@
 - **words:** website, websites, site, sites, online, foodmath, food math, mathaftermath, math aftermath, crushn8r.com, crushn8r.net, see more, learn more
 - **pictures:** qr/crushn8r_ca_qr.png
 - **reminder:** Hey, that reminds me... Pick an idea, have a website by dinner.
-- **say 1:** The CRUSHN8R websites - the hubs, and the content sites. Which do you want: the hubs or the content?
 - **notes 1:** the CRUSHN8R websites | the hubs, the content sites | which?
 - **say 2:** Where to see more - the CRUSHN8R websites. Pick an idea, have a website by dinner - Brobot 0 builds them solo, on his own server, no team.
 - **notes 2:** the CRUSHN8R sites | crushn8r.ca the contact hub | crushn8r.com the communication hub | crushn8r.net the network hub

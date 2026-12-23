@@ -3,7 +3,6 @@
 - **words:** golden, dinner before dessert, demo of a demo, lingo, slang, funny words, weird names, funny names
 - **reminder:** Hey, that reminds me... With GOPOD, the dessert is the main course.
 - **say 2:** Dinner before dessert - finish and prove the thing that's real before building the next exciting thing.
-- **say 3:** A name you remember is a door you can find again - nobody else made up "Brobots" or "GOPOD Yourself," so typing it only leads back here.
 - **notes 1:** Golden | tested and proven
 - **notes 2:** dinner before dessert | prove the real thing first | a demo of a demo of a demo
 - **notes 3:** names you remember | Brobots, GOPOD Yourself | they lead back here

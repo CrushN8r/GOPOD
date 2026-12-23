@@ -2,7 +2,6 @@
 
 - **words:** help wanted, need help, looking for help, hiring, social media help, livestream help, volunteer, join the team, work with you
 - **reminder:** Hey, that reminds me... Brobot 0 is looking for help with the social media side.
-- **say 1:** Brobot 0 is looking for social media help - one person or a small team, here at home. Want to hear the job?
 - **notes 1:** help wanted | one person or a small team | here at home
 - **say 2:** Brobot 0 is looking for help with the social media side of GOPOD: one person, or a small team. He's looking for help here in Windsor-Essex. The way in: contact@crushn8r.ca.
 - **notes 2:** help wanted | social media, coach or hands-on | one person or a small team

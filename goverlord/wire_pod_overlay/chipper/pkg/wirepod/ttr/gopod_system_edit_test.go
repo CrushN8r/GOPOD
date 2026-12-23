@@ -59,18 +59,19 @@ func TestLingoBrobots(t *testing.T) {
 	}
 }
 
-// TestTopicPointsWrite: the say lines and the numbered points stay one list.
+// TestTopicPointsWrite: the numbered points are the list; a say line stays only for a point whose
+// spoken words differ, and an edited point loses its say line.
 func TestTopicPointsWrite(t *testing.T) {
-	src := "# x\n\n- **words:** a, b\n- **say 1:** One.\n- **say 2:** Two.\n\n---\n\nIntro. Reveal these, in order:\n1. One.\n2. Two.\n"
+	src := "# x\n\n- **words:** a, b\n- **say 1:** One short.\n- **say 2:** Two short.\n\n---\n\nIntro. Reveal these, in order:\n1. One.\n2. Two.\n"
 	lines := strings.Split(src, "\n")
-	out := strings.Join(gopodTopicPointsWrite(lines, 5, []string{"One.", "Two!", "Three."}), "\n")
-	for _, want := range []string{"- **say 2:** Two!", "- **say 3:** Three.", "\n\n---\n\n", "Intro. Reveal these", "2. Two!", "3. Three.", "- **words:** a, b", "# x"} {
+	out := strings.Join(gopodTopicPointsWrite(lines, 5, []string{"One.", "Two!", "Three."}, map[int]string{1: "One short."}), "\n")
+	for _, want := range []string{"- **say 1:** One short.", "\n\n---\n\n", "Intro. Reveal these", "1. One.", "2. Two!", "3. Three.", "- **words:** a, b", "# x"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("missing %q:\n%s", want, out)
 		}
 	}
-	if strings.Contains(out, "say 2:** Two.") || strings.Count(out, "1. One.") != 1 {
-		t.Fatalf("old points left:\n%s", out)
+	if strings.Contains(out, "say 2") || strings.Contains(out, "say 3") || strings.Count(out, "1. One.") != 1 || strings.Contains(out, "2. Two.") {
+		t.Fatalf("old lines left:\n%s", out)
 	}
 }
 

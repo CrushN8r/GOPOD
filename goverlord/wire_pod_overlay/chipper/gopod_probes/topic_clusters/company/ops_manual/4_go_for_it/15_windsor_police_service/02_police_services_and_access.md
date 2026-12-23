@@ -1,12 +1,6 @@
 # police services and access
 
 - **words:** police record check, record check, record checks, online crime reporting, online reporting, collision reporting centre, non-emergency, victim support, survivor support, public access hours
-- **say 1:** Windsor Police takes online crime reporting - what you can report, and how.
-- **say 2:** Windsor Police does police record checks and clearances - the process and turnaround.
-- **say 3:** Non-emergency or emergency: 519-258-6111 for non-emergency, 9-1-1 for an emergency.
-- **say 4:** There's a Collision Reporting Centre, and related services.
-- **say 5:** Windsor Police has victim and survivor support resources.
-- **say 6:** Headquarters has updated public access hours.
 - **summary:** Online crime reporting | police record checks | non-emergency vs emergency | Collision Reporting Centre | victim and survivor support
 - **ask 1:** Brobot 2, what about online crime reporting?
 - **ask 2:** Brobot 1, how do I get a police record check?

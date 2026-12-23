@@ -2,7 +2,6 @@
 
 - **words:** laugh first, learn after, tonight's livestream, learn algebra, confidence, low shame, scared of math, afraid of math, told i was bad at math
 - **reminder:** Hey, that reminds me... Look what happened on tonight's livestream.
-- **say 1:** Not "Learn algebra." "Look what happened on tonight's livestream."
 - **notes 1:** the invite | not learn algebra | look what happened on tonight's livestream
 - **notes 2:** the path | funny, interesting, joining in | learning, then confidence
 - **notes 3:** low shame | a wrong answer is part of the show

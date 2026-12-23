@@ -57,7 +57,7 @@ Its label as the heading, each setting a list line (`- **words:** rig, gear`), a
 | `- **pre:**` | The Brobot's note before the room has covered this topic - sell it with attitude, never make a fact up. Left out = `topic_asks.pre_default`. |
 | `- **post:**` | His note once it's covered (a value point given) - build on it, don't repeat. Left out = `topic_asks.post_default`. |
 | `- **closing:**` | A closing remark at the end of his answer once it's covered - like Bingo's "I Won!" Left out = none. |
-| `- **say N:**` | Value point N's exact line, said word for word - for names and numbers the model gets wrong. |
+| `- **say N:**` | Only when the spoken words differ from value point N (a shorter line to say). Left out = point N is said word for word, as written. |
 | `- **notes N:**` | Value point N in note form: `title \| note \| note`. The model flavours the notes; a point with notes has no exact line. |
 
 After `---`: an opening line, then the value points, numbered `1.` `2.` `3.`, revealed one at a

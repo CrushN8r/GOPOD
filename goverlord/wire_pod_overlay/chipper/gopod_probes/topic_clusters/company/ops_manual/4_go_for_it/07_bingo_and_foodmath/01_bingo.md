@@ -2,9 +2,7 @@
 
 - **words:** bingo, gobingo, caller, number call, bingo card, seniors bingo, seniors home, seniors homes, senior home, senior centre, senior center, retirement home, nursing home, long-term care, care home, perspective, did you have fun, was that fun, did you like
 - **pictures:** chocolate_bingo/chocolate_bingo_kit.jpg, chocolate_bingo/chocolate_bingo_card.jpg
-- **say 1:** We host bingo - seniors' bingo nights, Chocolate Bingo for kids of all ages, and bingo merch. Which one?
 - **notes 1:** bingo | seniors' nights, Chocolate Bingo, merch | which one?
-- **say 2:** GOPOD can host Bingo games for seniors while keeping the game familiar. The Brobot can call numbers, speak, react, celebrate small wins, and help the room feel more alive.
 - **end line:** Hey, you can also play Chocolate Bingo, for kids of all ages!
 - **notes 2:** Brobot Bingo Live Hosting | Chocolate Bingo too! | Merch too!
 - **summary:** Brobot Bingo Live Hosting: Chocolate Bingo too!, Merch too!

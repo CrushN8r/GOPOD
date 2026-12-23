@@ -2,7 +2,6 @@
 
 - **words:** brobot 0, brobot zero, input device, input devices, keyboard, numpad, mic, behind you, who's behind, who is behind, master crushn8r, crushn8r, ron, real talk
 - **reminder:** Hey, that reminds me... Brobot 0 is the person at the microphone.
-- **say 1:** Master CrushN8r is Ron - the human behind the Brobots and CRUSHN8R. Want his story?
 - **notes 1:** Master CrushN8r | Ron, behind the Brobots | his story
 - **say 2:** Ron used to make the nightlife look good on camera - bars, clubs, packed rooms all over Mississauga and the GTA.
 - **notes 2:** Ron's nightlife days | bars, clubs, packed rooms | lights and cameras

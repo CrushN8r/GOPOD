@@ -1,9 +1,6 @@
 # the Centre's facilities
 
 - **words:** jewish community centre facilities, jcc facilities, jcc fitness centre, jcc gymnasium, jcc pool, outdoor pool, kiddy pool, sauna, steam room
-- **say 1:** A well-equipped Fitness Centre and an open gymnasium.
-- **say 2:** An outdoor swimming pool, with a kiddy pool for the little ones.
-- **say 3:** Change rooms and showers, plus a wet steam room and a dry sauna.
 - **summary:** Fitness Centre | gymnasium | outdoor pool and kiddy pool | change rooms, showers, steam room and sauna
 - **ask 1:** Brobot 2, what are the Jewish Community Centre facilities?
 - **ask 2:** Brobot 1, what about the outdoor pool?

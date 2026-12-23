@@ -1,10 +1,6 @@
 # team-based primary care
 
 - **words:** team-based primary care, team based primary care, lifespan care, nurse practitioners, nurse practitioner, hospitals and specialists
-- **say 1:** Family physicians and nurse practitioners: diagnosis, treatment, prevention and referrals.
-- **say 2:** Lifespan care for individuals and families.
-- **say 3:** Team-based primary care: the whole team works together.
-- **say 4:** Coordination with hospitals and specialists.
 - **summary:** Family physicians and nurse practitioners: diagnosis, treatment, prevention, referrals | lifespan care | team-based primary care | coordination with hospitals and specialists
 - **ask 1:** Brobot 1, what do the nurse practitioners do?
 - **ask 2:** Brobot 2, what is lifespan care?

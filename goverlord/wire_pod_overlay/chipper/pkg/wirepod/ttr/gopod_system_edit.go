@@ -583,11 +583,20 @@ func gopodSystemTopic(text string) string {
 		headSet("words", strings.Join(words, ", "))
 		answer = gopodSystemText("system_edit.topic_words", "words", strings.Join(words, ", "))
 	case "point":
-		// The say lines (top) and the numbered points (after ---) stay the same list.
-		var says []string
-		for i := 0; i < sep; i++ {
-			if k, v, ok := gopodTopicHeadKV(lines[i]); ok && gopodTopicSayRE.MatchString(k+":") {
-				says = append(says, v)
+		// The numbered points (after ---) are the list; a say line (top) is only the spoken words
+		// of a point that differ from it, and goes with its point when the point changes.
+		var points []string
+		says := map[int]string{}
+		for i, l := range lines {
+			if i < sep {
+				if k, v, ok := gopodTopicHeadKV(l); ok {
+					if m := gopodTopicSayRE.FindStringSubmatch(k + ":"); m != nil {
+						n, _ := strconv.Atoi(m[1])
+						says[n] = v
+					}
+				}
+			} else if m := gopodTopicPointRE.FindStringSubmatch(strings.TrimSpace(l)); m != nil {
+				points = append(points, m[2])
 			}
 		}
 		g := strings.Fields(rest)
@@ -598,27 +607,37 @@ func gopodSystemTopic(text string) string {
 		switch {
 		case rest == "":
 			out := []string{f[1] + " points:"}
-			for i, s := range says {
+			for i, s := range points {
 				out = append(out, fmt.Sprintf("  %d. %s", i+1, s))
 			}
 			return gopodJoinLines(out)
 		case numErr == nil && len(g) == 2 && strings.EqualFold(g[1], "remove"):
-			if n < 1 || n > len(says) {
-				return fmt.Sprintf("%s has %d points.", f[1], len(says))
+			if n < 1 || n > len(points) {
+				return fmt.Sprintf("%s has %d points.", f[1], len(points))
 			}
-			says = append(says[:n-1], says[n:]...)
+			points = append(points[:n-1], points[n:]...)
+			moved := map[int]string{}
+			for k, v := range says {
+				if k < n {
+					moved[k] = v
+				} else if k > n {
+					moved[k-1] = v
+				}
+			}
+			says = moved
 			answer = gopodSystemText("system_edit.topic_point_taken_out", "n", strconv.Itoa(n))
 		case numErr == nil && len(g) > 1:
-			if n < 1 || n > len(says) {
-				return fmt.Sprintf("%s has %d points.", f[1], len(says))
+			if n < 1 || n > len(points) {
+				return fmt.Sprintf("%s has %d points.", f[1], len(points))
 			}
-			says[n-1] = strings.TrimSpace(strings.Join(g[1:], " "))
-			answer = gopodSystemText("system_edit.topic_point", "n", strconv.Itoa(n), "point", says[n-1])
+			points[n-1] = strings.TrimSpace(strings.Join(g[1:], " "))
+			delete(says, n)
+			answer = gopodSystemText("system_edit.topic_point", "n", strconv.Itoa(n), "point", points[n-1])
 		default:
-			says = append(says, rest)
-			answer = gopodSystemText("system_edit.topic_point", "n", strconv.Itoa(len(says)), "point", rest)
+			points = append(points, rest)
+			answer = gopodSystemText("system_edit.topic_point", "n", strconv.Itoa(len(points)), "point", rest)
 		}
-		lines = gopodTopicPointsWrite(lines, sep, says)
+		lines = gopodTopicPointsWrite(lines, sep, points, says)
 	default:
 		return gopodSystemText("system_edit.system_topic_words_point_label", "arg1", f[1])
 	}
@@ -628,8 +647,9 @@ func gopodSystemTopic(text string) string {
 	return f[1] + " " + answer + gopodAfterRestart
 }
 
-// gopodTopicPointsWrite: the say lines and the numbered points, both from says.
-func gopodTopicPointsWrite(lines []string, sep int, says []string) []string {
+// gopodTopicPointsWrite: the numbered points, and a say line only for each point whose spoken
+// words differ (says, by point number).
+func gopodTopicPointsWrite(lines []string, sep int, points []string, says map[int]string) []string {
 	var head, body []string
 	sayAt := -1
 	for i := 0; i < sep; i++ {
@@ -645,8 +665,10 @@ func gopodTopicPointsWrite(lines []string, sep int, says []string) []string {
 		sayAt = len(head)
 	}
 	var sayLines []string
-	for i, s := range says {
-		sayLines = append(sayLines, gopodTopicHeadLine(fmt.Sprintf("say %d", i+1), s))
+	for i := range points {
+		if s, ok := says[i+1]; ok {
+			sayLines = append(sayLines, gopodTopicHeadLine(fmt.Sprintf("say %d", i+1), s))
+		}
 	}
 	head = append(head[:sayAt], append(sayLines, head[sayAt:]...)...)
 	pointAt := -1
@@ -668,11 +690,11 @@ func gopodTopicPointsWrite(lines []string, sep int, says []string) []string {
 			pointAt--
 		}
 	}
-	var points []string
-	for i, s := range says {
-		points = append(points, fmt.Sprintf("%d. %s", i+1, s))
+	var numbered []string
+	for i, s := range points {
+		numbered = append(numbered, fmt.Sprintf("%d. %s", i+1, s))
 	}
-	body = append(body[:pointAt], append(points, body[pointAt:]...)...)
+	body = append(body[:pointAt], append(numbered, body[pointAt:]...)...)
 	for len(head) > 0 && strings.TrimSpace(head[len(head)-1]) == "" {
 		head = head[:len(head)-1]
 	}

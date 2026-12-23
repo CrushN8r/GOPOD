@@ -1,11 +1,6 @@
 # games at Paradise
 
 - **words:** paradise games, pod games, games room, prize pots, games at paradise, casino games, paradise casino games, play-on-demand, play on demand, progressive jackpot, progressive jackpots, passport loyalty, passport program, electronic bingo, paper bingo
-- **say 1:** Paradise games: traditional paper bingo and electronic bingo.
-- **say 2:** Paradise has Play-On-Demand games - POD - and progressive jackpots.
-- **say 3:** Paradise has a Vegas-style games room.
-- **say 4:** Paradise runs bingo sessions on a schedule, each with its prize pots.
-- **say 5:** Paradise has the Passport loyalty program - play earns points.
 - **summary:** Paper bingo and electronic bingo | Play-On-Demand (POD) games, progressive jackpots | Vegas-style games room | Passport loyalty program
 - **ask 1:** Brobot 2, what are the Paradise games?
 - **ask 2:** Brobot 1, what are POD games?

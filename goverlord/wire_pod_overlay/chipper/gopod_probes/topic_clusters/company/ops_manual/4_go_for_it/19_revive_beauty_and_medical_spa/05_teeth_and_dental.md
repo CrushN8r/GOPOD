@@ -1,10 +1,6 @@
 # teeth whitening and dental hygiene at Revive
 
 - **words:** teeth whitening, whitening, tooth gem, tooth gems, whitening trays, dental hygiene, dental hygienist, teeth cleaning, dental insurance, cdcp, canadian dental care plan
-- **say 1:** Teeth whitening at Revive: classic 140 dollars, Ultra Zoom 200, Deluxe Zoom with custom whitening trays 275.
-- **say 2:** A Swarovski tooth gem is 65 dollars.
-- **say 3:** An independent Registered Dental Hygienist works at Revive - teeth cleaning and more.
-- **say 4:** The dental hygiene centre accepts all types of dental insurance, and the Canadian Dental Care Plan.
 - **summary:** teeth whitening 140, 200, or 275 with custom trays | Swarovski tooth gem 65 | an independent Registered Dental Hygienist on site | all dental insurance accepted, and the Canadian Dental Care Plan
 - **ask 1:** Brobot 1, how much is teeth whitening at Revive?
 - **ask 2:** Brobot 2, what is a tooth gem?

@@ -1,9 +1,6 @@
 # Holocaust education
 
 - **words:** holocaust education, holocaust education committee, yom hashoah, holocaust remembrance, student forum for social justice
-- **say 1:** The Centre's Holocaust Education Committee keeps alive the memory of those lost in the Holocaust.
-- **say 2:** Every year it holds a Yom HaShoah commemoration.
-- **say 3:** It also runs a Student Forum for Social Justice.
 - **summary:** Holocaust Education Committee | preserving the memory of those lost | yearly Yom HaShoah commemoration | Student Forum for Social Justice
 - **ask 1:** Brobot 1, what is the Holocaust Education Committee?
 - **ask 2:** Brobot 2, what is Yom HaShoah?

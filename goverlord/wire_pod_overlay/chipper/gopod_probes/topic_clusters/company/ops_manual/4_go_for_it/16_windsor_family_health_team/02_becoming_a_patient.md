@@ -1,11 +1,6 @@
 # becoming a patient
 
 - **words:** health care connect, new patients, become a patient, rostered patient, rostered patients, booking appointments, urgent care
-- **say 1:** You join through Ontario Health Care Connect.
-- **say 2:** What to expect as a rostered patient.
-- **say 3:** Hours of operation, and booking appointments.
-- **say 4:** Free parking, and transit access - the McDougall and Jackson Park area.
-- **say 5:** Urgent care clinic options for existing patients.
 - **summary:** Join through Ontario Health Care Connect | what to expect as a rostered patient | hours and booking | free parking, transit | urgent care for existing patients
 - **ask 1:** Brobot 2, how does Health Care Connect work?
 - **ask 2:** Brobot 1, what about rostered patients?
