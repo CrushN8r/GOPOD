@@ -854,6 +854,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/playhead-zuminto-job.md
 - words: playhead zuminto job, playhead zumintu s job
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/live-robots.md
+- words: live robots, live robots panel, panel says, keeps it
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
 - words: manager takes, take 1 weather, take 2 url qr, take 3 usb, take 4 time place, managers
 

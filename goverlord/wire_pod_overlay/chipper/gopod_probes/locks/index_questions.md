@@ -287,6 +287,7 @@ Tell me about keynote vale job | goverlord/wire_pod_overlay/chipper/gopod_probes
 Tell me about master crushn8r job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/master-crushn8r-job.md
 Tell me about pippen stall job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/pippen-stall-job.md
 Tell me about playhead zuminto job | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/job_descriptions/playhead-zuminto-job.md
+Tell me about live robots | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/live-robots.md
 Tell me about manager takes | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
 Tell me about photos | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/photos.md
 Tell me about security guards | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/security-guards.md

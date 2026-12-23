@@ -1676,6 +1676,11 @@
 - Who works with me
 - Who answers to me
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/live-robots.md
+- The live robots panel
+- What the panel says
+- Who keeps it
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/jobs/manager-takes.md
 - Manager takes
 - Take 1: weather (CACHE PYC)
