@@ -33,7 +33,7 @@ The GOPOD system:
 ## The system commands
 - **Every command, its group and its tour:** the Scrolls, [GOPOD_SYSTEM_SCROLLS.md](../GOPOD_SYSTEM_SCROLLS.md)
   and its folders in [`system_scrolls/`](../system_scrolls/). GOPOD writes them from the system
-  menu card, [`system-menu.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-menu.md) (`system-scrolls`); `system-check` says when
+  menu card, `system-menu.md` (in [99_system](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md)) (`system-scrolls`); `system-check` says when
   they're behind.
 - In the chat: `system-help` lists them all, `system-tour` reads the Scrolls aloud, and the speaker
   icon opens the system menu.

@@ -43,7 +43,7 @@ Making a song:
 
 ## Where the words for each part live
 - **What a step can play (the notes):** the known notes are listed in the standard's check,
-  [`gopod_song_standard_test.go`](../goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_song_standard_test.go);
+  `gopod_song_standard_test.go` (in [ttr](../goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md));
   what each one does, its fields and the top keys, in the song engine,
   `run_golden_song_001.py` (in [songs](../goverlord/runtime/songs/README.md)). The template
   `_new_song/knobs.json` (in [songs](../goverlord/runtime/songs/README.md)) shows the shape.

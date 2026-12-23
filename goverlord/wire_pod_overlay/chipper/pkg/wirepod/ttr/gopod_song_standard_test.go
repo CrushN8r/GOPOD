@@ -115,8 +115,9 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 	}{
 		{"goverlord/runtime/songs", regexp.MustCompile(`^(README\.md)?$`)},
 		{"alias_play_studio", regexp.MustCompile(`^([^/]+\.md|[^/]+/(README\.md)?)?$`)},
+		{"goverlord/wire_pod_overlay", regexp.MustCompile(`^(.*/)?(README\.md)?$`)},
 	}
-	link := regexp.MustCompile(`\]\(([^)#\s]+)`)
+	link := regexp.MustCompile(`(!?)\[[^\]]*\]\(([^)#\s]+)`)
 	_ = filepath.WalkDir(repo, func(p string, d os.DirEntry, err error) error {
 		if err != nil {
 			return nil
@@ -131,14 +132,17 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 			return nil
 		}
 		rel, _ := filepath.Rel(repo, p)
+		if rel == "BROBOT_ASKS.md" { // the generated card index: it lists every card
+			return nil
+		}
 		data, _ := os.ReadFile(p)
 		for _, m := range link.FindAllStringSubmatch(string(data), -1) {
-			if strings.Contains(m[1], "://") {
+			if m[1] == "!" || strings.Contains(m[2], "://") { // a picture shown, or a web link
 				continue
 			}
-			target, _ := filepath.Rel(repo, filepath.Join(filepath.Dir(p), m[1]))
+			target, _ := filepath.Rel(repo, filepath.Join(filepath.Dir(p), m[2]))
 			target = filepath.ToSlash(target)
-			if strings.HasSuffix(m[1], "/") {
+			if strings.HasSuffix(m[2], "/") {
 				target += "/"
 			}
 			for _, a := range anchors {
@@ -146,7 +150,7 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 					continue
 				}
 				if inside := strings.TrimPrefix(target, a.dir+"/"); !a.ok.MatchString(inside) {
-					t.Errorf("%s links inside the %s anchor (%s): link its head card instead", rel, a.dir, m[1])
+					t.Errorf("%s links inside the %s anchor (%s): link its head card instead", rel, a.dir, m[2])
 				}
 			}
 		}

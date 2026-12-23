@@ -44,13 +44,13 @@ session log keeps everything.
 
 ## Runs
 - The runs, their start words and their pre/post chat: the run cards,
-  [`game-runs.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/game-runs.md). Each song is its folder in
+  `game-runs.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)). Each song is its folder in
   [`goverlord/runtime/songs/`](../goverlord/runtime/songs/).
 - **One at a time.** A run checks in with Goverlord when it starts and out when it ends; a second
   start is refused; a run whose process is gone is cleared.
 - **The run owns the Brobots:** no live answers, no native Wire-Pod answers while it goes.
 - **Before it starts,** the guards' security sweep: both Brobots found and powered, or KEYS stops
-  it ([`dizzy-brobots.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md)).
+  it (`dizzy-brobots.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
 - **A dry run** touches nothing and doesn't check in.
 
 ## Wire-Pod start and the opener
@@ -99,7 +99,7 @@ question, "You're welcome." (`gopodThanksEnding`).
   or the numpad goes missing or comes back. A missing mic turns numpad keys into dry runs.
 - **Battery and network:** every 15 s each Brobot's battery is read; low or a dip, his guard warns
   and hands over, and he says he's dizzy; dropping off the network and coming back is logged too.
-  Lines and thresholds: [`dizzy-brobots.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/dizzy-brobots.md).
+  Lines and thresholds: `dizzy-brobots.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **"Are you (feeling) dizzy?":** the catchphrase, one call for anyone asked. A Brobot says his
   power level and how he is (good, full on his charger, or his dizzy line - with help getting home
   off the charger); his guard gives his security sweep words for him; anyone else hands it to the

@@ -65,7 +65,7 @@ menu (🔊), and turns it off and closes it (🔇).
   always push-to-talk, even in the typing box; every other key types.
 - Holding 0 (`all_hold_seconds`, 0.5 s) is push-to-talk to All - Brobot 1 answers, then Brobot 2,
   like the keyboard's All button.
-- Who each key reaches: the numpad map ([`numpad-mapper.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md)). **One place decides a key**: Wire-Pod's
+- Who each key reaches: the numpad map (`numpad-mapper.md` (in [99_system](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md))). **One place decides a key**: Wire-Pod's
   `gopodNumpadBrobot` - a Brobot, a voice persona, or not live - sent to the page as the map's
   `targets`; the page reads only that (no lookups of its own). `TestGopodNumpadTargetsOnePlace`.
 - **Numpad voices**: system menu, Edit words and settings, `system-voices` (page
@@ -157,7 +157,7 @@ wins. The list is `native_cube.intents` in the settings (`gopod_native_cube.go`)
 command, add an entry there (its intent name from Wire-Pod's `intent-data/en-US.json`), then
 `wpr 2`. Spoken lines are matched by Wire-Pod itself.
 
-The commands and their words: [`native-cube.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/native-cube.md).
+The commands and their words: `native-cube.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 
 `system-brobot cube <name>` sends the same intents from the menu.
 
@@ -211,7 +211,7 @@ after an edit. The face photo as a prize is not built yet. `system-faces` lists 
 with Brobot 2"), whoever answers first ends with one more thought, handing over to his brother:
 his own hand-over line (`host_personas.<host>.handover`: "{partner}, what say you on this,
 {title} {nickname}?" - {title} a random one of `titles` (Mr, Mrs), {nickname} a random one of
-the nicknames ([`nicknames.md`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/nicknames.md)), never twice running); without one, `addressing.redirect_text`. Empty = none.
+the nicknames (`nicknames.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))), never twice running); without one, `addressing.redirect_text`. Empty = none.
 
 ## 8. A live reply
 

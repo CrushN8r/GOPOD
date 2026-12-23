@@ -31,7 +31,7 @@ Voices and sound:
 </details>
 
 ## Who speaks with which voice
-- Each persona's voice, pitch and robot effect: the settings, [`11_voices_and_weather.json`](../goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/11_voices_and_weather.json)
+- Each persona's voice, pitch and robot effect: the settings, `11_voices_and_weather.json` (in [gopod_settings](../goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md))
   (`reporter_voices.hosts`, `voice_tweaks`, `robot_fx_presets`); which key reaches which persona:
   the numpad map.
 - The Brobots speak with Vector's own voice, on the robots. Every other voice is made by Kokoro on

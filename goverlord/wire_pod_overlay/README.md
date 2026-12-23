@@ -4,6 +4,10 @@
 
 ---
 
+This folder is an anchor: cards outside it link to a folder's head card (README.md) inside it,
+never to a single card or file, so what sits inside can drop in or out without editing anything
+else. Pictures shown on a page are the one exception.
+
 ## Cards
 1. [Chipper](chipper/README.md)
 2. [GOPOD core in Docker](docker/README.md)
