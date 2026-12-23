@@ -6,7 +6,7 @@
 ---
 
 ## The boxes
-1. T95 box 1: Cozmo 1's bridge (Git Repo's Cozmo) - on the home network's cable - guard INTEL 404 PNFH (BUZZER)
+1. T95 box 1: Cozmo 1's bridge (Git Repo's Cozmo) - on the home network's cable, with a USB fan - guard INTEL 404 PNFH (BUZZER)
 2. T95 box 2: Cozmo 2's bridge (Cache PYC's Cozmo) - on the Jetson's cable - guard INTEL 404 PNFT (SWITCH)
 
 ## The overheating concern
