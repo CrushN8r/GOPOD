@@ -581,6 +581,8 @@ type gopodBrobotsSettingsFile struct {
 		BodyWords         string            `json:"body_words"`
 		BodyKey           string            `json:"body_key"`
 		KeyWords          string            `json:"key_words"`
+		RobotsWords       string            `json:"robots_words"`
+		RobotsLine        string            `json:"robots_line"`
 		FlowLine          string            `json:"flow_line"`
 		Flow              map[string]string `json:"flow"`
 		IntroOpener       string            `json:"intro_opener"`

@@ -1,7 +1,7 @@
 # Git Repo's job
 
 - **words:** git repo job, git repo's job, repo job, what does git repo do, git repo duties
-- **summary:** Git Repo's job: CRUSHN8R CREW Tech Intern (hardware) | he watches the USB ports | fetches the weather info
+- **summary:** Git Repo's job: CRUSHN8R CREW Tech Intern (hardware) | he watches the USB ports | fetches the weather info | keeps the live robots panel
 - **partners:** MIMI
 - **see also:** ../../../../personas/interns/git-repo.md
 
@@ -10,6 +10,7 @@
 ## Duties
 1. he watches the USB ports
 2. fetches the weather info
+3. keeps the live robots panel - all six robots, who has each today, and which answer right now ([the live robots panel](../live-robots.md))
 
 ## The USB ports I watch, besides the mic and the numpad (numpad_ptt.usb_ports[])
 1. webcam > 046d:082d, 046d:0892, 046d:08e5

@@ -80,12 +80,14 @@
 42. body_words: body, bodies, robot
 43. body_key: ` I'm on numpad key {key} today.`
 44. key_words: numpad, which key, what key
-45. self_asks: what do you do, what you do, doing here, your job, your role, your purpose, your duties, your name, who are you, which robot are you, why are you here, what are you here for
-46. add_asks: anything to add, anything you want to add, want to add anything, care to add, add to that, what do you think, your take, your thoughts, do you agree
-47. add_line: {to} just said: "{answer}" - add your own take on that, from your job.
-48. asked_most_card: most_asked.md
-49. asked_most_line: Most asked topics, past {days} days, the top one first: {topics}.
-50. asked_most_none: No questions counted yet - the count has just started.
+45. robots_words: robots online, robots are online, robots offline, robots here, robots are here, live robots, robots panel, all six robots, all 6 robots
+46. robots_line: The live robots panel, right now: {robots}.
+47. self_asks: what do you do, what you do, doing here, your job, your role, your purpose, your duties, your name, who are you, which robot are you, why are you here, what are you here for
+48. add_asks: anything to add, anything you want to add, want to add anything, care to add, add to that, what do you think, your take, your thoughts, do you agree
+49. add_line: {to} just said: "{answer}" - add your own take on that, from your job.
+50. asked_most_card: most_asked.md
+51. asked_most_line: Most asked topics, past {days} days, the top one first: {topics}.
+52. asked_most_none: No questions counted yet - the count has just started.
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

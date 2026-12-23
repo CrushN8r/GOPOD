@@ -123,12 +123,39 @@ func gopodRobotBodies() string {
 	return strings.ReplaceAll(bc.BodiesLine, "{bodies}", strings.Join(out, ", "))
 }
 
+// gopodRobotsPanel: the live robots panel (brain_chain.robots_line) - each robot, who has it today,
+// and body_away when it doesn't answer right now.
+func gopodRobotsPanel() string {
+	bc := gopodBrobotsSettings.BrainChain
+	who, away := map[string][]string{}, map[string]bool{}
+	for _, p := range gopodPersonaProfileHosts(gopodBrobotsSettings) {
+		if robot, body, _ := gopodRobotOf(p); robot != "" {
+			who[robot] = append(who[robot], gopodCallName(p))
+			away[robot] = away[robot] || !gopodRobotHere(p, body)
+		}
+	}
+	var out []string
+	for robot, ps := range who {
+		sort.Strings(ps)
+		line := robot + " (" + strings.Join(ps, ", ") + ")"
+		if away[robot] {
+			line += bc.BodyAway
+		}
+		out = append(out, line)
+	}
+	sort.Strings(out)
+	return strings.ReplaceAll(bc.RobotsLine, "{robots}", strings.Join(out, ", "))
+}
+
 // gopodRobotBodyFact: asked about its own body ("what robot body do you have?"), the FACT is its own
 // body line; about the numpad's keys, who has which; "" when it isn't such a question.
 func gopodRobotBodyFact(self, question string) string {
 	bc := gopodBrobotsSettings.BrainChain
 	if strings.TrimSpace(self) == "" || gopodIsIntro(question) {
 		return ""
+	}
+	if gopodAsksAny(question, bc.RobotsWords) { // "which robots are online?": the live robots panel
+		return gopodRobotsPanel()
 	}
 	for _, w := range strings.Split(bc.KeyWords, ",") { // "which key is Git Repo on?": who has which
 		if w = strings.ToLower(strings.TrimSpace(w)); w != "" && strings.Contains(strings.ToLower(question), w) {
