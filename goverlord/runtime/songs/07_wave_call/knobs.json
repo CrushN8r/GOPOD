@@ -7,11 +7,20 @@
   "touch_interrupt_off": true,
   "llm_warmup": false,
   "lineup_ask": true,
-  "lineup_default": "11223344",
-  "lineup_ask_text": "Wave call line-up: robot then position, left to right - 11223344 is Brobot 1, Brobot 2, Cozmo 1, Cozmo 2.",
+  "lineup_default": "112233445566",
+  "lineup_ask_text": "Wave call line-up: robot then position, left to right - 112233445566 is Brobot 1, Brobot 2, Cozmo 1, Cozmo 2, Scout 1, Scout 2.",
   "lineup_ask_seconds": 60,
-  "lineup_about": "The runner asks which robot stands where, left to right: [robot 1-4][position 1-4] pairs. Robots: 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1 (Git Repo), 4 Cozmo 2 (Cache PYC). Each digit is clamped to 1-4 and the typed digits replace 11223344 from the left, so the wave is always full. Started from the chat (start wave call), KEYS asks; no answer in lineup_ask_seconds - 11223344.",
-  "wave_about": "One cycle 1 2 3 4 3 2 1, twice: nods (a beat of 0.4 s), then arm lifts (a beat of 1.3 s) - each move starts with the next (with_next), so the moves overlap down the line; a beat is at least half a move, so a spot's next move never starts before its last one ends. The move values are phcal's golden nod and arm (moves): a nod of 0.18 s each way at speed 4, an arm lift of 0.5 s each way at speed 3.",
+  "lineup_about": "The runner asks which robot stands where, left to right: [robot 1-6][position 1-6] pairs. Robots: 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1 (Git Repo), 4 Cozmo 2 (Cache PYC), 5 Scout 1 (Intel 404 PNFH), 6 Scout 2 (Intel 404 PNFT). Each digit is clamped to 1-6 and the typed digits replace 112233445566 from the left, so the wave is always full. Started from the chat (start wave call), KEYS asks; no answer in lineup_ask_seconds - 112233445566.",
+  "wave_about": "One cycle 1 2 3 4 5 6 5 4 3 2 1, twice: nods (a beat of 0.4 s), then arm lifts (a beat of 1.3 s) - each move starts with the next (with_next), so the moves overlap down the line; a beat is at least half a move, so a spot's next move never starts before its last one ends. The move values are phcal's golden nod and arm (moves): a nod of 0.18 s each way at speed 4, an arm lift of 0.5 s each way at speed 3.",
+  "bypass_about": "A spot whose robot can't do the move (a Scout has no head or arm) says the bypass line in its persona's voice instead, sent early_seconds before its beat (the Scout's speaker starts 1.5 s late, plus the voice).",
+  "bypass": {
+    "line": "{call} bypassed.",
+    "calls": {
+      "nod": "head-nod",
+      "arm_cue": "arm-lift"
+    },
+    "early_seconds": 2.0
+  },
   "moves": {"nod": {"hold_seconds": 0.18, "speed": 4}, "arm_cue": {"cycles": 1, "hold_seconds": 0.5, "speed": 3}},
   "steps": [
     {
@@ -104,9 +113,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot3_nod_0209",
+      "step_id": "spot5_nod_0209",
       "note": "nod",
-      "speaker": "spot_3",
+      "speaker": "spot_5",
       "section": "NODS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -124,9 +133,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot2_nod_0211",
+      "step_id": "spot6_nod_0211",
       "note": "nod",
-      "speaker": "spot_2",
+      "speaker": "spot_6",
       "section": "NODS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -144,9 +153,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot1_nod_0213",
+      "step_id": "spot5_nod_0213",
       "note": "nod",
-      "speaker": "spot_1",
+      "speaker": "spot_5",
       "section": "NODS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -164,9 +173,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot2_nod_0215",
+      "step_id": "spot4_nod_0215",
       "note": "nod",
-      "speaker": "spot_2",
+      "speaker": "spot_4",
       "section": "NODS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -204,9 +213,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot4_nod_0219",
+      "step_id": "spot2_nod_0219",
       "note": "nod",
-      "speaker": "spot_4",
+      "speaker": "spot_2",
       "section": "NODS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -224,9 +233,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot3_nod_0221",
+      "step_id": "spot1_nod_0221",
       "note": "nod",
-      "speaker": "spot_3",
+      "speaker": "spot_1",
       "section": "NODS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -264,7 +273,167 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot1_nod_0225",
+      "step_id": "spot3_nod_0225",
+      "note": "nod",
+      "speaker": "spot_3",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0226",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_nod_0227",
+      "note": "nod",
+      "speaker": "spot_4",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0228",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot5_nod_0229",
+      "note": "nod",
+      "speaker": "spot_5",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0230",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot6_nod_0231",
+      "note": "nod",
+      "speaker": "spot_6",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0232",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot5_nod_0233",
+      "note": "nod",
+      "speaker": "spot_5",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0234",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_nod_0235",
+      "note": "nod",
+      "speaker": "spot_4",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0236",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_nod_0237",
+      "note": "nod",
+      "speaker": "spot_3",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0238",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_nod_0239",
+      "note": "nod",
+      "speaker": "spot_2",
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0240",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0.4,
+      "gap_label": "nods_beat",
+      "with_next": true,
+      "section": "NODS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_nod_0241",
       "note": "nod",
       "speaker": "spot_1",
       "section": "NODS",
@@ -362,9 +531,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot3_arm_cue_0409",
+      "step_id": "spot5_arm_cue_0409",
       "note": "arm_cue",
-      "speaker": "spot_3",
+      "speaker": "spot_5",
       "section": "ARMS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -382,9 +551,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot2_arm_cue_0411",
+      "step_id": "spot6_arm_cue_0411",
       "note": "arm_cue",
-      "speaker": "spot_2",
+      "speaker": "spot_6",
       "section": "ARMS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -402,9 +571,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot1_arm_cue_0413",
+      "step_id": "spot5_arm_cue_0413",
       "note": "arm_cue",
-      "speaker": "spot_1",
+      "speaker": "spot_5",
       "section": "ARMS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -422,9 +591,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot2_arm_cue_0415",
+      "step_id": "spot4_arm_cue_0415",
       "note": "arm_cue",
-      "speaker": "spot_2",
+      "speaker": "spot_4",
       "section": "ARMS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -462,9 +631,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot4_arm_cue_0419",
+      "step_id": "spot2_arm_cue_0419",
       "note": "arm_cue",
-      "speaker": "spot_4",
+      "speaker": "spot_2",
       "section": "ARMS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -482,9 +651,9 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot3_arm_cue_0421",
+      "step_id": "spot1_arm_cue_0421",
       "note": "arm_cue",
-      "speaker": "spot_3",
+      "speaker": "spot_1",
       "section": "ARMS",
       "tempo_factor": 0.0,
       "buffer_after": 0.0,
@@ -522,7 +691,167 @@
       "buffer_after": 0.0
     },
     {
-      "step_id": "spot1_arm_cue_0425",
+      "step_id": "spot3_arm_cue_0425",
+      "note": "arm_cue",
+      "speaker": "spot_3",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0426",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_arm_cue_0427",
+      "note": "arm_cue",
+      "speaker": "spot_4",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0428",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot5_arm_cue_0429",
+      "note": "arm_cue",
+      "speaker": "spot_5",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0430",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot6_arm_cue_0431",
+      "note": "arm_cue",
+      "speaker": "spot_6",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0432",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot5_arm_cue_0433",
+      "note": "arm_cue",
+      "speaker": "spot_5",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0434",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot4_arm_cue_0435",
+      "note": "arm_cue",
+      "speaker": "spot_4",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0436",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot3_arm_cue_0437",
+      "note": "arm_cue",
+      "speaker": "spot_3",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0438",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot2_arm_cue_0439",
+      "note": "arm_cue",
+      "speaker": "spot_2",
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0,
+      "with_next": true
+    },
+    {
+      "step_id": "gap_0440",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 1.3,
+      "gap_label": "arms_beat",
+      "with_next": true,
+      "section": "ARMS",
+      "tempo_factor": 0.0,
+      "buffer_after": 0.0
+    },
+    {
+      "step_id": "spot1_arm_cue_0441",
       "note": "arm_cue",
       "speaker": "spot_1",
       "section": "ARMS",

@@ -361,6 +361,7 @@ def load_golden_song(song_dir, control_mod, _seen=None):
         "narrator_single": bool(knobs.get("narrator_single")),
         "narrator_words": _narrator_words(song_dir),
         "lineup": ask_lineup(knobs),
+        "bypass": knobs.get("bypass", {}),
         "steps": steps,
     }
 
@@ -400,23 +401,25 @@ def _narrator_words(song_dir):
         return {}
 
 
-LINEUP_ROBOTS = {"1": "brobot_1", "2": "brobot_2", "3": "cozmo_1", "4": "cozmo_2"}
+LINEUP_ROBOTS = {"1": "brobot_1", "2": "brobot_2", "3": "cozmo_1", "4": "cozmo_2", "5": "scout_1", "6": "scout_2"}
 LINEUP_DEFAULT = "11223344"
 
 
 def lineup_digits(code, default=LINEUP_DEFAULT):
-    """the line-up's 8 digits: the typed digits, each clamped to 1-4, over the default from the left
-    ("31" -> 31223344) - always a full wave."""
-    typed = [min(4, max(1, int(ch))) for ch in str(code or "") if ch.isdigit()][:8]
+    """the line-up's digits (as many as the default: 8 for four spots, 12 for six): the typed digits,
+    each clamped to 1 - the number of spots, over the default from the left ("31" -> 31223344) -
+    always a full wave."""
+    spots = len(default) // 2
+    typed = [min(spots, max(1, int(ch))) for ch in str(code or "") if ch.isdigit()][:len(default)]
     return "".join(str(d) for d in typed) + default[len(typed):]
 
 
 def lineup_from_code(code, default=LINEUP_DEFAULT):
-    """a line-up: four [robot 1-4][position 1-4] pairs, left to right (robot 1 Brobot 1, 2 Brobot 2,
-    3 Cozmo 1, 4 Cozmo 2), e.g. 11223344. Two robots on one spot: the later one stands there; a spot
-    no robot stands on keeps its beat empty."""
+    """a line-up: [robot][position] pairs, left to right (robot 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1,
+    4 Cozmo 2, 5 Scout 1, 6 Scout 2), e.g. 11223344 or 112233445566. Two robots on one spot: the later
+    one stands there; a spot no robot stands on keeps its beat empty."""
     code = lineup_digits(code, default)
-    return {f"spot_{code[i + 1]}": LINEUP_ROBOTS[code[i]] for i in range(0, 8, 2)}
+    return {f"spot_{code[i + 1]}": LINEUP_ROBOTS[code[i]] for i in range(0, len(code), 2)}
 
 
 _LINEUP_ASKED = {}  # a run asks once: the song is loaded more than once per run
@@ -487,6 +490,42 @@ def run_persona_line(mod, live, who, text):
     except Exception as exc:  # noqa: BLE001 - a line never stops the song
         return {"ok": False, "who": who, "error": repr(exc)}
     return {"ok": (said.get("body") or "").strip() == "heard", "who": who, "said": said}
+
+
+def plan_bypass_lines(song):
+    """A spot's move its robot can't do (a Scout has no head or arm): its persona says the song's
+    bypass line instead ("head-nod bypassed."), sent bypass.early_seconds before its beat - a Scout's
+    speaker starts late - from the step in the same section that many seconds before it (pauses are
+    the beats). Returns {anchor step_id: [(delay seconds, bypassed step_id, who, text)]} and the
+    bypassed step_ids."""
+    by = song.get("bypass") or {}
+    line, calls, early = by.get("line", ""), by.get("calls", {}), float(by.get("early_seconds", 0))
+    if not line:
+        return {}, set()
+    plan, skipped = {}, set()
+    sections = {}
+    for step in song["steps"]:
+        sections.setdefault(step.get("section"), []).append(step)
+    for steps in sections.values():
+        clock, at = 0.0, []
+        for step in steps:
+            at.append(clock)
+            if step.get("note") == "pause":
+                clock += float(step.get("pause_seconds", 0))
+        for i, step in enumerate(steps):
+            note, speaker = step.get("note"), step.get("speaker") or ""
+            command = robot_commands.NOTES.get(note)
+            if not command or note not in calls or not speaker.startswith("spot_"):
+                continue
+            bot = robot_commands.robot((song.get("lineup") or {}).get(speaker, ""))
+            if not bot or command in bot["can"] or "say" not in bot["can"]:
+                continue
+            want = at[i] - early
+            j = max([k for k in range(i + 1) if at[k] <= want] or [0])
+            plan.setdefault(steps[j]["step_id"], []).append(
+                (max(0.0, want - at[j]), step["step_id"], bot["who"], line.replace("{call}", calls[note])))
+            skipped.add(step["step_id"])
+    return plan, skipped
 
 
 def _serial_and_name(mod, speaker):
@@ -1644,7 +1683,7 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
 _WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "swivel", "sideways", "night_vision", "animation", "picture"}
 
 
-STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4", "robots", "scout1", "scout2"}  # a spot: the robot standing there (a song's lineup)
+STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4", "spot5", "spot6", "robots", "scout1", "scout2"}  # a spot: the robot standing there (a song's lineup)
 STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "pause",
                    "wake": "wake_both", "ready": "brobots_ready_together",
                    "sleep": "sleep_both", "exit": "exit",
@@ -2007,8 +2046,15 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
     cube_job = None
     cube_light = None  # a wake_sleepy's "cube_ready" (start_cube_light)
     open_cozmo_links(song, live)
+    bypass_plan, bypassed = plan_bypass_lines(song)
     for step in song["steps"]:
         step_id = step["step_id"]
+        for delay, for_step, who, text in bypass_plan.get(step_id, ()):  # said early, to land on its beat
+            print(f"BYPASS {for_step}: {who} says {text!r} in {delay:.2f} s", flush=True)
+            threading.Timer(delay, lambda w=who, t=text: run_persona_line(mod, live, w, t)).start()
+        if step_id in bypassed:
+            log["steps"].append({"step_id": step_id, "note": step["note"], "ok": True, "bypassed": "said early"})
+            continue
         note = note_aliases.get(step["note"], step["note"])
         if cube_job is not None and note not in ("pause", "system_line"):
             cube_result = finish_cube_connect(cube_job)
