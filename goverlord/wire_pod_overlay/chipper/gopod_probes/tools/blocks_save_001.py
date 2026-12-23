@@ -187,7 +187,7 @@ def check_song(folder, files, sent, now):
             raise Refused("the song didn't read back the same")
         if read["knobs"].get("song_type") != "bingo_capture":
             return
-        env = {**os.environ, "GOPOD_GOLDEN_SONG_DIR": str(tmp), "GOPOD_PLAY_LIVE": "0", "GOPOD_GOLDEN_SUPPRESS_PROMOTE": "1"}
+        env = {**os.environ, "GOPOD_GOLDEN_SONG_DIR": str(tmp), "GOPOD_PLAY_LIVE": "0", "GOPOD_ALLOW_LIVE_ROBOT_SPEECH": "0", "GOPOD_GOLDEN_SUPPRESS_PROMOTE": "1"}
         played = subprocess.run([sys.executable, "-c", DRY, str(SONG_TOOLS / "run_golden_song_001.py")], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60, env=env)
         said = (played.stdout + played.stderr).strip().splitlines() or ["no answer"]
         bad = re.findall(r"_DONE (\S+): ok=False", played.stdout)
