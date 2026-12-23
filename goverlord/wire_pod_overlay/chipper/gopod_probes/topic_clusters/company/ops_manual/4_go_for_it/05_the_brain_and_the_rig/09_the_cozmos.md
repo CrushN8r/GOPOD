@@ -1,6 +1,6 @@
 # the Cozmos
 
-- **words:** cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, git repo, cache pyc, t95, bridge box, cozmo 1, cozmo 2, white cozmo, silver cozmo, white angel, silver fox
+- **words:** cozmo, cozmos, cozmo robots, intern robots, interns' robots, robot bodies, git repo, cache pyc, cozmo 1, cozmo 2, white cozmo, silver cozmo, white angel, silver fox
 - **reminder:** Hey, that reminds me... Our interns are getting robot bodies too - two Cozmos.
 - **notes 1:** two Cozmos | Git Repo, tech intern, KP3 | Cache PYC, display and social media intern, KP4 | nod and arm lift like the Brobots, voices on the page
 - **notes 2:** a Cozmo talks only on its own Wi-Fi | one T95 bridge box per Cozmo | cable to the home network, USB Wi-Fi to the Cozmo

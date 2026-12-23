@@ -123,7 +123,8 @@ func gopodCozmoCheck() {
 		if !synced {
 			gopodCozmoSync(bridge)
 		}
-		out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+name+" status", nil, 15*time.Second)
+		out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+name+" status; "+gopodT95TempCmd, nil, 15*time.Second)
+		out = gopodT95Heat(intern, out)
 		if strings.Contains(out, "COZMO_NO_HELPER") {
 			gopodCozmos.Lock()
 			gopodCozmos.synced[bridge] = false // started again next check

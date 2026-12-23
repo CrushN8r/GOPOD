@@ -1098,6 +1098,10 @@ type gopodBrobotsSettingsFile struct {
 		CozmoReleasedMin float64             `json:"cozmo_released_minutes"`
 		CozmoDown        string              `json:"cozmo_down"`
 		CozmoReleased    string              `json:"cozmo_released"`
+		T95HotC          float64             `json:"t95_hot_c"`  // a T95 box this hot or hotter: its guard warns once (t95-heat.md)
+		T95CoolC         float64             `json:"t95_cool_c"` // back under this: its guard says so, and it can warn again
+		T95Hot           string              `json:"t95_hot"`
+		T95Cool          string              `json:"t95_cool"`
 	} `json:"battery_watch"`
 	// Scouts: the guards' own robot bodies (Moorebot Scouts). Each guard's Scout address lives in
 	// local_config (this machine only, never the repo); found by the guards' quiet check, his

@@ -14,3 +14,4 @@
 7. [the GOPOD OTA](07_gopod_ota.md)
 8. [the Scouts](08_the_scouts.md)
 9. [the Cozmos](09_the_cozmos.md)
+10. [the T95 boxes](10_the_t95_boxes.md)
