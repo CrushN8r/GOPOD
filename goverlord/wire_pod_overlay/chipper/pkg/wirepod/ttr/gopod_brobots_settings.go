@@ -600,6 +600,7 @@ type gopodBrobotsSettingsFile struct {
 		LookupDefault     string            `json:"lookup_default"`
 		LookupDefaultLine string            `json:"lookup_default_line"`
 		LookupSkip        []string          `json:"lookup_skip"`
+		GridSkip          string            `json:"grid_skip"`
 		NonsenseLine      string            `json:"nonsense_line"`
 		SameWords         string            `json:"same_words"`
 		RouteRep          string            `json:"route_rep"`

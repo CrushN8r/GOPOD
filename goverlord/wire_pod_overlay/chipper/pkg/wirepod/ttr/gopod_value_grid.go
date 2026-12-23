@@ -77,6 +77,10 @@ func gopodValueGrid() []gopodGridChapter {
 		}
 		out = append(out, gc)
 	}
+	skip := map[string]bool{} // filler words never link two points (brain_chain.grid_skip)
+	for _, w := range strings.Split(gopodBrobotsSettings.BrainChain.GridSkip, ",") {
+		skip[gopodLookupStem(strings.ToLower(strings.TrimSpace(w)))] = true
+	}
 	for _, p := range all {
 		type cand struct {
 			key   string
@@ -89,7 +93,7 @@ func gopodValueGrid() []gopodGridChapter {
 			}
 			score := 0
 			for w := range p.Words {
-				if q.Words[w] {
+				if q.Words[w] && !skip[w] {
 					score++
 				}
 			}
