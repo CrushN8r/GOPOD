@@ -26,5 +26,10 @@ Its catchphrase bank is in pools, one per bank section: `roasts`, `riddles`, `in
 swear), `_18` (all of them, starred), `z..._18` (all of them, uncensored, private). Not wired into
 an answer yet: the next steps pick them by chain.
 
+## Cards
+1. [DocBS chains](chains.md)
+2. [DOCBS: the master cookbook of response recipes](DOCBS.md)
+3. [Doctrine Spewer (DocBS) Master Library](DOCBS_LIBRARY.md)
+
 ## Folders
 1. [DocBS library](library/README.md)

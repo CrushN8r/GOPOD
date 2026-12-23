@@ -33,4 +33,5 @@ live here.
 2. [Foundation packs](foundation_packs/README.md)
 3. [Probers list](probers_list/README.md)
 4. [Speech](speech/README.md)
-5. [Probe tools](tools/README.md)
+5. [Topic clusters](topic_clusters/README.md)
+6. [Probe tools](tools/README.md)

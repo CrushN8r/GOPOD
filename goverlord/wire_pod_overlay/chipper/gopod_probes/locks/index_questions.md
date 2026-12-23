@@ -89,6 +89,7 @@ Tell me about tools | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/READ
 Tell me about cozmos | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/README.md
 Tell me about gopoddirect | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopoddirect/README.md
 Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md
+Tell me about topic clusters | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/README.md
 Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 Tell me about chat page words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
 Tell me about comm check | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md

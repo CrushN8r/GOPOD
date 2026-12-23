@@ -260,6 +260,9 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md
 - words: scouts
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/README.md
+- words: topic clusters
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 - words: system, system cards
 

@@ -725,6 +725,10 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts/README.md
 - Scouts
 
+## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/README.md
+- Topic clusters
+- Folders
+
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 - System cards
 - Cards
@@ -1820,6 +1824,7 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/README.md
 - DocBS - Doc's brain wiring
 - The Master Library
+- Cards
 - Folders
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/chains.md
