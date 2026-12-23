@@ -555,17 +555,6 @@
 - SECTION: CLOSING
 - STEP brobots_exit_0301
 
-## goverlord/runtime/songs/05_comm_check/story.md
-- Comm Check
-- SECTION: OPENING
-- STEP brobots_wake_0101
-- SECTION: ROUND ROBIN
-- STEP keys_ask_0201
-- STEP goverlord_ask_0202
-- STEP keys_self_0203
-- STEP crews_ask_0204
-- STEP all_ask_0206
-
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - Brobots Ready
 - SECTION: OPENING
@@ -743,15 +732,6 @@
 - The page's words
 - The thanks
 
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
-- The comm check
-- Tell me about yourself.
-- Tell me all about yourself.
-- Hey {name}, who all else is here with us?
-- Tell me about your interns.
-- The crew brain bubble - KEYS' once, at the handover; the company is said here, not in every intro
-- The game welcome
-
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
 - Goverlord's system words
 - numpad_ptt texts
@@ -850,7 +830,6 @@
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/system-texts.md
 - GOPOD system texts
 - System reload
-- Comm check
 - Robot call
 - System edit
 - System extras
@@ -1987,7 +1966,6 @@
 - The robot
 - Banter
 - The shared Brobots persona
-- My game welcome
 - The name
 - Lingo
 - My intro guide
@@ -2006,7 +1984,6 @@
 - My settings (managers.personas.BUTLER)
 - My system persona
 - My run lines (session)
-- Comm check lines
 - Language model lines (llm)
 - USB device lines
 - Numpad lines

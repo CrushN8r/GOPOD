@@ -69,7 +69,6 @@ Tell me about 01b brobots bingo game | goverlord/runtime/songs/01b_brobots_bingo
 Tell me about fart sfx | goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 Tell me about fart joke | goverlord/runtime/songs/03_fart_joke/story.md
 Tell me about rapid fire | goverlord/runtime/songs/04_rapid_fire/story.md
-Tell me about comm check | goverlord/runtime/songs/05_comm_check/story.md
 Tell me about brobots ready | goverlord/runtime/songs/06_brobots_ready/story.md
 Tell me about wave call | goverlord/runtime/songs/07_wave_call/story.md
 Tell me about soundtrack attribution | goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
@@ -93,7 +92,6 @@ Tell me about scouts | goverlord/wire_pod_overlay/chipper/gopod_probes/tools/sco
 Tell me about topic clusters | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/README.md
 Tell me about system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md
 Tell me about chat page words | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
-Tell me about comm check | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
 Tell me about goverlord system | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
 Tell me about numpad mapper | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/numpad-mapper.md
 Tell me about preshow | goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/preshow.md

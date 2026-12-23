@@ -200,9 +200,6 @@
 ## goverlord/runtime/songs/04_rapid_fire/story.md
 - words: rapid fire, section rapid fire, step host say 0201
 
-## goverlord/runtime/songs/05_comm_check/story.md
-- words: comm check, section round robin, step keys ask 0201, step goverlord ask 0202, step keys self 0203, step crews ask 0204, step all ask 0206
-
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - words: brobots ready, section ready, step host arm cue 0201, step brat arm cue 0202, step host nod 0203, step brat nod 0203, step brobots ready 0204
 
@@ -271,9 +268,6 @@
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/chat-page-words.md
 - words: chat page words, chat page s words, page s words, thanks
-
-## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/comm-check.md
-- words: comm check, tell me about yourself, tell me all about yourself, tell me about your interns, game welcome
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/goverlord-system.md
 - words: goverlord system, goverlord s system words, numpad ptt texts, page sync, line queue, record session, system menu, system menu copy, system menu copy all, system search, system tour, scrolls, visitors, doc robot, pip robot, usb c920, qr codes second
@@ -966,13 +960,13 @@
 - words: brobot 1, robot, shared brobots persona
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/brobots/brobot-2.md
-- words: brobot 2, robot, shared brobots persona, my game welcome
+- words: brobot 2, robot, shared brobots persona
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/README.md
 - words: butlers
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/butlers/keynote-vale.md
-- words: keynote vale, my system persona, my run lines, comm check lines, language model lines, usb device lines, numpad lines
+- words: keynote vale, my system persona, my run lines, language model lines, usb device lines, numpad lines
 
 ## goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/content_creators/README.md
 - words: content creators

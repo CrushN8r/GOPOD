@@ -42,7 +42,7 @@ system commands (typed on this keyboard):
   system-lingo-improver             the lingo improver page: pick a voice, hear a spelling, keep it
   system-topic [<topic> ...]        a chapter topic: words, points (say lines), label, reminder, pictures
   system-skip                       skip the voiced lines playing - in the tour, on to the next scripture (from Voices ready on)
-  Esc                               exit the run going (a song, the tour, the comm check); with none, skip
+  Esc                               exit the run going (a song, the tour); with none, skip
   system-restart                    a forced restart, like wpr 2 (speaker + mic set); the page reloads itself
   system-audit                      the full audit, no robots called: files, Go tests, web page, phone app, every test, the log
   system-score <song>               a song's score: every step and its words
@@ -92,7 +92,6 @@ system commands (typed on this keyboard):
   system-probers-make               the probe maker: a prober for every value point, checked - probers_made_001.txt, to mic-record for the demo
   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
-  system-comm-check                 the pre-show comm check: the whole numpad held in turn (KP0 the Butler, KP1-KP9, * All), live - who they are, about vs all about, each other, the interns
   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
   system-reload                     the cards read again now - a card change is live without a restart
@@ -116,7 +115,7 @@ Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test
 | `eggs` | the egg list: chapters (less not_eggs), no surprise eggs, no weather |
 | `game` | every topic, value point and Easter egg is found by its own words (no robots, no model) |
 | `admin-run` | the 100% admin run, every line in order through the game: every value point, egg and prize, and no dry reminder (no robots, no model; the live game is put back) |
-| `preshow` | the pre-show pass, simulated: the comm check's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply, a voltage dip dizzy off the charger only (no robots, no model) |
+| `preshow` | the pre-show pass, simulated: the numpad's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply, a voltage dip dizzy off the charger only (no robots, no model) |
 | `probers-list` | the probers list - the operator's own probers from his saved sessions, through the topic loader: the right topic first, lightning against the word triggers (no robots, no model) |
 | `lookups` | the lookups list - each persona's question looks up the cards it should, in order: look-up drift caught (no robots, no model) |
 | `topic-cluster-format` | test part 1: every card's own first ask, sent to KEYS with no robots and no model, finds its card and carries its headline in the flat line; gibberish goes to README.md; every card follows the topic cluster format |
