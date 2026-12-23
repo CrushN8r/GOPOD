@@ -58,7 +58,7 @@ At every start: a new chat feed (the page clears and reloads once), every script
 the speaker starts **off** until clicked, then the opener plays once the page is here. When its
 ready line is said, the chat opens. Then the mic check.
 
-**The opener is a song:** [`00_llm_warming/`](../goverlord/runtime/songs/00_llm_warming/) (from the
+**The opener is a song:** `00_llm_warming/` (in [songs](../goverlord/runtime/songs/README.md)) (from the
 template `_new_song/_llm_warm/`, named by `llm.opener_song_id`). Its words are its `story.md`:
 edit, then `wpr 2`. One System llm bubble, a message at a time, each line its own voice;
 "(music)" shows where the djent plays and isn't said.

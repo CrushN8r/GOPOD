@@ -39,17 +39,17 @@ Making a song:
   reshuffle folders freely.
 - The status line under the title: `**Status:** GOLDEN` (live-confirmed, ready to record) or
   `**Status:** WIP`.
-- What every song must have: [`_new_song/song-schema.md`](../goverlord/runtime/songs/_new_song/song-schema.md).
+- What every song must have: `_new_song/song-schema.md` (in [songs](../goverlord/runtime/songs/README.md)).
 
 ## Where the words for each part live
 - **What a step can play (the notes):** the known notes are listed in the standard's check,
   [`gopod_song_standard_test.go`](../goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_song_standard_test.go);
   what each one does, its fields and the top keys, in the song engine,
-  [`run_golden_song_001.py`](../goverlord/runtime/songs/tools/run_golden_song_001.py). The template
-  [`_new_song/knobs.json`](../goverlord/runtime/songs/_new_song/knobs.json) shows the shape.
+  `run_golden_song_001.py` (in [songs](../goverlord/runtime/songs/README.md)). The template
+  `_new_song/knobs.json` (in [songs](../goverlord/runtime/songs/README.md)) shows the shape.
 - **Step names:** `<who>_<part>_<part>..._<SSNN>` - who, each part as it plays, section `SS`, step
   `NN`. The parts' master list is the name check,
-  [`test_golden_song_step_names_001.py`](../goverlord/runtime/songs/tools/test_golden_song_step_names_001.py);
+  `test_golden_song_step_names_001.py` (in [songs](../goverlord/runtime/songs/README.md));
   every run warns (`STEP_NAME_WARNING`) on a name that doesn't read as its knobs. A step name is a
   label for people: the engine plays the knobs.
 - **Animations:** `goverlord/wire_pod_overlay/chipper/animation_vocab.json`. **Sounds:**

@@ -7,6 +7,9 @@
 Each folder here is one song: `story.md` (its lines) and `knobs.json` (what each step does, and
 when). The folders are the list.
 
+This folder is the anchor: cards outside it link here, never to a song inside it, so a song
+folder can be dropped in or pulled out without editing anything else.
+
 - `_new_song/` - the template: copy it to start a song (`_new_song/_llm_warm/` for an LLM warm
   song). what every song must have: `song-schema.md`, in the Ops manual
   (`company/ops_manual/schemas/`).

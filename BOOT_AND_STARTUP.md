@@ -21,7 +21,7 @@ On the rig's terminal, one word:
 ## 3. Wire-Pod starts: the opener
 - A new chat feed (the page clears and reloads once); every scripted voice is made.
 - Click the page's speaker on, and the opener plays: the song
-  [`00_llm_warming`](goverlord/runtime/songs/00_llm_warming/) - the language model warms up while
+  `00_llm_warming` (in [songs](goverlord/runtime/songs/README.md)) - the language model warms up while
   the news crew banters.
 - Its ready line, **"CrushN8r is Ready"**: the chat is open. Then the mic check.
 - Detail: [the session](alias_play_studio/03_SESSION.md#wire-pod-start-and-the-opener).

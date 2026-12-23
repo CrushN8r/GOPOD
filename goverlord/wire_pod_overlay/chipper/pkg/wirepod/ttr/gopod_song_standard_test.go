@@ -103,3 +103,33 @@ func TestSongFoldersFollowTheStandard(t *testing.T) {
 		t.Error("no song folders checked")
 	}
 }
+
+// The songs folder is the anchor: a card outside it links to the folder (its README), never to a song
+// or a file inside it, so a song folder drops in or out without editing anything else.
+func TestCardsLinkOnlyToTheSongsFolder(t *testing.T) {
+	repo := filepath.Join(gopodChipperRoot(), "..", "..", "..")
+	songs := filepath.Join(repo, "goverlord", "runtime", "songs")
+	link := regexp.MustCompile(`\]\(([^)]*runtime/songs/[^)]+)\)`)
+	_ = filepath.WalkDir(repo, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		if d.IsDir() {
+			if n := d.Name(); n == ".git" || n == "locks" || n == "node_modules" || p == songs {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(p, ".md") {
+			return nil
+		}
+		data, _ := os.ReadFile(p)
+		for _, m := range link.FindAllStringSubmatch(string(data), -1) {
+			if !strings.HasSuffix(m[1], "runtime/songs/README.md") && !strings.HasSuffix(m[1], "runtime/songs/") {
+				rel, _ := filepath.Rel(repo, p)
+				t.Errorf("%s links inside the songs folder (%s): link the songs folder's README instead", rel, m[1])
+			}
+		}
+		return nil
+	})
+}
