@@ -230,6 +230,14 @@ func gopodReadTopicFiles(dir, chapter string) []gopodTopicFile {
 				}
 			}
 		}
+		for _, l := range strings.Split(body, "\n") { // ask N's point is said as written, unless a say N differs
+			if m := gopodArrangePointNRE.FindStringSubmatch(strings.TrimSpace(l)); m != nil {
+				n, _ := strconv.Atoi(m[1])
+				if _, asked := t.Asks[n]; asked && t.SayLines[n] == "" {
+					t.SayLines[n] = strings.TrimSpace(m[2])
+				}
+			}
+		}
 		if strings.TrimSpace(body) == "" && t.Summary == "" {
 			continue // nothing on it yet: not a card in play
 		}
