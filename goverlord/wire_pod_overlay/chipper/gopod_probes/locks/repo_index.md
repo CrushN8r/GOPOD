@@ -630,6 +630,13 @@
 - SECTION: CLOSING
 - STEP brobots_exit_0201
 
+## goverlord/runtime/songs/09_explore/story.md
+- Explore
+- SECTION: OPENER
+- STEP reporter_gap_0101
+- SECTION: CLOSING
+- STEP brobots_exit_0201
+
 ## goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 - Soundtrack attribution — brobots_baby_robots_sleep
 - Get the audio

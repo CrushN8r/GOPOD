@@ -74,6 +74,7 @@ Tell me about cams check | goverlord/runtime/songs/05_cams_check/story.md
 Tell me about brobots ready | goverlord/runtime/songs/06_brobots_ready/story.md
 Tell me about wave call | goverlord/runtime/songs/07_wave_call/story.md
 Tell me about comm check | goverlord/runtime/songs/08_comm_check/story.md
+Tell me about explore | goverlord/runtime/songs/09_explore/story.md
 Tell me about soundtrack attribution | goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 Tell me about baby brobots | goverlord/runtime/songs/101_brobots_nap/baby_brobots/README.md
 Tell me about images | goverlord/runtime/songs/101_brobots_nap/images/README.md
