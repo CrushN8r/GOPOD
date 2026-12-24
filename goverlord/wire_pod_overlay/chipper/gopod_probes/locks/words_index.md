@@ -203,6 +203,9 @@
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - words: brobots ready, section ready, step host arm cue 0201, step brat arm cue 0202, step host nod 0203, step brat nod 0203, step brobots ready 0204
 
+## goverlord/runtime/songs/07_wave_call/feeds.md
+- words: feeds, wave call the robot feeds, it works, rotation, six feeds
+
 ## goverlord/runtime/songs/07_wave_call/story.md
 - words: wave call, section nods, step spot1 nod 0201, step gap 0202, step spot2 nod 0203, step gap 0204, step spot3 nod 0205, step gap 0206, step spot4 nod 0207, step gap 0208, step spot5 nod 0209, step gap 0210, step spot6 nod 0211, step gap 0212, step spot5 nod 0213, step gap 0214, step spot4 nod 0215, step gap 0216, step spot3 nod 0217, step gap 0218, step spot2 nod 0219, step gap 0220, step spot1 nod 0221, step gap 0222, step spot2 nod 0223, step gap 0224, step spot3 nod 0225, step gap 0226, step spot4 nod 0227, step gap 0228, step spot5 nod 0229, step gap 0230, step spot6 nod 0231, step gap 0232, step spot5 nod 0233, step gap 0234, step spot4 nod 0235, step gap 0236
 

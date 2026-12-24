@@ -45,7 +45,11 @@ document.addEventListener("keydown", event => {
 | 2 | Brobot 2 | Vector camera |
 | 3 | Cozmo 1 (Git Repo) | Cozmo camera, through T95 box 1 |
 | 4 | Cozmo 2 (Cache PYC) | Cozmo camera, through T95 box 2 |
-| 5 | Scout 1 (INTEL 404 PNFH) | to check: a Scout camera feed |
-| 6 | Scout 2 (INTEL 404 PNFT) | to check: a Scout camera feed |
+| 5 | Scout 1 (INTEL 404 PNFH) | Scout camera (1080p, 120°, night vision): JPEG frames on `CoreNode/jpg` |
+| 6 | Scout 2 (INTEL 404 PNFT) | Scout camera, the same way |
+
+A Scout's frames come the same way as its mic: GOPOD's own Scout client (`scout_ros.py`, in the
+Scout tools) already reads the `roller_eye/frame` message; the camera is the `CoreNode/jpg` topic
+instead of the mic's. No extra driver needed.
 
 numpad + and - are free: no GOPOD key uses them yet.

@@ -568,6 +568,12 @@
 - SECTION: CLOSING
 - STEP brobots_exit_0301
 
+## goverlord/runtime/songs/07_wave_call/feeds.md
+- Wave call: the robot feeds
+- How it works
+- The rotation (from the demo page)
+- The six feeds
+
 ## goverlord/runtime/songs/07_wave_call/story.md
 - Wave call
 - SECTION: OPENING
