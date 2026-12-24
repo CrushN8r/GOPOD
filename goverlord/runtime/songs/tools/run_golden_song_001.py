@@ -120,6 +120,7 @@ SONG_REGISTRY["brobots_fart_joke"] = dict(SONG_REGISTRY["brobots_bingo"])
 SONG_REGISTRY["brobots_rapid_fire"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_rapid_fire_beats"] = dict(SONG_REGISTRY["brobots_bingo"])
+SONG_REGISTRY["explore"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 
@@ -1691,7 +1692,7 @@ STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "
                    "sleep": "sleep_both", "exit": "exit",
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
                    "djent": "djent",
-                   "line": "pause", "system": "system_line", "look": "look",
+                   "line": "pause", "system": "system_line", "look": "look", "explore": "explore",
                    "swivel": "swivel", "sideways": "sideways", "nightvision": "night_vision", "dizzy": "animation"}
 STEP_NAME_THINKING = [("thinking", "")]
 STEP_NAME_SOUNDS = {"danger": "danger", "grunge": "grunge", "djent3b": "djent3b"}

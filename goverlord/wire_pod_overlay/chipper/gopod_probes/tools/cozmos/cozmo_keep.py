@@ -12,6 +12,9 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py swivel V S   turns on the spot: the left track's mm/s, seconds
   python3 cozmo_keep.py anim F C     the Cozmo app's own animation C, from anims/F.bin, played fully;
                                      anim_ready F C - made ready, not played
+  python3 cozmo_keep.py explore S    explores for S seconds, on its own: looks around, short drives and
+                                     swivels, backs away from an edge; cubes it finds light up, and a
+                                     tapped cube is food - happy eyes and a munch; explore_stop ends it
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
   python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
   python3 cozmo_keep.py back         connects to it again
@@ -77,6 +80,96 @@ def play_animation(cli, frames):
     show.playing_animation = False  # its own eyes again, even if the Cozmo never said it was done
 
 
+EXPLORE = {"stop": threading.Event(), "thread": None}
+
+
+def explore(cli, seconds):
+    """free play: look around, drive a little, swivel; an edge or a pick-up stops the wheels and it
+    backs away; a cube that shows up is connected and lit, and tapped, it's food."""
+    import random
+    import pycozmo
+    from pycozmo import protocol_encoder as p
+    stop, edge = EXPLORE["stop"], threading.Event()
+    lit = {"blue": p.LightState(on_color=pycozmo.lights.blue.to_int16(), off_color=pycozmo.lights.blue.to_int16()),
+           "green": p.LightState(on_color=pycozmo.lights.green.to_int16(), off_color=pycozmo.lights.green.to_int16()),
+           "off": p.LightState()}
+
+    def light(slot, colour):
+        cli.conn.send(p.CubeId(object_id=slot))
+        cli.conn.send(p.CubeLights(states=(lit[colour],) * 4))
+
+    def on_edge(c, state):
+        if state:
+            cli.stop_all_motors()
+            edge.set()
+
+    def on_pickup(c, state):  # picked up: it stops, and the explore ends
+        if state:
+            cli.stop_all_motors()
+            stop.set()
+
+    def on_cube(c, pkt):  # a cube shows up: take it in a free slot and light it
+        if pkt.object_type in (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3):
+            if all(o["factory_id"] != pkt.factory_id for o in cli.connected_objects.values()):
+                cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=len(cli.connected_objects) % 3))
+
+    def on_connected(c, pkt):
+        if pkt.connected:
+            light(pkt.object_id, "blue")
+
+    def on_tap(c, pkt):  # food: green, happy eyes, a munch
+        light(pkt.object_id, "green")
+        set_look(["happy", "3"])
+        for _ in range(2):
+            cli.set_head_angle(-0.1)
+            time.sleep(0.25)
+            cli.set_head_angle(0.2)
+            time.sleep(0.25)
+
+    handlers = [(pycozmo.event.EvtCliffDetectedChange, on_edge), (pycozmo.event.EvtRobotPickedUpChange, on_pickup),
+                (p.ObjectAvailable, on_cube), (p.ObjectConnectionState, on_connected), (p.ObjectTapped, on_tap)]
+    for kind, fn in handlers:
+        cli.add_handler(kind, fn)
+
+    def wheels(left, right, secs):  # in small steps, so an edge stops it at once
+        cli.drive_wheels(left, right)
+        end = time.time() + secs
+        while time.time() < end and not edge.is_set() and not stop.is_set():
+            time.sleep(0.05)
+        cli.stop_all_motors()
+        if edge.is_set():  # back away and turn from it
+            time.sleep(0.3)
+            cli.drive_wheels(-40, -40, duration=0.8)
+            cli.drive_wheels(50, -50, duration=random.uniform(0.6, 1.2))
+            edge.clear()
+
+    try:
+        from pycozmo.robot import RobotStatusFlag as flag
+        if cli.robot_status & flag.IS_ON_CHARGER:  # off the charger first
+            wheels(60, 60, 1.5)
+        end = time.time() + seconds
+        while time.time() < end and not stop.is_set():
+            move = random.choice(["look", "drive", "drive", "swivel", "rest"])
+            if move == "look":
+                cli.set_head_angle(random.uniform(-0.3, 0.7))
+                time.sleep(random.uniform(0.6, 1.2))
+            elif move == "drive":
+                wheels(50, 50, random.uniform(0.5, 1.5))
+            elif move == "swivel":  # turn on the spot, either way
+                v = random.choice([-45, 45])
+                wheels(v, -v, random.uniform(0.4, 1.2))
+            else:
+                time.sleep(random.uniform(0.5, 1.5))
+    finally:
+        cli.stop_all_motors()
+        cli.set_head_angle(0.1)
+        for slot in list(cli.connected_objects):
+            light(slot, "off")
+        for kind, fn in handlers:
+            cli.del_handler(kind, fn)
+        stop.clear()
+
+
 def do(cli, what, arg=()):
     import pycozmo
     if what == "play":
@@ -118,6 +211,15 @@ def do(cli, what, arg=()):
     elif what == "swivel":  # turn on the spot: the left track's mm/s (the right one's is its opposite), for so many seconds
         speed, hold = float(arg[0]), float(arg[1])
         cli.drive_wheels(speed, -speed, duration=hold)
+    elif what == "explore":  # runs on its own; explore_stop ends it early
+        if EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive():
+            return "COZMO_EXPLORE_OK already exploring, battery %.2f V" % cli.battery_voltage
+        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0), daemon=True)
+        EXPLORE["thread"].start()
+    elif what == "explore_stop":
+        EXPLORE["stop"].set()
+        if EXPLORE["thread"] is not None:
+            EXPLORE["thread"].join(5)
     elif what in ("anim", "anim_ready"):
         frames = animation(*arg)
         if frames is None:

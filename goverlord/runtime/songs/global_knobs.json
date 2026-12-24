@@ -10,7 +10,8 @@
     "sideways": {"cm": 10},
     "night_vision": {"setting": "on"},
     "wheel_nudge": {"hold_seconds": 0.5},
-    "stir": {"hold_seconds": 1.0}
+    "stir": {"hold_seconds": 1.0},
+    "explore": {"seconds": 60}
   },
   "runner": {
     "connection_pass_timeout_seconds": 15,

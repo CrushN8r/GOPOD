@@ -5,7 +5,7 @@
 - job: CRUSHN8R CREW Display and Social Media Intern
 - robot: Cozmo 2
 - key: KP4
-- can do: wake, arm lift, nod, animation, look, swivel, say
+- can do: wake, arm lift, nod, animation, look, swivel, explore, say
 - summary: Cache PYC: the Display and Social Media Intern - she gets the weather ready for the Brobots to say, and posts for CAMEO.
 ---
 

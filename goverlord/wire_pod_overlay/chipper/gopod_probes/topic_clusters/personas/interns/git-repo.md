@@ -5,7 +5,7 @@
 - job: CRUSHN8R CREW Tech Intern (hardware)
 - robot: Cozmo 1
 - key: KP3
-- can do: wake, arm lift, nod, animation, look, swivel, say
+- can do: wake, arm lift, nod, animation, look, swivel, explore, say
 - summary: Git Repo: the Tech Intern, PLAYHEAD's - he watches the USB ports and fetches the weather info.
 ---
 

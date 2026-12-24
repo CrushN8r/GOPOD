@@ -1,32 +1,26 @@
 # Explore
 
 **Status:** WIP
-- **summary:** The Cozmos explore alongside the Vectors: they wander, stop at edges, light their cubes when they find them; the Vectors explore on their own.
+- **summary:** The Cozmos explore alongside the Vectors: they wander, swivel, stop at edges, light their cubes when they find them and treat a tapped cube as food; the Vectors explore on their own.
 
 ---
 
-The Cozmos explore alongside the Vectors. Not built yet: the steps below only open and close it.
+The Cozmos explore for a minute, then the song lets go of the Vectors so they explore on their own.
 
-1. **The Vectors** explore on their own: their own free play, off the charger, once GOPOD lets go
-   of them. Nothing to drive.
-2. **The Cozmos** have no free play of their own (it lived in the phone app), so GOPOD drives them:
-   a look around (head up and down), a short drive or turn at random, again, for a set time.
-3. **An edge stops it:** the Cozmo's cliff sensor stops the wheels at once, backs off and turns
-   away. Picked up: it stops.
-4. **Cubes light up:** any of its light cubes that is on and near gets connected and lit as soon as
-   it is found.
-5. **One connection each:** a Cozmo takes one connection, and its helper on its T95 box already
-   holds it, so explore, cube lights and stop are new commands to that helper, not a second program.
-6. **It ends** after its time, with `stop run` or 000: the wheels stop and the Cozmo goes back to
-   its normal eyes.
+1. **The Cozmos** (GOPOD drives them; their free play lived in the phone app): off the charger
+   first, then at random - a look around (head up or down), a short drive, a swivel on the spot
+   either way, a rest.
+2. **An edge stops it:** the cliff sensor stops the wheels at once; it backs off and turns away.
+   Picked up: it stops, and its explore ends.
+3. **Cubes light up:** a cube that shows up is connected and lit blue.
+4. **A cube is food:** tap a lit cube and it turns green - happy eyes and a munch.
+5. **One connection each:** the explore is a command to each Cozmo's helper on its T95 box
+   (`cozmo_keep.py explore`), which already holds the connection.
+6. **It ends** after its time (`seconds` in [knobs.json](knobs.json)), or with `explore_stop`.
+7. **The Vectors** explore on their own once the song ends and GOPOD lets go of them.
 
-Who explores: the robots in the lineup, the same as the wave call (`lineup` in
-[knobs.json](knobs.json)); a spot with no robot sits it out. Run it on the floor or with edge
-guards: a table edge is the one real risk.
-
-What pycozmo gives for it, on the T95 boxes: `drive_wheels`, `set_head_angle`, `move_lift`,
-`stop_all_motors`, the cliff event (`EvtCliffDetectedChange`), and the cube packets (`ObjectConnect`,
-`CubeId`, `CubeLights`).
+Run it on the floor or with edge guards: a table edge is the one real risk. The Cozmos find their
+cubes by radio, not by sight: PyCozmo has no cube recognition through the camera.
 
 ---
 
@@ -38,8 +32,20 @@ What pycozmo gives for it, on the T95 boxes: `drive_wheels`, `set_head_angle`, `
 
 ---
 
+## SECTION: EXPLORE
+
+## STEP explore_0201
+
+> TEXT:
+
+## STEP reporter_gap_0202
+
+> TEXT:
+
+---
+
 ## SECTION: CLOSING
 
-## STEP brobots_exit_0201
+## STEP brobots_exit_0301
 
 > TEXT:
