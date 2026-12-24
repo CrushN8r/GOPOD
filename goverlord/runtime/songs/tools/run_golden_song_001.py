@@ -432,7 +432,8 @@ def ask_lineup(knobs):
     """a song with a lineup asks which robot stands where: GOPOD_LINEUP, else typed at the terminal,
     else (GOPOD_LINEUP_ASK=1, a chat start) KEYS asks in the chat; no answer - the default."""
     if not knobs.get("lineup_ask"):
-        return knobs.get("lineup", {})
+        lineup = knobs.get("lineup", {})
+        return lineup_from_code(lineup, lineup) if isinstance(lineup, str) else lineup
     default = knobs.get("lineup_default", LINEUP_DEFAULT)
     if default in _LINEUP_ASKED:
         return _LINEUP_ASKED[default]
