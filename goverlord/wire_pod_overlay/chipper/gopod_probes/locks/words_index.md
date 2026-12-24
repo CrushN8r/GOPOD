@@ -174,7 +174,7 @@
 - words: 01a brobots bingo test, brobots bingo test, score sections exchanges, song framing, personas, score map, to read it, section opening sync, step brobots ready 0101, step reporter gap 0102, step host arm cue 0102, step host say 0102, step spot3 dizzy 0102, step spot4 dizzy 0102, step host rattle 0102, step reporter gap 0103, section interleaved banter, step reporter gap 0201, step brat arm cue 0201, step reporter gap 0202, step host searching animation 0202, step host say 0202, step reporter gap 0203, step brat say 0203, step brat kg success 0203, step host searching animation 0203, step host say 0203, step reporter gap 0204, section round 1, step reporter gap 0301, step host say 0301, step spot3 dizzy 0301, step spot4 dizzy 0301, step host rattle 0301, step reporter gap 0302, step host kg success 0302, step host say 0302
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
-- words: 01b brobots bingo game, brobots bingo game
+- words: 01b brobots bingo game, doc pip s bingo game
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/bin/README.md
 - words: bin, bingo game binary

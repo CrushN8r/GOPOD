@@ -492,7 +492,7 @@
 - STEP host_say_0302
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
-- Brobots Bingo game (work in progress)
+- DOC & PIP's Bingo game (work in progress)
 - Folders
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/bin/README.md
@@ -508,11 +508,11 @@
 - Bingo game intents
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/story.md
-- Chocolate Bingo — All Ages (Brobots Bingo Game, the live game itself, not a performance song)
+- Chocolate Bingo — All Ages (DOC & PIP's Bingo Game, the live game itself, not a performance song)
 - Two bingo songs, compared
 - Golden rule — confirmed live
-- Brobot 2's end-of-game reaction
-- Brobot 2's screen display — blocked lane, not built
+- PIP's end-of-game reaction
+- PIP's screen display — blocked lane, not built
 - Making the ball call editable
 - How it runs
 - knobs.json / zKnobs.json
