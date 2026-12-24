@@ -2,7 +2,7 @@
 
 - **words:** system cards
 - **holds:** system
-- **summary:** The system's own cards - what the system says and how its parts run: the chat page words, Goverlord's system words, the numpad mapper, the preshow, the scroller, the system- commands' help, menu and replies.
+- **summary:** The system's own cards - what the system says and how its parts run: the chat page words, Goverlord's system words, the numpad mapper, the preshow, the scroller, the system- commands' help, menu and replies; the Blockly blocks page.
 
 ---
 
@@ -15,3 +15,6 @@
 6. [GOPOD system help](system-help.md)
 7. [The system menu (the Scrolls)](system-menu.md)
 8. [GOPOD system texts](system-texts.md)
+
+## Folders
+1. [Blockly](blockly/README.md)
