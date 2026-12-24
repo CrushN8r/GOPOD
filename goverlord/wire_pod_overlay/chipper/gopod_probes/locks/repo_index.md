@@ -572,11 +572,19 @@
 - Rapid Fire Beats
 - SECTION: OPENING
 - STEP brobots_wake_0101
-- SECTION: RAPID FIRE
+- SECTION: BEAT ONE
 - STEP host_say_0201
 - STEP brat_say_0201
+- SECTION: SWIVEL
+- STEP host_swivel_0301
+- STEP brat_swivel_0302
+- STEP host_swivel_0303
+- STEP brat_swivel_0304
+- SECTION: BEAT TWO
+- STEP host_say_0401
+- STEP brat_say_0401
 - SECTION: CLOSING
-- STEP brobots_exit_0301
+- STEP brobots_exit_0501
 
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - Brobots Ready

@@ -207,7 +207,7 @@
 - words: rapid fire, section rapid fire, step host say 0201
 
 ## goverlord/runtime/songs/05_rapid_fire_beats/story.md
-- words: rapid fire beats, section rapid fire, step host say 0201
+- words: rapid fire beats, section beat one, step host say 0201, section swivel, step host swivel 0301, step brat swivel 0302, step host swivel 0303, step brat swivel 0304, section beat two, step host say 0401, step brat say 0401, step brobots exit 0501
 
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - words: brobots ready, section ready, step host arm cue 0201, step brat arm cue 0202, step host nod 0203, step brat nod 0203, step brobots ready 0204
