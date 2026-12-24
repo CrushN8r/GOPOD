@@ -17,7 +17,11 @@ func TestUSBPanel(t *testing.T) {
 	if title := gopodUSBPanelTitle(); !strings.Contains(title, "GIT REPO") || !strings.Contains(title, "PLAYHEAD") {
 		t.Errorf("whose panel it is: %q", title)
 	}
-	np := gopodBrobotsSettings.NumpadPTT
+	// Its own mic and numpad IDs: a machine without the rig's gets one stand-in device for both.
+	np := &gopodBrobotsSettings.NumpadPTT
+	mic, pad := np.MicUSBIDs, np.NumpadUSBIDs
+	np.MicUSBIDs, np.NumpadUSBIDs = []string{"0000:00a1"}, []string{"0000:00a2"}
+	defer func() { np.MicUSBIDs, np.NumpadUSBIDs = mic, pad }()
 	ports, rest := gopodUSBPorts([]gopodUSBDevice{{ID: np.MicUSBIDs[0], Name: "a mic"}, {ID: "0000:0001", Name: "a thing"}, {ID: "0000:0002", Name: "USB2.0 Hub"}})
 	if len(ports) != 2+len(np.USBPorts) || ports[0].Name != "a mic" || ports[1].Job != "numpad" || ports[1].ID != "" {
 		t.Errorf("the ports: %+v", ports)
