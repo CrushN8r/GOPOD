@@ -85,18 +85,17 @@ EXPLORE = {"stop": threading.Event(), "thread": None}
 
 def explore(cli, seconds):
     """free play: look around, drive a little, swivel; an edge or a pick-up stops the wheels and it
-    backs away; a cube that shows up is connected and lit, and tapped, it's food."""
+    backs away; a cube that shows up is connected, and shaken until solid blue, it's food."""
     import random
     import pycozmo
     from pycozmo import protocol_encoder as p
     stop, edge = EXPLORE["stop"], threading.Event()
-    lit = {"blue": p.LightState(on_color=pycozmo.lights.blue.to_int16(), off_color=pycozmo.lights.blue.to_int16()),
-           "green": p.LightState(on_color=pycozmo.lights.green.to_int16(), off_color=pycozmo.lights.green.to_int16()),
-           "off": p.LightState()}
+    blue, dark = p.LightState(on_color=pycozmo.lights.blue.to_int16(), off_color=pycozmo.lights.blue.to_int16()), p.LightState()
+    shakes, last = {}, {}  # each cube's corners lit so far, and its last shake
 
-    def light(slot, colour):
+    def light(slot, corners):  # this many of its 4 corners blue, the rest dark
         cli.conn.send(p.CubeId(object_id=slot))
-        cli.conn.send(p.CubeLights(states=(lit[colour],) * 4))
+        cli.conn.send(p.CubeLights(states=tuple(blue if i < corners else dark for i in range(4))))
 
     def on_edge(c, state):
         if state:
@@ -113,21 +112,31 @@ def explore(cli, seconds):
             if all(o["factory_id"] != pkt.factory_id for o in cli.connected_objects.values()):
                 cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=len(cli.connected_objects) % 3))
 
-    def on_connected(c, pkt):
+    def on_connected(c, pkt):  # found: dark, waiting to be shaken
         if pkt.connected:
-            light(pkt.object_id, "blue")
+            shakes[pkt.object_id] = 0
+            light(pkt.object_id, 0)
 
-    def on_tap(c, pkt):  # food: green, happy eyes, a munch
-        light(pkt.object_id, "green")
+    def on_shake(c, pkt):  # each shake lights one more corner; solid blue, it's food: happy eyes, a munch
+        slot, now = pkt.object_id, time.time()
+        if now - last.get(slot, 0) < 0.3:
+            return
+        last[slot] = now
+        shakes[slot] = shakes.get(slot, 0) + 1
+        light(slot, min(4, shakes[slot]))
+        if shakes[slot] < 4:
+            return
         set_look(["happy", "3"])
         for _ in range(2):
             cli.set_head_angle(-0.1)
             time.sleep(0.25)
             cli.set_head_angle(0.2)
             time.sleep(0.25)
+        shakes[slot] = 0
+        light(slot, 0)  # eaten: dark again, ready for the next feed
 
     handlers = [(pycozmo.event.EvtCliffDetectedChange, on_edge), (pycozmo.event.EvtRobotPickedUpChange, on_pickup),
-                (p.ObjectAvailable, on_cube), (p.ObjectConnectionState, on_connected), (p.ObjectTapped, on_tap)]
+                (p.ObjectAvailable, on_cube), (p.ObjectConnectionState, on_connected), (p.ObjectMoved, on_shake), (p.ObjectTapped, on_shake)]
     for kind, fn in handlers:
         cli.add_handler(kind, fn)
 
@@ -164,7 +173,7 @@ def explore(cli, seconds):
         cli.stop_all_motors()
         cli.set_head_angle(0.1)
         for slot in list(cli.connected_objects):
-            light(slot, "off")
+            light(slot, 0)
         for kind, fn in handlers:
             cli.del_handler(kind, fn)
         stop.clear()

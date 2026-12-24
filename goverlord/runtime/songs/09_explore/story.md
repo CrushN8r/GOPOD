@@ -1,7 +1,7 @@
 # Explore
 
 **Status:** WIP
-- **summary:** The Cozmos explore alongside the Vectors: they wander, swivel, stop at edges, light their cubes when they find them and treat a tapped cube as food; the Vectors explore on their own.
+- **summary:** The Cozmos explore alongside the Vectors: they wander, swivel, stop at edges, find their cubes and eat one shaken until solid blue; the Vectors explore on their own.
 
 ---
 
@@ -13,8 +13,8 @@ Play it: `system-play cozmo-explore` in the Brobots chat (add `dry` to try it wi
    either way, a rest.
 2. **An edge stops it:** the cliff sensor stops the wheels at once; it backs off and turns away.
    Picked up: it stops, and its explore ends.
-3. **Cubes light up:** a cube that shows up is connected and lit blue.
-4. **A cube is food:** tap a lit cube and it turns green - happy eyes and a munch.
+3. **Cubes:** a cube that shows up is connected, dark.
+4. **A cube is food:** shake it - each shake lights one more corner blue; solid blue, the Cozmo eats it - happy eyes and a munch - and it goes dark again.
 5. **One connection each:** the explore is a command to each Cozmo's helper on its T95 box
    (`cozmo_keep.py explore`), which already holds the connection.
 6. **It ends** after its time (`seconds` in [knobs.json](knobs.json)), or with `explore_stop`.
