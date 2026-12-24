@@ -561,6 +561,13 @@
 - The rotation (from the demo page)
 - The six feeds
 
+## goverlord/runtime/songs/05_cams_check/story.md
+- Cams check
+- SECTION: OPENER
+- STEP reporter_gap_0101
+- SECTION: CLOSING
+- STEP brobots_exit_0201
+
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - Brobots Ready
 - SECTION: OPENING

@@ -1,0 +1,25 @@
+{
+  "song_id": "comm_check",
+  "llm_warmup": false,
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "about": "The bottom input bar's check, played by hand: each numpad key and drop-down choice is marked against the persona cards' key lines. Not built yet.",
+  "moves": {},
+  "steps": [
+    {
+      "step_id": "reporter_gap_0101",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0,
+      "gap_label": "before_check",
+      "section": "OPENER"
+    },
+    {
+      "step_id": "brobots_exit_0201",
+      "note": "exit",
+      "speaker": "brobot_1",
+      "section": "CLOSING"
+    }
+  ]
+}

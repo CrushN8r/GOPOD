@@ -70,6 +70,7 @@ Tell me about fart sfx | goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 Tell me about fart joke | goverlord/runtime/songs/03_fart_joke/story.md
 Tell me about rapid fire | goverlord/runtime/songs/04_rapid_fire/story.md
 Tell me about feeds | goverlord/runtime/songs/05_cams_check/feeds.md
+Tell me about cams check | goverlord/runtime/songs/05_cams_check/story.md
 Tell me about brobots ready | goverlord/runtime/songs/06_brobots_ready/story.md
 Tell me about wave call | goverlord/runtime/songs/07_wave_call/story.md
 Tell me about soundtrack attribution | goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md

@@ -171,7 +171,7 @@
 - words: llm warming, section warm up, step goverlord warm 0101, step goverlord warm 0102, step goverlord warm wait 0103, step llm song 0104, section ready, step goverlord warm ready 0105, step goverlord djent 0106
 
 ## goverlord/runtime/songs/01a_brobots_bingo_test/story.md
-- words: 01a brobots bingo test, brobots bingo test, score sections exchanges, song framing, personas, score map, to read it, section opening sync, step reporter gap 0101, step brobots ready 0101, step reporter gap 0102, step host arm cue 0102, step host say 0102, step spot3 dizzy 0102, step spot4 dizzy 0102, step host rattle 0102, step reporter gap 0103, section interleaved banter, step reporter gap 0201, step brat arm cue 0201, step reporter gap 0202, step host searching animation 0202, step host say 0202, step reporter gap 0203, step brat say 0203, step brat kg success 0203, step host searching animation 0203, step host say 0203, step reporter gap 0204, section round 1, step reporter gap 0301, step host say 0301, step spot3 dizzy 0301, step spot4 dizzy 0301, step host rattle 0301, step reporter gap 0302, step host kg success 0302, step host say 0302
+- words: 01a brobots bingo test, brobots bingo test, score sections exchanges, song framing, personas, score map, to read it, section opening sync, step brobots ready 0101, step reporter gap 0102, step host arm cue 0102, step host say 0102, step spot3 dizzy 0102, step spot4 dizzy 0102, step host rattle 0102, step reporter gap 0103, section interleaved banter, step reporter gap 0201, step brat arm cue 0201, step reporter gap 0202, step host searching animation 0202, step host say 0202, step reporter gap 0203, step brat say 0203, step brat kg success 0203, step host searching animation 0203, step host say 0203, step reporter gap 0204, section round 1, step reporter gap 0301, step host say 0301, step spot3 dizzy 0301, step spot4 dizzy 0301, step host rattle 0301, step reporter gap 0302, step host kg success 0302, step host say 0302
 
 ## goverlord/runtime/songs/01b_brobots_bingo_game/README.md
 - words: 01b brobots bingo game, brobots bingo game
@@ -203,6 +203,9 @@
 ## goverlord/runtime/songs/05_cams_check/feeds.md
 - words: feeds, cams check the robot feeds, it works, rotation, six feeds
 
+## goverlord/runtime/songs/05_cams_check/story.md
+- words: cams check, section opener, step brobots exit 0201
+
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - words: brobots ready, section ready, step host arm cue 0201, step brat arm cue 0202, step host nod 0203, step brat nod 0203, step brobots ready 0204
 
@@ -219,7 +222,7 @@
 - words: images, nap pictures
 
 ## goverlord/runtime/songs/101_brobots_nap/story.md
-- words: brobots nap, section open, step reporter gap 0101, step brobots wake 0102, step goverlord system 0103, step brobots gap 0104, step brobots sleep 0105, step brobots gap 0106, section sleepy robots, step narrator line 0201, step narrator line 0202, step narrator line 0203, step narrator line 0204, step narrator line 0205, step narrator line 0206, section snuggle, step narrator line 0301, step narrator line 0302, step narrator line 0303, section dreams, step narrator line 0401, step narrator line 0402, step narrator line 0403, step narrator line 0404, step narrator line 0405, step narrator line 0406, step narrator line 0407, step narrator line 0408, step narrator line 0409, section guardian, step narrator line 0501, step narrator line 0502, step narrator line 0503, step narrator line 0504, step narrator line 0505, step brobots soft wake 0506, step narrator line 0507, section together, step narrator line 0601, step narrator line 0602
+- words: brobots nap, section open, step brobots wake 0102, step goverlord system 0103, step brobots gap 0104, step brobots sleep 0105, step brobots gap 0106, section sleepy robots, step narrator line 0201, step narrator line 0202, step narrator line 0203, step narrator line 0204, step narrator line 0205, step narrator line 0206, section snuggle, step narrator line 0301, step narrator line 0302, step narrator line 0303, section dreams, step narrator line 0401, step narrator line 0402, step narrator line 0403, step narrator line 0404, step narrator line 0405, step narrator line 0406, step narrator line 0407, step narrator line 0408, step narrator line 0409, section guardian, step narrator line 0501, step narrator line 0502, step narrator line 0503, step narrator line 0504, step narrator line 0505, step brobots soft wake 0506, step narrator line 0507, section together, step narrator line 0601, step narrator line 0602
 
 ## goverlord/runtime/songs/README.md
 - words: songs, song, your routines, what shows, your shows, performances, scripted, sequences
