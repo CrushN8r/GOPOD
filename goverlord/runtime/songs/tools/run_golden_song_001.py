@@ -119,6 +119,8 @@ SONG_REGISTRY["brobots_fart_joke"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_rapid_fire"] = dict(SONG_REGISTRY["brobots_bingo"])
 
+SONG_REGISTRY["brobots_rapid_fire_beats"] = dict(SONG_REGISTRY["brobots_bingo"])
+
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 # the wave call: any robot may be missing or drop out - nothing stops the wave (a missing spot keeps its beat empty)
