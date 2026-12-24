@@ -14,7 +14,9 @@ GOPOD asks, one thing at a time.
                                      anim_ready F C - made ready, not played
   python3 cozmo_keep.py explore S    explores for S seconds, on its own: looks around, short drives and
                                      swivels, backs away from an edge; cubes it finds light up, and a
-                                     tapped cube is food - happy eyes and a munch; explore_stop ends it
+                                     cube shaken until solid blue is food - happy eyes and a munch; explore_stop ends it
+  python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
+                                     blink C or spin C (one corner going round); finds its cubes first
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
   python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
   python3 cozmo_keep.py back         connects to it again
@@ -179,6 +181,52 @@ def explore(cli, seconds):
         stop.clear()
 
 
+CUBE_COLOURS = {"food": (0, 0, 255), "blue": (0, 0, 255), "red": (255, 0, 0), "green": (0, 255, 0), "white": (255, 255, 255),
+                "yellow": (255, 180, 0), "purple": (150, 0, 255), "cyan": (0, 255, 255), "pink": (255, 0, 120)}
+
+
+def find_cubes(cli, seconds=5.0):
+    """its cubes, connected: those it has, else every one that shows up within the seconds (up to three)."""
+    from pycozmo import protocol_encoder as p
+    if cli.connected_objects:
+        return list(cli.connected_objects)
+
+    def on_cube(c, pkt):
+        if pkt.object_type in (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3):
+            if all(o["factory_id"] != pkt.factory_id for o in cli.connected_objects.values()):
+                cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=len(cli.connected_objects) % 3))
+    cli.add_handler(p.ObjectAvailable, on_cube)
+    try:
+        end = time.time() + seconds
+        while time.time() < end and len(cli.connected_objects) < 3:
+            time.sleep(0.2)
+    finally:
+        cli.del_handler(p.ObjectAvailable, on_cube)
+    return list(cli.connected_objects)
+
+
+def cubes(cli, pattern="food", colour="blue"):
+    """every cube's four lights: off, one colour, blink (on and off) or spin (one corner going round)."""
+    import pycozmo
+    from pycozmo import protocol_encoder as p
+    name = colour if pattern in ("blink", "spin") else pattern
+    if pattern != "off" and name not in CUBE_COLOURS:
+        return "COZMO_NO_PATTERN %s - off, blink, spin, %s" % (name, ", ".join(CUBE_COLOURS))
+    on = 0 if pattern == "off" else pycozmo.lights.Color(rgb=CUBE_COLOURS[name]).to_int16()
+    if pattern == "blink":
+        light = p.LightState(on_color=on, off_color=0, on_frames=15, off_frames=15)
+    else:
+        light = p.LightState(on_color=on, off_color=on)
+    states = (light, p.LightState(), p.LightState(), p.LightState()) if pattern == "spin" else (light,) * 4
+    found = find_cubes(cli)
+    if not found:
+        return "COZMO_NO_CUBES battery %.2f V" % cli.battery_voltage
+    for slot in found:
+        cli.conn.send(p.CubeId(object_id=slot, rotation_period_frames=40 if pattern == "spin" else 0))
+        cli.conn.send(p.CubeLights(states=states))
+    return "COZMO_CUBES_OK %d cube%s, battery %.2f V" % (len(found), "" if len(found) == 1 else "s", cli.battery_voltage)
+
+
 def do(cli, what, arg=()):
     import pycozmo
     if what == "play":
@@ -229,6 +277,8 @@ def do(cli, what, arg=()):
         EXPLORE["stop"].set()
         if EXPLORE["thread"] is not None:
             EXPLORE["thread"].join(5)
+    elif what == "cubes":
+        return cubes(cli, *(arg[:2] or ["food"]))
     elif what in ("anim", "anim_ready"):
         frames = animation(*arg)
         if frames is None:

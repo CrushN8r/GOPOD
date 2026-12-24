@@ -1333,6 +1333,25 @@ _scout_step() {  # <1|2> <wake|audio>
 cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
 cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
 cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
+
+# cubes - the Cozmo cubes' lights: off | food (solid blue) | red green blue white yellow purple cyan pink | blink [colour] | spin [colour] - add 1 or 2 for one Cozmo's cubes, else both
+cubes() {
+  local which="1 2" p=() n h out i keep="python3 .gopod_cozmo/cozmo_keep.py"
+  for w in "$@"; do case "$w" in 1|2) which="$w" ;; *) p+=("$w") ;; esac; done
+  [ ${#p[@]} -eq 0 ] && { echo "cubes off | food | red | green | blue | white | yellow | purple | cyan | pink | blink [colour] | spin [colour] - add 1 or 2 for one Cozmo"; return 1; }
+  for n in $which; do
+    h="$(_cozmo_host "$n")"
+    _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $n: its bridge isn't reached"; continue; }
+    for i in 1 2 3 4 5 6 7 8; do [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == COZMO_UP* ]] && break; sleep 4; done
+    out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep cubes ${p[*]}" 2>&1)"
+    case "$out" in
+      *CUBES_OK*) echo "Cozmo $n: cubes ${p[*]}, ${out#*_OK }" ;;
+      *NO_CUBES*) echo "Cozmo $n: no cubes found - tap or shake each cube to wake it, then again" ;;
+      *NO_PATTERN*) echo "Cozmo $n: ${out#COZMO_NO_PATTERN }" ;;
+      *) echo "Cozmo $n: cubes not done (${out:-no answer})" ;;
+    esac
+  done
+}
 scout1() { _robot_run scout 1 "$@"; }          # INTEL 404 PNFH
 scout2() { _robot_run scout 2 "$@"; }          # INTEL 404 PNFT
 scouts() { scout1 "$@"; scout2 "$@"; }         # one after the other
