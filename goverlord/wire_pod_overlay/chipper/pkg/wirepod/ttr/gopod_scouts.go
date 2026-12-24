@@ -188,7 +188,11 @@ func gopodScoutSay(guard, addr, file string, at time.Time) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()
 	tool := filepath.Join(gopodChipperRoot(), sc.Tool)
-	out, err := gopodAsOperator(exec.CommandContext(ctx, "python3", tool, addr, file, "1",
+	vol := sc.Volume
+	if vol <= 0 {
+		vol = 1
+	}
+	out, err := gopodAsOperator(exec.CommandContext(ctx, "python3", tool, addr, file, strconv.FormatFloat(vol, 'f', -1, 64),
 		strconv.FormatFloat(sc.LeadInSeconds, 'f', -1, 64))).CombinedOutput()
 	if err != nil {
 		logger.Println("GOPOD_SCOUT " + guard + ": not played (" + err.Error() + ") " + strings.TrimSpace(string(out)))

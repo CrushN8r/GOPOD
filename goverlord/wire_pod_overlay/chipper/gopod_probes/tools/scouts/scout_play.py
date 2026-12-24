@@ -2,8 +2,9 @@
 any other rate gets resampled packet by packet on the Scout and clicks), one frame per
 /net_audio_frame message, sent at real-time pace. The speaker holds only 5 packets and
 sleeps 1 s when it wakes, so the sound starts after a lead-in of silence and stays 2 packets ahead.
-Usage: scout_play.py <host> <file.wav> [volume] [lead-in seconds]"""
-import subprocess, sys, time
+Usage: scout_play.py <host> <file.wav> [volume] [lead-in seconds] - volume left out: scouts.volume
+in the settings (10_robots.json)."""
+import json, os, subprocess, sys, time
 import scout_ros as r
 
 RATE, FRAME_SAMPLES = 16000, 1024
@@ -50,7 +51,17 @@ def play(host, wav, volume=1.0, lead_in_ms=LEAD_IN_MS):
     return len(frames), len(frames) * step
 
 
+def settings_volume():
+    """scouts.volume in the settings, beside this tool in the repo; 1.0 when it isn't there."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        with open(os.path.join(here, "..", "..", "..", "webroot", "gopod_settings", "10_robots.json")) as f:
+            return float(json.load(f)["scouts"]["volume"])
+    except (OSError, ValueError, KeyError):
+        return 1.0
+
+
 if __name__ == "__main__":
     lead = round(float(sys.argv[4]) * 1000) if len(sys.argv) > 4 else LEAD_IN_MS
-    n, secs = play(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 1.0, lead)
+    n, secs = play(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else settings_volume(), lead)
     print("sent %d frames (%.1f s) to %s" % (n, secs, sys.argv[1]))

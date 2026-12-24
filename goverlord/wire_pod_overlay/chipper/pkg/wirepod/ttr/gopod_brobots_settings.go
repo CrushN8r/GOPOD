@@ -900,23 +900,23 @@ type gopodBrobotsSettingsFile struct {
 		ToManager map[string]string `json:"to_manager"`
 	} `json:"native"`
 	Session struct {
-		BusyText             string            `json:"busy_text"`
-		RunGateText          string            `json:"run_gate_text"`
-		StoppedText          string            `json:"stopped_text"`
-		NoRunText            string            `json:"no_run_text"`
-		StartedText          string            `json:"started_text"`
-		CompleteText         string            `json:"complete_text"`
-		NotFoundText         string            `json:"not_found_text"`
-		ReplayWord           string            `json:"replay_word"`
-		ReplayName           string            `json:"replay_name"`
-		StopSession          []string          `json:"stop_session_words"`
-		PausedText           string            `json:"paused_text"`
-		ContinuesText        string            `json:"continues_text"`
-		PauseAfterMS         int               `json:"pause_after_ms"`
-		PageHiddenFile       string            `json:"page_hidden_file"`
-		AwaitsText           string            `json:"awaits_text"`
-		PagePresentSeconds   float64           `json:"page_present_seconds"`
-		RunNames             map[string]string `json:"run_names"`
+		BusyText           string            `json:"busy_text"`
+		RunGateText        string            `json:"run_gate_text"`
+		StoppedText        string            `json:"stopped_text"`
+		NoRunText          string            `json:"no_run_text"`
+		StartedText        string            `json:"started_text"`
+		CompleteText       string            `json:"complete_text"`
+		NotFoundText       string            `json:"not_found_text"`
+		ReplayWord         string            `json:"replay_word"`
+		ReplayName         string            `json:"replay_name"`
+		StopSession        []string          `json:"stop_session_words"`
+		PausedText         string            `json:"paused_text"`
+		ContinuesText      string            `json:"continues_text"`
+		PauseAfterMS       int               `json:"pause_after_ms"`
+		PageHiddenFile     string            `json:"page_hidden_file"`
+		AwaitsText         string            `json:"awaits_text"`
+		PagePresentSeconds float64           `json:"page_present_seconds"`
+		RunNames           map[string]string `json:"run_names"`
 	} `json:"session"`
 	NativeCube struct {
 		Intents []struct {
@@ -1087,6 +1087,7 @@ type gopodBrobotsSettingsFile struct {
 		Hosts         map[string]string  `json:"hosts"`
 		Tool          string             `json:"tool"`
 		LeadInSeconds float64            `json:"lead_in_seconds"`
+		Volume        float64            `json:"volume"`       // the Scouts' speaker loudness, 1 = full
 		EchoSounds    []string           `json:"echo_sounds"`  // a song's sounds the Scouts echo: the page plays it on time, each Scout after its echo_seconds
 		EchoSeconds   map[string]float64 `json:"echo_seconds"` // per Scout (Scout 1, Scout 2)
 	} `json:"scouts"`

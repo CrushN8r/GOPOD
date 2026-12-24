@@ -689,6 +689,7 @@
     },
     "tool": "gopod_probes/tools/scouts/scout_play.py",
     "lead_in_seconds": 1.5,
+    "volume": 0.81,
     "echo_sounds": [
       "rattle.wav",
       "fart1.wav",
