@@ -2,19 +2,10 @@
 package wirepod_ttr
 
 import (
-	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 )
-
-func gopodRepoIndexPath() string {
-	return filepath.Join(gopodChipperRoot(), "gopod_probes", "locks", "repo_index.md")
-}
-
-func gopodWordsIndexPath() string {
-	return filepath.Join(gopodChipperRoot(), "gopod_probes", "locks", "words_index.md")
-}
 
 // gopodCardRel: a card's path from the repo's top.
 func gopodCardRel(path string) string {
@@ -23,21 +14,6 @@ func gopodCardRel(path string) string {
 		return path
 	}
 	return rel
-}
-
-// gopodRepoIndexText: index 2 - each card and its headings, in path order.
-func gopodRepoIndexText() string {
-	cards := gopodLookupCards()
-	sort.Slice(cards, func(i, j int) bool { return gopodCardRel(cards[i].Path) < gopodCardRel(cards[j].Path) })
-	var b strings.Builder
-	b.WriteString("# Repo index 2\n" + gopodCardHead("", "The repo's own words: every card, its headings and sections, written from the repo (GOPOD_WRITE_INDEX=1 relocks it)."))
-	for _, c := range cards {
-		b.WriteString("\n## " + gopodCardRel(c.Path) + "\n")
-		for _, h := range c.Headings {
-			b.WriteString("- " + h + "\n")
-		}
-	}
-	return b.String()
 }
 
 // gopodHeadingPhrase: a heading as words people say - small letters, no numbering, no brackets; ""
@@ -61,7 +37,7 @@ func gopodHeadingPhrase(h string) string {
 	return strings.Join(words, " ")
 }
 
-// gopodWordsIndexText: index 1, written from index 2 and the gold topic words.
+// gopodWordsIndexText: index 1, built from the cards and the gold topic words.
 func gopodWordsIndexText() string {
 	gold := map[string][]string{}
 	chapters, always, _ := gopodReadChaptersFolder()
@@ -96,7 +72,7 @@ func gopodWordsIndexText() string {
 		}
 	}
 	var b strings.Builder
-	b.WriteString("# Index 1\n" + gopodCardHead("", "The words people say, per card, written from repo index 2 and the gold topic words (GOPOD_WRITE_INDEX=1 writes it again)."))
+	b.WriteString("# Index 1\n" + gopodCardHead("", "The words people say, per card, built from the cards and the gold topic words as GOPOD runs."))
 	for _, c := range cards {
 		rel := gopodCardRel(c.Path)
 		seen := map[string]bool{}
@@ -132,15 +108,13 @@ func gopodWordsIndexText() string {
 	return b.String()
 }
 
-// gopodReadWordsIndex: index 1 from its file - each card's words.
+// gopodReadWordsIndex: index 1 - each card's words, built from the folders as they are now, so a
+// folder dropped in or taken out is in or out at once.
 func gopodReadWordsIndex() map[string][]string {
-	data, err := os.ReadFile(gopodWordsIndexPath())
-	if err != nil {
-		return nil
-	}
+	data := gopodWordsIndexText()
 	out := map[string][]string{}
 	cur := ""
-	for _, line := range strings.Split(string(data), "\n") {
+	for _, line := range strings.Split(data, "\n") {
 		t := strings.TrimSpace(line)
 		if strings.HasPrefix(t, "## ") {
 			cur = strings.TrimSpace(strings.TrimPrefix(t, "## "))
@@ -159,10 +133,6 @@ func gopodReadWordsIndex() map[string][]string {
 
 // The index questions: one question per card, from its first words in index 1 - "Tell me about the
 // rig" -> the card it should find.
-func gopodIndexQuestionsPath() string {
-	return filepath.Join(gopodChipperRoot(), "gopod_probes", "locks", "index_questions.md")
-}
-
 func gopodIndexQuestionsText() string {
 	words := gopodReadWordsIndex()
 	var rels []string
@@ -171,7 +141,7 @@ func gopodIndexQuestionsText() string {
 	}
 	sort.Strings(rels)
 	var b strings.Builder
-	b.WriteString("# Index questions\n" + gopodCardHead("", "One question per card, from index 1, then the card it should find (GOPOD_WRITE_INDEX=1 writes them again)."))
+	b.WriteString("# Index questions\n" + gopodCardHead("", "One question per card, from index 1, then the card it should find."))
 	for _, rel := range rels {
 		ws := words[rel]
 		if len(ws) == 0 {
@@ -184,11 +154,7 @@ func gopodIndexQuestionsText() string {
 
 // gopodIndexQuestionsScore: how many index questions find their own card.
 func gopodIndexQuestionsScore() (right, total int, misses []string) {
-	data, err := os.ReadFile(gopodIndexQuestionsPath())
-	if err != nil {
-		return 0, 0, []string{err.Error()}
-	}
-	for _, line := range strings.Split(string(data), "\n") {
+	for _, line := range strings.Split(gopodIndexQuestionsText(), "\n") {
 		q, want, ok := strings.Cut(strings.TrimSpace(line), " | ")
 		if !ok || strings.HasPrefix(line, "#") {
 			continue

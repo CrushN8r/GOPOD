@@ -835,7 +835,7 @@ func gopodLookupVocab() []gopodVocabEntry {
 	if gopodVocabCache.entries != nil && time.Since(gopodVocabCache.at) < time.Minute {
 		return gopodVocabCache.entries
 	}
-	// index 1 is its own file, written from index 2 (gopod_repo_index.go).
+	// index 1, built from the cards as they are now (gopod_repo_index.go).
 	var out []gopodVocabEntry
 	index := gopodReadWordsIndex()
 	var rels []string
