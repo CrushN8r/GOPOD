@@ -1,0 +1,27 @@
+{
+  "song_id": "on_rails_show",
+  "llm_warmup": false,
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "lineup": "112233445566",
+  "lineup_about": "Which robot stands where, as the wave call's lineup: [robot 1-6][position 1-6] pairs. Robots: 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1 (Git Repo), 4 Cozmo 2 (Cache PYC), 5 Scout 1 (INTEL 404 PNFH), 6 Scout 2 (INTEL 404 PNFT).",
+  "about": "The whole GOPOD demo as one track the robots carry to the end, with or without anyone pressing a key. Not built yet.",
+  "moves": {},
+  "steps": [
+    {
+      "step_id": "reporter_gap_0101",
+      "note": "pause",
+      "speaker": "brobot_1",
+      "pause_seconds": 0,
+      "gap_label": "before_show",
+      "section": "OPENER"
+    },
+    {
+      "step_id": "brobots_exit_0201",
+      "note": "exit",
+      "speaker": "brobot_1",
+      "section": "CLOSING"
+    }
+  ]
+}
