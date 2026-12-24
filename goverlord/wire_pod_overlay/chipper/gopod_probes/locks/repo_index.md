@@ -623,6 +623,13 @@
 - STEP spot4_nod_0235
 - STEP gap_0236
 
+## goverlord/runtime/songs/08_comm_check/story.md
+- Comm check
+- SECTION: OPENER
+- STEP reporter_gap_0101
+- SECTION: CLOSING
+- STEP brobots_exit_0201
+
 ## goverlord/runtime/songs/101_brobots_nap/SOUNDTRACK_ATTRIBUTION.md
 - Soundtrack attribution — brobots_baby_robots_sleep
 - Get the audio
