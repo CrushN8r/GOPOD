@@ -1,14 +1,12 @@
 # Chocolate Bingo — All Ages (Brobots Bingo Game, the live game itself, not a performance song)
 
 **Status:** WIP
-- **summary:** Naming note, brobots wire-pod layer: this layer's robots are Brobot 1 and Brobot 2.
+- **summary:** Chocolate Bingo, the live game: Brobot 1 hosts solo, Brobot 2 gets mad once at the end for missing the chocolate.
 
 ---
 
-**Naming note, brobots wire-pod layer:** this layer's robots are Brobot 1 and Brobot 2. "Doc"
-and "Pip" are GOPOD-layer persona names — a different, future layer, not this one. There is
-expected overlap between the two layers, so this distinction is held deliberately, everywhere
-Brobot 1/Brobot 2 are described in this layer's own files.
+**Naming note:** the game's personas are Brobot 1 and Brobot 2. DOC and PIP are separate
+personas who speak from the same two robots; they aren't in this game.
 
 This folder is a `pha0b` launcher entry, not a note-sequence song. Picking it plays no scored
 steps — it launches `gobingo`, the real, live, voice/touch-triggered Bingo game

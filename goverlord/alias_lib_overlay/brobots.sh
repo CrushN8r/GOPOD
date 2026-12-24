@@ -950,6 +950,7 @@ gobingo() {
             --serial "$(_gopod_robot_serial ESN01)" \
             --locale en-US \
             --speechText bingo \
+            --chat-file /home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/room_mic/live_chat_messages.json \
             "$@"
     )
 }

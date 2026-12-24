@@ -19,6 +19,8 @@ Chocolate Bingo, hosted live by Brobot 1. Not the scripted Bingo test song (that
 - **Building:** these files have no `go.mod` of their own. Copy them over a
   [vectorx](https://github.com/fforchino/vectorx) clone, run `go build -o <out> cmd/main.go`
   there, and copy the binary back to `bin/`.
+- **The chat file:** `gobingo` passes the room mic's chat file (`--chat-file`), the one
+  `bingo_reactor/` watches; the built binary's own default is an older path.
 - **Known issue:** an Error 915 display/audio conflict in vectorx's own Bingo code. It doesn't
   show while the game runs silent.
 
