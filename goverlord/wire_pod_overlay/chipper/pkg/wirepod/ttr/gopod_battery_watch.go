@@ -84,7 +84,7 @@ func gopodBatteryWatch() {
 			every = time.Minute
 		}
 		time.Sleep(every)
-		if !bw.Enabled {
+		if bw = gopodBrobotsSettings.BatteryWatch; !bw.Enabled { // as set now, not before the wait
 			continue
 		}
 		for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {

@@ -30,6 +30,7 @@ func TestMain(m *testing.M) {
 // gopodTestSettings: what every test runs with, after a reload too.
 func gopodTestSettings(s *gopodBrobotsSettingsFile, list []gopodUSBDevice, err error) {
 	s.LineQueue.On = false
+	s.BatteryWatch.Enabled = false // no real robot checks beside the tests
 	// The rig's own mic and numpad aren't on every machine: without them, any USB device here stands
 	// in, so the opener tests check the opener and not the desk.
 	if err == nil && len(list) > 0 {
