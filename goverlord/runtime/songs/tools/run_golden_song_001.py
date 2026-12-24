@@ -120,7 +120,7 @@ SONG_REGISTRY["brobots_fart_joke"] = dict(SONG_REGISTRY["brobots_bingo"])
 SONG_REGISTRY["brobots_rapid_fire"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_rapid_fire_beats"] = dict(SONG_REGISTRY["brobots_bingo"])
-SONG_REGISTRY["explore"] = dict(SONG_REGISTRY["brobots_bingo"])
+SONG_REGISTRY["cozmo-explore"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 

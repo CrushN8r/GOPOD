@@ -1,5 +1,5 @@
 {
-  "song_id": "explore",
+  "song_id": "cozmo-explore",
   "llm_warmup": false,
   "song_type": "bingo_capture",
   "story_ref": "story.md",

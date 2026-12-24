@@ -6,6 +6,7 @@
 ---
 
 The Cozmos explore for a minute, then the song lets go of the Vectors so they explore on their own.
+Play it: `system-play cozmo-explore` in the Brobots chat (add `dry` to try it without the robots).
 
 1. **The Cozmos** (GOPOD drives them; their free play lived in the phone app): off the charger
    first, then at random - a look around (head up or down), a short drive, a swivel on the spot
