@@ -518,6 +518,19 @@
 - knobs.json / zKnobs.json
 - notation/
 
+## goverlord/runtime/songs/02_cams_check/feeds.md
+- Cams check: the robot feeds
+- How it works
+- The rotation (from the demo page)
+- The six feeds
+
+## goverlord/runtime/songs/02_cams_check/story.md
+- Cams check
+- SECTION: OPENER
+- STEP reporter_gap_0101
+- SECTION: CLOSING
+- STEP brobots_exit_0201
+
 ## goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 - Fart sounds
 
@@ -555,18 +568,15 @@
 - SECTION: CLOSING
 - STEP brobots_exit_0301
 
-## goverlord/runtime/songs/05_cams_check/feeds.md
-- Cams check: the robot feeds
-- How it works
-- The rotation (from the demo page)
-- The six feeds
-
-## goverlord/runtime/songs/05_cams_check/story.md
-- Cams check
-- SECTION: OPENER
-- STEP reporter_gap_0101
+## goverlord/runtime/songs/05_rapid_fire_beats/story.md
+- Rapid Fire Beats
+- SECTION: OPENING
+- STEP brobots_wake_0101
+- SECTION: RAPID FIRE
+- STEP host_say_0201
+- STEP brat_say_0201
 - SECTION: CLOSING
-- STEP brobots_exit_0201
+- STEP brobots_exit_0301
 
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - Brobots Ready

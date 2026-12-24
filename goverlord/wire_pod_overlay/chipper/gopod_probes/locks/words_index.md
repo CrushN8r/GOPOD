@@ -191,6 +191,12 @@
 ## goverlord/runtime/songs/01b_brobots_bingo_game/story.md
 - words: 01b brobots bingo game, chocolate bingo all ages, two bingo songs compared, golden rule confirmed live, making the ball call editable, it runs, knobs json zknobs json, notation
 
+## goverlord/runtime/songs/02_cams_check/feeds.md
+- words: feeds, cams check the robot feeds, it works, rotation, six feeds
+
+## goverlord/runtime/songs/02_cams_check/story.md
+- words: cams check
+
 ## goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 - words: fart sfx, fart sounds
 
@@ -200,11 +206,8 @@
 ## goverlord/runtime/songs/04_rapid_fire/story.md
 - words: rapid fire, section rapid fire, step host say 0201
 
-## goverlord/runtime/songs/05_cams_check/feeds.md
-- words: feeds, cams check the robot feeds, it works, rotation, six feeds
-
-## goverlord/runtime/songs/05_cams_check/story.md
-- words: cams check
+## goverlord/runtime/songs/05_rapid_fire_beats/story.md
+- words: rapid fire beats, section rapid fire, step host say 0201
 
 ## goverlord/runtime/songs/06_brobots_ready/story.md
 - words: brobots ready, section ready, step host arm cue 0201, step brat arm cue 0202, step host nod 0203, step brat nod 0203, step brobots ready 0204

@@ -66,11 +66,12 @@ Tell me about bingo reactor | goverlord/runtime/songs/01b_brobots_bingo_game/bin
 Tell me about cmd | goverlord/runtime/songs/01b_brobots_bingo_game/cmd/README.md
 Tell me about intents | goverlord/runtime/songs/01b_brobots_bingo_game/pkg/intents/README.md
 Tell me about 01b brobots bingo game | goverlord/runtime/songs/01b_brobots_bingo_game/story.md
+Tell me about feeds | goverlord/runtime/songs/02_cams_check/feeds.md
+Tell me about cams check | goverlord/runtime/songs/02_cams_check/story.md
 Tell me about fart sfx | goverlord/runtime/songs/03_fart_joke/fart sfx/README.md
 Tell me about fart joke | goverlord/runtime/songs/03_fart_joke/story.md
 Tell me about rapid fire | goverlord/runtime/songs/04_rapid_fire/story.md
-Tell me about feeds | goverlord/runtime/songs/05_cams_check/feeds.md
-Tell me about cams check | goverlord/runtime/songs/05_cams_check/story.md
+Tell me about rapid fire beats | goverlord/runtime/songs/05_rapid_fire_beats/story.md
 Tell me about brobots ready | goverlord/runtime/songs/06_brobots_ready/story.md
 Tell me about wave call | goverlord/runtime/songs/07_wave_call/story.md
 Tell me about comm check | goverlord/runtime/songs/08_comm_check/story.md
