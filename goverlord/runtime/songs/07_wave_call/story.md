@@ -9,6 +9,8 @@ The robots stand side by side, spots 1 to 6 left to right; who stands where is t
 [knobs.json](knobs.json). One wave cycle runs 1 2 3 4 5 6 5 4 3 2 1. A Scout has no head or arm: on its beat its guard says the move is bypassed ("head-nod bypassed."). A spot with no robot keeps its beat
 empty - the wave goes on.
 
+The six robots' camera feeds, stepped through with numpad + and -: [feeds.md](feeds.md).
+
 ---
 
 ## SECTION: OPENING
