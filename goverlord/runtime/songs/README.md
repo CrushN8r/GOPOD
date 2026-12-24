@@ -49,7 +49,7 @@ Your songs - scored sequences you perform together, typed in the chat to start (
 </details>
 
 ## Folders
-1. [Brobots Bingo game (work in progress)](01b_brobots_bingo_game/README.md)
+1. [DOC & PIP's Bingo game (work in progress)](01b_brobots_bingo_game/README.md)
 2. [Fart sounds](03_fart_joke/fart%20sfx/README.md)
 3. [Baby Brobots timing](101_brobots_nap/baby_brobots/README.md)
 4. [Nap pictures](101_brobots_nap/images/README.md)

@@ -18,7 +18,7 @@
 3. pha0b, play a song or a range of it, live or dry: alone opens the song menu; or <song> <from step> <to step> [robot]
 4. phcal, tune one move on one robot: alone walks you through it; or <move> <1|2> [values] - moves the robot
 5. tempo-set, a song's tempo, walked through
-6. gobingo, the live Chocolate Bingo game - Brobot 2's angry reactor runs alongside and stops with it
+6. gobingo, the live Chocolate Bingo game - PIP's angry reactor runs alongside and stops with it
 
 ## From the chat
 1. score, typed as “system-alias score ...”

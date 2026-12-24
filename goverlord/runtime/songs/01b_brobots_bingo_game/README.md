@@ -1,18 +1,18 @@
-# Brobots Bingo game (work in progress)
+# DOC & PIP's Bingo game (work in progress)
 
-- **summary:** Chocolate Bingo, hosted live by Brobot 1.
+- **summary:** Chocolate Bingo, hosted live by DOC, with PIP.
 
 ---
 
-Chocolate Bingo, hosted live by Brobot 1. Not the scripted Bingo test song (that's
+Chocolate Bingo, hosted live by DOC, with PIP. Not the Brobots' scripted Bingo test song (that's
 `01a_brobots_bingo_test/`).
 
 - **Start it:** run `gobingo` (Take Out part 1). It runs the game silent.
-- **How it plays:** the deck is shuffled and Brobot 1 says he's ready. The first touch draws a
+- **How it plays:** the deck is shuffled and DOC says he's ready. The first touch draws a
   number and starts drawing one every 3 seconds. The backpack button ends early and reveals the
   rest of the deck.
-- **Brobot 2 reacts:** `bingo_reactor/` watches the draws and plays an angry animation on
-  Brobot 2. `gobingo` starts and stops it alongside the game.
+- **PIP reacts:** `bingo_reactor/` watches the draws and plays an angry animation on
+  PIP's robot (Brobot 2). `gobingo` starts and stops it alongside the game.
 - **What's here:** `cmd/main.go`, `pkg/intents/voicecommand_lottery.go` and
   `pkg/intents/gopod_chat_envelope.go` (GOPOD's edits, the source of truth), and the built
   binary `bin/vectorx-gobingo`.

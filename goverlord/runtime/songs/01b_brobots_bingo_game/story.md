@@ -1,20 +1,21 @@
-# Chocolate Bingo — All Ages (Brobots Bingo Game, the live game itself, not a performance song)
+# Chocolate Bingo — All Ages (DOC & PIP's Bingo Game, the live game itself, not a performance song)
 
 **Status:** WIP
-- **summary:** Chocolate Bingo, the live game: Brobot 1 hosts solo, Brobot 2 gets mad once at the end for missing the chocolate.
+- **summary:** Chocolate Bingo, the live game: DOC hosts solo, PIP gets mad once at the end for missing the chocolate.
 
 ---
 
-**Naming note:** the game's personas are Brobot 1 and Brobot 2. DOC and PIP are separate
-personas who speak from the same two robots; they aren't in this game.
+**Naming note:** the Bingo Game is DOC and PIP's; the Bingo Test is the Brobots'. The one
+difference between them is the dials: the DocBS dial and the PipTA dial at 100% are DOC and PIP, at
+0% the Brobots. DOC speaks from Brobot 1's robot, PIP from Brobot 2's.
 
 This folder is a `pha0b` launcher entry, not a note-sequence song. Picking it plays no scored
 steps — it launches `gobingo`, the real, live, voice/touch-triggered Bingo game
 (`goverlord/runtime/songs/01b_brobots_bingo_game/`, a standalone Go binary, `bin/vectorx-gobingo`). See
 `goverlord/runtime/songs/01b_brobots_bingo_game/README.md` for its own current status.
 
-**Fundamentally a single-robot host.** Brobot 1 runs the whole game — a real bingo host, solo.
-Brobot 2 is a for-show companion, not a second host: one angry reaction at the very end.
+**Fundamentally a single host.** DOC runs the whole game — a real bingo host, solo.
+PIP is a for-show companion, not a second host: one angry reaction at the very end.
 Structurally closer to a real single-caller bingo night than a two-host bit.
 
 ---
@@ -28,8 +29,8 @@ Genuinely different pieces built from the same idea — real, not a duplicate.
 | What it is | The live game itself | A scripted, comedic capture song for the upsell video |
 | Engine | Standalone Go binary (`gobingo`), not a scored song | Golden song engine (`run_golden_song_001.py`) |
 | Numbers | Real Fisher-Yates draws off a real deck, different every run | A fixed, written script — the same three-round bit every time |
-| Robots | Brobot 1 solo hosts; Brobot 2 reacts once, at the end | Both robots run a full choreographed bit throughout — arm cues, head nods, reaction beats, banter |
-| Naming | Plain — Brobot 1 / Brobot 2 | Notated `host_`/`brat_` speaker prefixes (`host_arm_cue_0102`, `brat_say_0201`, etc.) — Brobot 1 is the host, Brobot 2 is the brat |
+| Who | DOC solo hosts; PIP reacts once, at the end | The Brobots run a full choreographed bit throughout — arm cues, head nods, reaction beats, banter |
+| Naming | Plain — DOC / PIP | Notated `host_`/`brat_` speaker prefixes (`host_arm_cue_0102`, `brat_say_0201`, etc.) — Brobot 1 is the host, Brobot 2 is the brat |
 | Ball call | Bare number, spoken (editable — see below) | A scored flourish (rattle → "Big Shiny Bingo Ball" call → the number → a reaction beat) |
 | Editable how | Recompile the Go source (see below) | Edit `knobs.json` directly, no rebuild |
 | Launch | `pha0b` → pick this folder, or `gobingo` directly | `pha0b` → pick `01a_brobots_bingo_test`, or `bingo-test`/`bingo-test-live` |
@@ -53,21 +54,21 @@ run-to-completion pattern as run 1, just paced by hand instead of by ticker.
 
 ---
 
-## Brobot 2's end-of-game reaction
+## PIP's end-of-game reaction
 
 **The chocolate connection:** this is Chocolate Bingo — there's a chocolate prize on the line.
-Brobot 2 doesn't just lose a generic round; it gets mad specifically for **not winning the
+PIP doesn't just lose a generic round; it gets mad specifically for **not winning the
 chocolate**. That's the actual joke, not "sore loser" in the abstract.
 
 **Fires once, at the very end — for both ways the game can end** (deck exhausted, or "bingo"
 called early via the backpack button both write the same `bingo_end` signal). Not a per-draw
-reaction anymore — Brobot 2 watches quietly through the whole game and gets mad exactly once,
+reaction anymore — PIP watches quietly through the whole game and gets mad exactly once,
 right at the end, for missing out on the chocolate prize
 (`goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/bingo_reactor_001.py`).
 
-## Brobot 2's screen display — blocked lane, not built
+## PIP's screen display — blocked lane, not built
 
-Brobot 2 was meant to show the drawn number on its own head screen. Confirmed blocked: the
+PIP's robot was meant to show the drawn number on its own head screen. Confirmed blocked: the
 underlying display call (`WriteColoredText`) was already removed from `gobingo`'s own source
 before this sidecar became its source of truth (see the Error 915 investigation,
 `gopod_notes/older_notes/VECTORX_BINGO_ERROR915_WRITECOLOREDTEXT_INVESTIGATION_001.md`). Named
@@ -79,7 +80,7 @@ here as a known, blocked gap — not a task, not attempted.
 
 `formatBingoNumber()` in `voicecommand_lottery.go` reads from a single named variable,
 `BingoCallFormat` (default `"%d"` — just the bare number). Change that one line to change what
-Brobot 1 says on every draw — e.g. `"Big Shiny Bingo Ball, number %d!"` to match the scripted
+DOC says on every draw — e.g. `"Big Shiny Bingo Ball, number %d!"` to match the scripted
 bingo song's own flourish. **Requires a rebuild** (the overlay-build process documented in
 `goverlord/runtime/songs/01b_brobots_bingo_game/README.md`) — this is compiled Go, not a live-editable `knobs.json` the
 way the golden song engine's songs are. Honest constraint, not a limitation to hide.
