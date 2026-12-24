@@ -80,6 +80,7 @@ Tell me about soundtrack attribution | goverlord/runtime/songs/101_brobots_nap/S
 Tell me about baby brobots | goverlord/runtime/songs/101_brobots_nap/baby_brobots/README.md
 Tell me about images | goverlord/runtime/songs/101_brobots_nap/images/README.md
 Tell me about brobots nap | goverlord/runtime/songs/101_brobots_nap/story.md
+Tell me about on rails show | goverlord/runtime/songs/10_on_rails_show/story.md
 Tell me about songs | goverlord/runtime/songs/README.md
 Tell me about tools | goverlord/runtime/songs/tools/README.md
 Tell me about wire pod overlay | goverlord/wire_pod_overlay/README.md

@@ -713,6 +713,13 @@
 - STEP narrator_line_0601
 - STEP narrator_line_0602
 
+## goverlord/runtime/songs/10_on_rails_show/story.md
+- On-Rails Show
+- SECTION: OPENER
+- STEP reporter_gap_0101
+- SECTION: CLOSING
+- STEP brobots_exit_0201
+
 ## goverlord/runtime/songs/README.md
 - songs
 - our songs

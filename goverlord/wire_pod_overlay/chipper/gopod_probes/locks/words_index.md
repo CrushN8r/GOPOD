@@ -233,6 +233,9 @@
 ## goverlord/runtime/songs/101_brobots_nap/story.md
 - words: brobots nap, section open, step brobots wake 0102, step goverlord system 0103, step brobots gap 0104, step brobots sleep 0105, step brobots gap 0106, section sleepy robots, step narrator line 0201, step narrator line 0202, step narrator line 0203, step narrator line 0204, step narrator line 0205, step narrator line 0206, section snuggle, step narrator line 0301, step narrator line 0302, step narrator line 0303, section dreams, step narrator line 0401, step narrator line 0402, step narrator line 0403, step narrator line 0404, step narrator line 0405, step narrator line 0406, step narrator line 0407, step narrator line 0408, step narrator line 0409, section guardian, step narrator line 0501, step narrator line 0502, step narrator line 0503, step narrator line 0504, step narrator line 0505, step brobots soft wake 0506, step narrator line 0507, section together, step narrator line 0601, step narrator line 0602
 
+## goverlord/runtime/songs/10_on_rails_show/story.md
+- words: on rails show
+
 ## goverlord/runtime/songs/README.md
 - words: songs, song, your routines, what shows, your shows, performances, scripted, sequences
 
