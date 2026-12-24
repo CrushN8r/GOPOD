@@ -1334,6 +1334,21 @@ cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
 cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
 cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
 
+# vcube1 / vcube2 - Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
+_vcube() {  # <1|2> [mode]
+  local mode="${2:-blip}" s out
+  case "$mode" in blip|flash|off|connect) ;; *) echo "vcube$1 blip | flash | off | connect"; return 1 ;; esac
+  s="$(_gopod_robot_serial "ESN0$1")"
+  out="$(cd "$HOME/wire-pod" && timeout 90 "$_CUBE_BLIP_DIRECT_BIN" "$s" "$mode" 2>&1 | grep CUBE_BLIP_DIRECT)"
+  case "$out" in
+    *status=OK*) echo "Brobot $1, Vector cube $1: $mode done" ;;
+    *) echo "Brobot $1, Vector cube $1: $mode not done (${out##*status=})"; return 1 ;;
+  esac
+}
+vcube1() { _vcube 1 "$@"; }
+vcube2() { _vcube 2 "$@"; }
+vcubes() { vcube1 "$@"; vcube2 "$@"; }   # one after the other
+
 # cubes - the Cozmo cubes' lights: off | food (solid blue) | red green blue white yellow purple cyan pink | blink [colour] | spin [colour] - add 1 or 2 for one Cozmo's cubes, else both
 cubes() {
   local which="1 2" p=() n h out i keep="python3 .gopod_cozmo/cozmo_keep.py"

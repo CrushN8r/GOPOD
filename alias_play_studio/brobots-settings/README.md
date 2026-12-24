@@ -1,5 +1,5 @@
 # Brobots settings
-- **words:** gofps, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper, mouth1, mouth2, mouths, brobot mouth, mouth on, mouth off, mouth shapes
+- **words:** gofps, vcube1, vcube2, vcubes, vector cube, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper, mouth1, mouth2, mouths, brobot mouth, mouth on, mouth off, mouth shapes
 - **ask:** What are the Brobots settings aliases?
 - **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2); a Brobot on WireOS says so and is skipped; and the Brobots' mouths, from their own WireOS build
 - **summary:** The Brobots settings aliases: gofps sets the face's frame rate (30 or 60, after a reboot), gopower sets the performance profile (normal, balanced, high), mouth1, mouth2 and mouths turn a Brobot's mouth on or off and have it talk.
@@ -16,6 +16,8 @@
 2. gopower, the performance profile: normal (533 MHz, the least battery) | balanced (729 MHz) | high (1.26 GHz, hotter) [1|2] - at once; alone: what each is on
 3. mouth1 / mouth2, Brobot 1's / Brobot 2's mouth while it speaks: on | off | shapes (the eight, 1.5 s each), or the words to say; alone: a test line. Off lasts until it restarts
 4. mouths, the same on Brobot 1, then Brobot 2
+5. vcube1 / vcube2, Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
+6. vcubes, the same on Vector cube 1, then Vector cube 2
 
 ## From the chat
 1. gofps, typed as “system-alias gofps ...”
