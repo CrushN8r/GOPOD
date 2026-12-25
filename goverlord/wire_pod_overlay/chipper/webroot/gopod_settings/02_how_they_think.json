@@ -17,7 +17,8 @@
     "asked_top": 10,
     "asked_questions": 5,
     "asked_keep_min": 3,
-    "gomads_raw_chat": false
+    "gomads_raw_chat": false,
+    "arrange_chat_max": 2
   },
   "llm": {
     "opener_song_id": "brobots_llm_warming",

@@ -9,6 +9,8 @@
 
 The brain bubble's own chain of command: the brain bubble Gomad > its six brain bubble Gominions. Each Gominion does one sweep; the Gomad arranges them into the flat line (the brain bubble), then the persona colours it.
 
+Arrange picks the order that fits this point in the chat (brain_chain.arrange_line): the FACT first, then the earlier lines this ask calls up - the most words in common first - then SONG NOW and SENSES when the ask touches them; and of the lines recalled, it says the newest one another persona said, to add to it, not say it again.
+
 ## The look-up order - who am I? / where am I? > job > company > chat (brain_chain.look_up_order)
 <!-- How every persona's prompt is built, in this order; what the sweep found and the question come last. who_am_i: the shared persona and my own card. where_am_i: the session's aura (the AURA line). job: my role, the time, the task's chain. company: GOPOD, the company. chat: what I remember. -->
 1. who_am_i

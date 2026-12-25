@@ -301,6 +301,11 @@ func gopodRecalled(ask, text string) bool {
 	if need <= 0 || strings.TrimSpace(ask) == "" {
 		return true
 	}
+	return gopodRecallCount(ask, text) >= need
+}
+
+// gopodRecallCount: how many real words (not brain_chain.lookup_skip) the ask shares with text.
+func gopodRecallCount(ask, text string) int {
 	words := gopodPickWords(text)
 	common := map[string]bool{} // too common to pick a card on their own: too common to call up a memory
 	for _, w := range gopodBrobotsSettings.BrainChain.LookupSkip {
@@ -312,7 +317,7 @@ func gopodRecalled(ask, text string) bool {
 			n++
 		}
 	}
-	return n >= need
+	return n
 }
 
 // gopodSharedBrobotChatFor: the shared chat for one ask - what the ask calls up (the latest exchange

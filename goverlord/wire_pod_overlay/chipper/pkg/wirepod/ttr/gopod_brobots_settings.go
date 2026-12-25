@@ -110,6 +110,9 @@ type gopodBrobotsSettingsFile struct {
 		QuietAnimation     string                         `json:"quiet_animation"`
 		AllNextWaitSeconds float64                        `json:"all_next_wait_seconds"`
 		FollowUpNote       string                         `json:"follow_up_note"`
+		ChimeIn            bool                           `json:"chime_in"`
+		ChimeGapSeconds    float64                        `json:"chime_gap_seconds"`
+		ChimeWaitSeconds   float64                        `json:"chime_wait_seconds"`
 		Names              map[string]map[string][]string `json:"names"`
 	} `json:"addressing"`
 	ChatHold struct {
@@ -561,6 +564,15 @@ type gopodBrobotsSettingsFile struct {
 		Header            string            `json:"header"`
 		ShortHeader       string            `json:"short_header"`
 		RecentMinutes     float64           `json:"recent_minutes"`
+		ArrangeLine       string            `json:"arrange_line"`
+		ArrangeThen       string            `json:"arrange_then"`
+		ArrangeFact       string            `json:"arrange_fact"`
+		ArrangeMemory     string            `json:"arrange_memory"`
+		ArrangeChat       string            `json:"arrange_chat"`
+		ArrangeSong       string            `json:"arrange_song"`
+		ArrangeSenses     string            `json:"arrange_senses"`
+		ArrangeSaid       string            `json:"arrange_said"`
+		ArrangeChatMax    int               `json:"arrange_chat_max"`
 		DeepMinutes       float64           `json:"deep_minutes"`
 		RecordLine        string            `json:"record_line"`
 		AnswerPart        string            `json:"answer_part"`

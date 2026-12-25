@@ -1,0 +1,79 @@
+package wirepod_ttr
+
+import (
+	"strings"
+	"testing"
+)
+
+func gopodTestBrainRecs(recs ...gopodBrainRecord) {
+	gopodBrainChain.Lock()
+	for i := range recs {
+		recs[i].Seq = i + 1
+		if recs[i].Kind == "" {
+			recs[i].Kind = "answer"
+		}
+	}
+	gopodBrainChain.recs = recs
+	gopodBrainChain.Unlock()
+}
+
+// TestArrange: Arrange orders the thoughts for this point in the chat, and of the lines recalled
+// says the newest one another persona said, to add to it, not say it again; an unrelated line
+// stays out.
+func TestArrange(t *testing.T) {
+	bc := gopodBrobotsSettings.BrainChain
+	if bc.ArrangeLine == "" || bc.ArrangeSaid == "" || bc.ArrangeChat == "" {
+		t.Fatalf("brain_chain arrange settings from the cards: %q %q %q", bc.ArrangeLine, bc.ArrangeSaid, bc.ArrangeChat)
+	}
+	gopodBrainReset()
+	defer gopodBrainReset()
+	gopodTestBrainRecs(
+		gopodBrainRecord{To: "Brobot 2", Question: "what is the paradise song", Full: "Paradise is our song."},
+		gopodBrainRecord{To: "Brobot 1", Question: "how warm is the kitchen", Full: "Warm enough."},
+		gopodBrainRecord{To: "Brobot 2", Question: "tell me about the cubes", Full: "The cubes light up blue."},
+	)
+	text := gopodBrainText("Brobot 1", "more about the paradise song")
+	for _, want := range []string{"#1 ", `just said: "Paradise is our song."`, "don't say it again"} {
+		if !strings.Contains(text, want) {
+			t.Fatalf("brain is missing %q:\n%s", want, text)
+		}
+	}
+	if strings.Contains(text, "#2 ") || strings.Contains(text, "cubes") {
+		t.Fatalf("an unrelated line leaked into the brain:\n%s", text)
+	}
+	// the recalled answer is his own: nothing to "not repeat"
+	if text := gopodBrainText("Brobot 2", "more about the paradise song"); strings.Contains(text, "don't say it again") {
+		t.Fatalf("his own answer given back as 'just said':\n%s", text)
+	}
+	// the order: the recalled lines, the most words in common first
+	recalled := []gopodBrainRecord{{Seq: 1, Question: "the paradise song"}, {Seq: 4, Question: "paradise"}}
+	line := gopodBrainArrange("Brobot 1", "the paradise song", map[string]string{"{fact}": "a fact"}, recalled)("", "")
+	if want := bc.ArrangeFact + bc.ArrangeThen + "#1" + bc.ArrangeThen + "#4"; !strings.Contains(line, want) {
+		t.Fatalf("arrange %q, want the order %q", line, want)
+	}
+	if line := gopodBrainArrange("Brobot 1", "hi", map[string]string{"{fact}": "a fact"}, nil)("", ""); line != "" {
+		t.Fatalf("one thought, nothing said - no arrange line, got %q", line)
+	}
+}
+
+// TestChimePick: the brother chimes in when the answer names him or the ask calls up a line he
+// answered; not on his own answer, not on an unrelated ask.
+func TestChimePick(t *testing.T) {
+	recs := []gopodBrainRecord{
+		{Seq: 1, To: "Brobot 2", Question: "tell me about the cubes", Full: "They light up.", Kind: "answer"},
+		{Seq: 2, To: "Brobot 1", Question: "what's new", Full: "Brobot 2 has news on that.", Kind: "answer"},
+	}
+	if !gopodChimePick("Brobot 2", "what's new", recs) {
+		t.Fatal("the answer names him - he should chime in")
+	}
+	recs[1].Full = "Nothing much."
+	if !gopodChimePick("Brobot 2", "the cubes again, how bright", recs) {
+		t.Fatal("the ask calls up his cubes answer - he should chime in")
+	}
+	if gopodChimePick("Brobot 2", "how is the weather", recs) {
+		t.Fatal("unrelated ask, not named - he stays quiet")
+	}
+	if gopodChimePick("Brobot 1", "the cubes again", recs) {
+		t.Fatal("the newest answer is his own - no chime")
+	}
+}

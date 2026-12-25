@@ -417,6 +417,9 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 		if !answer {
 			gopodQuietBrother(req, robot, esn, transcribedText, isKG)
 			gopodChatHoldResume(esn)
+			if to != "" && to != gopodBrobotName(esn) {
+				go gopodChimeWatch(esn, transcribedText) // who speaks: his brother's answer may be his to add to
+			}
 			return "", nil
 		}
 		transcribedText = gopodCanonicalCall(transcribedText)
@@ -590,6 +593,7 @@ func StreamingKGSim(req interface{}, esn string, transcribedText string, isKG bo
 			note = m
 		}
 		if note != "" {
+			note = strings.ReplaceAll(note, "{brother}", gopodBrobotName(gopodBrotherOf(esn)))
 			last := &aireq.Messages[len(aireq.Messages)-1]
 			last.Content = note + "\n" + last.Content
 		}

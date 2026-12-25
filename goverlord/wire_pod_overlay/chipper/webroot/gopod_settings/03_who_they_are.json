@@ -202,7 +202,10 @@
     "start_within_words": 2,
     "first_heard_seconds": 3,
     "all_next_wait_seconds": 120,
-    "quiet_animation": "dartingEyes"
+    "quiet_animation": "dartingEyes",
+    "chime_in": true,
+    "chime_gap_seconds": 90,
+    "chime_wait_seconds": 20
   },
   "brobots_setup": {
     "brobot_1": "",

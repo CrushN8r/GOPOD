@@ -98,6 +98,14 @@
 60. roll_state: ` - {state}`
 61. roll_battery: battery {battery}
 62. roll_box: its T95 box at {c} C
+63. arrange_line: ARRANGE - the order that fits this point in the chat: {order}.
+64. arrange_then: `, then `
+65. arrange_fact: FACT
+66. arrange_memory: RELEVANT MEMORY FOUND
+67. arrange_chat: #{seq}
+68. arrange_song: SONG NOW
+69. arrange_senses: SENSES
+70. arrange_said: ` {to} just said: "{answer}" - add to it, don't say it again.`
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

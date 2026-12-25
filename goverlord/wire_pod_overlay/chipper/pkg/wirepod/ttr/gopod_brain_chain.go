@@ -760,6 +760,7 @@ func gopodBrainText(self, question string) string {
 			called = append(called, r)
 		}
 	}
+	arrange := gopodBrainArrange(self, question, facts, called)
 	recs = called
 	if len(recs) > 0 {
 		lines = append(lines, bc.ShortHeader)
@@ -770,11 +771,15 @@ func gopodBrainText(self, question string) string {
 	}
 	if !gopodIsIntro(question) {
 		lines = append(lines, gopodRobotBody(self), gopodRobotBodies())
-		if now := gopodSongNowLine(); now != "" {
+		now, sense := gopodSongNowLine(), gopodSensesLine()
+		if now != "" {
 			lines = append(lines, now)
 		}
-		if sense := gopodSensesLine(); sense != "" {
+		if sense != "" {
 			lines = append(lines, sense)
+		}
+		if a := arrange(now, sense); a != "" {
+			lines = append(lines, a)
 		}
 	}
 	lines = append(lines, gopodBrainFill(bc.LongLine, facts))
