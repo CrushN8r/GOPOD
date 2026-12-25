@@ -113,7 +113,30 @@ var gopodTopicNumberPrefix = regexp.MustCompile(`^\d+_`)
 // gopodReadChaptersFolder reads every chapter folder in order, and the topics that belong to no
 // chapter (folders starting with "_", read first).
 func gopodReadChaptersFolder() (chapters []gopodChapterFolder, always []gopodTopicFile, summary string) {
-	if data, err := os.ReadFile(filepath.Join(gopodChaptersDir(), "summary.txt")); err == nil {
+	key := gopodChaptersKey()
+	if key != "" {
+		k := &gopodChaptersKept
+		k.Lock()
+		if k.key == key {
+			chapters, always, summary = k.chapters[:len(k.chapters):len(k.chapters)], k.always[:len(k.always):len(k.always)], k.summary
+			k.Unlock()
+			return
+		}
+		k.Unlock()
+		defer func() {
+			if key == gopodChaptersKey() { // nothing changed while it read
+				k.Lock()
+				k.key, k.chapters, k.always, k.summary = key, chapters, always, summary
+				k.Unlock()
+			}
+		}()
+	}
+	return gopodReadChaptersFolderFresh()
+}
+
+// gopodReadChaptersFolderFresh: the card list, read from the folders now.
+func gopodReadChaptersFolderFresh() (chapters []gopodChapterFolder, always []gopodTopicFile, summary string) {
+	if data, err := gopodCardRead(filepath.Join(gopodChaptersDir(), "summary.txt")); err == nil {
 		summary = strings.TrimSpace(string(data))
 	}
 	taken := map[string]bool{}
@@ -125,7 +148,7 @@ func gopodReadChaptersFolder() (chapters []gopodChapterFolder, always []gopodTop
 		}
 		dir := filepath.Join(gopodChaptersDir(), e.Name())
 		c := gopodChapterFolder{}
-		if data, err := os.ReadFile(filepath.Join(dir, gopodChapterFile)); err == nil {
+		if data, err := gopodCardRead(filepath.Join(dir, gopodChapterFile)); err == nil {
 			head, _ := gopodSplitTopicFile(string(data))
 			for _, kv := range head {
 				switch kv[0] {
@@ -283,10 +306,11 @@ type gopodTopicDocCard struct {
 }
 
 func gopodTopicDocCards(doc string) []gopodTopicDocCard {
-	data, err := os.ReadFile(doc)
-	if err != nil {
-		return nil
-	}
+	return gopodCardDocCards(doc, func(data []byte) []gopodTopicDocCard { return gopodTopicDocCardsIn(doc, data) })
+}
+
+// gopodTopicDocCardsIn: the game cards in a root doc's text.
+func gopodTopicDocCardsIn(doc string, data []byte) []gopodTopicDocCard {
 	lines := strings.Split(strings.ReplaceAll(string(data), "\r\n", "\n"), "\n")
 	var out []gopodTopicDocCard
 	for i, l := range lines {
@@ -331,7 +355,7 @@ func gopodTopicDocsFound() []string {
 		if !strings.HasSuffix(name, ".md") || strings.HasPrefix(name, "z") || strings.HasSuffix(name, ".local.md") {
 			return nil
 		}
-		if data, err := os.ReadFile(p); err == nil && strings.Contains(string(data), gopodTopicDocMark) {
+		if data, err := gopodCardRead(p); err == nil && strings.Contains(string(data), gopodTopicDocMark) {
 			if rel, err := filepath.Rel(root, p); err == nil {
 				docs = append(docs, rel)
 			}
@@ -374,7 +398,7 @@ func gopodTopicFileRead(path string) ([]byte, error) {
 		}
 		return []byte(c.Text), nil
 	}
-	data, err := os.ReadFile(path)
+	data, err := gopodCardRead(path)
 	if err != nil {
 		return nil, err
 	}
