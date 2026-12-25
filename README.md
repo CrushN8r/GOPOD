@@ -1,9 +1,15 @@
 # GOPOD
 
+**GOPOD AI Game Cards:**
 - **words:** what is gopod, what am i looking at, what is this, what's this, where do i start, meet the cast, your first five minutes, where do i go, explain the math
 - **summary:** Now that you're here, you can GOPOD Yourself!
 
 ---
+
+**For Humans**
+
+This page is the first stop of the GOPOD tour. The game cards above are what GOPOD reads: the questions this
+page answers. Everything from here down is for you - and every page links you on to the next stop.
 
 Now that you're here, you can GOPOD Yourself! Lol
 

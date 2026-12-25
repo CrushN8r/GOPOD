@@ -116,7 +116,7 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 	// page (its "---" is a rule, not a head's end).
 	var heads []string
 	for _, l := range strings.Split(string(data), "\n") {
-		if t := strings.TrimSpace(l); t != "" {
+		if t := strings.TrimSpace(l); t != "" && !gopodIsSectionHead(t) {
 			heads = append(heads, t)
 			if len(heads) == 2 {
 				break

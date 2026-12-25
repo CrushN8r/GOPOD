@@ -35,6 +35,18 @@ const (
 
 // gopodTopicHeadKV reads one settings line of a topic-cluster file: "# label" is the label (a
 // chapter's title), "- **key:** value" a setting (a bare "key: value" still reads).
+// gopodSectionHeads: a page's two labelled parts - the game's cards (its settings) and the part for people.
+var gopodSectionHeads = map[string]bool{"gopod ai game cards": true, "for humans": true}
+
+// gopodIsSectionHead: the line is one of those two headings ("**GOPOD AI Game Cards:**", "**For Humans**").
+func gopodIsSectionHead(line string) bool {
+	t := strings.TrimSpace(line)
+	if !strings.HasPrefix(t, "**") {
+		return false
+	}
+	return gopodSectionHeads[strings.ToLower(strings.TrimSuffix(strings.TrimSpace(strings.Trim(t, "*")), ":"))]
+}
+
 func gopodTopicHeadKV(line string) (key, value string, ok bool) {
 	t := strings.TrimSpace(line)
 	if strings.HasPrefix(t, "# ") {
@@ -48,6 +60,9 @@ func gopodTopicHeadKV(line string) (key, value string, ok bool) {
 			k := strings.TrimSpace(strings.TrimSuffix(strings.TrimSpace(t[2:2+end]), ":"))
 			rest := strings.TrimSpace(t[2+end+2:])
 			rest = strings.TrimSpace(strings.TrimPrefix(rest, ":"))
+			if gopodSectionHeads[strings.ToLower(k)] {
+				return "", "", false // a section's own heading, not a setting
+			}
 			if k != "" {
 				return strings.ToLower(k), rest, true
 			}

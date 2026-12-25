@@ -432,7 +432,7 @@ func gopodSchemaCheckCards() ([]string, int) {
 		}
 		var heads []string
 		for _, l := range strings.Split(string(data), "\n") {
-			if t := strings.TrimSpace(l); t != "" {
+			if t := strings.TrimSpace(l); t != "" && !gopodIsSectionHead(t) {
 				if heads = append(heads, t); len(heads) == 2 {
 					break
 				}
