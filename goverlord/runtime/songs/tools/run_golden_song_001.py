@@ -1490,7 +1490,8 @@ def session_run(mod, action, **form):
     except Exception as exc:  # noqa: BLE001 - a session hiccup never stops a run
         print(f"GOLDEN_SESSION {action} not reached: {exc!r}", flush=True)
         return None
-    print(f"GOLDEN_SESSION {action} {form.get('name', '')!r} -> {reply}", flush=True)
+    if action != "step":  # every step's would flood the log
+        print(f"GOLDEN_SESSION {action} {form.get('name', '')!r} -> {reply}", flush=True)
     return bool(reply.get("ok")) if action == "start" else True
 
 
@@ -2120,6 +2121,8 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
         print(f"===== {step_id} Notes: {display_tag}", flush=True)
         step_start_wall = time.time()
         print(f"{robots.timing_prefix()}{tag} {step_id}: note={note} speaker={speaker}", flush=True)
+        if live:  # the personas know the step playing now (gopod_session.go)
+            threading.Thread(target=session_run, args=(mod, "step"), kwargs={"section": section or current_section or "", "step": step_id, "who": (speaker or "").replace("_", " ").title()}, daemon=True).start()
         if live and step.get("start_after"):
             time.sleep(float(step["start_after"]))
 

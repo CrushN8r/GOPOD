@@ -117,7 +117,7 @@ func gopodSystemSayHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // gopodRunHandler: POST action=start|end|status - a run checking in or out with Goverlord
-// (gopod_session.go): start name kind pid -> {"ok", "busy"}; end name reason; status -> {"phase",
+// (gopod_session.go): start name kind pid -> {"ok", "busy"}; step section step who; end name reason; status -> {"phase",
 // "run"}.
 func gopodRunHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
@@ -130,6 +130,8 @@ func gopodRunHandler(w http.ResponseWriter, r *http.Request) {
 		pid, _ := strconv.Atoi(r.FormValue("pid"))
 		ok, busy := wirepod_ttr.GopodRunStart(r.FormValue("name"), r.FormValue("kind"), pid)
 		reply["ok"], reply["busy"] = ok, busy
+	case "step":
+		wirepod_ttr.GopodRunStep(r.FormValue("section"), r.FormValue("step"), r.FormValue("who"))
 	case "anim_wait":
 		reply["waited_ms"] = wirepod_ttr.GopodAnimationWaitDone(r.FormValue("serial"))
 	case "end":

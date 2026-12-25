@@ -16,6 +16,28 @@ type gopodRun struct {
 	Kind    string    `json:"kind"` // "song", "phcal"
 	PID     int       `json:"pid,omitempty"`
 	Started time.Time `json:"started"`
+	Section string    `json:"section,omitempty"` // the step it's on (gopod_run action=step)
+	Step    string    `json:"step,omitempty"`
+	Who     string    `json:"who,omitempty"`
+}
+
+// GopodRunStep: the run's step now - its part, the step and who it's for.
+func GopodRunStep(section, step, who string) {
+	gopodSession.Lock()
+	defer gopodSession.Unlock()
+	if r := gopodSession.run; r != nil {
+		r.Section, r.Step, r.Who = section, step, who
+	}
+}
+
+// gopodSongNowLine: brain_chain.song_now_line for the song playing now ("" with none).
+func gopodSongNowLine() string {
+	line := strings.TrimSpace(gopodBrobotsSettings.BrainChain.SongNowLine)
+	r, ok := gopodRunNow()
+	if line == "" || !ok || r.Kind != "song" {
+		return ""
+	}
+	return strings.Join(strings.Fields(strings.NewReplacer("{run}", r.Name, "{section}", r.Section, "{step}", r.Step, "{who}", r.Who).Replace(line)), " ")
 }
 
 // gopodRunTurn: the run's turn of the master chat queue.

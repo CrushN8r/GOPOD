@@ -770,6 +770,9 @@ func gopodBrainText(self, question string) string {
 	}
 	if !gopodIsIntro(question) {
 		lines = append(lines, gopodRobotBody(self), gopodRobotBodies())
+		if now := gopodSongNowLine(); now != "" {
+			lines = append(lines, now)
+		}
 	}
 	lines = append(lines, gopodBrainFill(bc.LongLine, facts))
 	text := strings.Join(lines, "\n")

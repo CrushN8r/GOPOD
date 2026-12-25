@@ -91,6 +91,7 @@
 53. asked_most_line: Most asked topics, past {days} days, the top one first: {topics}.
 54. asked_most_none: No questions counted yet - the count has just started.
 55. grid_skip: that, this, these, those, when, from, there, then, they, them, their, have, will, been, were, into, just, also, some, very, than, here
+56. song_now_line: SONG NOW: {run} is playing - part {section}, step {step} ({who}).
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->
