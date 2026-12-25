@@ -79,7 +79,7 @@ func gopodPlayableCard(path string) bool {
 		switch {
 		case t == "---":
 			return head
-		case t == "":
+		case t == "" || gopodIsSectionHead(t):
 			continue
 		}
 		if k, _, ok := gopodTopicHeadKV(t); !ok || !gopodPlayableHeadLine.MatchString(t) || k == "label" {
