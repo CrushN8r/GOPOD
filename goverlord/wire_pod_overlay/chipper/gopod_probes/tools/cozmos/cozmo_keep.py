@@ -484,9 +484,20 @@ def connect():
     import pycozmo
     cli = pycozmo.Client(enable_procedural_face=True)  # a Cozmo only shows what it is sent
     cli.anim_controller.face_generator = face()
-    cli.start()
-    cli.connect()
-    cli.wait_for_robot(timeout=15)  # the robot finishes starting up first, so the first move is not dropped
+    try:
+        cli.start()
+        cli.connect()
+        cli.wait_for_robot(timeout=15)  # the robot finishes starting up first, so the first move is not dropped
+    except BaseException:
+        try:  # a failed try stops its own workers, so retries never pile them up
+            cli.disconnect()
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            cli.stop()
+        except Exception:  # noqa: BLE001
+            pass
+        raise
     time.sleep(0.5)
     return cli
 
