@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -119,6 +120,13 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 		{"goverlord/wire_pod_overlay", regexp.MustCompile(`^(.*/)?(README\.md)?$`)},
 	}
 	link := regexp.MustCompile(`(!?)\[[^\]]*\]\(([^)#\s]+)`)
+	var tracked map[string]bool // the repo's own files: a private, git-ignored one (a .local.md) isn't a card
+	if out, err := exec.Command("git", "-C", repo, "ls-files").Output(); err == nil {
+		tracked = map[string]bool{}
+		for _, f := range strings.Split(string(out), "\n") {
+			tracked[f] = true
+		}
+	}
 	_ = filepath.WalkDir(repo, func(p string, d os.DirEntry, err error) error {
 		if err != nil {
 			return nil
@@ -133,6 +141,9 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 			return nil
 		}
 		rel, _ := filepath.Rel(repo, p)
+		if tracked != nil && !tracked[filepath.ToSlash(rel)] {
+			return nil
+		}
 		if rel == "BROBOT_ASKS.md" { // the generated card index: it lists every card
 			return nil
 		}

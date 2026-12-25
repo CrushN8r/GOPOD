@@ -252,6 +252,9 @@ func TestBrainChain(t *testing.T) {
 func TestBrainAfterAnswerNotes(t *testing.T) {
 	gopodBrainReset()
 	defer gopodBrainReset()
+	turn := gopodTurnNow.Load() // no chat turn going: a turn an earlier test left running would hide this one's notes
+	gopodTurnNow.Store(0)
+	defer gopodTurnNow.Store(turn)
 	esn := gopodBrobotESN("Brobot 1")
 	gopodGiven.Lock()
 	saved := gopodGiven.points[esn]
