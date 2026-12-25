@@ -1384,3 +1384,14 @@ gofinish() {
   bash "$HOME/.gopod_alias_lib/gofinish.sh" "$@"
   case $? in 10) goinit ;; 0) ;; *) return 1 ;; esac
 }
+
+# golaptop: the laptop's Beyond Linux copy, level with GitHub - the latest GOPOD (its own paths put
+# back), its Docker core rebuilt (left stopped: one Wire-Pod per network), its tests run (~10 min).
+golaptop() {
+  echo "Laptop: getting the latest GOPOD..."
+  ssh gopod-laptop 'cd ~/GOPOD && git checkout -q -- . && git pull -q --ff-only && bash goverlord/gopod_paths.sh --apply >/dev/null && git log -1 --format="Laptop: GOPOD at %h, %ad" --date=short' || { echo "Laptop: not updated."; return 1; }
+  echo "Laptop: building its Docker core..."
+  ssh gopod-laptop 'cd ~/GOPOD && bash goverlord/wire_pod_overlay/docker/build_core.sh > ~/gopod_dl/build_core.log 2>&1 && echo "Laptop: Docker core built (left stopped)." || { echo "Laptop: Docker core not built - see ~/gopod_dl/build_core.log there."; exit 1; }' || return 1
+  echo "Laptop: running the tests, about 10 minutes. Leave this open."
+  ssh gopod-laptop 'bash ~/gopod_dl/runtests.sh; if [ "$(cat ~/gopod_dl/tests.exit)" = 0 ]; then echo "Laptop: the tests passed."; else echo "Laptop: a test failed:"; grep "\"Action\":\"fail\"" ~/gopod_dl/tests.json | grep -o "\"Test\":\"[^\"]*\"" | cut -d\" -f4 | sort -u | head; exit 1; fi'
+}
