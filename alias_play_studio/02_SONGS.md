@@ -62,6 +62,8 @@ Making a song:
   needed). The personas and the Cozmos' looks come from their own cards and helper each time it opens.
 - **Run** plays what's on the page with the song engine, live; the chat page has to be showing, the voices
   play there. **Stop** ends it at its next safe spot. **Save** and **Open** keep a song in a file.
+- **Try this block live** (right-click a robot's block): that one block alone, on its robot, after a yes;
+  **Stop** ends it too.
 - A line is said by anyone with a card: a guard on his Scout, an intern on their Cozmo, the rest from the
   chat page (`system_line` with `who`). A Cozmo's eyes: `look`, with its `look` and `seconds`.
 - A block with `*` isn't in the song engine yet: Run leaves it out.

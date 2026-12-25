@@ -1,8 +1,8 @@
 # Scouts and Cozmos
-- **words:** cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cubes, cube lights, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots
+- **words:** gonet, network map, which wifi, what's online, cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cubes, cube lights, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots
 - **ask:** What are the Scouts and Cozmos aliases?
 - **about:** the terminal's aliases for the guards' and interns' robot bodies (~/.gopod_alias_lib/brobots.sh); their addresses sit in the private local_config.sh
-- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (capture); t95find, t95make and t95write find the T95 bridge boxes, copy a T95 card to an image and put it on another card; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
+- **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (capture); gonet maps every GOPOD device - its address, its Wi-Fi, whether it answers; t95find, t95make and t95write find the T95 bridge boxes, copy a T95 card to an image and put it on another card; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
 ---
 
 ## Tour
@@ -24,6 +24,8 @@
     and run “sh /root/gopod_t95_role.sh 2” on it (box 2, Cozmo 2).
 14. The cubes' lights: “cubes food” - every cube solid blue; “cubes off”; “cubes red” (green, blue, white, yellow, purple, cyan, pink);
     “cubes blink red”, “cubes spin green” (one corner going round). Add 1 or 2 for one Cozmo's cubes: “cubes off 2”.
+15. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
+    each one's address, which Wi-Fi it's on, and whether it answers.
 
 ## Steps
 | Step | Cozmos | Scouts | Does |
@@ -56,6 +58,7 @@
 15. t95make, the T95 card in the Jetson's reader copied to an image in ~/t95_images (it only reads the card)
 16. t95write, the newest image on the one card in the reader: it shows the card and erases it after a YES
 17. cubes, the Cozmo cubes' lights: off | food | a colour | blink [colour] | spin [colour] - [1|2] one Cozmo's cubes, else both
+18. gonet, the network map: DEVICE, ADDRESS, WI-FI (a Cozmo shows the Wi-Fi it's joined to on its T95), ANSWERS - online or no answer
 
 ## Next
 1. The Brobots set for the show? Go to brobots-settings.

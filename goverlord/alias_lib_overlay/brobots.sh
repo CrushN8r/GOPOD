@@ -1370,6 +1370,46 @@ cubes() {
 scout1() { _robot_run scout 1 "$@"; }          # INTEL 404 PNFH
 scout2() { _robot_run scout 2 "$@"; }          # INTEL 404 PNFT
 scouts() { scout1 "$@"; scout2 "$@"; }         # one after the other
+
+# gonet - one map of every GOPOD device: its address, which Wi-Fi it's on, and whether it answers.
+# Addresses come from the private local config, Wire-Pod's robot list and ~/.ssh/config - none written here.
+_gonet_wifi() {  # NetworkManager's active Wi-Fi names (or "cable"), from the lines nmcli gives
+  awk -F: '$2=="wifi" && $3=="connected" {w = w (w ? ", " : "") $4} $2=="ethernet" && $3=="connected" {c=1}
+           END {print (w ? w : (c ? "cable" : "-"))}'
+}
+_gonet_row() { printf '%-10s %-16s %-28s %s\n' "$1" "${2:--}" "${3:--}" "$4"; }
+gonet() {
+  local d; d="$(mktemp -d)"
+  ( ip=$(hostname -I | awk '{print $1}'); w=$(nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev 2>/dev/null | _gonet_wifi)
+    _gonet_row "Jetson" "$ip" "$w" "online (this box)" > "$d/1" ) &
+  ( out=$(timeout 15 ssh -n -o BatchMode=yes -o ConnectTimeout=6 gopod-laptop 'hostname -I | cut -d" " -f1; nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev' 2>/dev/null)
+    if [ -n "$out" ]; then _gonet_row "Laptop" "$(echo "$out" | head -1)" "$(echo "$out" | tail -n +2 | _gonet_wifi)" "online"
+    else _gonet_row "Laptop" "" "" "no answer"; fi > "$d/2" ) &
+  local n
+  for n in 1 2; do
+    ( ip=$(_gopod_robot_ip "$n"); ip="${ip%%:*}"
+      w=$([ -n "$ip" ] && _gopod_robot_ssh "$ip" 'connmanctl services' 2>/dev/null | awk '/^\*A/ {print $2; exit}')
+      if [ -n "$w" ]; then s=online; elif [ -n "$ip" ] && timeout 3 bash -c "</dev/tcp/$ip/443" 2>/dev/null; then s="online (no login)"; else s="no answer"; fi
+      _gonet_row "Brobot $n" "$ip" "$w" "$s" > "$d/3$n" ) &
+    ( h=$(_cozmo_host "$n")
+      out=$(timeout 20 ssh -n $_cozmo_ssh_opts "$h" 'hostname -I | cut -d" " -f1; nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev' 2>/dev/null)
+      if [ -n "$out" ]; then
+        _gonet_row "T95-$n" "$(echo "$out" | head -1)" "$(echo "$out" | tail -n +2 | grep -v -i ':cozmo' | _gonet_wifi)" "online"
+        c=$(echo "$out" | awk -F: 'tolower($4) ~ /^cozmo/ && $3=="connected" {print $4; exit}')
+        _gonet_row "Cozmo $n" "" "${c:-not joined}" "$([ -n "$c" ] && echo "joined to T95-$n" || echo "no answer")"
+      else _gonet_row "T95-$n" "" "" "no answer"; _gonet_row "Cozmo $n" "" "" "its T95 doesn't answer"; fi > "$d/4$n" ) &
+  done
+  local s1="$GOPOD_SCOUT_PNFH_HOST" s2="$GOPOD_SCOUT_PNFT_HOST"
+  for n in 1 2; do
+    ( eval "ip=\$s$n"
+      if [ -n "$ip" ] && timeout 3 bash -c "</dev/tcp/$ip/11311" 2>/dev/null; then s=online; else s="no answer"; fi
+      _gonet_row "Scout $n" "$ip" "home Wi-Fi" "$s" > "$d/5$n" ) &
+  done
+  wait
+  _gonet_row "DEVICE" "ADDRESS" "WI-FI" "ANSWERS"
+  cat "$d"/1 "$d"/2 "$d"/31 "$d"/32 "$d"/41 "$d"/42 "$d"/51 "$d"/52 2>/dev/null
+  rm -rf "$d"
+}
 # The T95 bridge boxes, one per Cozmo: t95find finds them on the network; t95make copies the T95 card in the
 # Jetson's reader to an image (only reads it); t95write puts the newest image on the one card in the reader (erases it).
 t95find() { bash "$HOME/.gopod_alias_lib/t95/t95_find.sh"; }

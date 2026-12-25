@@ -1,7 +1,7 @@
 # Blockly
 
-- **words:** blockly, blocks page, blocks, gopod blocks, drag blocks
-- **summary:** The blocks page: a song put together by dragging blocks - Run, Stop, Save and Open; a refresh picks up every song folder fresh.
+- **words:** blockly, blocks page, blocks, gopod blocks, drag blocks, try this block live, try one block
+- **summary:** The blocks page: a song put together by dragging blocks - Run, Stop, Save and Open, and Try this block live; a refresh picks up every song folder fresh.
 
 ---
 
@@ -13,3 +13,4 @@ The blocks page is at `http://<your Wire-Pod>:8080/gopod_blocks/` (Google's Bloc
 3. **Save** writes the song back into its own folder, checked first with a dry run; **Open** loads a song.
 4. A refresh reads the song folders fresh: a song folder dropped in shows up, one taken out is gone.
 5. A block with `*` isn't in the song engine yet: Run leaves it out.
+6. **Try this block live**: right-click a robot's block - that one block alone plays on its robot, through Run's song engine, after a yes on the page. **Stop** ends it too.

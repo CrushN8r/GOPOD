@@ -158,6 +158,29 @@ el("run").onclick = async () => {
   } catch { note("Run works only on the page Wire-Pod serves, on your own machine."); }
   el("run").disabled = false;
 };
+// Try one block live: right-click a robot's block - it plays on its robot alone, through Run's own song
+// engine, after a yes here. Stop ends it the same way.
+const TRY = ["wake", "arm_cue", "nod", "animation", "swivel", "sideways", "forward", "stop", "night_vision", "wave", "say", "cozmo_look"];
+Blockly.ContextMenuRegistry.registry.register({
+  id: "gopod_try_block", scopeType: Blockly.ContextMenuRegistry.ScopeType.BLOCK, weight: -1,
+  displayText: "Try this block live",
+  preconditionFn: (scope) => (TRY.includes(scope.block.type) && !looking ? "enabled" : "hidden"),
+  callback: async (scope) => {
+    const one = new Blockly.Workspace();
+    const top = one.newBlock("song");
+    top.setFieldValue("try one block", "NAME");
+    const b = Blockly.serialization.blocks.append(Blockly.serialization.blocks.save(scope.block, { addNextBlocks: false }), one);
+    top.nextConnection.connect(b.previousConnection);
+    const song = toSong(one);
+    one.dispose();
+    if (!confirm(`Try it live? ${scope.block.toString()}`)) return;
+    note("Starting...");
+    try {
+      const { ok, why } = await post("/api-sdk/gopod_blocks_run", { knobs: song.knobs, story: song.story });
+      note(ok ? "Trying it now. Stop ends it." : why);
+    } catch { note("Try works only on the page Wire-Pod serves, on your own machine."); }
+  },
+});
 el("stop").onclick = async () => {
   try {
     const { stopped } = await (await fetch("/api-sdk/gopod_escape", { method: "POST" })).json();
