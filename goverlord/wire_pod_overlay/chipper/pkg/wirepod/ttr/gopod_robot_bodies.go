@@ -3,7 +3,9 @@ package wirepod_ttr
 
 import (
 	"sort"
+	"strconv"
 	"strings"
+	"time"
 )
 
 // The robot bodies: every persona knows its own (its card's "- robot:" and "- can do:") and everyone
@@ -127,11 +129,14 @@ func gopodRobotBodies() string {
 // and body_away when it doesn't answer right now.
 func gopodRobotsPanel() string {
 	bc := gopodBrobotsSettings.BrainChain
-	who, away := map[string][]string{}, map[string]bool{}
+	who, away, state := map[string][]string{}, map[string]bool{}, map[string]string{}
 	for _, p := range gopodPersonaProfileHosts(gopodBrobotsSettings) {
 		if robot, body, _ := gopodRobotOf(p); robot != "" {
 			who[robot] = append(who[robot], gopodCallName(p))
 			away[robot] = away[robot] || !gopodRobotHere(p, body)
+			if s := gopodRollState(p, robot, body); s != "" {
+				state[robot] = s
+			}
 		}
 	}
 	var out []string
@@ -140,11 +145,58 @@ func gopodRobotsPanel() string {
 		line := robot + " (" + strings.Join(ps, ", ") + ")"
 		if away[robot] {
 			line += bc.BodyAway
+		} else if state[robot] != "" {
+			line += strings.ReplaceAll(bc.RollState, "{state}", state[robot])
 		}
 		out = append(out, line)
 	}
 	sort.Strings(out)
 	return strings.ReplaceAll(bc.RobotsLine, "{robots}", strings.Join(out, ", "))
+}
+
+// gopodRollState: the roll call's part for one robot - its battery, its box's heat, what it senses
+// (brain_chain.roll_battery, roll_box, senses_ahead, senses_sees); "" with nothing read.
+func gopodRollState(who, robot, body string) string {
+	bc := gopodBrobotsSettings.BrainChain
+	var has []string
+	switch body {
+	case "Cozmo":
+		gopodCozmos.Lock()
+		h := gopodCozmos.how[who]
+		gopodCozmos.Unlock()
+		if h.volts > 0 {
+			b := strconv.FormatFloat(h.volts, 'f', 2, 64) + " V"
+			if h.onCharger {
+				b += ", on the charger"
+			}
+			has = append(has, strings.ReplaceAll(bc.RollBattery, "{battery}", b))
+		}
+		if v, ok := gopodT95Last.Load(who); ok {
+			has = append(has, strings.ReplaceAll(bc.RollBox, "{c}", strconv.Itoa(int(v.(float64)+0.5))))
+		}
+	case "Scout":
+		gopodScoutSenses.Lock()
+		s, ok := gopodScoutSenses.got[who]
+		gopodScoutSenses.Unlock()
+		if ok && time.Since(s.At) <= gopodSecondsToDuration(gopodBrobotsSettings.Scouts.SenseFreshSeconds) {
+			if s.CM != nil {
+				has = append(has, strings.ReplaceAll(bc.SensesAhead, "{cm}", strconv.Itoa(*s.CM)))
+			}
+			if s.Sees != "" {
+				has = append(has, strings.ReplaceAll(bc.SensesSees, "{thing}", s.Sees))
+			}
+		}
+	default:
+		if esn := gopodBrobotESN(robot); esn != "" {
+			gopodBatteryLast.Lock()
+			text := gopodBatteryLast.text[esn]
+			gopodBatteryLast.Unlock()
+			if text != "" && !strings.HasPrefix(text, "unknown") {
+				has = append(has, strings.ReplaceAll(bc.RollBattery, "{battery}", text))
+			}
+		}
+	}
+	return strings.Join(has, ", ")
 }
 
 // gopodRobotBodyFact: asked about its own body ("what robot body do you have?"), the FACT is its own

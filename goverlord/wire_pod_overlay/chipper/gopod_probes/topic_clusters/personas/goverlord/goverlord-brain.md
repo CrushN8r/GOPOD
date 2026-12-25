@@ -95,6 +95,9 @@
 57. senses_line: SENSES (the Scouts' own eyes): {senses}.
 58. senses_ahead: has {cm} cm clear ahead
 59. senses_sees: sees a {thing}
+60. roll_state: ` - {state}`
+61. roll_battery: battery {battery}
+62. roll_box: its T95 box at {c} C
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

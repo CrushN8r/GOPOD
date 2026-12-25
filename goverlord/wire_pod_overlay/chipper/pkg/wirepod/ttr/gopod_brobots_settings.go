@@ -580,6 +580,9 @@ type gopodBrobotsSettingsFile struct {
 		SensesLine        string            `json:"senses_line"`
 		SensesAhead       string            `json:"senses_ahead"`
 		SensesSees        string            `json:"senses_sees"`
+		RollState         string            `json:"roll_state"`
+		RollBattery       string            `json:"roll_battery"`
+		RollBox           string            `json:"roll_box"`
 		GameHere          string            `json:"game_here"`
 		GameElsewhere     string            `json:"game_elsewhere"`
 		FlowLine          string            `json:"flow_line"`

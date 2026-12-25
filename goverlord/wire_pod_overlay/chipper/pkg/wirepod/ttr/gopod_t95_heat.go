@@ -17,6 +17,8 @@ const gopodT95TempCmd = `echo "T95_TEMP $(cat /sys/class/thermal/thermal_zone*/t
 
 var gopodT95Hot sync.Map // intern -> true while his box's warning stands
 
+var gopodT95Last sync.Map // intern -> his box's last temperature (C), for the roll call
+
 // gopodT95Heat: the check's answer without its temperature line; warns or clears on the way.
 func gopodT95Heat(intern, out string) string {
 	i := strings.LastIndex(out, "T95_TEMP")
@@ -29,6 +31,7 @@ func gopodT95Heat(intern, out string) string {
 	if err != nil {
 		return out
 	}
+	gopodT95Last.Store(intern, float64(milli)/1000)
 	if who, line := gopodT95Reading(intern, float64(milli)/1000); line != "" {
 		go gopodT95Warn(who, line)
 	}
