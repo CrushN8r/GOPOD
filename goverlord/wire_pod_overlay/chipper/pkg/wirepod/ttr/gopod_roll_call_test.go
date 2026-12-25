@@ -16,21 +16,33 @@ func TestRollCallStates(t *testing.T) {
 	}
 	esn := gopodBrobotESN("Brobot 1")
 	gopodBatteryLast.Lock()
-	savedText := gopodBatteryLast.text[esn]
+	savedText, had := gopodBatteryLast.text[esn]
 	gopodBatteryLast.text[esn] = "3.95 V, NOMINAL, on the charger"
 	gopodBatteryLast.Unlock()
-	defer func() { gopodBatteryLast.Lock(); gopodBatteryLast.text[esn] = savedText; gopodBatteryLast.Unlock() }()
+	defer func() { // as it was: no reading left behind (the run's security sweep counts readings)
+		gopodBatteryLast.Lock()
+		if had {
+			gopodBatteryLast.text[esn] = savedText
+		} else {
+			delete(gopodBatteryLast.text, esn)
+		}
+		gopodBatteryLast.Unlock()
+	}()
 	if got := gopodRollState("DOC", "Brobot 1", "Vector"); !strings.Contains(got, "3.95 V") {
 		t.Errorf("Brobot state %q lacks its battery", got)
 	}
 	gopodCozmos.Lock()
-	savedHow := gopodCozmos.how["CACHE PYC"]
+	savedHow, hadHow := gopodCozmos.how["CACHE PYC"]
 	gopodCozmos.how["CACHE PYC"] = gopodCozmoHow{up: true, volts: 4.39, onCharger: true}
 	gopodCozmos.Unlock()
 	gopodT95Last.Store("CACHE PYC", 51.6)
 	defer func() {
 		gopodCozmos.Lock()
-		gopodCozmos.how["CACHE PYC"] = savedHow
+		if hadHow {
+			gopodCozmos.how["CACHE PYC"] = savedHow
+		} else {
+			delete(gopodCozmos.how, "CACHE PYC")
+		}
 		gopodCozmos.Unlock()
 		gopodT95Last.Delete("CACHE PYC")
 	}()
