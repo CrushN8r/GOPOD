@@ -26,6 +26,7 @@ Each peek is a real Vector animation, so the face glides between keyframes the w
 How it's made:
 - `project/gopod/sleep_peeks/make_sleep_peeks.py` in the WireOS tree builds the four animation files from Vector's own animations (vector-animations-build).
 - The sleeping behavior (`behaviorSleeping.cpp`) plays one at random between stirs. Its switches sit on the robot's web page under Sleeping.Behavior: `kSleepingEyePeeks` (on/off) and the interval between peeks.
-- On a Brobot: the four files go in `/anki/data/assets/cozmo_resources/assets/animations/gopod/`, and the engine library `/anki/lib/libcozmo_engine.so` is swapped. No reinstall, no re-pairing. The original library is kept on the robot in `/data/gopod_before_peeks/`.
-- To see one right away: on the robot's web page (port 8889), `consolefunccall?func=playanimation&args=anim_gopod_sleeppeek_left_01+1`.
-- A full WireOS update takes the peeks off. Put the files and the library back after one.
+- On a Brobot: the four files go in `/anki/data/assets/cozmo_resources/assets/animations/gopod/`, their four names go in the engine's list `/anki/data/assets/cozmo_resources/assets/anim_manifest.json` (each `{"name": ..., "length_ms": 5094}`), and the engine library `/anki/lib/libcozmo_engine.so` is swapped; then the robot's programs restart (`systemctl stop`, then `start`, `anki-robot.target`). No reinstall, no re-pairing. The original library and list are kept on the robot in `/data/gopod_before_peeks/`.
+- The engine plays only what that list names: a peek file that's in place but not listed is "AnimNotFound" in the engine's log (`journalctl -u vic-engine`), and the Brobot sleeps without peeking.
+- To see one right away (the animation program alone, list or not): on the robot's web page (port 8889), `consolefunccall?func=playanimation&args=anim_gopod_sleeppeek_left_01+1`.
+- A full WireOS update takes the peeks off. Put the files, the list's four names and the library back after one.
