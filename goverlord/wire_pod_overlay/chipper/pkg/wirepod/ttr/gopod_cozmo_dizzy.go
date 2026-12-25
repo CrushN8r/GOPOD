@@ -41,7 +41,7 @@ func gopodCozmoReading(intern, out string, now time.Time) (who, line string) {
 		wasGone := h.saidGone
 		h.up, h.seen, h.misses, h.saidGone, h.releasedAt = true, true, 0, false, time.Time{}
 		if wasGone { // its guard said it was gone: now it's back
-			return strings.TrimSpace(bw.Guards[robot]), gopodGuardLine(bw.GuardBack, gopodCallName(intern))
+			return gopodGuardFor(robot), gopodGuardLine(bw.GuardBack, gopodCallName(intern))
 		}
 		h.onCharger = strings.Contains(out, "on the charger")
 		if m := gopodCozmoVolts.FindStringSubmatch(out); m != nil {
@@ -81,7 +81,7 @@ func gopodCozmoReading(intern, out string, now time.Time) (who, line string) {
 		return "", ""
 	}
 	h.saidGone = true
-	return strings.TrimSpace(bw.Guards[robot]), gopodCozmoFill(gone, intern, robot)
+	return gopodGuardFor(robot), gopodCozmoFill(gone, intern, robot)
 }
 
 func gopodCozmoFill(line, intern, robot string) string {

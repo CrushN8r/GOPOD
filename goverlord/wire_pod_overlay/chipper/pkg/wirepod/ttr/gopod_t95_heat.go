@@ -55,7 +55,7 @@ func gopodT95Reading(intern string, c float64) (who, line string) {
 		return "", ""
 	}
 	box := "T95 box " + robot[strings.LastIndex(robot, " ")+1:]
-	return strings.TrimSpace(bw.Guards[robot]), strings.TrimSpace(strings.NewReplacer("{box}", box, "{c}", strconv.Itoa(int(c+0.5))).Replace(say))
+	return gopodGuardFor(robot), strings.TrimSpace(strings.NewReplacer("{box}", box, "{c}", strconv.Itoa(int(c+0.5))).Replace(say))
 }
 
 // gopodT95Warn: said at the next safe spot (never during a reply or a run).

@@ -112,14 +112,14 @@ func gopodScoutAlerts() {
 		switch {
 		case up && gopodScouts.gone[key]:
 			gopodScouts.gone[key] = false
-			says = append(says, [2]string{bw.Guards[robot], gopodGuardLine(bw.GuardBack, gopodCallName(wearer))})
+			says = append(says, [2]string{robot, gopodGuardLine(bw.GuardBack, gopodCallName(wearer))})
 		case up:
 			gopodScouts.misses[key] = 0
 		case gopodScouts.misses[key] > 0 || gopodScoutSeen[key]:
 			gopodScouts.misses[key]++
 			if gopodScouts.misses[key] >= 2 && !gopodScouts.gone[key] {
 				gopodScouts.gone[key] = true
-				says = append(says, [2]string{bw.Guards[robot], gopodGuardLine(bw.GuardDown, gopodCallName(wearer))})
+				says = append(says, [2]string{robot, gopodGuardLine(bw.GuardDown, gopodCallName(wearer))})
 			}
 		}
 		if up {
@@ -128,7 +128,7 @@ func gopodScoutAlerts() {
 	}
 	gopodScouts.Unlock()
 	for _, s := range says {
-		if guard := strings.TrimSpace(s[0]); guard != "" && s[1] != "" && !GopodRobotsOff() {
+		if guard := gopodGuardFor(s[0]); guard != "" && s[1] != "" && !GopodRobotsOff() {
 			go func(guard, line string) {
 				logger.Println("GOPOD_SCOUT " + guard + " buzzed: " + line)
 				defer gopodBatterySafeSpot()()
@@ -141,6 +141,28 @@ func gopodScoutAlerts() {
 // gopodScoutSeen: guards whose Scout has been found since GOPOD started - a Scout never found is
 // switched off, nobody's worried.
 var gopodScoutSeen = map[string]bool{}
+
+// gopodGuardFor: the guard who gives robot's warnings (battery_watch.guards). Both guards answer for
+// all of them: when his Scout has dropped out and the other guard's Scout is up, the other guard
+// takes it.
+func gopodGuardFor(robot string) string {
+	guards := gopodBrobotsSettings.BatteryWatch.Guards
+	g := strings.TrimSpace(guards[robot])
+	if g == "" {
+		return ""
+	}
+	if up, _ := gopodScoutFor(g); up != "" {
+		return g
+	}
+	for _, other := range guards {
+		if other = strings.TrimSpace(other); other != "" && !strings.EqualFold(other, g) {
+			if up, _ := gopodScoutFor(other); up != "" {
+				return other
+			}
+		}
+	}
+	return g
+}
 
 // gopodScoutFor: the guard (as the settings name him) and his Scout's address, when this voice is
 // a guard whose Scout was found - else "".

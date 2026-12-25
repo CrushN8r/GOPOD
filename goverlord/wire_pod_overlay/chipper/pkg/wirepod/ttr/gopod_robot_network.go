@@ -48,7 +48,7 @@ func gopodNetworkDown(esn string, err error) {
 // to his page voice, or back to his robot's.
 func gopodGuardBuzz(esn, line string) {
 	name := gopodBrobotName(esn)
-	guard := gopodBrobotsSettings.BatteryWatch.Guards[name]
+	guard := gopodGuardFor(name)
 	line = gopodGuardLine(line, name)
 	if guard == "" || line == "" || GopodRobotsOff() {
 		return

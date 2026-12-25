@@ -255,7 +255,7 @@ func gopodBatterySafeSay(name, line string) {
 // handover, his reply after it, and his line alone (with no guard).
 func gopodBatteryLines(name string, volts float64, line string) (guard, warning, reply, alone string) {
 	bw := gopodBrobotsSettings.BatteryWatch
-	guard = bw.Guards[name]
+	guard = gopodGuardFor(name)
 	if guard == "" {
 		return "", "", line, line
 	}
@@ -301,7 +301,7 @@ func gopodSecuritySweep() bool {
 			notReady = append(notReady, name)
 		}
 		logger.Println("GOPOD_SECURITY_SWEEP " + name + ": " + line)
-		if guard := bw.Guards[name]; guard != "" {
+		if guard := gopodGuardFor(name); guard != "" {
 			gopodReporterSay(guard, line, true, true) // heard before the run it gates starts
 		}
 	}

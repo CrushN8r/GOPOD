@@ -65,7 +65,7 @@ func gopodDizzyMake(who string) gopodDizzyAnswer {
 			}
 			return gopodDizzyAnswer{line, strings.ReplaceAll(bw.AskNote, "{state}", state)}
 		}
-		if g := strings.TrimSpace(bw.Guards[name]); g != "" && strings.EqualFold(g, strings.TrimSpace(who)) {
+		if g := gopodGuardFor(name); g != "" && strings.EqualFold(g, strings.TrimSpace(who)) {
 			report, _ := gopodSweepLine(esn)
 			return gopodDizzyAnswer{report, strings.ReplaceAll(bw.AskNoteGuard, "{report}", report)}
 		}
@@ -75,7 +75,7 @@ func gopodDizzyMake(who string) gopodDizzyAnswer {
 	}
 	var guards []string
 	for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
-		if g := bw.Guards[gopodBrobotName(esn)]; g != "" {
+		if g := gopodGuardFor(gopodBrobotName(esn)); g != "" {
 			guards = append(guards, gopodPersonaFill("", "{"+g+".call}")+" ("+gopodBrobotName(esn)+")")
 		}
 	}

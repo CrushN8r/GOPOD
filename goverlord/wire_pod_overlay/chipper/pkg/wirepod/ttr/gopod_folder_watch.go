@@ -137,7 +137,7 @@ func gopodFolderKeptLine(err error) string {
 
 // gopodFolderSay: Brobot 1's guard says lines, his Brobot's reply never cut.
 func gopodFolderSay(lines []string) {
-	guard := gopodBrobotsSettings.BatteryWatch.Guards["Brobot 1"]
+	guard := gopodGuardFor("Brobot 1")
 	for _, line := range lines {
 		logger.Println("GOPOD_FOLDER_WATCH " + guard + ": " + line)
 	}
