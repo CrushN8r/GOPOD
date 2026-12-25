@@ -22,4 +22,4 @@
 
 ## One command, every robot
 1. A command goes to every robot: each one whose body can do it does it, no match - next robot.
-2. Every robot swivels on the spot; only a Scout moves sideways while facing front, and only a Scout has night vision.
+2. Every robot swivels on the spot; only a Scout moves sideways while facing front, moves forward or back by the cm, stops on the spot, and has night vision.

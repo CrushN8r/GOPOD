@@ -3,7 +3,7 @@ const tools = (types) => ({ kind: "flyoutToolbox", contents: types.map((type) =>
 const workspace = Blockly.inject("blocks", {
   media: "blockly/media/", trashcan: true, sounds: false, zoom: { controls: true, startScale: 1 },
   move: { scrollbars: true, drag: true, wheel: true },
-  toolbox: tools(["part", "persona", "shelf_song", "together", "wake", "arm_cue", "nod", "animation", "swivel", "sideways", "night_vision", "wave", "wait", "say", "ready", "host_say", "cozmo_look", "system_step", "keep_delete"]),
+  toolbox: tools(["part", "persona", "shelf_song", "together", "wake", "arm_cue", "nod", "animation", "swivel", "sideways", "forward", "stop", "night_vision", "wave", "wait", "say", "ready", "host_say", "cozmo_look", "system_step", "keep_delete"]),
 });
 workspace.addChangeListener(Blockly.Events.disableOrphans);
 const KEY = "gopod_blocks_opener";

@@ -17,6 +17,11 @@
       "Scout": {
         "m_s": 0.15
       }
+    },
+    "forward": {
+      "Scout": {
+        "m_s": 0.15
+      }
     }
   },
   "sleep_beats": {

@@ -28,7 +28,7 @@ CARDS_TOOL = CHIPPER / "gopod_probes/tools/blocks_personas_001.py"
 SCOUT_TOOL = CHIPPER / "gopod_probes/tools/scouts/scout_move.py"
 ALL = "all_robots"
 # a song step's note -> the command, as the cards say it
-NOTES = {"animation": "animation", "arm_cue": "arm lift", "nod": "nod", "look": "look", "swivel": "swivel", "sideways": "sideways", "night_vision": "night vision", "explore": "explore"}
+NOTES = {"animation": "animation", "arm_cue": "arm lift", "nod": "nod", "look": "look", "swivel": "swivel", "sideways": "sideways", "night_vision": "night vision", "explore": "explore", "forward": "forward", "stop": "stop"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -175,6 +175,8 @@ HOW = {
     "swivel": {"Vector": _vector_swivel, "Cozmo": lambda bot, step, go: _cozmo(bot, "swivel", *turn(bot, step["degrees"])),
                "Scout": lambda bot, step, go: _scout(bot, "swivel", step["degrees"], _pace("swivel", bot)["rad_s"])},
     "sideways": {"Scout": lambda bot, step, go: _scout(bot, "sideways", step["cm"], _pace("sideways", bot)["m_s"])},
+    "forward": {"Scout": lambda bot, step, go: _scout(bot, "forward", step["cm"], _pace("forward", bot)["m_s"])},
+    "stop": {"Scout": lambda bot, step, go: _scout(bot, "stop")},
     "night vision": {"Scout": lambda bot, step, go: _scout(bot, "night_vision", step["setting"])},
     "explore": {"Cozmo": lambda bot, step, go: _cozmo(bot, "explore", step["seconds"])},
 }

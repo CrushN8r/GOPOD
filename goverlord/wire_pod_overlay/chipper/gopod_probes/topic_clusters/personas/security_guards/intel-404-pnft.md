@@ -5,7 +5,7 @@
 - job: Security guard
 - robot: Scout 2
 - key: KP6
-- can do: swivel, sideways, night vision, say
+- can do: swivel, sideways, forward, stop, night vision, say
 - summary: Intel 404 PNFT (Page Not Found There): the security guard who watches Brobot 2's battery and warns him before it runs low.
 ---
 

@@ -51,6 +51,8 @@ Blockly.defineBlocksWithJsonArray([
   { type: "animation", message0: "%1 plays %2 for %3 seconds", args0: [robot(can("animation")), { type: "field_dropdown", name: "ANIMATION", options: ANIMATIONS.map((a) => [a.replace(/([A-Z])/g, " $1").toLowerCase(), a]) }, { type: "field_number", name: "S", value: 2.5, min: 0.5, max: 30 }], ...link, colour: 210 },
   { type: "swivel", message0: "%1 swivel %2 %3 degrees", args0: [robot(can("swivel")), side, { type: "field_number", name: "N", value: 90, min: 10, max: 360 }], ...link, colour: 210 },
   { type: "sideways", message0: "%1 move sideways %2 %3 cm, facing front", args0: [robot(can("sideways")), side, { type: "field_number", name: "N", value: 10, min: 1, max: 30 }], ...link, colour: 210 },
+  { type: "forward", message0: "%1 move %2 %3 cm", args0: [robot(can("forward")), { type: "field_dropdown", name: "WAY", options: [["forward", "forward"], ["back", "back"]] }, { type: "field_number", name: "N", value: 10, min: 1, max: 100 }], ...link, colour: 210 },
+  { type: "stop", message0: "%1 stop", args0: [robot(can("stop"))], ...link, colour: 210 },
   { type: "night_vision", message0: "%1 night vision %2", args0: [robot(can("night vision")), { type: "field_dropdown", name: "SETTING", options: [["on", "on"], ["off", "off"], ["by itself", "auto"]] }], ...link, colour: 210 },
   { type: "wave", message0: "wave call: %1 down the line and back", args0: [{ type: "field_dropdown", name: "MOVE", options: [["nods", "nod"], ["arm lifts", "arm_cue"]] }], ...link, colour: 210 },
   { type: "wait", message0: "wait %1 seconds", args0: [{ type: "field_number", name: "S", value: 1, min: 0, max: 60 }], ...link, colour: 120 },
@@ -111,6 +113,8 @@ function toSong(workspace) {
       else if (b.type === "animation") add("animation", who, { animation_token: b.getFieldValue("ANIMATION"), hold_seconds: b.getFieldValue("S") });
       else if (b.type === "swivel") add("swivel", who, { degrees: b.getFieldValue("N") * (b.getFieldValue("SIDE") === "left" ? 1 : -1) });
       else if (b.type === "sideways") add("sideways", who, { cm: b.getFieldValue("N") * (b.getFieldValue("SIDE") === "left" ? -1 : 1) });
+      else if (b.type === "forward") add("forward", who, { cm: b.getFieldValue("N") * (b.getFieldValue("WAY") === "back" ? -1 : 1) });
+      else if (b.type === "stop") add("stop", who);
       else if (b.type === "night_vision") add("night_vision", who, { setting: b.getFieldValue("SETTING") });
       else if (b.type === "host_say") add("system_line", "brobot_1", { who }, text);
       else if (b.type === "system_step") add("system_step", "goverlord", { what: b.getFieldValue("WHAT") });
