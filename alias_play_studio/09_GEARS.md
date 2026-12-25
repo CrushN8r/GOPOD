@@ -126,7 +126,7 @@ opener, rounds, closer.
 | **Reset** | The thanks ending resets the game: score, points said, reminders, eggs found back to 0 | `gopodGameReset` |
 
 The teeth of the game: the chapters, topics and value points (`gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/`, locked in
-`value_points_golden.json`), the probers (`probers_list_001.txt`), and the settings blocks
+`value_points_golden.json`), and the settings blocks
 `lightning`, `value_points`, `topic_pictures`, `game`.
 
 **The rounds have no fixed count.** A round is one question and its answer. The reminders keep

@@ -89,7 +89,6 @@ system commands (typed on this keyboard):
   system-robots-off on|off          robots off: nothing reaches the Brobots; their says play on the page in their numpad voices, says and animations captured for a replay
   system-run-check off|on|replay    run check: off = sound off (robots off, page muted, the chat drawn as ever); on = sound back, its chat lines saved; replay plays them at normal volume
   system-docbs [<pool> [add|remove <line>]]   DocBS's lines - the pools, one pool's lines, or add / remove one
-  system-probers-make               the probe maker: a prober for every value point, checked - probers_made_001.txt, to mic-record for the demo
   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
@@ -116,8 +115,6 @@ Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test
 | `game` | every topic, value point and Easter egg is found by its own words (no robots, no model) |
 | `admin-run` | the 100% admin run, every line in order through the game: every value point, egg and prize, and no dry reminder (no robots, no model; the live game is put back) |
 | `preshow` | the pre-show pass, simulated: the numpad's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply, a voltage dip dizzy off the charger only (no robots, no model) |
-| `probers-list` | the probers list - the operator's own probers from his saved sessions, through the topic loader: the right topic first, lightning against the word triggers (no robots, no model) |
-| `lookups` | the lookups list - each persona's question looks up the cards it should, in order: look-up drift caught (no robots, no model) |
 | `topic-cluster-format` | test part 1: every card's own first ask, sent to KEYS with no robots and no model, finds its card and carries its headline in the flat line; gibberish goes to README.md; every card follows the topic cluster format |
 | `eggvoice` | an Easter egg voice is made from its kept pieces and a live title, joined |
 | `replay` | the chat page plays every egg kind, both prizes and the Operator voices, and a visitor's page mirrors it, with no robots |

@@ -245,10 +245,6 @@ topics: {names}
 4. asked_report.self: {who} - the job and the name
 5. asked_report.no_card: NO CARD YET - a topic to write
 
-## Probers make (system_text)
-1. probers_make.made: The probe maker made {made} probers for {points} value points - {file}. Mic-record them for the demo.
-2. probers_make.not_written: system-probers-make: not written - {error}
-
 ## Robots off (system_text)
 1. robots_off.now: Robots off: {state}. system-robots-off on|off switches it.
 2. robots_off.how: system-robots-off on|off - on: nothing reaches the Brobots; their says play on the page in their numpad voices, says and animations captured

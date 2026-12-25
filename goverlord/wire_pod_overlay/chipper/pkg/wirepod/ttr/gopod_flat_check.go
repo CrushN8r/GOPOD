@@ -171,4 +171,14 @@ func gopodFlatCheckLine(r gopodFlatCheckResult) (bool, string) {
 	return r.Pass == r.Total && r.Format == 0, line
 }
 
+// gopodLookupCardsGot: the cards a look-up took, by file name, in order.
+func gopodLookupCardsGot(who, question string) (string, []string) {
+	fact, sources := gopodLookupFact(who, question)
+	var names []string
+	for _, s := range sources {
+		names = append(names, filepath.Base(strings.SplitN(s, "#", 2)[0]))
+	}
+	return fact, names
+}
+
 // ## EOF

@@ -2,41 +2,12 @@
 package wirepod_ttr
 
 import (
-	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 )
-
-// gopodProbersMake: a prober for every value point that can have one, and how many.
-func gopodProbersMake() (lines []string, made, points int) {
-	pm := gopodBrobotsSettings.ProbersMake
-	chapters, _, _ := gopodReadChaptersFolder()
-	turn := 0
-	for _, c := range chapters {
-		for _, t := range c.Topics {
-			pts, word, ok := gopodProbeTopic(t)
-			if !ok {
-				continue
-			}
-			for i, p := range pts {
-				if !gopodCorePoint(t.Name, i+1) {
-					continue
-				}
-				points++
-				shapes := append(append([]string(nil), pm.Shapes[turn%len(pm.Shapes):]...), pm.Shapes[:turn%len(pm.Shapes)]...)
-				if q := gopodProbeFor(t, pts, i, p, word, shapes); q != "" {
-					lines = append(lines, q+" | "+t.Name)
-					made++
-				}
-				turn++
-			}
-		}
-	}
-	return lines, made, points
-}
 
 // gopodProbeTopic: a topic's value points and the word its probes name it by.
 func gopodProbeTopic(t gopodTopicFile) ([]string, string, bool) {
@@ -128,19 +99,5 @@ func gopodProbeParts(topic string, n int, point string) (string, string) {
 	return title, note
 }
 
-// gopodSystemProbersMake: system-probers-make - the chain run, its file written.
-func gopodSystemProbersMake() string {
-	lines, made, points := gopodProbersMake()
-	head := []string{
-		"# Made by the probe maker (system-probers-make, gopod_probers_make.go): a prober",
-		"# for each value point - topic, point, shape, fill, checked. Same format as the",
-		"# probers list: the question, \" | \", the topic it lands on first.",
-	}
-	file := filepath.Join(gopodChipperRoot(), gopodBrobotsSettings.ProbersMake.File)
-	if err := gopodWriteFileSafe(file, []byte(strings.Join(append(head, lines...), "\n")+"\n")); err != nil {
-		return gopodSystemText("probers_make.not_written", "error", err.Error())
-	}
-	return gopodSystemText("probers_make.made", "made", strconv.Itoa(made), "points", strconv.Itoa(points), "file", gopodBrobotsSettings.ProbersMake.File)
-}
 
 // ## EOF

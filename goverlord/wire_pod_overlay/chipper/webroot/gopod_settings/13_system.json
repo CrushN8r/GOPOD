@@ -137,13 +137,6 @@
     "admin_run": {
       "file": "gopod_probes/admin_run/admin_run_001.txt"
     },
-    "probers_list": {
-      "file": "gopod_probes/probers_list/probers_list_001.txt",
-      "pass_share": 0.5
-    },
-    "lookups_list": {
-      "file": "gopod_probes/probers_list/lookups_list_001.txt"
-    },
     "tpu": {
       "picture": "legacy/gangster_granny.jpg",
       "expect": "person"

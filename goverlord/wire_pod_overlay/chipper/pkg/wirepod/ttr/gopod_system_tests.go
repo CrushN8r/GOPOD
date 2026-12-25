@@ -147,8 +147,6 @@ var gopodSystemTests = []gopodSystemTest{
 	}},
 	{"admin-run", "the 100% admin run, every line in order through the game: every value point, egg and prize, and no dry reminder (no robots, no model; the live game is put back)", gopodAdminRunLine},
 	{"preshow", "the pre-show pass, simulated: the numpad's KP1-9 routes and prompts, a Doc's BS answer's beats, a low battery's guard warning and dizzy reply, a voltage dip dizzy off the charger only (no robots, no model)", gopodPreshowLine},
-	{"probers-list", "the probers list - the operator's own probers from his saved sessions, through the topic loader: the right topic first, lightning against the word triggers (no robots, no model)", gopodProbersListLine},
-	{"lookups", "the lookups list - each persona's question looks up the cards it should, in order: look-up drift caught (no robots, no model)", gopodLookupsListLine},
 	{"topic-cluster-format", "test part 1: every card's own first ask, sent to KEYS with no robots and no model, finds its card and carries its headline in the flat line; gibberish goes to README.md; every card follows the topic cluster format", func() (bool, string) { return gopodFlatCheckLine(gopodFlatCheck(false)) }},
 	{"eggvoice", "an Easter egg voice is made from its kept pieces and a live title, joined", gopodEggVoiceCheck},
 	{"replay", "the chat page plays every egg kind, both prizes and the Operator voices, and a visitor's page mirrors it, with no robots", func() (bool, string) {

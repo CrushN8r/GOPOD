@@ -31,7 +31,6 @@ live here.
 ## Folders
 1. [Admin run](admin_run/README.md)
 2. [Foundation packs](foundation_packs/README.md)
-3. [Probers list](probers_list/README.md)
-4. [Speech](speech/README.md)
-5. [Topic clusters](topic_clusters/README.md)
-6. [Probe tools](tools/README.md)
+3. [Speech](speech/README.md)
+4. [Topic clusters](topic_clusters/README.md)
+5. [Probe tools](tools/README.md)
