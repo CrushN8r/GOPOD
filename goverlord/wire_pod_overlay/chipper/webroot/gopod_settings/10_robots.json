@@ -693,6 +693,9 @@
       "Scout 2": "GOPOD_SCOUT_PNFT_HOST"
     },
     "tool": "gopod_probes/tools/scouts/scout_play.py",
+    "sense_tool": "gopod_probes/tools/scouts/scout_sense.py",
+    "sense_watch_seconds": 2,
+    "sense_fresh_seconds": 180,
     "lead_in_seconds": 1.5,
     "volume": 0.81,
     "echo_sounds": [

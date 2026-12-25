@@ -773,6 +773,9 @@ func gopodBrainText(self, question string) string {
 		if now := gopodSongNowLine(); now != "" {
 			lines = append(lines, now)
 		}
+		if sense := gopodSensesLine(); sense != "" {
+			lines = append(lines, sense)
+		}
 	}
 	lines = append(lines, gopodBrainFill(bc.LongLine, facts))
 	text := strings.Join(lines, "\n")

@@ -92,6 +92,7 @@ func gopodBatteryWatch() {
 			gopodVectorVolumeOnce(esn)
 		}
 		gopodScoutCheck()                                   // the guards' Scouts (gopod_scouts.go)
+		gopodScoutSenseCheck()                              // their senses (gopod_scout_senses.go)
 		if gopodCozmoChecking.CompareAndSwap(false, true) { // the interns' Cozmos (gopod_cozmos.go) - a slow bridge never holds up the watch
 			go func() {
 				defer gopodCozmoChecking.Store(false)
