@@ -1,9 +1,10 @@
 #!/bin/sh
-# Makes this T95 box 1 (Cozmo 1, Cozmo_549903) or box 2 (Cozmo 2, Cozmo_0414EB).
+# Makes this T95 box 1 (Cozmo 1, white: Wi-Fi entry cozmo-white, Cozmo_549903) or box 2 (Cozmo 2, silver:
+# cozmo-silver, Cozmo_0414EB).
 # Run once on a fresh copy of the card:  sh /root/gopod_t95_role.sh 1   (or 2)
 case "$1" in
-  1) name=t95-1; mine=Cozmo_549903; other=Cozmo_0414EB ;;
-  2) name=t95-2; mine=Cozmo_0414EB; other=Cozmo_549903 ;;
+  1) name=t95-1; mine=cozmo-white; other=cozmo-silver ;;
+  2) name=t95-2; mine=cozmo-silver; other=cozmo-white ;;
   *) echo "say 1 or 2"; exit 1 ;;
 esac
 if [ "$(hostname)" != "$name" ]; then  # a fresh copy: its own identity, so two boxes do not clash
