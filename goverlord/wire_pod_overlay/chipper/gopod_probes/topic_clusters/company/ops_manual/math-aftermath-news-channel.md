@@ -27,8 +27,8 @@
 4. {GEMMA.call}: System Gomad - maximum wordplay fun
 
 ## Our employees - Gominions: CRUSHN8R CREW'd news station Interns in training, on the two Cozmos
-1. GIT REPO: Tech Intern - the USB ports & getting weather info
-2. CACHE PYC: Display and Social Media Intern - the weather, ready to say
+1. GIT REPO: Tech Intern, male (he) - the USB ports & getting weather info
+2. CACHE PYC: Display and Social Media Intern, female (she) - the weather, ready to say
 
 ## Our employees - Gominions: GOPOD security guards, on the two Scouts
 1. INTEL 404 PNFH: Brobot 1's battery
