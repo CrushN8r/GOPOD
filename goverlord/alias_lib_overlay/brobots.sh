@@ -1379,6 +1379,37 @@ cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
 cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
 cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
 
+# cubewave [rounds] - the 4 Cozmo cubes, a wave: each lit solid cyan in turn 1, 2, 3, 4; a pause; each off in
+# turn; a pause; again (global_knobs.json moves.cubewave). Cozmo 1's cubes are first, then Cozmo 2's.
+cubewave() {
+  local knobs step pause rounds h1 h2 n1 n2 i r c on
+  knobs="$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["moves"]["cubewave"]; print(m["step_seconds"], m["pause_seconds"], m["rounds"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json")"
+  read -r step pause rounds <<< "$knobs"; rounds="${1:-$rounds}"
+  h1="$(_cozmo_host 1)"; h2="$(_cozmo_host 2)"
+  _cozmo_put "$h1" 2>/dev/null && _cozmo_fresh "$h1"; _cozmo_put "$h2" 2>/dev/null && _cozmo_fresh "$h2"
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do  # a helper just started again connects first
+    [[ "$(ssh -n $_cozmo_ssh_opts "$h1" "python3 .gopod_cozmo/cozmo_keep.py status" 2>/dev/null)" == COZMO_UP* ]] &&
+      [[ "$(ssh -n $_cozmo_ssh_opts "$h2" "python3 .gopod_cozmo/cozmo_keep.py status" 2>/dev/null)" == COZMO_UP* ]] && break
+    sleep 3
+  done
+  n1="$(ssh -n $_cozmo_ssh_opts "$h1" "python3 .gopod_cozmo/cozmo_keep.py cube count" 2>/dev/null)"; n1="${n1#COZMO_CUBE_OK }"; n1="${n1%% *}"
+  n2="$(ssh -n $_cozmo_ssh_opts "$h2" "python3 .gopod_cozmo/cozmo_keep.py cube count" 2>/dev/null)"; n2="${n2#COZMO_CUBE_OK }"; n2="${n2%% *}"
+  [[ "$n1" =~ ^[0-9]+$ ]] || n1=0; [[ "$n2" =~ ^[0-9]+$ ]] || n2=0
+  echo "cubewave: $((n1 + n2)) cube(s) - Cozmo 1 has $n1, Cozmo 2 has $n2; $rounds rounds"
+  [ $((n1 + n2)) -eq 0 ] && { echo "cubewave: no cubes reached"; return 1; }
+  for r in $(seq 1 "$rounds"); do
+    for on in on off; do
+      for c in $(seq 1 $((n1 + n2))); do
+        if [ "$c" -le "$n1" ]; then ssh -n $_cozmo_ssh_opts "$h1" "python3 .gopod_cozmo/cozmo_keep.py cube $c $on" >/dev/null 2>&1
+        else ssh -n $_cozmo_ssh_opts "$h2" "python3 .gopod_cozmo/cozmo_keep.py cube $((c - n1)) $on" >/dev/null 2>&1; fi
+        sleep "$step"
+      done
+      sleep "$pause"
+    done
+  done
+  echo "cubewave: done"
+}
+
 # vcube1 / vcube2 - Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
 _vcube() {  # <1|2> [mode]
   local mode="${2:-blip}" s out

@@ -22,7 +22,8 @@
 13. The T95 boxes: “t95find” - where each one is. A copy of a T95 card: power the box off, its card in the
     Jetson's reader, “t95make”. On a new card: that card alone in the reader, “t95write”, then boot a T95 with it
     and run “sh /root/gopod_t95_role.sh 2” on it (box 2, Cozmo 2).
-14. The cubes' lights: “cubes food” - every cube solid blue; “cubes off”; “cubes red” (green, blue, white, yellow, purple, cyan, pink);
+14. “cubewave” - the 4 Cozmo cubes, a wave: each lit solid cyan in turn 1, 2, 3, 4, a pause, each off in turn, a
+    pause, again (10 rounds; “cubewave 3” for 3). The cubes' lights: “cubes food” - every cube solid blue; “cubes off”; “cubes red” (green, blue, white, yellow, purple, cyan, pink);
     “cubes blink red”, “cubes spin green” (one corner going round). Add 1 or 2 for one Cozmo's cubes: “cubes off 2”.
 15. Cozmo-Explore: “cozmo1 explore” - Cozmo 1 explores on its own for 60 s (“cozmo1 120 explore” for 120 s),
     then it goes home onto its charger. “cozmo1 home” ends it and sends it home; “cozmo1 stop” stops it where it is.

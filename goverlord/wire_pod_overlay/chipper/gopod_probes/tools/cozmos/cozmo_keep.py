@@ -22,6 +22,8 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py explore S H B N  the same, hungry until it has eaten N cubes, whatever the hour
   python3 cozmo_keep.py explore_status   "COZMO_EXPLORE_STATUS_OK exploring|going home|done, home, ate N cubes"
   python3 cozmo_keep.py home         ends the explore: it goes home
+  python3 cozmo_keep.py cube N on|off  its cube N (by factory id) solid cyan, or dark; cube count - how many it has
+  python3 cozmo_keep.py snap         one camera picture, its head as it is: snap.jpg here
   python3 cozmo_keep.py seecube      its cubes lit cyan, its camera on 3 s: is a lit cube in sight, and how near
                                      (no wheels, no head); the picture: seecube.jpg here. Feeding uses the same: it
                                      turns until it sees the charging cube, then drives up to it (SEE)
@@ -126,9 +128,11 @@ def meals_line(hours=MEAL_HOURS, bites=BITES):
     return "%d of %d today, %s" % (eaten, count, hungry)
 
 
-SEE = {"near": 0.45, "last": 40.0, "turn": 0.5, "speed": 40.0, "steer": 70.0}  # the cube close enough (its width, of
-# the picture's), then the last mm straight on; a scan's turn (radians); the approach's speed (mm/s) and how hard it
-# steers to keep the cube in the middle. Colour pictures can come rolled up or down: across and width only.
+SEE = {"near": 0.45, "last": 40.0, "turn": 0.5, "speed": 40.0, "across": 1.0,
+       "head_far": 0.1, "head_near": -0.25, "head_down_at": 0.2, "exposure_ms": 20, "gain": 1.5}  # the cube close enough (its width, of the
+# picture's), then the last mm straight on; a scan's turn (radians); the approach's speed (mm/s); the picture's
+# width (radians); its head looking for a far cube, and down for a near one once the cube is that wide; the
+# camera's fixed exposure (ms) and gain while it looks (its own again after). Colour pictures can come rolled up or down: across and width only.
 CAMERA = {"picture": None, "at": 0.0}
 
 
@@ -143,65 +147,126 @@ def camera(cli, on=True):
         cli.add_handler(pycozmo.event.EvtNewRawCameraImage, picture)
         CAMERA["handler"] = picture
         cli.enable_camera(enable=True, color=True)
+        from pycozmo import protocol_encoder as p  # fixed exposure and gain: a blink's two pictures alike
+        cli.conn.send(p.SetCameraParams(gain=SEE["gain"], exposure_ms=SEE["exposure_ms"], auto_exposure_enabled=False))
     else:
+        from pycozmo import protocol_encoder as p
+        cli.conn.send(p.SetCameraParams(auto_exposure_enabled=True))
         cli.enable_camera(enable=False)
         if CAMERA.get("handler"):
             cli.del_handler(pycozmo.event.EvtNewRawCameraImage, CAMERA.pop("handler"))
 
 
-def lit_cube(image):
-    """a lit cyan cube in the picture: (across, -0.5 left to 0.5 right; its width and its bottom, of the
-    picture's), or None."""
+CUBE_HSV = [((40, 60, 60), (105, 255, 255)), ((0, 0, 200), (180, 70, 255))]  # a lit cube's cyan, as this camera
+# shows it: green to cyan, or white where its light is too bright for the camera
+# a piece this many pixels or more, this solid, this near square; brighter by this much lit than dark
+CUBE_PIECE = {"px": 12, "fill": 0.30, "long": 4.0, "brighter": 35, "most": 0.08}
+
+
+def lit_cube(dark, lit):
+    """the cube, from two pictures as it stood still - its lights off, then on: the piece that lit up, in the
+    cube's colour (CUBE_HSV). (across, -0.5 left to 0.5 right; its width and its bottom, of the picture's),
+    or None. Specks dropped, its corners joined into one piece; too small, too hollow or too long (a stripe)
+    isn't a cube; most of the picture changing is a bad picture, not a cube."""
     import cv2
     import numpy as np
-    if image is None:
+    if dark is None or lit is None:
         return None
-    rgb = np.array(image.convert("RGB"))
-    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
-    mask = cv2.inRange(hsv, (75, 90, 110), (105, 255, 255))
-    mask = cv2.dilate(mask, np.ones((3, 3), np.uint8), iterations=2)
-    found = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[-2]
-    if not found:
+    a, b = np.array(dark.convert("RGB")), np.array(lit.convert("RGB"))
+    if a.shape != b.shape:
         return None
-    x, y, w, h = cv2.boundingRect(max(found, key=cv2.contourArea))
-    if w * h < 20:
+    up = cv2.cvtColor(b, cv2.COLOR_RGB2GRAY).astype(np.int16) - cv2.cvtColor(a, cv2.COLOR_RGB2GRAY).astype(np.int16)
+    mask = (up > CUBE_PIECE["brighter"]).astype(np.uint8) * 255
+    if np.count_nonzero(mask) > CUBE_PIECE["most"] * mask.size:
         return None
-    width, height = rgb.shape[1], rgb.shape[0]
-    return ((x + w / 2) / width - 0.5, w / width, (y + h) / height)
+    hsv = cv2.cvtColor(b, cv2.COLOR_RGB2HSV)
+    colour = np.zeros(mask.shape, np.uint8)
+    for lo, hi in CUBE_HSV:
+        colour |= cv2.inRange(hsv, lo, hi)
+    mask &= cv2.dilate(colour, np.ones((3, 3), np.uint8))  # lit up, and the cube's colour (near its bright middle)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))  # specks gone
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))  # its corners as one piece
+    corners = []  # its lit corners: each piece that passes
+    for c in cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[-2]:
+        area = cv2.contourArea(c)
+        (cx, cy), (rw, rh), _ = cv2.minAreaRect(c)
+        if area < CUBE_PIECE["px"] or area / max(1.0, rw * rh) < CUBE_PIECE["fill"]:
+            continue
+        if max(rw, rh) / max(1.0, min(rw, rh)) > CUBE_PIECE["long"]:
+            continue
+        corners.append((area, cv2.boundingRect(c)))
+    if not corners:
+        return None
+    big = max(corners)[1]  # the brightest corner, and the others near it: the one cube
+    near = [r for _, r in corners if abs((r[0] + r[2] / 2) - (big[0] + big[2] / 2)) < 3 * max(big[2], big[3], 12)]
+    x0, y0 = min(r[0] for r in near), min(r[1] for r in near)
+    x1, y1 = max(r[0] + r[2] for r in near), max(r[1] + r[3] for r in near)
+    width, height = b.shape[1], b.shape[0]
+    return ((x0 + x1) / 2 / width - 0.5, (x1 - x0) / width, y1 / height)
 
 
-def look_for_cube(seconds=1.0):
-    """the newest pictures for that long: the lit cube in one of them, or None."""
-    end, seen = time.time() + seconds, None
-    while time.time() < end and seen is None:
-        seen = lit_cube(CAMERA["picture"])
-        time.sleep(0.1)
-    return seen
+def newest_picture(after, seconds=1.0):
+    """the first picture taken after that time, or None."""
+    end = time.time() + seconds
+    while time.time() < end:
+        if CAMERA["picture"] is not None and CAMERA["at"] > after:
+            return CAMERA["picture"]
+        time.sleep(0.03)
+    return None
+
+
+def blink_look(cli, slots, tries=2):
+    """standing still: each cube's lights off, a picture; on, a picture - the cube that lit up, or None.
+    Seen twice running in the same place, to be sure."""
+    from pycozmo import protocol_encoder as p
+    import pycozmo
+    cyan = pycozmo.lights.Color(rgb=(0, 215, 215)).to_int16()
+    last = None
+    for _ in range(tries + 1):
+        for on in (False, True):
+            for slot in slots:
+                cli.conn.send(p.CubeId(object_id=slot))
+                cli.conn.send(p.CubeLights(states=((p.LightState(on_color=cyan, off_color=cyan) if on else p.LightState()),) * 4))
+            time.sleep(0.35)
+            picture = newest_picture(time.time(), 1.0)
+            if on:
+                lit = picture
+            else:
+                dark = picture
+        now = lit_cube(dark, lit)
+        CAMERA["pair"] = (dark, lit)
+        if now is not None and last is not None and abs(now[0] - last[0]) < 0.12:
+            return now
+        last = now
+    return None
 
 
 def see_cube(cli):
-    """seecube: its cubes lit cyan, the camera on for 3 s - what it sees (no wheels, no head); seecube.jpg here."""
+    """seecube: its cubes blinked, its camera on - is a lit cube in sight, and how near (no wheels, no head);
+    the lit picture saved as seecube.jpg here."""
     from pycozmo import protocol_encoder as p
-    import pycozmo
-    found = find_cubes(cli)
-    cyan = pycozmo.lights.Color(rgb=(0, 215, 215)).to_int16()
-    for slot in found:
-        cli.conn.send(p.CubeId(object_id=slot))
-        cli.conn.send(p.CubeLights(states=(p.LightState(on_color=cyan, off_color=cyan),) * 4))
+    found = find_cubes(cli, 12.0)
+    if not found:
+        return "COZMO_SEECUBE_OK no cubes found - tap or shake each cube to wake it"
+    cli.set_head_angle(SEE["head_far"])  # level: the cubes' lit tops in sight
     camera(cli)
     try:
-        seen = look_for_cube(3.0)
-        if CAMERA["picture"] is not None:
-            CAMERA["picture"].save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seecube.jpg"))
+        time.sleep(0.8)
+        seen = blink_look(cli, found)
+        here = os.path.dirname(os.path.abspath(__file__))
+        for name, picture in zip(("seecube_dark.jpg", "seecube.jpg"), CAMERA.get("pair") or (None, None)):
+            if picture is not None:
+                picture.save(os.path.join(here, name))
     finally:
         camera(cli, False)
         for slot in found:
             cli.conn.send(p.CubeId(object_id=slot))
             cli.conn.send(p.CubeLights(states=(p.LightState(),) * 4))
+            cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))  # let it go: free for either Cozmo
     if CAMERA["picture"] is None:
-        return "COZMO_SEECUBE_OK no picture from the camera, %d cube(s) lit" % len(found)
+        return "COZMO_SEECUBE_OK no picture from the camera, %d cube(s) blinked" % len(found)
     if seen is None:
-        return "COZMO_SEECUBE_OK no lit cube in sight, %d cube(s) lit" % len(found)
+        return "COZMO_SEECUBE_OK no lit cube in sight, %d cube(s) blinked" % len(found)
     return "COZMO_SEECUBE_OK a lit cube %s, %.0f%% of the picture wide (close at %.0f%%)" % (
         "ahead" if abs(seen[0]) < 0.1 else ("left" if seen[0] < 0 else "right"), seen[1] * 100, SEE["near"] * 100)
 
@@ -257,7 +322,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     def on_cube(c, pkt):  # a cube shows up: not one it ate, a free slot - it's taken
         if pkt.object_type in (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3):
             have = {o["factory_id"] for o in cli.connected_objects.values()}
-            free = [n for n in range(3) if n not in cli.connected_objects]
+            free = [n for n in range(4) if n not in cli.connected_objects]
             if pkt.factory_id not in have and pkt.factory_id not in eaten and free and hungry():
                 cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=free[0]))
 
@@ -267,46 +332,48 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
             if pkt.object_id not in ready:
                 ready.append(pkt.object_id)
 
-    def go_to_cube():  # turns, looking for the lit cube; seen, the app's own "sees it", then drives up to it
+    def go_to_cube(slot):  # turns, looking (the cube blinked); seen, the app's own "sees it", then up to it in steps
         cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
-        cli.set_head_angle(-0.25)
+        cli.set_head_angle(SEE["head_far"])  # level: a far cube's lit top in sight
         time.sleep(0.5)
-        seen = look_for_cube(1.0)
-        turns = 0
+        seen, turns = blink_look(cli, [slot]), 0
         while seen is None and turns < int(2 * math.pi / SEE["turn"]) + 1 and not stop.is_set():
             turn_to(cli.pose.rotation.angle_z.radians + SEE["turn"], 3.0)
+            time.sleep(0.3)
             turns += 1
-            seen = look_for_cube(1.0)
+            seen = blink_look(cli, [slot])
         if seen is None:
             return False
         native("anim_energy_cubereact", "anim_energy_cubedown_01")  # sees the cube
-        cli.set_head_angle(-0.25)
-        lost, side, end = 0, 0.0, time.time() + 30
-        while time.time() < end and not edge.is_set() and not stop.is_set():
-            seen = lit_cube(CAMERA["picture"])
-            if seen is None:  # out of sight: a little turn the way it went
-                lost += 1
-                if lost > 12:
-                    break
-                v = 30 if side >= 0 else -30
-                cli.drive_wheels(v, -v)
-                time.sleep(0.15)
-                cli.stop_all_motors()
-                time.sleep(0.15)
-                continue
-            lost, side = 0, seen[0]
-            if seen[1] >= SEE["near"]:  # close: the last bit straight on, to its lift
-                cli.drive_wheels(SEE["speed"], SEE["speed"])
-                t = time.time() + SEE["last"] / SEE["speed"]
-                while time.time() < t and not edge.is_set():
-                    time.sleep(0.05)
+        cli.set_head_angle(SEE["head_far"])
+        lost, low = 0, False
+        for _ in range(25):
+            if edge.is_set() or stop.is_set():
                 break
-            turn = SEE["steer"] * seen[0]
-            cli.drive_wheels(SEE["speed"] + turn, SEE["speed"] - turn)
-            time.sleep(0.1)
+            if seen is None:
+                lost += 1
+                if lost > 3:
+                    break
+            else:
+                lost = 0
+                if not low and seen[1] >= SEE["head_down_at"]:  # near: head down, to keep it in sight
+                    cli.set_head_angle(SEE["head_near"])
+                    low = True
+                    time.sleep(0.4)
+                    seen = blink_look(cli, [slot], tries=1)
+                    continue
+                if abs(seen[0]) > 0.05:  # face it: the picture is about a radian across
+                    turn_to(cli.pose.rotation.angle_z.radians - seen[0] * SEE["across"], 2.0)
+                if seen[1] >= SEE["near"]:  # close: the last bit straight on, to its lift
+                    wheels(SEE["speed"], SEE["speed"], SEE["last"] / SEE["speed"])
+                    return True
+                step = max(20.0, min(80.0, 300.0 * (SEE["near"] - seen[1])))  # shorter steps as it gets near
+                wheels(SEE["speed"], SEE["speed"], step / SEE["speed"])
+            time.sleep(0.3)
+            seen = blink_look(cli, [slot], tries=1)
         cli.stop_all_motors()
         edge.clear()
-        return lost == 0
+        return False
 
     def feed(slot):  # the app's own feeding: the cube charges on its own, Cozmo goes to it and eats it
         cli.stop_all_motors()
@@ -315,7 +382,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
                                   transition_off_frames=15),) * 4)
         camera(cli)
         try:
-            found = go_to_cube()
+            found = go_to_cube(slot)
         finally:
             camera(cli, False)
         if not found:  # not in sight: it eats where it is
@@ -456,25 +523,29 @@ CUBE_COLOURS = {"food": (0, 0, 255), "blue": (0, 0, 255), "red": (255, 0, 0), "g
                 "yellow": (255, 180, 0), "purple": (150, 0, 255), "cyan": (0, 255, 255), "pink": (255, 0, 120)}
 
 
-def find_cubes(cli, seconds=5.0):
-    """its cubes, connected: those it has, else every one that shows up within the seconds (up to three)."""
+def find_cubes(cli, seconds=5.0, want=4):
+    """its cubes, connected: those it has, else the cubes heard calling out (up to want, four slots: 0 - 3).
+    Each cube calls out on its own; PyCozmo keeps every one heard (available_objects). Its slots freed first
+    (cubes it held from before its helper started), then each cube connected into a slot, its answer waited for."""
     from pycozmo import protocol_encoder as p
     if cli.connected_objects:
         return list(cli.connected_objects)
-
-    def on_cube(c, pkt):
-        if pkt.object_type in (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3):
-            if all(o["factory_id"] != pkt.factory_id for o in cli.connected_objects.values()):
-                cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=len(cli.connected_objects) % 3))
-    cli.add_handler(p.ObjectAvailable, on_cube)
-    try:
-        end = time.time() + seconds
-        while time.time() < end and len(cli.connected_objects) < 3:
-            time.sleep(0.2)
-    finally:
-        cli.del_handler(p.ObjectAvailable, on_cube)
+    for slot in range(4):
+        cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))
+    time.sleep(1.0)
+    kinds = (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3)
+    heard, end = [], time.time() + seconds
+    while time.time() < end and len(heard) < want:
+        for factory, obj in list(cli.available_objects.items()):
+            if factory not in heard and getattr(obj, "object_type", None) in kinds:
+                heard.append(factory)
+        time.sleep(0.2)
+    for slot, factory in enumerate(heard[:want]):
+        cli.conn.send(p.ObjectConnect(factory_id=factory, object_id=slot))
+        t = time.time() + 3.0
+        while time.time() < t and slot not in cli.connected_objects:
+            time.sleep(0.05)
     return list(cli.connected_objects)
-
 
 def cubes(cli, pattern="food", colour="blue"):
     """every cube's four lights: off, one colour, blink (on and off) or spin (one corner going round)."""
@@ -565,8 +636,44 @@ def do(cli, what, arg=()):
             EXPLORE["thread"].join(5)
     elif what == "cubes":
         return cubes(cli, *(arg[:2] or ["food"]))
+    elif what == "heard":  # heard S: every cube calling out for S seconds - its factory id, its strongest signal
+        from pycozmo import protocol_encoder as p
+        heard, kinds = {}, {}
+
+        def on_cube(c, pkt):
+            heard[pkt.factory_id] = max(heard.get(pkt.factory_id, -999), pkt.rssi)
+            kinds[pkt.factory_id] = getattr(pkt.object_type, "name", str(pkt.object_type))
+        cli.add_handler(p.ObjectAvailable, on_cube)
+        try:
+            time.sleep(float(arg[0]) if arg else 20.0)
+        finally:
+            cli.del_handler(p.ObjectAvailable, on_cube)
+        held = [o.get("factory_id") for o in cli.connected_objects.values()]
+        return "COZMO_HEARD_OK %d calling out%s; holds %d, battery %.2f V" % (
+            len(heard), "".join(" %x %s (signal %d)" % (f, kinds.get(f, "?"), r) for f, r in sorted(heard.items())), len(held), cli.battery_voltage)
+    elif what == "snap":  # one camera picture (fixed exposure, its head as it is): snap.jpg here
+        camera(cli)
+        try:
+            time.sleep(1.0)
+            picture = newest_picture(time.time(), 2.0)
+        finally:
+            camera(cli, False)
+        if picture is None:
+            return "COZMO_SNAP_OK no picture from the camera"
+        picture.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snap.jpg"))
     elif what == "seecube":
         return see_cube(cli)
+    elif what == "cube":  # cube N on|off: its cube N (by factory id, 1 first) solid cyan, or dark; cube count - how many
+        from pycozmo import protocol_encoder as p
+        found = sorted(find_cubes(cli, 12.0), key=lambda n: cli.connected_objects[n].get("factory_id", 0))
+        if arg and arg[0] == "count":
+            return "COZMO_CUBE_OK %d cube%s, battery %.2f V" % (len(found), "" if len(found) == 1 else "s", cli.battery_voltage)
+        n = int(arg[0]) - 1 if arg and arg[0].isdigit() else -1
+        if not 0 <= n < len(found):
+            return "COZMO_NO_CUBE %s - it has %d" % (arg[0] if arg else "", len(found))
+        cyan = pycozmo.lights.Color(rgb=CUBE_COLOURS["cyan"]).to_int16() if arg[1:2] != ["off"] else 0
+        cli.conn.send(p.CubeId(object_id=found[n]))
+        cli.conn.send(p.CubeLights(states=(p.LightState(on_color=cyan, off_color=cyan),) * 4))
     elif what in ("anim", "anim_ready"):
         frames = animation(*arg)
         if frames is None:
