@@ -592,8 +592,21 @@ def cubes(cli, pattern="food", colour="blue"):
     return "COZMO_CUBES_OK %d cube%s, battery %.2f V" % (len(found), "" if len(found) == 1 else "s", cli.battery_voltage)
 
 
+SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is seen
+
+
+def head_up(cli):
+    """The head raised to at least level, when it is lower."""
+    angle = getattr(cli, "head_angle", None)
+    if angle is None or getattr(angle, "radians", -1.0) < SPEAK_HEAD - 0.03:
+        cli.set_head_angle(SPEAK_HEAD)
+        time.sleep(0.4)
+
+
 def do(cli, what, arg=()):
     import pycozmo
+    if what in ("play", "mouth"):
+        head_up(cli)
     if what == "play":
         cli.set_volume(VOLUME)
         sound, speech = pycozmo.audio.load_wav(arg[0]), mouth_frames(*arg)
