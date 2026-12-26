@@ -1218,7 +1218,7 @@ cozmo23() { _cozmo_say 2 kp4_test.wav; }
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|stop|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|stop|home|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1282,12 +1282,31 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       [ "${3:-1}" = 1 ] && set -- "$1" "$2" 60
       if [ "$2" = feed ]; then  # it eats until full or its time is up, then the next Cozmo (cozmos feed)
         out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore $(_cozmo_meals feed)" 2>&1)"
-        [[ "$out" == *_OK* ]] && echo "Cozmo $1: hungry - exploring for its cubes (tap each cube to wake it)" && while sleep 5; do
-          out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore_status" 2>&1)"
-          [[ "$out" == *exploring* ]] || break
-        done
+        if [[ "$out" == *_OK* ]]; then  # a line per cube eaten, then home
+          local all="${out##* hungry for }" ate=0 n home=""; all="${all%% *}"
+          echo "Cozmo $1: hungry 1 of $all - exploring for a cube"
+          while sleep 3; do
+            out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore_status" 2>&1)"
+            n="${out##*, ate }"; n="${n%% *}"
+            while [[ "$n" =~ ^[0-9]+$ ]] && [ "$ate" -lt "$n" ]; do
+              ate=$((ate + 1)); echo "Cozmo $1: feed, done, ate cube $ate of $all"
+              [ "$ate" -lt "$all" ] && echo "Cozmo $1: hungry $((ate + 1)) of $all - exploring for another cube"
+            done
+            [[ "$out" == *"going home"* && -z "$home" ]] && { home=1; echo "Cozmo $1: gohome"; }
+            [[ "$out" == *exploring* || "$out" == *"going home"* ]] || break
+          done
+          [ -z "$home" ] && [[ "$out" == *home* ]] && echo "Cozmo $1: gohome"
+          case "$out" in
+            *"done, home"*) echo "Cozmo $1: home" ;;
+            *"near home"*) echo "Cozmo $1: near home - it didn't find the charger, set it on" ;;
+            *stopped*) echo "Cozmo $1: stopped where it is" ;;
+          esac
+          [ "$ate" -lt "$all" ] && echo "Cozmo $1: $((all - ate)) cube(s) never showed up - asleep or a flat battery (a tap wakes one)"
+          return 0
+        fi
       else out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore $3 $(_cozmo_meals)" 2>&1)"; fi ;;
-    stop) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore_stop" 2>&1)" ;;
+    stop) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore_stop" 2>&1)" ;;  # it stops where it is
+    home) echo "Cozmo $1: gohome"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep home" 2>&1)" ;;  # it goes back onto its charger
     meals) _cozmo_put "$h" 2>/dev/null; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep meals $(_cozmo_meals)" 2>&1)" ;;
     release)
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }

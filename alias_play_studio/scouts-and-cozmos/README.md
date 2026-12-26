@@ -25,10 +25,11 @@
 14. The cubes' lights: “cubes food” - every cube solid blue; “cubes off”; “cubes red” (green, blue, white, yellow, purple, cyan, pink);
     “cubes blink red”, “cubes spin green” (one corner going round). Add 1 or 2 for one Cozmo's cubes: “cubes off 2”.
 15. Cozmo-Explore: “cozmo1 explore” - Cozmo 1 explores on its own for 60 s (“cozmo1 120 explore” for 120 s),
-    “cozmo1 stop” ends it. It gets hungry 3 meals a day (7, 12 and 17 o'clock): hungry, each cube it finds comes in
-    dark, energizes and it eats it; 3 cubes are a meal. Full, its cubes stay dark, so none is left on to drain.
-    “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1 eats every cube, then
-    Cozmo 2 (tap each cube to wake it). The same as a song: “system-play cozmo-feed”.
+    then it goes home onto its charger. “cozmo1 home” ends it and sends it home; “cozmo1 stop” stops it where it is.
+    It gets hungry 3 meals a day (7, 12 and 17 o'clock): hungry, each cube it finds comes in dark, energizes on its
+    own and it eats it, with the Cozmo app's own feeding clips; 3 cubes are a meal. Full, its cubes stay dark, so
+    none is left on to drain. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
+    eats all 4 cubes, a line per cube, goes home, then Cozmo 2. The same as a song: “system-play cozmo-feed”.
 16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
     each one's address, which Wi-Fi it's on, and whether it answers.
 

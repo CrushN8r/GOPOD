@@ -174,11 +174,11 @@ def _cozmo_explore(bot, step):
     if not step.get("feed"):
         return _cozmo(bot, "explore", step["seconds"], step["meal_hours"], step["bites"])
     done = _cozmo(bot, "explore", step["feed_seconds"], step["meal_hours"], step["bites"], step["feed_cubes"])
-    end = time.monotonic() + step["feed_seconds"] + 30
+    end = time.monotonic() + step["feed_seconds"] + 100  # its eating, then its drive home
     while done["ok"] and time.monotonic() < end:
         time.sleep(5)
         state = _cozmo(bot, "explore_status")
-        if "exploring" not in state.get("output", ""):
+        if "done" in state.get("output", "") or not state["ok"]:
             return state
     return done
 

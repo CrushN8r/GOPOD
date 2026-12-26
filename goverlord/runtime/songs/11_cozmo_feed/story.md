@@ -1,23 +1,27 @@
 # Cozmo feed
 
 **Status:** WIP
-- **summary:** Hungry Cozmos: Cozmo 1 explores, finds its dead cubes, each energizes and it eats it, until every cube is eaten; then Cozmo 2.
+- **summary:** Hungry Cozmos: Cozmo 1 explores, finds its dead cubes, each energizes on its own and it eats it (the Cozmo app's own feeding), until every cube is eaten, then goes home; then Cozmo 2.
 
 ---
 
 Play it: `system-play cozmo-feed` in the Brobots chat (add `dry` to try it without the robots).
 
 1. **Hungry:** each Cozmo is hungry now, whatever the hour, until it has eaten every cube
-   (`feed_cubes`, 4, in [global_knobs.json](../global_knobs.json) moves.explore).
-2. **Explore:** off the charger, then a look around, short drives, swivels; an edge stops it and
-   it backs away.
-3. **A dead cube:** a cube that shows up is taken in dark. Tap or shake a cube to wake it.
-4. **It energizes:** its corners fill blue one by one, then it flashes.
-5. **Cozmo eats it:** a munch per corner - head down, lift up - and the cube drains dark; happy eyes.
-   Then it lets that cube go, so the next one can come (a Cozmo holds three at once; there are four).
-6. **Full:** every cube eaten, happy eyes - or its time is up (`feed_seconds`, 180). Then Cozmo 2.
+   (`feed_cubes`, 4, in [global_knobs.json](../global_knobs.json) moves.explore). It lets go of the
+   cubes it holds first, so all four show up.
+2. **Explore:** off the charger, it asks for food (the Cozmo app's own clip), then a look around,
+   short drives, swivels and the app's own searching; an edge stops it and it backs away.
+3. **A dead cube:** a cube that shows up is taken in dark. Cozmo sees it (the app's own reaction).
+4. **It energizes on its own:** one cyan corner going round, then all four full; Cozmo reacts to it
+   full and puts its lift on it.
+5. **Cozmo eats it:** the app's own eating, the cube draining a corner at a time. Then it lets that
+   cube go and asks for the next: hungry 2 of 4, 3 of 4, 4 of 4 - the last eat is the "fully full" one.
+6. **Go home:** every cube eaten, or its time up (`feed_seconds`, 240): back where it started and onto
+   the charger. Then Cozmo 2.
 
-The Cozmos find their cubes by radio, not by sight: PyCozmo has no cube recognition through the camera.
+The Cozmos find their cubes by radio, not by sight: PyCozmo has no cube recognition through the camera,
+so Cozmo eats where it is instead of driving to the cube. A cube that never shows up is asleep or flat.
 
 ---
 

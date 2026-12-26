@@ -23,7 +23,7 @@
 | face looks | the procedural face | looks block |
 | a sound | `play_audio`, `set_volume` | the interns' voices |
 | cube lights | cube `CubeLights` | cubes alias, Explore's food |
-| explore | drive, cliff stop, cube shake; meals (meals.json on its bridge) | Explore song, explore block, cozmo1 explore |
+| explore | drive, cliff stop, the app's feeding clips (anims/anim_energy_*), go home by its own pose; meals (meals.json on its bridge) | Explore and feed songs, explore block, cozmo1 explore / feed / home |
 | next: drive forward or back | `drive_straight` | |
 | next: drive a curve | `drive_arc` | |
 | next: go to a spot | `go_to_pose` | |
@@ -33,3 +33,8 @@
 | next: a picture on its face | `display_image`, `clear_screen` | |
 | next: camera feed | `enable_camera` | |
 | next: sensing | cliff, cube tapped, cube moved, picked up | |
+
+The Cozmo app's own clips are not in this repo (they are Anki's). They come from PyCozmo's resources
+download (`pycozmo_resources.py download`, the app's files) and sit in `~/.gopod_alias_lib/cozmos/anims/`
+and on each bridge in `~/.gopod_cozmo/anims/`. The feeding uses `anim_energy_*.bin` and
+`anim_gamesetup_01.bin`.
