@@ -420,7 +420,7 @@ def main():
             "BLOCKED: the full-song loop was retired - this script is a "
             "tester-only entry point now. Set GOPOD_CONTROL_SONG_NOTE to "
             "arm_test/head_nod/fireworks/weather, or use "
-            "start-the-control-song (runs through run_golden_song_001.py)."
+            "start-the-control-song (runs through golden_song_runner_001.py)."
         )
     return run_single_note(isolated_note, live, robot, voice_destination)
 

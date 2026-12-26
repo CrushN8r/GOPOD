@@ -1,9 +1,9 @@
-"""Lock for run_golden_song_001.py's live-tested animation shapes."""
+"""Lock for golden_song_runner_001.py's live-tested animation shapes."""
 
 import unittest
 from unittest import mock
 
-import run_golden_song_001 as engine
+import golden_song_runner_001 as engine
 
 
 class FakeMod:

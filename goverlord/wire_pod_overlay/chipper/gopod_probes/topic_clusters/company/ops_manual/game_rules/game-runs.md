@@ -1,5 +1,5 @@
 # The game's runs
-- **words:** runs, run cards, bingo, songs
+- **words:** runs, run cards, songs
 - **ask:** What runs can the game start?
 - **chain:** Goverlord - the runs Goverlord starts and stops (the songs)
 - **see also:** game-words, system/system-menu

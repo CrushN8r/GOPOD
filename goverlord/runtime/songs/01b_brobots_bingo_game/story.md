@@ -27,7 +27,7 @@ Genuinely different pieces built from the same idea — real, not a duplicate.
 | | `01b_brobots_bingo_game` (this folder — "Chocolate Bingo") | `01a_brobots_bingo_test` (the "bingo test" song) |
 |---|---|---|
 | What it is | The live game itself | A scripted, comedic capture song for the upsell video |
-| Engine | Standalone Go binary (`gobingo`), not a scored song | Golden song engine (`run_golden_song_001.py`) |
+| Engine | Standalone Go binary (`gobingo`), not a scored song | Golden song engine (`golden_song_runner_001.py`) |
 | Numbers | Real Fisher-Yates draws off a real deck, different every run | A fixed, written script — the same three-round bit every time |
 | Who | DOC solo hosts; PIP reacts once, at the end | The Brobots run a full choreographed bit throughout — arm cues, head nods, reaction beats, banter |
 | Naming | Plain — DOC / PIP | Notated `host_`/`brat_` speaker prefixes (`host_arm_cue_0102`, `brat_say_0201`, etc.) — Brobot 1 is the host, Brobot 2 is the brat |

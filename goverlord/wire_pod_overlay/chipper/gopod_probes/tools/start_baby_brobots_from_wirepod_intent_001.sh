@@ -22,4 +22,4 @@ export GOPOD_CHAT_INTRO_SPOKEN=1
 # The song by its song_id (knobs.json), wherever its folder is (song_folders_001.py).
 export GOPOD_GOLDEN_SONG_ID=brobots_baby_robots_sleep
 cd /home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools
-nohup sh -c 'python3 run_golden_song_001.py < /dev/null > /tmp/brobots_baby_brobots_live.log 2>&1' > /dev/null 2>&1 &
+nohup sh -c 'python3 golden_song_runner_001.py < /dev/null > /tmp/brobots_baby_brobots_live.log 2>&1' > /dev/null 2>&1 &

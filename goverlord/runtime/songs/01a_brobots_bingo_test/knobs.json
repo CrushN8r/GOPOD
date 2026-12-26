@@ -2,7 +2,7 @@
   "song_id": "brobots_bingo",
   "song_type": "bingo_capture",
   "story_ref": "story.md",
-  "compose_moves_about": "2026-10-25 (operator: \"New format ... Easier for me to scan & fix * Translate/compose for native wire-pod compatibility\"): story.md has one move or one line per step, in the order they happen; a move followed straight away by the same Brobot's say line plays with it the native way (compose_move_lines, run_golden_song_001.py). A step name can repeat; the nth in knobs.json takes the nth in story.md.",
+  "compose_moves_about": "2026-10-25 (operator: \"New format ... Easier for me to scan & fix * Translate/compose for native wire-pod compatibility\"): story.md has one move or one line per step, in the order they happen; a move followed straight away by the same Brobot's say line plays with it the native way (compose_move_lines, golden_song_runner_001.py). A step name can repeat; the nth in knobs.json takes the nth in story.md.",
   "compose_moves": true,
   "global_tempo": 0.1,
   "chat_intro": "Bingo Test Live",

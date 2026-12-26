@@ -194,12 +194,12 @@ pha0b() {
 
   case "$song" in
     bingo)
-      runner="run_golden_song_001.py"
+      runner="golden_song_runner_001.py"
       env_prefix="GOPOD_GOLDEN_PLAYHEAD"
       song_dir_export="$(_song_dir_by_id brobots_bingo)"
       ;;
     nap)
-      runner="run_golden_song_001.py"
+      runner="golden_song_runner_001.py"
       env_prefix="GOPOD_GOLDEN_PLAYHEAD"
       song_dir_export="$(_song_dir_by_id brobots_baby_robots_sleep)"
       ;;
@@ -308,7 +308,7 @@ for s in steps[lo:hi + 1]:
   fi
 
   local robot_filter_choice="both"
-  if [ "$runner" = "run_golden_song_001.py" ]; then
+  if [ "$runner" = "golden_song_runner_001.py" ]; then
     if [ "$song" = "bait" ] && [ "$PHA0B_BAIT_NAV_ACTIVE" = "1" ]; then
       case "$PHA0B_BAIT_ROBOT_FILTER" in
         1|2|both) robot_filter_choice="$PHA0B_BAIT_ROBOT_FILTER" ;;
@@ -328,7 +328,7 @@ for s in steps[lo:hi + 1]:
   fi
 
   local touch_off_choice=""
-  if [ "$runner" = "run_golden_song_001.py" ] && [ "$live_gate" -eq 1 ] && [ -n "$song_dir_export" ] && \
+  if [ "$runner" = "golden_song_runner_001.py" ] && [ "$live_gate" -eq 1 ] && [ -n "$song_dir_export" ] && \
      python3 -c "
 import sys
 sys.path.insert(0, '$tools_dir')
@@ -368,14 +368,14 @@ sys.exit(0 if d.get('touch_interrupt_off') else 1)
       export "${env_prefix}_TO=$point_b" && \
       export "${env_prefix}_WAKE=1" && \
       if [ -n "$song_dir_export" ]; then export GOPOD_CONTROL_SONG_DIR="$song_dir_export"; fi && \
-      if [ -n "$song_dir_export" ] && [ "$runner" = "run_golden_song_001.py" ]; then export GOPOD_GOLDEN_SONG_DIR="$song_dir_export"; fi && \
+      if [ -n "$song_dir_export" ] && [ "$runner" = "golden_song_runner_001.py" ]; then export GOPOD_GOLDEN_SONG_DIR="$song_dir_export"; fi && \
       if [ "$song" != "bingo" ]; then export GOPOD_CONTROL_SONG_ROBOT="$robot"; fi && \
       if [ -n "$_golden_robot_pass" ]; then
         export GOPOD_GOLDEN_ROBOT="$_golden_robot_pass"
-      elif [ "$runner" = "run_golden_song_001.py" ] && [ "$robot_filter_choice" != "both" ]; then
+      elif [ "$runner" = "golden_song_runner_001.py" ] && [ "$robot_filter_choice" != "both" ]; then
         export GOPOD_GOLDEN_ROBOT="$robot_filter_choice"
       fi && \
-      if [ "$runner" = "run_golden_song_001.py" ]; then export GOPOD_GOLDEN_ROBOT_FILTER="$robot_filter_choice"; fi && \
+      if [ "$runner" = "golden_song_runner_001.py" ]; then export GOPOD_GOLDEN_ROBOT_FILTER="$robot_filter_choice"; fi && \
       if [ -n "$touch_off_choice" ]; then export GOPOD_GOLDEN_TOUCH_INTERRUPT_OFF="$touch_off_choice"; fi && \
       if [ "$_pass_num" -lt "${#_golden_robot_passes[@]}" ]; then export GOPOD_GOLDEN_SUPPRESS_PROMOTE=1; fi && \
       if [ "$live_gate" -eq 1 ]; then export GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1; fi && \
@@ -1182,7 +1182,7 @@ scoutmic() {
 # cozmo11 nod / cozmo12 arm lift / cozmo13 "Test 1 2 3" - Cozmo 1
 # cozmo21 nod / cozmo22 arm lift / cozmo23 "Test 4 5 6" - Cozmo 2
 _cozmo_host() { [ "$1" = 1 ] && echo "$GOPOD_COZMO_GIT_REPO_HOST" || echo "$GOPOD_COZMO_CACHE_PYC_HOST"; }
-# one shared connection per bridge, the songs' own (run_golden_song_001.py): a new login costs the T95 over a second
+# one shared connection per bridge, the songs' own (golden_song_runner_001.py): a new login costs the T95 over a second
 _cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ControlMaster=auto -o ControlPath=/tmp/gopod_cozmo_ssh_%C -o ControlPersist=600 -o ServerAliveInterval=5"
 # Each Cozmo's bridge keeps its stay-connected helper (cozmo_keep.py, GOPOD's own tool) - the
 # aliases go through it, so they never fight GOPOD for the Cozmo; no helper running, it connects itself.

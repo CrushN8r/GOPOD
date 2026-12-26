@@ -19,13 +19,13 @@ settings=$chipper/webroot/gopod_settings
 read -r request wait_s < <(python3 -c "import json,glob,sys; m={}; [m.update(json.load(open(f))) for f in sorted(glob.glob(sys.argv[1]+'/*.json'))]; s=m['song_stop']; print(s['request_file'], s['wait_seconds'])" "$settings")
 (
     echo "stop-bingo-test-safe $(date '+%F %T')"
-    if ! pgrep -f run_golden_song_001.py > /dev/null; then
+    if ! pgrep -f golden_song_runner_001.py > /dev/null; then
         echo "no song running"
         exit 0
     fi
     touch "$chipper/$request" && echo "stop requested - the song ends before its next step"
     for _ in $(seq "$wait_s"); do
-        pgrep -f run_golden_song_001.py > /dev/null || { echo "song stopped at a safe spot $(date '+%T')"; exit 0; }
+        pgrep -f golden_song_runner_001.py > /dev/null || { echo "song stopped at a safe spot $(date '+%T')"; exit 0; }
         sleep 1
     done
     echo "still running after ${wait_s}s - force stop"

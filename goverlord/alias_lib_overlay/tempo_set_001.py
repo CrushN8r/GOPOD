@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tempo Phase 2 - the tool that SETS the tempo knob values Phase 1 already made run_golden_song_001.py read."""
+"""Tempo Phase 2 - the tool that SETS the tempo knob values Phase 1 already made golden_song_runner_001.py read."""
 import json
 import sys
 from pathlib import Path

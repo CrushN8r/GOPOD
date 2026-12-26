@@ -184,7 +184,7 @@ def _cozmo_explore(bot, step):
 
 
 def _vector_animation(bot, step, go):
-    import run_golden_song_001 as golden
+    import golden_song_runner_001 as golden
     return golden.run_animation_only(go.mod, go.serial(bot), step["animation_token"], step["hold_seconds"], True, manage_control=go.manage_control)
 
 
@@ -272,7 +272,7 @@ def main(argv):
         return 0 if not words else 1
     go = None
     if live:
-        import run_golden_song_001 as golden
+        import golden_song_runner_001 as golden
         go = Go(golden._load_runner_module(), golden._load_control_song_module())
     return 0 if run_command(note, who, step, go, live)["ok"] else 1
 

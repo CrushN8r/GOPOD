@@ -7,7 +7,7 @@ from pathlib import Path
 from knobs_envelope_001 import load_knobs_envelope
 from song_dialogue_normalizer_001 import normalize_song_dialogue
 
-GOLDEN_SONG_RUNNER_PATH = Path(__file__).resolve().parent / "run_golden_song_001.py"
+GOLDEN_SONG_RUNNER_PATH = Path(__file__).resolve().parent / "golden_song_runner_001.py"
 
 _PHA0B_SONG_KEYWORDS = {
     "brobots_bingo": "bingo",
@@ -47,7 +47,7 @@ _NOTE_FIELDS = {
 
 
 def _load_golden_mod():
-    spec = importlib.util.spec_from_file_location("run_golden_song_001", str(GOLDEN_SONG_RUNNER_PATH))
+    spec = importlib.util.spec_from_file_location("golden_song_runner_001", str(GOLDEN_SONG_RUNNER_PATH))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

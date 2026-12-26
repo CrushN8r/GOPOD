@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import run_golden_song_001 as golden  # noqa: E402
+import golden_song_runner_001 as golden  # noqa: E402
 
 
 class StepNameTests(unittest.TestCase):

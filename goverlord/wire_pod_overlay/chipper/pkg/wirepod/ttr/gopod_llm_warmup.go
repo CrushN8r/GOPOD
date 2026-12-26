@@ -105,7 +105,7 @@ func gopodWarmupMessage(message string) {
 // gopodWarmupTextMark: the feed line that sets the System llm bubble's message.
 const gopodWarmupTextMark = "warmup_text|"
 
-// GopodSongWarmupText: a song's warm-up (run_golden_song_001.py) sets its bubble's (started_ms)
+// GopodSongWarmupText: a song's warm-up (golden_song_runner_001.py) sets its bubble's (started_ms)
 // message, in the chat's order.
 func GopodSongWarmupText(startedMS int64, text string) {
 	gopodWarmingBegin()
@@ -176,7 +176,7 @@ func gopodRunReadyLine(part2 string) string {
 // ("warmup_ready|<started_ms>|<ready text>", gopod_brobots_chat.js).
 const gopodWarmupReadyMark = "warmup_ready|"
 
-// GopodSongWarmupReady: a song's warm-up (run_golden_song_001.py) is ready - its bubble
+// GopodSongWarmupReady: a song's warm-up (golden_song_runner_001.py) is ready - its bubble
 // (started_ms) shows ready in the chat's order, then Goverlord says readyText; returns once said.
 func GopodSongWarmupReady(startedMS int64, readyText string) bool {
 	gopodSystemSayQueued.Wait()

@@ -163,7 +163,7 @@ func TestGopodSessionDryRun(t *testing.T) {
 				GopodChatFeedAdd("Countdown", "done")
 			}
 		}
-		cmd := exec.Command("python3", "run_golden_song_001.py")
+		cmd := exec.Command("python3", "golden_song_runner_001.py")
 		cmd.Dir = filepath.Join(gopodSongsDir(), "tools")
 		cmd.Env = append(os.Environ(), "GOPOD_GOLDEN_SONG_ID="+songID)
 		cmd.Stdin = nil

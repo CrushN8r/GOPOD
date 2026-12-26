@@ -45,7 +45,7 @@ Making a song:
 - **What a step can play (the notes):** the known notes are listed in the standard's check,
   `gopod_song_standard_test.go` (in [ttr](../goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md));
   what each one does, its fields and the top keys, in the song engine,
-  `run_golden_song_001.py` (in [songs](../goverlord/runtime/songs/README.md)). The template
+  `golden_song_runner_001.py` (in [songs](../goverlord/runtime/songs/README.md)). The template
   `_new_song/knobs.json` (in [songs](../goverlord/runtime/songs/README.md)) shows the shape.
 - **Step names:** `<who>_<part>_<part>..._<SSNN>` - who, each part as it plays, section `SS`, step
   `NN`. The parts' master list is the name check,
@@ -83,7 +83,7 @@ Making a song:
 1. Copy `_new_song/` to `<number>_<name>/`, status `WIP`.
 2. Write the steps in `story.md` and the same steps in `knobs.json`.
 3. Give it a `song_id`, add it to the engine's song list (`SONG_REGISTRY` in
-   `run_golden_song_001.py`) and to `pha0b` (`brobots.sh`).
+   `golden_song_runner_001.py`) and to `pha0b` (`brobots.sh`).
 4. To start it from the chat: a run card in the settings' `game.runs`, and its start / stop words
    in `customIntents.json`.
 5. Play it dry, then live a range at a time; when a full live run is right, `GOLDEN`.

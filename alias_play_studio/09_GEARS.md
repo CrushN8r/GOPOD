@@ -59,7 +59,7 @@ whether it's locked yet.
 |---|---|---|---|
 | **Check-in** | The run checks in with Goverlord and takes its turn at once; a second start gets `session.busy_text` | `GopodRunStart`, `/api-sdk/gopod_run` | Locked by `TestSessionOneRunAtATime` |
 | **Opener** | `session.started_text`, then the run's warm-up: the LLM warm-up bubble, the in-betweens, the ready line (with the song's `llm_ready_text`) | [every run's warm-up](03_SESSION.md#every-runs-warm-up), `gopodRunReadyLine` | GOLDEN, locked by `TestSongWarmupReadyAfterWarming`, `TestWarmupQueuesInput` |
-| **Run** | The song or script itself: its `story.md` steps in order | the song engine (`run_golden_song_001.py`) | per song |
+| **Run** | The song or script itself: its `story.md` steps in order | the song engine (`golden_song_runner_001.py`) | per song |
 | **Closer** | The song's own last lines, then `session.complete_text` for a run that played to its end, or `session.stopped_text` after a stop | `GopodRunEnd` | One template for every named run (`session.run_names`) |
 | **Check-out** | The run checks out; the chat hold, background loop and Native go back as they were | `GopodRunEnd` | Locked by `TestSessionClearsAGoneRun` |
 

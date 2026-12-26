@@ -17,7 +17,7 @@ import (
 // ordinary song folder and the song engine plays it, as system-play does; the page's Stop is Esc's own
 // (/api-sdk/gopod_escape).
 
-// gopodBlocksSongID: the one song id the page's songs play under (SONG_REGISTRY, run_golden_song_001.py).
+// gopodBlocksSongID: the one song id the page's songs play under (SONG_REGISTRY, golden_song_runner_001.py).
 const gopodBlocksSongID = "blocks_song"
 
 // gopodBlocksMax: the most a song from the page may weigh, in bytes.

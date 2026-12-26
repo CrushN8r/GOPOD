@@ -96,7 +96,7 @@ def _generic_fatal_message(note, step_id):
 
 SONG_REGISTRY = {
     "brobots_baby_robots_sleep": {
-        "runner": "run_golden_song_001.py",
+        "runner": "golden_song_runner_001.py",
         "golden_ready": True,
         "fatal_notes": {"wake_both", "emotion_beat"},
         "manage_control": False,
@@ -105,7 +105,7 @@ SONG_REGISTRY = {
         "unconditional_text_speak": False,
     },
     "brobots_bingo": {
-        "runner": "run_golden_song_001.py",
+        "runner": "golden_song_runner_001.py",
         "golden_ready": True,
         "fatal_notes": {"wake_both", "emotion_beat"},
         "manage_control": False,

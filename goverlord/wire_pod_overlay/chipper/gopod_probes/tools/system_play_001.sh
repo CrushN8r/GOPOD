@@ -46,4 +46,4 @@ PY
 fi
 export GOPOD_GOLDEN_PLAYHEAD_WAKE=1
 cd "$TOOLS" || exit 1
-nohup sh -c 'python3 run_golden_song_001.py < /dev/null > /tmp/gopod_system_play.log 2>&1' > /dev/null 2>&1 &
+nohup sh -c 'python3 golden_song_runner_001.py < /dev/null > /tmp/gopod_system_play.log 2>&1' > /dev/null 2>&1 &

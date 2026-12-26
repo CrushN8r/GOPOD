@@ -638,7 +638,7 @@ func gopodSettingsFull() ([]byte, error) {
 }
 
 // gopodSettingsSnapshotFile: the settings Wire-Pod runs on, written at its start (the settings
-// folder with the topic-clusters laid over) - for the song engine (run_golden_song_001.py) and any
+// folder with the topic-clusters laid over) - for the song engine (golden_song_runner_001.py) and any
 // tool that reads the settings itself, so none of them misses a line that lives in a topic-cluster.
 const gopodSettingsSnapshotFile = "webroot/gopod_settings_full.json"
 

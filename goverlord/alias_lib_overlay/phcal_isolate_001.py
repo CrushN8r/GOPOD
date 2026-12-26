@@ -670,7 +670,7 @@ def _sleep_wake_specs(mod, which):
 
 def cmd_brobots_ready(mod, clock, live, phrase):
     """Fires the synchronized dual-robot phrase via the same
-    direct_sdk_brobots_ready_001 binary run_golden_song_001.py's own
+    direct_sdk_brobots_ready_001 binary golden_song_runner_001.py's own
     run_brobots_ready_together() and core.sh's
     _gopod_chord_direct_together_job() already call - always both robots,
     fixed pair, no per-call robot choice (matches the catalog's own
@@ -959,7 +959,7 @@ def cmd_animation(mod, clock, serial, robot, live, animation_token, hold_seconds
     """Fires one of the three catalog-confirmed animation tokens
     (kgSuccess/searching/answering) standalone, via the same
     {{playAnimationWI||TOKEN}}-over-say_text dispatch
-    run_golden_song_001.py's own run_animation_only() uses - ported here
+    golden_song_runner_001.py's own run_animation_only() uses - ported here
     verbatim (not imported - phcal loads song_robots_001.py as
     `mod`, not the golden engine module that function lives in).
     searching/answering loop the dispatch every
@@ -1427,7 +1427,7 @@ PHCAL_PROMOTED_TWEAKS_PATH = GOPOD_REPO_ROOT / "goverlord/alias_lib_overlay/phca
 
 
 def _promote_tweaks():
-    """Standalone promote step for phcal's own master tweaks file - mirrors run_golden_song_001.py's own _maybe_promote_knobs() shape exactly: same default-n y/n prompt, same shutil.copyfile byte-identical copy (no re-serialize), same only-if-source-exists guard."""
+    """Standalone promote step for phcal's own master tweaks file - mirrors golden_song_runner_001.py's own _maybe_promote_knobs() shape exactly: same default-n y/n prompt, same shutil.copyfile byte-identical copy (no re-serialize), same only-if-source-exists guard."""
     if not LAST_PATH.exists():
         print(f"PHCAL_TWEAKS_PROMOTE_BLOCKED no {LAST_PATH} to promote from")
         return 1

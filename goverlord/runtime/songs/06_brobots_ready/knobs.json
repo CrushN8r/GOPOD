@@ -7,7 +7,7 @@
   "touch_interrupt_off": true,
   "llm_warmup": true,
   "llm_ready_text": "We here, are Brobots Ready Ready",
-  "about": "2026-11-04 (operator: \"Brobot 1 Arm lift, Brobot 2 Arm lift, Brobots Nod together, Brobots say brobots ready message together\"): the nods start together - host_nod_0203 has \"with_next\": true (run_golden_song_001.py); the move values are the global knobs' (global_knobs.json).",
+  "about": "2026-11-04 (operator: \"Brobot 1 Arm lift, Brobot 2 Arm lift, Brobots Nod together, Brobots say brobots ready message together\"): the nods start together - host_nod_0203 has \"with_next\": true (golden_song_runner_001.py); the move values are the global knobs' (global_knobs.json).",
   "warmup_after": "brobots_wake_0101",
   "warmup_after_about": "2026-11-08 (operator: \"Do next in line, Brobots Ready, then rapid fire, song by song\" - the golden timing lessons, alias_play_studio/02_SONGS.md): the Brobots wake while the ready line and its music play (warmup_after the wake), no gap after the wake, no tempo wait between steps; the last 1 s before exit stays - the final line plays in full.",
   "steps": [
