@@ -15,7 +15,7 @@
     "sees": {"what": "person", "seconds": 10},
     "wheel_nudge": {"hold_seconds": 0.5},
     "stir": {"hold_seconds": 1.0},
-    "explore": {"seconds": 60, "meal_hours": "7,12,17", "bites": 3}
+    "explore": {"seconds": 60, "meal_hours": "7,12,17", "bites": 3, "feed_cubes": 4, "feed_seconds": 180}
   },
   "runner": {
     "connection_pass_timeout_seconds": 15,

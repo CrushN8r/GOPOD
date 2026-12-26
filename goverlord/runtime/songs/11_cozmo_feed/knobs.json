@@ -1,0 +1,31 @@
+{
+  "song_id": "cozmo-feed",
+  "llm_warmup": false,
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "about": "Hungry Cozmos: Cozmo 1 explores, finds its dead (dark) cubes, each energizes and it eats it, until it has eaten every cube (moves.explore feed_cubes); then Cozmo 2 does the same.",
+  "moves": {},
+  "steps": [
+    {
+      "step_id": "spot3_explore_0101",
+      "note": "explore",
+      "speaker": "cozmo_1",
+      "feed": true,
+      "section": "COZMO 1"
+    },
+    {
+      "step_id": "spot4_explore_0201",
+      "note": "explore",
+      "speaker": "cozmo_2",
+      "feed": true,
+      "section": "COZMO 2"
+    },
+    {
+      "step_id": "brobots_exit_0301",
+      "note": "exit",
+      "speaker": "brobot_1",
+      "section": "CLOSING"
+    }
+  ]
+}

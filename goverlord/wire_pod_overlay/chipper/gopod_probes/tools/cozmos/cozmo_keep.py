@@ -14,9 +14,10 @@ GOPOD asks, one thing at a time.
                                      anim_ready F C - made ready, not played
   python3 cozmo_keep.py explore S [H B]  explores for S seconds, on its own: looks around, short drives and
                                      swivels, backs away from an edge; explore_stop ends it. Hungry (a meal is due:
-                                     H, its meal hours, "7,12,17"), the cubes it finds are food: each shake lights a
-                                     corner, solid blue is a bite - happy eyes and a munch; B bites (3) are a meal, then
-                                     every cube goes dark. Full, its cubes stay dark - no cube left on to drain
+                                     H, its meal hours, "7,12,17"), each cube it finds comes in dark, energizes - its
+                                     corners fill, it flashes - and Cozmo eats it, a munch per corner as they drain;
+                                     B cubes (3) are a meal. Full, cubes aren't taken: they stay dark, none left on
+  python3 cozmo_keep.py explore S H B N  the same, hungry until it has eaten N cubes, whatever the hour
   python3 cozmo_keep.py meals [H B]  "COZMO_MEALS_OK 1 of 3 today, hungry, 2 bites of 3" (meals.json here)
   python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
                                      blink C or spin C (one corner going round); finds its cubes first
@@ -85,7 +86,7 @@ def play_animation(cli, frames):
     show.playing_animation = False  # its own eyes again, even if the Cozmo never said it was done
 
 
-EXPLORE = {"stop": threading.Event(), "thread": None}
+EXPLORE = {"stop": threading.Event(), "thread": None, "eaten": 0}
 MEALS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meals.json")  # today's meals and bites
 MEAL_HOURS, BITES = "7,12,17", 3
 
@@ -118,20 +119,23 @@ def meals_line(hours=MEAL_HOURS, bites=BITES):
     return "%d of %d today, %s" % (eaten, count, hungry)
 
 
-def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES):
+def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     """free play: look around, drive a little, swivel; an edge or a pick-up stops the wheels and it
-    backs away; a cube that shows up is connected. Hungry, a cube shaken until solid blue is a bite;
-    a meal's bites eaten, every cube goes dark. Full, they stay dark."""
+    backs away. Hungry, each cube that shows up is taken in dark - dead - then it energizes (its corners
+    fill, it flashes) and Cozmo eats it (a munch per corner, they drain), then lets it go so the next cube
+    can come; a meal's bites eaten, it's full. Full, cubes aren't taken: they stay dark. feast: hungry
+    until it has eaten that many cubes, whatever the hour (cozmo1 feed)."""
     import random
     import pycozmo
     from pycozmo import protocol_encoder as p
     stop, edge = EXPLORE["stop"], threading.Event()
     blue, dark = p.LightState(on_color=pycozmo.lights.blue.to_int16(), off_color=pycozmo.lights.blue.to_int16()), p.LightState()
-    shakes, last = {}, {}  # each cube's corners lit so far, and its last shake
+    ready, eaten = [], set()  # cubes found, waiting to be eaten; the ones eaten (factory id)
+    EXPLORE["eaten"] = 0
 
-    def light(slot, corners):  # this many of its 4 corners blue, the rest dark
+    def light(slot, corners, colour=blue):  # this many of its 4 corners lit, the rest dark
         cli.conn.send(p.CubeId(object_id=slot))
-        cli.conn.send(p.CubeLights(states=tuple(blue if i < corners else dark for i in range(4))))
+        cli.conn.send(p.CubeLights(states=tuple(colour if i < corners else dark for i in range(4))))
 
     def on_edge(c, state):
         if state:
@@ -143,45 +147,57 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES):
             cli.stop_all_motors()
             stop.set()
 
-    def on_cube(c, pkt):  # a cube shows up: take it in a free slot and light it
-        if pkt.object_type in (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3):
-            if all(o["factory_id"] != pkt.factory_id for o in cli.connected_objects.values()):
-                cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=len(cli.connected_objects) % 3))
-
     def hungry():
-        eaten, due, _ = meals(hours, bites)
-        return eaten < due
+        if feast:
+            return len(eaten) < feast
+        done, due, _ = meals(hours, bites)
+        return done < due
 
-    def on_connected(c, pkt):  # found: dark, waiting to be shaken
+    def on_cube(c, pkt):  # a cube shows up: not one it ate, a free slot - it's taken
+        if pkt.object_type in (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3):
+            have = {o["factory_id"] for o in cli.connected_objects.values()}
+            free = [n for n in range(3) if n not in cli.connected_objects]
+            if pkt.factory_id not in have and pkt.factory_id not in eaten and free and hungry():
+                cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=free[0]))
+
+    def on_connected(c, pkt):  # found: a dead cube - dark - waiting its turn
         if pkt.connected:
-            shakes[pkt.object_id] = 0
             light(pkt.object_id, 0)
+            if pkt.object_id not in ready:
+                ready.append(pkt.object_id)
 
-    def on_shake(c, pkt):  # hungry: each shake lights one more corner; solid blue, it's food: happy eyes, a munch
-        slot, now = pkt.object_id, time.time()
-        if now - last.get(slot, 0) < 0.3 or not hungry():
-            return
-        last[slot] = now
-        shakes[slot] = shakes.get(slot, 0) + 1
-        light(slot, min(4, shakes[slot]))
-        if shakes[slot] < 4:
-            return
-        set_look(["happy", "3"])
-        for _ in range(2):
-            cli.set_head_angle(-0.1)
-            time.sleep(0.25)
-            cli.set_head_angle(0.2)
-            time.sleep(0.25)
-        shakes[slot] = 0
-        light(slot, 0)  # eaten: dark again, ready for the next feed
-        before = meals(hours, bites)[0]
-        if meals(hours, bites, ate=1)[0] > before:  # the meal's done: every cube dark, nothing left on
-            for other in list(cli.connected_objects):
-                shakes[other] = 0
-                light(other, 0)
+    def feed(slot):  # the cube energizes (its corners fill, then it flashes), Cozmo eats it (they drain), happy
+        cli.stop_all_motors()
+        set_look(["alert", "4"])
+        cli.set_head_angle(-0.15)
+        for corners in range(1, 5):
+            light(slot, corners)
+            time.sleep(0.5)
+        flash = p.LightState(on_color=blue.on_color, off_color=0, on_frames=6, off_frames=6)
+        cli.conn.send(p.CubeId(object_id=slot))
+        cli.conn.send(p.CubeLights(states=(flash,) * 4))
+        set_look(["excitement", "3"])
+        time.sleep(1.5)
+        for corners in range(3, -1, -1):  # each munch drains a corner
+            cli.set_head_angle(-0.3)
+            cli.set_lift_height(45.0)
+            time.sleep(0.3)
+            cli.set_head_angle(0.0)
+            cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
+            light(slot, corners)
+            time.sleep(0.3)
+        set_look(["happy", "4"])
+        factory = cli.connected_objects.get(slot, {}).get("factory_id")
+        if factory:
+            eaten.add(factory)
+        EXPLORE["eaten"] = len(eaten)
+        if not feast:
+            meals(hours, bites, ate=1)
+        cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))  # let it go: its slot for the next cube
+        time.sleep(1.0)
 
     handlers = [(pycozmo.event.EvtCliffDetectedChange, on_edge), (pycozmo.event.EvtRobotPickedUpChange, on_pickup),
-                (p.ObjectAvailable, on_cube), (p.ObjectConnectionState, on_connected), (p.ObjectMoved, on_shake), (p.ObjectTapped, on_shake)]
+                (p.ObjectAvailable, on_cube), (p.ObjectConnectionState, on_connected)]
     for kind, fn in handlers:
         cli.add_handler(kind, fn)
 
@@ -203,6 +219,12 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES):
             wheels(60, 60, 1.5)
         end = time.time() + seconds
         while time.time() < end and not stop.is_set():
+            if ready and hungry():
+                feed(ready.pop(0))
+                if feast and not hungry():  # every cube eaten: full
+                    set_look(["happy", "10"])
+                    break
+                continue
             move = random.choice(["look", "drive", "drive", "swivel", "rest"])
             if move == "look":
                 cli.set_head_angle(random.uniform(-0.3, 0.7))
@@ -314,9 +336,15 @@ def do(cli, what, arg=()):
     elif what == "explore":  # runs on its own; explore_stop ends it early
         if EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive():
             return "COZMO_EXPLORE_OK already exploring, battery %.2f V" % cli.battery_voltage
-        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0, *arg[1:3]), daemon=True)
+        feast = int(arg[3]) if len(arg) > 3 else 0
+        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0, *arg[1:3], feast) if len(arg) >= 3 else (cli, float(arg[0]) if arg else 60.0), daemon=True)
         EXPLORE["thread"].start()
+        if feast:
+            return "COZMO_EXPLORE_OK hungry for %d cubes, battery %.2f V" % (feast, cli.battery_voltage)
         return "COZMO_EXPLORE_OK meals %s, battery %.2f V" % (meals_line(*arg[1:3]), cli.battery_voltage)
+    elif what == "explore_status":  # still exploring or done, and the cubes it ate
+        going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive()
+        return "COZMO_EXPLORE_STATUS_OK %s, ate %d cube%s" % ("exploring" if going else "done", EXPLORE["eaten"], "" if EXPLORE["eaten"] == 1 else "s")
     elif what == "explore_stop":
         EXPLORE["stop"].set()
         if EXPLORE["thread"] is not None:

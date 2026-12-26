@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 from knobs_envelope_001 import load_global_knobs
@@ -168,6 +169,20 @@ def _cozmo_animation(bot, step, go):  # plays fully; hold_seconds is the Vectors
     return _cozmo(bot, "anim", *clip) if clip else {"ok": True, "no_match": True}
 
 
+def _cozmo_explore(bot, step):
+    """explore; a feed (the step's "feed"): hungry until it has eaten every cube - it waits till it's done."""
+    if not step.get("feed"):
+        return _cozmo(bot, "explore", step["seconds"], step["meal_hours"], step["bites"])
+    done = _cozmo(bot, "explore", step["feed_seconds"], step["meal_hours"], step["bites"], step["feed_cubes"])
+    end = time.monotonic() + step["feed_seconds"] + 30
+    while done["ok"] and time.monotonic() < end:
+        time.sleep(5)
+        state = _cozmo(bot, "explore_status")
+        if "exploring" not in state.get("output", ""):
+            return state
+    return done
+
+
 def _vector_animation(bot, step, go):
     import run_golden_song_001 as golden
     return golden.run_animation_only(go.mod, go.serial(bot), step["animation_token"], step["hold_seconds"], True, manage_control=go.manage_control)
@@ -187,7 +202,7 @@ HOW = {
     "night vision": {"Scout": lambda bot, step, go: _scout(bot, "night_vision", step["setting"])},
     "distance": {"Scout": lambda bot, step, go: _sense(bot, "distance", step["cm"], min(55, step["seconds"]))},
     "sees": {"Scout": lambda bot, step, go: _sense(bot, "sees", step["what"], min(55, step["seconds"]))},
-    "explore": {"Cozmo": lambda bot, step, go: _cozmo(bot, "explore", step["seconds"], step["meal_hours"], step["bites"])},
+    "explore": {"Cozmo": lambda bot, step, go: _cozmo_explore(bot, step)},
 }
 
 
