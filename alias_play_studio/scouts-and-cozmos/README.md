@@ -27,7 +27,8 @@
 15. Cozmo-Explore: “cozmo1 explore” - Cozmo 1 explores on its own for 60 s (“cozmo1 120 explore” for 120 s),
     then it goes home onto its charger. “cozmo1 home” ends it and sends it home; “cozmo1 stop” stops it where it is.
     It gets hungry 3 meals a day (7, 12 and 17 o'clock): hungry, each cube it finds comes in dark, energizes on its
-    own and it eats it, with the Cozmo app's own feeding clips; 3 cubes are a meal. Full, its cubes stay dark, so
+    own, it turns until its camera sees the cube's cyan and drives up to it, and it eats it, with the Cozmo app's own
+    feeding clips; 3 cubes are a meal. “cozmo1 seecube” - is a lit cube in its camera's sight (it doesn't move). Full, its cubes stay dark, so
     none is left on to drain. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
     eats all 4 cubes, a line per cube, goes home, then Cozmo 2. The same as a song: “system-play cozmo-feed”.
 16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:

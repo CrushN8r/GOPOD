@@ -31,7 +31,7 @@
 | next: backpack lights | `set_backpack_lights`, `set_all_backpack_lights` | |
 | next: head light (night vision) | `set_head_light` | |
 | next: a picture on its face | `display_image`, `clear_screen` | |
-| next: camera feed | `enable_camera` | |
+| camera | `enable_camera` in colour, OpenCV finds the charging cube's cyan | feeding's drive to the cube, cozmo1 seecube |
 | next: sensing | cliff, cube tapped, cube moved, picked up | |
 
 The Cozmo app's own clips are not in this repo (they are Anki's). They come from PyCozmo's resources

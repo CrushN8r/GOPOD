@@ -1218,7 +1218,7 @@ cozmo23() { _cozmo_say 2 kp4_test.wav; }
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|stop|home|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|stop|home|seecube|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1307,6 +1307,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       else out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore $3 $(_cozmo_meals)" 2>&1)"; fi ;;
     stop) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore_stop" 2>&1)" ;;  # it stops where it is
     home) echo "Cozmo $1: gohome"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep home" 2>&1)" ;;  # it goes back onto its charger
+    seecube) _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep seecube" 2>&1)" ;;  # its camera: is a lit cube in sight (no moving)
     meals) _cozmo_put "$h" 2>/dev/null; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep meals $(_cozmo_meals)" 2>&1)" ;;
     release)
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }

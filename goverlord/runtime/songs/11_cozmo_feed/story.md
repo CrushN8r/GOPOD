@@ -13,15 +13,16 @@ Play it: `system-play cozmo-feed` in the Brobots chat (add `dry` to try it witho
 2. **Explore:** off the charger, it asks for food (the Cozmo app's own clip), then a look around,
    short drives, swivels and the app's own searching; an edge stops it and it backs away.
 3. **A dead cube:** a cube that shows up is taken in dark. Cozmo sees it (the app's own reaction).
-4. **It energizes on its own:** one cyan corner going round, then all four full; Cozmo reacts to it
-   full and puts its lift on it.
+4. **It energizes on its own:** its four corners pulse cyan. Cozmo turns until its camera sees the
+   cyan, reacts to seeing it, drives up to it (steering to keep it in the middle), and the cube is
+   full; Cozmo reacts to it full and puts its lift on it. Not seen in a full turn: it eats where it is.
 5. **Cozmo eats it:** the app's own eating, the cube draining a corner at a time. Then it lets that
    cube go and asks for the next: hungry 2 of 4, 3 of 4, 4 of 4 - the last eat is the "fully full" one.
 6. **Go home:** every cube eaten, or its time up (`feed_seconds`, 240): back where it started and onto
    the charger. Then Cozmo 2.
 
-The Cozmos find their cubes by radio, not by sight: PyCozmo has no cube recognition through the camera,
-so Cozmo eats where it is instead of driving to the cube. A cube that never shows up is asleep or flat.
+The Cozmos find their cubes by radio, then by the camera: the charging cube's cyan (OpenCV on the T95).
+`cozmo1 seecube` checks what it sees without moving. A cube that never shows up is asleep or flat.
 
 ---
 

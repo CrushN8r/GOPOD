@@ -22,6 +22,9 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py explore S H B N  the same, hungry until it has eaten N cubes, whatever the hour
   python3 cozmo_keep.py explore_status   "COZMO_EXPLORE_STATUS_OK exploring|going home|done, home, ate N cubes"
   python3 cozmo_keep.py home         ends the explore: it goes home
+  python3 cozmo_keep.py seecube      its cubes lit cyan, its camera on 3 s: is a lit cube in sight, and how near
+                                     (no wheels, no head); the picture: seecube.jpg here. Feeding uses the same: it
+                                     turns until it sees the charging cube, then drives up to it (SEE)
   python3 cozmo_keep.py meals [H B]  "COZMO_MEALS_OK 1 of 3 today, hungry, 2 bites of 3" (meals.json here)
   python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
                                      blink C or spin C (one corner going round); finds its cubes first
@@ -123,12 +126,93 @@ def meals_line(hours=MEAL_HOURS, bites=BITES):
     return "%d of %d today, %s" % (eaten, count, hungry)
 
 
+SEE = {"near": 0.45, "last": 40.0, "turn": 0.5, "speed": 40.0, "steer": 70.0}  # the cube close enough (its width, of
+# the picture's), then the last mm straight on; a scan's turn (radians); the approach's speed (mm/s) and how hard it
+# steers to keep the cube in the middle. Colour pictures can come rolled up or down: across and width only.
+CAMERA = {"picture": None, "at": 0.0}
+
+
+def camera(cli, on=True):
+    """its camera, in colour: the newest picture kept in CAMERA."""
+    import pycozmo
+
+    def picture(c, image):
+        CAMERA["picture"], CAMERA["at"] = image, time.time()
+    if on:
+        CAMERA["picture"] = None
+        cli.add_handler(pycozmo.event.EvtNewRawCameraImage, picture)
+        CAMERA["handler"] = picture
+        cli.enable_camera(enable=True, color=True)
+    else:
+        cli.enable_camera(enable=False)
+        if CAMERA.get("handler"):
+            cli.del_handler(pycozmo.event.EvtNewRawCameraImage, CAMERA.pop("handler"))
+
+
+def lit_cube(image):
+    """a lit cyan cube in the picture: (across, -0.5 left to 0.5 right; its width and its bottom, of the
+    picture's), or None."""
+    import cv2
+    import numpy as np
+    if image is None:
+        return None
+    rgb = np.array(image.convert("RGB"))
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+    mask = cv2.inRange(hsv, (75, 90, 110), (105, 255, 255))
+    mask = cv2.dilate(mask, np.ones((3, 3), np.uint8), iterations=2)
+    found = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[-2]
+    if not found:
+        return None
+    x, y, w, h = cv2.boundingRect(max(found, key=cv2.contourArea))
+    if w * h < 20:
+        return None
+    width, height = rgb.shape[1], rgb.shape[0]
+    return ((x + w / 2) / width - 0.5, w / width, (y + h) / height)
+
+
+def look_for_cube(seconds=1.0):
+    """the newest pictures for that long: the lit cube in one of them, or None."""
+    end, seen = time.time() + seconds, None
+    while time.time() < end and seen is None:
+        seen = lit_cube(CAMERA["picture"])
+        time.sleep(0.1)
+    return seen
+
+
+def see_cube(cli):
+    """seecube: its cubes lit cyan, the camera on for 3 s - what it sees (no wheels, no head); seecube.jpg here."""
+    from pycozmo import protocol_encoder as p
+    import pycozmo
+    found = find_cubes(cli)
+    cyan = pycozmo.lights.Color(rgb=(0, 215, 215)).to_int16()
+    for slot in found:
+        cli.conn.send(p.CubeId(object_id=slot))
+        cli.conn.send(p.CubeLights(states=(p.LightState(on_color=cyan, off_color=cyan),) * 4))
+    camera(cli)
+    try:
+        seen = look_for_cube(3.0)
+        if CAMERA["picture"] is not None:
+            CAMERA["picture"].save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seecube.jpg"))
+    finally:
+        camera(cli, False)
+        for slot in found:
+            cli.conn.send(p.CubeId(object_id=slot))
+            cli.conn.send(p.CubeLights(states=(p.LightState(),) * 4))
+    if CAMERA["picture"] is None:
+        return "COZMO_SEECUBE_OK no picture from the camera, %d cube(s) lit" % len(found)
+    if seen is None:
+        return "COZMO_SEECUBE_OK no lit cube in sight, %d cube(s) lit" % len(found)
+    return "COZMO_SEECUBE_OK a lit cube %s, %.0f%% of the picture wide (close at %.0f%%)" % (
+        "ahead" if abs(seen[0]) < 0.1 else ("left" if seen[0] < 0 else "right"), seen[1] * 100, SEE["near"] * 100)
+
+
 def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     """free play: looks around, short drives and swivels, backs away from an edge; a pick-up ends it.
     Cubes it holds are let go first, so every cube shows up. Hungry (a meal is due, or feast: until it has
     eaten that many cubes, whatever the hour), the Cozmo app's own feeding plays: it asks for food and
-    searches; a cube that shows up is taken in dark, charges up on its own (cyan, going round, then full),
-    Cozmo reacts to it full, puts its lift on it and eats it (the cube drains), then lets it go so the
+    searches; a cube that shows up is taken in dark and charges up on its own (cyan, pulsing); Cozmo turns
+    until its camera sees it, drives up to it, reacts to it full, puts its lift on it and eats it (the cube
+    drains) - not seen, it eats where it is - then lets it go so the
     next can come. A meal is the bites; full, cubes stay dark. At the end it goes home: back to where it
     started, and onto the charger if it started on it. explore_stop: it stops where it is; home: it goes home."""
     import math
@@ -138,6 +222,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     from pycozmo.robot import RobotStatusFlag as flag
     stop, edge = EXPLORE["stop"], threading.Event()
     cyan = pycozmo.lights.Color(rgb=(0, 215, 215)).to_int16()
+    dim = pycozmo.lights.Color(rgb=(0, 90, 90)).to_int16()
     solid, dark = p.LightState(on_color=cyan, off_color=cyan), p.LightState()
     ready, eaten = [], set()  # cubes found, waiting to be eaten; the ones eaten (factory id)
     EXPLORE.update(eaten=0, state="exploring", home=False)
@@ -182,13 +267,59 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
             if pkt.object_id not in ready:
                 ready.append(pkt.object_id)
 
-    def feed(slot):  # the app's own feeding, the cube charging on its own
-        cli.stop_all_motors()
+    def go_to_cube():  # turns, looking for the lit cube; seen, the app's own "sees it", then drives up to it
+        cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
+        cli.set_head_angle(-0.25)
+        time.sleep(0.5)
+        seen = look_for_cube(1.0)
+        turns = 0
+        while seen is None and turns < int(2 * math.pi / SEE["turn"]) + 1 and not stop.is_set():
+            turn_to(cli.pose.rotation.angle_z.radians + SEE["turn"], 3.0)
+            turns += 1
+            seen = look_for_cube(1.0)
+        if seen is None:
+            return False
         native("anim_energy_cubereact", "anim_energy_cubedown_01")  # sees the cube
-        # it charges: one cyan corner going round, fading on and off, then all four full
-        light(slot, (p.LightState(on_color=cyan, off_color=0, on_frames=15, transition_on_frames=30,
-                                  transition_off_frames=30),) + (dark,) * 3, turn=8)
-        time.sleep(4.0)
+        cli.set_head_angle(-0.25)
+        lost, side, end = 0, 0.0, time.time() + 30
+        while time.time() < end and not edge.is_set() and not stop.is_set():
+            seen = lit_cube(CAMERA["picture"])
+            if seen is None:  # out of sight: a little turn the way it went
+                lost += 1
+                if lost > 12:
+                    break
+                v = 30 if side >= 0 else -30
+                cli.drive_wheels(v, -v)
+                time.sleep(0.15)
+                cli.stop_all_motors()
+                time.sleep(0.15)
+                continue
+            lost, side = 0, seen[0]
+            if seen[1] >= SEE["near"]:  # close: the last bit straight on, to its lift
+                cli.drive_wheels(SEE["speed"], SEE["speed"])
+                t = time.time() + SEE["last"] / SEE["speed"]
+                while time.time() < t and not edge.is_set():
+                    time.sleep(0.05)
+                break
+            turn = SEE["steer"] * seen[0]
+            cli.drive_wheels(SEE["speed"] + turn, SEE["speed"] - turn)
+            time.sleep(0.1)
+        cli.stop_all_motors()
+        edge.clear()
+        return lost == 0
+
+    def feed(slot):  # the app's own feeding: the cube charges on its own, Cozmo goes to it and eats it
+        cli.stop_all_motors()
+        # it charges: all four corners cyan, pulsing, so the camera can find it
+        light(slot, (p.LightState(on_color=cyan, off_color=dim, on_frames=10, off_frames=10, transition_on_frames=15,
+                                  transition_off_frames=15),) * 4)
+        camera(cli)
+        try:
+            found = go_to_cube()
+        finally:
+            camera(cli, False)
+        if not found:  # not in sight: it eats where it is
+            native("anim_energy_cubereact", "anim_energy_cubedown_01")
         light(slot, (solid,) * 4)
         native("anim_energy_cubereact", "anim_energy_cubedone_01")  # the cube is full
         native("anim_energy_liftoncube", "anim_energy_liftoncube_01")
@@ -434,6 +565,8 @@ def do(cli, what, arg=()):
             EXPLORE["thread"].join(5)
     elif what == "cubes":
         return cubes(cli, *(arg[:2] or ["food"]))
+    elif what == "seecube":
+        return see_cube(cli)
     elif what in ("anim", "anim_ready"):
         frames = animation(*arg)
         if frames is None:
