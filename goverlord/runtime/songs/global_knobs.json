@@ -11,9 +11,11 @@
     "forward": {"cm": 10},
     "stop": {},
     "night_vision": {"setting": "on"},
+    "distance": {"cm": 30, "seconds": 10},
+    "sees": {"what": "person", "seconds": 10},
     "wheel_nudge": {"hold_seconds": 0.5},
     "stir": {"hold_seconds": 1.0},
-    "explore": {"seconds": 60}
+    "explore": {"seconds": 60, "meal_hours": "7,12,17", "bites": 3}
   },
   "runner": {
     "connection_pass_timeout_seconds": 15,

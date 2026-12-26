@@ -12,9 +12,12 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py swivel V S   turns on the spot: the left track's mm/s, seconds
   python3 cozmo_keep.py anim F C     the Cozmo app's own animation C, from anims/F.bin, played fully;
                                      anim_ready F C - made ready, not played
-  python3 cozmo_keep.py explore S    explores for S seconds, on its own: looks around, short drives and
-                                     swivels, backs away from an edge; cubes it finds light up, and a
-                                     cube shaken until solid blue is food - happy eyes and a munch; explore_stop ends it
+  python3 cozmo_keep.py explore S [H B]  explores for S seconds, on its own: looks around, short drives and
+                                     swivels, backs away from an edge; explore_stop ends it. Hungry (a meal is due:
+                                     H, its meal hours, "7,12,17"), the cubes it finds are food: each shake lights a
+                                     corner, solid blue is a bite - happy eyes and a munch; B bites (3) are a meal, then
+                                     every cube goes dark. Full, its cubes stay dark - no cube left on to drain
+  python3 cozmo_keep.py meals [H B]  "COZMO_MEALS_OK 1 of 3 today, hungry, 2 bites of 3" (meals.json here)
   python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
                                      blink C or spin C (one corner going round); finds its cubes first
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
@@ -83,11 +86,42 @@ def play_animation(cli, frames):
 
 
 EXPLORE = {"stop": threading.Event(), "thread": None}
+MEALS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meals.json")  # today's meals and bites
+MEAL_HOURS, BITES = "7,12,17", 3
 
 
-def explore(cli, seconds):
+def meals(hours=MEAL_HOURS, bites=BITES, ate=0):
+    """today's meals: (meals eaten, meals due by now, bites into this one) - ate: bites to add first."""
+    import json
+    today = time.strftime("%Y-%m-%d")
+    try:
+        with open(MEALS) as f:
+            m = json.load(f)
+    except (OSError, ValueError):
+        m = {}
+    if m.get("day") != today:
+        m = {"day": today, "meals": 0, "bites": 0}
+    due = sum(1 for h in str(hours).split(",") if h.strip() and time.localtime().tm_hour >= int(h))
+    if ate and m["meals"] < due:
+        m["bites"] += ate
+        if m["bites"] >= int(bites):
+            m["meals"], m["bites"] = m["meals"] + 1, 0
+        with open(MEALS, "w") as f:
+            json.dump(m, f)
+    return m["meals"], due, m["bites"]
+
+
+def meals_line(hours=MEAL_HOURS, bites=BITES):
+    eaten, due, bit = meals(hours, bites)
+    count = len([h for h in str(hours).split(",") if h.strip()])
+    hungry = "hungry, %d bite%s of %s" % (bit, "" if bit == 1 else "s", bites) if eaten < due else "full"
+    return "%d of %d today, %s" % (eaten, count, hungry)
+
+
+def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES):
     """free play: look around, drive a little, swivel; an edge or a pick-up stops the wheels and it
-    backs away; a cube that shows up is connected, and shaken until solid blue, it's food."""
+    backs away; a cube that shows up is connected. Hungry, a cube shaken until solid blue is a bite;
+    a meal's bites eaten, every cube goes dark. Full, they stay dark."""
     import random
     import pycozmo
     from pycozmo import protocol_encoder as p
@@ -114,14 +148,18 @@ def explore(cli, seconds):
             if all(o["factory_id"] != pkt.factory_id for o in cli.connected_objects.values()):
                 cli.conn.send(p.ObjectConnect(factory_id=pkt.factory_id, object_id=len(cli.connected_objects) % 3))
 
+    def hungry():
+        eaten, due, _ = meals(hours, bites)
+        return eaten < due
+
     def on_connected(c, pkt):  # found: dark, waiting to be shaken
         if pkt.connected:
             shakes[pkt.object_id] = 0
             light(pkt.object_id, 0)
 
-    def on_shake(c, pkt):  # each shake lights one more corner; solid blue, it's food: happy eyes, a munch
+    def on_shake(c, pkt):  # hungry: each shake lights one more corner; solid blue, it's food: happy eyes, a munch
         slot, now = pkt.object_id, time.time()
-        if now - last.get(slot, 0) < 0.3:
+        if now - last.get(slot, 0) < 0.3 or not hungry():
             return
         last[slot] = now
         shakes[slot] = shakes.get(slot, 0) + 1
@@ -136,6 +174,11 @@ def explore(cli, seconds):
             time.sleep(0.25)
         shakes[slot] = 0
         light(slot, 0)  # eaten: dark again, ready for the next feed
+        before = meals(hours, bites)[0]
+        if meals(hours, bites, ate=1)[0] > before:  # the meal's done: every cube dark, nothing left on
+            for other in list(cli.connected_objects):
+                shakes[other] = 0
+                light(other, 0)
 
     handlers = [(pycozmo.event.EvtCliffDetectedChange, on_edge), (pycozmo.event.EvtRobotPickedUpChange, on_pickup),
                 (p.ObjectAvailable, on_cube), (p.ObjectConnectionState, on_connected), (p.ObjectMoved, on_shake), (p.ObjectTapped, on_shake)]
@@ -271,8 +314,9 @@ def do(cli, what, arg=()):
     elif what == "explore":  # runs on its own; explore_stop ends it early
         if EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive():
             return "COZMO_EXPLORE_OK already exploring, battery %.2f V" % cli.battery_voltage
-        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0), daemon=True)
+        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0, *arg[1:3]), daemon=True)
         EXPLORE["thread"].start()
+        return "COZMO_EXPLORE_OK meals %s, battery %.2f V" % (meals_line(*arg[1:3]), cli.battery_voltage)
     elif what == "explore_stop":
         EXPLORE["stop"].set()
         if EXPLORE["thread"] is not None:
@@ -607,6 +651,9 @@ def main():
         return
     if what == "looks":
         print(" ".join(LOOKS))
+        return
+    if what == "meals":
+        print("COZMO_MEALS_OK " + meals_line(*sys.argv[2:4]))
         return
     if what == "release":
         open(RELEASED, "w").close()

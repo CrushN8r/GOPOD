@@ -1685,7 +1685,7 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
     return entry
 
 
-_WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "swivel", "sideways", "forward", "stop", "night_vision", "animation", "picture"}
+_WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "swivel", "sideways", "forward", "stop", "night_vision", "distance", "sees", "animation", "picture"}
 
 
 STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4", "spot5", "spot6", "robots", "scout1", "scout2"}  # a spot: the robot standing there (a song's lineup)
@@ -1695,7 +1695,7 @@ STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
                    "djent": "djent",
                    "line": "pause", "system": "system_line", "look": "look", "explore": "explore",
-                   "swivel": "swivel", "sideways": "sideways", "forward": "forward", "stop": "stop", "nightvision": "night_vision", "dizzy": "animation"}
+                   "swivel": "swivel", "sideways": "sideways", "forward": "forward", "stop": "stop", "nightvision": "night_vision", "distance": "distance", "sees": "sees", "dizzy": "animation"}
 STEP_NAME_THINKING = [("thinking", "")]
 STEP_NAME_SOUNDS = {"danger": "danger", "grunge": "grunge", "djent3b": "djent3b"}
 _STEP_NAME_RE = re.compile(r"^(.*)_(\d{4})$")

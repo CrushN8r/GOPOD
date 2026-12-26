@@ -1,6 +1,6 @@
 # Scouts
 
-- **summary:** The guards' Moorebot Scouts: move (swivel, sideways, forward or back, stop), night vision, play a sound on a Scout's speaker, record its mic, and the Scout's whole ROS list - the one place it's kept.
+- **summary:** The guards' Moorebot Scouts: move (swivel, sideways, forward or back, stop), night vision, its distance sensor and its own AI, play a sound on a Scout's speaker, record its mic, and the Scout's whole ROS list - the one place it's kept.
 
 ---
 
@@ -10,6 +10,8 @@
 2. `scout_play.py` - a sound on the Scout's speaker.
 3. `scout_record.py` - the Scout's mic.
 4. `scout_ros.py` - the ROS plumbing they share.
+5. `scout_sense.py` - its distance clear ahead and what its own AI sees; a song's wait on either (the blocks
+   "waits until something is ... cm ahead" and "waits until its AI sees ...").
 
 ## The Scout's controls GOPOD uses, and can use next
 
@@ -23,9 +25,9 @@
 | its camera | `/CoreNode/jpg`, `/CoreNode/h264` |
 | its mic | `/CoreNode/aac` |
 | lights on (next) | `/led_all_on`, `/CoreNode/adjust_light` |
-| distance ahead (next) | `/SensorNode/tof` |
+| distance ahead | `/SensorNode/tof` |
 | battery (next) | `/SensorNode/simple_battery_status` |
-| sees a person, cat or dog (next) | `/CoreNode/obj` |
+| sees a person, cat or dog | `/CoreNode/obj` |
 | sees motion (next) | `/CoreNode/motion` |
 | sees its charger (next) | `/CoreNode/chargingPile` |
 | go home to its charger (next) | `/CoreNode/going_home_status`, `/navBackup`, `/CoreNode/backing_up` |

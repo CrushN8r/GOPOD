@@ -4,6 +4,10 @@ own AI sees (person, cat, dog...), if its detection is on. Prints one JSON line:
 {"cm": 34, "sees": "person"} - cm null with no good reading, sees "" with nothing seen.
 
 usage: scout_sense.py <scout address> [seconds to watch for a sighting, default 2]
+
+A song's wait (prints SCOUT_SENSE_OK either way - the song goes on when it's met or the time is up):
+  scout_sense.py <scout address> distance <cm> <seconds>   until something is that close ahead
+  scout_sense.py <scout address> sees <what> <seconds>     until its AI sees it (person, cat, dog, anything)
 """
 import json
 import math
@@ -11,6 +15,7 @@ import re
 import socket
 import struct
 import sys
+import time
 import xmlrpc.client
 
 import scout_ros as r
@@ -63,8 +68,33 @@ def sighting(b):
     return b[16:16 + n].decode("utf-8", "replace").strip()
 
 
+def wait(node, kind, want, seconds):
+    """read until it's met or the time is up; the last reading either way."""
+    end = time.monotonic() + seconds
+    while True:
+        left = max(0.5, end - time.monotonic())
+        if kind == "distance":
+            cm = distance_cm(read_one(node, "/SensorNode/tof", min(2, left)))
+            if cm is not None and cm <= float(want):
+                return True, f"something {cm} cm ahead"
+            seen = f"clear ahead ({cm} cm)" if cm is not None else "no distance reading"
+        else:
+            sees = sighting(read_one(node, "/CoreNode/obj", min(2, left)))
+            if sees and (want == "anything" or sees.lower() == want.lower()):
+                return True, f"sees {sees}"
+            seen = f"saw {sees}" if sees else "saw nothing"
+        if time.monotonic() >= end:
+            return False, seen
+        time.sleep(0.2)
+
+
 def main():
     host = sys.argv[1]
+    if len(sys.argv) > 2 and sys.argv[2] in ("distance", "sees"):
+        kind, want, seconds = sys.argv[2], sys.argv[3], float(sys.argv[4])
+        met, seen = wait(r.Node(host, name="/gopod_sense"), kind, want, seconds)
+        print(f"SCOUT_SENSE_OK {kind} {'met' if met else 'time up'}: {seen}")
+        return
     watch = float(sys.argv[2]) if len(sys.argv) > 2 else 2.0
     node = r.Node(host, name="/gopod_sense")
     out = {"cm": distance_cm(read_one(node, "/SensorNode/tof", 5)),

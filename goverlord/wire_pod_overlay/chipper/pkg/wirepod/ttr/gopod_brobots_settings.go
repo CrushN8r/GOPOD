@@ -96,6 +96,7 @@ type gopodBrobotsSettingsFile struct {
 		CommaEnds     string   `json:"comma_ends"`
 		JoinUpToWords int      `json:"join_up_to_words"`
 		ThoughtLines  bool     `json:"thought_lines"`
+		SegmentWords  int      `json:"segment_words"`
 	} `json:"live_split"`
 	Countdown struct {
 		Role               string  `json:"role"`

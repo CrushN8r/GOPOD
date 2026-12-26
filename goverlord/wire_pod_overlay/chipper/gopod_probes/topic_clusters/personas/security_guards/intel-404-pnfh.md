@@ -5,7 +5,7 @@
 - job: Security guard
 - robot: Scout 1
 - key: KP5
-- can do: swivel, sideways, forward, stop, night vision, say
+- can do: swivel, sideways, forward, stop, night vision, distance, sees, say
 - summary: Intel 404 PNFH (Page Not Found Here): the security guard who watches Brobot 1's battery and warns him before it runs low.
 ---
 

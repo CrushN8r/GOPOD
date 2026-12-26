@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"encoding/json"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -242,6 +243,13 @@ func gopodChatFeedAddEventTurn(who, to, by, via, text string, turn int64) {
 	gopodChatFeedAddEventAs(who, to, "", by, via, text, turn)
 }
 
+// gopodFeedSaysWords: a Brobot's feed line is his words, not a page cue (a sound file, "noticesay:..." and the like).
+var gopodFeedCueRe = regexp.MustCompile(`^(?:/|[a-z_]+:)`)
+
+func gopodFeedSaysWords(text string) bool {
+	return !gopodFeedCueRe.MatchString(text) && !strings.Contains(text, "|")
+}
+
 // gopodChatFeedAddEventAs: a line to a Brobot body, with the persona it reaches on him (to_as) -
 // given by the line itself, or "" for the persona answering from him now.
 func gopodChatFeedAddEventAs(who, to, toAs, by, via, text string, turn int64) {
@@ -265,6 +273,9 @@ func gopodChatFeedAddEventAs(who, to, toAs, by, via, text string, turn int64) {
 	}
 	if who == "Brobot 1" || who == "Brobot 2" {
 		gopodLastBrobotFeed.Store(who, event.ID)
+		if gopodFeedSaysWords(text) {
+			event.Text = gopodBubbleSegments(text)
+		}
 	}
 	gopodFeedJournal(event)
 	if via != gopodFeedLiveVia {

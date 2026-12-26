@@ -18,7 +18,7 @@
 4. mouths, the same on Brobot 1, then Brobot 2
 5. vcube1 / vcube2, Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
 6. vcubes, the same on Vector cube 1, then Vector cube 2
-7. allcubes off, every cube's lights off: both Cozmos' cubes, then both Vector cubes
+7. allcubes off, every cube's lights off: the Cozmos' cubes (four, up to three on a Cozmo at once), then the one Vector cube
 8. gohome, the Brobots back to their chargers by themselves (Vector's own dock move, best with the charger in sight): [1|2]; gohome off [1|2] drives off it
 
 ## From the chat

@@ -3,7 +3,7 @@ const tools = (types) => ({ kind: "flyoutToolbox", contents: types.map((type) =>
 const workspace = Blockly.inject("blocks", {
   media: "blockly/media/", trashcan: true, sounds: false, zoom: { controls: true, startScale: 1 },
   move: { scrollbars: true, drag: true, wheel: true },
-  toolbox: tools(["part", "persona", "shelf_song", "together", "wake", "arm_cue", "nod", "animation", "swivel", "sideways", "forward", "stop", "night_vision", "wave", "wait", "say", "ready", "host_say", "cozmo_look", "system_step", "keep_delete"]),
+  toolbox: tools(["part", "persona", "shelf_song", "together", "wake", "arm_cue", "nod", "animation", "swivel", "sideways", "forward", "stop", "night_vision", "distance", "sees", "wave", "wait", "say", "ready", "host_say", "cozmo_look", "system_step", "keep_delete"]),
 });
 workspace.addChangeListener(Blockly.Events.disableOrphans);
 const KEY = "gopod_blocks_opener";
@@ -160,7 +160,7 @@ el("run").onclick = async () => {
 };
 // Try one block live: right-click a robot's block - it plays on its robot alone, through Run's own song
 // engine, after a yes here. Stop ends it the same way.
-const TRY = ["wake", "arm_cue", "nod", "animation", "swivel", "sideways", "forward", "stop", "night_vision", "wave", "say", "cozmo_look"];
+const TRY = ["wake", "arm_cue", "nod", "animation", "swivel", "sideways", "forward", "stop", "night_vision", "distance", "sees", "wave", "say", "cozmo_look"];
 Blockly.ContextMenuRegistry.registry.register({
   id: "gopod_try_block", scopeType: Blockly.ContextMenuRegistry.ScopeType.BLOCK, weight: -1,
   displayText: "Try this block live",

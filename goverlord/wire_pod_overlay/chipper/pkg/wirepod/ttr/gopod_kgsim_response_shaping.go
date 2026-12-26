@@ -904,6 +904,34 @@ func gopodThoughtBreaks(text string) string {
 	return text
 }
 
+// gopodBubbleSegments: a Brobot's bubble, one response segment to a line (thought_lines) - a segment
+// ends at the first sentence end once it has live_split.segment_words words; a short sentence joins
+// the next. Only the bubble's lines change: no pause pieces added, so speech and highlighting stay.
+var gopodSegmentEndRe = regexp.MustCompile(`[.!?\x{2026}]["'\x{201D})]*([ \t]+)\x{2063}?(?:\p{Lu}|["'\x{201C}\d])`)
+
+func gopodBubbleSegments(text string) string {
+	n := gopodBrobotsSettings.LiveSplit.SegmentWords
+	if !gopodBrobotsSettings.LiveSplit.ThoughtLines || n <= 0 {
+		return text
+	}
+	var b strings.Builder
+	from, last := 0, 0
+	for _, m := range gopodSegmentEndRe.FindAllStringSubmatchIndex(text, -1) {
+		seg := text[from:m[2]]
+		if i := strings.LastIndex(seg, "\n"); i >= 0 {
+			seg = seg[i+1:]
+		}
+		if len(strings.Fields(strings.ReplaceAll(seg, "\u2063", " "))) < n {
+			continue
+		}
+		b.WriteString(text[last:m[2]])
+		b.WriteString("\n")
+		last, from = m[3], m[3]
+	}
+	b.WriteString(text[last:])
+	return b.String()
+}
+
 // No web addresses or links in a reply.
 var gopodWebLinkPattern = regexp.MustCompile(`(?i)(?:https?://|www\.)[^\s]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|ca|io|co|tv|app|ly|me|gg|us|uk|info|biz)\b(?:/[^\s]*)?`)
 var gopodLinkTailPattern = regexp.MustCompile(`[.,!?;:)\]]+$`)

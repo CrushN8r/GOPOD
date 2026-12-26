@@ -15,7 +15,8 @@
     "sentence_ends": ".!?",
     "comma_ends": ",",
     "join_up_to_words": 0,
-    "thought_lines": true
+    "thought_lines": true,
+    "segment_words": 9
   },
   "countdown": {
     "role": "Countdown",

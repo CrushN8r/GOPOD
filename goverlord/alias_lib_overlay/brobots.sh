@@ -1218,7 +1218,7 @@ cozmo23() { _cozmo_say 2 kp4_test.wav; }
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|stop|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1241,6 +1241,7 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
     count="${w% *}"; w="${w#* }"
     if [ "$w" = sleep ]; then echo "$label: sleep $count s"; sleep "$count"; continue; fi
     if [[ " $looks " == *" $w "* ]]; then _cozmo_look "$n" "$w" "$count" || return 1; continue; fi
+    if [ "$w" = explore ]; then _cozmo_step "$n" explore "$count" || return 1; continue; fi  # its number: seconds
     for ((i = 0; i < count; i++)); do "_${kind}_step" "$n" "$w" || return 1; done
   done
 }
@@ -1271,6 +1272,12 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       echo "Cozmo $1: asleep - lift its arm up and down until its face shows the network screen, then run this again"; return 1 ;;
     nod|arm) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep ${2}1 $(_cozmo_golden "$2")" 2>&1)" ;;
     mouth) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep mouth" 2>&1)" ;;
+    explore)  # on its own for N seconds (60 when no number); hungry, its cubes are food - a meal is 3 solid blue cubes
+      _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
+      [ "${3:-1}" = 1 ] && set -- "$1" "$2" 60
+      out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore $3 $(_cozmo_meals)" 2>&1)" ;;
+    stop) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore_stop" 2>&1)" ;;
+    meals) _cozmo_put "$h" 2>/dev/null; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep meals $(_cozmo_meals)" 2>&1)" ;;
     release)
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       for i in 1 2 3 4 5 6 7 8; do
@@ -1304,6 +1311,13 @@ _cozmo_join() {  # <bridge> - joins the Cozmo's Wi-Fi if it dropped off (a bridg
 
 _cozmo_fresh() {  # <bridge> - its running helper is the file there, else started again from it
   ssh -n $_cozmo_ssh_opts "$1" "cd .gopod_cozmo && now=\$(md5sum < cozmo_keep.py) && if ! pgrep -f '[c]ozmo_keep.py serve' >/dev/null || [ \"\$now\" != \"\$(cat running.md5 2>/dev/null)\" ]; then pkill -f '[c]ozmo_keep.py serve'; echo \"\$now\" > running.md5; m=serve; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null & fi" 2>/dev/null
+}
+
+_cozmo_meals() {  # its meal hours and bites to a meal (global_knobs.json, moves.explore)
+  python3 -c '
+import json, sys
+m = json.load(open(sys.argv[1]))["moves"]["explore"]
+print(m["meal_hours"], m["bites"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json"
 }
 
 _cozmo_golden() {  # the wave call's "speed hold" for nod or arm
@@ -1364,9 +1378,9 @@ gohome() {
 vcube1() { _vcube 1 "$@"; }
 vcube2() { _vcube 2 "$@"; }
 vcubes() { vcube1 "$@"; vcube2 "$@"; }   # one after the other
-allcubes() {  # allcubes off - every cube off: both Cozmos' cubes, then both Vector cubes
+allcubes() {  # allcubes off - every cube off: the Cozmos' cubes, then the one Vector cube (Brobot 1's)
   [ "$1" = off ] || { echo "allcubes off"; return 1; }
-  cubes off; vcubes off
+  cubes off; vcube1 off
 }
 
 # cubes - the Cozmo cubes' lights: off | food (solid blue) | red green blue white yellow purple cyan pink | blink [colour] | spin [colour] - add 1 or 2 for one Cozmo's cubes, else both

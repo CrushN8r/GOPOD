@@ -26,9 +26,10 @@ from knobs_envelope_001 import load_global_knobs
 CHIPPER = Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper"
 CARDS_TOOL = CHIPPER / "gopod_probes/tools/blocks_personas_001.py"
 SCOUT_TOOL = CHIPPER / "gopod_probes/tools/scouts/scout_move.py"
+SENSE_TOOL = CHIPPER / "gopod_probes/tools/scouts/scout_sense.py"
 ALL = "all_robots"
 # a song step's note -> the command, as the cards say it
-NOTES = {"animation": "animation", "arm_cue": "arm lift", "nod": "nod", "look": "look", "swivel": "swivel", "sideways": "sideways", "night_vision": "night vision", "explore": "explore", "forward": "forward", "stop": "stop"}
+NOTES = {"animation": "animation", "arm_cue": "arm lift", "nod": "nod", "look": "look", "swivel": "swivel", "sideways": "sideways", "night_vision": "night vision", "explore": "explore", "forward": "forward", "stop": "stop", "distance": "distance", "sees": "sees"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -124,6 +125,12 @@ def _scout(bot, *words):
     return _run([sys.executable, str(SCOUT_TOOL), host, *map(str, words)]) if host else {"ok": False, "error": "no address in local_config"}
 
 
+def _sense(bot, *words):
+    """a Scout's wait on its senses: until met or the time is up - the song goes on either way."""
+    host = address(bot)
+    return _run([sys.executable, str(SENSE_TOOL), host, *map(str, words)]) if host else {"ok": False, "error": "no address in local_config"}
+
+
 def _pace(command, bot):
     return settings()["robot_moves"][command][bot["body"]]
 
@@ -178,7 +185,9 @@ HOW = {
     "forward": {"Scout": lambda bot, step, go: _scout(bot, "forward", step["cm"], _pace("forward", bot)["m_s"])},
     "stop": {"Scout": lambda bot, step, go: _scout(bot, "stop")},
     "night vision": {"Scout": lambda bot, step, go: _scout(bot, "night_vision", step["setting"])},
-    "explore": {"Cozmo": lambda bot, step, go: _cozmo(bot, "explore", step["seconds"])},
+    "distance": {"Scout": lambda bot, step, go: _sense(bot, "distance", step["cm"], min(55, step["seconds"]))},
+    "sees": {"Scout": lambda bot, step, go: _sense(bot, "sees", step["what"], min(55, step["seconds"]))},
+    "explore": {"Cozmo": lambda bot, step, go: _cozmo(bot, "explore", step["seconds"], step["meal_hours"], step["bites"])},
 }
 
 

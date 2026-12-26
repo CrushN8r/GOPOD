@@ -23,7 +23,7 @@
 | face looks | the procedural face | looks block |
 | a sound | `play_audio`, `set_volume` | the interns' voices |
 | cube lights | cube `CubeLights` | cubes alias, Explore's food |
-| explore | drive, cliff stop, cube shake | Explore song, explore block |
+| explore | drive, cliff stop, cube shake; meals (meals.json on its bridge) | Explore song, explore block, cozmo1 explore |
 | next: drive forward or back | `drive_straight` | |
 | next: drive a curve | `drive_arc` | |
 | next: go to a spot | `go_to_pose` | |

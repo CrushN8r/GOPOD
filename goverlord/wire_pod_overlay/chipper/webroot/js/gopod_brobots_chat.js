@@ -650,7 +650,7 @@
             return (item.gap && i > 0 ? "<span class=\"thought-gap\"></span>" : "") + "<span class=\"brobot-say\">" + bubbleLinks(piece)
               .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
               .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
-              .replace(/\n+/g, "<br>") + "</span>";
+              .replace(/\n+/g, "<span class=\"thought-gap\"></span>") + "</span>";
           }).join(" ");
           return ("<div class=\"brobot-bubble-line\">" + marked + "</div>").replace(/\u0000(\d+)\u0000/g, function (m, n) { return math[+n]; });
         }

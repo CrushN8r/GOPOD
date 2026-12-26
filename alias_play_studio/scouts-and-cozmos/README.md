@@ -24,7 +24,11 @@
     and run “sh /root/gopod_t95_role.sh 2” on it (box 2, Cozmo 2).
 14. The cubes' lights: “cubes food” - every cube solid blue; “cubes off”; “cubes red” (green, blue, white, yellow, purple, cyan, pink);
     “cubes blink red”, “cubes spin green” (one corner going round). Add 1 or 2 for one Cozmo's cubes: “cubes off 2”.
-15. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
+15. Cozmo-Explore: “cozmo1 explore” - Cozmo 1 explores on its own for 60 s (“cozmo1 120 explore” for 120 s),
+    “cozmo1 stop” ends it. It gets hungry 3 meals a day (7, 12 and 17 o'clock): hungry, the cubes it finds are food -
+    shake one until it's solid blue, that's a bite; 3 bites are a meal, then every cube goes dark. Full, its cubes stay
+    dark, so none is left on to drain. “cozmos meals” - how many each has eaten today.
+16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
     each one's address, which Wi-Fi it's on, and whether it answers.
 
 ## Steps

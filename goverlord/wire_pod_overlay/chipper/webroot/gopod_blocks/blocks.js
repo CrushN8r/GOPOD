@@ -54,6 +54,8 @@ Blockly.defineBlocksWithJsonArray([
   { type: "forward", message0: "%1 move %2 %3 cm", args0: [robot(can("forward")), { type: "field_dropdown", name: "WAY", options: [["forward", "forward"], ["back", "back"]] }, { type: "field_number", name: "N", value: 10, min: 1, max: 100 }], ...link, colour: 210 },
   { type: "stop", message0: "%1 stop", args0: [robot(can("stop"))], ...link, colour: 210 },
   { type: "night_vision", message0: "%1 night vision %2", args0: [robot(can("night vision")), { type: "field_dropdown", name: "SETTING", options: [["on", "on"], ["off", "off"], ["by itself", "auto"]] }], ...link, colour: 210 },
+  { type: "distance", message0: "%1 waits until something is %2 cm ahead, up to %3 seconds", args0: [robot(can("distance")), { type: "field_number", name: "N", value: 30, min: 5, max: 200 }, { type: "field_number", name: "S", value: 10, min: 1, max: 55 }], ...link, colour: 160, tooltip: "its distance sensor: the song goes on when something is that close, or when the time is up" },
+  { type: "sees", message0: "%1 waits until its AI sees %2, up to %3 seconds", args0: [robot(can("sees")), { type: "field_dropdown", name: "WHAT", options: [["a person", "person"], ["a cat", "cat"], ["a dog", "dog"], ["anything", "anything"]] }, { type: "field_number", name: "S", value: 10, min: 1, max: 55 }], ...link, colour: 160, tooltip: "its own AI (its detection on): the song goes on when it sees it, or when the time is up" },
   { type: "wave", message0: "wave call: %1 down the line and back", args0: [{ type: "field_dropdown", name: "MOVE", options: [["nods", "nod"], ["arm lifts", "arm_cue"]] }], ...link, colour: 210 },
   { type: "wait", message0: "wait %1 seconds", args0: [{ type: "field_number", name: "S", value: 1, min: 0, max: 60 }], ...link, colour: 120 },
   { type: "say", message0: "%1 says %2", args0: [robot(BROBOTS), words("Hello!")], ...link, colour: 290 },
@@ -116,6 +118,8 @@ function toSong(workspace) {
       else if (b.type === "forward") add("forward", who, { cm: b.getFieldValue("N") * (b.getFieldValue("WAY") === "back" ? -1 : 1) });
       else if (b.type === "stop") add("stop", who);
       else if (b.type === "night_vision") add("night_vision", who, { setting: b.getFieldValue("SETTING") });
+      else if (b.type === "distance") add("distance", who, { cm: b.getFieldValue("N"), seconds: b.getFieldValue("S") });
+      else if (b.type === "sees") add("sees", who, { what: b.getFieldValue("WHAT"), seconds: b.getFieldValue("S") });
       else if (b.type === "host_say") add("system_line", "brobot_1", { who }, text);
       else if (b.type === "system_step") add("system_step", "goverlord", { what: b.getFieldValue("WHAT") });
       else if (b.type === "keep_delete") add("keep_delete", "goverlord");
