@@ -5,6 +5,7 @@
     "recent_minutes": 10,
     "lookup_max": 4,
     "lookup_decide_max": 2,
+    "lookup_depth_weight": 1,
     "lookup_chars": 600,
     "lookup_chain_max": 10,
     "lookup_drill_lines": 3,

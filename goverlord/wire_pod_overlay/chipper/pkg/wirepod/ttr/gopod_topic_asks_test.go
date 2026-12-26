@@ -75,6 +75,25 @@ func TestBrobotAsksPageMatches(t *testing.T) {
 	}
 }
 
+// TOUR.md is the reminder ride, as the chapters are now (GOPOD_WRITE_ASKS=1 writes it again).
+func TestTourPageMatches(t *testing.T) {
+	path := filepath.Join(gopodRepoRoot(), "TOUR.md")
+	if _, err := os.Stat(filepath.Join(gopodRepoRoot(), "README.md")); err != nil {
+		t.Skip("not in the repo here")
+	}
+	page := gopodTourPage()
+	if os.Getenv("GOPOD_WRITE_ASKS") == "1" {
+		if err := os.WriteFile(path, []byte(page), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	data, err := os.ReadFile(path)
+	if err != nil || string(data) != page {
+		t.Errorf("TOUR.md doesn't match the chapters - GOPOD_WRITE_ASKS=1 writes it again")
+	}
+}
+
 // every topic gets a pre note until the room has covered it, then a post note.
 func TestTopicPrePost(t *testing.T) {
 	gopodCoverage.Lock()

@@ -216,6 +216,7 @@ func gopodPlayOpener(steps []gopodOpenerStep, warmed <-chan struct{}) {
 		}
 	}
 	gopodMicCheck()
+	gopodTourLoopStart()
 }
 
 // gopodVolumePercent: a volume knob as a share of the master (chat_audio.volume) - 1 for "" or

@@ -1,7 +1,7 @@
 # The company
 
 - **holds:** company
-- **words:** boss, in charge, who runs the show, chain of command, who runs this, mission, mission statement, what do you stand for, what is the company for, which came first, chicken or the egg
+- **words:** boss, in charge, who runs the show, chain of command, who runs this, mission, mission statement, what do you stand for, what is the company for, which came first, chicken or the egg, company profile, game engine, playing field, how is the info arranged, how is gopod organized, how does the company support its employees, company support
 - **assigned to:** Master CrushN8r
 - **summary:** The mission: Clarity through Confusion, Focus through Distraction, Bravery through Fear, Success through Failure | Master CrushN8r owns GOPOD and steers it. Goverlord runs the company; KEYS is the GOPOD system operator under him, then the Gomads, then the interns and the gominions (the hosts and reps). Each job folder here says who it is assigned to; the ops manual holds the game and the groups.
 
@@ -47,6 +47,28 @@ Why it matters: GOPOD doesn't only sequence a performance for video - it chains 
 ### Bravery through Fear
 - the Brobots sharing their experiences (how was your experience?)
 - the crowd talking to robots from their seats
+
+## The company profile: a game engine
+1. The company is the game's boundaries and flow guides: its rules, its jobs and its routines.
+2. The GOPOD repo on GitHub is the game's playing field: every card on it can be looked up live.
+3. The personas are the repeaters: each one repeats, in their own voice, what's looked up on the field at that time.
+4. A session is a workday: the company opens, the staff do GOPOD stuff together with the room, the company closes.
+5. Every answer scores in the game: topics, value points and easter eggs.
+
+## How the info is arranged
+1. The repo's front page (README.md) is where the tour begins; every folder is a chapter, with one head card (README.md or chapter.md) and its cards.
+2. One card, one subject: its words (how it's found), its summary (the short answer), then its numbered value points (the details).
+3. A question is answered wide first, from a card's summary; asked for more, it goes deeper into the same card, one value point at a time.
+4. The company folder holds the rules: the mission, Goverlord and his managers, the ops manual (the company's rules, the jobs, the game rules, how answers are built, the full tour) and the system cards.
+5. The tour, stop by stop in the order the reminders ride it, is on TOUR.md at the repo root; every ask the Brobots answer is on BROBOT_ASKS.md.
+
+## How the company backs its people
+1. Every persona has a card that answers for them: their name, their nickname and its story, their job, who they answer to and who they work with.
+2. Before every answer, the brain bubble gives each persona the same steps: who am I, where am I, my role, what's needed, what's already been said, and what I can add - with the time, the task, the fact and the memory.
+3. Someone else's job? Each persona happily says who does it; not sure who - KEYNOTE, the Butler.
+4. The GOPOD reps, Brobot 1 and Brobot 2, take the room's questions: the staff refer people to them.
+5. The security guards watch every robot and box: guard 1 for set 1, guard 2 for set 2, and when one guard drops out the other covers them all.
+6. Contact for everyone, any time: contact@crushn8r.ca.
 
 ## Cards
 1. [System cards](99_system/README.md)

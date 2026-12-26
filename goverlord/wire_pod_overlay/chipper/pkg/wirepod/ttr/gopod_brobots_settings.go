@@ -20,6 +20,7 @@ type gopodBrobotsSettingsFile struct {
 	} `json:"weather_about"`
 	VagueAsks struct {
 		MinMatches int      `json:"min_matches"`
+		OnTie      bool     `json:"on_tie"` // also when the look-up has two or more cards on different subjects tied first (gopodLookupTieLabels)
 		MaxNamed   int      `json:"max_named"`
 		Line       string   `json:"line"`
 		SelfWords  []string `json:"self_words"` // an ask with one is about the persona itself: never vague
@@ -48,6 +49,8 @@ type gopodBrobotsSettingsFile struct {
 		SummaryFacts  string   `json:"summary_facts"`
 		PageWords     string   `json:"page_words"`
 		PageSummary   []string `json:"page_summary"`
+		TourWords     string   `json:"tour_words"`   // TOUR.md's words (gopodTourPage)
+		TourSummary   []string `json:"tour_summary"` // and its summary
 	} `json:"topic_asks"`
 	WebLinks struct {
 		KeepWith string `json:"keep_with"`
@@ -424,6 +427,17 @@ type gopodBrobotsSettingsFile struct {
 		Hype          map[string][]string `json:"hype"`
 		KeepLeadLines int                 `json:"keep_lead_lines"`
 	} `json:"point_bubbles"`
+	TourLoop struct {
+		On               bool     `json:"on"`
+		WaitSeconds      float64  `json:"wait_seconds"`
+		Start            string   `json:"start"`
+		StartWaitSeconds float64  `json:"start_wait_seconds"`
+		IntroText        string   `json:"intro_text"`
+		Asker            string   `json:"asker"`
+		To               string   `json:"to"`
+		StopWords        []string `json:"stop_words"`
+		StoppedText      string   `json:"stopped_text"`
+	} `json:"tour_loop"`
 	Game struct {
 		Rules      string         `json:"rules"`
 		WinText    string         `json:"win_text"`
@@ -606,6 +620,7 @@ type gopodBrobotsSettingsFile struct {
 		LookupFiles       []string          `json:"lookup_files"`
 		LookupMax         int               `json:"lookup_max"`
 		LookupDecideMax   int               `json:"lookup_decide_max"`
+		LookupDepthWeight float64           `json:"lookup_depth_weight"` // how much a card's depth for the question (gopodLookupDepth) adds to its phrase score
 		LookupChars       int               `json:"lookup_chars"`
 		LookupChainMax    int               `json:"lookup_chain_max"`
 		LookupDrillLines  int               `json:"lookup_drill_lines"`

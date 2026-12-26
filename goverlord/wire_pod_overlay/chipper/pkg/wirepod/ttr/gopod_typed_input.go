@@ -275,6 +275,9 @@ func gopodOperatorLineAs(esn, as, text, how string) error {
 		gopodSystemSetLine(esn, text, how)
 		return nil
 	}
+	if gopodTourLoopStopLine(esn, text, how) {
+		return nil
+	}
 	if gopodStopRunMatch(text) {
 		songRun := gopodRunActive()
 		if gopodStopRuns("stop run") {

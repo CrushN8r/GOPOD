@@ -11,6 +11,11 @@
 2. master_text: Master Grand Prize! Every value point and every Easter egg found, hidden ones too. {score}. Now GOPOD Yourself!
 3. rules: AI Wordplay! Explain the MAth! is a game - the room asks anything, we reveal our value points our way; the score counts topics, value points and eggs; every topic has value points to win, and taking part in the chat is taking part in the game; revealing every value point is the grand prize.
 
+## Tour loop (tour_loop)
+1. start: start brobots ready
+2. intro_text: Now that you're here, you can GOPOD Yourself! Lol
+3. stopped_text: Tour stopped.
+
 ## Value points (value_points)
 1. score_text: Topics {topics} of {topics_total} · Value Points {points} of {points_total} · Easter Eggs {eggs} of {eggs_total}
 2. what_else_topic: what_else
@@ -34,3 +39,5 @@
 7. summary_facts: {topic}: {summary}
 8. page_words: brobot asks, asks, what can i ask, questions, ask the brobots
 9. page_summary: The asks Brobot 1 and Brobot 2 answer | three ways to ask | every topic's ask, made from the game's own topics
+10. tour_words: the tour, gopod tour, tour page, the reminder ride, reminder ride, the ride, where does the tour go, tour stops
+11. tour_summary: The GOPOD tour, stop by stop | after an answer, the Brobot's reminder takes the room to the next stop | made from the chapters' cards

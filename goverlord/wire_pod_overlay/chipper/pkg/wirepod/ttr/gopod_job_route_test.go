@@ -160,7 +160,7 @@ func TestSelfSectionFact(t *testing.T) {
 	}
 }
 
-// asked about himself - his name, his job - a persona answers from his own cards: no "Not my job", no
+// asked about himself - his name, his job - a persona answers from his own cards: no "Someone else's job", no
 // Brobot's card; the Brobots keep theirs.
 func TestAskedAboutSelf(t *testing.T) {
 	if strings.TrimSpace(gopodBrobotsSettings.BrainChain.SelfAsks) == "" {

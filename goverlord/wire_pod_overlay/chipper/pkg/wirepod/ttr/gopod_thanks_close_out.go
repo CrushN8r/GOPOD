@@ -31,6 +31,11 @@ func gopodStopRuns(why string) bool {
 		}
 		stopped = true
 	}
+	if gopodTourLoopRunning.Load() {
+		gopodTourLoopStop.Store(true)
+		logger.Println("GOPOD_STOP_RUN " + why + ": the tour loop stops")
+		stopped = true
+	}
 	if gopodTourRunning.Load() {
 		gopodTourStop.Store(true)
 		logger.Println("GOPOD_STOP_RUN " + why + ": the tour stops")

@@ -355,6 +355,11 @@ func gopodLookup(question string) []gopodLookupCard { return gopodLookupPick(que
 func gopodLookupWide(question string) []gopodLookupCard { return gopodLookupPick(question, true) }
 
 func gopodLookupPick(question string, wide bool) []gopodLookupCard {
+	return gopodLookupChoose(gopodLookupRank(question), wide)
+}
+
+// gopodLookupRank: every card the question picks, best first, with its score.
+func gopodLookupRank(question string) []gopodLookupHit {
 	// the question's own words, uncut: a name counts whole only when it's said as is ("keys", not "key")
 	raw := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodFollowUpAsk(question)), " ")), " ") + " "
 	asked := strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodAddressStrip(gopodFollowUpAsk(question))), " ")), " ") // the question as asked, no address
@@ -365,10 +370,7 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 	for _, w := range gopodBrobotsSettings.BrainChain.LookupSkip {
 		skip[gopodLookupStem(strings.ToLower(strings.TrimSpace(w)))] = true
 	}
-	type hit struct {
-		card  gopodLookupCard
-		score int
-	}
+	type hit = gopodLookupHit
 	var hits []hit
 	for _, c := range gopodLookupCards() {
 		best := 0
@@ -496,15 +498,31 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 	}
 	welcomeCard := filepath.Clean(filepath.Join(gopodRepoRoot(), strings.TrimSpace(gopodBrobotsSettings.BrainChain.LookupDefault)))
 	atTop := func(p string) bool { return filepath.Clean(p) == welcomeCard }
+	depth := gopodLookupDepth(question)
+	if w := gopodBrobotsSettings.BrainChain.LookupDepthWeight; w > 0 {
+		for i := range hits {
+			hits[i].score += int(math.Round(w * depth[filepath.Clean(hits[i].card.Path)]))
+		}
+	}
 	sort.SliceStable(hits, func(i, j int) bool {
 		if hits[i].score != hits[j].score {
 			return hits[i].score > hits[j].score
+		}
+		// a tie goes to the card whose whole text says most of the question's rarer words (gopodLookupDepth)
+		if di, dj := depth[filepath.Clean(hits[i].card.Path)], depth[filepath.Clean(hits[j].card.Path)]; di != dj {
+			return di > dj
 		}
 		if atTop(hits[i].card.Path) != atTop(hits[j].card.Path) {
 			return !atTop(hits[i].card.Path)
 		}
 		return !pamphlet(hits[i].card.Path) && pamphlet(hits[j].card.Path)
 	})
+	return hits
+}
+
+// gopodLookupChoose: of the ranked picks, the cards an answer reads - up to lookup_max; a narrow look-up
+// stops at lookup_decide_max, or at the first card more than 2 behind the best.
+func gopodLookupChoose(hits []gopodLookupHit, wide bool) []gopodLookupCard {
 	most := gopodBrobotsSettings.BrainChain.LookupMax
 	var out []gopodLookupCard
 	for _, h := range hits {
@@ -514,6 +532,12 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 		out = append(out, h.card)
 	}
 	return out
+}
+
+// gopodLookupHit: a card the look-up picked, with its score (its best phrase, plus its depth).
+type gopodLookupHit struct {
+	card  gopodLookupCard
+	score int
 }
 
 // gopodLookupFor: self looks this card up - it names no one ("looked up by"), or names self.
@@ -786,6 +810,105 @@ func gopodLookupMeaningful(question string) map[string]bool {
 		}
 	}
 	return out
+}
+
+// gopodLookupDepth: each card's depth for the question - its whole text (words, head lines, headings,
+// body, file name) against the question's meaningful words that some card is picked by, a word fewer
+// cards say counting for more (BM25): of two cards a question's phrase picks alike, the one that goes
+// deeper into it. A folder's head card goes by its own head only: its body points to the other cards.
+func gopodLookupDepth(question string) map[string]float64 {
+	idx := gopodLookupDepthIndex()
+	out := map[string]float64{}
+	words := map[string]bool{}
+	for w := range gopodLookupMeaningful(question) {
+		if idx.listed[w] {
+			words[w] = true
+		}
+	}
+	if len(words) == 0 || idx.avg == 0 {
+		return out
+	}
+	const k1, b = 1.2, 0.75
+	n := float64(len(idx.docs))
+	for _, d := range idx.docs {
+		score := 0.0
+		for w := range words {
+			f := float64(d.tf[w])
+			if f == 0 {
+				continue
+			}
+			has := float64(idx.has[w])
+			idf := math.Log(1 + (n-has+0.5)/(has+0.5))
+			score += idf * f * (k1 + 1) / (f + k1*(1-b+b*float64(d.n)/idx.avg))
+		}
+		if score > 0 {
+			out[d.path] = score
+		}
+	}
+	return out
+}
+
+// gopodDepthIndex: every card's word counts for gopodLookupDepth, made again when the look-up reads
+// its cards again (gopodLookupCards).
+type gopodDepthIndex struct {
+	docs   []gopodDepthDoc
+	has    map[string]int  // how many cards say each word
+	listed map[string]bool // the words cards are picked by (their words lines)
+	avg    float64         // a card's words, on average
+}
+
+type gopodDepthDoc struct {
+	path string
+	tf   map[string]int
+	n    int
+}
+
+var gopodDepthCache = struct {
+	sync.Mutex
+	of    *gopodLookupCard
+	count int
+	idx   gopodDepthIndex
+}{}
+
+func gopodLookupDepthIndex() gopodDepthIndex {
+	cards := gopodLookupCards()
+	gopodDepthCache.Lock()
+	defer gopodDepthCache.Unlock()
+	c := &gopodDepthCache
+	if len(cards) > 0 && c.of == &cards[0] && c.count == len(cards) {
+		return c.idx
+	}
+	idx := gopodDepthIndex{has: map[string]int{}, listed: map[string]bool{}}
+	total := 0
+	for _, card := range cards {
+		for _, w := range card.Words {
+			for _, t := range gopodLookupTokens(w) {
+				idx.listed[t] = true
+			}
+		}
+		text := strings.TrimSuffix(filepath.Base(card.Path), ".md") + " " + strings.Join(card.Words, " ") + " " + strings.Join(card.Lines, " ")
+		if !(gopodIsHeadCard(filepath.Base(card.Path)) && filepath.Dir(card.Path) != gopodRepoRoot()) {
+			text += " " + strings.Join(card.Headings, " ") + " " + strings.Join(card.Body, " ")
+		}
+		d := gopodDepthDoc{path: filepath.Clean(card.Path), tf: map[string]int{}}
+		for _, t := range gopodLookupTokens(text) {
+			d.n++
+			if d.tf[t] == 0 {
+				idx.has[t]++
+			}
+			d.tf[t]++
+		}
+		total += d.n
+		idx.docs = append(idx.docs, d)
+	}
+	if len(idx.docs) > 0 {
+		idx.avg = float64(total) / float64(len(idx.docs))
+	}
+	c.of, c.count, c.idx = nil, len(cards), idx
+	if len(cards) > 0 {
+		c.of = &cards[0]
+	}
+	return idx
 }
 
 // gopodLookupName: a card as the bubble names it - its file, or its folder for a README.

@@ -74,6 +74,13 @@ The page is **here** once it can play (after `wpr 2` / F5, click Log); hidden, c
 for `session.page_present_seconds`, it's **away**. While away, the opener, songs and
 replays wait before their next step ("Goverlord awaits your return..."); a timed song plays on.
 
+## The tour loop
+After the opener's LLM Ready, the game leads the visitor by itself (`tour_loop` in
+`09_the_game.json`): a quiet wait (13 s), Brobots Ready, then Brobot 1's intro and his first
+reminder; then, after each quiet wait, GEMMA asks Brobot 1 the next stop of the tour (its card's own
+first ask), until every stop is reached. A visitor's line is answered first and the wait starts
+over. `stop tour` ends only the loop; `stop run` ends it with everything else.
+
 ## Stop, skip, replay
 - `stop run` (or `stop all runs`) stops everything going - a song at its next safe spot, the tour,
   waiting questions - and says "Run stopped."; `stop session` stops a replay.

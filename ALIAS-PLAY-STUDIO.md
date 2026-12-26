@@ -41,7 +41,7 @@ page is `webroot/js/gopod_brobots_chat.js` with `gopod_chat_bubbles.css`. Songs 
 - [Golden rules, troubleshooting, tests](alias_play_studio/08_RULES_AND_TESTS.md) - 17. Golden rules; 18. Troubleshooting; 19. Tests that lock behaviour
 - [The gears: the run chain](alias_play_studio/09_GEARS.md) - 20. Opener, run, closer; the switches; the master chat queue; values
 - [Start and Wire-Pod](alias_play_studio/start-and-wire-pod/README.md) - goinit, gorepo, wpr, wps, wpq, wpu
-- [Brobots settings](alias_play_studio/brobots-settings/README.md) - gofps, gopower
+- [Brobots settings](alias_play_studio/brobots-settings/README.md) - gofps, gopower, gohome
 - [Scouts and Cozmos](alias_play_studio/scouts-and-cozmos/README.md) - cozmo1, cozmo2, cozmos, scout1, scout2, scouts (runs), scoutdanger, scoutvoices, scoutmic, cozmo11-13, cozmo21-23, gonet, t95find, t95make, t95write
 - [Songs](alias_play_studio/songs/README.md) - score, score-save, pha0b, phcal, tempo-set, gobingo
 - [Air hockey and the stage](alias_play_studio/air-hockey/README.md) - the first card in the new shape: golden notes (each alias and what it runs), the tour (the golden sequence), next

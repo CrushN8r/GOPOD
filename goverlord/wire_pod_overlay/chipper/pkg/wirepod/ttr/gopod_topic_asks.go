@@ -2,6 +2,7 @@
 package wirepod_ttr
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -258,7 +259,55 @@ func gopodAsksPage() string {
 		b.WriteString("\n### " + c.Title + "\n\n| Ask | What you get | Also ask | More in |\n|---|---|---|---|\n")
 		b.WriteString(strings.Join(rows, "\n") + "\n")
 	}
-	b.WriteString("\n---\n\nGOPOD — [README](README.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)\n")
+	b.WriteString("\n---\n\nGOPOD — [README](README.md) · [the tour](TOUR.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)\n")
+	return b.String()
+}
+
+// gopodTourPage: TOUR.md at the repo root - the reminder ride, made from the chapters' topics: after an
+// answer, a Brobot's reminder takes the room to the next stop, chapter by chapter, in this order.
+func gopodTourPage() string {
+	chapters, _, _ := gopodReadChaptersFolder()
+	ta := gopodBrobotsSettings.TopicAsks
+	// a reminder's opener, as both reminder lines start ("Hey, that reminds me... "): said once above, not on every stop
+	vp := gopodBrobotsSettings.ValuePoints
+	opener := ""
+	for i := 0; i < len(vp.ReminderChaptersText) && i < len(vp.ReminderTopicsText) && vp.ReminderChaptersText[i] == vp.ReminderTopicsText[i]; i++ {
+		opener = vp.ReminderChaptersText[:i+1]
+	}
+	if i := strings.LastIndex(opener, " "); i > 0 {
+		opener = opener[:i+1]
+	}
+	var b strings.Builder
+	b.WriteString("# The GOPOD tour\n")
+	b.WriteString(gopodCardHead(ta.TourWords, strings.Join(ta.TourSummary, " | ")))
+	b.WriteString("The whole of GOPOD, one ride. After a Brobot answers, his reminder (\"" + strings.TrimSpace(opener) + "\") takes the room to the next stop, ")
+	b.WriteString("chapter by chapter, in this order - ask about any stop to jump there. ")
+	b.WriteString("This page is made from the chapters' cards, so it changes when they do.\n")
+	n := 0
+	for _, c := range chapters {
+		var rows []string
+		for _, t := range c.Topics {
+			if gopodClientFolder(t.Path) {
+				continue // a client's own: played, never on a public page
+			}
+			card := strings.SplitN(t.Path, "#", 2)[0]
+			if rel, err := filepath.Rel(gopodRepoRoot(), card); err == nil {
+				card = filepath.ToSlash(rel)
+			}
+			line := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(t.Reminder), strings.TrimSpace(opener)))
+			if line == "" {
+				line = strings.ReplaceAll(strings.TrimSpace(t.Summary), " | ", " · ")
+			}
+			rows = append(rows, fmt.Sprintf("%d. [%s](%s) - %s", len(rows)+1, t.Label, card, line))
+		}
+		if len(rows) == 0 {
+			continue
+		}
+		n++
+		b.WriteString(fmt.Sprintf("\n## %d. %s\n\n", n, c.Title))
+		b.WriteString(strings.Join(rows, "\n") + "\n")
+	}
+	b.WriteString("\n---\n\nGOPOD — [README](README.md) · [asks](BROBOT_ASKS.md) · [the studio](ALIAS-PLAY-STUDIO.md)\n")
 	return b.String()
 }
 

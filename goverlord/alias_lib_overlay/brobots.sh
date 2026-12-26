@@ -1345,6 +1345,22 @@ _vcube() {  # <1|2> [mode]
     *) echo "Brobot $1, Vector cube $1: $mode not done (${out##*status=})"; return 1 ;;
   esac
 }
+# gohome - the Brobots go back to their chargers by themselves (Vector's own dock move; it works best with
+# the charger in sight): gohome [1|2]; "gohome off [1|2]" drives off it.
+_GOPOD_CHARGER_BIN="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_charger_001"
+gohome() {
+  local move=on which="1 2" n out w
+  for w in "$@"; do case "$w" in 1|2) which="$w" ;; on|off) move="$w" ;; *) echo "gohome [1|2] - or gohome off [1|2]"; return 1 ;; esac; done
+  for n in $which; do
+    echo "Brobot $n: $([ "$move" = on ] && echo "going home to his charger" || echo "driving off his charger"), up to a minute"
+    out="$(WIREPOD_HOME="$HOME/wire-pod" timeout 75 "$_GOPOD_CHARGER_BIN" "$move" "ESN0$n" 2>&1 | grep CHARGER)"
+    case "$out" in
+      *status=FAIL*) echo "Brobot $n: not done (${out##*status=FAIL:})" ;;
+      *result=*) echo "Brobot $n: ${out##*result=}" ;;
+      *) echo "Brobot $n: no answer" ;;
+    esac
+  done
+}
 vcube1() { _vcube 1 "$@"; }
 vcube2() { _vcube 2 "$@"; }
 vcubes() { vcube1 "$@"; vcube2 "$@"; }   # one after the other

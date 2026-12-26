@@ -72,8 +72,17 @@
     "order_margin": 3.0,
     "pulls_tuned_at_points": 189
   },
+  "tour_loop": {
+    "on": true,
+    "wait_seconds": 13,
+    "start_wait_seconds": 30,
+    "asker": "GEMMA",
+    "to": "Brobot 1",
+    "stop_words": ["stop tour"]
+  },
   "vague_asks": {
     "min_matches": 4,
+    "on_tie": true,
     "max_named": 4
   },
   "harvest": {
