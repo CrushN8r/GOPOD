@@ -33,22 +33,21 @@ BACKUP="${OVERLAY_DIR}/chipper_backups/chipper.bak_${TS}_pre_overlay_deploy"  # 
 # 2026-10-08 (operator: "a correct proper mechanical pipeline ... stop this lazy
 # patch work approach"): the Brobots' tests first - including the highlight
 # check on every kept reply (TestHighlightCorpus) - and no deploy if one fails.
-# -timeout 50m: the whole suite runs past Go's 10-minute default.
+# test_changed.sh: only the tests what changed can touch; the test program is kept per code version.
 STAMPS="${OVERLAY_DIR}/deploy_stamps.sh"
 if bash "$STAMPS" same-tests; then
   echo "DEPLOY_STEP tests already passed on exactly these files - skipped"
 elif bash "$STAMPS" same-shipped; then
   echo "DEPLOY_STEP tests already passed on this code - only topic folders changed here, and GOPOD checks those as it reads them"
 else
-echo "DEPLOY_STEP testing the Brobots chat..."
-if ! GOPOD_OVERLAY_CHIPPER="${OVERLAY_DIR}/chipper" "${GOPOD_GO:-go}" -C "${WIREPOD_DIR}/chipper" test -count=1 -timeout 50m -tags nolibopusfile \
-    -overlay="${OVERLAY_DIR}/overlay.json" ./pkg/wirepod/ttr/ > "/tmp/chipper_overlay_tests_${TS}.log" 2>&1; then
+echo "DEPLOY_STEP testing the Brobots chat - only what changed since the tests last passed..."
+if ! WIREPOD_DIR="${WIREPOD_DIR}" GOPOD_OVERLAY_CHIPPER="${OVERLAY_DIR}/chipper" bash "${OVERLAY_DIR}/test_changed.sh" \
+    "${OVERLAY_DIR}/overlay.json" "/tmp/chipper_overlay_tests_${TS}.log"; then
   grep -E "^(--- FAIL|FAIL)|_test.go:" "/tmp/chipper_overlay_tests_${TS}.log" | head -20 >&2
   echo "DEPLOY_FAILED tests failed - nothing deployed (full log: /tmp/chipper_overlay_tests_${TS}.log)" >&2
   exit 1
 fi
 echo "DEPLOY_STEP tests passed"
-bash "$STAMPS" stamp-tests
 fi
 
 # Cards, settings and pages are read by the running build: when no code changed, a restart is all

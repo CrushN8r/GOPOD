@@ -1419,6 +1419,17 @@ cubewave() {
   echo "cubewave: done"
 }
 
+# feedwords - Cozmo 1 (GIT REPO), then Cozmo 2 (CACHE PYC), says the four feeding lines, without moving
+feedwords() {
+  local n w
+  for n in 1 2; do
+    for w in hungry looking see yum; do
+      [ -f "$HOME/.gopod_alias_lib/cozmos/feed/cozmo${n}_$w.wav" ] || { echo "Cozmo $n: no $w line - run cozmo_feed_voices.py"; continue; }
+      _cozmo_say "$n" "feed/cozmo${n}_$w.wav"
+    done
+  done
+}
+
 # vcube1 / vcube2 - Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
 _vcube() {  # <1|2> [mode]
   local mode="${2:-blip}" s out

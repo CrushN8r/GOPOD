@@ -16,7 +16,7 @@
     "wheel_nudge": {"hold_seconds": 0.5},
     "stir": {"hold_seconds": 1.0},
     "explore": {"seconds": 60, "meal_hours": "7,12,17", "bites": 3, "feed_cubes": 4, "feed_seconds": 240,
-                "say": {"hungry": "I'm hungry!", "looking": "Looking for food.", "see": "I see food!", "yum": "Yum yum!"}},
+                "say": {"hungry": "I'm hungry!", "looking": "Looking for food.", "see": "I see food!", "yum": "Yum yum! Out my Bum!"}},
     "cubewave": {"step_seconds": 0.5, "pause_seconds": 1.5, "rounds": 10}
   },
   "runner": {

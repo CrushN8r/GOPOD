@@ -11,6 +11,8 @@
 #   bash deploy_stamps.sh stamp-tests          the suite passed on this tree: remember it
 #   bash deploy_stamps.sh stamp-code           this code is the live build: remember it
 #   bash deploy_stamps.sh same-tests|same-code exit 0 when the remembered one matches
+#   bash deploy_stamps.sh changed              the files changed since the tests last passed, one a line
+#                                              (nothing: none; ALL: the code changed, or no pass yet)
 #   bash deploy_stamps.sh same-shipped         as same-tests, the topic folders as the repo has them: only
 #                                              folders or cards were added, edited or removed here
 # GOPOD_STAMP_DIR: where the stamps live (default: chipper_backups next to this script, gitignored).
@@ -23,6 +25,8 @@ STAMP_DIR="${GOPOD_STAMP_DIR:-$HERE/chipper_backups}"
 mkdir -p "$STAMP_DIR"
 
 in_order() { LC_ALL=C sort -k2; } # the files by name
+
+sums() { cd "$REPO" && git ls-files -z | { xargs -0 -r sha256sum 2>/dev/null || true; } | in_order; }
 
 fingerprint() { # $1: tests|code
   cd "$REPO"
@@ -50,10 +54,17 @@ shipped() { # the tests fingerprint, with the topic folders' files from the repo
 
 case "${1:-}" in
   tests|code) fingerprint "$1" ;;
-  stamp-tests) fingerprint tests > "$STAMP_DIR/.tests_passed" ;;
+  stamp-tests) fingerprint tests > "$STAMP_DIR/.tests_passed"; sums > "$STAMP_DIR/.tests_passed_files"
+    fingerprint code > "$STAMP_DIR/.tests_passed_code" ;;
+  changed)
+    if [ ! -f "$STAMP_DIR/.tests_passed_files" ] || [ "$(cat "$STAMP_DIR/.tests_passed_code" 2>/dev/null)" != "$(fingerprint code)" ]; then
+      echo ALL
+    else
+      sums | diff - "$STAMP_DIR/.tests_passed_files" | sed -n 's/^[<>] [0-9a-f]*  //p' | sort -u
+    fi ;;
   stamp-code) fingerprint code > "$STAMP_DIR/.code_deployed" ;;
   same-tests) [ -f "$STAMP_DIR/.tests_passed" ] && [ "$(cat "$STAMP_DIR/.tests_passed")" = "$(fingerprint tests)" ] ;;
   same-shipped) [ -f "$STAMP_DIR/.tests_passed" ] && [ "$(cat "$STAMP_DIR/.tests_passed")" = "$(shipped)" ] ;;
   same-code) [ -f "$STAMP_DIR/.code_deployed" ] && [ "$(cat "$STAMP_DIR/.code_deployed")" = "$(fingerprint code)" ] ;;
-  *) sed -n '2,17p' "${BASH_SOURCE[0]}"; exit 2 ;;
+  *) sed -n '2,19p' "${BASH_SOURCE[0]}"; exit 2 ;;
 esac

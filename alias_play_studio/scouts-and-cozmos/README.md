@@ -32,7 +32,7 @@
     feeding clips; 3 cubes are a meal. “cozmo1 seecube” - is a lit cube in its camera's sight (it doesn't move). Full, its cubes stay dark, so
     none is left on to drain. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
     eats all 4 cubes, a line per cube, goes home, then Cozmo 2. Cozmo 1 speaks as GIT REPO, Cozmo 2 as CACHE PYC:
-    "I'm hungry!", "Looking for food.", "I see food!", "Yum yum!". The same as a song: “system-play cozmo-feed”.
+    "I'm hungry!", "Looking for food.", "I see food!", "Yum yum! Out my Bum!". The same as a song: “system-play cozmo-feed”. `feedwords` - Cozmo 1, then Cozmo 2, says all four, without moving.
 16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
     each one's address, which Wi-Fi it's on, and whether it answers.
 
