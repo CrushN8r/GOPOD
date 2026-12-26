@@ -6,6 +6,9 @@
 ---
 
 ## Tour
+Every line a robot speaks goes the one way GOPOD speaks a chat answer on it - whoever wears the robot,
+in their own voice, head up so the face shows - so GOPOD runs for the voice aliases.
+
 1. The Scouts on? “scoutdanger” - the danger sound on Buzzer's Scout (PNFH), then Switch's (PNFT).
 2. Then “scoutvoices” - each guard's voice from his own Scout: “test 1 2 3”, then “test 4 5 6”.
 3. Their mics? “scoutmic” records both for 10 seconds (“scoutmic 20” for 20) into ~/.gopod_alias_lib/scouts/recordings/.

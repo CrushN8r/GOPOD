@@ -1159,23 +1159,30 @@ gohost() {
   echo "Laptop Wire-Pod: ${l:-not reached}"
 }
 
-# Scouts (security guards): danger sound on PNFH, then PNFT
+# _robot_say <robot> <text> - a Cozmo or a Scout says it now, the way it says a chat answer: in the voice of
+# whoever wears it (GOPOD's gopod_robot_say; "{me}": the wearer's name)
+_robot_say() {
+  local out
+  out="$(curl -s -m 180 --data-urlencode "robot=$1" --data-urlencode "text=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_say")"
+  [ "$out" = said ] && echo "$1: said \"$2\"" || { echo "$1: not said - ${out:-GOPOD not reached}"; return 1; }
+}
+_GOPOD_SCOUT_TOOLS="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts"
+
+# Scouts (security guards): danger sound on Scout 1, then Scout 2
 scoutdanger() {
-  local d="$HOME/.gopod_alias_lib/scouts"
   local w="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/sounds/danger-will-robinson.wav"
-  (cd "$d" && python3 scout_play.py "$GOPOD_SCOUT_PNFH_HOST" "$w" && python3 scout_play.py "$GOPOD_SCOUT_PNFT_HOST" "$w")
+  python3 "$_GOPOD_SCOUT_TOOLS/scout_play.py" "$GOPOD_SCOUT_PNFH_HOST" "$w" && python3 "$_GOPOD_SCOUT_TOOLS/scout_play.py" "$GOPOD_SCOUT_PNFT_HOST" "$w"
 }
 
-# Scouts: PNFH says "test 1 2 3", then PNFT says "test 4 5 6" (their Kokoro voices)
+# Scouts: Scout 1 says "Test 1 2 3.", then Scout 2 says "Test 4 5 6." - in their guards' voices
 scoutvoices() {
-  local d="$HOME/.gopod_alias_lib/scouts"
-  (cd "$d" && python3 scout_play.py "$GOPOD_SCOUT_PNFH_HOST" pnfh_test.wav && python3 scout_play.py "$GOPOD_SCOUT_PNFT_HOST" pnft_test.wav)
+  _robot_say "Scout 1" "Test 1 2 3."; _robot_say "Scout 2" "Test 4 5 6."
 }
 
 # Scouts: record both mics at once (default 10 s) into ~/.gopod_alias_lib/scouts/recordings/
 scoutmic() {
   local d="$HOME/.gopod_alias_lib/scouts"
-  (cd "$d" && python3 scout_record.py "${1:-10}" "$GOPOD_SCOUT_PNFH_HOST=pnfh" "$GOPOD_SCOUT_PNFT_HOST=pnft")
+  mkdir -p "$d" && (cd "$d" && python3 "$_GOPOD_SCOUT_TOOLS/scout_record.py" "${1:-10}" "$GOPOD_SCOUT_PNFH_HOST=pnfh" "$GOPOD_SCOUT_PNFT_HOST=pnft")
 }
 
 # Cozmos (interns' bodies): Cozmo 1 = Git Repo (white, on the T95), Cozmo 2 = Cache PYC (silver, on the laptop).
@@ -1194,18 +1201,12 @@ _cozmo_move() {
   local h; h="$(_cozmo_host "$1")"
   _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py $2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
 }
-# a sound's mouth shapes, made with the voice (<sound>.mouth beside it); none: the mouth goes by loudness
-_cozmo_mouth() { cat "$HOME/.gopod_alias_lib/cozmos/${1%.wav}.mouth" 2>/dev/null; }
-_cozmo_say() {
-  local h; h="$(_cozmo_host "$1")"
-  _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py play $(_cozmo_mouth "$2")" < "$HOME/.gopod_alias_lib/cozmos/$2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
-}
 cozmo11() { _cozmo_move 1 nod; }
 cozmo12() { _cozmo_move 1 arm; }
-cozmo13() { _cozmo_say 1 kp3_test.wav; }
+cozmo13() { _robot_say "Cozmo 1" "Test 1 2 3."; }
 cozmo21() { _cozmo_move 2 nod; }
 cozmo22() { _cozmo_move 2 arm; }
-cozmo23() { _cozmo_say 2 kp4_test.wav; }
+cozmo23() { _robot_say "Cozmo 2" "Test 4 5 6."; }
 
 # The robots' runs: one step or many, in the order typed - "[N] [step]", N left out is 1.
 #   cozmo1 2 nods        cozmo2 wake 1 sleep 2 nods 1 sleep 1 arm lift 1 sleep 1 audio        scouts wake 1 sleep 1 audio
@@ -1255,8 +1256,7 @@ _cozmo_look() {  # <1|2> <look> <seconds>
 }
 
 _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
-  local h out keep="python3 .gopod_cozmo/cozmo_keep.py" wav=kp3_hello.wav i; h="$(_cozmo_host "$1")"
-  [ "$1" = 2 ] && wav=kp4_hello.wav
+  local h out keep="python3 .gopod_cozmo/cozmo_keep.py" i; h="$(_cozmo_host "$1")"
   case "$2" in
     wake)  # its helper running and the Cozmo connected; a sleeping Cozmo needs a hand
       _cozmo_put "$h" 2>/dev/null || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
@@ -1329,7 +1329,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
         sleep 4
       done
       echo "Cozmo $1: not found - set it on its charger to wake it, lift its arm up and down until its face shows the network screen, and close the phone's Cozmo app. Then cozmo$1 capture again"; return 1 ;;
-    audio) out="$(ssh $_cozmo_ssh_opts "$h" "$keep play $(_cozmo_mouth "$wav")" < "$HOME/.gopod_alias_lib/cozmos/$wav" 2>&1)" ;;
+    audio) if _robot_say "Cozmo $1" "Hello, I am {me}." >/dev/null; then echo "Cozmo $1: audio"; return 0; fi; out="not said" ;;
   esac
   case "$out" in
     *_OK*) echo "Cozmo $1: $2, ${out#*_OK }" ;;
@@ -1338,7 +1338,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
 }
 
 # _cozmo_feed_lines <1|2> - the hungry words (global_knobs.json moves.explore.say) in the voice of whoever
-# wears the Cozmo (his persona card): GOPOD makes them (gopod_cozmo_line), each once, kept.
+# wears the Cozmo (their persona card): GOPOD makes them (gopod_robot_line), each once, kept.
 # ~/.gopod_alias_lib/cozmos/feed/cozmo<N>_<word>.wav, its mouth shapes in .mouth
 _cozmo_feed_lines() {
   local d="$HOME/.gopod_alias_lib/cozmos/feed" word text hdr
@@ -1346,7 +1346,7 @@ _cozmo_feed_lines() {
   while IFS=$'\t' read -r word text; do
     hdr="$(mktemp)"
     if curl -s -f -m 120 -D "$hdr" -o "$d/cozmo$1_$word.wav" --data-urlencode "robot=Cozmo $1" --data-urlencode "text=$text" \
-        "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_cozmo_line"; then
+        "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_line"; then
       sed -n 's/^[Xx]-[Gg]opod-[Mm]outh: *//p' "$hdr" | tr -d '\r' > "$d/cozmo$1_$word.mouth"
     else
       rm -f "$d/cozmo$1_$word.wav"; echo "Cozmo $1: no \"$text\" line - is GOPOD running?" >&2
@@ -1386,8 +1386,8 @@ print(m["speed"], m["hold_seconds"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtim
 }
 
 _scout_step() {  # <1|2> <wake|audio>
-  local h="$GOPOD_SCOUT_PNFH_HOST" wav=pnfh_hello.wav i
-  if [ "$1" = 2 ]; then h="$GOPOD_SCOUT_PNFT_HOST"; wav=pnft_hello.wav; fi
+  local h="$GOPOD_SCOUT_PNFH_HOST" i
+  if [ "$1" = 2 ]; then h="$GOPOD_SCOUT_PNFT_HOST"; fi
   if [ "$2" = wake ]; then  # on the network and its speaker's side answering
     for i in 1 2 3 4 5; do
       timeout 3 bash -c "exec 3<>/dev/tcp/$h/11311" 2>/dev/null && { echo "Scout $1: awake"; return 0; }
@@ -1395,11 +1395,7 @@ _scout_step() {  # <1|2> <wake|audio>
     done
     echo "Scout $1: not on the network - switch it off and on, then run this again"; return 1
   fi
-  if (cd "$HOME/.gopod_alias_lib/scouts" && python3 scout_play.py "$h" "$wav" >/dev/null 2>&1); then
-    echo "Scout $1: audio"
-  else
-    echo "Scout $1: audio not done"; return 1
-  fi
+  if _robot_say "Scout $1" "Hello, I am {me}." >/dev/null; then echo "Scout $1: audio"; else echo "Scout $1: audio not done"; return 1; fi
 }
 
 cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
@@ -1437,14 +1433,12 @@ cubewave() {
   echo "cubewave: done"
 }
 
-# feedwords - Cozmo 1, then Cozmo 2, says the four feeding lines in its wearer's voice, without moving
+# feedwords - Cozmo 1, then Cozmo 2, says the four feeding lines, the way it says a chat answer, without moving
 feedwords() {
-  local n w
+  local n word text
   for n in 1 2; do
-    _cozmo_feed_lines "$n"
-    for w in hungry looking see yum; do
-      [ -f "$HOME/.gopod_alias_lib/cozmos/feed/cozmo${n}_$w.wav" ] && _cozmo_say "$n" "feed/cozmo${n}_$w.wav"
-    done
+    while IFS=$'\t' read -r word text; do _robot_say "Cozmo $n" "$text"; done < <(python3 -c 'import json,sys; [print(k, v, sep="\t") for k, v in json.load(open(sys.argv[1]))["moves"]["explore"]["say"].items()]' \
+      "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json")
   done
 }
 

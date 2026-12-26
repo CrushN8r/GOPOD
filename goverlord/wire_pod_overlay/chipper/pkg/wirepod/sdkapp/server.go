@@ -286,7 +286,7 @@ func SdkapiHandler(w http.ResponseWriter, r *http.Request) {
 				switch action.Action {
 				case wirepod_ttr.ActionSayText:
 					sayOne := func(sentence string) {
-						robot.Conn.SayText(
+						wirepod_ttr.GopodVectorSay(robot,
 							ctx,
 							&vectorpb.SayTextRequest{
 								DurationScalar: 1,
@@ -317,7 +317,7 @@ func SdkapiHandler(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprintf(w, "success")
 			return
 		}
-		robot.Conn.SayText(
+		wirepod_ttr.GopodVectorSay(robot,
 			ctx,
 			&vectorpb.SayTextRequest{
 				DurationScalar: 1,

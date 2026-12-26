@@ -58,8 +58,8 @@ func TestGopodCozmoMouth(t *testing.T) {
 // ## EOF
 
 // A Cozmo line for a robot nobody wears is refused, not made in some voice.
-func TestCozmoLineNobodyWears(t *testing.T) {
-	r := httptest.NewRequest(http.MethodPost, "/api-sdk/gopod_cozmo_line", strings.NewReader("robot=Cozmo+9&text=hi"))
+func TestRobotLineNobodyWears(t *testing.T) {
+	r := httptest.NewRequest(http.MethodPost, "/api-sdk/gopod_robot_line", strings.NewReader("robot=Cozmo+9&text=hi"))
 	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	w := httptest.NewRecorder()
 	http.DefaultServeMux.ServeHTTP(w, r)

@@ -99,7 +99,52 @@ func GopodAnimationWaitDone(esn string) int64 {
 	return time.Since(start).Milliseconds()
 }
 
+// GopodVectorSay: the one way a Brobot speaks - chat, songs and scripted lines alike: his head up to at
+// least level first (his face seen), then his own voice.
+func GopodVectorSay(robot *vector.Vector, ctx context.Context, req *vectorpb.SayTextRequest) (*vectorpb.SayTextResponse, error) {
+	return gopodLogSayText(robot, ctx, req)
+}
+
+// gopodVectorSpeakHead: radians - a Brobot speaks with his head at least level.
+const gopodVectorSpeakHead = 0.0
+
+var gopodVectorHeadChecked sync.Map // serial -> time.Time: his head checked for this speech (its sentences follow quickly)
+
+// gopodVectorHeadUp: his head raised to level when it is lower (read from his own state; not read, left as it is).
+func gopodVectorHeadUp(robot *vector.Vector) {
+	esn := robot.Cfg.SerialNo
+	if t, ok := gopodVectorHeadChecked.Load(esn); ok && time.Since(t.(time.Time)) < 5*time.Second {
+		gopodVectorHeadChecked.Store(esn, time.Now())
+		return
+	}
+	gopodVectorHeadChecked.Store(esn, time.Now())
+	ctx, cancel := context.WithTimeout(context.Background(), 1500*time.Millisecond)
+	defer cancel()
+	strm, err := robot.Conn.EventStream(ctx, &vectorpb.EventRequest{ListType: &vectorpb.EventRequest_WhiteList{
+		WhiteList: &vectorpb.FilterList{List: []string{"robot_state"}}}})
+	if err != nil {
+		return
+	}
+	for {
+		resp, err := strm.Recv()
+		if err != nil {
+			return
+		}
+		if st := resp.GetEvent().GetRobotState(); st != nil {
+			if st.GetHeadAngleRad() < gopodVectorSpeakHead-0.05 {
+				what := fmt.Sprintf("head up to %.2f to speak (was %.2f)", gopodVectorSpeakHead, st.GetHeadAngleRad())
+				sent := gopodRobotCmdSend(robot, what)
+				_, err := robot.Conn.SetHeadAngle(context.Background(), &vectorpb.SetHeadAngleRequest{
+					AngleRad: gopodVectorSpeakHead, MaxSpeedRadPerSec: 3, AccelRadPerSec2: 10, DurationSec: 0.3})
+				gopodRobotCmdDone(robot, what, sent, err)
+			}
+			return
+		}
+	}
+}
+
 func gopodLogSayText(robot *vector.Vector, ctx context.Context, req *vectorpb.SayTextRequest) (*vectorpb.SayTextResponse, error) {
+	gopodVectorHeadUp(robot)
 	what := fmt.Sprintf("say %q", req.GetText())
 	sent := gopodRobotCmdSend(robot, what)
 	resp, err := robot.Conn.SayText(ctx, req)

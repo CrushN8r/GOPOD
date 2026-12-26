@@ -7,7 +7,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -224,33 +223,6 @@ func gopodCozmoVoice(file string) ([]byte, error) {
 		return nil, errors.New(err.Error() + " " + strings.TrimSpace(string(out)))
 	}
 	return os.ReadFile(tmp)
-}
-
-func init() {
-	// A Cozmo's line in its wearer's voice: who wears the robot (his persona card), his voice (made once,
-	// kept), the Cozmo effect. The wav back, its mouth shapes in X-Gopod-Mouth.
-	http.HandleFunc("/api-sdk/gopod_cozmo_line", func(w http.ResponseWriter, r *http.Request) {
-		robot, text := strings.TrimSpace(r.FormValue("robot")), strings.TrimSpace(r.FormValue("text"))
-		who := gopodRobotWearer(robot)
-		if who == "" || text == "" {
-			http.Error(w, "nobody wears "+robot+", or no text", http.StatusNotFound)
-			return
-		}
-		page, _, ok := gopodReporterFile(who, text)
-		if !ok {
-			http.Error(w, who+"'s voice isn't ready", http.StatusServiceUnavailable)
-			return
-		}
-		file := gopodScoutFile(page)
-		wav, err := gopodCozmoVoice(file)
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-		w.Header().Set("X-Gopod-Mouth", gopodCozmoMouth(file))
-		w.Header().Set("Content-Type", "audio/wav")
-		w.Write(wav)
-	})
 }
 
 // gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the

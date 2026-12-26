@@ -41,6 +41,6 @@ and on each bridge in `~/.gopod_cozmo/anims/`. The feeding uses `anim_energy_*.b
 
 A Cozmo speaks in the voice of whoever wears it (their persona card's robot line): GOPOD makes each line in
 their voice once and keeps it, then puts the Cozmo effect on it (settings: cozmos pitch_cents, fx_chain) - the
-same way for a chat answer and for the feeding's words (`/api-sdk/gopod_cozmo_line`, robot + text: the wav,
+same way for a chat answer and for the feeding's words (`/api-sdk/gopod_robot_line`, robot + text: the wav,
 its mouth shapes in X-Gopod-Mouth). The feeding copies its words to the bridge (`voice/feed_<word>.wav`).
 Whenever it speaks, its head comes up to at least level, so its mouth is seen.
