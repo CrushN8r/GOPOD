@@ -38,3 +38,7 @@ The Cozmo app's own clips are not in this repo (they are Anki's). They come from
 download (`pycozmo_resources.py download`, the app's files) and sit in `~/.gopod_alias_lib/cozmos/anims/`
 and on each bridge in `~/.gopod_cozmo/anims/`. The feeding uses `anim_energy_*.bin` and
 `anim_gamesetup_01.bin`.
+
+`cozmo_feed_voices.py` makes the hungry Cozmos' words in their interns' Cozmo voices (Cozmo 1 GIT REPO,
+Cozmo 2 CACHE PYC; the words: global_knobs.json moves.explore.say) into `~/.gopod_alias_lib/cozmos/feed/`;
+the feeding copies each Cozmo's to its bridge (`voice/feed_<word>.wav`).

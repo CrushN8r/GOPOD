@@ -169,10 +169,24 @@ def _cozmo_animation(bot, step, go):  # plays fully; hold_seconds is the Vectors
     return _cozmo(bot, "anim", *clip) if clip else {"ok": True, "no_match": True}
 
 
+def _cozmo_feed_voice(bot):
+    """its intern's hungry words (cozmo_feed_voices.py made them) to its bridge: voice/feed_<word>.wav."""
+    n, bridge = bot["key"].split("_")[-1], address(bot)
+    d = os.path.expanduser("~/.gopod_alias_lib/cozmos/feed")
+    names = sorted(f for f in os.listdir(d) if f.startswith(f"cozmo{n}_")) if os.path.isdir(d) else []
+    if not names or not bridge:
+        return
+    pack = subprocess.run(["tar", "-C", d, "-cf", "-", *names], capture_output=True, timeout=30).stdout
+    subprocess.run(cozmo_ssh(bridge) + [f"mkdir -p .gopod_cozmo/voice && cd .gopod_cozmo/voice && tar -xf - && "
+                                        f"for f in cozmo{n}_*.wav; do mv -f $f feed_${{f#cozmo{n}_}}; done"],
+                   input=pack, capture_output=True, timeout=60)
+
+
 def _cozmo_explore(bot, step):
     """explore; a feed (the step's "feed"): hungry until it has eaten every cube - it waits till it's done."""
     if not step.get("feed"):
         return _cozmo(bot, "explore", step["seconds"], step["meal_hours"], step["bites"])
+    _cozmo_feed_voice(bot)
     done = _cozmo(bot, "explore", step["feed_seconds"], step["meal_hours"], step["bites"], step["feed_cubes"])
     end = time.monotonic() + step["feed_seconds"] + 100  # its eating, then its drive home
     while done["ok"] and time.monotonic() < end:

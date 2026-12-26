@@ -7,16 +7,20 @@
 
 Play it: `system-play cozmo-feed` in the Brobots chat (add `dry` to try it without the robots).
 
+Each Cozmo speaks as its intern: Cozmo 1 is GIT REPO (his voice), Cozmo 2 is CACHE PYC (hers). Their
+words (`say` in global_knobs.json moves.explore): "I'm hungry!", "Looking for food.", "I see food!",
+"Yum yum!" - made with `cozmo_feed_voices.py`.
+
 1. **Hungry:** each Cozmo is hungry now, whatever the hour, until it has eaten every cube
    (`feed_cubes`, 4, in [global_knobs.json](../global_knobs.json) moves.explore). It lets go of the
    cubes it holds first, so all four show up.
-2. **Explore:** off the charger, it asks for food (the Cozmo app's own clip), then a look around,
+2. **Explore:** off the charger, "I'm hungry!" and it asks for food (the Cozmo app's own clip); "Looking for food.", then a look around,
    short drives, swivels and the app's own searching; an edge stops it and it backs away.
 3. **A dead cube:** a cube that shows up is taken in dark. Cozmo sees it (the app's own reaction).
 4. **It energizes on its own:** its four corners pulse cyan. Cozmo turns, and at each stop blinks the
-   cube - a picture dark, a picture lit: the piece that lit up, in the cube's colour, is the cube. It
+   cube - a picture dark, a picture lit: the piece that lit up is the cube. "I see food!" - it
    reacts to seeing it and goes up to it in short checked steps, head level far off and down near. The
-   cube is full; Cozmo reacts to it full and puts its lift on it. Not seen in a full turn: it eats where it is.
+   cube is full; Cozmo reacts to it full and puts its lift on it: "Yum yum!" Not seen in a full turn: it eats where it is.
 5. **Cozmo eats it:** the app's own eating, the cube draining a corner at a time. Then it lets that
    cube go and asks for the next: hungry 2 of 4, 3 of 4, 4 of 4 - the last eat is the "fully full" one.
 6. **Go home:** every cube eaten, or its time up (`feed_seconds`, 240): back where it started and onto

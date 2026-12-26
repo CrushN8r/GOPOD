@@ -23,7 +23,7 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py explore_status   "COZMO_EXPLORE_STATUS_OK exploring|going home|done, home, ate N cubes"
   python3 cozmo_keep.py home         ends the explore: it goes home
   python3 cozmo_keep.py cube N on|off  its cube N (by factory id) solid cyan, or dark; cube count - how many it has
-  python3 cozmo_keep.py snap         one camera picture, its head as it is: snap.jpg here
+  python3 cozmo_keep.py snap         one camera picture, its head level (looking ahead): snap.jpg here
   python3 cozmo_keep.py seecube      its cubes lit cyan, its camera on 3 s: is a lit cube in sight, and how near
                                      (no wheels, no head); the picture: seecube.jpg here. Feeding uses the same: it
                                      turns until it sees the charging cube, then drives up to it (SEE)
@@ -129,15 +129,17 @@ def meals_line(hours=MEAL_HOURS, bites=BITES):
 
 
 SEE = {"near": 0.45, "last": 40.0, "turn": 0.5, "speed": 40.0, "across": 1.0,
-       "head_far": 0.1, "head_near": -0.25, "head_down_at": 0.2, "exposure_ms": 20, "gain": 1.5}  # the cube close enough (its width, of the
+       "head_far": 0.1, "head_near": -0.25, "head_down_at": 0.2, "exposure_ms": 20, "gain": 1.5,
+       "colour": False, "striped": 0.03}  # the cube close enough (its width, of the
 # picture's), then the last mm straight on; a scan's turn (radians); the approach's speed (mm/s); the picture's
 # width (radians); its head looking for a far cube, and down for a near one once the cube is that wide; the
-# camera's fixed exposure (ms) and gain while it looks (its own again after). Colour pictures can come rolled up or down: across and width only.
+# camera's fixed exposure (ms) and gain while it looks (its own again after); black and white; a picture with more
+# than this share of striped columns is broken, skipped. Colour pictures can come rolled up or down: across and width only.
 CAMERA = {"picture": None, "at": 0.0}
 
 
 def camera(cli, on=True):
-    """its camera, in colour: the newest picture kept in CAMERA."""
+    """its camera (black and white unless SEE colour): the newest picture kept in CAMERA."""
     import pycozmo
 
     def picture(c, image):
@@ -146,7 +148,7 @@ def camera(cli, on=True):
         CAMERA["picture"] = None
         cli.add_handler(pycozmo.event.EvtNewRawCameraImage, picture)
         CAMERA["handler"] = picture
-        cli.enable_camera(enable=True, color=True)
+        cli.enable_camera(enable=True, color=SEE["colour"])  # black and white: PyCozmo puts colour pictures together wrong
         from pycozmo import protocol_encoder as p  # fixed exposure and gain: a blink's two pictures alike
         cli.conn.send(p.SetCameraParams(gain=SEE["gain"], exposure_ms=SEE["exposure_ms"], auto_exposure_enabled=False))
     else:
@@ -180,10 +182,11 @@ def lit_cube(dark, lit):
     if np.count_nonzero(mask) > CUBE_PIECE["most"] * mask.size:
         return None
     hsv = cv2.cvtColor(b, cv2.COLOR_RGB2HSV)
-    colour = np.zeros(mask.shape, np.uint8)
-    for lo, hi in CUBE_HSV:
-        colour |= cv2.inRange(hsv, lo, hi)
-    mask &= cv2.dilate(colour, np.ones((3, 3), np.uint8))  # lit up, and the cube's colour (near its bright middle)
+    if np.percentile(hsv[:, :, 1], 90) > 25:  # a colour picture: lit up, and the cube's colour (near its bright middle)
+        colour = np.zeros(mask.shape, np.uint8)
+        for lo, hi in CUBE_HSV:
+            colour |= cv2.inRange(hsv, lo, hi)
+        mask &= cv2.dilate(colour, np.ones((3, 3), np.uint8))
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))  # specks gone
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))  # its corners as one piece
     corners = []  # its lit corners: each piece that passes
@@ -205,12 +208,22 @@ def lit_cube(dark, lit):
     return ((x0 + x1) / 2 / width - 0.5, (x1 - x0) / width, y1 / height)
 
 
+def broken(picture):
+    """a picture PyCozmo put together wrong: a band of stripes (each row unlike the one above, down whole
+    columns) - more than SEE striped of its columns."""
+    import numpy as np
+    g = np.array(picture.convert("L")).astype(np.int16)
+    return (np.abs(np.diff(g, axis=0)).mean(axis=0) > 25).mean() > SEE["striped"]
+
+
 def newest_picture(after, seconds=1.0):
-    """the first picture taken after that time, or None."""
-    end = time.time() + seconds
+    """the first whole picture taken after that time (a broken one skipped), or None."""
+    end, seen = time.time() + seconds, after
     while time.time() < end:
-        if CAMERA["picture"] is not None and CAMERA["at"] > after:
-            return CAMERA["picture"]
+        if CAMERA["picture"] is not None and CAMERA["at"] > seen:
+            seen = CAMERA["at"]
+            if not broken(CAMERA["picture"]):
+                return CAMERA["picture"]
         time.sleep(0.03)
     return None
 
@@ -294,6 +307,11 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     start = (cli.pose.position.x, cli.pose.position.y, cli.pose.rotation.angle_z.radians)
     docked = bool(cli.robot_status & flag.IS_ON_CHARGER)
 
+    def say(word):  # its intern's words (voice/feed_<word>.wav: GIT REPO's on Cozmo 1, CACHE PYC's on Cozmo 2)
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice", "feed_%s.wav" % word)
+        if os.path.exists(path):
+            do(cli, "play", [path])
+
     def native(name, clip):  # a clip of the Cozmo app's own, played fully
         frames = animation(name, clip)
         if frames:
@@ -333,6 +351,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
                 ready.append(pkt.object_id)
 
     def go_to_cube(slot):  # turns, looking (the cube blinked); seen, the app's own "sees it", then up to it in steps
+        say("looking")
         cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
         cli.set_head_angle(SEE["head_far"])  # level: a far cube's lit top in sight
         time.sleep(0.5)
@@ -344,6 +363,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
             seen = blink_look(cli, [slot])
         if seen is None:
             return False
+        say("see")
         native("anim_energy_cubereact", "anim_energy_cubedown_01")  # sees the cube
         cli.set_head_angle(SEE["head_far"])
         lost, low = 0, False
@@ -390,6 +410,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
         light(slot, (solid,) * 4)
         native("anim_energy_cubereact", "anim_energy_cubedone_01")  # the cube is full
         native("anim_energy_liftoncube", "anim_energy_liftoncube_01")
+        say("yum")
         last = feast and len(eaten) + 1 >= feast
         name, clip = random.choice([("anim_energy_eating_lv1", "anim_energy_eat_02"),
                                     ("anim_energy_eating_lv1_02", "anim_energy_eat_lvl1_03"),
@@ -414,6 +435,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
         cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))  # let it go: its slot for the next cube
         time.sleep(1.0)
         if hungry():
+            say("hungry")
             native("anim_energy_requestenergy", "anim_energy_requestshortlvl1_01")  # still hungry: asks again
 
     def wheels(left, right, secs):  # in small steps, so an edge stops it at once
@@ -479,6 +501,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
         if docked:  # off the charger first
             wheels(60, 60, 1.5)
         if hungry():
+            say("hungry")
             native("anim_energy_requestenergy", "anim_energy_requestshortlvl1_01")  # asks for food
         end = time.time() + seconds
         while time.time() < end and not stop.is_set():
@@ -651,11 +674,12 @@ def do(cli, what, arg=()):
         held = [o.get("factory_id") for o in cli.connected_objects.values()]
         return "COZMO_HEARD_OK %d calling out%s; holds %d, battery %.2f V" % (
             len(heard), "".join(" %x %s (signal %d)" % (f, kinds.get(f, "?"), r) for f, r in sorted(heard.items())), len(held), cli.battery_voltage)
-    elif what == "snap":  # one camera picture (fixed exposure, its head as it is): snap.jpg here
+    elif what == "snap":  # one camera picture (fixed exposure, its head level - looking ahead): snap.jpg here
+        cli.set_head_angle(SEE["head_far"])
         camera(cli)
         try:
             time.sleep(1.0)
-            picture = newest_picture(time.time(), 2.0)
+            picture = newest_picture(time.time(), 4.0)
         finally:
             camera(cli, False)
         if picture is None:

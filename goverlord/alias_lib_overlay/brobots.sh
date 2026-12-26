@@ -1275,6 +1275,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
     explore|feed)  # on its own for N seconds (60 when no number); hungry, its cubes are food - a meal is 3 cubes.
       # feed: hungry now, whatever the hour - it explores until it has eaten every cube (feed_cubes)
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
+      _cozmo_feed_voice "$1" "$h"
       for i in 1 2 3 4 5 6 7 8 9 10 11 12; do  # a helper just started again connects first
         [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == COZMO_UP* ]] && break
         sleep 3
@@ -1334,6 +1335,14 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
     *_OK*) echo "Cozmo $1: $2, ${out#*_OK }" ;;
     *) echo "Cozmo $1: $2 not done (${out:-no answer})"; return 1 ;;
   esac
+}
+
+# its intern's hungry words (GIT REPO's for Cozmo 1, CACHE PYC's for Cozmo 2 - cozmo_feed_voices.py makes them)
+# to its bridge, voice/feed_<word>.wav
+_cozmo_feed_voice() {  # <1|2> <bridge>
+  local d="$HOME/.gopod_alias_lib/cozmos/feed"
+  ls "$d"/cozmo"$1"_*.wav >/dev/null 2>&1 || return 0
+  tar -C "$d" -cf - $(cd "$d" && ls cozmo"$1"_*.wav) | ssh $_cozmo_ssh_opts "$2" "mkdir -p .gopod_cozmo/voice && cd .gopod_cozmo/voice && tar -xf - && for f in cozmo$1_*.wav; do mv -f \$f feed_\${f#cozmo$1_}; done" 2>/dev/null
 }
 
 _cozmo_join() {  # <bridge> - joins the Cozmo's Wi-Fi if it dropped off (a bridge that may not, joins by itself when it sees it)
