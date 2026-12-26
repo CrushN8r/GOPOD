@@ -9,6 +9,8 @@
   "sentence_split": "scripted",
   "touch_interrupt_off": true,
   "rattle_on": "page",
+  "scouts_echo_seconds": {"Scout 1": 0.25, "Scout 2": 0.5},
+  "ball_on_interns": {"cozmo_1": "letter", "cozmo_2": "number", "seconds": 12},
   "llm_warmup": true,
   "warmup_lines": [],
   "llm_ready_text": "We here, are Bingo Test Ready",

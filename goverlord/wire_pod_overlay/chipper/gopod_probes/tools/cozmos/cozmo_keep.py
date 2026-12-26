@@ -595,6 +595,9 @@ def cubes(cli, pattern="food", colour="blue"):
 
 
 SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is seen
+# Asleep like a Vector: while its head is tilted down and nothing else is going on, now and then the
+# head comes up to level, stays a moment, and goes back down.
+NAP = {"down": -0.25, "level": 0.0, "every": (45.0, 120.0), "hold": (3.0, 6.0), "quiet": 30.0, "speed": 1.2}
 
 
 def head_up(cli):
@@ -902,15 +905,50 @@ def eyes():
                 yield name, at, drift, open_
 
 
+SHOW = {"text": "", "until": 0.0}  # a Bingo ball's letter or number on the face, until then
+
+
+def show(arg):
+    """show <text> [seconds]: the text in a ball on the face (a Bingo ball's letter or number), then
+    the eyes again; "show off" ends it now."""
+    if not arg or arg[0] == "off":
+        SHOW["until"] = 0.0
+        return "COZMO_OK show off"
+    seconds = float(arg[1]) if len(arg) > 1 else 12.0
+    SHOW["text"], SHOW["until"] = arg[0][:3], time.time() + seconds
+    return "COZMO_OK show %s %.0f s" % (SHOW["text"], seconds)
+
+
+def show_picture(text):
+    """the text in a ball, as big as the face allows."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("1", (128, 32), 0)
+    d = ImageDraw.Draw(im)
+    d.ellipse((64 - 26, 0, 64 + 26, 31), outline=1, width=2)
+    size = 26 if len(text) == 1 else 22 if len(text) == 2 else 16
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
+    except OSError:
+        font = ImageFont.load_default()
+    x1, y1, x2, y2 = d.textbbox((0, 0), text, font=font)
+    d.text((64 - (x2 - x1) // 2 - x1, 16 - (y2 - y1) // 2 - y1), text, font=font, fill=1)
+    return im
+
+
 def face():
-    """one picture per frame sent, or None to keep the last one: the eyes, and the mouth with the voice."""
+    """one picture per frame sent, or None to keep the last one: the eyes, and the mouth with the voice;
+    a ball shown (show) in their place while it lasts."""
     shown = None
     for now in eyes():
         try:
             now += (SPEECH.popleft(),)
         except IndexError:
             now += (None,)
-        yield face_picture(*now) if now != shown else None
+        if time.time() < SHOW["until"]:
+            now = ("show", SHOW["text"])
+            yield show_picture(SHOW["text"]) if now != shown else None
+        else:
+            yield face_picture(*now) if now != shown else None
         shown = now
 
 
@@ -952,7 +990,7 @@ def serve():
     srv.bind(SOCK)
     os.chmod(SOCK, 0o600)
     srv.listen(4)
-    state = {"cli": None, "err": "starting"}
+    state = {"cli": None, "err": "starting", "last": time.time()}  # last: the last command's time
     lock = threading.Lock()
 
     def keep():  # connect, and reconnect when the Cozmo drops off
@@ -986,8 +1024,36 @@ def serve():
             look_again.wait(5)
             look_again.clear()
 
+    def nap():  # head down, quiet: now and then up to level, a moment, back down
+        import random
+        nxt = time.time() + random.uniform(*NAP["every"])
+        while True:
+            time.sleep(2)
+            if time.time() < nxt:
+                continue
+            nxt = time.time() + random.uniform(*NAP["every"])
+            with lock:
+                cli = state["cli"]
+                if cli is None or busy(cli):
+                    continue
+                down = getattr(getattr(cli, "head_angle", None), "radians", 1.0)
+                if down > NAP["down"]:
+                    continue
+                cli.set_head_angle(NAP["level"], max_speed=NAP["speed"])
+                up_at = time.time()
+            time.sleep(random.uniform(*NAP["hold"]) + 1.0)
+            with lock:
+                cli = state["cli"]
+                if cli is not None and state["last"] < up_at and not busy(cli):  # nobody moved it meanwhile
+                    cli.set_head_angle(down, max_speed=NAP["speed"])
+
+    def busy(cli):  # a command lately, exploring, or speaking
+        going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive()
+        return going or bool(SPEECH) or time.time() - state["last"] < NAP["quiet"]
+
     look_again = threading.Event()
     threading.Thread(target=keep, daemon=True).start()
+    threading.Thread(target=nap, daemon=True).start()
     while True:
         conn, _ = srv.accept()
         with conn:
@@ -1005,8 +1071,12 @@ def serve():
                 continue
             with lock:
                 cli = state["cli"]
+                if what not in ("status", "look"):
+                    state["last"] = time.time()
                 if what == "look":
                     reply = set_look(arg)
+                elif what == "show":
+                    reply = show(arg)
                 elif cli is None:
                     reply = "COZMO_DOWN " + state["err"]
                 elif what == "status":

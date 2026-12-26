@@ -78,6 +78,11 @@ Play it with `start bingo test` in the Brobots chat, or with
 - 🎱 **Big Bingo ball** — a ball-call step with `"show_ball": "B-1"` in `knobs.json` puts the
   called number in the Brobots window as a big ball (coloured by its letter) as the step
   starts; it stays in the window (only Clear Chat removes it).
+  The interns show it too, on their Cozmo faces in a ball for 12 s: GIT REPO (Cozmo 1) the
+  letter, CACHE PYC (Cozmo 2) the number (`"ball_on_interns"` in `knobs.json`).
+- 🔁 **The rattle's echo** — the guards' Scouts echo each rattle: PNFH (Scout 1) 0.25 s after
+  the page, PNFT (Scout 2) 0.25 s after PNFH, 0.5 s after the page (`"scouts_echo_seconds"` in
+  `knobs.json`; other songs keep `scouts.echo_seconds` in the settings).
 - **Adding, removing or renaming a step** needs the same step, in the same order, in
   `knobs.json` and `zKnobs.json`; changing a line's words here is enough on its own.
 - ↩️ **Callback** — the next section's first line answers the last joke before it.

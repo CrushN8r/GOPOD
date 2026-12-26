@@ -11,6 +11,8 @@
 5. cozmo_keep.py mouth - the mouth's eight shapes one after another, to look at: rest, MBP, FV, AA, EE, OH, L, TH.
 6. cozmo_keep.py release / back - lets go of the Cozmo so a phone's Cozmo app can connect, until back; GOPOD doesn't take it back by itself.
 7. cozmo_keep.py nod / arm - the Vectors' head nod and arm lift, on a Cozmo (the aliases cozmo11 to cozmo23).
+8. cozmo_keep.py show B 12 - a Bingo ball's letter or number in a ball on its face for 12 s, then the eyes again (show off ends it). Bingo Test shows each called ball: the letter on Cozmo 1, the number on Cozmo 2.
+9. Asleep like a Vector (the helper, by itself): while its head is tilted down and nothing else is going on, now and then (every 45 to 120 s) its head comes up to level, stays 3 to 6 s, and goes back down (NAP in cozmo_keep.py).
 
 ## What a Cozmo can do
 

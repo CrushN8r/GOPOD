@@ -344,6 +344,8 @@ def load_golden_song(song_dir, control_mod, _seen=None):
         steps.append(merged)
     if knobs.get("compose_moves"):
         steps = compose_move_lines(steps)
+    SONG_EXTRAS.clear()  # this song's own: its Scouts' echo timing, its ball on the interns
+    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns") if k in knobs})
     return {
         "song_id": knobs.get("song_id", ""),
         "global_tempo": knobs.get("global_tempo", 0.0),
@@ -839,9 +841,31 @@ def post_countdown(mod, live, seconds, robots=None):
     return post_chat_line(mod, live, role, str(max(1, int(round(seconds)))), robots)
 
 
+SONG_EXTRAS = {}  # the song playing's own scouts_echo_seconds and ball_on_interns (its knobs.json)
+
+
+def ball_on_interns(live, ball):
+    """The called ball on the interns' Cozmo faces (the song's ball_on_interns): one shows the letter,
+    the other the number ("B-1": B and 1), for its seconds - in the background, never holding the song."""
+    on = SONG_EXTRAS.get("ball_on_interns") or {}
+    letter, _, number = str(ball).partition("-")
+    parts = {"letter": letter.strip(), "number": number.strip()}
+    if not live or not on:
+        return {}
+    shown = {}
+    for key, part in on.items():
+        bot = robot_commands.robot(key) if key != "seconds" else None
+        if bot and parts.get(part):
+            shown[key] = parts[part]
+            threading.Thread(target=robot_commands._cozmo, args=(bot, "show", parts[part], on.get("seconds", 12)),
+                             daemon=True).start()
+    return shown
+
+
 def post_bingo_ball(mod, live, ball, robots=None):
     """one page-only chat-feed line from the bingo_ball role (gopod_brobots_settings.json) with the called number; the page shows a big ball and keeps it in the chat window."""
     role = load_brobots_settings()["bingo_ball"]["role"]
+    ball_on_interns(live, ball)
     return post_chat_line(mod, live, role, str(ball), robots)
 
 
@@ -936,7 +960,8 @@ def scouts_echo(mod, settings, name, path, share=1.0):
     tool = mod.GOPOD_CHIPPER_ROOT / sc["tool"]
     lead = float(sc.get("lead_in_seconds", 0))
     for guard, addr in found:
-        delay = lead + float(sc.get("echo_seconds", {}).get(guard, 0))
+        echo = SONG_EXTRAS.get("scouts_echo_seconds") or sc.get("echo_seconds", {})  # the song's own, else the settings'
+        delay = lead + float(echo.get(guard, 0))
         subprocess.Popen(["python3", str(tool), addr, str(path), f"{share:g}", f"{delay:g}"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(lead)
