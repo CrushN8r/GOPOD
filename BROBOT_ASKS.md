@@ -220,4 +220,4 @@ Every answer scores in the game: topics, value points and easter eggs, shown in 
 
 ---
 
-GOPOD — [README](README.md) · [the tour](TOUR.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)
+GOPOD — [README](README.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)

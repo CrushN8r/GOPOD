@@ -49,8 +49,6 @@ type gopodBrobotsSettingsFile struct {
 		SummaryFacts  string   `json:"summary_facts"`
 		PageWords     string   `json:"page_words"`
 		PageSummary   []string `json:"page_summary"`
-		TourWords     string   `json:"tour_words"`   // TOUR.md's words (gopodTourPage)
-		TourSummary   []string `json:"tour_summary"` // and its summary
 	} `json:"topic_asks"`
 	WebLinks struct {
 		KeepWith string `json:"keep_with"`

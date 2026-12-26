@@ -2,7 +2,9 @@
 package wirepod_ttr
 
 import (
+	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -78,9 +80,15 @@ func gopodTourLoop() {
 	logger.Println("GOPOD_TOUR_LOOP the tour is done - every stop reached")
 }
 
-// gopodTourLoopNext: the first stop in tour order (the chapters' topics) not reached yet and not
-// asked yet, with its card's own first ask.
-func gopodTourLoopNext(asked map[string]bool) (gopodGameQuestion, bool) {
+// gopodTourBuilt: the tour for this session, built from the playing field when the session starts
+// (the chapters' topics in order, each with its card's own first ask).
+var gopodTourBuilt struct {
+	sync.Mutex
+	stops []gopodGameQuestion
+}
+
+// gopodTourBuild: the tour from the chapters and their cards as they are now.
+func gopodTourBuild() []gopodGameQuestion {
 	first := map[string]gopodGameQuestion{}
 	for _, q := range gopodBrobotsSettings.GameQuestions {
 		if f, ok := first[q.Topic]; !ok || q.Point < f.Point {
@@ -88,18 +96,38 @@ func gopodTourLoopNext(asked map[string]bool) (gopodGameQuestion, bool) {
 		}
 	}
 	_, counts := gopodPackPointCounts()
+	var stops []gopodGameQuestion
 	for _, c := range gopodBrobotsSettings.Chapters.Chapters {
 		for _, t := range c.Topics {
-			q, ok := first[t]
-			if !ok || asked[t] || counts[t] == 0 || strings.TrimSpace(q.Ask) == "" {
-				continue
+			if q, ok := first[t]; ok && counts[t] > 0 && strings.TrimSpace(q.Ask) != "" {
+				stops = append(stops, q)
 			}
-			gopodCoverage.Lock()
-			reached := gopodCoverage.revealed[t] >= 1
-			gopodCoverage.Unlock()
-			if !reached {
-				return q, true
-			}
+		}
+	}
+	gopodTourBuilt.Lock()
+	gopodTourBuilt.stops = stops
+	gopodTourBuilt.Unlock()
+	logger.Println("GOPOD_TOUR built from the playing field: " + strconv.Itoa(len(stops)) + " stops in " + strconv.Itoa(len(gopodBrobotsSettings.Chapters.Chapters)) + " chapters")
+	return stops
+}
+
+// gopodTourLoopNext: the first stop of the session's tour not reached yet and not asked yet.
+func gopodTourLoopNext(asked map[string]bool) (gopodGameQuestion, bool) {
+	gopodTourBuilt.Lock()
+	stops := gopodTourBuilt.stops
+	gopodTourBuilt.Unlock()
+	if len(stops) == 0 {
+		stops = gopodTourBuild()
+	}
+	for _, q := range stops {
+		if asked[q.Topic] {
+			continue
+		}
+		gopodCoverage.Lock()
+		reached := gopodCoverage.revealed[q.Topic] >= 1
+		gopodCoverage.Unlock()
+		if !reached {
+			return q, true
 		}
 	}
 	return gopodGameQuestion{}, false

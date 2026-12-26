@@ -60,7 +60,7 @@ Why it matters: GOPOD doesn't only sequence a performance for video - it chains 
 2. One card, one subject: its words (how it's found), its summary (the short answer), then its numbered value points (the details).
 3. A question is answered wide first, from a card's summary; asked for more, it goes deeper into the same card, one value point at a time.
 4. The company folder holds the rules: the mission, Goverlord and his managers, the ops manual (the company's rules, the jobs, the game rules, how answers are built, the full tour) and the system cards.
-5. The tour, stop by stop in the order the reminders ride it, is on TOUR.md at the repo root; every ask the Brobots answer is on BROBOT_ASKS.md.
+5. The tour is built from the playing field at every session start: the chapters' cards, in order - the reminders and the tour loop ride it stop by stop; every ask the Brobots answer is on BROBOT_ASKS.md.
 
 ## How the company backs its people
 1. Every persona has a card that answers for them: their name, their nickname and its story, their job, who they answer to and who they work with.

@@ -39,5 +39,3 @@
 7. summary_facts: {topic}: {summary}
 8. page_words: brobot asks, asks, what can i ask, questions, ask the brobots
 9. page_summary: The asks Brobot 1 and Brobot 2 answer | three ways to ask | every topic's ask, made from the game's own topics
-10. tour_words: the tour, gopod tour, tour page, the reminder ride, reminder ride, the ride, where does the tour go, tour stops
-11. tour_summary: The GOPOD tour, stop by stop | after an answer, the Brobot's reminder takes the room to the next stop | made from the chapters' cards

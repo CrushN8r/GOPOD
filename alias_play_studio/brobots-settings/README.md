@@ -1,5 +1,5 @@
 # Brobots settings
-- **words:** gohome, go home, back to the charger, return to charger, dock, gofps, vcube1, vcube2, vcubes, vector cube, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper, mouth1, mouth2, mouths, brobot mouth, mouth on, mouth off, mouth shapes
+- **words:** allcubes, all cubes off, every cube off, gohome, go home, back to the charger, return to charger, dock, gofps, vcube1, vcube2, vcubes, vector cube, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper, mouth1, mouth2, mouths, brobot mouth, mouth on, mouth off, mouth shapes
 - **ask:** What are the Brobots settings aliases?
 - **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2); a Brobot on WireOS says so and is skipped; and the Brobots' mouths, from their own WireOS build
 - **summary:** The Brobots settings aliases: gofps sets the face's frame rate (30 or 60, after a reboot), gopower sets the performance profile (normal, balanced, high), mouth1, mouth2 and mouths turn a Brobot's mouth on or off and have it talk.
@@ -18,7 +18,8 @@
 4. mouths, the same on Brobot 1, then Brobot 2
 5. vcube1 / vcube2, Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
 6. vcubes, the same on Vector cube 1, then Vector cube 2
-7. gohome, the Brobots back to their chargers by themselves (Vector's own dock move, best with the charger in sight): [1|2]; gohome off [1|2] drives off it
+7. allcubes off, every cube's lights off: both Cozmos' cubes, then both Vector cubes
+8. gohome, the Brobots back to their chargers by themselves (Vector's own dock move, best with the charger in sight): [1|2]; gohome off [1|2] drives off it
 
 ## From the chat
 1. gofps, typed as “system-alias gofps ...”

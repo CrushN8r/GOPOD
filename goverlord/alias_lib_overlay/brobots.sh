@@ -1364,6 +1364,10 @@ gohome() {
 vcube1() { _vcube 1 "$@"; }
 vcube2() { _vcube 2 "$@"; }
 vcubes() { vcube1 "$@"; vcube2 "$@"; }   # one after the other
+allcubes() {  # allcubes off - every cube off: both Cozmos' cubes, then both Vector cubes
+  [ "$1" = off ] || { echo "allcubes off"; return 1; }
+  cubes off; vcubes off
+}
 
 # cubes - the Cozmo cubes' lights: off | food (solid blue) | red green blue white yellow purple cyan pink | blink [colour] | spin [colour] - add 1 or 2 for one Cozmo's cubes, else both
 cubes() {
