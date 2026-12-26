@@ -23,7 +23,8 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 11. Their mouth: “cozmos mouth” - its eight shapes one after another: rest, MBP, FV, AA, EE, OH, L (tongue up), TH (tongue out).
 12. A Cozmo on your phone: “cozmo1 release” - GOPOD lets go of it and leaves it alone; join its Wi-Fi on the phone, open the Cozmo app. Finished: close the app, then “cozmo1 capture” - GOPOD takes it back, eyes on.
     A Scout on your phone: “scout1 release” (“scouts release” for both) - GOPOD stops checking it, speaking on it
-    and warning it’s gone; put it in phone mode and use its app (the volume and the rest). Back on home Wi-Fi:
+    and warning it’s gone; put it in phone mode - it makes its own Wi-Fi (robot-scout-<id>); join that on the
+    phone and the Scout app finds it (the volume and the rest). Back on home Wi-Fi:
     “scout1 capture” - GOPOD finds it and speaks on it again. A GOPOD restart captures every Scout.
 13. The T95 boxes: “t95find” - where each one is. A copy of a T95 card: power the box off, its card in the
     Jetson's reader, “t95make”. On a new card: that card alone in the reader, “t95write”, then boot a T95 with it

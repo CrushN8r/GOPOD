@@ -1570,7 +1570,7 @@ t95write() { sudo bash "$HOME/.gopod_alias_lib/t95/t95_image.sh" write "$@"; }
 robots() { python3 "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/tools/robot_commands_001.py" "$@"; }
 
 # Without Claude: gotodo shows the list; gofinish puts the waiting update on this Jetson ("gofinish check" only looks).
-gotodo() { cat "$HOME/crushn8r_git/gopod_notes/GOTODO.txt"; }
+gotodo() { cat "$(ls "$HOME"/crushn8r_git/gopod_notes/SUBPROJECTS_*.md | sort | tail -1)"; }  # the one list: the newest sub-projects file
 gofinish() {
   bash "$HOME/.gopod_alias_lib/gofinish.sh" "$@"
   case $? in 10) goinit ;; 0) ;; *) return 1 ;; esac
