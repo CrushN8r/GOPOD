@@ -83,6 +83,7 @@ func gopodPlayAWhile() string {
 // the score and the reminders carry on without it, and it's back as it was. A folder GOPOD can't run
 // without: the last good one stays.
 func TestAnyFolderOutAndBackIn(t *testing.T) {
+	gopodTestChangesRepoFiles(t)
 	root := gopodRepoCopyForTest(t)
 	topics := gopodTopicRoot()
 	var folders []string
@@ -155,6 +156,7 @@ func TestAnyFolderOutAndBackIn(t *testing.T) {
 // LOCKED: a folder dropped in plays at once, whatever state its cards are in - no chapter.md, no words,
 // Windows line ends, a name already taken, a folder inside it, an empty card, a file that isn't text.
 func TestFolderDroppedInPlays(t *testing.T) {
+	gopodTestChangesRepoFiles(t)
 	gopodRepoCopyForTest(t)
 	whole := gopodGameTotals()
 	dir := filepath.Join(gopodChaptersDir(), "98_birthday_twins")
@@ -249,6 +251,7 @@ func TestFolderTakenInWhole(t *testing.T) {
 
 // LOCKED: cards that don't read change nothing, and GOPOD can start on the last good ones.
 func TestLastGoodStays(t *testing.T) {
+	gopodTestChangesRepoFiles(t)
 	gopodRepoCopyForTest(t)
 	before := gopodBrobotsSettings
 	broken := filepath.Join(gopodSettingsDir, "99_broken.json")
@@ -282,6 +285,7 @@ func TestLastGoodStays(t *testing.T) {
 
 // LOCKED: folders can change in the middle of a chat.
 func TestFoldersChangeWhileChatting(t *testing.T) {
+	gopodTestChangesRepoFiles(t)
 	gopodRepoCopyForTest(t)
 	dir := filepath.Join(gopodChaptersDir(), "98_birthday_twins")
 	done := make(chan bool)
@@ -348,3 +352,7 @@ func TestEveryTopicCardScores(t *testing.T) {
 }
 
 // ## EOF
+
+// gopodTestChangesRepoFiles: this test changes the repo's own files for a while (card folders, settings)
+// - test_changed.sh runs it alone, never beside the other tests, which read them.
+func gopodTestChangesRepoFiles(t *testing.T) { t.Helper() }

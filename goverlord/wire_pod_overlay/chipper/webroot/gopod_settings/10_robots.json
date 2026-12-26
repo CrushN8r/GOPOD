@@ -677,6 +677,7 @@
     "anims": "~/.gopod_alias_lib/cozmos/anims",
     "pitch_cents": 420,
     "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
+    "loudness": "compand 0.005,0.12 -60,-60,-40,-10,-20,-5,0,-3 -4",
     "lead_in_seconds": 0.3,
     "looks": {
       "open": "neutral",
@@ -697,7 +698,7 @@
     "sense_watch_seconds": 2,
     "sense_fresh_seconds": 180,
     "lead_in_seconds": 1.5,
-    "volume": 0.81,
+    "volume": 1.5,
     "echo_sounds": [
       "rattle.wav",
       "fart1.wav",

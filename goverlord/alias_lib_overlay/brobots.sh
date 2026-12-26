@@ -1162,8 +1162,11 @@ gohost() {
 # _robot_say <robot> <text> - a Cozmo or a Scout says it now, the way it says a chat answer: in the voice of
 # whoever wears it (GOPOD's gopod_robot_say; "{me}": the wearer's name)
 _robot_say() {
-  local out
-  out="$(curl -s -m 180 --data-urlencode "robot=$1" --data-urlencode "text=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_say")"
+  local out i
+  for i in $(seq 1 30); do  # GOPOD just restarted: it answers within a minute
+    out="$(curl -s -m 180 --data-urlencode "robot=$1" --data-urlencode "text=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_say")" && break
+    [ "$i" = 1 ] && echo "$1: waiting for GOPOD..."; sleep 2
+  done
   [ "$out" = said ] && echo "$1: said \"$2\"" || { echo "$1: not said - ${out:-GOPOD not reached}"; return 1; }
 }
 _GOPOD_SCOUT_TOOLS="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts"

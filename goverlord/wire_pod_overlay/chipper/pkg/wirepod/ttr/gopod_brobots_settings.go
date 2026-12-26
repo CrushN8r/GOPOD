@@ -1137,6 +1137,7 @@ type gopodBrobotsSettingsFile struct {
 		RemoteDir     string            `json:"remote_dir"`
 		PitchCents    float64           `json:"pitch_cents"`
 		FxChain       string            `json:"fx_chain"`
+		Loudness      string            `json:"loudness"`
 		LeadInSeconds float64           `json:"lead_in_seconds"`
 		Looks         map[string]string `json:"looks"`
 	} `json:"cozmos"`

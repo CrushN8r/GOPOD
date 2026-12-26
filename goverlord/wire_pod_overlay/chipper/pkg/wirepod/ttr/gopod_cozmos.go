@@ -38,7 +38,8 @@ var gopodCozmos = struct {
 // gopodCozmoChecking: a check is running (the watch starts the next one only after it ends).
 var gopodCozmoChecking atomic.Bool
 
-var gopodCozmoSSH = []string{"-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR"}
+var gopodCozmoSSH = []string{"-o", "BatchMode=yes", "-o", "ConnectTimeout=6", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR",
+	"-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/gopod_cozmo_ssh_%C", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=5"} // one connection kept, as the aliases keep it: no new one per line
 
 // gopodCozmoBridges: each intern's Cozmo bridge, read from local_config (intern -> bridge).
 func gopodCozmoBridges() map[string]string {
@@ -218,6 +219,7 @@ func gopodCozmoVoice(file string) ([]byte, error) {
 	defer os.Remove(tmp)
 	args := []string{file, "-r", "22050", "-c", "1", "-b", "16", tmp, "pitch", strconv.FormatFloat(cz.PitchCents, 'f', -1, 64)}
 	args = append(args, strings.Fields(cz.FxChain)...)
+	args = append(args, strings.Fields(cz.Loudness)...) // its small speaker: the quiet parts brought up
 	args = append(args, "norm", "-1")
 	if out, err := gopodAsOperator(exec.Command("sox", args...)).CombinedOutput(); err != nil {
 		return nil, errors.New(err.Error() + " " + strings.TrimSpace(string(out)))

@@ -14,7 +14,7 @@ LEAD_IN_MS = 1500
 
 def adts_frames(wav, volume=1.0, lead_in_ms=LEAD_IN_MS):
     aac = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", str(RATE),
-                          "-af", "adelay=%d,volume=%s" % (lead_in_ms, volume), "-c:a", "aac", "-b:a", "48k", "-f", "adts", "-"],
+                          "-af", "adelay=%d,volume=%s,alimiter=limit=0.97" % (lead_in_ms, volume), "-c:a", "aac", "-b:a", "48k", "-f", "adts", "-"],
                          capture_output=True, check=True).stdout
     i, out = 0, []
     while i + 7 <= len(aac):
