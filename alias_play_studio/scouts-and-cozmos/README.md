@@ -31,7 +31,7 @@
     own, it turns until its camera sees the cube's cyan and drives up to it, and it eats it, with the Cozmo app's own
     feeding clips; 3 cubes are a meal. “cozmo1 seecube” - is a lit cube in its camera's sight (it doesn't move). Full, its cubes stay dark, so
     none is left on to drain. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
-    eats all 4 cubes, a line per cube, goes home, then Cozmo 2. Cozmo 1 speaks as GIT REPO, Cozmo 2 as CACHE PYC:
+    eats all 4 cubes, a line per cube, goes home, then Cozmo 2. Each speaks as the intern who wears it (Cozmo 1 GIT REPO, Cozmo 2 CACHE PYC), in their own voice from GOPOD:
     "I'm hungry!", "Looking for food.", "I see food!", "Yum yum! Out my Bum!". The same as a song: “system-play cozmo-feed”. `feedwords` - Cozmo 1, then Cozmo 2, says all four, without moving.
 16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
     each one's address, which Wi-Fi it's on, and whether it answers.

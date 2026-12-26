@@ -7,9 +7,9 @@
 
 Play it: `system-play cozmo-feed` in the Brobots chat (add `dry` to try it without the robots).
 
-Each Cozmo speaks as its intern: Cozmo 1 is GIT REPO (his voice), Cozmo 2 is CACHE PYC (hers). Their
-words (`say` in global_knobs.json moves.explore): "I'm hungry!", "Looking for food.", "I see food!",
-"Yum yum! Out my Bum!" - made with `cozmo_feed_voices.py`.
+Each Cozmo speaks as the intern who wears it (their persona card): Cozmo 1 GIT REPO, Cozmo 2 CACHE PYC, in
+their own voices, as in chat. Their words (`say` in global_knobs.json moves.explore): "I'm hungry!",
+"Looking for food.", "I see food!", "Yum yum! Out my Bum!" - GOPOD makes them.
 
 1. **Hungry:** each Cozmo is hungry now, whatever the hour, until it has eaten every cube
    (`feed_cubes`, 4, in [global_knobs.json](../global_knobs.json) moves.explore). It lets go of the

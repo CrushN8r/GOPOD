@@ -2,6 +2,8 @@
 package wirepod_ttr
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -54,3 +56,14 @@ func TestGopodCozmoMouth(t *testing.T) {
 }
 
 // ## EOF
+
+// A Cozmo line for a robot nobody wears is refused, not made in some voice.
+func TestCozmoLineNobodyWears(t *testing.T) {
+	r := httptest.NewRequest(http.MethodPost, "/api-sdk/gopod_cozmo_line", strings.NewReader("robot=Cozmo+9&text=hi"))
+	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	w := httptest.NewRecorder()
+	http.DefaultServeMux.ServeHTTP(w, r)
+	if w.Code != http.StatusNotFound {
+		t.Fatalf("Cozmo 9: %d, want 404", w.Code)
+	}
+}

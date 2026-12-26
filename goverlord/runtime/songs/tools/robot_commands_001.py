@@ -170,16 +170,11 @@ def _cozmo_animation(bot, step, go):  # plays fully; hold_seconds is the Vectors
 
 
 def _cozmo_feed_voice(bot):
-    """its intern's hungry words (cozmo_feed_voices.py made them) to its bridge: voice/feed_<word>.wav."""
+    """its wearer's hungry words to its bridge (voice/feed_<word>.wav): the alias's _cozmo_feed_voice, the one way."""
     n, bridge = bot["key"].split("_")[-1], address(bot)
-    d = os.path.expanduser("~/.gopod_alias_lib/cozmos/feed")
-    names = sorted(f for f in os.listdir(d) if f.startswith(f"cozmo{n}_")) if os.path.isdir(d) else []
-    if not names or not bridge:
-        return
-    pack = subprocess.run(["tar", "-C", d, "-cf", "-", *names], capture_output=True, timeout=30).stdout
-    subprocess.run(cozmo_ssh(bridge) + [f"mkdir -p .gopod_cozmo/voice && cd .gopod_cozmo/voice && tar -xf - && "
-                                        f"for f in cozmo{n}_*.wav; do mv -f $f feed_${{f#cozmo{n}_}}; done"],
-                   input=pack, capture_output=True, timeout=60)
+    if bridge:
+        subprocess.run(["bash", "-c", 'source "$1" >/dev/null 2>&1; _cozmo_feed_voice "$2" "$3"', "_",
+                        os.path.expanduser("~/.gopod_alias_lib/brobots.sh"), n, bridge], capture_output=True, timeout=600)
 
 
 def _cozmo_explore(bot, step):

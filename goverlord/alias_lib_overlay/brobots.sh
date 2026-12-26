@@ -1337,12 +1337,30 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
   esac
 }
 
-# its intern's hungry words (GIT REPO's for Cozmo 1, CACHE PYC's for Cozmo 2 - cozmo_feed_voices.py makes them)
-# to its bridge, voice/feed_<word>.wav
-_cozmo_feed_voice() {  # <1|2> <bridge>
+# _cozmo_feed_lines <1|2> - the hungry words (global_knobs.json moves.explore.say) in the voice of whoever
+# wears the Cozmo (his persona card): GOPOD makes them (gopod_cozmo_line), each once, kept.
+# ~/.gopod_alias_lib/cozmos/feed/cozmo<N>_<word>.wav, its mouth shapes in .mouth
+_cozmo_feed_lines() {
+  local d="$HOME/.gopod_alias_lib/cozmos/feed" word text hdr
+  mkdir -p "$d"; rm -f "$d"/cozmo"$1"_*
+  while IFS=$'\t' read -r word text; do
+    hdr="$(mktemp)"
+    if curl -s -f -m 120 -D "$hdr" -o "$d/cozmo$1_$word.wav" --data-urlencode "robot=Cozmo $1" --data-urlencode "text=$text" \
+        "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_cozmo_line"; then
+      sed -n 's/^[Xx]-[Gg]opod-[Mm]outh: *//p' "$hdr" | tr -d '\r' > "$d/cozmo$1_$word.mouth"
+    else
+      rm -f "$d/cozmo$1_$word.wav"; echo "Cozmo $1: no \"$text\" line - is GOPOD running?" >&2
+    fi
+    rm -f "$hdr"
+  done < <(python3 -c 'import json,sys; [print(k, v, sep="\t") for k, v in json.load(open(sys.argv[1]))["moves"]["explore"]["say"].items()]' \
+    "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json")
+}
+# _cozmo_feed_voice <1|2> <bridge> - the hungry words to its bridge: voice/feed_<word>.wav (+ .mouth)
+_cozmo_feed_voice() {
   local d="$HOME/.gopod_alias_lib/cozmos/feed"
+  _cozmo_feed_lines "$1"
   ls "$d"/cozmo"$1"_*.wav >/dev/null 2>&1 || return 0
-  tar -C "$d" -cf - $(cd "$d" && ls cozmo"$1"_*.wav) | ssh $_cozmo_ssh_opts "$2" "mkdir -p .gopod_cozmo/voice && cd .gopod_cozmo/voice && tar -xf - && for f in cozmo$1_*.wav; do mv -f \$f feed_\${f#cozmo$1_}; done" 2>/dev/null
+  tar -C "$d" -cf - $(cd "$d" && ls cozmo"$1"_*) | ssh $_cozmo_ssh_opts "$2" "mkdir -p .gopod_cozmo/voice && cd .gopod_cozmo/voice && tar -xf - && for f in cozmo$1_*; do mv -f \$f feed_\${f#cozmo$1_}; done" 2>/dev/null
 }
 
 _cozmo_join() {  # <bridge> - joins the Cozmo's Wi-Fi if it dropped off (a bridge that may not, joins by itself when it sees it)
@@ -1419,13 +1437,13 @@ cubewave() {
   echo "cubewave: done"
 }
 
-# feedwords - Cozmo 1 (GIT REPO), then Cozmo 2 (CACHE PYC), says the four feeding lines, without moving
+# feedwords - Cozmo 1, then Cozmo 2, says the four feeding lines in its wearer's voice, without moving
 feedwords() {
   local n w
   for n in 1 2; do
+    _cozmo_feed_lines "$n"
     for w in hungry looking see yum; do
-      [ -f "$HOME/.gopod_alias_lib/cozmos/feed/cozmo${n}_$w.wav" ] || { echo "Cozmo $n: no $w line - run cozmo_feed_voices.py"; continue; }
-      _cozmo_say "$n" "feed/cozmo${n}_$w.wav"
+      [ -f "$HOME/.gopod_alias_lib/cozmos/feed/cozmo${n}_$w.wav" ] && _cozmo_say "$n" "feed/cozmo${n}_$w.wav"
     done
   done
 }

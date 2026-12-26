@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -209,9 +210,9 @@ func gopodCozmoMouth(file string) string {
 	return made.Mouth
 }
 
-// gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the
-// Cozmo effect on the page's voice (same length - the bubble's timing holds), then the helper plays it.
-func gopodCozmoSay(intern, bridge, file string, at time.Time) {
+// gopodCozmoVoice: a voice file with the Cozmo effect (settings: cozmos pitch_cents, fx_chain) - the
+// same length, so the bubble's timing holds; 22,050 Hz mono, as the Cozmo plays it.
+func gopodCozmoVoice(file string) ([]byte, error) {
 	cz := gopodBrobotsSettings.Cozmos
 	// sox runs as the operator: it makes the file itself (a file root made first, it couldn't write)
 	tmp := filepath.Join(os.TempDir(), "gopod_cozmo_"+strconv.FormatInt(time.Now().UnixNano(), 36)+".wav")
@@ -220,11 +221,45 @@ func gopodCozmoSay(intern, bridge, file string, at time.Time) {
 	args = append(args, strings.Fields(cz.FxChain)...)
 	args = append(args, "norm", "-1")
 	if out, err := gopodAsOperator(exec.Command("sox", args...)).CombinedOutput(); err != nil {
-		logger.Println("GOPOD_COZMO " + intern + ": no Cozmo voice (" + err.Error() + ") " + strings.TrimSpace(string(out)))
-		return
+		return nil, errors.New(err.Error() + " " + strings.TrimSpace(string(out)))
 	}
-	wav, err := os.ReadFile(tmp)
+	return os.ReadFile(tmp)
+}
+
+func init() {
+	// A Cozmo's line in its wearer's voice: who wears the robot (his persona card), his voice (made once,
+	// kept), the Cozmo effect. The wav back, its mouth shapes in X-Gopod-Mouth.
+	http.HandleFunc("/api-sdk/gopod_cozmo_line", func(w http.ResponseWriter, r *http.Request) {
+		robot, text := strings.TrimSpace(r.FormValue("robot")), strings.TrimSpace(r.FormValue("text"))
+		who := gopodRobotWearer(robot)
+		if who == "" || text == "" {
+			http.Error(w, "nobody wears "+robot+", or no text", http.StatusNotFound)
+			return
+		}
+		page, _, ok := gopodReporterFile(who, text)
+		if !ok {
+			http.Error(w, who+"'s voice isn't ready", http.StatusServiceUnavailable)
+			return
+		}
+		file := gopodScoutFile(page)
+		wav, err := gopodCozmoVoice(file)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("X-Gopod-Mouth", gopodCozmoMouth(file))
+		w.Header().Set("Content-Type", "audio/wav")
+		w.Write(wav)
+	})
+}
+
+// gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the
+// Cozmo effect on the page's voice, then the helper plays it.
+func gopodCozmoSay(intern, bridge, file string, at time.Time) {
+	cz := gopodBrobotsSettings.Cozmos
+	wav, err := gopodCozmoVoice(file)
 	if err != nil {
+		logger.Println("GOPOD_COZMO " + intern + ": no Cozmo voice (" + err.Error() + ")")
 		return
 	}
 	if wait := time.Until(at.Add(-gopodSecondsToDuration(cz.LeadInSeconds))); wait > 0 {

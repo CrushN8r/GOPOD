@@ -39,6 +39,8 @@ download (`pycozmo_resources.py download`, the app's files) and sit in `~/.gopod
 and on each bridge in `~/.gopod_cozmo/anims/`. The feeding uses `anim_energy_*.bin` and
 `anim_gamesetup_01.bin`.
 
-`cozmo_feed_voices.py` makes the hungry Cozmos' words in their interns' Cozmo voices (Cozmo 1 GIT REPO,
-Cozmo 2 CACHE PYC; the words: global_knobs.json moves.explore.say) into `~/.gopod_alias_lib/cozmos/feed/`;
-the feeding copies each Cozmo's to its bridge (`voice/feed_<word>.wav`).
+A Cozmo speaks in the voice of whoever wears it (their persona card's robot line): GOPOD makes each line in
+their voice once and keeps it, then puts the Cozmo effect on it (settings: cozmos pitch_cents, fx_chain) - the
+same way for a chat answer and for the feeding's words (`/api-sdk/gopod_cozmo_line`, robot + text: the wav,
+its mouth shapes in X-Gopod-Mouth). The feeding copies its words to the bridge (`voice/feed_<word>.wav`).
+Whenever it speaks, its head comes up to at least level, so its mouth is seen.

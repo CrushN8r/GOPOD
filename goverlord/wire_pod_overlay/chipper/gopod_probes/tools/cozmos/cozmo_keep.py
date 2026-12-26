@@ -307,10 +307,12 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     start = (cli.pose.position.x, cli.pose.position.y, cli.pose.rotation.angle_z.radians)
     docked = bool(cli.robot_status & flag.IS_ON_CHARGER)
 
-    def say(word):  # its intern's words (voice/feed_<word>.wav: GIT REPO's on Cozmo 1, CACHE PYC's on Cozmo 2)
+    def say(word):  # its wearer's words (voice/feed_<word>.wav, GOPOD made them in his voice)
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice", "feed_%s.wav" % word)
         if os.path.exists(path):
-            do(cli, "play", [path])
+            mouth = path[:-4] + ".mouth"  # its mouth shapes, when GOPOD gave them
+            shapes = open(mouth).read().strip() if os.path.exists(mouth) else ""
+            do(cli, "play", [path] + ([shapes] if shapes else []))
 
     def native(name, clip):  # a clip of the Cozmo app's own, played fully
         frames = animation(name, clip)
