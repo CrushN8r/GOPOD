@@ -62,5 +62,9 @@ Voices and sound:
 - Live voices and mic recordings are evened as they're made, to `chat_audio.loudness_lufs` and
   under `chat_audio.normalize_db`. Hand-made sounds (the djent, the sting, song sounds) play as made.
 - From the chat: `system-set master-volume 35%`.
+- **Cozmo voices:** `cozmos.loudness` lifts speech for the Cozmo's small speaker, and leaves the
+  quiet sounds as they are (below -28 dB) - a voice's breath after a word stays a breath, not an
+  "s" ("Bum", not "Bums").
+- **Scout voices:** `scouts.volume`, with a limiter so loud lines don't clip.
 
 [Back to ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md)
