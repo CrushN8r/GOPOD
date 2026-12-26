@@ -425,6 +425,13 @@ type gopodBrobotsSettingsFile struct {
 		Hype          map[string][]string `json:"hype"`
 		KeepLeadLines int                 `json:"keep_lead_lines"`
 	} `json:"point_bubbles"`
+	StartupAudit struct {
+		On          bool   `json:"on"`
+		Who         string `json:"who"`
+		File        string `json:"file"`
+		SummaryText string `json:"summary_text"`
+		WorseText   string `json:"worse_text"`
+	} `json:"startup_audit"`
 	TourLoop struct {
 		On               bool     `json:"on"`
 		WaitSeconds      float64  `json:"wait_seconds"`

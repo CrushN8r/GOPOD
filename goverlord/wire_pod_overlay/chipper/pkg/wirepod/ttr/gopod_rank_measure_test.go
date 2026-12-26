@@ -3,59 +3,11 @@ package wirepod_ttr
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
 	"testing"
 )
-
-// gopodRankCount: each card's game questions ("ask N" lines) through the facts look-up - how many find
-// their own card first, the ones that don't (where they land), and the ones tied for first.
-func gopodRankCount() (found, total int, misses, ties []string) {
-	defer gopodFlatCheckFresh()() // a new session: what earlier asks covered changes which cards an ask picks
-	chapters, always, _ := gopodReadChaptersFolder()
-	pathOf := map[string]string{}
-	for _, tf := range always {
-		pathOf[tf.Name] = filepath.Clean(strings.SplitN(tf.Path, "#", 2)[0])
-	}
-	for _, c := range chapters {
-		for _, tf := range c.Topics {
-			pathOf[tf.Name] = filepath.Clean(strings.SplitN(tf.Path, "#", 2)[0])
-		}
-	}
-	rel := func(p string) string { r, _ := filepath.Rel(gopodRepoRoot(), p); return r }
-	for _, q := range gopodBrobotsSettings.GameQuestions {
-		want := pathOf[q.Topic]
-		if want == "" {
-			continue
-		}
-		total++
-		hits := gopodLookupRank(q.Ask)
-		if len(hits) > 1 && hits[1].score == hits[0].score {
-			var names []string
-			for _, h := range hits {
-				if h.score == hits[0].score {
-					names = append(names, rel(h.card.Path))
-				}
-			}
-			ties = append(ties, q.Ask+"\t"+strings.Join(names, " = "))
-		}
-		got := gopodLookupChoose(hits, false)
-		if len(got) > 0 && filepath.Clean(got[0].Path) == want {
-			found++
-			continue
-		}
-		landed := "(none)"
-		if len(got) > 0 {
-			landed = rel(got[0].Path)
-		}
-		misses = append(misses, fmt.Sprintf("%s\t%s\t-> %s", rel(want), q.Ask, landed))
-	}
-	sort.Strings(misses)
-	return
-}
 
 // TestCardRankingSoftLock: the game's questions that miss their own card first are no more than the
 // lock says (locks/card_ranking_soft_lock.json) - the score to beat. Fewer: GOPOD_RELOCK=1 sets the new bar.

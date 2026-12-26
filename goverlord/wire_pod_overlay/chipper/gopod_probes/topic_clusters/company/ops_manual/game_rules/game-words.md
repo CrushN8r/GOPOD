@@ -11,6 +11,11 @@
 2. master_text: Master Grand Prize! Every value point and every Easter egg found, hidden ones too. {score}. Now GOPOD Yourself!
 3. rules: AI Wordplay! Explain the MAth! is a game - the room asks anything, we reveal our value points our way; the score counts topics, value points and eggs; every topic has value points to win, and taking part in the chat is taking part in the game; revealing every value point is the grand prize.
 
+## Start-up audit (startup_audit)
+1. file: startup_audit.md
+2. summary_text: {found} of {total} game questions find their card first; {misses} miss, {ties} tied, {no_words} cards with no words line
+3. worse_text: {who}'s start-up check: {more} more game questions miss their card than before - the list is in the session folder
+
 ## Tour loop (tour_loop)
 1. start: start brobots ready
 2. intro_text: Now that you're here, you can GOPOD Yourself! Lol

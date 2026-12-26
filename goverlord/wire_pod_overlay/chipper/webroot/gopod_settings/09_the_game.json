@@ -72,6 +72,10 @@
     "order_margin": 3.0,
     "pulls_tuned_at_points": 189
   },
+  "startup_audit": {
+    "on": true,
+    "who": "PLAYHEAD"
+  },
   "tour_loop": {
     "on": true,
     "wait_seconds": 13,

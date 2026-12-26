@@ -155,7 +155,8 @@ const gopodSkipOnMark = "skip_on"
 
 // gopodPlayOpener plays the opener's steps; warmed closes once the model is loaded.
 func gopodPlayOpener(steps []gopodOpenerStep, warmed <-chan struct{}) {
-	gopodTourBuild() // the tour, from the playing field, while the LLM warms
+	gopodTourBuild()       // the tour, from the playing field, while the LLM warms
+	go gopodStartupAudit() // and PLAYHEAD checks the field: every card's own questions
 	defer gopodSetVolumeShare(1)
 	voicesChecked, opened := false, false
 	for _, s := range steps {
