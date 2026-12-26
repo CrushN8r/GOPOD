@@ -51,6 +51,9 @@ func gopodScoutAddrs() map[string]string {
 		}
 	}
 	for robot, key := range sc.Hosts {
+		if gopodScoutReleased(robot) {
+			continue // let go for the phone: not checked, not spoken on
+		}
 		if guard := gopodRobotWearer(robot); guard != "" && vals[key] != "" {
 			out[guard] = vals[key]
 		}
@@ -108,6 +111,10 @@ func gopodScoutAlerts() {
 			continue
 		}
 		key := wearer // the check finds him by the same name (gopodScoutAddrs)
+		if gopodScoutReleased(robot) {
+			gopodScouts.misses[key], gopodScouts.gone[key] = 0, false // let go: nobody's worried
+			continue
+		}
 		_, up := gopodScouts.up[key]
 		switch {
 		case up && gopodScouts.gone[key]:
@@ -136,6 +143,37 @@ func gopodScoutAlerts() {
 			}(guard, s[1])
 		}
 	}
+}
+
+// A Scout let go for the phone (its phone mode, its app's settings): GOPOD doesn't check it, speak
+// on it or warn that it's gone, until it's captured again. A GOPOD restart captures every Scout.
+var gopodScoutLetGo = struct {
+	sync.Mutex
+	m map[string]bool // robot ("Scout 1") -> let go
+}{m: map[string]bool{}}
+
+func gopodScoutReleased(robot string) bool {
+	gopodScoutLetGo.Lock()
+	defer gopodScoutLetGo.Unlock()
+	return gopodScoutLetGo.m[robot]
+}
+
+// gopodScoutHold lets a Scout go (release) or takes it back (capture). Captured, it's checked at once:
+// true when it answers.
+func gopodScoutHold(robot string, release bool) bool {
+	gopodScoutLetGo.Lock()
+	if release {
+		gopodScoutLetGo.m[robot] = true
+	} else {
+		delete(gopodScoutLetGo.m, robot)
+	}
+	gopodScoutLetGo.Unlock()
+	gopodScoutCheck()
+	if release {
+		return false
+	}
+	_, addr := gopodScoutFor(gopodRobotWearer(robot))
+	return addr != ""
 }
 
 // gopodScoutSeen: guards whose Scout has been found since GOPOD started - a Scout never found is

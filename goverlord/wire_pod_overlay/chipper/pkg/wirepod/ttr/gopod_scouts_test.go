@@ -52,6 +52,22 @@ func TestScoutsFoundAndNot(t *testing.T) {
 	if got := gopodScoutFile("/gopod_reporter_audio/x.wav#vol=0"); got != filepath.Join(gopodReporterAudioDir(), "x.wav") {
 		t.Fatalf("voice file: %q", got)
 	}
+	// let go for its phone mode: not checked, not spoken on, no warning; captured, found again
+	defer delete(gopodScoutLetGo.m, "Scout 1")
+	if gopodScoutHold("Scout 1", true) {
+		t.Fatal("a released Scout isn't held")
+	}
+	if g, _ := gopodScoutFor("Intel 404 PNFH"); g != "" {
+		t.Fatalf("released Scout 1 still spoken on: %q", g)
+	}
+	gopodScoutAlerts()
+	gopodScoutAlerts()
+	if gopodScouts.gone["INTEL 404 PNFH"] {
+		t.Fatal("a released Scout gets a not-detected warning")
+	}
+	if !gopodScoutHold("Scout 1", false) {
+		t.Fatal("captured Scout 1 should be found again")
+	}
 }
 
 // TestScoutsSettings: the settings name both Scouts' Scouts, their tool is in the repo, and no

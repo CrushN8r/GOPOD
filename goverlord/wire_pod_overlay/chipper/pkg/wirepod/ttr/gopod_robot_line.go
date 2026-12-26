@@ -34,6 +34,24 @@ func init() {
 		w.Header().Set("Content-Type", "audio/wav")
 		w.Write(wav)
 	})
+	// /api-sdk/gopod_robot_hold robot do - a Scout let go for its phone mode (do=release) or taken
+	// back (do=capture): "released", "captured" (it answers) or "captured - not found yet".
+	http.HandleFunc("/api-sdk/gopod_robot_hold", func(w http.ResponseWriter, r *http.Request) {
+		robot, do := strings.TrimSpace(r.FormValue("robot")), r.FormValue("do")
+		if gopodRobotKind(robot) != "scout" || gopodRobotWearer(robot) == "" || (do != "release" && do != "capture") {
+			http.Error(w, "a Scout (Scout 1 or Scout 2) and do=release or do=capture", http.StatusBadRequest)
+			return
+		}
+		switch {
+		case do == "release":
+			gopodScoutHold(robot, true)
+			w.Write([]byte("released"))
+		case gopodScoutHold(robot, false):
+			w.Write([]byte("captured"))
+		default:
+			w.Write([]byte("captured - not found yet"))
+		}
+	})
 	http.HandleFunc("/api-sdk/gopod_robot_say", func(w http.ResponseWriter, r *http.Request) {
 		robot, who, file, ok := gopodRobotLineFile(w, r)
 		if !ok {

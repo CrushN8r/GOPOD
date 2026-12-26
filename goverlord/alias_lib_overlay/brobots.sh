@@ -1231,7 +1231,7 @@ cozmo23() { _robot_say "Cozmo 2" "Test 4 5 6."; }
 # Both at once: "cozmos release", "cozmos capture".
 # The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
-  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
+  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio|release|capture" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
   if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|stop|home|seecube|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
@@ -1399,9 +1399,19 @@ m = json.load(open(sys.argv[1]))["moves"][{"nod": "nod", "arm": "arm_cue"}[sys.a
 print(m["speed"], m["hold_seconds"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/07_wave_call/knobs.json" "$1"
 }
 
-_scout_step() {  # <1|2> <wake|audio>
-  local h="$GOPOD_SCOUT_PNFH_HOST" i
+_scout_step() {  # <1|2> <wake|audio|release|capture>
+  local h="$GOPOD_SCOUT_PNFH_HOST" i out
   if [ "$1" = 2 ]; then h="$GOPOD_SCOUT_PNFT_HOST"; fi
+  if [ "$2" = release ] || [ "$2" = capture ]; then  # GOPOD lets go of it for its phone mode, or takes it back
+    out="$(curl -s -m 20 --data-urlencode "robot=Scout $1" --data-urlencode "do=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_hold")"
+    case "$out" in
+      released) echo "Scout $1: released - put it in phone mode and use its app; \"scout$1 capture\" takes it back" ;;
+      captured) echo "Scout $1: captured - GOPOD speaks on it again" ;;
+      "captured - not found yet") echo "Scout $1: captured - not on home Wi-Fi yet; GOPOD finds it when it's back" ;;
+      *) echo "Scout $1: not done - ${out:-GOPOD not reached}"; return 1 ;;
+    esac
+    return 0
+  fi
   if [ "$2" = wake ]; then  # on the network and its speaker's side answering
     for i in 1 2 3 4 5; do
       timeout 3 bash -c "exec 3<>/dev/tcp/$h/11311" 2>/dev/null && { echo "Scout $1: awake"; return 0; }

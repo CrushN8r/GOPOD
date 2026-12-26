@@ -21,6 +21,11 @@
 | a picture | `CaptureSingleImage`, `EnableMirrorMode` | photos |
 | events | `EventStream` | the touch interrupt |
 | version | `VersionState`, `ProtocolVersion` | robot info |
+| speaker volume | Wire-Pod's volume (`SetMasterVolume`) | `speaker_volume.vectors`, set the first time GOPOD reaches each Brobot |
+
+A Vector's volume is stepped, not 0-100%: Mute, Low, Medium Low, Medium, Medium High, High. High is
+the loudest; GOPOD's 5 of 5 is High. By hand: Wire-Pod's web page, Bot Settings, Volume, or say
+"Hey Vector, volume maximum" (or "volume up").
 
 ## Next, for Blockly
 
@@ -35,7 +40,6 @@
 | roll, pick up or dock with the cube | `RollBlock`, `PickupObject`, `DockWithCube`, `PlaceObjectOnGroundHere` |
 | pop a wheelie | `PopAWheelie` |
 | flash the cube | `FlashCubeLights` |
-| volume | `SetMasterVolume` |
 | stop | `StopAllMotors` |
 | camera feed | `CameraFeed`, `EnableImageStreaming` |
 | mic | `AudioFeed` |
