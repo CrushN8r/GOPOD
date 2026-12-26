@@ -1162,12 +1162,23 @@ gohost() {
 # _robot_say <robot> <text> - a Cozmo or a Scout says it now, the way it says a chat answer: in the voice of
 # whoever wears it (GOPOD's gopod_robot_say; "{me}": the wearer's name)
 _robot_say() {
-  local out i
+  local out i gone="_ROBOT_GONE_${1// /_}"
   for i in $(seq 1 30); do  # GOPOD just restarted: it answers within a minute
     out="$(curl -s -m 180 --data-urlencode "robot=$1" --data-urlencode "text=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_say")" && break
     [ "$i" = 1 ] && echo "$1: waiting for GOPOD..."; sleep 2
   done
-  [ "$out" = said ] && echo "$1: said \"$2\"" || { echo "$1: not said - ${out:-GOPOD not reached}"; return 1; }
+  # Not found yet (just restarted, or dropped off): wait up to a minute for it - unless it was
+  # already waited for in the last 2 minutes, so a robot that's off doesn't hold every line up.
+  if [[ "$out" == *"isn't found"* ]] && [ $(( $(date +%s) - ${!gone:-0} )) -gt 120 ]; then
+    echo "$1: waiting for it to be found..."
+    for i in $(seq 1 20); do
+      sleep 3
+      out="$(curl -s -m 180 --data-urlencode "robot=$1" --data-urlencode "text=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_say")"
+      [[ "$out" == *"isn't found"* ]] || break
+    done
+    [[ "$out" == *"isn't found"* ]] && printf -v "$gone" '%s' "$(date +%s)"
+  fi
+  [ "$out" = said ] && { unset "$gone"; echo "$1: said \"$2\""; } || { echo "$1: not said - ${out:-GOPOD not reached}"; return 1; }
 }
 _GOPOD_SCOUT_TOOLS="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts"
 
