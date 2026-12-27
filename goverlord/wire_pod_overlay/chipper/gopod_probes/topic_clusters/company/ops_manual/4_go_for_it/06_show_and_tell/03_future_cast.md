@@ -1,6 +1,6 @@
 # the rest of the cast
 
-- **words:** other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns
+- **words:** other robots, more robots, cozmo, cozmos, reporter, reporters, chalk, playhead, git repo, cache pyc, pnfh, pnft, intel 404, who else is here, who else is coming, six robots, the cast, moorebot, scout, scouts, intern, interns, git repo and cache pyc, who are git repo and cache pyc, moorebot scout guards, the moorebot scout guards, pnfh and pnft, chalk and playhead, who are chalk and playhead
 - **pictures:** gear/crate_2_display.jpg
 - **reminder:** Hey, that reminds me... There's a whole cast on the numpad.
 - **notes 1:** CHALK and PLAYHEAD | the news crew | KP7 and KP8 | live

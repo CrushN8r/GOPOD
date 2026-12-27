@@ -1,6 +1,6 @@
 # running offline
 
-- **words:** no internet, offline, battery, power, outdoors, park, basement, in a car, where can you go, anywhere
+- **words:** no internet, offline, battery, power, outdoors, park, basement, in a car, where can you go, anywhere, without internet, run without internet, where can you run without internet, offline at a venue, their wifi, need their wifi
 - **reminder:** Hey, that reminds me... GOPOD defaults to boring. Boring works.
 - **notes 1:** no internet needed | runs anywhere | where, or what powers it?
 - **notes 2:** boring works | no internet, all local | basement, car, park
