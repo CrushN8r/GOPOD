@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** A roll call of the six robots' cameras: you step the vision chip through their feeds with numpad + and -, one robot at a time.
+- **folder:** drop-in
 
 ---
 

@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The opener: Wire-Pod plays it at every start (`wpr 2`), from the LLM warm template (`../_new_song/_llm_warm/`).
+- **folder:** drop-in
 
 ---
 

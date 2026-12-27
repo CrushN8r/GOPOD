@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The audience wave: the six robots side by side - spots 1 to 6 - nod down the line and back, then lift their arms down the line and back.
+- **folder:** drop-in
 
 ---
 

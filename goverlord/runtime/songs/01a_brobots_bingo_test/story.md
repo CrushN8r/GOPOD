@@ -2,6 +2,7 @@
 
 **Status:** GOLDEN
 - **summary:** The Bingo test song: two Brobots trade banter, then call three Bingo balls.
+- **folder:** drop-in
 
 ---
 

@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** Copy this folder to `<number>_<name>/` to start a song.
+- **folder:** drop-in
 
 ---
 

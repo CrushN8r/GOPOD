@@ -3,6 +3,7 @@
 - **ask:** What are the air hockey and stage aliases?
 - **about:** the terminal's air hockey and stage aliases (~/.gopod_alias_lib/brobots.sh); the overhead RunCam watches the table, the ruler bar is the arena's scale
 - **summary:** The air hockey and stage aliases: gohockey-cal finds the ruler and track, gosnap takes one overhead picture, gohockey-part parks a Brobot at his net, gohockey plays the game.
+- **folder:** required
 ---
 
 ## Tour

@@ -1,7 +1,7 @@
 # Game rules
 
 - **words:** game rules, the score, easter eggs
-- **summary:** The GOPOD game's rules: its words and score, its runs, the Easter eggs, the topics' map, the big picture, the golden answers, the topic pictures, the QR sequence and when a custom intent goes off.
+- **summary:** The GOPOD game's rules: its words and score, its runs, the Easter eggs, the topics' map, the big picture, the golden answers, the topic pictures, the QR sequence, when a custom intent goes off, and where folders drop in and out.
 
 ---
 
@@ -15,3 +15,4 @@
 7. [Topic pictures](topic-pictures.md)
 8. [The topics' map](topics-map.md)
 9. [Custom intents](custom-intents.md)
+10. [Drop-in folders](drop-in-folders.md)

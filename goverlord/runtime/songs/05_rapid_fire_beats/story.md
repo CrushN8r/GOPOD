@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** Duo beatboxing: Brobot 1 keeps four on the floor (boom, boom, boom, boom), Brobot 2 lands "Bam!" on beats 2 and 4, with a swivel on the spot between.
+- **folder:** drop-in
 
 ---
 

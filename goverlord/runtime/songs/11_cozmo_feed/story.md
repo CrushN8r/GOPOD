@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** Hungry Cozmos: Cozmo 1 explores, finds its dead cubes, each energizes on its own and it eats it (the Cozmo app's own feeding), until every cube is eaten, then goes home; then Cozmo 2.
+- **folder:** drop-in
 
 ---
 

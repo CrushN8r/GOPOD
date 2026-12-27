@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** One narrator bubble: the bubble is its picture, at the magnifier's full-width size, with no header.
+- **folder:** drop-in
 
 ---
 

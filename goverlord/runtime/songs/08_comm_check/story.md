@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The bottom input bar's check: every numpad key and every drop-down choice reaches the persona its card names. What you type doesn't matter.
+- **folder:** drop-in
 
 ---
 

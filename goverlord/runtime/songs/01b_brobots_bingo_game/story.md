@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** Chocolate Bingo, the live game: DOC hosts solo, PIP gets mad once at the end for missing the chocolate.
+- **folder:** drop-in
 
 ---
 

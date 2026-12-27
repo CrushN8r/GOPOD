@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The whole GOPOD demo as one track the robots carry to the end: wake, personalities, coordinated action, content capture, clean close, with or without anyone pressing a key.
+- **folder:** drop-in
 
 ---
 

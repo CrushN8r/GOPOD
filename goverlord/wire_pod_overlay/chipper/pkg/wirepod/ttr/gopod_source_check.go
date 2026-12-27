@@ -475,7 +475,7 @@ func gopodSchemaCheckCards() ([]string, int) {
 		tracked[filepath.ToSlash(f)] = true
 	}
 	seen := map[string]bool{}
-	todo := []string{"README.md"}
+	todo := append([]string{"README.md"}, gopodDropInReached(root)...) // a drop-in is reached by its anchor finding it
 	for len(todo) > 0 {
 		f := todo[len(todo)-1]
 		todo = todo[:len(todo)-1]

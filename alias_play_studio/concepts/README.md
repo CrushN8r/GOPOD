@@ -2,6 +2,7 @@
 - **words:** concepts, terms, glossary, what does it mean
 - **ask:** Tell me about the concepts and terms
 - **summary:** What GOPOD's words mean: the cast and who is who, a golden note as the smallest move, the bubble types.
+- **folder:** required
 ---
 
 <details><summary>Game card: concepts and terms</summary>

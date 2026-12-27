@@ -13,6 +13,9 @@ names the repo file that tells it in full, and shows up on [BROBOT_ASKS.md](../.
 **To start a new cluster:** copy this folder into `gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/` as
 `NN_your_cluster/` (`NN` sets its place among the chapters), rename `01_example_topic.md`
 (`NN_topic_name.md` - the name after the number is the topic's name), and fill in each line.
+A new cluster is a drop-in (its chapter.md says `- **folder:** drop-in`); it plays by the drop-in rules
+in the Ops manual, game_rules/drop-in-folders.md: each card's words lead with the cluster's own name
+("laptop doctor drop off"), so a question that names it lands on the card that answers it.
 This folder itself is never loaded (a folder named `_...` is a template).
 
 **Any folder can be added, edited or removed while GOPOD runs.** Once it has stopped changing it's in

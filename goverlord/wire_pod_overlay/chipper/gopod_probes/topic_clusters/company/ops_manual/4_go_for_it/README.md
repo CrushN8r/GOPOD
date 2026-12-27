@@ -3,6 +3,7 @@
 - **words:** go for it, the chapters, the game chapters
 - **holds:** game
 - **summary:** The game's chapters, one folder each, and the always-on topics (_always).
+- **folder:** required
 
 ---
 
@@ -21,9 +22,4 @@
 12. [Accessmath: GOPOD for everyone](11_accessmath/chapter.md)
 13. [Booking](12_booking/chapter.md)
 14. [Legacy and wrap-up](13_legacy_and_wrap_up/chapter.md)
-15. [Paradise Gaming Centre](14_paradise_gaming_centre/chapter.md)
-16. [Windsor Police Service - Thank You for Your Service](15_windsor_police_service/chapter.md)
-17. [Windsor Family Health Team - Comprehensive Primary Care in Windsor](16_windsor_family_health_team/chapter.md)
-18. [Windsor Jewish Community Centre - Culture and Continuity in Windsor](17_windsor_jewish_community_centre/chapter.md)
-19. [Laptop Doctor - Laptop, PC & MacBook Repair in Windsor](18_laptop_doctor/chapter.md)
-20. [Revive Beauty & Medical Spa - Hair, Nails, Skin & Wellness in Windsor](19_revive_beauty_and_medical_spa/chapter.md)
+The drop-in chapters (14 and up, the local businesses) are found from what is in this folder, not listed here - [Drop-in folders](../game_rules/drop-in-folders.md).

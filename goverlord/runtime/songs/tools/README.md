@@ -1,6 +1,7 @@
 # song tools
 
 - **summary:** The song tools: the engine that plays the songs, and its helpers.
+- **folder:** required
 
 ---
 

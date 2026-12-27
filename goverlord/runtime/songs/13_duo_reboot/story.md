@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The first few minutes: the security sweep, both Brobots rebooted from 0 together while the Cozmos sing the 2001 opening and the cubes wave, then Brobots Ready once both are back.
+- **folder:** drop-in
 
 ---
 

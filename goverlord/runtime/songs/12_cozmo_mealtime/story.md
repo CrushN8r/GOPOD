@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** Meal time: each Cozmo hears its meal call, then has its meal - straight off the charger to its cubes, one after another, and home; Cozmo 1, then Cozmo 2.
+- **folder:** drop-in
 
 ---
 

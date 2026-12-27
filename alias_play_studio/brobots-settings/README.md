@@ -3,6 +3,7 @@
 - **ask:** What are the Brobots settings aliases?
 - **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2); a Brobot on WireOS says so and is skipped; and the Brobots' mouths, from their own WireOS build
 - **summary:** The Brobots settings aliases: gofps sets the face's frame rate (30 or 60, after a reboot), gopower sets the performance profile (normal, balanced, high), mouth1, mouth2 and mouths turn a Brobot's mouth on or off and have it talk.
+- **folder:** required
 ---
 
 ## Tour

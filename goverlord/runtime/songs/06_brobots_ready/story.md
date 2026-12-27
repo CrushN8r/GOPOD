@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The Brobots ready move: both Brobots lift their arms together, both nod together, then both say the ready line together.
+- **folder:** drop-in
 
 ---
 

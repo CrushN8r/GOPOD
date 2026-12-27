@@ -2,6 +2,7 @@
 
 **Status:** WIP
 - **summary:** The Cozmos explore alongside the Vectors: they wander, swivel, stop at edges, and when it's mealtime eat the cubes they find; the Vectors explore on their own.
+- **folder:** drop-in
 
 ---
 
@@ -14,7 +15,7 @@ Play it: `system-play cozmo-explore` in the Brobots chat (add `dry` to try it wi
 2. **An edge stops it:** the cliff sensor stops the wheels at once; it backs off and turns away.
    Picked up: it stops, and its explore ends.
 3. **Cubes:** hungry (a meal is due: 7, 12 and 17 o'clock), a cube that shows up is taken in dark; full, cubes aren't taken and stay dark.
-4. **A cube is food:** it energizes - its corners fill blue, it flashes - and the Cozmo eats it, a munch per corner as it drains; 3 cubes are a meal. The hungry-now version is [Cozmo feed](../11_cozmo_feed/story.md).
+4. **A cube is food:** it energizes - its corners fill blue, it flashes - and the Cozmo eats it, a munch per corner as it drains; 3 cubes are a meal. The hungry-now version is the Cozmo feed song (11_cozmo_feed).
 5. **One connection each:** the explore is a command to each Cozmo's helper on its T95 box
    (`cozmo_keep.py explore`), which already holds the connection.
 6. **It ends** after its time (`seconds` in [knobs.json](knobs.json)), or with `explore_stop`.
