@@ -1430,9 +1430,16 @@ cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
 cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
 cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
 
+# _stamped cmd [args] - runs it, each line it prints with the time it printed (12:34:56)
+_stamped() {
+  "$@" 2>&1 | while IFS= read -r line; do printf '%s %s\n' "$(date +%T)" "$line"; done
+  return "${PIPESTATUS[0]}"
+}
+
 # cubewave [rounds] - the 4 Cozmo cubes, a wave: each lit solid cyan in turn 1, 2, 3, 4; a pause; each off in
 # turn; a pause; again (global_knobs.json moves.cubewave). Cozmo 1's cubes are first, then Cozmo 2's.
-cubewave() {
+cubewave() { _stamped _cubewave "$@"; }
+_cubewave() {
   local knobs step pause rounds h1 h2 n1 n2 i r c on
   knobs="$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["moves"]["cubewave"]; print(m["step_seconds"], m["pause_seconds"], m["rounds"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json")"
   read -r step pause rounds <<< "$knobs"; rounds="${1:-$rounds}"
@@ -1464,7 +1471,8 @@ cubewave() {
 # mealtime [1|2] [7|12|17] - a meal time now, Cozmo 1 then Cozmo 2 (or the one named), at that hour (7 when none):
 # "Ding! Its 7am, breakfast meal time" (moves.explore.meal_call), then its meal: I'm hungry, straight forward off the
 # charger, looking for food, cube 1 lights up, it goes to it and eats - yum yum; cubes 2 and 3 the same; home.
-mealtime() {
+mealtime() { _stamped _mealtime "$@"; }
+_mealtime() {
   local who="1 2" hour=7 a n line
   for a in "$@"; do case "$a" in 1|2) who="$a" ;; 7|12|17) hour="$a" ;; *) echo "mealtime [1|2] [7|12|17]"; return 1 ;; esac; done
   line="$(python3 -c '

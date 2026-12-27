@@ -128,7 +128,7 @@ def meals_line(hours=MEAL_HOURS, bites=BITES):
     return "%d of %d today, %s" % (eaten, count, hungry)
 
 
-SEE = {"near": 0.45, "last": 40.0, "turn": 0.25, "most": 0.75, "speed": 40.0, "across": 1.0,
+SEE = {"near": 0.45, "last": 40.0, "turn": 0.25, "most": 0.5, "speed": 40.0, "across": 1.0,
        "head_far": 0.1, "head_near": -0.25, "head_down_at": 0.2, "exposure_ms": 20, "gain": 1.5,
        "colour": False, "striped": 0.03}  # the cube close enough (its width, of the
 # picture's), then the last mm straight on; a look's small swivel (radians), either way in turn, as far as most from
@@ -386,8 +386,9 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
                     time.sleep(0.4)
                     seen = blink_look(cli, [slot], tries=1)
                     continue
-                if abs(seen[0]) > 0.05:  # face it: the picture is about a radian across
-                    turn_to(cli.pose.rotation.angle_z.radians - seen[0] * SEE["across"], 2.0)
+                if abs(seen[0]) > 0.05:  # face it: the picture is about a radian across; a small turn at most
+                    turn = max(-SEE["turn"], min(SEE["turn"], seen[0] * SEE["across"]))
+                    turn_to(cli.pose.rotation.angle_z.radians - turn, 2.0)
                 if seen[1] >= SEE["near"]:  # close: the last bit straight on, to its lift
                     wheels(SEE["speed"], SEE["speed"], SEE["last"] / SEE["speed"])
                     return True
@@ -452,10 +453,9 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
         while time.time() < end and not edge.is_set() and not stop.is_set():
             time.sleep(0.05)
         cli.stop_all_motors()
-        if edge.is_set():  # back away and turn from it
+        if edge.is_set():  # back away from it, straight - no blind turn
             time.sleep(0.3)
             cli.drive_wheels(-40, -40, duration=0.8)
-            cli.drive_wheels(50, -50, duration=random.uniform(0.6, 1.2))
             edge.clear()
 
     def turn_to(heading, secs=8.0):  # on the spot, to a heading, by its own sense of where it faces
@@ -529,10 +529,10 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
                 cli.set_head_angle(random.uniform(-0.3, 0.7))
                 time.sleep(random.uniform(0.6, 1.2))
             elif move == "drive":
-                wheels(50, 50, random.uniform(0.5, 1.5))
-            elif move == "swivel":  # turn on the spot, either way
-                v = random.choice([-45, 45])
-                wheels(v, -v, random.uniform(0.4, 1.2))
+                wheels(50, 50, random.uniform(0.4, 1.0))
+            elif move == "swivel":  # a small swivel on the spot, either way
+                v = random.choice([-35, 35])
+                wheels(v, -v, random.uniform(0.2, 0.5))
             elif move == "search":  # the app's own looking-for-a-cube
                 native("anim_gamesetup_01", random.choice(["anim_gamesetup_idle_01", "anim_gamesetup_idle_02"]))
             else:
@@ -561,28 +561,35 @@ CUBE_COLOURS = {"food": (0, 0, 255), "blue": (0, 0, 255), "red": (255, 0, 0), "g
 
 
 def find_cubes(cli, seconds=5.0, want=4, skip=()):
-    """its cubes, connected: those it has, else the cubes heard calling out (up to want, four slots: 0 - 3).
-    Each cube calls out on its own; PyCozmo keeps every one heard (available_objects). Its slots freed first
-    (cubes it held from before its helper started), then each cube connected into a slot, its answer waited for."""
+    """its cubes, connected: those it has, else the cubes calling out now (up to want, four slots: 0 - 3).
+    A free cube calls out on its own, many times a second; a cube another Cozmo holds is quiet. Only the cubes
+    heard now count (PyCozmo's own list keeps every cube ever heard, the other Cozmo's too). Its slots freed
+    first (cubes it held from before its helper started), then every cube heard connected at once."""
     from pycozmo import protocol_encoder as p
     if cli.connected_objects:
         return list(cli.connected_objects)
     for slot in range(4):
         cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))
-    time.sleep(1.0)
     kinds = (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3)
-    heard, end, last = [], time.time() + seconds, 0.0
-    while time.time() < end and len(heard) < want and not (heard and time.time() - last > 2.0):  # none new for 2 s: done
-        for factory, obj in list(cli.available_objects.items()):
-            if factory not in heard and factory not in skip and getattr(obj, "object_type", None) in kinds:
-                heard.append(factory)
-                last = time.time()
-        time.sleep(0.2)
-    for slot, factory in enumerate(heard[:want]):
+    heard, last = [], [0.0]
+
+    def on_heard(c, pkt):
+        if pkt.factory_id not in heard and pkt.factory_id not in skip and pkt.object_type in kinds:
+            heard.append(pkt.factory_id)
+            last[0] = time.time()
+    cli.add_handler(p.ObjectAvailable, on_heard)
+    try:
+        end = time.time() + seconds
+        while time.time() < end and len(heard) < want and not (heard and time.time() - last[0] > 1.0):  # none new for 1 s: done
+            time.sleep(0.1)
+    finally:
+        cli.del_handler(p.ObjectAvailable, on_heard)
+    free = [n for n in range(4) if n not in cli.connected_objects]
+    for slot, factory in zip(free, heard[:want]):
         cli.conn.send(p.ObjectConnect(factory_id=factory, object_id=slot))
-        t = time.time() + 3.0
-        while time.time() < t and slot not in cli.connected_objects:
-            time.sleep(0.05)
+    t = time.time() + 3.0  # their answers, together
+    while time.time() < t and len(cli.connected_objects) < min(len(heard), want):
+        time.sleep(0.05)
     return list(cli.connected_objects)
 
 def cubes(cli, pattern="food", colour="blue"):
