@@ -40,6 +40,9 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
     none is left on to drain. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
     eats all 4 cubes, a line per cube, goes home, then Cozmo 2. Each speaks as the intern who wears it (Cozmo 1 GIT REPO, Cozmo 2 CACHE PYC), in their own voice from GOPOD:
     "I'm hungry!", "Looking for food.", "I see food!", "Yum yum! Out my Bum!". The same as a song: “system-play cozmo-feed”. `feedwords` - Cozmo 1, then Cozmo 2, says all four, without moving.
+    “mealtime” - a meal time now, Cozmo 1 then Cozmo 2: "Ding! Its 7am, breakfast meal time", then its meal - I'm
+    hungry (on its charger), off it looking for food, its cubes wave, I see food, to the lit cube, it eats (yum yum),
+    3 cubes, home. “mealtime 2 17” - Cozmo 2, dinner (12 lunch). “cozmo1 meal” - the meal alone, no Ding.
 16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
     each one's address, which Wi-Fi it's on, and whether it answers.
 

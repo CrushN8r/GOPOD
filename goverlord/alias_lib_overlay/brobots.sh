@@ -1233,7 +1233,7 @@ cozmo23() { _robot_say "Cozmo 2" "Test 4 5 6."; }
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio|release|capture" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|stop|home|seecube|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|meal|stop|home|seecube|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1256,7 +1256,7 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
     count="${w% *}"; w="${w#* }"
     if [ "$w" = sleep ]; then echo "$label: sleep $count s"; sleep "$count"; continue; fi
     if [[ " $looks " == *" $w "* ]]; then _cozmo_look "$n" "$w" "$count" || return 1; continue; fi
-    if [ "$w" = explore ] || [ "$w" = feed ]; then _cozmo_step "$n" "$w" "$count" || return 1; continue; fi  # its number: seconds
+    if [ "$w" = explore ] || [ "$w" = feed ] || [ "$w" = meal ]; then _cozmo_step "$n" "$w" "$count" || return 1; continue; fi  # its number: seconds
     for ((i = 0; i < count; i++)); do "_${kind}_step" "$n" "$w" || return 1; done
   done
 }
@@ -1286,8 +1286,8 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       echo "Cozmo $1: asleep - lift its arm up and down until its face shows the network screen, then run this again"; return 1 ;;
     nod|arm) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep ${2}1 $(_cozmo_golden "$2")" 2>&1)" ;;
     mouth) out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep mouth" 2>&1)" ;;
-    explore|feed)  # on its own for N seconds (60 when no number); hungry, its cubes are food - a meal is 3 cubes.
-      # feed: hungry now, whatever the hour - it explores until it has eaten every cube (feed_cubes)
+    explore|feed|meal)  # on its own for N seconds (60 when no number); hungry, its cubes are food - a meal is 3 cubes.
+      # feed: hungry now, whatever the hour - it explores until it has eaten every cube (feed_cubes); meal: a meal's cubes (bites)
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       _cozmo_feed_voice "$1" "$h"
       for i in 1 2 3 4 5 6 7 8 9 10 11 12; do  # a helper just started again connects first
@@ -1295,8 +1295,8 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
         sleep 3
       done
       [ "${3:-1}" = 1 ] && set -- "$1" "$2" 60
-      if [ "$2" = feed ]; then  # it eats until full or its time is up, then the next Cozmo (cozmos feed)
-        out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore $(_cozmo_meals feed)" 2>&1)"
+      if [ "$2" = feed ] || [ "$2" = meal ]; then  # it eats until full or its time is up, then the next Cozmo (cozmos feed)
+        out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep explore $(_cozmo_meals "$2")" 2>&1)"
         if [[ "$out" == *_OK* ]]; then  # a line per cube eaten, then home
           local all="${out##* hungry for }" ate=0 n home=""; all="${all%% *}"
           echo "Cozmo $1: hungry 1 of $all - exploring for a cube"
@@ -1386,10 +1386,16 @@ _cozmo_fresh() {  # <bridge> - its running helper is the file there, else starte
 }
 
 _cozmo_meals() {  # its meal hours and bites to a meal (global_knobs.json, moves.explore); feed: seconds first, cubes last
+  # (feed_cubes; meal: bites), then the cube wave before its first cube (moves.cubewave)
   python3 -c '
 import json, sys
-m = json.load(open(sys.argv[1]))["moves"]["explore"]
-print(*([m["feed_seconds"]] if sys.argv[2:] else []), m["meal_hours"], m["bites"], *([m["feed_cubes"]] if sys.argv[2:] else []))' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json" "$@"
+k = json.load(open(sys.argv[1]))["moves"]
+m, w = k["explore"], k["cubewave"]
+if sys.argv[2:]:
+    print(m["feed_seconds"], m["meal_hours"], m["bites"], m["bites"] if sys.argv[2] == "meal" else m["feed_cubes"],
+          "%s,%s,%s" % (w["step_seconds"], w["pause_seconds"], w["rounds"]))
+else:
+    print(m["meal_hours"], m["bites"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json" "$@"
 }
 
 _cozmo_golden() {  # the wave call's "speed hold" for nod or arm
@@ -1455,6 +1461,24 @@ cubewave() {
     done
   done
   echo "cubewave: done"
+}
+
+# mealtime [1|2] [7|12|17] - a meal time now, Cozmo 1 then Cozmo 2 (or the one named), at that hour (7 when none):
+# "Ding! Its 7am, breakfast meal time" (moves.explore.meal_call), then its meal: I'm hungry, off the charger looking
+# for food, its cubes wave, I see food, to the lit cube, it eats - yum yum - a meal's cubes (bites), then home.
+mealtime() {
+  local who="1 2" hour=7 a n line
+  for a in "$@"; do case "$a" in 1|2) who="$a" ;; 7|12|17) hour="$a" ;; *) echo "mealtime [1|2] [7|12|17]"; return 1 ;; esac; done
+  line="$(python3 -c '
+import json, sys
+m = json.load(open(sys.argv[1]))["moves"]["explore"]
+h = int(sys.argv[2])
+print(m["meal_call"].replace("{time}", "%d%s" % (h % 12 or 12, "am" if h < 12 else "pm")).replace("{meal}", m["meal_names"][sys.argv[2]]))' \
+    "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json" "$hour")" || return 1
+  for n in $who; do
+    _robot_say "Cozmo $n" "$line"
+    "cozmo$n" meal || return 1
+  done
 }
 
 # feedwords - Cozmo 1, then Cozmo 2, says the four feeding lines, the way it says a chat answer, without moving
