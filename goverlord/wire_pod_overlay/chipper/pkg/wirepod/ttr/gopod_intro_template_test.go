@@ -55,7 +55,7 @@ func TestCrewRoster(t *testing.T) {
 		}
 	}
 	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc called
-	if g := gopodCastGrouped("Brobot 1"); !strings.Contains(g, "KEYNOTE [Butler, Goverlord's voice]") || !strings.Contains(g, "BARFALLONYOU [the host - explains too hard, on purpose] (me)") || strings.Contains(g, "Brobot 1 [grumpy, impatient] (me)") {
+	if g := gopodCastGrouped("Brobot 1"); !strings.Contains(g, "Keynote [Butler, Goverlord's voice]") || !strings.Contains(g, "Barfallonyou [the host - explains too hard, on purpose] (me)") || strings.Contains(g, "Brobot 1 [grumpy, impatient] (me)") {
 		t.Errorf("the cast: %v", g)
 	}
 }
@@ -195,8 +195,8 @@ func TestPersonaRoots(t *testing.T) {
 	defer gopodAnswerAs(gopodBrobot1ESN, "DOC")() // Doc and Pip called
 	defer gopodAnswerAs(gopodBrobot2ESN, "PIP")()
 	for who, want := range map[string]string{
-		"Brobot 1":       "BARFALLONYOU and PIP: GOPOD's host and his sidekick",
-		"Brobot 2":       "BARFALLONYOU and PIP: GOPOD's host and his sidekick",
+		"Brobot 1":       "Barfallonyou and Pip: GOPOD's host and his sidekick",
+		"Brobot 2":       "Barfallonyou and Pip: GOPOD's host and his sidekick",
 		"CHALK":          "The Gomads: Goverlord's managers",
 		"CAMEO":          "The Gomads: Goverlord's managers",
 		"GIT REPO":       "The interns: the CRUSHN8R CREW'd news station's interns in training",

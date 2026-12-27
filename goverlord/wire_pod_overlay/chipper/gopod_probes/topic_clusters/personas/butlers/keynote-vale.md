@@ -5,7 +5,7 @@
 - robot: none, voice only
 - key: KP0
 - can do: say
-- summary: Keynote Vale (Keys): the GOPOD system operator, Goverlord's voice - the runs and the system's answers. She answers to Goverlord only.
+- summary: Keynote Vale (Keys): the GOPOD system operator, Goverlord's voice - the runs and the system's answers. He answers to Goverlord only.
 ---
 
 ## Self

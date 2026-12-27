@@ -261,6 +261,7 @@ func gopodNameVarsFill(text string, hps map[string]gopodHostPersona) string {
 	if !strings.Contains(text, ".") || !strings.Contains(text, "{") {
 		return text
 	}
+	whole := gopodPersonaVarRE.FindString(strings.TrimSpace(text)) == strings.TrimSpace(text)
 	return gopodPersonaVarRE.ReplaceAllStringFunc(text, func(m string) string {
 		parts := gopodPersonaVarRE.FindStringSubmatch(m)
 		o, ok := hps[parts[1]]
@@ -276,10 +277,26 @@ func gopodNameVarsFill(text string, hps map[string]gopodHostPersona) string {
 			return o.JobName
 		}
 		if o.CallName != "" {
-			return o.CallName
+			if whole {
+				return o.CallName
+			}
+			return gopodCallSaid(o)
 		}
 		return o.Name
 	})
+}
+
+// gopodCallSaid: a call name as it's written in a sentence - spelled as the persona's own name or
+// nickname spells it (a call in capitals is written as the name writes it); a value that is only the
+// call ("host: {X.call}") stays the call name, the key the settings know it by.
+func gopodCallSaid(o gopodHostPersona) string {
+	call := strings.TrimSpace(o.CallName)
+	for _, n := range []string{o.Name, o.Nickname} {
+		if i := strings.Index(strings.ToLower(" "+n+" "), " "+strings.ToLower(call)+" "); i >= 0 {
+			return n[i : i+len(call)]
+		}
+	}
+	return call
 }
 
 // gopodApplyNameVars: every string in the settings (struct fields, map values, list items, at any

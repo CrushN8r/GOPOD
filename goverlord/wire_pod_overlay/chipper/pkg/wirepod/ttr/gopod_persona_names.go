@@ -49,7 +49,7 @@ func gopodPersonaPointersFill(text string, hps map[string]gopodHostPersona) stri
 			return o.JobName
 		case "call":
 			if o.CallName != "" {
-				return o.CallName
+				return gopodCallSaid(o)
 			}
 		}
 		return o.Name

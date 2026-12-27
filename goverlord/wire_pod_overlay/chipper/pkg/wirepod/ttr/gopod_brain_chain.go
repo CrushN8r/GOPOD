@@ -518,15 +518,19 @@ func gopodCastGrouped(self string) string {
 	for _, g := range groups {
 		var items []string
 		for i, n := range g.Names {
-			_, ok := here[strings.ToLower(n)]
+			w, ok := here[strings.ToLower(n)]
 			if !ok {
 				continue
+			}
+			name := n
+			if hp, ok := gopodBrobotsSettings.HostPersonas[w]; ok && strings.EqualFold(hp.CallName, n) {
+				name = gopodCallSaid(hp)
 			}
 			me := ""
 			if self != "" && strings.EqualFold(n, gopodCallName(self)) {
 				me = bc.CastMe
 			}
-			items = append(items, strings.TrimSpace(strings.NewReplacer("{name}", n, "{description}", g.Descs[i], "{me}", me).Replace(bc.CastItem)))
+			items = append(items, strings.TrimSpace(strings.NewReplacer("{name}", name, "{description}", g.Descs[i], "{me}", me).Replace(bc.CastItem)))
 		}
 		if len(items) > 0 {
 			parts = append(parts, g.Label+": "+strings.Join(items, ", "))

@@ -168,7 +168,7 @@ func TestIntroRecipe(t *testing.T) {
 	if r := gopodIntroOpening("CAMEO"); !strings.Contains(r, `I'm Cameo Lux, my nickname is Chammy, because it's Chamfer plus Chameleon - I cut the edge and change faces at the same time.`) {
 		t.Errorf("CAMEO's opening: %q", r)
 	}
-	if r := gopodIntroOpening("GIT REPO"); !strings.Contains(r, `I'm GIT REPO, my nickname is Repo, because Git is code version control, and Repo is a repossessor, not a repository. Git is short for 'Git yer butt in gear!!'`) {
+	if r := gopodIntroOpening("GIT REPO"); !strings.Contains(r, `I'm Git Repo, my nickname is Repo, because Git is code version control, and Repo is a repossessor, not a repository. Git is short for 'Git yer butt in gear!!'`) {
 		t.Errorf("Git Repo's opening: %q", r)
 	}
 	if r := gopodIntroRecipe("Brobot 2", "what's the weather"); r != "" {
@@ -212,7 +212,7 @@ func TestBrainChain(t *testing.T) {
 	if strings.Contains(b, "#2 Master CrushN8r to Doc") {
 		t.Errorf("an unrelated older question leaked into the brain:\n%s", b)
 	}
-	for _, want := range []string{"#1 Master CrushN8r to Keys", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to KEYNOTE, then Goverlord.", "Recent chat (newest last):"} {
+	for _, want := range []string{"#1 Master CrushN8r to Keys", "Spoken so far: Keys, Doc", "Introduced: Keys", "FACT: I'm the proud GOPOD sidekick", "I work for Math Aftermath News - we sell GOPOD: GOPOD Yourself!", "I answer to Keynote, then Goverlord.", "Recent chat (newest last):"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("brain has no %q:\n%s", want, b)
 		}
