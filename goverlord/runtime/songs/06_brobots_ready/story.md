@@ -6,7 +6,7 @@
 ---
 
 The Brobots ready move: both Brobots lift their arms together, both nod together, then both say
-the ready line together. `start brobots ready` in the Brobots chat. Pinned for later: an
+the ready line together. `system-start brobots-ready` to KEYS. Pinned for later: an
 off-charger version with tiny track moves (swivel left, right, center).
 
 ---

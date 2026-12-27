@@ -1778,7 +1778,7 @@ func TestVisitorSignUp(t *testing.T) {
 	if pass, how, _ := line(phone, "idA", "hello Brobots"); !pass || how != "Visitor: Pip" {
 		t.Errorf("approved, ON, ticked: pass %v how %q", pass, how)
 	}
-	if pass, _, _ := line(phone, "idA", "stop run"); pass {
+	if pass, _, _ := line(phone, "idA", "system-stop-runs"); pass {
 		t.Error("a visitor ran a command")
 	}
 	gopodVisitorAct("allow", "id:idA", false)
@@ -1810,7 +1810,7 @@ func TestVisitorSignUp(t *testing.T) {
 			t.Error("the visitor files must use the operator's home (gopodHomePath), not root's")
 		}
 	}
-	for text, cmd := range map[string]bool{"what time is it": false, "what's the weather": false, "thx bros": true, "thanks Brobots": true, "system-status": true, "stop run": true} {
+	for text, cmd := range map[string]bool{"what time is it": false, "what's the weather": false, "thx bros": true, "thanks Brobots": true, "system-status": true, "system-stop-runs": true, "stop run": false} {
 		if got := gopodVisitorCommand(text); got != cmd {
 			t.Errorf("gopodVisitorCommand(%q) = %v, want %v", text, got, cmd)
 		}

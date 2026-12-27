@@ -36,8 +36,8 @@ How your words reach the Brobots:
 
 All lines come in one way, `gopodOperatorLine` (`gopod_typed_input.go`), checked in this order:
 
-Record Session's answer → `stop run` → the warm-up gate → the run gate →
-thanks → GOPOD Yourself → a voice command's words (`start bingo test`, `start baby brobots`) → a
+Record Session's answer → `system-stop-runs` → the warm-up gate → the run gate →
+thanks → GOPOD Yourself → a voice command's words (`system-start bingo-test`, `system-start baby-brobots`) → a
 live question.
 
 ### 7.2 The lanes
@@ -170,15 +170,15 @@ after an edit. The face photo as a prize is not built yet. `system-faces` lists 
 
 ### 7.7 Who answers: addressing and All
 
-- **One route to KEYS for every command.** `system-tour` and `start bingo test` also work in
+- **One route to KEYS for every command.** `system-tour` and `system-start bingo-test` also work in
   plain words, typed or said: "Hey KEYS, do a system tour", "bingo test please". A line is a command
   only when it is the command's name and nothing else but filler words (`keys_command.filler`);
   anything more ("I love the bingo test") stays chat. Said to anyone else, a command of two words
-  or more goes to KEYS, with a Terminal note ("Brobots → KEYS: start bingo test",
+  or more goes to KEYS, with a Terminal note ("Brobots → KEYS: system-start bingo-test",
   `keys_command.redirect_text`); a one-word command ("tour", "status") only when said to KEYS. The
   old forms work as before. `TestKeysPlainWordsCommands`.
 
-- **The picker, the key and the header match.** A command line ("start fart joke", "stop run")
+- **The picker, the key and the header match.** A command line ("system-start fart-joke", "system-stop-runs")
   sent with KEYS picked shows "Keyboard to KEYS" - the header names whoever the numpad map puts on
   that key, never a hard-coded "Brobots" (`TestCommandLineNamesTheKey`). The * key's one name
   (`numpad_ptt.all_label`, the numpad map card) is what the picker says, with the order they answer
@@ -594,7 +594,7 @@ line:
 - **One question at a time** (`line_queue`): every question - typed, numpad, a persona's, the comm
   check's - takes its turn in the order they came; the next starts only when this one is complete: a
   line from each one asked (his answer), then the page has played it all (when a page is here).
-  Commands (system-, stop run, thanks, skip, start ...) never wait. A new line clears only the opened
+  Commands (system-, system-stop-runs, thanks, skip, system-start ...) never wait. A new line clears only the opened
   bubble of whoever it's to, so a reply still on its way keeps its own. `TestLineQueue`.
   A line that has to wait says so at once in a Terminal bubble (`line_queue.waiting_text`: "⏳
   Waiting: {line} - after: {now}"), never silent. The tour goes one at a time: typed
@@ -611,7 +611,7 @@ line:
   and the opening not over yet = open.
   The gate stays open once opened - every skip works, not only the first. A skip shows every
   waiting voiced line whole (not the Brobots' own), Goverlord's lines included, and ends once the
-  page's queue is empty. `stop run` (or `stop all runs`) is global: it stops a run and the tour
+  page's queue is empty. `system-stop-runs` is global: it stops a run and the tour
   (one waiting its turn too), clears the line queue - a question already held or
   being answered included - ends any wait for a line to be heard, and skips the page.
 - **GOLDEN voice start**: every made voice plays the same way - its bubble shown,

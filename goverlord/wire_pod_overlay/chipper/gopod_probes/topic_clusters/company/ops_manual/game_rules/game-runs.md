@@ -10,8 +10,8 @@
 1. name: bingo
 2. title: Bingo Test
 3. song: 01a_brobots_bingo_test
-4. start: start bingo test
-5. stop: stop bingo test
+4. start: system-start bingo-test
+5. stop: system-stop-runs
 6. menu_about: the Bingo test
 7. session: Bingo Test Live
 8. said: Bingo test
@@ -72,8 +72,8 @@
 1. name: nap
 2. title: Baby Brobots
 3. song: 101_brobots_nap
-4. start: start baby brobots
-5. stop: stop baby brobots
+4. start: system-start baby-brobots
+5. stop: system-stop-runs
 6. menu_about: the Baby Brobots nap song
 7. session: Start Baby Brobots
 8. said: Baby Brobots
@@ -109,8 +109,8 @@
 1. name: fart_joke
 2. title: Fart Joke
 3. song: 03_fart_joke
-4. start: start fart joke
-5. stop: stop fart joke
+4. start: system-start fart-joke
+5. stop: system-stop-runs
 6. menu_about: the Fart Joke
 7. session: Fart Joke Live
 8. said: Fart joke
@@ -169,8 +169,8 @@
 1. name: rapid_fire
 2. title: Rapid Fire
 3. song: 04_rapid_fire
-4. start: start rapid fire
-5. stop: stop rapid fire
+4. start: system-start rapid-fire
+5. stop: system-stop-runs
 6. menu_about: the rapid fire exchanges test
 7. session: Rapid Fire Live
 8. said: Rapid fire
@@ -195,8 +195,8 @@
 1. name: brobots_ready
 2. title: Brobots Ready
 3. song: 06_brobots_ready
-4. start: start brobots ready
-5. stop: stop brobots ready
+4. start: system-start brobots-ready
+5. stop: system-stop-runs
 6. menu_about: the Brobots ready move
 7. session: Brobots Ready Live
 8. said: Brobots ready
@@ -221,8 +221,8 @@
 1. name: wave_call
 2. title: Wave Call
 3. song: 07_wave_call
-4. start: start wave call
-5. stop: stop wave call
+4. start: system-start wave-call
+5. stop: system-stop-runs
 6. menu_about: the audience wave - nods, then arm lifts, down the line and back
 7. session: Wave Call Live
 8. said: Wave call

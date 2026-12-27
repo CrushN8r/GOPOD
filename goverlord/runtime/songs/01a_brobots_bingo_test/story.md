@@ -6,8 +6,8 @@
 ---
 
 The Bingo test song: two Brobots trade banter, then call three Bingo balls. Ready to record.
-Play it with `start bingo test` in the Brobots chat, or with
-`pha0b`. `stop run` stops it before its next step.
+Play it with `system-start bingo-test` to KEYS, or with
+`pha0b`. `system-stop-runs` stops it before its next step.
 
 - **The lines** live in this file (`## STEP` / `> TEXT:`). **The steps, their order and
   timing** live in [knobs.json](knobs.json). The two must name the same steps.
@@ -334,7 +334,7 @@ Run via the `bingo-test` alias (dry) or `bingo-test-live` (live, no env var
 needed). Both robots run within one continuous invocation — this song is a real
 back-and-forth, not the same script played twice.
 
-To stop a run: type `stop run` in the Brobots chat - it stops at the next safe spot, before
+To stop a run: type `system-stop-runs` to KEYS - it stops at the next safe spot, before
 its next step (force-stopped if it hasn't ended in 45 s). `kill-bingo-test`
 in any terminal stops it at once. Touch interrupt is off for the run (`"touch_interrupt_off": true`
 in `knobs.json`) and back on when it ends.

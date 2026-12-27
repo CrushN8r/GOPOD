@@ -27,7 +27,7 @@ open and close it.
 4. **Fail forward:** a robot that drops out sits its beats out and the others cover them; the
    track never waits for it.
 5. **Zero-button finish:** started once, it runs to the close whether anyone joins in or walks away.
-   `stop run` or 000 ends it early.
+   `system-stop-runs` or 000 ends it early.
 
 ---
 

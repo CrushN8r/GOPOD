@@ -16,7 +16,7 @@ BROBOT 2 BOOTING | Remember to | GOPOD Yourself | a QR to crushn8r.ca) until he'
 On the rig's terminal, one word:
 - the repo, the Brobots' show settings (1.6-rebuild only; a Brobot on WireOS says so and is
   skipped), the speakers and the mic routed, Wire-Pod restarted (`wpr 2`).
-- Restart only between runs, never during one: `stop run` first.
+- Restart only between runs, never during one: `system-stop-runs` first.
 
 ## 3. Wire-Pod starts: the opener
 - A new chat feed (the page clears and reloads once); every scripted voice is made.

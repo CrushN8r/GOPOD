@@ -15,7 +15,7 @@ is only where it lands.
    cross with who it should have reached.
 3. **The list** is every live key, both NumLock layers, plus the drop-down's choices, the `*` key
    (the Brobots) and the `.` key (any persona). An unassigned key is listed as unassigned, not failed.
-4. **It ends** when every key and choice has a mark, or with `stop run` / 000. Its result is one
+4. **It ends** when every key and choice has a mark, or with `system-stop-runs` / 000. Its result is one
    line: "comm check: {landed}/{total} keys and choices land right".
 5. **Not in it:** questions about who anyone is, the crews, the game welcome.
 

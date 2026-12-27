@@ -1,9 +1,9 @@
 #!/bin/bash
 # goverlord/wire_pod_overlay/chipper/gopod_probes/tools/start_baby_brobots_from_wirepod_intent_001.sh
-# Wire-Pod custom intent START_BABY_BROBOTS ("start baby brobots"): a live run of the nap
+# Wire-Pod custom intent START_BABY_BROBOTS ("system-start baby-brobots"): a live run of the nap
 # song (goverlord/runtime/songs/101_brobots_nap), the "Do Baby Robots Dream?" lyric video,
 # on the golden song engine - its soundtrack and captions in the Brobots chat while the
-# Brobots sleep. "stop run" in the chat stops it at its next safe spot.
+# Brobots sleep. "system-stop-runs" in the chat stops it at its next safe spot.
 # Same shape as start_bingo_test_from_wirepod_intent_001.sh:
 # - Wire-Pod runs intent scripts as root; the run is handed to the goverlord user;
 # - one run at a time: the engine checks in with Goverlord (Wire-Pod's gopod_session.go);
@@ -17,7 +17,7 @@ fi
 export GOPOD_WIREPOD_BASE_URL="${GOPOD_WIREPOD_BASE_URL:-http://127.0.0.1:8080}"
 export GOPOD_WIREPOD_BASE_URL
 export GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1
-# The spoken "start baby brobots" is the run's opening chat bubble.
+# The spoken "system start baby brobots" is the run's opening chat bubble.
 export GOPOD_CHAT_INTRO_SPOKEN=1
 # The song by its song_id (knobs.json), wherever its folder is (song_folders_001.py).
 export GOPOD_GOLDEN_SONG_ID=brobots_baby_robots_sleep

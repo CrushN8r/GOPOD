@@ -45,7 +45,7 @@ Rules and tests:
 6. **Watch the battery.** Off the charger, below `battery_watch.low_volts` is low; on the
    charger, his own level FULL is full, whatever the volts. phcal blocks a move on a low battery,
    and every reply logs it (`GOPOD_BATTERY`).
-7. **Stop at a safe spot:** `stop run` ends a run before its next step, with control handed back.
+7. **Stop at a safe spot:** `system-stop-runs` ends a run before its next step, with control handed back.
 8. **Values live in files, never in code:** a song's in its knobs, the chat's in
    the settings folder (`webroot/gopod_settings/`).
 9. **A locked thing gets a test:** the engine's animation lock, the chat's highlight, and this

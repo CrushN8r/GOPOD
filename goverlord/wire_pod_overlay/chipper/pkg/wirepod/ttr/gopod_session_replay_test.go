@@ -20,7 +20,7 @@ func TestSessionReplayPlan(t *testing.T) {
 		st("reporter_line", "Brobot 3", "", live, "Grab the mic.", ""),
 		st("operator_line", "Operator", "Brobot 1", live, "what is gopod", ""),
 		st("answer", "Brobot 1", "", live, "It's a stage.", "happy___ It's a stage."),
-		st("operator_line", "Operator", "Brobot 1", live, "start fart joke", ""),
+		st("operator_line", "Operator", "Brobot 1", live, "system-start fart-joke", ""),
 		st("system_line", "Goverlord", "", "FART JOKE", "Fart joke started.", ""),
 		st("say", "Brobot 2", "", "FART JOKE", "Hey bro", ""),
 		st("operator_line", "Operator", "Brobots", live, "GOPOD yourself", ""),
@@ -39,7 +39,7 @@ func TestSessionReplayPlan(t *testing.T) {
 	want := []string{
 		"reporter:Grab the mic.",
 		"question:what is gopod|Brobot 1=happy___ It's a stage.",
-		"song:start fart joke",
+		"song:system-start fart-joke",
 		"command:GOPOD yourself",
 		"thanks:thanks brobots",
 	}

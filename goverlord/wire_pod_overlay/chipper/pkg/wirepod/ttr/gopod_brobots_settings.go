@@ -939,6 +939,7 @@ type gopodBrobotsSettingsFile struct {
 		StartedText        string            `json:"started_text"`
 		CompleteText       string            `json:"complete_text"`
 		NotFoundText       string            `json:"not_found_text"`
+		StartListText      string            `json:"start_list_text"`
 		ReplayWord         string            `json:"replay_word"`
 		ReplayName         string            `json:"replay_name"`
 		StopSession        []string          `json:"stop_session_words"`

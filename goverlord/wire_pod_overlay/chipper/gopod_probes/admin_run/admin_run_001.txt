@@ -2,13 +2,13 @@
 # One line each: part|to|line - to is Brobot 1, Brobot 2, a numpad key (KP1-KP9, as holding it), or empty (a run). system-test-admin-run plays it through the game (gopod_admin_run.go).
 Bingo Test|Brobot 1|Do you do bingo?
 Bingo Test|Brobot 1|How was the Bingo test?
-Bingo Test||start bingo test
+Bingo Test||system-start bingo-test
 Bingo Test|Brobot 2|How was the Bingo test?
 Baby Brobots|Brobot 2|Do you two ever dream?
-Baby Brobots||start baby brobots
+Baby Brobots||system-start baby-brobots
 Baby Brobots|Brobot 1|What did you dream about?
 Fart Joke|Brobot 1|How was the fart joke?
-Fart Joke||start fart joke
+Fart Joke||system-start fart-joke
 Fart Joke|Brobot 2|How was the fart joke?
 Who we are|Brobot 1|Tell me your whole story
 Who we are|Brobot 2|Tell me about Doc and Pip

@@ -136,7 +136,7 @@ func TestWarmupQueuesInput(t *testing.T) {
 		t.Fatal("a line with no warm-up going was queued")
 	}
 	gopodWarmingBegin()
-	for _, line := range []string{"stop run", "hello", "thanks"} {
+	for _, line := range []string{"system-stop-runs", "hello", "thanks"} {
 		if !gopodWarmupHold("esn", line, "Typed text") {
 			t.Fatalf("%q wasn't queued during the warm-up", line)
 		}
@@ -160,7 +160,7 @@ func TestWarmupQueuesInput(t *testing.T) {
 	}
 	mu.Lock()
 	defer mu.Unlock()
-	if strings.Join(played, "|") != "stop run|hello|thanks" {
+	if strings.Join(played, "|") != "system-stop-runs|hello|thanks" {
 		t.Errorf("after LLM Ready: %v", played)
 	}
 }

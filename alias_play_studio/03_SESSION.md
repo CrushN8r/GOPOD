@@ -13,19 +13,19 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 # the session
 - **chapter:** Show and tell
 
-- **words:** the session, a session, replay a session, record session, the thanks ending, stop run
+- **words:** the session, a session, replay a session, record session, the thanks ending, system-stop-runs
 - **ask:** Tell me about the session
-- **summary:** one Wire-Pod start to the next | runs start from the chat, stop run stops one | thanks guys ends it
+- **summary:** one Wire-Pod start to the next | runs start from the chat, system-stop-runs stops one | thanks guys ends it
 - **source:** alias_play_studio/03_SESSION.md
 - **ask 1:** Brobot 2, tell me about the session
-- **ask 2:** Brobot 1, in a session, how do I stop run?
+- **ask 2:** Brobot 1, in a session, how do I stop a run?
 - **ask 3:** Brobot 2, how does the session end - the thanks ending?
 
 ---
 
 The session:
 1. A session is one Wire-Pod start to the next; Goverlord runs it and keeps its one record.
-2. Runs - the songs - start from the chat, and "stop run" stops one at its next safe spot.
+2. Runs - the songs - start from the chat, and "system-stop-runs" stops one at its next safe spot.
 3. "Thanks guys" or "thanks brobots" ends the session at the next safe spot.
 
 </details>
@@ -37,7 +37,7 @@ A **session** is one Wire-Pod start (`wpr 2`) to the next; Goverlord runs it (`g
 |---|---|
 | **Warming** - start to LLM Ready | Nothing reaches the Brobots. |
 | **Ready** - live chat | Every way in, to the Brobot it names. |
-| **Run** - one run owns the Brobots | Only `stop run`, thanks, Record Session's answer and the run's own lines. |
+| **Run** - one run owns the Brobots | Only `system-stop-runs`, thanks, Record Session's answer and the run's own lines. |
 
 The chat's memory is in memory only: `wpr 2` starts it empty; F5 only redraws the page. The
 session log keeps everything.
@@ -79,10 +79,10 @@ After the opener's LLM Ready, the game leads the visitor by itself (`tour_loop` 
 `09_the_game.json`): a quiet wait (13 s), Brobots Ready, then Brobot 1's intro and his first
 reminder; then, after each quiet wait, GEMMA asks Brobot 1 the next stop of the tour (its card's own
 first ask), until every stop is reached. A visitor's line is answered first and the wait starts
-over. `stop tour` ends only the loop; `stop run` ends it with everything else.
+over. `stop tour` ends only the loop; `system-stop-runs` ends it with everything else.
 
 ## Stop, skip, replay
-- `stop run` (or `stop all runs`) stops everything going - a song at its next safe spot, the tour,
+- `system-stop-runs` stops everything going - a song at its next safe spot, the tour,
   waiting questions - and says "Run stopped."; `stop session` stops a replay.
 - **Skip** the reporters' warm-up lines: Esc, the numpad's `/`, a typed or spoken "skip", or
   `system-skip`. Managers and Brobots are never skipped.

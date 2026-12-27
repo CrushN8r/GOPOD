@@ -1,6 +1,6 @@
 #!/bin/bash
 # goverlord/wire_pod_overlay/chipper/gopod_probes/tools/stop-bingo-test-safe.sh
-# Stops a song run at the next safe spot. Run by Wire-Pod when "stop run" (or a "thanks
+# Stops a song run at the next safe spot. Run by Wire-Pod when "system-stop-runs" (or a "thanks
 # Brobots") is typed or said on the numpad while a song is running (song_stop.safe_script,
 # gopod_thanks_close_out.go). The kill-bingo-test alias still stops at once
 # (kill-bingo-test.sh).

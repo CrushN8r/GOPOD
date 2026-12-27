@@ -94,7 +94,7 @@ topics: {names}
 10. system_play.system_play_song_from_step: system-play <song> [from <step>] [to <step>] [robot 1|2] [dry] - steps by id or number (system-score <song>).
 11. system_play.system_play_system_play_song: system-play: "{value}"? - system-play <song> [from <step>] [to <step>] [robot 1|2] [dry]
 12. system_play.no_step: no step {step} in {song} (system-score {song} lists them)
-13. system_play.playing: Playing {song}, {what}, robot {robot}, {mode}. stop run stops it. (log: /tmp/gopod_system_play.log)
+13. system_play.playing: Playing {song}, {what}, robot {robot}, {mode}. system-stop-runs stops it. (log: /tmp/gopod_system_play.log)
 
 ## System robots (system_text)
 1. system_robots.animation_tokens: animation tokens: {value}
@@ -215,7 +215,7 @@ topics: {names}
 1. voice_profiles.system_voices_report_3d_week: system-voices-report [3d | week | month | year]
 
 ## Typed system (system_text)
-1. typed_system.not_a_command: 0 is the system: system-<command>, stop run, start <run>, replay <session>, stop session (system-help lists them). Pick 1-9 to talk.
+1. typed_system.not_a_command: 0 is the system: system-<command>, system-stop-runs, system-start <run>, replay <session>, stop session (system-help lists them). Pick 1-9 to talk.
 2. typed_system.dial_zero: Did you mean to dial '0' for the operator?
 
 ## System check (system_text)

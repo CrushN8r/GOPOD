@@ -45,7 +45,7 @@ whether it's locked yet.
 |---|---|---|
 | **Chainrings** (front, few, big) | The run chain's three stages: **opener → run → closer** | [20.2](#202-the-chainrings-opener-run-closer) |
 | **Cassette** (rear sprockets) | The choices inside a stage: which song, which in-between, a global or a local warm-up | [20.3](#203-the-cassette-choices-inside-a-stage) |
-| **Derailleurs** | The switches that move the chain live: `start <run>`, stop run, Esc, skip, the thanks ending, `system-` commands | [20.4](#204-the-derailleurs-shifting-live) |
+| **Derailleurs** | The switches that move the chain live: `system-start <run>`, system-stop-runs, Esc, skip, the thanks ending, `system-` commands | [20.4](#204-the-derailleurs-shifting-live) |
 | **Chain** | The master chat queue: everything shown belongs to a turn, and turns run one at a time, each to its end | [20.5](#205-the-chain-the-master-chat-queue) |
 | **A second chainring set: the live game** | Opener → rounds (a question, its answer, value points, eggs, a reminder) → grand prizes → closer | [20.8](#208-the-live-game-gear) |
 | **The rider's memory** | The brain chain: short and long term, self and chat, and the flow | [20.9](#209-memory-short-and-long-term-self-and-chat) |
@@ -83,7 +83,7 @@ The control lane never waits for a turn. It shifts the chain the moment it's sen
 | Switch | Shifts | Where |
 |---|---|---|
 | `start <run-name>` | into a run's chain | the custom intents, `GopodRunStart` |
-| stop run, Esc | out of the run, through its closer (`stopped_text`) | [stopping a run](03_SESSION.md#stop-skip-replay), `GopodEscape` |
+| system-stop-runs, Esc | out of the run, through its closer (`stopped_text`) | [stopping a run](03_SESSION.md#stop-skip-replay), `GopodEscape` |
 | skip | past the in-betweens (opener) or to the next scripture (tour) | [skip](03_SESSION.md#stop-skip-replay) |
 | thanks brobots | out of the session, through the thanks ending | `sign_off`, `chat_hold.thanks_phrases` (only the phrases listed there count) |
 | `system-` commands | answered at once, outside every turn | [14](07_SYSTEM.md) |

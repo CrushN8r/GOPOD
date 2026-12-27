@@ -92,6 +92,9 @@ func gopodStoppedSay() {
 // gopodStopRunCommand: a typed or numpad song_stop.stop_words line.
 func gopodStopRunMatch(text string) bool {
 	lower := strings.ToLower(strings.TrimSpace(text))
+	if gopodHasWholeWords(lower, gopodStopRunsCommand) {
+		return true
+	}
 	for _, w := range gopodBrobotsSettings.SongStop.StopWords {
 		if w != "" && gopodHasWholeWords(lower, strings.ToLower(w)) {
 			return true

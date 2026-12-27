@@ -192,18 +192,18 @@ func TestKeysTakesSystemCommands(t *testing.T) {
 func TestKeysPlainWordsCommands(t *testing.T) {
 	oldIntents, oldExist := vars.CustomIntents, vars.CustomIntentsExist
 	defer func() { vars.CustomIntents, vars.CustomIntentsExist = oldIntents, oldExist }()
-	vars.CustomIntents = []vars.CustomIntent{{Name: "START_BINGO_TEST", Utterances: []string{"start bingo test", "start the bingo test"}, Exec: "/bin/true"}}
+	vars.CustomIntents = []vars.CustomIntent{{Name: "START_BINGO_TEST", Utterances: []string{"system start bingo test", "system start the bingo test"}, Exec: "/bin/true"}}
 	vars.CustomIntentsExist = true
 	keys := gopodKeysTarget()
 	for line, want := range map[string]string{
 		"Hey KEYS, do a system tour":  "system-tour",
-		"bingo test please":           "start bingo test",
+		"bingo test please":           "system start bingo test",
 		"KEYS, start the tour":        "system-tour",
 		"status":                      "system-status",
 		"I love the bingo test":       "",
 		"how was the tour":            "",
 		"system-tour":                 "",
-		"start bingo test":            "",
+		"system-start bingo-test":     "",
 		"what's the weather in Tokyo": "",
 	} {
 		if got, _ := gopodKeysCommand(line); got != want {
@@ -216,7 +216,7 @@ func TestKeysPlainWordsCommands(t *testing.T) {
 	if got := gopodKeysCommandFor(gopodTypedAll, "status"); got != "" {
 		t.Errorf("a one-word command to the Brobots ran: %q", got)
 	}
-	if got := gopodKeysCommandFor(gopodTypedAll, "bingo test please"); got != "start bingo test" {
+	if got := gopodKeysCommandFor(gopodTypedAll, "bingo test please"); got != "system start bingo test" {
 		t.Errorf("a command to the Brobots didn't go to KEYS: %q", got)
 	}
 }
@@ -441,11 +441,11 @@ func TestLookupHubs(t *testing.T) {
 // a run command runs only when it came on 0.
 func TestRunOnlyOnZero(t *testing.T) {
 	gopodRunFromZero.Store(false)
-	if gopodRunAllowed("start fart joke") {
+	if gopodRunAllowed("system-start fart-joke") {
 		t.Error("a run command off 0 ran")
 	}
 	gopodRunFromZero.Store(true)
-	if !gopodRunAllowed("start fart joke") || gopodRunFromZero.Load() {
+	if !gopodRunAllowed("system-start fart-joke") || gopodRunFromZero.Load() {
 		t.Error("a run command on 0 didn't run, or the flag stayed")
 	}
 	if gopodRunAllowed("what's the weather") {

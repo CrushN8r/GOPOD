@@ -158,7 +158,7 @@ func gopodReplayPlan(steps []gopodSessionStep) []gopodReplayAct {
 				act.Kind = "song"
 			case gopodReplayMatch(st.text) || gopodStopSessionMatch(st.text):
 				continue // a replay in the session isn't played again inside this one
-			case gopodStopRunMatch(st.text) || strings.HasPrefix(strings.ToLower(st.text), "start "):
+			case gopodStopRunMatch(st.text) || gopodRunCommandLine(st.text):
 				act.Kind = "command"
 			}
 			if act.Kind == "question" {

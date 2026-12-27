@@ -48,8 +48,8 @@ whole way, in order.
 - **Animation, then voice, the native way.** The model picks its own animation cue; Wire-Pod
   plays it, then the voice comes in.
 - **Said right.** A pronunciation list fixes names before they're spoken (GOPOD is "Gowp-awd").
-- **Named runs.** Type `start bingo test` for
-  the Bingo test song, `start baby brobots` for the nap's lyric video, and `stop run` to stop
+- **Named runs.** Type `system-start bingo-test` for
+  the Bingo test song, `system-start baby-brobots` for the nap's lyric video, and `system-stop-runs` to stop
   any of them at its next safe spot.
 - **Page voices.** Two Kokoro reporters read the questions and host the show. A third voice,
   Goverlord, says the system lines (LLM Ready, chapters, "You're welcome."). Your numpad lines
@@ -128,9 +128,9 @@ GOPOD_OVERLAY_CHIPPER=<overlay>/chipper go test -tags nolibopusfile -overlay=<ov
 
 | Say | Does |
 |---|---|
-| "start bingo test" | Runs the Bingo test song live. |
-| "start baby brobots" | Runs the nap's lyric video: its soundtrack and captions in the chat while the Brobots sleep, then "Brobots Ready!". |
-| "stop run" | Stops the running song at its next safe spot. |
+| "system-start bingo-test" | Runs the Bingo test song live. |
+| "system-start baby-brobots" | Runs the nap's lyric video: its soundtrack and captions in the chat while the Brobots sleep, then "Brobots Ready!". |
+| "system-stop-runs" | Stops the running song at its next safe spot. |
 | "GOPOD Yourself" | The wake phrase. Brobot 1 answers with the newsletter, Brobot 2 with crushn8r.ca. |
 | "remember my face" | The robot scans and saves your face as Brobot 0 (Wire-Pod's own face save). Voice only. |
 

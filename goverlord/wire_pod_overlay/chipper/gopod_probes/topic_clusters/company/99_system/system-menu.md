@@ -31,14 +31,15 @@
 4. next: Something to change? Go to 3.
 
 ## 2. Play - tour (system_menu.groups.1.tour[])
-1. You can run one song or one saved session at a time. To start a specific song, say “start bingo test”, “start baby brobots”, or “start fart joke”.
+1. You can run one song or one saved session at a time. To start a specific song, say “system-start bingo-test”, “system-start baby-brobots”, or “system-start fart-joke” (“system-start” alone lists them).
 2. You can also play any song (or just part of it) with “system-play” followed by the song name. Optional details include the starting step, ending step, which robot should perform it (1 or 2), and whether to do a dry run.
-3. Available steps are listed under “system-score”. To replay a previously saved session, say “replay” then the session name. To stop whatever is currently playing, say “stop run.” If you want to change any of this, go to Scripture 3.
+3. Available steps are listed under “system-score”. To replay a previously saved session, say “replay” then the session name. To stop whatever is currently playing, say “system-stop-runs.” If you want to change any of this, go to Scripture 3.
 
 ## 2. Play - commandments (system_menu.groups.1.items[])
-1. system-play, a song or part of it: <song> [from <step>] [to <step>] [robot 1|2] [dry] (steps: system-score)
-2. replay, a saved session - add its name
-3. stop run, stops the song playing · run: true
+1. system-start, a run - add its name (alone: the runs) · run: true
+2. system-play, a song or part of it: <song> [from <step>] [to <step>] [robot 1|2] [dry] (steps: system-score)
+3. replay, a saved session - add its name
+4. system-stop-runs, stops whatever is going · run: true
 
 ## 3. Edit words and settings (system_menu.groups.2)
 1. title: 3. Edit words and settings

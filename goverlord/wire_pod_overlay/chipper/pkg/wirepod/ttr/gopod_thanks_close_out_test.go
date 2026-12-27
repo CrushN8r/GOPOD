@@ -14,8 +14,8 @@ func TestThanksClosesOutTheDraft(t *testing.T) {
 	if gopodBrobotsSettings.SignOff.WelcomeText == "" || len(gopodBrobotsSettings.SongStop.StopWords) == 0 {
 		t.Fatal("sign_off.welcome_text and song_stop.stop_words are needed")
 	}
-	if !gopodStopRunCommand("Stop run") || gopodStopRunCommand("how are you") {
-		t.Error("stop run: the command, and nothing else")
+	if !gopodStopRunCommand("System-stop-runs") || gopodStopRunCommand("how are you") || gopodStopRunCommand("stop run") || gopodStopRunCommand("stop all") {
+		t.Error("system-stop-runs: the command, and nothing else (stop run, stop all: chat)")
 	}
 	if gopodThanksCloseOut(gopodBrobot1ESN, "thanks Brobots", "Typed text") {
 		t.Error("nothing going: the thanks goes on as usual")

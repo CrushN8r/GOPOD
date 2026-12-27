@@ -1,15 +1,15 @@
 # The show words
-- **words:** session, run, start, stop run, thanks, live, dry, egg, sleep call, wake call, cube call
+- **words:** session, run, start, system-stop-runs, thanks, live, dry, egg, sleep call, wake call, cube call
 - **ask:** What do session, run, live and dry mean?
-- **summary:** The show words: a session is wpr 2 to the next wpr 2, a run is one song start to check-out, stop run, thanks, live or dry, and the sleep, wake and cube calls.
+- **summary:** The show words: a session is wpr 2 to the next wpr 2, a run is one song start to check-out, system-stop-runs, thanks, live or dry, and the sleep, wake and cube calls.
 ---
 
 | Say | It means |
 |---|---|
 | **Session** | `wpr 2` until the next `wpr 2`. Goverlord runs it. |
 | **Run** | One song, draft or phcal live, from its start to its check-out. One at a time. |
-| **`start <song>`** | Starts a run: `start bingo test`, `start baby brobots`, `start fart joke`. |
-| **`stop run`** | Stops the run at its next safe spot ("Run stopped."). |
+| **`system-start <song>`** | Starts a run: `system-start bingo-test`, `system-start baby-brobots`, `system-start fart-joke`. |
+| **`system-stop-runs`** | Stops the run at its next safe spot ("Run stopped."). |
 | **Thanks** | The thanks ending: closes the run out ("thanks brobots", "thanks guys"). |
 | **Sleep call / wake call** | Both Brobots put to sleep (`sleep_both`) / woken (`wake_both`, or the wake inside `brobots_ready_together`). |
 | **Cube call** | The cube blip on a Brobot's own cube: red, 2 s, green. Brobot 2 keeps the cube. |

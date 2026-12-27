@@ -46,6 +46,8 @@ system commands (typed on this keyboard):
   system-restart                    a forced restart, like wpr 2 (speaker + mic set); the page reloads itself
   system-audit                      the full audit, no robots called: files, Go tests, web page, phone app, every test, the log
   system-score <song>               a song's score: every step and its words
+  system-start [song]              a run (system-start bingo-test); alone, the runs it starts
+  system-stop-runs                 stops whatever is going: a run at its next safe spot, the tour, a chat turn
   system-play <song> [from <step>] [to <step>] [robot 1|2] [dry]   a song or part of it (pha0b)
   system-gap <seconds>|off|default  reporter gap for system-play
   system-tweaks on|off              apply phcal tweaks before a live system-play
@@ -134,12 +136,12 @@ One card per run (`game.runs`) - start it, stop it, its song.
 
 | Run | Start | Stop | Song |
 |---|---|---|---|
-| Bingo Test | `start bingo test` | `stop bingo test` | 01a_brobots_bingo_test |
-| Baby Brobots | `start baby brobots` | `stop baby brobots` | 101_brobots_nap |
-| Fart Joke | `start fart joke` | `stop fart joke` | 03_fart_joke |
-| Rapid Fire | `start rapid fire` | `stop rapid fire` | 04_rapid_fire |
-| Brobots Ready | `start brobots ready` | `stop brobots ready` | 06_brobots_ready |
-| Wave Call | `start wave call` | `stop wave call` | 07_wave_call |
+| Bingo Test | `system-start bingo-test` | `system-stop-runs` | 01a_brobots_bingo_test |
+| Baby Brobots | `system-start baby-brobots` | `system-stop-runs` | 101_brobots_nap |
+| Fart Joke | `system-start fart-joke` | `system-stop-runs` | 03_fart_joke |
+| Rapid Fire | `system-start rapid-fire` | `system-stop-runs` | 04_rapid_fire |
+| Brobots Ready | `system-start brobots-ready` | `system-stop-runs` | 06_brobots_ready |
+| Wave Call | `system-start wave-call` | `system-stop-runs` | 07_wave_call |
 
 ## The Looks
 

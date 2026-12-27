@@ -253,7 +253,7 @@ Open Wire-Pod's web page and click **Log**. The Brobots chat opens. Type "who ar
 **Done when:** his answer comes back as a bubble that lights up word by word as he says it.
 That's GOPOD. You're in.
 
-Three things to try next: ask both Brobots the same question; `start bingo test`; change one line
+Three things to try next: ask both Brobots the same question; `system-start bingo-test`; change one line
 of a persona or a song, `wpr 2`, and hear it. Then [BOOT_AND_STARTUP.md](BOOT_AND_STARTUP.md):
 your boot loop and a session's start, step by step.
 

@@ -8,7 +8,7 @@
 The rapid fire exchanges test: two long lines, both started at once, their own `" "` commas timing
 the gaps, so the "what?"s and "what do you mean what?"s land in each other's silences - a rapid-fire
 exchange from two lines. Locked from the operator's perfect run. Units:
-"what?" 0.5 s, "what do you mean what?" 1.5 s, each `" "` 0.5 s. `start rapid fire` in the Brobots chat.
+"what?" 0.5 s, "what do you mean what?" 1.5 s, each `" "` 0.5 s. `system-start rapid-fire` to KEYS.
 
 ---
 

@@ -63,7 +63,7 @@ func gopodKeysCommand(text string) (string, int) {
 			}
 			for _, u := range c.Utterances {
 				u = strings.ToLower(strings.TrimSpace(u))
-				if words, ok := strings.CutPrefix(u, "start "); ok && strings.Join(gopodKeysCommandWords(words), " ") == name {
+				if words, ok := strings.CutPrefix(u, "system start "); ok && strings.Join(gopodKeysCommandWords(words), " ") == name {
 					return u, len(core)
 				}
 			}

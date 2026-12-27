@@ -6,7 +6,7 @@
 ---
 
 Brobot 2 sets up an elevator, three thinking pauses (the golden thinking please wait: arm lift, nod, "Thinking, please wait." spoken with no bubble, searching) end in a fart each (`fart sfx/`, at 80%), Brobot 1
-goes frustrated, then angry, then leaves. `start fart joke` in the Brobots chat. Goverlord says
+goes frustrated, then angry, then leaves. `system-start fart-joke` to KEYS. Goverlord says
 "Fart joke started." and "Fart joke complete." (the session's run lines).
 
 ---

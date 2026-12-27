@@ -95,9 +95,9 @@ The one-Vector column is how it's built, not live-tested yet.
 | `who are you?` | Brobot 1 says who he is | Each says who he is, in turn |
 | `are you dizzy?` | His power level, and how he's feeling | Each gives his own |
 | `what's the weather?` | The weather where you are, said his way (needs Internet) | The same, one hands over to the other |
-| `start bingo test` | The Bingo test song: lines on screen, his voice and moves | Both play their parts |
-| `start baby brobots` | A lyric video in the chat while he acts it out | Both act it out |
-| `stop run` | Stops the run at a safe spot | The same |
+| `system-start bingo-test` | The Bingo test song: lines on screen, his voice and moves | Both play their parts |
+| `system-start baby-brobots` | A lyric video in the chat while he acts it out | Both act it out |
+| `system-stop-runs` | Stops the run at a safe spot | The same |
 | **GOPOD Yourself** (the wake phrase) | He points you to the newsletter | Brobot 1 to the newsletter, Brobot 2 to crushn8r.ca |
 
 > 📷 **Photo placeholder:** the chat page with a first question and both answers. Coming.

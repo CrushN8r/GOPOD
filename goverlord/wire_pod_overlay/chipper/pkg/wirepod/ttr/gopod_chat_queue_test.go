@@ -78,7 +78,7 @@ func TestMasterChatQueue(t *testing.T) {
 	}
 	func() {
 		defer gopodTurnOwn(0)()
-		GopodChatFeedAdd("Operator", "queue test: stop run")
+		GopodChatFeedAdd("Operator", "queue test: system-stop-runs")
 		if gopodFeedLast(t).Turn != 0 {
 			t.Error("a control line during a turn carries the turn")
 		}

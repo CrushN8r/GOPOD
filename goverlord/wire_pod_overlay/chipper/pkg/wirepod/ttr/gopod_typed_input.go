@@ -86,7 +86,8 @@ const gopodTypedSystem = "system"
 // gopodSystemCommandMatch: a line the system runs, whoever it's typed to - system-..., stop run,
 // start <run>, stop session, replay <session>.
 func gopodSystemCommandMatch(text string) bool {
-	return gopodSystemSetMatch(text) || gopodStopRunMatch(text) ||
+	_, start := gopodStartLine(text)
+	return gopodSystemSetMatch(text) || gopodStopRunMatch(text) || start ||
 		gopodStopSessionMatch(text) || gopodReplayMatch(text)
 }
 
@@ -179,6 +180,9 @@ func gopodTypedToSystem(text, how string) error {
 		text = fixed
 	}
 	if gopodSystemCommandMatch(text) {
+		if gopodRunCommandLine(text) { // a run from 0, the system's
+			gopodRunFromZero.Store(true)
+		}
 		return gopodOperatorLine(gopodTypedAll, text, how)
 	}
 	gopodOperatorShow(gopodBrobotsSettings.SignOff.SystemRole, text, how)
@@ -609,18 +613,45 @@ func gopodShowCommandLine(esn, text, how string) {
 // gopodStartNotFound: a "start ..." line that is no run command gets session.not_found_text with
 // its name.
 func gopodStartNotFound(text string, readOut func()) bool {
-	lower := strings.ToLower(strings.TrimSpace(text))
-	if !strings.HasPrefix(lower, "start ") || gopodTypedCommandMatch(text) {
+	name, ok := gopodStartLine(text)
+	if !ok || gopodTypedCommandMatch(text) {
 		return false
 	}
-	name := strings.TrimSpace(strings.TrimRight(text[len("start "):], ".!?"))
 	go func() {
 		readOut()
+		if name == "" { // system-start alone: the runs it starts
+			var runs []string
+			for _, r := range gopodBrobotsSettings.Game.Runs {
+				if r.Start != "" {
+					runs = append(runs, r.Start)
+				}
+			}
+			gopodSessionSay(strings.ReplaceAll(gopodBrobotsSettings.Session.StartListText, "{runs}", strings.Join(runs, ", ")))
+			return
+		}
 		logger.Println("GOPOD_SESSION start not found: " + name)
 		gopodSessionSay(strings.ReplaceAll(gopodBrobotsSettings.Session.NotFoundText, "{run}", name))
 	}()
 	return true
 }
+
+// gopodStartLine: a "system-start <run>" line (system start, any hyphens) and the run's name
+// ("" - system-start alone).
+func gopodStartLine(text string) (string, bool) {
+	words := strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(text), " "))
+	cmd := strings.Fields(strings.ReplaceAll(gopodStartCommand, "-", " "))
+	if len(words) < len(cmd) || strings.Join(words[:len(cmd)], " ") != strings.Join(cmd, " ") {
+		return "", false
+	}
+	return strings.Join(words[len(cmd):], " "), true
+}
+
+// gopodStartCommand starts a run; gopodStopRunsCommand stops whatever is going (with song_stop's
+// stop_words) - both system calls, to KEYS.
+const (
+	gopodStartCommand    = "system-start"
+	gopodStopRunsCommand = "system-stop-runs"
+)
 
 // gopodRunFromZero: the next run command came on 0 (KEYS) - the only key that runs one; taken once
 // by the line it came with.
@@ -654,7 +685,8 @@ func (p *gopodRunPermits) take() bool {
 
 // gopodRunCommandLine: a run command or a "start ..." line.
 func gopodRunCommandLine(text string) bool {
-	return gopodTypedCommandMatch(text) || strings.HasPrefix(strings.ToLower(strings.TrimSpace(text)), "start ")
+	_, start := gopodStartLine(text)
+	return gopodTypedCommandMatch(text) || start
 }
 
 // gopodRunAllowed: this line's run command came on 0; taken once.

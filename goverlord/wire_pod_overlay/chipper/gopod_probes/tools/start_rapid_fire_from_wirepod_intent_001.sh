@@ -1,7 +1,7 @@
 #!/bin/bash
 # goverlord/wire_pod_overlay/chipper/gopod_probes/tools/start_rapid_fire_from_wirepod_intent_001.sh
-# Wire-Pod custom intent START_RAPID_FIRE ("start rapid fire"): a live run of the rapid
-# fire test (goverlord/runtime/songs/04_rapid_fire) on the golden song engine. "stop run" in
+# Wire-Pod custom intent START_RAPID_FIRE ("system-start rapid-fire"): a live run of the rapid
+# fire test (goverlord/runtime/songs/04_rapid_fire) on the golden song engine. "system-stop-runs" in
 # the chat stops it at its next safe spot.
 # Same shape as start_bingo_test_from_wirepod_intent_001.sh:
 # - Wire-Pod runs intent scripts as root; the run is handed to the goverlord user;
@@ -16,7 +16,7 @@ fi
 export GOPOD_WIREPOD_BASE_URL="${GOPOD_WIREPOD_BASE_URL:-http://127.0.0.1:8080}"
 export GOPOD_WIREPOD_BASE_URL
 export GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1
-# The spoken "start rapid fire" is the run's opening chat bubble.
+# The spoken "system start rapid fire" is the run's opening chat bubble.
 export GOPOD_CHAT_INTRO_SPOKEN=1
 # The song by its song_id (knobs.json), wherever its folder is (song_folders_001.py).
 export GOPOD_GOLDEN_SONG_ID=brobots_rapid_fire

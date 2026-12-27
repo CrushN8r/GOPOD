@@ -176,8 +176,8 @@ func TestGopodSessionDryRun(t *testing.T) {
 		GopodRunEnd(runName, "done")
 		time.Sleep(time.Second) // its runs/ copied into the session
 	}
-	song("start bingo test", "Bingo Test Live", "brobots_bingo")
-	song("start baby brobots", "Start Baby Brobots", "brobots_baby_robots_sleep")
+	song("system-start bingo-test", "Bingo Test Live", "brobots_bingo")
+	song("system-start baby-brobots", "Start Baby Brobots", "brobots_baby_robots_sleep")
 
 	ask("Brobots", "How did bingo go for you?")
 	operator("Brobots", "thx bros")
