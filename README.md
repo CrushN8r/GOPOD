@@ -111,22 +111,22 @@ Two robot bodies, four Brobot personas, and a whole crew of voices - every one o
 <!-- gopod cast table: written by GOPOD from the numpad map (numpad-mapper.md) - system-scrolls writes it again -->
 | Key | Who | What they do |
 |---|---|---|
-| KP0 | **KEYS** - KEYNOTE VALE | Butler, Goverlord's voice |
-| KP1 | **DOC** - DOCTRINE BARFALLONYOU SPEWER, on Brobot 1 | the host - explains too hard, on purpose |
-| KP2 | **PIP** - PIPPEN STALL, on Brobot 2 | the sidekick - the room's pied piper |
-| KP3 | **REPO** - Git Repo | Tech Intern, male (he) - the USB ports & getting weather info |
-| KP4 | **MIMI** - Cache PYC | Display and Social Media Intern, female (she) - the weather, ready to say |
-| KP5 | **BUZZER** - Intel 404 PNFH | Brobot 1's battery |
-| KP6 | **SWITCH** - Intel 404 PNFT | Brobot 2's battery |
-| KP7 | **CHALKRA** - CHALK BORED | Display Gomad, the display and the board |
-| KP8 | **ZOOMY** - PLAYHEAD ZUMINTU | Session Gomad, the runs and the session |
-| KP9 | **CHAMMY** - CAMEO LUX | Social Media Gomad |
+| KP0 | **Keys** - Keynote Vale | Butler, Goverlord's voice |
+| KP1 | **Doc** - Doctrine Barfallonyou Spewer, on Brobot 1 | the host - explains too hard, on purpose |
+| KP2 | **Pip** - Pippen Stall, on Brobot 2 | the sidekick - the room's pied piper |
+| KP3 | **Repo** - Git Repo | Tech Intern, male (he) - the USB ports & getting weather info |
+| KP4 | **Mimi** - Cache PYC | Display and Social Media Intern, female (she) - the weather, ready to say |
+| KP5 | **Buzzer** - Intel 404 PNFH | Brobot 1's battery |
+| KP6 | **Switch** - Intel 404 PNFT | Brobot 2's battery |
+| KP7 | **Chalkra** - Chalk Bored | Display Gomad, the display and the board |
+| KP8 | **Zoomy** - Playhead Zumintu | Session Gomad, the runs and the session |
+| KP9 | **Chammy** - Cameo Lux | Social Media Gomad |
 | KP0, NumLock off | **Goverlord** - GOPOD's brain | GOPOD's brain |
-| KP1, NumLock off | **BRUH-1** - Brobot 1 | grumpy, impatient |
-| KP2, NumLock off | **BRUH-2** - Brobot 2 | clueless, happy |
-| KP3, NumLock off | **LLM** - ELLE-ELLE EHM GEMMA | System Gomad - maximum wordplay fun |
-| KP7, NumLock off | **CHALKRA** - CHALK BORED, on location | Display Gomad, the display and the board |
-| KP8, NumLock off | **ZOOMY** - PLAYHEAD ZUMINTU, on location | Session Gomad, the runs and the session |
+| KP1, NumLock off | **Bruh-1** - Brobot 1 | grumpy, impatient |
+| KP2, NumLock off | **Bruh-2** - Brobot 2 | clueless, happy |
+| KP3, NumLock off | **LLM** - Elle-Elle Ehm Gemma | System Gomad - maximum wordplay fun |
+| KP7, NumLock off | **Chalkra** - Chalk Bored, on location | Display Gomad, the display and the board |
+| KP8, NumLock off | **Zoomy** - Playhead Zumintu, on location | Session Gomad, the runs and the session |
 | * | **All the Brobots** | One line, both answer. |
 <!-- /gopod cast table -->
 

@@ -32,10 +32,9 @@ func gopodNamesCards() []gopodNamesCard {
 		}
 		data, _ := os.ReadFile(p)
 		c := gopodNamesCard{path: filepath.Clean(p), id: byFile[filepath.Clean(p)]}
-		for i, line := range strings.Split(string(data), "\n") {
+		c.name = gopodNameFromFile(p) // the file is the name
+		for _, line := range strings.Split(string(data), "\n") {
 			switch {
-			case i == 0 && strings.HasPrefix(line, "# "):
-				c.name = strings.TrimSpace(line[2:])
 			case strings.HasPrefix(line, "- key: "):
 				c.key = strings.TrimSpace(line[7:])
 			case strings.HasPrefix(line, "- nickname: "):
@@ -88,14 +87,18 @@ func gopodNameCopies() (cards []gopodNamesCard, names, nicknames map[string][]st
 	cards = gopodNamesCards()
 	files := gopodNamesFiles()
 	names, nicknames = map[string][]string{}, map[string][]string{}
-	word := func(w string) *regexp.Regexp {
-		return regexp.MustCompile(`(^|[^A-Za-z0-9])` + regexp.QuoteMeta(w) + `($|[^A-Za-z0-9])`)
-	}
+	// a name in any case or with a hyphen for a space ("git repo", "intel-404-pnfh"); a nickname as
+	// written, or in the old all-caps form ("Chammy", "CHAMMY") - not the everyday word ("switch")
+	word := func(w string) string { return `(^|[^A-Za-z0-9])` + w + `($|[^A-Za-z0-9])` }
 	for p, text := range files {
 		files[p] = gopodPersonaPointerRE.ReplaceAllString(text, " ") // a pointer isn't a copy
 	}
 	for _, c := range cards {
-		nameRE, nickRE := word(c.name), word(c.nickname)
+		nameRE := regexp.MustCompile(`(?i)` + word(strings.Join(strings.FieldsFunc(regexp.QuoteMeta(c.name), func(r rune) bool { return r == ' ' || r == '-' }), `[ -]`)))
+		if !strings.ContainsAny(c.name, " -") { // one word ("Goverlord"): as written or all caps, not the folder "goverlord/"
+			nameRE = regexp.MustCompile(word(`(?:` + regexp.QuoteMeta(c.name) + `|` + regexp.QuoteMeta(strings.ToUpper(c.name)) + `)`))
+		}
+		nickRE := regexp.MustCompile(word(`(?:` + regexp.QuoteMeta(c.nickname) + `|` + regexp.QuoteMeta(strings.ToUpper(c.nickname)) + `)`))
 		for p, text := range files {
 			if p == c.path {
 				continue
@@ -103,7 +106,7 @@ func gopodNameCopies() (cards []gopodNamesCard, names, nicknames map[string][]st
 			if !strings.HasPrefix(c.name, "Brobot ") && nameRE.MatchString(text) {
 				names[c.key] = append(names[c.key], p)
 			}
-			if c.nickname != "" && c.nickname != c.name && nickRE.MatchString(text) {
+			if c.nickname != "" && !strings.EqualFold(c.nickname, c.name) && nickRE.MatchString(text) {
 				nicknames[c.key] = append(nicknames[c.key], p)
 			}
 		}

@@ -233,7 +233,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 			facts = strings.TrimSpace(facts + "\n" + h)
 		}
 		gopodQuestionHasFacts.Store(esn, facts != "")
-		// The look-up order (goverlord-brain.md, brain_chain.look_up_order): who am I? / where am I? >
+		// The look-up order (goverlord.md, brain_chain.look_up_order): who am I? / where am I? >
 		// job > company > chat; then the reply's shape; what the sweep found goes last, with the
 		// question (gopodFuelFacts).
 		pre := gopodPrebuildContext(esn, transcribedText)

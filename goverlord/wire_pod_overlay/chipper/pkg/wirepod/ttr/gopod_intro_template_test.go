@@ -237,16 +237,16 @@ func TestGotItNamed(t *testing.T) {
 
 // a Brobot is himself, BRUH!, unless his persona is called (KP1 Doc) - then his persona.
 func TestBrobotsAsThemselves(t *testing.T) {
-	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {
+	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is Bruh-1." {
 		t.Errorf("not called: %q", got)
 	}
 	end := gopodAnswerAs(gopodBrobot1ESN, "DOC")
-	if got := gopodIntroOpening("Brobot 1"); !strings.HasPrefix(got, "I'm DOCTRINE BARFALLONYOU SPEWER") {
+	if got := gopodIntroOpening("Brobot 1"); !strings.HasPrefix(got, "I'm Doctrine Barfallonyou Spewer") {
 		t.Errorf("KP1 opening: %q", got)
 	}
 	end()
 	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
-	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is BRUH-1." {
+	if got := gopodIntroOpening("Brobot 1"); got != "I'm Brobot 1, my nickname is Bruh-1." {
 		t.Errorf("All round opening: %q", got)
 	}
 }
@@ -349,7 +349,7 @@ func TestIntroNamesItsOwnSpeaker(t *testing.T) {
 	defer gopodAnswerAs(gopodBrobot1ESN, "Brobot 1")()
 	defer gopodAnswerAs(gopodBrobot2ESN, "Brobot 2")()
 	copied := gopodIntroGuide("Brobot 1") + " Party on!"
-	if got := gopodIntroWrap("Brobot 2", copied, true); strings.Contains(got, "BRUH-1") || !strings.Contains(got, "BRUH-2") {
+	if got := gopodIntroWrap("Brobot 2", copied, true); strings.Contains(got, "Bruh-1") || !strings.Contains(got, "Bruh-2") {
 		t.Errorf("Brobot 2 said: %q", got)
 	}
 }

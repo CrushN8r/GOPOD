@@ -106,7 +106,7 @@ func gopodLookupTracked() map[string]bool {
 // gopodLookupRead: a card - its words, then its first lines (a topic cluster's first section's
 // points; a page's first paragraph).
 func gopodLookupRead(path string) (gopodLookupCard, bool) {
-	data, err := os.ReadFile(path)
+	data, err := gopodCardFileRead(path)
 	if err != nil {
 		return gopodLookupCard{}, false
 	}
@@ -161,6 +161,13 @@ func gopodLookupRead(path string) (gopodLookupCard, bool) {
 					if who = strings.TrimSpace(who); who != "" {
 						c.By = append(c.By, who)
 					}
+				}
+			}
+			if k, v, ok := gopodTopicHeadKV(t); ok && k == "key" && strings.TrimSpace(v) != "" && cluster {
+				// a persona card: its file is its name, a name that counts whole
+				if n := strings.ToLower(gopodNameFromFile(c.Path)); n != "" {
+					c.Words = append(c.Words, n)
+					c.Names = append(c.Names, n)
 				}
 			}
 			if k, v, ok := gopodTopicHeadKV(t); ok && (k == "people call me" || k == "people call us" || k == "nickname") && cluster {

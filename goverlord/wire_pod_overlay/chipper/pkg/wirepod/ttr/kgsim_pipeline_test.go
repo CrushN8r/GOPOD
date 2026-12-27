@@ -157,7 +157,7 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 	if shape == "" || brobotIndex == -1 || coreIndex == -1 || scenarioIndex == -1 || esnIndex == -1 || shapeIndex == -1 || guardIndex == -1 {
 		t.Fatalf("system prompt is missing a section")
 	}
-	// the look-up order (goverlord-brain.md): who am I (shared persona, WHO I AM) > where am I (the
+	// the look-up order (goverlord.md): who am I (shared persona, WHO I AM) > where am I (the
 	// aura) > job > company (GOPOD core) > chat; then the shape and the check; the facts last, with the question.
 	auraIndex := strings.Index(systemPrompt, gopodBrainAuraLine("Brobot 1", "Tell me all about bingo"))
 	if !(brobotIndex < esnIndex && esnIndex < auraIndex && auraIndex < coreIndex && coreIndex < shapeIndex && shapeIndex < guardIndex && scenarioIndex < questionIndex) {

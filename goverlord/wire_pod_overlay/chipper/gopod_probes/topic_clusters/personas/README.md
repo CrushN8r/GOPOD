@@ -44,7 +44,7 @@ The brain bubble's "My relationships:" is the job card's **Who I answer to** and
 
 ## Four personas, two robots
 - `brobot-1.md`, `brobot-2.md` - the Brobots themselves, party-bro GOPOD reps.
-- `barfallonyou-spewer.md` (DOC) and `pippen-stall.md` (PIP) - host and sidekick,
+- `doctrine-barfallonyou-spewer.md` (DOC) and `pippen-stall.md` (PIP) - host and sidekick,
   answering from the same two robots. A robot's card names the persona it hosts (`hosts:`).
 - The Brobots' cards add **Who I am**, **Role**, **My way through an answer** and **Signature**.
 

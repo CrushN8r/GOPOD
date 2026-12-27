@@ -85,10 +85,10 @@ func TestKeysSaysCrushN8rHisWay(t *testing.T) {
 // four personas, four keys; a body is the persona answering from it only through gopodAnswerer.
 func TestBrobotsDecoupledFromDocAndPip(t *testing.T) {
 	hp := gopodBrobotsSettings.HostPersonas
-	if hp["DOC"].Name != "DOCTRINE BARFALLONYOU SPEWER" || hp["PIP"].Name != "PIPPEN STALL" {
+	if hp["DOC"].Name != "Doctrine Barfallonyou Spewer" || hp["PIP"].Name != "Pippen Stall" {
 		t.Errorf("DOC and PIP's own cards: %q %q", hp["DOC"].Name, hp["PIP"].Name)
 	}
-	if hp["Brobot 1"].Nickname != "BRUH-1" || hp["Brobot 1"].Name == hp["DOC"].Name || hp["Brobot 2"].Name == hp["PIP"].Name {
+	if hp["Brobot 1"].Nickname != "Bruh-1" || hp["Brobot 1"].Name == hp["DOC"].Name || hp["Brobot 2"].Name == hp["PIP"].Name {
 		t.Errorf("a Brobot's own card: %+v / %+v", hp["Brobot 1"], hp["Brobot 2"])
 	}
 	if hp["DOC"].Body != "Brobot 1" || hp["Brobot 1"].Body != "Brobot 1" || hp["PIP"].Body != "Brobot 2" || hp["BUTLER"].Body != "" || hp["CHALK"].Body != "" {
@@ -497,7 +497,7 @@ func TestIntroGuides(t *testing.T) {
 	if !strings.Contains(gopodPersonaPromptFor("CHALK", true), "Zoomy gave me") {
 		t.Error("the guide isn't in the intro prompt")
 	}
-	if gopodBrobotsSettings.HostPersonas["PIP"].Name != "PIPPEN STALL" {
+	if gopodBrobotsSettings.HostPersonas["PIP"].Name != "Pippen Stall" {
 		t.Errorf("PIP: %q", gopodBrobotsSettings.HostPersonas["PIP"].Name)
 	}
 }

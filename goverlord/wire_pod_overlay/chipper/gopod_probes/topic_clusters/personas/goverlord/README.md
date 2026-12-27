@@ -5,4 +5,4 @@
 ---
 
 ## Cards
-1. [GOVERLORD](goverlord-brain.md)
+1. [GOVERLORD](goverlord.md)

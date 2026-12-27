@@ -12,7 +12,7 @@ import (
 func TestSensesLine(t *testing.T) {
 	bc := gopodBrobotsSettings.BrainChain
 	if bc.SensesLine == "" || bc.SensesAhead == "" || bc.SensesSees == "" {
-		t.Fatal("brain_chain senses lines didn't load from goverlord-brain.md")
+		t.Fatal("brain_chain senses lines didn't load from goverlord.md")
 	}
 	if gopodBrobotsSettings.Scouts.SenseTool == "" || gopodBrobotsSettings.Scouts.SenseFreshSeconds <= 0 {
 		t.Fatal("scouts.sense_tool / sense_fresh_seconds not set")

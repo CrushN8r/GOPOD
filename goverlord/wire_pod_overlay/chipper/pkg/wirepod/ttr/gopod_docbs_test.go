@@ -162,13 +162,13 @@ func TestIntroRecipe(t *testing.T) {
 			t.Errorf("%s's intro recipe has an unfilled label: %q", who, r)
 		}
 	}
-	if r := gopodIntroOpening("BUTLER"); !strings.Contains(r, `I'm KEYNOTE VALE, my nickname is KEYS, because I hold all the keys.`) {
+	if r := gopodIntroOpening("BUTLER"); !strings.Contains(r, `I'm Keynote Vale, my nickname is Keys, because I hold all the keys.`) {
 		t.Errorf("the Butler's opening: %q", r)
 	}
-	if r := gopodIntroOpening("CAMEO"); !strings.Contains(r, `I'm CAMEO LUX, my nickname is CHAMMY, because it's Chamfer plus Chameleon - I cut the edge and change faces at the same time.`) {
+	if r := gopodIntroOpening("CAMEO"); !strings.Contains(r, `I'm Cameo Lux, my nickname is Chammy, because it's Chamfer plus Chameleon - I cut the edge and change faces at the same time.`) {
 		t.Errorf("CAMEO's opening: %q", r)
 	}
-	if r := gopodIntroOpening("GIT REPO"); !strings.Contains(r, `I'm GIT REPO, my nickname is REPO, because Git is code version control, and Repo is a repossessor, not a repository. Git is short for 'Git yer butt in gear!!'`) {
+	if r := gopodIntroOpening("GIT REPO"); !strings.Contains(r, `I'm GIT REPO, my nickname is Repo, because Git is code version control, and Repo is a repossessor, not a repository. Git is short for 'Git yer butt in gear!!'`) {
 		t.Errorf("Git Repo's opening: %q", r)
 	}
 	if r := gopodIntroRecipe("Brobot 2", "what's the weather"); r != "" {
@@ -225,7 +225,7 @@ func TestBrainChain(t *testing.T) {
 	l := gopodBrainLines("Brobot 2", "Hey Pip! Introduce yourself fully")
 	release()
 	gopodBrainReminders.Delete("Brobot 2")
-	if len(l) != 1 || !strings.HasPrefix(l[0], "FACT: ") || !strings.Contains(l[0], "I work with my host DOCTRINE BARFALLONYOU SPEWER") || strings.Contains(l[0], "Answering to me") || strings.Contains(l[0], "..") {
+	if len(l) != 1 || !strings.HasPrefix(l[0], "FACT: ") || !strings.Contains(l[0], "I work with my host Doctrine Barfallonyou Spewer") || strings.Contains(l[0], "Answering to me") || strings.Contains(l[0], "..") {
 		t.Errorf("brain scaffold lines: %q", l)
 	}
 	for _, line := range append(l, b) {

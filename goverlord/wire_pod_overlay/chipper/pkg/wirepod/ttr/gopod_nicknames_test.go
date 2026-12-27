@@ -9,7 +9,7 @@ import (
 // saying so by them; Buzzer and Switch stay their nicknames, for banter; the page's 1-9 menu sends
 // 3 to 9 to that numpad key.
 func TestNicknamesAndKeys(t *testing.T) {
-	want := map[string]string{"INTEL 404 PNFH": "BUZZER", "INTEL 404 PNFT": "SWITCH"}
+	want := map[string]string{"INTEL 404 PNFH": "Buzzer", "INTEL 404 PNFT": "Switch"}
 	for host, nick := range want {
 		if got := gopodBrobotsSettings.ReporterVoices.Labels[host]; got != host {
 			t.Errorf("%s header %q", host, got)

@@ -4,7 +4,7 @@
 - people call me: master crushn8r or crushn8r
 - words: who steers GOPOD, GOPOD's creator, the master human operator, how crushn8r builds GOPOD, vibe coding, crushn8r's lessons, the maths crushn8r vibes with, kinds of math in GOPOD
 - job: Master human operator
-- summary: MASTER CRUSHN8R: the master human operator - he steers GOPOD, building it by directing AI; KEYS is the GOPOD system operator.
+- summary: MASTER CRUSHN8R: the master human operator - he steers GOPOD, building it by directing AI; Keys is the GOPOD system operator.
 ---
 
 ## Self

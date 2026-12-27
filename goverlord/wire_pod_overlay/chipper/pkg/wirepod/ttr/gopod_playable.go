@@ -61,7 +61,7 @@ var gopodPlayableHeadLine = regexp.MustCompile(`^([-*] +)?(\*\*[^*]+:\*\*|\*\*[^
 
 // gopodPlayableCard: the file is a card - its label, head lines only, then "---".
 func gopodPlayableCard(path string) bool {
-	data, err := os.ReadFile(path)
+	data, err := gopodCardFileRead(path)
 	if err != nil {
 		return false
 	}
@@ -132,7 +132,7 @@ func gopodCardFormatProblems(root string) []string {
 	}
 	var probs []string
 	for _, f := range files {
-		data, err := os.ReadFile(filepath.Join(root, f))
+		data, err := gopodCardFileRead(filepath.Join(root, f))
 		if err != nil {
 			continue
 		}

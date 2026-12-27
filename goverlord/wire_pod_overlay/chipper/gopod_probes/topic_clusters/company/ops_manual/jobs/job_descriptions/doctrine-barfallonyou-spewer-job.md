@@ -3,7 +3,7 @@
 - **words:** doc job, doc's job, what does doc do, doc duties
 - **summary:** DOCTRINE BARFALLONYOU SPEWER's job: GOPOD host | he explains it too hard on purpose; the room laughs first and learns after
 - **partners:** PIP
-- **see also:** ../../../../personas/hosts/barfallonyou-spewer.md
+- **see also:** ../../../../personas/hosts/doctrine-barfallonyou-spewer.md
 
 ---
 

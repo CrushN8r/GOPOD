@@ -3,7 +3,7 @@
 - **words:** goverlord job, goverlord's job, what does goverlord do, goverlord duties
 - **summary:** GOVERLORD's job: GOPOD's brain | he thinks, KEYS says it | the brain bubble every persona thinks with is his
 - **partners:** none - I think alone
-- **see also:** ../../../../personas/goverlord/goverlord-brain.md
+- **see also:** ../../../../personas/goverlord/goverlord.md
 
 ---
 

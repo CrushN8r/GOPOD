@@ -11,7 +11,7 @@ import (
 // nothing with no song playing.
 func TestSongNowLine(t *testing.T) {
 	if strings.TrimSpace(gopodBrobotsSettings.BrainChain.SongNowLine) == "" {
-		t.Fatal("brain_chain.song_now_line didn't load from goverlord-brain.md")
+		t.Fatal("brain_chain.song_now_line didn't load from goverlord.md")
 	}
 	gopodSession.Lock()
 	saved := gopodSession.run

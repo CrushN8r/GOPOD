@@ -106,7 +106,7 @@
       "group": "brobots.md",
       "body": "Brobot 2"
     },
-    "barfallonyou-spewer.md": {
+    "doctrine-barfallonyou-spewer.md": {
       "group": "group-doc-and-pip.md",
       "body": "Brobot 1"
     },
@@ -123,7 +123,7 @@
     "intel-404-pnft.md": {
       "group": "group-security-guards.md"
     },
-    "goverlord-brain.md": {
+    "goverlord.md": {
       "group": "group-gopod-system.md"
     },
     "group-doc-and-pip.md": {

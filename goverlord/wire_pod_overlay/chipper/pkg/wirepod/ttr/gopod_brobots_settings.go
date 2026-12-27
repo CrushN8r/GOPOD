@@ -705,6 +705,7 @@ type gopodBrobotsSettingsFile struct {
 		Sections      []string `json:"sections"`
 		IntroSections []string `json:"intro_sections"`
 		Text          string   `json:"text"`
+		Spellings     []string `json:"spellings"` // a persona's name is its card's file; the spellings a file can't show
 	} `json:"persona_profiles"`
 	PersonaChains struct {
 		Folder   string                        `json:"folder"`

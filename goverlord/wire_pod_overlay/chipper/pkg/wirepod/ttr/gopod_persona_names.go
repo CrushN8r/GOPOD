@@ -1,6 +1,8 @@
 package wirepod_ttr
 
 import (
+	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 )
@@ -52,4 +54,40 @@ func gopodPersonaPointersFill(text string, hps map[string]gopodHostPersona) stri
 		}
 		return o.Name
 	})
+}
+
+// gopodNameSpellings: the spellings a file name can't show (persona_profiles.spellings: PYC,
+// Elle-Elle), set as the settings load.
+var gopodNameSpellings []string
+
+// gopodNameFromFile: a persona card's file is its name - "playhead-zumintu.md" is Playhead Zumintu,
+// "intel-404-pnfh.md" Intel 404 PNFH (a spelling), "elle-elle-ehm-gemma.md" Elle-Elle Ehm Gemma.
+func gopodNameFromFile(path string) string {
+	words := strings.FieldsFunc(strings.TrimSuffix(filepath.Base(path), ".md"), func(r rune) bool { return r == '-' || r == '_' || r == ' ' })
+	for i, w := range words {
+		words[i] = strings.ToUpper(w[:1]) + strings.ToLower(w[1:])
+	}
+	name := " " + strings.Join(words, " ") + " "
+	for _, sp := range gopodNameSpellings {
+		if sp = strings.TrimSpace(sp); sp == "" {
+			continue
+		}
+		key := strings.Join(strings.FieldsFunc(sp, func(r rune) bool { return r == '-' || r == ' ' }), " ")
+		re := regexp.MustCompile(`(?i) ` + regexp.QuoteMeta(key) + ` `)
+		name = re.ReplaceAllString(name, " "+sp+" ")
+	}
+	return strings.TrimSpace(name)
+}
+
+// gopodCardFileRead: a card's text. A card whose name is its file (it opens on its head lines, no
+// "# title") is read with its title from the file name, so every reader sees one card format.
+func gopodCardFileRead(path string) ([]byte, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return data, err
+	}
+	if strings.HasPrefix(strings.TrimLeft(string(data), " \t\r\n"), "- ") {
+		return append([]byte("# "+gopodNameFromFile(path)+"\n"), data...), nil
+	}
+	return data, nil
 }

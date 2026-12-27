@@ -18,15 +18,27 @@ NOT_PRODUCTS = {"behaviours", "humans"}
 TO_COME = "(to come)"
 
 
+def name_of(card):
+    """a persona's name is its card's file name, title-cased, with the spellings list's
+    words as written (persona_profiles.spellings on brobot-answers.md)"""
+    answers = (CHIPPER / "gopod_probes/topic_clusters/company/ops_manual/answers/brobot-answers.md").read_text(encoding="utf-8")
+    m = re.search(r"^\d+\. spellings: (.+)$", answers, re.M)
+    name = " " + " ".join(w.capitalize() for w in re.split(r"[-_ ]", card.stem)) + " "
+    for sp in (m.group(1).split("|") if m else []):
+        key = " ".join(re.split(r"[- ]", sp.strip()))
+        name = re.sub(r"(?i) " + re.escape(key) + " ", " " + sp.strip() + " ", name)
+    return name.strip()
+
+
 def persona(card):
     text = card.read_text(encoding="utf-8")
     head = dict(re.findall(r"^- \**([a-z ]+):\**\s*(.+)$", text.split("\n---", 1)[0], re.M))
-    name = re.search(r"^# (.+)$", text, re.M).group(1).strip()
+    name = name_of(card)
     head = {k: v.strip().replace("{name}", name) for k, v in head.items()}
     key = re.search(r"managers\.personas\.([A-Z0-9 ]+)\)", text)
     # the name the settings know this persona by: its settings heading, else its name or nickname
     voices = SETTINGS["reporter_voices"]["hosts"]
-    call = next((k for k in (key and key.group(1), name, head.get("nickname")) if k in voices), key.group(1) if key else name)
+    call = next((v for k in (key and key.group(1), name, head.get("nickname")) if k for v in voices if v.upper() == k.upper()), key.group(1) if key else name)
     other = re.search(r"^\d+\. voice_of: (.+)$", text, re.M)  # speaks with another's voice (KEYS: Goverlord's)
     voice = voices.get(other.group(1).strip().upper() if other else call, TO_COME)
     crew = card.parent.name

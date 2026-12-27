@@ -17,7 +17,7 @@ def song_now(song_id="brobots_bingo"):
 
 
 def card_lines(card):
-    head = [{"n": card["title_n"], "text": card["title"]}] + card["head"]
+    head = ([{"n": card["title_n"], "text": card["title"]}] if "title_n" in card else []) + card["head"]
     return {"path": card["path"], "stamp": card["stamp"], "lines": head + [line for part in card["sections"] for line in [{"n": part["n"], "text": part["name"], "part": True}] + part["lines"]]}
 
 

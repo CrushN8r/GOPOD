@@ -12,7 +12,7 @@ import (
 func TestRollCallStates(t *testing.T) {
 	bc := gopodBrobotsSettings.BrainChain
 	if bc.RollState == "" || bc.RollBattery == "" || bc.RollBox == "" {
-		t.Fatal("brain_chain roll lines didn't load from goverlord-brain.md")
+		t.Fatal("brain_chain roll lines didn't load from goverlord.md")
 	}
 	esn := gopodBrobotESN("Brobot 1")
 	gopodBatteryLast.Lock()

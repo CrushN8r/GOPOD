@@ -54,8 +54,8 @@ func TestGopodNumpadTargetsOnePlace(t *testing.T) {
 	if json.Unmarshal(data, &out) != nil {
 		t.Fatal("no targets for the page")
 	}
-	for key, want := range map[string]string{"KP0": "KEYS", gopodNumpadAllKey: "Brobots", "KP1": "DOC", "KP2": "PIP", "KP3": "REPO", "KP4": "MIMI",
-		"KP5": "BUZZER", "KP6": "SWITCH", "KP7": "CHALKRA", "KP8": "ZOOMY", "KP9": "CHAMMY"} {
+	for key, want := range map[string]string{"KP0": "Keys", gopodNumpadAllKey: "Brobots", "KP1": "Doc", "KP2": "Pip", "KP3": "Repo", "KP4": "Mimi",
+		"KP5": "Buzzer", "KP6": "Switch", "KP7": "Chalkra", "KP8": "Zoomy", "KP9": "Chammy"} {
 		if got := out.Targets[key]; got != want {
 			t.Errorf("%s -> %q, want %q", key, got, want)
 		}
@@ -132,7 +132,7 @@ func TestFourPersonasTwoBodies(t *testing.T) {
 		Targets map[string]string `json:"targets"`
 	}
 	_ = json.Unmarshal(data, &d)
-	if d.Targets["KP1"] != "DOC" || d.Targets["KP2"] != "PIP" || d.Targets["KP1off"] != "BRUH-1" || d.Targets["KP2off"] != "BRUH-2" {
+	if d.Targets["KP1"] != "Doc" || d.Targets["KP2"] != "Pip" || d.Targets["KP1off"] != "Bruh-1" || d.Targets["KP2off"] != "Bruh-2" {
 		t.Errorf("the picker's names: %v", d.Targets)
 	}
 }

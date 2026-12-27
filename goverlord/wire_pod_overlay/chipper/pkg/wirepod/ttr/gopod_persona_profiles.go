@@ -94,6 +94,9 @@ func gopodPersonaProfileReadRooted(path string, depth int) (head map[string]stri
 // gopodPersonaProfileReadOne: one profile file's head and sections.
 func gopodPersonaProfileReadOne(path string) (head map[string]string, sections map[string][]string) {
 	head, sections = gopodPersonaProfileReadFile(path)
+	if head != nil && strings.TrimSpace(head["key"]) != "" {
+		head["label"] = gopodNameFromFile(path) // a persona card's file is its name (game_rules/persona-names.md)
+	}
 	if head != nil {
 		if pc, ok := gopodPersonaCards[filepath.Base(path)]; ok {
 			if head["root"] == "" && pc.Group != "" {
@@ -185,7 +188,7 @@ type gopodPersonaProfileCached struct {
 
 // gopodPersonaProfileParse: a card's head and sections, read from disk.
 func gopodPersonaProfileParse(path string) (head map[string]string, sections map[string][]string) {
-	data, err := os.ReadFile(path)
+	data, err := gopodCardFileRead(path)
 	if err != nil {
 		return nil, nil
 	}
@@ -240,6 +243,7 @@ func gopodPersonaProfileSections(who string) map[string][]string {
 // persona's name is written.
 func gopodApplyPersonaProfiles(s *gopodBrobotsSettingsFile) {
 	gopodPersonaCards = s.PersonaCards
+	gopodNameSpellings = s.PersonaProfiles.Spellings
 	for _, who := range gopodPersonaProfileHosts(s) {
 		head, sections := gopodPersonaProfileRead(gopodPersonaProfileFileIn(s.PersonaProfiles.Folder, who))
 		if head == nil {

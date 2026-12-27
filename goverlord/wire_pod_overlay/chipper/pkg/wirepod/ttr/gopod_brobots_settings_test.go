@@ -22,7 +22,7 @@ func TestBrobotsSettingsReachTheCode(t *testing.T) {
 	if gopodAnimationMarker != s.AnimationMarker || gopodBrobotsSettings.SharedChat.MaxQuestions != s.SharedChat.MaxQuestions || gopodBrobotsSettings.Bingo.SnapshotNote != s.Bingo.SnapshotNote {
 		t.Fatal("a setting did not reach the code")
 	}
-	if gopodBrobotPersonaLines["Brobot 1"] != gopodPersonaFillAs("Brobot 1", s.Personas["Brobot 1"]+" "+gopodHostPersonaText("Brobot 1", s.Personas["Brobot 1"])) || !strings.Contains(gopodBrobotPersonaLines["PIP"], "PIPPEN STALL") || strings.Contains(gopodBrobotPersonaLines["Brobot 2"], "PIPPEN STALL") || gopodBrobotsSettings.Bingo.Takes["Brobot 2"] != s.Bingo.Takes["Brobot 2"] {
+	if gopodBrobotPersonaLines["Brobot 1"] != gopodPersonaFillAs("Brobot 1", s.Personas["Brobot 1"]+" "+gopodHostPersonaText("Brobot 1", s.Personas["Brobot 1"])) || !strings.Contains(gopodBrobotPersonaLines["PIP"], "Pippen Stall") || strings.Contains(gopodBrobotPersonaLines["Brobot 2"], "Pippen Stall") || gopodBrobotsSettings.Bingo.Takes["Brobot 2"] != s.Bingo.Takes["Brobot 2"] {
 		t.Fatal("personas or Bingo takes did not reach the code")
 	}
 	got := gopodFillPromptTokens("$PLACEHOLDER_WORD$ANIMATION_MARKER spoken thought, marker: $ANIMATION_MARKER")

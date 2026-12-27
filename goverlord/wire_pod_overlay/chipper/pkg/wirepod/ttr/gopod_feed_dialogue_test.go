@@ -228,10 +228,10 @@ func TestPersonas(t *testing.T) {
 		t.Fatal("persona hosts")
 	}
 	p := gopodPersonaPrompt("CHALK")
-	if !strings.Contains(p, "I'm CHALK BORED, display manager at the CRUSHN8R CREW'd news station") {
+	if !strings.Contains(p, "I'm Chalk Bored, display manager at the CRUSHN8R CREW'd news station") {
 		t.Errorf("CHALK's identity: %q", p)
 	}
-	if !strings.Contains(gopodPersonaPrompt("PLAYHEAD"), "PLAYHEAD ZUMINTU, session manager") {
+	if !strings.Contains(gopodPersonaPrompt("PLAYHEAD"), "Playhead Zumintu, session manager") {
 		t.Error("PLAYHEAD's identity")
 	}
 	if got := gopodManagerURL("Brobot 1, show me flare4.com please"); got != "https://flare4.com" {
