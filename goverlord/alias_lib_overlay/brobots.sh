@@ -1063,39 +1063,32 @@ gopower() {
     if [ -n "$f" ]; then echo "No reboot needed - ok to continue."; fi
 }
 
-# duo-reboot - the first few minutes: both Brobots rebooted from 0 together; once both are ready (Wire-Pod
-# reaches each again), the Brobots Ready song (it starts with the wake); then the duo weather (the weather
-# asked of both Brobots); then nothing - auto-play starts the game.
+# duo-reboot - the first few minutes: it waits until GOPOD is ready (warmed up, no other run), then plays the
+# Duo Reboot song (13_duo_reboot): the guards' security sweep, both Brobots rebooted from 0 together (the
+# Cozmos sing the 2001 opening, the cubes wave 2 rounds), Brobots
+# Ready once both are back (it starts with the wake); then the duo weather (the weather asked of both
+# Brobots), once; then nothing - auto-play starts the game. The song not played: no weather.
 duo-reboot() { _stamped _duo_reboot "$@"; }
 _duo_reboot() {
-    local n ip serial up i b1 b2
-    for n in 1 2; do
-        ip="$(_gopod_robot_ip "$n")"; ip="${ip%%:*}"
-        [ -n "$ip" ] || { echo "Brobot $n: not in Wire-Pod's robot list"; return 1; }
-        _gopod_robot_ssh "$ip" '/sbin/reboot' >/dev/null 2>&1 &
-    done
-    wait
-    echo "Brobots 1 and 2: rebooting"
-    sleep 20  # gone first, so an old answer isn't taken for ready
-    up=""
-    for i in $(seq 1 60); do  # up to 5 minutes
-        for n in 1 2; do
-            [[ " $up " == *" $n "* ]] && continue
-            serial="$(_gopod_robot_serial "ESN0$n")"
-            if curl -s -m 15 "$GOPOD_WIREPOD_BASE_URL/api-sdk/get_battery?serial=$serial" | grep -q battery; then
-                up="$up $n"; echo "Brobot $n: ready"
-            fi
-        done
-        [[ " $up " == *" 1 "* && " $up " == *" 2 "* ]] && break
+    local i phase log=/tmp/duo_reboot_live.log
+    for i in $(seq 1 120); do  # up to 10 minutes: just restarted, it warms up first
+        phase="$(curl -s -m 10 --data "action=status" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_run" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("phase",""))' 2>/dev/null)"
+        [ "$phase" = ready ] && break
+        [ "$i" = 1 ] && echo "GOPOD: ${phase:-not reached} - waiting until it's ready"
         sleep 5
     done
-    [[ " $up " == *" 1 "* && " $up " == *" 2 "* ]] || { echo "duo-reboot: both Brobots not ready after 5 minutes"; return 1; }
-    echo "Brobots Ready: playing"
+    [ "$phase" = ready ] || { echo "duo-reboot: GOPOD not ready after 10 minutes (${phase:-not reached})"; return 1; }
+    echo "Duo Reboot: playing (security sweep, both Brobots rebooted while the Cozmos sing, Brobots Ready)"
     ( [ -f "$HOME/.gopod_alias_lib/local_config.sh" ] && source "$HOME/.gopod_alias_lib/local_config.sh"
       cd /home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools &&
-      GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 GOPOD_CHAT_INTRO_SPOKEN=1 GOPOD_GOLDEN_SONG_ID=brobots_ready \
-        python3 golden_song_runner_001.py < /dev/null > /tmp/brobots_ready_live.log 2>&1 )
-    echo "Brobots Ready: done"
+      GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 GOPOD_CHAT_INTRO_SPOKEN=1 GOPOD_GOLDEN_SONG_ID=duo_reboot \
+        python3 golden_song_runner_001.py < /dev/null > "$log" 2>&1 )
+    grep -o 'GOLDEN_REBOOT .*' "$log"
+    if grep -q '"refused": true\|"stopped_early": true' "$log"; then
+        echo "Duo Reboot: didn't play to its end - $(grep -m1 -o 'GOLDEN_REFUSED.*\|GOLDEN_STOP.*' "$log" | cut -c1-160)"
+        echo "  the log: $log"; return 1
+    fi
+    echo "Duo Reboot: done"
     curl -s -m 20 -o /dev/null --data-urlencode "serial=all" --data-urlencode "text=What's the weather?" \
         "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_typed_input" && echo "duo weather: asked of both Brobots" ||
         { echo "duo weather: GOPOD not reached"; return 1; }

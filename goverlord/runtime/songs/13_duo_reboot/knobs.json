@@ -1,0 +1,46 @@
+{
+  "song_id": "duo_reboot",
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "chat_intro": "Duo Reboot Live",
+  "touch_interrupt_off": true,
+  "llm_warmup": true,
+  "llm_ready_text": "We here, are Brobots Ready Ready",
+  "warmup_after": "brobots_wake_0101",
+  "about": "The first few minutes: the guards' security sweep (as every run starts); both Brobots rebooted from 0 together while both Cozmos sing our own 2001 opening (awakening_theme.wav, made by make_awakening_theme.py) and the cubes wave 2 rounds; once Wire-Pod reaches both Brobots again and the song and the wave are done, Brobots Ready (it starts with the wake). The alias duo-reboot plays it, then asks both Brobots the weather.",
+  "steps": [
+    {
+      "step_id": "cozmos_sing_0101",
+      "note": "sound",
+      "speaker": "brobot_1",
+      "sound": "awakening_theme.wav",
+      "on": "cozmos",
+      "with_next": true,
+      "section": "REBOOT"
+    },
+    {
+      "step_id": "cozmos_cubewave_0102",
+      "note": "cubewave",
+      "speaker": "brobot_1",
+      "rounds": 2,
+      "with_next": true,
+      "section": "REBOOT"
+    },
+    {
+      "step_id": "brobots_reboot_0103",
+      "note": "reboot_both",
+      "speaker": "brobot_1",
+      "wait_seconds": 300.0,
+      "buffer_after": 0.0,
+      "section": "REBOOT",
+      "tempo_factor": 0.0
+    },
+    {
+      "step_id": "song_0201",
+      "note": "sequence",
+      "song_id": "brobots_ready",
+      "section": "READY"
+    }
+  ]
+}

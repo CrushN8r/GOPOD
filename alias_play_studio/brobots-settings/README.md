@@ -20,7 +20,7 @@
 6. vcubes, the same on Vector cube 1, then Vector cube 2
 7. allcubes off, every cube's lights off: the Cozmos' cubes (four, up to three on a Cozmo at once), then the one Vector cube
 8. gohome, the Brobots back to their chargers by themselves (Vector's own dock move, best with the charger in sight): [1|2]; gohome off [1|2] drives off it
-9. duo-reboot, the first few minutes: both Brobots rebooted from 0 together; once both are ready, the Brobots Ready song (it starts with the wake), then the duo weather, then nothing - auto-play starts the game. Each line with its time
+9. duo-reboot, the first few minutes: it waits until GOPOD is ready, then the Duo Reboot song - the guards' security sweep, both Brobots rebooted from 0 together while both Cozmos sing the 2001 opening and the cubes wave 2 rounds, Brobots Ready once both are back (it starts with the wake); then the duo weather, once; then nothing - auto-play starts the game. Each line with its time
 
 ## From the chat
 1. gofps, typed as “system-alias gofps ...”

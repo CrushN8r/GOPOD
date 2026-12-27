@@ -39,7 +39,7 @@ GOLDEN_ROBOT_ENV = "GOPOD_GOLDEN_ROBOT"
 
 GOLDEN_ROBOT_FILTER_ENV = "GOPOD_GOLDEN_ROBOT_FILTER"
 _ROBOT_FILTER_SPEAKER = {"1": "brobot_1", "2": "brobot_2"}
-_FILTER_EXEMPT_NOTES = {"wake_both", "sleep_both", "all_asleep", "brobots_ready_together", "system_line", "pause", "timer", "exit"}
+_FILTER_EXEMPT_NOTES = {"wake_both", "reboot_both", "cubewave", "sleep_both", "all_asleep", "brobots_ready_together", "system_line", "pause", "timer", "exit"}
 
 ANIMATION_WAIT_LOG_SIGNATURE = "waiting for animation to be done"
 
@@ -125,6 +125,8 @@ SONG_REGISTRY["cozmo-feed"] = dict(SONG_REGISTRY["brobots_bingo"])
 SONG_REGISTRY["cozmo-mealtime"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
+# the first few minutes: both Brobots rebooted from 0, then Brobots Ready - not back, the run stops
+SONG_REGISTRY["duo_reboot"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes={"wake_both", "reboot_both", "emotion_beat"})
 
 # the wave call: any robot may be missing or drop out - nothing stops the wave (a missing spot keeps its beat empty)
 SONG_REGISTRY["wave_call"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes=set())
@@ -137,6 +139,7 @@ DEFAULT_SONG_ID = "brobots_baby_robots_sleep"
 
 _NOTE_TYPE_TAGS = {
     "wake_both": "wake",
+    "reboot_both": "reboot",
     "brobots_ready_together": "brobots together",
     "arm_cue": "arm cue",
     "nod": "nod",
@@ -782,6 +785,51 @@ def _tag_for(song_id):
     return re.sub(r"[^A-Za-z0-9]+", "_", song_id or "golden").upper()
 
 
+BROBOT_SDK_INFO = Path("/home/goverlord/wire-pod/chipper/jdocs/botSdkInfo.json")
+BROBOT_SSH_KEY = Path.home() / ".ssh" / "vector_unlock" / "ssh_root_key"
+
+
+def run_reboot_both(mod, live, wait_seconds=300.0, gone_seconds=20.0):
+    """both Brobots rebooted from 0 together (root ssh, /sbin/reboot); ready again when Wire-Pod reads each
+    one's battery - up to wait_seconds. gone_seconds first, so an answer from before the reboot isn't taken."""
+    if not live:
+        return {"ok": True, "mode": "dry"}
+    try:
+        robots = json.loads(BROBOT_SDK_INFO.read_text(encoding="utf-8")).get("robots", [])
+    except (OSError, ValueError) as exc:
+        return {"ok": False, "error": repr(exc)}
+    serials = (mod.BROBOT_1_SERIAL, mod.BROBOT_2_SERIAL)
+    ips = {r.get("esn"): (r.get("ip_address") or "").split(":")[0] for r in robots}
+    if not all(ips.get(serial) for serial in serials):
+        return {"ok": False, "error": "a Brobot isn't in Wire-Pod's robot list"}
+    ssh = ["ssh", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "StrictHostKeyChecking=no",
+           "-o", "UserKnownHostsFile=/dev/null", "-o", "PubkeyAcceptedAlgorithms=+ssh-rsa",
+           "-o", "HostKeyAlgorithms=+ssh-rsa", "-i", str(BROBOT_SSH_KEY)]
+    calls = [subprocess.Popen(ssh + ["root@" + ips[serial], "/sbin/reboot"], stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL) for serial in serials]
+    for call in calls:  # together
+        try:
+            call.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            call.kill()
+    time.sleep(gone_seconds)
+    ready, end = {}, time.time() + wait_seconds
+    while time.time() < end and len(ready) < len(serials):
+        for serial in serials:
+            if serial in ready:
+                continue
+            try:
+                reply = mod.wirepod_web_send_form("/api-sdk/get_battery", {"serial": serial}, timeout=15)
+            except Exception:  # noqa: BLE001 - not back yet
+                continue
+            if "battery" in str(reply.get("body", "")):
+                ready[serial] = round(time.time() - end + wait_seconds + gone_seconds, 1)
+                print(f"GOLDEN_REBOOT {'Brobot 1' if serial == serials[0] else 'Brobot 2'} ready after {ready[serial]} s", flush=True)
+        if len(ready) < len(serials):
+            time.sleep(5)
+    return {"ok": len(ready) == len(serials), "ready_after_seconds": ready}
+
+
 def run_wake_both(mod, live, settle_seconds):
     if not live:
         return {"ok": True, "mode": "dry"}
@@ -916,7 +964,42 @@ def sound_dir(step, song_dir):
     return (find_song_dir(step["from_song"]) if step.get("from_song") else None) or song_dir
 
 
-def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN"):
+def cozmos_sing(path, prefix="", tag="GOLDEN"):
+    """A sound sung by both Cozmos at once, through their own speakers (each Cozmo's helper on its bridge
+    plays it, as it plays its voice): 22050 Hz mono 16-bit, made so by sox. Returns how many sang it."""
+    made = subprocess.run(["sox", str(path), "-r", "22050", "-c", "1", "-b", "16", "-t", "wav", "-"],
+                          capture_output=True, timeout=60).stdout
+    cz = robot_commands.settings()["cozmos"]
+    tool = os.path.join(cz["remote_dir"], os.path.basename(cz["tool"]))
+    bridges = [(bot["name"], robot_commands.address(bot)) for bot in robot_commands.robots() if bot["body"] == "Cozmo"]
+    sang = []
+
+    def sing(name, bridge):
+        out = subprocess.run(robot_commands.cozmo_ssh(bridge) + [f"python3 {tool} play"], input=made,
+                             capture_output=True, timeout=300)
+        if out.returncode == 0:
+            sang.append(name)
+        else:
+            print(f"{prefix}{tag}_SING {name}: not sung - {(out.stdout + out.stderr).decode(errors='replace').strip()[-160:]}", flush=True)
+    jobs = [threading.Thread(target=sing, args=(n, b), daemon=True) for n, b in bridges if b and made]
+    for job in jobs:
+        job.start()
+    for job in jobs:
+        job.join()
+    return len(sang)
+
+
+def cubewave(rounds, prefix="", tag="GOLDEN"):
+    """The cubes' wave (the alias cubewave, its one way): every Cozmo cube lit cyan in turn, then off, rounds times."""
+    out = subprocess.run(["bash", "-c", 'source "$1" >/dev/null 2>&1; _cubewave "$2"', "_",
+                          os.path.expanduser("~/.gopod_alias_lib/brobots.sh"), str(int(rounds))],
+                         capture_output=True, text=True, timeout=600)
+    for line in (out.stdout + out.stderr).strip().splitlines():
+        print(f"{prefix}{tag}_CUBEWAVE {line}", flush=True)
+    return {"ok": out.returncode == 0, "rounds": int(rounds)}
+
+
+def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN", on="page"):
     """A song's own sound file on the chat page, at volume (0-1, the page's
     audio volume, "#vol=" on its path). Never stops a run."""
     path = next(Path(song_dir).rglob(name), None) if name else None
@@ -937,6 +1020,10 @@ def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN"
     if not live or not path:
         print(f"{prefix}{tag}_SOUND {name} volume={volume} seconds={seconds:.2f} {'missing' if not path else 'dry'}", flush=True)
         return {"ok": bool(path), "mode": "dry", "seconds": seconds}
+    if on == "cozmos":  # sung by both Cozmos, not the page
+        sang = cozmos_sing(path, prefix, tag)
+        print(f"{prefix}{tag}_SOUND {name} seconds={seconds:.2f} sung by {sang} Cozmo(s)", flush=True)
+        return {"ok": sang > 0, "mode": "cozmos", "seconds": seconds, "sang": sang}
     settings = load_brobots_settings()
     rv = settings["reporter_voices"]
     share = volume_share(volume)
@@ -1717,7 +1804,7 @@ _WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_togeth
 
 STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4", "spot5", "spot6", "robots", "scout1", "scout2"}  # a spot: the robot standing there (a song's lineup)
 STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "pause",
-                   "wake": "wake_both", "ready": "brobots_ready_together",
+                   "wake": "wake_both", "reboot": "reboot_both", "ready": "brobots_ready_together",
                    "sleep": "sleep_both", "exit": "exit",
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
                    "djent": "djent",
@@ -2184,6 +2271,11 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             entry["filtered_robot_target"] = speaker
             print(f"{robots.timing_prefix()}{tag}_FILTERED {step_id}: note={note} speaker={speaker} skipped (robot_filter={robot_filter})", flush=True)
 
+        elif note == "reboot_both":
+            result = run_reboot_both(mod, live, step.get("wait_seconds", 300.0))
+            entry["ok"] = result["ok"]
+            entry["result"] = result
+
         elif note == "wake_both":
             result = run_wake_both(mod, live, step.get("settle_seconds", 1.5))
             entry["ok"] = result["ok"]
@@ -2370,9 +2462,17 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
 
         elif note == "sound":
             if step.get("with_next"):
-                start_with_next(lambda s=step: play_song_sound(mod, live, sound_dir(s, song_dir), s.get("sound", ""), s.get("volume", 1.0), robots, tag), entry)
+                start_with_next(lambda s=step: play_song_sound(mod, live, sound_dir(s, song_dir), s.get("sound", ""), s.get("volume", 1.0), robots, tag, s.get("on", "page")), entry)
             else:
-                entry["result"] = play_song_sound(mod, live, sound_dir(step, song_dir), step.get("sound", ""), step.get("volume", 1.0), robots, tag)
+                entry["result"] = play_song_sound(mod, live, sound_dir(step, song_dir), step.get("sound", ""), step.get("volume", 1.0), robots, tag, step.get("on", "page"))
+                entry["ok"] = entry["result"]["ok"]
+
+        elif note == "cubewave":
+            wave_run = (lambda s=step: cubewave(s.get("rounds", 2), robots.timing_prefix(), tag)) if live else (lambda: {"ok": True, "mode": "dry"})
+            if step.get("with_next"):
+                start_with_next(wave_run, entry)
+            else:
+                entry["result"] = wave_run()
                 entry["ok"] = entry["result"]["ok"]
 
         elif note == "picture":
