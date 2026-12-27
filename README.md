@@ -120,7 +120,7 @@ Two robot bodies, four Brobot personas, and a whole crew of voices - every one o
 | KP6 | **SWITCH** - Intel 404 PNFT | Brobot 2's battery |
 | KP7 | **CHALKRA** - CHALK BORED | Display Gomad, the display and the board |
 | KP8 | **ZOOMY** - PLAYHEAD ZUMINTU | Session Gomad, the runs and the session |
-| KP9 | **CHAMMY** - CAMEO LOOKS | Social Media Gomad |
+| KP9 | **CHAMMY** - CAMEO LUX | Social Media Gomad |
 | KP0, NumLock off | **Goverlord** - GOPOD's brain | GOPOD's brain |
 | KP1, NumLock off | **BRUH-1** - Brobot 1 | grumpy, impatient |
 | KP2, NumLock off | **BRUH-2** - Brobot 2 | clueless, happy |

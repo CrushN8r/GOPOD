@@ -1,8 +1,8 @@
 # Content creators
 
-- **summary:** CAMEO LOOKS, the content creator.
+- **summary:** CAMEO LUX, the content creator.
 
 ---
 
 ## Cards
-1. [CAMEO LOOKS](cameo-looks.md)
+1. [CAMEO LUX](cameo-lux.md)

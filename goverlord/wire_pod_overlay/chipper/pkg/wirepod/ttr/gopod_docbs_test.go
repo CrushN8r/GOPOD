@@ -165,7 +165,7 @@ func TestIntroRecipe(t *testing.T) {
 	if r := gopodIntroOpening("BUTLER"); !strings.Contains(r, `I'm KEYNOTE VALE, my nickname is KEYS, because I hold all the keys.`) {
 		t.Errorf("the Butler's opening: %q", r)
 	}
-	if r := gopodIntroOpening("CAMEO"); !strings.Contains(r, `I'm CAMEO LOOKS, my nickname is CHAMMY, because it's Chamfer plus Chameleon - I cut the edge and change faces at the same time.`) {
+	if r := gopodIntroOpening("CAMEO"); !strings.Contains(r, `I'm CAMEO LUX, my nickname is CHAMMY, because it's Chamfer plus Chameleon - I cut the edge and change faces at the same time.`) {
 		t.Errorf("CAMEO's opening: %q", r)
 	}
 	if r := gopodIntroOpening("GIT REPO"); !strings.Contains(r, `I'm GIT REPO, my nickname is REPO, because Git is code version control, and Repo is a repossessor, not a repository. Git is short for 'Git yer butt in gear!!'`) {
