@@ -1082,9 +1082,11 @@ _duo_reboot() {
     ( [ -f "$HOME/.gopod_alias_lib/local_config.sh" ] && source "$HOME/.gopod_alias_lib/local_config.sh"
       cd /home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools &&
       GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 GOPOD_CHAT_INTRO_SPOKEN=1 GOPOD_GOLDEN_SONG_ID=duo_reboot \
-        python3 golden_song_runner_001.py < /dev/null > "$log" 2>&1 )
+        python3 -u golden_song_runner_001.py < /dev/null > "$log" 2>&1 )
+    local rc=$?
     grep -o 'GOLDEN_REBOOT .*' "$log"
-    if grep -q '"refused": true\|"stopped_early": true' "$log"; then
+    if [ "$rc" != 0 ] || ! grep -q '"stopped_early": false' "$log"; then  # played to its end, or no weather
+        [ "$rc" -gt 128 ] && echo "Duo Reboot: the song was stopped from outside (signal $((rc - 128)))"
         echo "Duo Reboot: didn't play to its end - $(grep -m1 -o 'GOLDEN_REFUSED.*\|GOLDEN_STOP.*' "$log" | cut -c1-160)"
         echo "  the log: $log"; return 1
     fi

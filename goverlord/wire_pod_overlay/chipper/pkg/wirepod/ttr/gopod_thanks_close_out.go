@@ -43,9 +43,12 @@ func gopodStopRuns(why string) bool {
 	}
 	if n := gopodLineQueueClear(); n > 0 {
 		logger.Println("GOPOD_STOP_RUN " + why + ": " + strconv.Itoa(n) + " waiting questions dropped")
+		stopped = true
+	}
+	if gopodTurnDrop(why) { // a chat turn going (the weather, a typed question) stops too
+		stopped = true
 	}
 	if stopped {
-		gopodTurnDrop(why)
 		GopodSkipped()
 		gopodChatFeedAddTurn(0, gopodBrobotsSettings.ReporterVoices.Role, gopodSkipMarker+why)
 	}
