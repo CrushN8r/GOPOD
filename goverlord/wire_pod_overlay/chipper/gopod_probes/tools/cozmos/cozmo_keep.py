@@ -20,7 +20,6 @@ GOPOD asks, one thing at a time.
                                      drains; B cubes (3) are a meal. Full, cubes stay dark. At the end it goes home
                                      (back where it started, onto the charger); explore_stop: it stops where it is
   python3 cozmo_keep.py explore S H B N  the same, hungry until it has eaten N cubes, whatever the hour
-  python3 cozmo_keep.py explore S H B N W  and before its first cube its cubes wave (W: "step,pause,rounds" seconds)
   python3 cozmo_keep.py explore_status   "COZMO_EXPLORE_STATUS_OK exploring|going home|done, home, ate N cubes"
   python3 cozmo_keep.py home         ends the explore: it goes home
   python3 cozmo_keep.py cube N on|off  its cube N (by factory id) solid cyan, or dark; cube count - how many it has
@@ -129,10 +128,11 @@ def meals_line(hours=MEAL_HOURS, bites=BITES):
     return "%d of %d today, %s" % (eaten, count, hungry)
 
 
-SEE = {"near": 0.45, "last": 40.0, "turn": 0.5, "speed": 40.0, "across": 1.0,
+SEE = {"near": 0.45, "last": 40.0, "turn": 0.25, "most": 0.75, "speed": 40.0, "across": 1.0,
        "head_far": 0.1, "head_near": -0.25, "head_down_at": 0.2, "exposure_ms": 20, "gain": 1.5,
        "colour": False, "striped": 0.03}  # the cube close enough (its width, of the
-# picture's), then the last mm straight on; a scan's turn (radians); the approach's speed (mm/s); the picture's
+# picture's), then the last mm straight on; a look's small swivel (radians), either way in turn, as far as most from
+# where it faced (no wide turns); the approach's speed (mm/s); the picture's
 # width (radians); its head looking for a far cube, and down for a near one once the cube is that wide; the
 # camera's fixed exposure (ms) and gain while it looks (its own again after); black and white; a picture with more
 # than this share of striped columns is broken, skipped. Colour pictures can come rolled up or down: across and width only.
@@ -285,7 +285,7 @@ def see_cube(cli):
         "ahead" if abs(seen[0]) < 0.1 else ("left" if seen[0] < 0 else "right"), seen[1] * 100, SEE["near"] * 100)
 
 
-def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
+def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     """free play: looks around, short drives and swivels, backs away from an edge; a pick-up ends it.
     Cubes it holds are let go first, so every cube shows up. Hungry (a meal is due, or feast: until it has
     eaten that many cubes, whatever the hour), the Cozmo app's own feeding plays: it asks for food and
@@ -304,7 +304,6 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
     dim = pycozmo.lights.Color(rgb=tuple(v * 90 // 255 for v in CUBE_COLOURS["cyan"])).to_int16()
     solid, dark = p.LightState(on_color=cyan, off_color=cyan), p.LightState()
     ready, eaten = [], set()  # cubes found, waiting to be eaten; the ones eaten (factory id)
-    waved = []  # its cubes waved, once, before its first cube
     EXPLORE.update(eaten=0, state="exploring", home=False)
     start = (cli.pose.position.x, cli.pose.position.y, cli.pose.rotation.angle_z.radians)
     docked = bool(cli.robot_status & flag.IS_ON_CHARGER)
@@ -358,11 +357,13 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
         cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
         cli.set_head_angle(SEE["head_far"])  # level: a far cube's lit top in sight
         time.sleep(0.5)
-        seen, turns = blink_look(cli, [slot]), 0
-        while seen is None and turns < int(2 * math.pi / SEE["turn"]) + 1 and not stop.is_set():
-            turn_to(cli.pose.rotation.angle_z.radians + SEE["turn"], 3.0)
+        seen, facing = blink_look(cli, [slot]), cli.pose.rotation.angle_z.radians
+        offsets = [k * sign * SEE["turn"] for k in range(1, int(SEE["most"] / SEE["turn"] + 1e-6) + 1) for sign in (1, -1)]
+        for off in offsets:  # small swivels, left and right in turn, never past most
+            if seen is not None or stop.is_set():
+                break
+            turn_to(facing + off, 3.0)
             time.sleep(0.3)
-            turns += 1
             seen = blink_look(cli, [slot])
         if seen is None:
             return False
@@ -398,26 +399,8 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
         edge.clear()
         return False
 
-    def cube_wave():  # its cubes, a wave: each lit in turn, a pause, each off in turn, a pause - rounds times
-        try:
-            step, pause, rounds = (float(v) for v in wave.split(","))
-        except ValueError:
-            return
-        slots = sorted(cli.connected_objects)
-        for _ in range(int(rounds)):
-            for states in (solid, dark):
-                for slot in slots:
-                    if stop.is_set():
-                        return
-                    light(slot, (states,) * 4)
-                    time.sleep(step)
-                time.sleep(pause)
-
     def feed(slot):  # the app's own feeding: the cube charges on its own, Cozmo goes to it and eats it
         cli.stop_all_motors()
-        if wave and not waved:
-            waved.append(True)
-            cube_wave()
         # it charges: all four corners cyan, pulsing, so the camera can find it
         light(slot, (p.LightState(on_color=cyan, off_color=dim, on_frames=10, off_frames=10, transition_on_frames=15,
                                   transition_off_frames=15),) * 4)
@@ -455,10 +438,6 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
             meals(hours, bites, ate=1)
         cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))  # let it go: its slot for the next cube
         time.sleep(1.0)
-        if hungry():
-            say("hungry")
-            native("anim_energy_requestenergy", "anim_energy_requestshortlvl1_01")  # still hungry: asks again
-            say("looking")
 
     def call_cubes():  # its cubes called now, cube 1 first (not the ones it ate) - no waiting for one to show up
         find_cubes(cli, 12.0, skip=eaten)
@@ -527,9 +506,8 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
         cli.add_handler(kind, fn)
     picked = False
     try:
-        if hungry():  # hungry, still on its charger; then off it, looking for food
+        if hungry():  # hungry, still on its charger; then straight forward off it, looking for food
             say("hungry")
-            native("anim_energy_requestenergy", "anim_energy_requestshortlvl1_01")  # asks for food
         if docked:  # straight forward, off the charger
             wheels(60, 60, 1.5)
         if hungry():
@@ -542,9 +520,9 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
                 if feast and not hungry():  # every cube eaten: full
                     break
                 continue
-            if hungry():  # a meal: no wandering - it looks around where it is and calls its cubes again
-                native("anim_gamesetup_01", random.choice(["anim_gamesetup_idle_01", "anim_gamesetup_idle_02"]))
+            if hungry():  # a meal: no wandering - where it is, it calls its cubes again
                 call_cubes()
+                time.sleep(1.0)
                 continue
             move = random.choice(["look", "drive", "drive", "swivel", "rest"])
             if move == "look":
@@ -593,11 +571,12 @@ def find_cubes(cli, seconds=5.0, want=4, skip=()):
         cli.conn.send(p.ObjectConnect(factory_id=0, object_id=slot))
     time.sleep(1.0)
     kinds = (p.ObjectType.Block_LIGHTCUBE1, p.ObjectType.Block_LIGHTCUBE2, p.ObjectType.Block_LIGHTCUBE3)
-    heard, end = [], time.time() + seconds
-    while time.time() < end and len(heard) < want:
+    heard, end, last = [], time.time() + seconds, 0.0
+    while time.time() < end and len(heard) < want and not (heard and time.time() - last > 2.0):  # none new for 2 s: done
         for factory, obj in list(cli.available_objects.items()):
             if factory not in heard and factory not in skip and getattr(obj, "object_type", None) in kinds:
                 heard.append(factory)
+                last = time.time()
         time.sleep(0.2)
     for slot, factory in enumerate(heard[:want]):
         cli.conn.send(p.ObjectConnect(factory_id=factory, object_id=slot))
@@ -634,6 +613,8 @@ SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is see
 NAP = {"down": -0.25, "level": 0.0, "every": (45.0, 120.0), "hold": (3.0, 6.0), "quiet": 30.0, "speed": 1.2}
 # asleep, its eyes are shut; now and then (peek, seconds) one eye, left or right, opens a moment (peek_for)
 NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0)})
+# quiet that long (sleep_after, seconds), it puts its own head down (sleep, radians) and goes to sleep
+NAP.update({"sleep_after": 60.0, "sleep": -0.4})
 ASLEEP = {"shut": False, "next": 0.0, "side": 0, "until": 0.0}  # shut: head down and nothing else going on
 
 
@@ -692,8 +673,7 @@ def do(cli, what, arg=()):
         if EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive():
             return "COZMO_EXPLORE_OK already exploring, battery %.2f V" % cli.battery_voltage
         feast = int(arg[3]) if len(arg) > 3 else 0
-        wave = arg[4] if len(arg) > 4 else ""
-        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0, *arg[1:3], feast, wave) if len(arg) >= 3 else (cli, float(arg[0]) if arg else 60.0), daemon=True)
+        EXPLORE["thread"] = threading.Thread(target=explore, args=(cli, float(arg[0]) if arg else 60.0, *arg[1:3], feast) if len(arg) >= 3 else (cli, float(arg[0]) if arg else 60.0), daemon=True)
         EXPLORE["thread"].start()
         if feast:
             return "COZMO_EXPLORE_OK hungry for %d cubes, battery %.2f V" % (feast, cli.battery_voltage)
@@ -1084,6 +1064,9 @@ def serve():
             with lock:
                 cli = state["cli"]
                 down = getattr(getattr(cli, "head_angle", None), "radians", 1.0) if cli is not None else 1.0
+                if cli is not None and down > NAP["down"] and not busy(cli) and time.time() - state["last"] > NAP["sleep_after"]:
+                    cli.set_head_angle(NAP["sleep"], max_speed=NAP["speed"])  # quiet a while: head down, to sleep
+                    down = NAP["sleep"]
                 ASLEEP["shut"] = cli is not None and down <= NAP["down"] and not busy(cli)
             if time.time() < nxt:
                 continue

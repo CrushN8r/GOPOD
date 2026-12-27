@@ -1386,14 +1386,12 @@ _cozmo_fresh() {  # <bridge> - its running helper is the file there, else starte
 }
 
 _cozmo_meals() {  # its meal hours and bites to a meal (global_knobs.json, moves.explore); feed: seconds first, cubes last
-  # (feed_cubes; meal: bites), then the cube wave before its first cube (moves.cubewave)
+  # (feed_cubes; meal: bites)
   python3 -c '
 import json, sys
-k = json.load(open(sys.argv[1]))["moves"]
-m, w = k["explore"], k["cubewave"]
+m = json.load(open(sys.argv[1]))["moves"]["explore"]
 if sys.argv[2:]:
-    print(m["feed_seconds"], m["meal_hours"], m["bites"], m["bites"] if sys.argv[2] == "meal" else m["feed_cubes"],
-          "%s,%s,%s" % (w["step_seconds"], w["pause_seconds"], w["rounds"]))
+    print(m["feed_seconds"], m["meal_hours"], m["bites"], m["bites"] if sys.argv[2] == "meal" else m["feed_cubes"])
 else:
     print(m["meal_hours"], m["bites"])' "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/global_knobs.json" "$@"
 }
@@ -1464,8 +1462,8 @@ cubewave() {
 }
 
 # mealtime [1|2] [7|12|17] - a meal time now, Cozmo 1 then Cozmo 2 (or the one named), at that hour (7 when none):
-# "Ding! Its 7am, breakfast meal time" (moves.explore.meal_call), then its meal: I'm hungry, off the charger looking
-# for food, its cubes wave, I see food, to the lit cube, it eats - yum yum - a meal's cubes (bites), then home.
+# "Ding! Its 7am, breakfast meal time" (moves.explore.meal_call), then its meal: I'm hungry, straight forward off the
+# charger, looking for food, cube 1 lights up, it goes to it and eats - yum yum; cubes 2 and 3 the same; home.
 mealtime() {
   local who="1 2" hour=7 a n line
   for a in "$@"; do case "$a" in 1|2) who="$a" ;; 7|12|17) hour="$a" ;; *) echo "mealtime [1|2] [7|12|17]"; return 1 ;; esac; done

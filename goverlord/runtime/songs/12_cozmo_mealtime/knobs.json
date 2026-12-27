@@ -1,0 +1,37 @@
+{
+  "song_id": "cozmo-mealtime",
+  "llm_warmup": false,
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "about": "Meal time: each Cozmo hears its meal call, then has its meal - I'm hungry, straight forward off the charger, looking for food, cube 1 lights up, it goes to it and eats, cubes 2 and 3 the same (moves.explore bites), home; Cozmo 1, then Cozmo 2.",
+  "moves": {},
+  "steps": [
+    {
+      "step_id": "spot3_say_0101",
+      "note": "say_turn",
+      "speaker": "cozmo_1",
+      "section": "COZMO 1"
+    },
+    {
+      "step_id": "spot3_explore_0102",
+      "note": "explore",
+      "speaker": "cozmo_1",
+      "meal": true,
+      "section": "COZMO 1"
+    },
+    {
+      "step_id": "spot4_say_0201",
+      "note": "say_turn",
+      "speaker": "cozmo_2",
+      "section": "COZMO 2"
+    },
+    {
+      "step_id": "spot4_explore_0202",
+      "note": "explore",
+      "speaker": "cozmo_2",
+      "meal": true,
+      "section": "COZMO 2"
+    }
+  ]
+}

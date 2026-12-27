@@ -178,11 +178,13 @@ def _cozmo_feed_voice(bot):
 
 
 def _cozmo_explore(bot, step):
-    """explore; a feed (the step's "feed"): hungry until it has eaten every cube - it waits till it's done."""
-    if not step.get("feed"):
+    """explore; a feed (the step's "feed"): hungry until it has eaten every cube; a meal (the step's "meal"): a
+    meal's cubes (bites) - it waits till it's done."""
+    if not step.get("feed") and not step.get("meal"):
         return _cozmo(bot, "explore", step["seconds"], step["meal_hours"], step["bites"])
     _cozmo_feed_voice(bot)
-    done = _cozmo(bot, "explore", step["feed_seconds"], step["meal_hours"], step["bites"], step["feed_cubes"])
+    cubes = step["bites"] if step.get("meal") else step["feed_cubes"]
+    done = _cozmo(bot, "explore", step["feed_seconds"], step["meal_hours"], step["bites"], cubes)
     end = time.monotonic() + step["feed_seconds"] + 100  # its eating, then its drive home
     while done["ok"] and time.monotonic() < end:
         time.sleep(5)
