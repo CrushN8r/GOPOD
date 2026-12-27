@@ -460,6 +460,13 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
             native("anim_energy_requestenergy", "anim_energy_requestshortlvl1_01")  # still hungry: asks again
             say("looking")
 
+    def call_cubes():  # its cubes called now, cube 1 first (not the ones it ate) - no waiting for one to show up
+        find_cubes(cli, 12.0, skip=eaten)
+        for slot in sorted(cli.connected_objects, key=lambda n: cli.connected_objects[n].get("factory_id", 0)):
+            if slot in ready:
+                ready.remove(slot)
+            ready.append(slot)
+
     def wheels(left, right, secs):  # in small steps, so an edge stops it at once
         cli.drive_wheels(left, right)
         end = time.time() + secs
@@ -523,10 +530,11 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
         if hungry():  # hungry, still on its charger; then off it, looking for food
             say("hungry")
             native("anim_energy_requestenergy", "anim_energy_requestshortlvl1_01")  # asks for food
-        if docked:
+        if docked:  # straight forward, off the charger
             wheels(60, 60, 1.5)
         if hungry():
             say("looking")
+            call_cubes()
         end = time.time() + seconds
         while time.time() < end and not stop.is_set():
             if ready and hungry():
@@ -534,7 +542,11 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0, wave=""):
                 if feast and not hungry():  # every cube eaten: full
                     break
                 continue
-            move = random.choice(["look", "drive", "drive", "swivel", "search" if hungry() else "rest"])
+            if hungry():  # a meal: no wandering - it looks around where it is and calls its cubes again
+                native("anim_gamesetup_01", random.choice(["anim_gamesetup_idle_01", "anim_gamesetup_idle_02"]))
+                call_cubes()
+                continue
+            move = random.choice(["look", "drive", "drive", "swivel", "rest"])
             if move == "look":
                 cli.set_head_angle(random.uniform(-0.3, 0.7))
                 time.sleep(random.uniform(0.6, 1.2))
@@ -570,7 +582,7 @@ CUBE_COLOURS = {"food": (0, 0, 255), "blue": (0, 0, 255), "red": (255, 0, 0), "g
                 "yellow": (255, 180, 0), "purple": (150, 0, 255), "cyan": (0, 160, 255), "pink": (255, 0, 120)}
 
 
-def find_cubes(cli, seconds=5.0, want=4):
+def find_cubes(cli, seconds=5.0, want=4, skip=()):
     """its cubes, connected: those it has, else the cubes heard calling out (up to want, four slots: 0 - 3).
     Each cube calls out on its own; PyCozmo keeps every one heard (available_objects). Its slots freed first
     (cubes it held from before its helper started), then each cube connected into a slot, its answer waited for."""
@@ -584,7 +596,7 @@ def find_cubes(cli, seconds=5.0, want=4):
     heard, end = [], time.time() + seconds
     while time.time() < end and len(heard) < want:
         for factory, obj in list(cli.available_objects.items()):
-            if factory not in heard and getattr(obj, "object_type", None) in kinds:
+            if factory not in heard and factory not in skip and getattr(obj, "object_type", None) in kinds:
                 heard.append(factory)
         time.sleep(0.2)
     for slot, factory in enumerate(heard[:want]):
