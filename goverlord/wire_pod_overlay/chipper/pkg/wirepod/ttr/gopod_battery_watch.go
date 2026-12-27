@@ -301,14 +301,14 @@ func gopodSecuritySweep() bool {
 			ok = false
 			notReady = append(notReady, name)
 		}
-		logger.Println("GOPOD_SECURITY_SWEEP " + name + ": " + line)
+		logger.Println("GOPOD_SECURITY_SWEEP " + name + ": " + strings.ReplaceAll(line, gopodSameLineMark, " "))
 		if guard := gopodGuardFor(name); guard != "" {
 			gopodReporterSay(guard, line, true, true) // heard before the run it gates starts
 		}
 	}
 	if !ok && bw.SweepStop != "" {
 		if role := gopodBrobotsSettings.SystemBubble.VoicePersona; role != "" {
-			gopodReporterSay(role, strings.ReplaceAll(bw.SweepStop, "{who}", strings.Join(notReady, " and ")), true, true)
+			gopodReporterSay(role, strings.ReplaceAll(gopodTemplatePieces(bw.SweepStop), "{who}", strings.Join(notReady, " and ")), true, true)
 		}
 	}
 	return ok
@@ -373,7 +373,7 @@ func gopodSweepLine(esn string) (string, bool) {
 	case "low":
 		line, ok = bw.SweepLow, false
 	}
-	return strings.NewReplacer("{n}", fmt.Sprint(n), "{brobot}", gopodBrobotName(esn), "{volts}", fmt.Sprintf("%.2f", volts)).Replace(line), ok
+	return strings.NewReplacer("{n}", fmt.Sprint(n), "{brobot}", gopodBrobotName(esn), "{volts}", fmt.Sprintf("%.2f", volts)).Replace(gopodTemplatePieces(line)), ok
 }
 
 // gopodVectorVolumeSet: the Vectors whose speaker volume (speaker_volume.vectors) is set this run.

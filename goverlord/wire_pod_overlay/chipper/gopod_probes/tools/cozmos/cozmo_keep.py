@@ -233,7 +233,7 @@ def blink_look(cli, slots, tries=2):
     Seen twice running in the same place, to be sure."""
     from pycozmo import protocol_encoder as p
     import pycozmo
-    cyan = pycozmo.lights.Color(rgb=(0, 215, 215)).to_int16()
+    cyan = pycozmo.lights.Color(rgb=CUBE_COLOURS["cyan"]).to_int16()
     last = None
     for _ in range(tries + 1):
         for on in (False, True):
@@ -299,8 +299,8 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
     from pycozmo import protocol_encoder as p
     from pycozmo.robot import RobotStatusFlag as flag
     stop, edge = EXPLORE["stop"], threading.Event()
-    cyan = pycozmo.lights.Color(rgb=(0, 215, 215)).to_int16()
-    dim = pycozmo.lights.Color(rgb=(0, 90, 90)).to_int16()
+    cyan = pycozmo.lights.Color(rgb=CUBE_COLOURS["cyan"]).to_int16()
+    dim = pycozmo.lights.Color(rgb=tuple(v * 90 // 255 for v in CUBE_COLOURS["cyan"])).to_int16()
     solid, dark = p.LightState(on_color=cyan, off_color=cyan), p.LightState()
     ready, eaten = [], set()  # cubes found, waiting to be eaten; the ones eaten (factory id)
     EXPLORE.update(eaten=0, state="exploring", home=False)
@@ -545,7 +545,7 @@ def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
 
 
 CUBE_COLOURS = {"food": (0, 0, 255), "blue": (0, 0, 255), "red": (255, 0, 0), "green": (0, 255, 0), "white": (255, 255, 255),
-                "yellow": (255, 180, 0), "purple": (150, 0, 255), "cyan": (0, 255, 255), "pink": (255, 0, 120)}
+                "yellow": (255, 180, 0), "purple": (150, 0, 255), "cyan": (0, 160, 255), "pink": (255, 0, 120)}
 
 
 def find_cubes(cli, seconds=5.0, want=4):
@@ -598,6 +598,9 @@ SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is see
 # Asleep like a Vector: while its head is tilted down and nothing else is going on, now and then the
 # head comes up to level, stays a moment, and goes back down.
 NAP = {"down": -0.25, "level": 0.0, "every": (45.0, 120.0), "hold": (3.0, 6.0), "quiet": 30.0, "speed": 1.2}
+# asleep, its eyes are shut; now and then (peek, seconds) one eye, left or right, opens a moment (peek_for)
+NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0)})
+ASLEEP = {"shut": False, "next": 0.0, "side": 0, "until": 0.0}  # shut: head down and nothing else going on
 
 
 def head_up(cli):
@@ -846,7 +849,8 @@ def face_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0, speech=None)
                 d.rectangle((x1 + i * 2, y1 + j, x2 - i * 2, y2 - j), fill=fill)
 
     for side, e in enumerate(look_eyes(name)):
-        w, h = e["w"], max(2, round(e["h"] * open_))
+        o = open_[side] if isinstance(open_, tuple) else open_  # one eye open, the other shut
+        w, h = e["w"], max(2, round(e["h"] * o))
         cx, cy = (38, 90)[side] + drift, 11 + e["dy"]
         x1, y1 = cx - w // 2, cy - h // 2
         x2, y2 = x1 + w - 1, y1 + h - 1
@@ -866,7 +870,7 @@ def face_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0, speech=None)
         stepped(px, py, px + pw - 1, py + ph - 1, 0)
         d.rectangle((px + 3, py + 2, px + 7, py + 3), fill=1)
         d.rectangle((px + pw - 6, py + ph - 3, px + pw - 5, py + ph - 3), fill=1)
-        if open_ < 1:  # on its way shut: no lids of its own
+        if o < 1:  # on its way shut: no lids of its own
             continue
         for lid, edge, beyond in (("up", y1, -1), ("low", y2, 32)):
             if not any(e[lid]):
@@ -938,6 +942,7 @@ def show_picture(text):
 def face():
     """one picture per frame sent, or None to keep the last one: the eyes, and the mouth with the voice;
     a ball shown (show) in their place while it lasts."""
+    import random
     shown = None
     for now in eyes():
         try:
@@ -947,6 +952,18 @@ def face():
         if time.time() < SHOW["until"]:
             now = ("show", SHOW["text"])
             yield show_picture(SHOW["text"]) if now != shown else None
+        elif ASLEEP["shut"] and now[4] is None:  # asleep: the eyes shut, where they were; now and then one peeks
+            t = time.time()
+            if not ASLEEP["next"]:
+                ASLEEP["next"] = t + random.uniform(*NAP["peek"])
+            if t >= ASLEEP["next"]:
+                ASLEEP["side"], ASLEEP["until"] = random.randrange(2), t + random.uniform(*NAP["peek_for"])
+                ASLEEP["next"] = ASLEEP["until"] + random.uniform(*NAP["peek"])
+            shut = [0.1, 0.1]
+            if t < ASLEEP["until"]:
+                shut[ASLEEP["side"]] = 1.0
+            now = now[:3] + (tuple(shut), None)
+            yield face_picture(*now) if now != shown else None
         else:
             yield face_picture(*now) if now != shown else None
         shown = now
@@ -1029,6 +1046,10 @@ def serve():
         nxt = time.time() + random.uniform(*NAP["every"])
         while True:
             time.sleep(2)
+            with lock:
+                cli = state["cli"]
+                down = getattr(getattr(cli, "head_angle", None), "radians", 1.0) if cli is not None else 1.0
+                ASLEEP["shut"] = cli is not None and down <= NAP["down"] and not busy(cli)
             if time.time() < nxt:
                 continue
             nxt = time.time() + random.uniform(*NAP["every"])
@@ -1039,6 +1060,7 @@ def serve():
                 down = getattr(getattr(cli, "head_angle", None), "radians", 1.0)
                 if down > NAP["down"]:
                     continue
+                ASLEEP["shut"] = False  # eyes open as the head comes up
                 cli.set_head_angle(NAP["level"], max_speed=NAP["speed"])
                 up_at = time.time()
             time.sleep(random.uniform(*NAP["hold"]) + 1.0)
@@ -1046,6 +1068,7 @@ def serve():
                 cli = state["cli"]
                 if cli is not None and state["last"] < up_at and not busy(cli):  # nobody moved it meanwhile
                     cli.set_head_angle(down, max_speed=NAP["speed"])
+                    ASLEEP["shut"] = True  # and shut again as it goes back down
 
     def busy(cli):  # a command lately, exploring, or speaking
         going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive()

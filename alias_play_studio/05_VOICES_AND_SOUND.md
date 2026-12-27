@@ -47,6 +47,11 @@ Voices and sound:
 - `system-voices-rebuild` checks every file first, then sets every voice aside for a fresh make at
   the next `wpr 2`.
 - A numpad line plays the mic's own recording, evened and timed like a made voice.
+- A line with filled-in words (a security sweep's number, Brobot and volts) is said in two pieces:
+  the filled-in start, made new, then the fixed words after it, from the next comma or sentence
+  end - made once and used every time.
+- On the chat page one talking bubble shows at a time: a bubble keeps its turn until its words are
+  said (waiting for its voice, or up to 15 s once shown), and the bubbles after it wait, in order.
 
 ## (music), the djent and the sting
 - `(music)` at a line's start plays the djent (dJent3b.wav) before the words, at its end after them; it's shown

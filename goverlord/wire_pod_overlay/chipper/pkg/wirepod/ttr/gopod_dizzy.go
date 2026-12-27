@@ -67,6 +67,7 @@ func gopodDizzyMake(who string) gopodDizzyAnswer {
 		}
 		if g := gopodGuardFor(name); g != "" && strings.EqualFold(g, strings.TrimSpace(who)) {
 			report, _ := gopodSweepLine(esn)
+			report = strings.ReplaceAll(report, gopodSameLineMark, " ")
 			return gopodDizzyAnswer{report, strings.ReplaceAll(bw.AskNoteGuard, "{report}", report)}
 		}
 	}

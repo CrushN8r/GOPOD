@@ -791,6 +791,17 @@
       }
 
       var pendingReveal = [];
+      // one talking bubble at a time: a bubble with words still to say (unsaid) keeps the floor; the
+      // bubbles after it wait here, staged and hidden, in order, until its words are said
+      var heldBack = [];
+      function unsaid(b) {
+        return !!(b && b.classList.contains("voice-lit") && b.querySelector(".brobot-say:not(.spoken)"));
+      }
+      function takeTurn(b) {
+        if (heldBack.length || pendingReveal.some(unsaid)) { heldBack.push(b); return false; }
+        pendingReveal.push(b);
+        return true;
+      }
       var revealTimer = null;
       var placeAgain = false;
       var operatorInBatch = false; // the bubbles being placed include an operator line
@@ -815,7 +826,7 @@
         stageBubble(bubble);
         if (nextBubbleVoice) { bubble._voice = nextBubbleVoice; nextBubbleVoice._bubble = bubble; nextBubbleVoice = null; }
         bubble._feedId = feedIdNow;
-        pendingReveal.push(bubble);
+        if (!takeTurn(bubble)) { return; }
         Promise.resolve().then(voiceTieAhead);
         if (revealTimer === null) {
           revealTimer = setTimeout(placeNewBubbles, 0);
@@ -845,8 +856,17 @@
         return bubbleTarget(first);
       }
       var CHAT_BATON_MAX_MS, SPEAKING_MAX_MS;
+      // a shown talking bubble still waiting for its voice, or within voiceLitWaitMs of being shown
+      function floorHolder() {
+        return Array.prototype.filter.call(container.querySelectorAll(".brobot-bubble.voice-lit"), function (b) {
+          if (b.style.visibility === "hidden" || b.dataset.staged === "1" || !unsaid(b)) { return false; }
+          var waiting = Array.prototype.some.call(b.querySelectorAll(".brobot-say:not(.spoken)"), function (say) { return say._wait && say._wait.isConnected; });
+          return waiting || Date.now() - (b._shownAt || 0) < voiceLitWaitMs;
+        })[0] || null;
+      }
       function batonHeld() {
         if (narratorLines.some(function (n) { return n.shown; })) { return true; }
+        if (floorHolder()) { return true; }
         return Array.prototype.some.call(container.querySelectorAll(".brobot-say.speaking"), function (el) {
           var b = el.closest(".brobot-bubble");
           if (!el._litAt) { el._litAt = Date.now(); }
@@ -891,6 +911,8 @@
         })[0];
         if (held) { return "lit line: " + Array.from(String(held.textContent)).slice(0, 60).join("") + (held._litAt ? "" : " (no lit time)"); }
         if (narratorLines.some(function (n) { return n.shown; })) { return "narrator line"; }
+        var floor = floorHolder();
+        if (floor) { return "words still to say: " + Array.from(String(floor.textContent)).slice(0, 60).join(""); }
         return "";
       }
       function placeNewBubbles() {
@@ -960,7 +982,13 @@
             setTimeout(function () { awaitingReply = false; }, 0);
           }
           pendingReveal = [];
-          shown.forEach(function (b) { b.style.visibility = ""; watchSize(b); });
+          shown.forEach(function (b) { b.style.visibility = ""; b._shownAt = Date.now(); watchSize(b); });
+          if (heldBack.length) { // the next turn: the bubbles up to and with the next talking one
+            var waitingTurn = heldBack;
+            heldBack = [];
+            waitingTurn.forEach(function (b) { if (!takeTurn(b)) { return; } });
+            if (pendingReveal.length) { Promise.resolve().then(voiceTieAhead); revealTimer = setTimeout(placeNewBubbles, 0); }
+          }
           if (shown.length) {
             var firstShown = shown[0];
             Array.prototype.forEach.call(container.querySelectorAll(".brobot-bubble"), function (b) {
@@ -3839,7 +3867,7 @@
           (function playWhenShown() {
             var b = audio._bubble;
             var waiting = (b && b.isConnected && b.style.visibility === "hidden") ||
-              pendingReveal.some(function (p) { return !(voiceFeedId && p._feedId > voiceFeedId); });
+              pendingReveal.concat(heldBack).some(function (p) { return !(voiceFeedId && p._feedId > voiceFeedId); });
             if (waiting && Date.now() - from < CHAT_BATON_MAX_MS + BUBBLE_READY_MAX_MS) {
               setTimeout(playWhenShown, 50);
               return;

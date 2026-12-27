@@ -1011,9 +1011,48 @@ func gopodDocsTake(s string) string {
 	return strings.Trim(s, "\"' ")
 }
 
-// gopodSpokenChunks: a line as spoken chunks: one sentence a chunk; a sentence under
-// reporter_voices.chunk_min_words joins the next.
+// gopodSpokenChunks: a line as spoken chunks. A piece mark (gopodSameLineMark) in the line always
+// splits it there - each piece its own voice file, made once and used again wherever the same piece
+// is said (a template's fixed words, after its filled-in start). A piece over
+// reporter_voices.chunk_words is then one sentence a chunk; a sentence under chunk_min_words joins
+// the next.
 func gopodSpokenChunks(text string) []string {
+	if strings.Contains(text, gopodSameLineMark) {
+		var out []string
+		for _, piece := range strings.Split(text, gopodSameLineMark) {
+			if piece = strings.TrimSpace(piece); piece != "" {
+				out = append(out, gopodSentenceChunks(piece)...)
+			}
+		}
+		if len(out) > 0 {
+			return out
+		}
+	}
+	return gopodSentenceChunks(text)
+}
+
+// gopodTemplatePieces: a template's fixed end as its own voice piece - a piece mark at the first
+// pause (comma or sentence end) after its last fill-in ({...}), so the filled-in start is the only
+// voice made new each time and the fixed words are made once. Unchanged when it has no fill-in or
+// nothing fixed after one.
+func gopodTemplatePieces(template string) string {
+	last := strings.LastIndex(template, "}")
+	if last < 0 || !strings.Contains(template[:last], "{") {
+		return template
+	}
+	for i := last + 1; i < len(template)-1; i++ {
+		if strings.ContainsRune(",.!?;:", rune(template[i])) && template[i+1] == ' ' {
+			if tail := strings.TrimSpace(template[i+1:]); tail != "" && !strings.Contains(tail, "{") {
+				return template[:i+1] + gopodSameLineMark + tail
+			}
+			return template
+		}
+	}
+	return template
+}
+
+// gopodSentenceChunks: gopodSpokenChunks for a line with no piece mark.
+func gopodSentenceChunks(text string) []string {
 	rv := gopodBrobotsSettings.ReporterVoices
 	if rv.ChunkWords <= 0 || len(strings.Fields(text)) <= rv.ChunkWords {
 		return []string{text}
