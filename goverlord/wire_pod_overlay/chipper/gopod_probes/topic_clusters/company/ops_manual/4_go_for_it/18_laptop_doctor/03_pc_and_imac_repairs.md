@@ -1,6 +1,6 @@
 # PC and iMac repairs
 
-- **words:** pc repair, desktop, desktops, desktop pc, desktop pcs, desktop repair, computer repair, gaming pc, memory upgrade, ram upgrade, cpu upgrade, motherboard upgrade, virus removal, virus, spyware, malware, imac, imac repair, imac screen
+- **words:** pc repair, desktop, desktops, desktop pc, desktop pcs, desktop repair, computer repair, gaming pc, memory upgrade, ram upgrade, cpu upgrade, motherboard upgrade, virus removal, virus, spyware, malware, imac, imac repair, imac screen, laptop doctor come, come to my home, house call, house calls, onsite
 - **summary:** PC and desktop repair | memory, CPU and motherboard upgrades | gaming PCs | virus and spyware removal | iMac screens, SSDs and memory | they can come to your home or business
 - **ask 1:** Brobot 1, does Laptop Doctor fix desktop PCs?
 - **ask 2:** Brobot 2, can they remove a virus?

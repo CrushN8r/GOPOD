@@ -1,6 +1,6 @@
 # MacBook and laptop repairs
 
-- **words:** macbook repair, macbook repair windsor, logic board, logic board repair, board repair, water damage, liquid damage, laptop screen, screen replacement, keyboard replacement, cracked hinge, broken hinge, hinges, power jack, laptop battery, ssd upgrade, gaming laptop
+- **words:** macbook repair, macbook repair windsor, logic board, logic board repair, board repair, water damage, liquid damage, laptop screen, screen replacement, keyboard replacement, cracked hinge, broken hinge, hinges, power jack, laptop battery, ssd upgrade, gaming laptop, laptop doctor's specialty, laptop doctor specialty
 - **summary:** MacBook logic board repair, from 250 dollars | water damage, component level | screens, keyboards, batteries, chargers, power jacks | cracked hinges and broken plastic, their specialty | SSD upgrades
 - **ask 1:** Brobot 2, what about MacBook logic board repair?
 - **ask 2:** Brobot 1, can Laptop Doctor fix water damage?

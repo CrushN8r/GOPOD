@@ -1,6 +1,6 @@
 # appointments at Revive
 
-- **words:** revive appointment, appointment at revive, book at revive, revive booking, revive cancellation, cancellation policy, cancel my appointment, 24-hour notice, revive deposit, arrive early, hst
+- **words:** revive appointment, appointment at revive, book at revive, revive booking, revive cancellation, cancellation policy, cancel my appointment, 24-hour notice, revive deposit, arrive early, hst, deposit at revive, arrive at revive, revive prices, prices include tax, include tax
 - **summary:** call or email to book | 24 hours' notice to cancel | a deposit for groups or long appointments | arrive 10 minutes early | prices plus HST | hours vary by service
 - **ask 1:** Brobot 2, how do I book at Revive?
 - **ask 2:** Brobot 1, what is the Revive cancellation policy?

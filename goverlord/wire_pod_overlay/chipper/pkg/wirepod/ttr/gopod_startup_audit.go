@@ -21,7 +21,8 @@ import (
 // card_ranking_soft_lock.json), the guard says so.
 
 // gopodRankCount: each card's game questions ("ask N" lines) through the facts look-up - how many find
-// their own card first, the ones that don't (where they land), and the ones tied for first.
+// their own card first (or tie for first with it on different subjects - the "which one?" line asks), the
+// ones that don't (where they land), and the ones tied for first.
 func gopodRankCount() (found, total int, misses, ties []string) {
 	defer gopodFlatCheckFresh()() // a new session: what earlier asks covered changes which cards an ask picks
 	chapters, always, _ := gopodReadChaptersFolder()
@@ -42,14 +43,21 @@ func gopodRankCount() (found, total int, misses, ties []string) {
 		}
 		total++
 		hits := gopodLookupRank(q.Ask)
+		ownTied := false // its own card tied first, on different subjects: the "which one?" line asks - a pass
 		if len(hits) > 1 && hits[1].score == hits[0].score {
 			var names []string
 			for _, h := range hits {
 				if h.score == hits[0].score {
 					names = append(names, rel(h.card.Path))
+					ownTied = ownTied || filepath.Clean(h.card.Path) == want
 				}
 			}
 			ties = append(ties, q.Ask+"\t"+strings.Join(names, " = "))
+			ownTied = ownTied && gopodBrobotsSettings.VagueAsks.OnTie && len(gopodLookupTieLabels(q.Ask)) >= 2
+		}
+		if ownTied {
+			found++
+			continue
 		}
 		got := gopodLookupChoose(hits, false)
 		if len(got) > 0 && filepath.Clean(got[0].Path) == want {

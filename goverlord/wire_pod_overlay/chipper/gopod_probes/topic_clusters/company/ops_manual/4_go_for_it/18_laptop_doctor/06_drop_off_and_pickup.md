@@ -1,6 +1,6 @@
 # drop-off and pickup
 
-- **words:** laptop doctor drop off, drop off my laptop, drop-off, bench fee, diagnostic fee, turnaround, how long to fix, laptop doctor pickup, laptop parts, laptop accessories, repair guarantee
+- **words:** laptop doctor drop off, drop off my laptop, drop-off, bench fee, diagnostic fee, turnaround, how long to fix, laptop doctor pickup, laptop parts, laptop accessories, repair guarantee, laptop doctor sell parts, laptop doctor sells parts, laptop repair take, how long does a laptop repair, know it's fixed, it's fixed
 - **summary:** drop off during opening hours, call for an emergency | laptop bench fee 45 to 65 dollars, part of the quote | most fixed within 3 days, liquid and component repairs up to 10 days | a text when it's fixed | parts and accessories | work guaranteed
 - **ask 1:** Brobot 2, how do I drop off my laptop?
 - **ask 2:** Brobot 1, what is the bench fee?
