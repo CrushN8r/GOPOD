@@ -3,7 +3,7 @@
 - **words:** playhead job, playhead's job, zoomy job, what does playhead do, playhead duties
 - **summary:** PLAYHEAD ZUMINTU's job: Session Gomad | every run from point A to point B, the time and the place | he assigns the weather
 - **partners:** CHALKRA
-- **see also:** ../../../../personas/reporters/playhead-zuminto.md
+- **see also:** ../../../../personas/reporters/playhead-zumintu.md
 
 ---
 

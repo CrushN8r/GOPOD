@@ -3,7 +3,7 @@
 - **ask:** Who gets the weather?
 - **chain:** Goverlord > KEYS > PLAYHEAD > GIT REPO > CACHE PYC
 - **owner:** Brobot 1
-- **see also:** weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zuminto.md, git-repo.md, cache-pyc.md, brobot-1.md, crushn8r_crewd_news_station.md, state_capitals
+- **see also:** weather_run.md, duo-handoff.md, keynote-vale.md, playhead-zumintu.md, git-repo.md, cache-pyc.md, brobot-1.md, crushn8r_crewd_news_station.md, state_capitals
 - **summary:** Who gets the weather: Goverlord hands it to KEYS, KEYS to PLAYHEAD, his intern Git Repo fetches it, Cache PYC displays it, and the Brobots perform it.
 ---
 

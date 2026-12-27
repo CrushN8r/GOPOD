@@ -9,4 +9,4 @@
 
 ## Cards
 1. [CHALK BORED](chalk-bored.md)
-2. [PLAYHEAD ZUMINTU](playhead-zuminto.md)
+2. [PLAYHEAD ZUMINTU](playhead-zumintu.md)

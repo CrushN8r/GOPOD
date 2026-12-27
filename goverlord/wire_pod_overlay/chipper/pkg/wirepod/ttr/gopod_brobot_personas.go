@@ -257,6 +257,7 @@ var gopodPersonaVarRE = regexp.MustCompile(`\{([^{}.]+)\.(name|nickname|job|call
 // gopodNameVarsFill: text with every {<persona>.name|nickname|job|call} filled from hps (a
 // persona's labels, from its profile head); an unknown one stays.
 func gopodNameVarsFill(text string, hps map[string]gopodHostPersona) string {
+	text = gopodPersonaPointersFill(text, hps)
 	if !strings.Contains(text, ".") || !strings.Contains(text, "{") {
 		return text
 	}

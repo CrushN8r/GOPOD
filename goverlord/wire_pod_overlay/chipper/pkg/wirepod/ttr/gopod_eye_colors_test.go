@@ -461,7 +461,7 @@ func TestRunOnlyOnZero(t *testing.T) {
 func TestLookupFullChain(t *testing.T) {
 	fact, src := gopodLookupFact("Brobot 1", "who gets the weather?")
 	got := " " + strings.Join(src, " ") + " "
-	for _, w := range []string{"weather.md", "crushn8r_crewd_news_station.md", "duo-handoff.md", "playhead-zuminto.md", "git-repo.md", "cache-pyc.md", "brobot-1.md"} {
+	for _, w := range []string{"weather.md", "crushn8r_crewd_news_station.md", "duo-handoff.md", "playhead-zumintu.md", "git-repo.md", "cache-pyc.md", "brobot-1.md"} {
 		if !strings.Contains(got, " "+w+" ") {
 			t.Errorf("no %s in %v", w, src)
 		}
