@@ -1,6 +1,6 @@
 # our socials
 
-- **words:** socials, social media, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle
+- **words:** socials, social media, social accounts, tiktok, instagram, facebook, linkedin, twitter, reddit, follow you, your handle, your socials, what are your socials, the channel called, what's the channel called, which social media platform, social media platform does what
 - **notes 1:** the channel | CrushN8r - "Crazy Off-Course Crash-Courses!" | two robots explaining the math behind the wordplay
 - **notes 2:** one platform, one job | TikTok fast clips, Instagram reels and CHALK cards | Pinterest durable visual search
 - **notes 3:** every post leads home | a real page, never the post itself | crushn8r.com

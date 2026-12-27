@@ -1,6 +1,6 @@
 # birthdays and merch
 
-- **words:** birthday, birthdays, hot wheels, merch, t-shirt, t-shirts, tee, tees, mug, mugs, cameo, gift, gifts
+- **words:** birthday, birthdays, hot wheels, merch, t-shirt, t-shirts, tee, tees, mug, mugs, cameo, gift, gifts, live cameo, a live cameo on my big day, my big day, big day
 - **pictures:** birthday/hw_birthday_box_01.jpg, birthday/hw_birthday_box_02.jpg, birthday/hw_birthday_box_03.jpg, birthday/hw_birthday_box_04.jpg, birthday/hw_birthday_box_05.jpg, birthday/hw_birthday_box_06.jpg, birthday/hw_birthday_box_07.jpg, birthday/hw_blue_donut.jpg, birthday/hw_candy_car.jpg, birthday/hw_choc_cake_slice.jpg, birthday/hw_cupcakes_01.jpg, birthday/hw_donuts_01.jpg, birthday/hw_earthday_car_01.jpg, birthday/hw_earthday_drink_01.jpg, birthday/hw_energy_boost.jpg, birthday/hw_party_cannons_01.jpg, birthday/hw_pink_cake_slice.jpg, birthday/hw_pink_donut.jpg, birthday/hw_traffic_cones.jpg, birthday/lego_icecreams_01.jpg
 - **reminder:** Hey, that reminds me... GOPOD your birthday!
 - **notes 1:** birthdays and merch | cars, shows, merch, a cake | which one?

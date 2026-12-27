@@ -1,6 +1,6 @@
 # the contest
 
-- **words:** contest, contests, competition, who wins, the wheel, funniest explanation, this week's theme, wordplay, ai wordplay
+- **words:** contest, contests, competition, who wins, the wheel, funniest explanation, this week's theme, wordplay, ai wordplay, the contest wheel, contest wheel work, how does the contest wheel work
 - **reminder:** Hey, that reminds me... This week: Survival Math.
 - **notes 3:** the wheel | a new theme each stretch | nine themes
 - **notes 1:** the contest | wordplay is thrown at the hosts | hosts fire back

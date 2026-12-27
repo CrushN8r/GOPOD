@@ -1,7 +1,7 @@
 # booking us
 
 - **source:** BOOKING.md
-- **words:** book, booking, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings
+- **words:** book, booking, hire, cost, price, event, events, gig, gigs, location, book a gig, nothing booked, every day, quiet day, quiet days, slow day, slow days, between gigs, feast or famine, days off, no bookings, book you, can i book you, booking work, how does booking work
 - **notes 1:** live or scripted | catered to your room | busy weeks or quiet days?
 - **notes 2:** bookings | busy weeks, quiet weeks | that is live entertainment
 - **notes 3:** quiet days | on set making ads | for the rooms and the channel
