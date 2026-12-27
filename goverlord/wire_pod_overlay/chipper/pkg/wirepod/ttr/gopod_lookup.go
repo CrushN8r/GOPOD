@@ -362,7 +362,7 @@ func gopodLookupPick(question string, wide bool) []gopodLookupCard {
 func gopodLookupRank(question string) []gopodLookupHit {
 	// the question's own words, uncut: a name counts whole only when it's said as is ("keys", not "key")
 	raw := " " + strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodFollowUpAsk(question)), " ")), " ") + " "
-	asked := strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(strings.ToLower(gopodAddressStrip(gopodFollowUpAsk(question))), " ")), " ") // the question as asked, no address
+	asked := strings.Join(strings.Fields(gopodLookupWordRE.ReplaceAllString(gopodAddressStrip(strings.ToLower(gopodFollowUpAsk(question))), " ")), " ") // the question as asked, no address
 	askedToks := " " + strings.Join(gopodLookupTokens(asked), " ") + " "                                                                                // the same, endings cut like a card's words
 	question = gopodWithoutDetailWords(gopodFollowUpAsk(question))
 	q := " " + strings.Join(gopodLookupTokens(question), " ") + " "
