@@ -226,7 +226,7 @@ func gopodBrainReset(keepPerformed ...bool) {
 	}
 	gopodBrainChain.recs = kept
 	gopodBrainChain.Unlock()
-	gopodSweptReset()    // a new session's experience
+	gopodSweptReset() // a new session's experience
 	gopodUnknownAsks.Store(0)
 }
 
@@ -544,7 +544,8 @@ func gopodCastGrouped(self string) string {
 }
 
 // gopodBrainBubbleLines: what a brain bubble shows, any persona's - brain_chain.bubble_lines, his
-// steps in order: the files looked up, the facts recalled, the style he answers in. A step with
+// steps in order: the files looked up, his two recall lines (CHATTED ALREADY, TO ADD - the ones his
+// brain was given, gopod_brain_recall.go), the facts recalled, the style he answers in. A step with
 // nothing in it is left out. given: the value points of a Brobot's answer, as the game shows them;
 // none, the facts are his FACT (the prompt's own, gopodBrainText).
 func gopodBrainBubbleLines(self, question string, given ...string) []string {
@@ -552,7 +553,9 @@ func gopodBrainBubbleLines(self, question string, given ...string) []string {
 	if strings.TrimSpace(facts) == "" {
 		facts = gopodBrainFacts(self, question)["{fact}"]
 	}
-	fill := map[string]string{"{sources}": gopodBrainSources(self, question), "{facts}": gopodBrainTopFacts(facts), "{name}": gopodCallName(self)}
+	chatted, toAdd := gopodBrainRecallFor(self, question)
+	fill := map[string]string{"{sources}": gopodBrainSources(self, question), "{facts}": gopodBrainTopFacts(facts), "{name}": gopodCallName(self),
+		"{chatted}": chatted, "{to_add}": toAdd}
 	var out []string
 lines:
 	for _, l := range gopodBrobotsSettings.BrainChain.BubbleLines {
@@ -561,7 +564,10 @@ lines:
 				continue lines
 			}
 		}
-		if l = strings.TrimSpace(strings.NewReplacer("{sources}", fill["{sources}"], "{facts}", fill["{facts}"], "{name}", fill["{name}"]).Replace(l)); l != "" {
+		for slot, v := range fill {
+			l = strings.ReplaceAll(l, slot, v)
+		}
+		if l = strings.TrimSpace(l); l != "" {
 			out = append(out, l)
 		}
 	}
@@ -780,6 +786,9 @@ func gopodBrainText(self, question string) string {
 		}
 		if a := arrange(now, sense); a != "" {
 			lines = append(lines, a)
+		}
+		for _, l := range gopodBrainRecallPair(gopodBrainRecall(self, question, called)) {
+			lines = append(lines, l)
 		}
 	}
 	lines = append(lines, gopodBrainFill(bc.LongLine, facts))

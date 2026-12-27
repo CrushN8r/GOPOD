@@ -17,13 +17,13 @@ func gopodTestBrainRecs(recs ...gopodBrainRecord) {
 	gopodBrainChain.Unlock()
 }
 
-// TestArrange: Arrange orders the thoughts for this point in the chat, and of the lines recalled
-// says the newest one another persona said, to add to it, not say it again; an unrelated line
+// TestArrange: Arrange orders the thoughts for this point in the chat; CHATTED ALREADY says the
+// newest recalled line another persona said, to add to it, not say it again; an unrelated line
 // stays out.
 func TestArrange(t *testing.T) {
 	bc := gopodBrobotsSettings.BrainChain
-	if bc.ArrangeLine == "" || bc.ArrangeSaid == "" || bc.ArrangeChat == "" {
-		t.Fatalf("brain_chain arrange settings from the cards: %q %q %q", bc.ArrangeLine, bc.ArrangeSaid, bc.ArrangeChat)
+	if bc.ArrangeLine == "" || bc.ChattedYes == "" || bc.ArrangeChat == "" {
+		t.Fatalf("brain_chain arrange settings from the cards: %q %q %q", bc.ArrangeLine, bc.ChattedYes, bc.ArrangeChat)
 	}
 	gopodBrainReset()
 	defer gopodBrainReset()
@@ -42,8 +42,23 @@ func TestArrange(t *testing.T) {
 		t.Fatalf("an unrelated line leaked into the brain:\n%s", text)
 	}
 	// the recalled answer is his own: nothing to "not repeat"
-	if text := gopodBrainText("Brobot 2", "more about the paradise song"); strings.Contains(text, "don't say it again") {
-		t.Fatalf("his own answer given back as 'just said':\n%s", text)
+	if text := gopodBrainText("Brobot 2", "more about the paradise song"); strings.Contains(text, "don't say it again") || !strings.Contains(text, bc.ChattedNo) {
+		t.Fatalf("his own answer given back as 'just said', or no CHATTED ALREADY: no:\n%s", text)
+	}
+	// TO ADD: chatted, no point left - a riff; a point given - that point, in full
+	if !strings.Contains(text, bc.ToAddRiff) {
+		t.Fatalf("chatted with no point - want %q:\n%s", bc.ToAddRiff, text)
+	}
+	if line := gopodToAddPoint("holocaust_education 2/3"); !strings.Contains(line, "point 2 of 3") || !strings.Contains(line, "in full") {
+		t.Fatalf("TO ADD for a point: %q", line)
+	}
+	// the bubble shows the same two lines his brain got, for this question only
+	b := strings.Join(gopodBrainBubbleLines("Brobot 1", "more about the paradise song"), "\n")
+	if !strings.Contains(b, "CHATTED ALREADY: yes") || !strings.Contains(b, bc.ToAddRiff) {
+		t.Fatalf("bubble without the recall lines:\n%s", b)
+	}
+	if b := strings.Join(gopodBrainBubbleLines("Brobot 1", "something else"), "\n"); strings.Contains(b, "CHATTED ALREADY") {
+		t.Fatalf("another question's recall lines in the bubble:\n%s", b)
 	}
 	// the order: the recalled lines, the most words in common first
 	recalled := []gopodBrainRecord{{Seq: 1, Question: "the paradise song"}, {Seq: 4, Question: "paradise"}}

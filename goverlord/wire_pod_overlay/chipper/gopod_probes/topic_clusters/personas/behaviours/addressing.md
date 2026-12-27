@@ -8,7 +8,7 @@
 
 ## Addressing (addressing)
 1. redirect_text: {brother}, what say you on this, gear brain?
-2. follow_up_note: {brother} just answered this. Follow up on his answer your own way.
+2. follow_up_note: {brother} just answered this. Follow up on his answer - your TO ADD line says what is yours: the next point in full, or a riff.
 
 ## Addressing - names - Brobot 1 (addressing.names.Brobot 1)
 1. brobot: brobot one | brobot 1 | brobot won | bro bot one | bro bot 1 | bro bot won | bro bought one | bro bought won | bro but one | girl bought one

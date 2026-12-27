@@ -13,11 +13,11 @@ import (
 // The brain bubble Gomad, Arrange: its six Gominions sweep (who, where, what, the fact, the memory,
 // the chat); Arrange picks the order that fits this point in the chat - the fact first, then the
 // earlier lines this ask calls up (the most words in common first), then the song now and the
-// senses when the ask touches them - and says what was just said on it, to add to, not
-// repeat - of the lines recalled, only what's relevant to this point (brain_chain.arrange_line).
+// senses when the ask touches them - of the lines recalled, only what's relevant to this point
+// (brain_chain.arrange_line). What was just said on it is CHATTED ALREADY (gopod_brain_recall.go).
 
 // gopodBrainArrange: Arrange's line, filled once the song-now and senses lines are known; "" when
-// there's no order to give (one thought, nothing just said).
+// there's no order to give (one thought).
 func gopodBrainArrange(self, question string, facts map[string]string, recalled []gopodBrainRecord) func(now, sense string) string {
 	return func(now, sense string) string {
 		bc := gopodBrobotsSettings.BrainChain
@@ -51,27 +51,16 @@ func gopodBrainArrange(self, question string, facts map[string]string, recalled 
 		if sense != "" && gopodRecallCount(question, sense) > 0 {
 			order = append(order, bc.ArrangeSenses)
 		}
-		said := ""
-		for i := len(recalled) - 1; i >= 0; i-- {
-			if r := recalled[i]; r.Full != "" && r.Kind != gopodBrainPerformedKind && r.To != self {
-				said = strings.NewReplacer("{to}", r.To, "{answer}", gopodBrainNoteTo(r.Full, bc.AnswerChars)).Replace(bc.ArrangeSaid)
-				break
-			}
-		}
 		var parts []string
 		for _, o := range order {
 			if o = strings.TrimSpace(o); o != "" {
 				parts = append(parts, o)
 			}
 		}
-		if len(parts) < 2 && said == "" {
+		if len(parts) < 2 {
 			return ""
 		}
-		line := strings.ReplaceAll(bc.ArrangeLine, "{order}", strings.Join(parts, bc.ArrangeThen))
-		if len(parts) < 2 {
-			line = ""
-		}
-		return strings.TrimSpace(line + said)
+		return strings.TrimSpace(strings.ReplaceAll(bc.ArrangeLine, "{order}", strings.Join(parts, bc.ArrangeThen)))
 	}
 }
 
