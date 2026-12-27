@@ -789,9 +789,10 @@ BROBOT_SDK_INFO = Path("/home/goverlord/wire-pod/chipper/jdocs/botSdkInfo.json")
 BROBOT_SSH_KEY = Path.home() / ".ssh" / "vector_unlock" / "ssh_root_key"
 
 
-def run_reboot_both(mod, live, wait_seconds=300.0, gone_seconds=20.0):
-    """both Brobots rebooted from 0 together (root ssh, /sbin/reboot); ready again when Wire-Pod reads each
-    one's battery - up to wait_seconds. gone_seconds first, so an answer from before the reboot isn't taken."""
+def run_reboot_both(mod, live, wait_seconds=300.0):
+    """both Brobots rebooted from 0 together (root ssh, /sbin/reboot - not waited on: a rebooting Brobot
+    never answers it). Each Brobot is asked for its battery through Wire-Pod every second, both at once:
+    gone once it stops answering, ready as soon as it answers again - up to wait_seconds."""
     if not live:
         return {"ok": True, "mode": "dry"}
     try:
@@ -799,34 +800,42 @@ def run_reboot_both(mod, live, wait_seconds=300.0, gone_seconds=20.0):
     except (OSError, ValueError) as exc:
         return {"ok": False, "error": repr(exc)}
     serials = (mod.BROBOT_1_SERIAL, mod.BROBOT_2_SERIAL)
+    names = {mod.BROBOT_1_SERIAL: "Brobot 1", mod.BROBOT_2_SERIAL: "Brobot 2"}
     ips = {r.get("esn"): (r.get("ip_address") or "").split(":")[0] for r in robots}
     if not all(ips.get(serial) for serial in serials):
         return {"ok": False, "error": "a Brobot isn't in Wire-Pod's robot list"}
     ssh = ["ssh", "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "StrictHostKeyChecking=no",
            "-o", "UserKnownHostsFile=/dev/null", "-o", "PubkeyAcceptedAlgorithms=+ssh-rsa",
            "-o", "HostKeyAlgorithms=+ssh-rsa", "-i", str(BROBOT_SSH_KEY)]
+    started = time.time()
     calls = [subprocess.Popen(ssh + ["root@" + ips[serial], "/sbin/reboot"], stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL) for serial in serials]
-    for call in calls:  # together
+    gone, ready, lock, end = set(), {}, threading.Lock(), started + wait_seconds
+
+    def ask(serial):
         try:
-            call.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            call.kill()
-    time.sleep(gone_seconds)
-    ready, end = {}, time.time() + wait_seconds
+            answered = "battery" in str(mod.wirepod_web_send_form("/api-sdk/get_battery", {"serial": serial}, timeout=3).get("body", ""))
+        except Exception:  # noqa: BLE001 - no answer
+            answered = False
+        with lock:
+            if not answered and serial not in gone:
+                gone.add(serial)
+                print(f"GOLDEN_REBOOT {names[serial]} gone after {time.time() - started:.1f} s", flush=True)
+            elif answered and serial in gone:
+                ready[serial] = round(time.time() - started, 1)
+                print(f"GOLDEN_REBOOT {names[serial]} ready after {ready[serial]} s", flush=True)
     while time.time() < end and len(ready) < len(serials):
-        for serial in serials:
-            if serial in ready:
-                continue
-            try:
-                reply = mod.wirepod_web_send_form("/api-sdk/get_battery", {"serial": serial}, timeout=15)
-            except Exception:  # noqa: BLE001 - not back yet
-                continue
-            if "battery" in str(reply.get("body", "")):
-                ready[serial] = round(time.time() - end + wait_seconds + gone_seconds, 1)
-                print(f"GOLDEN_REBOOT {'Brobot 1' if serial == serials[0] else 'Brobot 2'} ready after {ready[serial]} s", flush=True)
-        if len(ready) < len(serials):
-            time.sleep(5)
+        tick = time.time()
+        asks = [threading.Thread(target=ask, args=(serial,), daemon=True) for serial in serials if serial not in ready]
+        for t in asks:
+            t.start()
+        for t in asks:
+            t.join()
+        time.sleep(max(0.0, 1.0 - (time.time() - tick)))
+    for call in calls:  # an ssh still hanging on is let go
+        if call.poll() is None:
+            call.kill()
+        call.wait()
     return {"ok": len(ready) == len(serials), "ready_after_seconds": ready}
 
 

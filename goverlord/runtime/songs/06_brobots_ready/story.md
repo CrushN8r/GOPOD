@@ -1,12 +1,12 @@
 # Brobots Ready
 
 **Status:** WIP
-- **summary:** The Brobots ready move: Brobot 1 lifts his arm, Brobot 2 lifts his, both nod together, then both say the ready line together.
+- **summary:** The Brobots ready move: both Brobots lift their arms together, both nod together, then both say the ready line together.
 
 ---
 
-The Brobots ready move: Brobot 1 lifts his arm, Brobot 2 lifts his, both nod together, then both
-say the ready line together. `start brobots ready` in the Brobots chat. Pinned for later: an
+The Brobots ready move: both Brobots lift their arms together, both nod together, then both say
+the ready line together. `start brobots ready` in the Brobots chat. Pinned for later: an
 off-charger version with tiny track moves (swivel left, right, center).
 
 ---
