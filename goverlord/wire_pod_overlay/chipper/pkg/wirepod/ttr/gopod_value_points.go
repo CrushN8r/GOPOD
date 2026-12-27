@@ -228,10 +228,20 @@ func gopodCoverageRevealFor(name string, content []byte, question string) ([]byt
 		return content, given
 	}
 	point := points[n]
-	if title, notes := gopodPointNotes(name, n+1); title != "" {
-		point = fmt.Sprintf("%d. %s: %s", n+1, title, strings.Join(notes, "; "))
-	}
+	point = gopodLeaf(point, name, n+1)
 	return []byte(opening + "\n" + point + "\n"), given
+}
+
+// gopodLeaf: a value point is the leaf, the last level a topic is dug to; its notes are the leaf's
+// contents, details the reply may add or leave out - the point itself is always given
+// (value_points.leaf: {point}, {notes}).
+func gopodLeaf(point, topic string, n int) string {
+	_, notes := gopodPointNotes(topic, n)
+	leaf := strings.TrimSpace(gopodBrobotsSettings.ValuePoints.Leaf)
+	if len(notes) == 0 || leaf == "" {
+		return point
+	}
+	return strings.NewReplacer("{point}", point, "{notes}", strings.Join(notes, "; ")).Replace(leaf)
 }
 
 // gopodPointNotes: a point's note form (its topic's "notes N:" line) - its title and notes; "" when

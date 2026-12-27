@@ -29,6 +29,7 @@
 5. reminder_topics_text: Hey, that reminds me... we've still got {topics} to get to!
 6. reminder_prober_text: To GOPOD Yourself, try asking: "{prober}"
 7. pick_skip_words: the | and | you | your | are | what | who | how | why | tell | about | this | that | with | for | our | has | have | was | his | her | its | there | here | they | them | can | does | did | brobot | brobots | bro | bros | hey | know | more | please | say | talk | lol | like | just | some | any | get | got | want
+8. leaf: {point} - details you may add, or leave out: {notes}
 
 ## Value points: score bar (value_points.score_bar)
 1. done: =

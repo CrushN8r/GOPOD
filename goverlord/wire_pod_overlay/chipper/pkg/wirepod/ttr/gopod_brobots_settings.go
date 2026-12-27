@@ -847,6 +847,7 @@ type gopodBrobotsSettingsFile struct {
 		ReminderEggCount int                 `json:"reminder_egg_count"`
 		SayLines         map[string]string   `json:"say_lines"`
 		Notes            map[string]string   `json:"notes"`
+		Leaf             string              `json:"leaf"` // a given point and its notes: the point is the leaf, its notes details the reply may add
 		PickSkipWords    []string            `json:"pick_skip_words"`
 		BackgroundTopics []string            `json:"background_topics"`
 		Target           string              `json:"target"`
