@@ -88,6 +88,9 @@ func GopodSessionPhase() string {
 	return "ready"
 }
 
+// gopodRunsStarted: the runs checked in since Wire-Pod started (the tour loop's start run).
+var gopodRunsStarted atomic.Int64
+
 // GopodRunStart checks a run in.
 func GopodRunStart(name, kind string, pid int) (bool, string) {
 	if gopodWarmGateClosed.Load() && kind != "phcal" {
@@ -106,6 +109,7 @@ func GopodRunStart(name, kind string, pid int) (bool, string) {
 	gopodSession.Lock()
 	gopodSession.run = &gopodRun{Name: name, Kind: kind, PID: pid, Started: time.Now()}
 	gopodSession.Unlock()
+	gopodRunsStarted.Add(1)
 	logger.Println("GOPOD_SESSION run " + name + " (" + kind + ") started")
 	if kind == "song" {
 		gopodCozmoLook("wake_call")

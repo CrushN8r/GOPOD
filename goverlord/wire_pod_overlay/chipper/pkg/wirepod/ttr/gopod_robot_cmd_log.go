@@ -15,7 +15,33 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
+// gopodRobotCmds: the robot commands going (a say, a move) and when the last one was sent or done -
+// a Brobot still talking isn't quiet (the tour loop's quiet wait).
+var gopodRobotCmds struct {
+	sync.Mutex
+	going int
+	last  time.Time
+}
+
+func gopodRobotCmdMark(delta int) {
+	gopodRobotCmds.Lock()
+	defer gopodRobotCmds.Unlock()
+	if gopodRobotCmds.going += delta; gopodRobotCmds.going < 0 {
+		gopodRobotCmds.going = 0
+	}
+	gopodRobotCmds.last = time.Now()
+}
+
+// gopodRobotsBusy: a robot command going (one stuck a minute no longer counts), or one just done.
+func gopodRobotsBusy() bool {
+	gopodRobotCmds.Lock()
+	defer gopodRobotCmds.Unlock()
+	since := time.Since(gopodRobotCmds.last)
+	return (gopodRobotCmds.going > 0 && since < time.Minute) || since < time.Second
+}
+
 func gopodRobotCmdSend(robot *vector.Vector, what string) time.Time {
+	gopodRobotCmdMark(1)
 	logger.Println("GOPOD_ROBOT_CMD " + gopodBrobotName(robot.Cfg.SerialNo) + " send " + what + gopodBatteryNote(robot.Cfg.SerialNo))
 	return time.Now()
 }
@@ -32,6 +58,7 @@ func gopodBatteryNote(esn string) string {
 }
 
 func gopodRobotCmdDone(robot *vector.Vector, what string, sent time.Time, err error) {
+	gopodRobotCmdMark(-1)
 	line := fmt.Sprintf("GOPOD_ROBOT_CMD %s done %s took=%dms", gopodBrobotName(robot.Cfg.SerialNo), what, time.Since(sent).Milliseconds())
 	if err != nil {
 		line += " err=" + err.Error()

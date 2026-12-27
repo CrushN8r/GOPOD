@@ -41,10 +41,13 @@ func gopodTourLoop() {
 	}
 	esn := gopodBrobotESN(to)
 	logger.Println("GOPOD_TOUR_LOOP starts")
+	runs := gopodRunsStarted.Load()
 	if !gopodTourLoopQuiet(wait) {
 		return
 	}
-	if start := strings.TrimSpace(tl.Start); start != "" {
+	if gopodRunsStarted.Load() != runs { // a song played meanwhile (duo-reboot's Brobots Ready): that was the start
+		logger.Println("GOPOD_TOUR_LOOP a run already played - no start run")
+	} else if start := strings.TrimSpace(tl.Start); start != "" {
 		if gopodRunTypedCommand(esn, start) {
 			gopodTourLoopRunDone(gopodSecondsToDuration(tl.StartWaitSeconds))
 		} else {
@@ -142,7 +145,7 @@ func gopodTourLoopQuiet(wait time.Duration) bool {
 			logger.Println("GOPOD_TOUR_LOOP stopped")
 			return false
 		}
-		busy := gopodLineBusy.Load() || gopodTurnHolding() || gopodRunActive() || len(gopodLineJobs) > 0 ||
+		busy := gopodLineBusy.Load() || gopodTurnHolding() || gopodRunActive() || len(gopodLineJobs) > 0 || gopodRobotsBusy() ||
 			gopodWarmGateClosed.Load() || (gopodPageHere() && gopodPagePlayedUpTo() < gopodFeedLastID())
 		if id := gopodFeedLastID(); busy || id != last {
 			last, since = id, time.Now()
