@@ -50,7 +50,7 @@ func gopodGuardBuzz(esn, line string) {
 	name := gopodBrobotName(esn)
 	guard := gopodGuardFor(name)
 	line = gopodGuardLine(line, name)
-	if guard == "" || line == "" || GopodRobotsOff() {
+	if guard == "" || line == "" || GopodRobotsOff() || !gopodNotDuringRun(guard+" buzz") {
 		return
 	}
 	logger.Println("GOPOD_NETWORK " + guard + " buzzed: " + line)

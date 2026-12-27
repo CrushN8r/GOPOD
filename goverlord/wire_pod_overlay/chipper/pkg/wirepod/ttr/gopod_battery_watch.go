@@ -157,7 +157,7 @@ func gopodBatteryCheck(esn string) {
 		if last := gopodBatteryTempLast(esn); last != "" {
 			logger.Println("GOPOD_BATTERY_WATCH " + name + " back - his last temperature before: " + last)
 		}
-		if line := strings.TrimSpace(gopodBrobotsSettings.BatteryWatch.BackLines[name]); line != "" {
+		if line := strings.TrimSpace(gopodBrobotsSettings.BatteryWatch.BackLines[name]); line != "" && gopodNotDuringRun(name+" back") {
 			logger.Println("GOPOD_BATTERY_WATCH " + name + " back (freeze, reboot or drained battery): " + line)
 			go gopodBatterySafeSay(name, line)
 		}
@@ -235,6 +235,16 @@ func gopodBatteryGoHome(esn, name string) {
 		return "sent"
 	})
 	logger.Println("GOPOD_BATTERY_WATCH " + name + " go home (" + intent + "): " + out)
+}
+
+// gopodNotDuringRun: a Brobot off the network and back during a run (duo-reboot's reboot) is the run's -
+// the guards' buzz and his back line aren't said then, nor held for after it. True: say it.
+func gopodNotDuringRun(what string) bool {
+	if r, ok := gopodRunNow(); ok {
+		logger.Println("GOPOD_BATTERY_WATCH " + what + " during the run " + r.Name + " - not said")
+		return false
+	}
+	return true
 }
 
 // gopodBatterySafeSpot: live chat only, between replies - never while a reply, a run or a draft is
