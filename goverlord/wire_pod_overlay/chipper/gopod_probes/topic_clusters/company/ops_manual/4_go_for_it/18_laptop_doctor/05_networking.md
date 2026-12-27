@@ -1,6 +1,6 @@
 # networking and setup
 
-- **words:** networking, network setup, network drops, nas, nas setup, access point, dvr, remote assistance, remote help, network bottleneck, backup advice, emergency call, emergency calls, emergency service
+- **words:** networking, network setup, network drops, nas, nas setup, access point, dvr, remote assistance, remote help, network bottleneck, backup advice, emergency call, emergency calls, emergency service, networking does laptop doctor, laptop doctor networking
 - **summary:** network drops | NAS setup | access points and DVRs | bottleneck checks | backup and virus-protection advice | remote assistance within 10 minutes | emergency calls within an hour
 - **ask 1:** Brobot 1, what networking does Laptop Doctor do?
 - **ask 2:** Brobot 2, what about a slow network?

@@ -1,6 +1,6 @@
 # police careers
 
-- **words:** police careers, police recruitment, police cadet, cadet path, join the police, specialty units, recruitment process, why join
+- **words:** police careers, police recruitment, police cadet, cadet path, join the police, specialty units, recruitment process, why join, why join windsor police, join windsor police, police volunteer roles, volunteer roles
 - **summary:** How to join: the cadet path, experienced officers | the recruitment process and timeline | specialty units | volunteer and auxiliary roles
 - **ask 1:** Brobot 2, how do I join the police?
 - **ask 2:** Brobot 1, what about the recruitment process?

@@ -1,6 +1,6 @@
 # Windsor Family Health Team
 
-- **words:** windsor family health team, windsor fht, wfht, family health team, jackson park health centre, mcdougall street, mcdougall st, windsorfht.ca, appointment only, walk-in, coordinated care
+- **words:** windsor family health team, windsor fht, wfht, family health team, jackson park health centre, mcdougall street, mcdougall st, windsorfht.ca, appointment only, walk-in, coordinated care, family practice program, suite is the family practice program, family practice suite
 - **ask:** Tell me about the Windsor Family Health Team
 - **summary:** Windsor Family Health Team | Jackson Park Health Centre, 2475 McDougall St., Windsor | (519) 250-5656 | the Family Practice Program and the Team Care Centre
 - **ask 1:** Brobot 1, what is the Windsor Family Health Team?
