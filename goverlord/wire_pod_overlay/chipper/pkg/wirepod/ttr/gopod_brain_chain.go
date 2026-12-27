@@ -54,6 +54,7 @@ func gopodBrainAdd(to, question, kind string, answer ...string) {
 	}
 	gopodBrainChain.recs = append(gopodBrainChain.recs, rec)
 	gopodBrainChain.Unlock()
+	gopodAskingDone(rec.Turn)
 	logger.Println("GOPOD_BRAIN #" + strconv.Itoa(rec.Seq) + " " + rec.Asked + " to " + rec.To + " (" + rec.Kind + "): " + rec.Question + " | note: " + rec.Answer)
 	if dir := gopodSessionLogDir(); dir != "" {
 		if line, err := json.Marshal(rec); err == nil {
@@ -226,6 +227,7 @@ func gopodBrainReset(keepPerformed ...bool) {
 	}
 	gopodBrainChain.recs = kept
 	gopodBrainChain.Unlock()
+	gopodOpenReset()
 	gopodSweptReset() // a new session's experience
 	gopodUnknownAsks.Store(0)
 }
@@ -800,6 +802,7 @@ func gopodBrainText(self, question string) string {
 		for _, l := range gopodBrainRecallPair(gopodBrainRecall(self, question, called, followUp)) {
 			lines = append(lines, l)
 		}
+		lines = append(lines, gopodOpenLines(question)...) // asked, not answered yet (gopod_open_threads.go)
 	}
 	lines = append(lines, gopodBrainFill(bc.LongLine, facts))
 	text := strings.Join(lines, "\n")

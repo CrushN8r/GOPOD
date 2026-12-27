@@ -224,6 +224,7 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 	case "vague_ask":
 		if line := gopodVagueAsk(question); line != "" {
 			logger.Println("BROBOT_VAGUE_ASK " + gopodBrobotName(esn) + ": " + line)
+			gopodOpenWhich(gopodCallName(gopodBrobotName(esn)), question)
 			return line // he asks which one - nothing of his own around it
 		}
 	case "golden_line":

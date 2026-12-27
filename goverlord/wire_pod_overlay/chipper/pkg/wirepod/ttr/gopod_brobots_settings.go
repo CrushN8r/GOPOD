@@ -599,6 +599,9 @@ type gopodBrobotsSettingsFile struct {
 		WhyFollow         string            `json:"why_follow"`
 		WhyTopic          string            `json:"why_topic"`
 		WhyChat           string            `json:"why_chat"`
+		OpenStopped       string            `json:"open_stopped"`
+		OpenWhich         string            `json:"open_which"`
+		OpenMax           string            `json:"open_max"`
 		ArrangeChatMax    int               `json:"arrange_chat_max"`
 		DeepMinutes       float64           `json:"deep_minutes"`
 		RecordLine        string            `json:"record_line"`

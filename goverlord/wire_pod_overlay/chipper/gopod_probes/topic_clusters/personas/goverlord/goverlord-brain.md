@@ -113,6 +113,9 @@
 75. why_follow: WHY: a follow-up on #{seq} - they want to go deeper.
 76. why_topic: WHY: they want to know about {topic}.
 77. why_chat: WHY: just chatting - keep it going.
+78. open_stopped: OPEN: {asked} asked {to} "{question}" - stopped mid-answer, still unanswered.
+79. open_which: OPEN: {asked} asked {to} "{question}" - asked back which one; this ask may be the reply.
+80. open_max: `2`
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

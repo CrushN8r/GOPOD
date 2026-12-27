@@ -114,6 +114,7 @@ func gopodTurnDrop(why string) bool {
 		return false
 	}
 	logger.Println("GOPOD_TURN " + strconv.FormatInt(id, 10) + " dropped (" + why + ")")
+	gopodOpenStopped(id)
 	gopodChatFeedAddTurn(0, gopodBrobotsSettings.ReporterVoices.Role, gopodTurnDropMark+strconv.FormatInt(id, 10))
 	return true
 }

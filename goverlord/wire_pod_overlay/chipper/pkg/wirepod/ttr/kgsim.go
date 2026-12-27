@@ -225,6 +225,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 			}
 		}
 		intro := gopodIntroRecipe(gopodBrobotName(esn), transcribedText)
+		gopodAskingStart(gopodCallName(gopodBrobotName(esn)), transcribedText)
 		gopodIntroFor.Store(esn, intro != "")
 		gopodIntroWeatherFor.Store(esn, intro != "" && gopodIntroWeather(transcribedText))
 		facts := strings.TrimSpace(gopodQuestionFactsFor(esn, transcribedText))
