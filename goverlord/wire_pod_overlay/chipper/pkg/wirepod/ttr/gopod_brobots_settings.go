@@ -595,6 +595,10 @@ type gopodBrobotsSettingsFile struct {
 		ChattedNo         string            `json:"chatted_no"`
 		ToAddPoint        string            `json:"to_add_point"`
 		ToAddRiff         string            `json:"to_add_riff"`
+		WhyAgain          string            `json:"why_again"`
+		WhyFollow         string            `json:"why_follow"`
+		WhyTopic          string            `json:"why_topic"`
+		WhyChat           string            `json:"why_chat"`
 		ArrangeChatMax    int               `json:"arrange_chat_max"`
 		DeepMinutes       float64           `json:"deep_minutes"`
 		RecordLine        string            `json:"record_line"`

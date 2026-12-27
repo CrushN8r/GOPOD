@@ -544,7 +544,7 @@ func gopodCastGrouped(self string) string {
 }
 
 // gopodBrainBubbleLines: what a brain bubble shows, any persona's - brain_chain.bubble_lines, his
-// steps in order: the files looked up, his two recall lines (CHATTED ALREADY, TO ADD - the ones his
+// steps in order: the files looked up, his recall lines (WHY, CHATTED ALREADY, TO ADD - the ones his
 // brain was given, gopod_brain_recall.go), the facts recalled, the style he answers in. A step with
 // nothing in it is left out. given: the value points of a Brobot's answer, as the game shows them;
 // none, the facts are his FACT (the prompt's own, gopodBrainText).
@@ -553,9 +553,9 @@ func gopodBrainBubbleLines(self, question string, given ...string) []string {
 	if strings.TrimSpace(facts) == "" {
 		facts = gopodBrainFacts(self, question)["{fact}"]
 	}
-	chatted, toAdd := gopodBrainRecallFor(self, question)
+	chatted, toAdd, why := gopodBrainRecallFor(self, question)
 	fill := map[string]string{"{sources}": gopodBrainSources(self, question), "{facts}": gopodBrainTopFacts(facts), "{name}": gopodCallName(self),
-		"{chatted}": chatted, "{to_add}": toAdd}
+		"{chatted}": chatted, "{to_add}": toAdd, "{why}": why}
 	var out []string
 lines:
 	for _, l := range gopodBrobotsSettings.BrainChain.BubbleLines {
@@ -755,19 +755,29 @@ func gopodBrainText(self, question string) string {
 	}
 	facts := gopodBrainFacts(self, question)
 	lines := append([]string{bc.Header}, gopodBrainLines(self, question, gopodBrainAuraSlot)...)
-	recs := gopodBrainWithin(gopodBrainSnapshot(), bc.RecentMinutes)
-	if gopodBrainIsWeather(question) {
-		recs = gopodBrainWithoutWeather(recs)
-	}
-	var called []gopodBrainRecord // shelved memory: only what this ask calls up (the latest too, for a bare follow-up)
+	// shelved memory: only what this ask calls up (the latest too, for a bare follow-up) - a quick
+	// scan of the last recent_minutes first; nothing there, the whole session (deep_minutes)
+	var called []gopodBrainRecord
 	followUp := gopodFollowUpAsk(question) != question
-	for i, r := range recs {
-		if (i == len(recs)-1 && followUp) || gopodRecalled(question, r.Question) {
-			called = append(called, r)
+	for pass, minutes := range []float64{bc.RecentMinutes, bc.DeepMinutes} {
+		recs := gopodBrainWithin(gopodBrainSnapshot(), minutes)
+		if gopodBrainIsWeather(question) {
+			recs = gopodBrainWithoutWeather(recs)
+		}
+		for i, r := range recs {
+			if (i == len(recs)-1 && followUp) || gopodRecalled(question, r.Question) {
+				called = append(called, r)
+			}
+		}
+		if len(called) > 0 {
+			if pass > 0 {
+				logger.Println("GOPOD_BRAIN recall " + gopodCallName(self) + ": nothing in the last " + strconv.FormatFloat(bc.RecentMinutes, 'f', -1, 64) + " min - found in the whole session")
+			}
+			break
 		}
 	}
+	recs := called
 	arrange := gopodBrainArrange(self, question, facts, called)
-	recs = called
 	if len(recs) > 0 {
 		lines = append(lines, bc.ShortHeader)
 		for _, r := range recs {
@@ -787,7 +797,7 @@ func gopodBrainText(self, question string) string {
 		if a := arrange(now, sense); a != "" {
 			lines = append(lines, a)
 		}
-		for _, l := range gopodBrainRecallPair(gopodBrainRecall(self, question, called)) {
+		for _, l := range gopodBrainRecallPair(gopodBrainRecall(self, question, called, followUp)) {
 			lines = append(lines, l)
 		}
 	}

@@ -3,6 +3,7 @@ package wirepod_ttr
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 func gopodTestBrainRecs(recs ...gopodBrainRecord) {
@@ -49,12 +50,16 @@ func TestArrange(t *testing.T) {
 	if !strings.Contains(text, bc.ToAddRiff) {
 		t.Fatalf("chatted with no point - want %q:\n%s", bc.ToAddRiff, text)
 	}
-	if line := gopodToAddPoint("holocaust_education 2/3"); !strings.Contains(line, "point 2 of 3") || !strings.Contains(line, "in full") {
-		t.Fatalf("TO ADD for a point: %q", line)
+	if topic, n, total, ok := gopodGivenParts("holocaust_education 2/3"); !ok || n != "2" || total != "3" || topic == "" {
+		t.Fatalf("a given point's parts: %q %q %q %v", topic, n, total, ok)
+	}
+	// WHY: a line called up, not asked before word for word - a topic or just chatting
+	if !strings.Contains(text, "WHY: ") {
+		t.Fatalf("no WHY line:\n%s", text)
 	}
 	// the bubble shows the same two lines his brain got, for this question only
 	b := strings.Join(gopodBrainBubbleLines("Brobot 1", "more about the paradise song"), "\n")
-	if !strings.Contains(b, "CHATTED ALREADY: yes") || !strings.Contains(b, bc.ToAddRiff) {
+	if !strings.Contains(b, "CHATTED ALREADY: yes") || !strings.Contains(b, bc.ToAddRiff) || !strings.Contains(b, "WHY: ") {
 		t.Fatalf("bubble without the recall lines:\n%s", b)
 	}
 	if b := strings.Join(gopodBrainBubbleLines("Brobot 1", "something else"), "\n"); strings.Contains(b, "CHATTED ALREADY") {
@@ -90,5 +95,25 @@ func TestChimePick(t *testing.T) {
 	}
 	if gopodChimePick("Brobot 1", "the cubes again", recs) {
 		t.Fatal("the newest answer is his own - no chime")
+	}
+}
+
+// TestBrainRecallWholeSession: the brain scans the last recent_minutes first; nothing there, the
+// whole session (deep_minutes) - a line from 40 minutes ago comes back, a newer unrelated one doesn't.
+func TestBrainRecallWholeSession(t *testing.T) {
+	bc := gopodBrobotsSettings.BrainChain
+	if bc.DeepMinutes < 120 || bc.RecentMinutes >= bc.DeepMinutes {
+		t.Fatalf("recent %v min, then the whole session %v min", bc.RecentMinutes, bc.DeepMinutes)
+	}
+	gopodBrainReset()
+	defer gopodBrainReset()
+	old := time.Now().Add(-40 * time.Minute).Format(time.RFC3339)
+	gopodTestBrainRecs(
+		gopodBrainRecord{To: "Brobot 2", Question: "what is the paradise song", Full: "Paradise is our song.", At: old},
+		gopodBrainRecord{To: "Brobot 1", Question: "how warm is the kitchen", Full: "Warm enough.", At: time.Now().Format(time.RFC3339)},
+	)
+	text := gopodBrainText("Brobot 1", "more about the paradise song")
+	if !strings.Contains(text, "Paradise is our song.") || strings.Contains(text, "kitchen") {
+		t.Fatalf("the whole session's line not recalled, or an unrelated one leaked:\n%s", text)
 	}
 }

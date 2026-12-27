@@ -36,7 +36,7 @@
 3. who_line: I am {GOVERLORD.name}, GOPOD's brain.
 
 ## The brain bubble (brain_chain)
-1. bubble_lines: Looked up: {sources} | {chatted} | {to_add} | Recall Facts: {facts} | Respond in the style of {name}
+1. bubble_lines: Looked up: {sources} | {why} | {chatted} | {to_add} | Recall Facts: {facts} | Respond in the style of {name}
 2. whos_here_host: {PLAYHEAD.call}
 3. whos_here_text: Who's here in the chat: {names}.
 4. visitors_label: Visitors in the chat
@@ -109,6 +109,10 @@
 71. chatted_no: CHATTED ALREADY: no
 72. to_add_point: TO ADD: point {n} of {total} of {topic} - give it in full.
 73. to_add_riff: TO ADD: nothing new - riff on it, your own way.
+74. why_again: WHY: asked before (#{seq}, {to} answered) - they want more on it, not the same again.
+75. why_follow: WHY: a follow-up on #{seq} - they want to go deeper.
+76. why_topic: WHY: they want to know about {topic}.
+77. why_chat: WHY: just chatting - keep it going.
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->
