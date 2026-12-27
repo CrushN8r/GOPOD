@@ -119,6 +119,7 @@ Then restart `wire-pod.service`.
 **Tests:**
 
 ```
+bash <overlay>/overlay_map.sh   # the -overlay map, made from what is in the folder
 GOPOD_OVERLAY_CHIPPER=<overlay>/chipper go test -tags nolibopusfile -overlay=<overlay>/overlay.json ./pkg/wirepod/ttr/
 ```
 

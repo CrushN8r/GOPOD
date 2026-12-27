@@ -33,16 +33,8 @@ else ok "up to date"; fi
 [ -z "$(git status --porcelain -uno)" ] && ok "no local edits" || echo "NOTE local edits: $(git status --porcelain -uno | tr '\n' ' ')"
 
 echo "== 2. Files"
-for j in "$C"/webroot/gopod_settings/*.json "$O/overlay.json"; do python3 -m json.tool "$j" >/dev/null 2>&1 || bad "bad JSON: ${j#$R/}"; done
+for j in "$C"/webroot/gopod_settings/*.json ; do python3 -m json.tool "$j" >/dev/null 2>&1 || bad "bad JSON: ${j#$R/}"; done
 [ -f "$C/gopod_probes/locks/searching_golden.md" ] && ok "searching golden note" || bad "searching golden note missing"
-MISS=$(cd "$O" && python3 - <<'PY'
-import json,glob,os
-o=json.load(open('overlay.json'))['Replace']; here=os.getcwd()+'/'
-srcs={v.replace('/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/',here) for v in o.values()}
-print(' '.join(f for f in glob.glob('chipper/pkg/**/*.go',recursive=True) if here+f not in srcs))
-PY
-)
-[ -z "$MISS" ] && ok "every overlay .go file is in overlay.json" || bad "not in overlay.json (not built): $MISS"
 
 echo "== 3. Deploy and live binary"
 L=$(ls -t /tmp/chipper_overlay_tests_*.log 2>/dev/null | head -1)

@@ -2,7 +2,7 @@
 # deploy_stamps.sh - what the deploy can skip, by content, not by guess.
 #
 #   tests  - a fingerprint of every tracked file: the suite already passed on exactly this.
-#   code   - a fingerprint of what the build compiles (Go files, overlay.json, the build script):
+#   code   - a fingerprint of what the build compiles (Go files, the overlay map maker, the build script):
 #            unchanged means cards, settings and pages only - the running build reads them, a
 #            restart picks them up, no build needed.
 #
@@ -31,7 +31,7 @@ sums() { cd "$REPO" && git ls-files -z | { xargs -0 -r sha256sum 2>/dev/null || 
 fingerprint() { # $1: tests|code
   cd "$REPO"
   if [ "$1" = code ]; then
-    git ls-files -z -- 'goverlord/wire_pod_overlay/*.go' 'goverlord/wire_pod_overlay/overlay.json' \
+    git ls-files -z -- 'goverlord/wire_pod_overlay/*.go' 'goverlord/wire_pod_overlay/overlay_map.sh' \
       'goverlord/wire_pod_overlay/build_with_overlay.sh'
   else
     git ls-files -z

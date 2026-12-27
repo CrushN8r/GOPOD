@@ -30,3 +30,7 @@ chipper/webroot/photos/
 chipper/gopod_probes/topic_clusters/**/client_*/
 chipper/gopod_probes/topic_clusters/**/[0-9]*_client_*/
 chipper/webroot/pictures/client_*/
+
+# the -overlay map, made fresh from the folder by overlay_map.sh
+overlay.json
+overlay.json.tmp

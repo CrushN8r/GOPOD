@@ -1,15 +1,9 @@
 #!/bin/bash
-# Builds wire-pod's chipper binary using this folder's copies of the 9
-# native files GOPOD has modified, via Go's own -overlay build flag
-# (Go 1.16+) - the real ~/wire-pod checkout is never written to.
-#
-# Only the .go files under chipper/pkg/... are wired into overlay.json -
-# 7 of them as of 2026-07-30 (added gopod_render_scaffold.go). start.sh,
-# webroot/index.html, and root/.gitignore are kept here as plain
-# snapshot copies but are NOT part of `go build`'s compilation graph, so
-# there's nothing for an overlay to substitute for them. If those need to
-# take effect, copy them onto the real ~/wire-pod tree directly (same as
-# any other non-Go file edit).
+# Builds wire-pod's chipper binary with this folder's Go files, via Go's own
+# -overlay build flag - the real ~/wire-pod checkout is never written to.
+# The overlay map is made fresh from what's in the folder (overlay_map.sh).
+# start.sh, webroot/index.html and root/.gitignore are plain copies, not part
+# of `go build`; to take effect they are copied onto ~/wire-pod directly.
 #
 # Usage: ./build_with_overlay.sh [output_path]
 # Default output: /tmp/chipper_overlay_build (never overwrites the live
@@ -34,6 +28,8 @@ GOLDFLAGS="-X 'github.com/kercre123/wire-pod/chipper/pkg/vars.CommitSHA=${COMMIT
 # GOPOD 2026-10-02: Wire-Pod reads GOPOD's files only from this overlay's chipper
 # folder (pkg/vars/gopod_overlay_root.go).
 GOLDFLAGS="${GOLDFLAGS} -X 'github.com/kercre123/wire-pod/chipper/pkg/vars.GOPODOverlayChipperBuild=${OVERLAY_DIR}/chipper'"
+
+WIREPOD_DIR="$WIREPOD_DIR" bash "${OVERLAY_DIR}/overlay_map.sh" "${OVERLAY_DIR}/overlay.json"
 
 cd "$WIREPOD_CHIPPER_DIR"
 CGO_ENABLED=1 \

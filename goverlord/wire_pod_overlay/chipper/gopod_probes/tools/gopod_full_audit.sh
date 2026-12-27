@@ -64,7 +64,7 @@ else
 fi
 
 # 2. Files --------------------------------------------------------------------
-for f in "$chipper"/webroot/gopod_settings/*.json "$chipper/webroot/gopod_picture_descriptions.json" "$chipper/webroot/app/gopod_manifest.json" "$overlay/overlay.json"; do
+for f in "$chipper"/webroot/gopod_settings/*.json "$chipper/webroot/gopod_picture_descriptions.json" "$chipper/webroot/app/gopod_manifest.json"; do
   if err="$(python3 -I -c 'import json,sys; json.load(open(sys.argv[1]))' "$f" 2>&1)"; then check "Files" "$(basename "$f")" 0 "valid JSON"; else check "Files" "$(basename "$f")" 1 "${err##*: }"; fi
 done
 for f in "$chipper"/webroot/js/gopod_*.js "$chipper/webroot/gopod_sw.js" "$here/gopod_page_replay_001.js"; do
@@ -79,7 +79,7 @@ if [ -z "$bad" ]; then check "Files" "probe tools (Python)" 0 "$(ls "$here"/*.py
 
 # 3. Go tests -----------------------------------------------------------------
 echo "... Go tests (a minute or two)"
-cp "$overlay/overlay.json" "$tmp/ov.json"
+WIREPOD_DIR="$(dirname "$wirepod_chipper")" bash "$overlay/overlay_map.sh" "$tmp/ov.json"
 # A clean build setting (run from inside Wire-Pod, its own point at root's Vosk folder).
 if env -u CGO_CFLAGS -u CGO_LDFLAGS -u CGO_ENABLED -u LD_LIBRARY_PATH -u C_INCLUDE_PATH -u LIBRARY_PATH -u GOLDFLAGS -u GOTAGS \
   GOPOD_OVERLAY_CHIPPER="$chipper" go -C "$wirepod_chipper" test -count=1 -timeout "${go_minutes}m" -tags nolibopusfile -overlay="$tmp/ov.json" ./pkg/wirepod/ttr/ >"$tmp/go.log" 2>&1; then

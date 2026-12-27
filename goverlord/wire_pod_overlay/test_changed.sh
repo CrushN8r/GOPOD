@@ -11,6 +11,7 @@
 # code unchanged it is used again, not built again. The tests run in small pieces (below).
 #
 # Usage: bash test_changed.sh <overlay.json> <log>     exit 0 when the tests pass (and stamps them)
+# <overlay.json> is written fresh from the folder first (overlay_map.sh).
 # GOPOD_OVERLAY_CHIPPER: the overlay's chipper folder (default: the one next to this script).
 # WIREPOD_DIR (default ~/wire-pod), GOPOD_GO (default go), GOPOD_STAMP_DIR as deploy_stamps.sh.
 
@@ -26,6 +27,7 @@ export GOPOD_OVERLAY_CHIPPER="${GOPOD_OVERLAY_CHIPPER:-$HERE/chipper}"
 STAMP_DIR="${GOPOD_STAMP_DIR:-$HERE/chipper_backups}"
 export GOPOD_STAMP_DIR="$STAMP_DIR"
 STAMPS="$HERE/deploy_stamps.sh"
+WIREPOD_DIR="$WIREPOD_DIR" bash "$HERE/overlay_map.sh" "$OVERLAY" || exit 1
 TESTS="$GOPOD_OVERLAY_CHIPPER/pkg/wirepod/ttr"
 
 # What changed since the last pass: one file a line ("" when nothing, "ALL" when every test is due).
@@ -36,7 +38,7 @@ if [ -z "$changed" ]; then
 fi
 
 run=""  # empty: every test
-if [ "$changed" != ALL ] && ! grep -q -E '\.(go|md|txt|json)$|(^|/)overlay\.json$|build_with_overlay\.sh$' <<< "$changed"; then
+if [ "$changed" != ALL ] && ! grep -q -E '\.(go|md|txt|json)$|overlay_map\.sh$|build_with_overlay\.sh$' <<< "$changed"; then
   names="TestNoRealESNInRepo"
   # tests that run a script
   names="$names $(awk '/^func Test/ {t=$2; sub(/\(.*/, "", t)} /"python3"|"bash"/ && t {print t}' "$TESTS"/*_test.go)"

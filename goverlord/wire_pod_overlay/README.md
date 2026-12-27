@@ -1,6 +1,6 @@
 # Wire-Pod overlay
 
-- **summary:** GOPOD on top of Wire-Pod: overlay.json maps GOPOD's files into Wire-Pod's build, with the build, deploy, autofix and harvest scripts, and chipper/.
+- **summary:** GOPOD on top of Wire-Pod: overlay_map.sh maps every Go file in this folder into Wire-Pod's build, fresh each time, with the build, deploy, autofix and harvest scripts, and chipper/.
 
 ---
 

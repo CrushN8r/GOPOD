@@ -35,6 +35,7 @@ fi
 
 echo "SESSION_DRY_START run=${RUN_DIR} model=${MODEL}"
 START=$(date +%s)
+bash "${OVERLAY_DIR}/overlay_map.sh" "${OVERLAY_DIR}/overlay.json"
 GOPOD_OVERLAY_CHIPPER="${OVERLAY_DIR}/chipper" GOPOD_SESSION_DRY_OUT="${RUN_DIR}" \
 GOPOD_HARVEST_ENDPOINT="${ENDPOINT}" GOPOD_HARVEST_MODEL="${MODEL}" \
   go -C "${HOME}/wire-pod/chipper" test -count=1 -v -timeout 60m -tags nolibopusfile \
