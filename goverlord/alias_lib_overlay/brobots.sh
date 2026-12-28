@@ -1615,6 +1615,13 @@ cubes() {
     esac
   done
 }
+# scout1-cam / scout2-cam - a Scout's camera, live, in a window (q closes it); nothing on the Scout moves
+_scout_cam() {  # <address> <title>
+  [ -n "$1" ] || { echo "no Scout address in the local config"; return 1; }
+  python3 "$_GOPOD_SCOUT_TOOLS/scout_view.py" "$1" | ffplay -loglevel quiet -window_title "$2" -f mjpeg -vf scale=960:540 -
+}
+scout1-cam() { _scout_cam "$GOPOD_SCOUT_PNFH_HOST" "Scout 1 camera (Intel 404 PNFH)"; }
+scout2-cam() { _scout_cam "$GOPOD_SCOUT_PNFT_HOST" "Scout 2 camera (Intel 404 PNFT)"; }
 scout1() { _robot_run scout 1 "$@"; }          # INTEL 404 PNFH
 scout2() { _robot_run scout 2 "$@"; }          # INTEL 404 PNFT
 scouts() { scout1 "$@"; scout2 "$@"; }         # one after the other
