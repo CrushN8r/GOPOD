@@ -700,6 +700,9 @@ def do(cli, what, arg=()):
         EXPLORE["stop"].set()
         if EXPLORE["thread"] is not None:
             EXPLORE["thread"].join(5)
+    elif what == "sleep":  # to sleep now: its head down, its eyes shut (the nap's own sleep, not waiting for the quiet)
+        cli.set_head_angle(NAP["sleep"], max_speed=NAP["speed"])
+        return "COZMO_SLEEP_OK battery %.2f V" % cli.battery_voltage
     elif what == "cubes":
         return cubes(cli, *(arg[:2] or ["food"]))
     elif what == "heard":  # heard S: every cube calling out for S seconds - its factory id, its strongest signal
@@ -1120,7 +1123,7 @@ def serve():
             with lock:
                 cli = state["cli"]
                 if what not in ("status", "look"):
-                    state["last"] = time.time()
+                    state["last"] = time.time() - (NAP["sleep_after"] + 1 if what == "sleep" else 0)  # sleep: quiet already
                 if what == "look":
                     reply = set_look(arg)
                 elif what == "show":

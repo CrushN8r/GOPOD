@@ -1555,6 +1555,39 @@ gohome() {
       *) echo "Brobot $n: no answer" ;;
     esac
   done
+  [ "$move" = on ] && [ "$which" = "1 2" ] && system-sleep-all  # gohome (all): home, then every robot to sleep
+}
+
+# system-sleep-all [hours] - every robot to sleep: the Brobots asleep on their chargers (Vector's own sleep,
+# held until system-wake-all, or the hours - 3.5 if none - run out), the Cozmos head down, eyes shut.
+# The Scouts have no sleep of their own; they stay as they are.
+_GOPOD_SLEEP_BIN="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
+_GOPOD_SLEEP_DIR="/tmp/gopod_sleep_all"
+system-sleep-all() {
+  local hours="${1:-3.5}" sig n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i
+  [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "system-sleep-all [hours]"; return 1; }
+  [ -s "$_GOPOD_SLEEP_DIR/signal" ] && { touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; sleep 3; }  # a sleep already held: its hold ends first
+  mkdir -p "$_GOPOD_SLEEP_DIR"; sig="$_GOPOD_SLEEP_DIR/wake.$(date +%s%N)"; echo "$sig" > "$_GOPOD_SLEEP_DIR/signal"
+  WIREPOD_HOME="$HOME/wire-pod" setsid nohup "$_GOPOD_SLEEP_BIN" sleep --wait-signal "$sig" --max-wait "$(awk "BEGIN{print $hours*3600}")" \
+    "Brobot1:$(_gopod_robot_serial ESN01)" "Brobot2:$(_gopod_robot_serial ESN02)" > "$_GOPOD_SLEEP_DIR/brobots.log" 2>&1 < /dev/null &
+  echo "Brobots: going to sleep, for up to $hours hours - system-wake-all wakes them"
+  for n in 1 2; do
+    h="$(_cozmo_host "$n")"
+    _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $n: its bridge isn't reached"; continue; }
+    for i in 1 2 3 4 5 6 7 8; do [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == COZMO_UP* ]] && break; sleep 4; done
+    out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep sleep" 2>&1)"
+    case "$out" in
+      *SLEEP_OK*) echo "Cozmo $n: asleep, ${out#*_OK }" ;;
+      *) echo "Cozmo $n: not asleep (${out:-no answer})" ;;
+    esac
+  done
+  echo "Scouts: they have no sleep of their own - left as they are"
+}
+# system-wake-all - the Brobots out of system-sleep-all's sleep (Vector's own wake); a Cozmo wakes on its next move
+system-wake-all() {
+  [ -s "$_GOPOD_SLEEP_DIR/signal" ] || { echo "nobody is held asleep"; return 0; }
+  touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; rm -f "$_GOPOD_SLEEP_DIR/signal"
+  echo "Brobots: waking up"
 }
 vcube1() { _vcube 1 "$@"; }
 vcube2() { _vcube 2 "$@"; }
