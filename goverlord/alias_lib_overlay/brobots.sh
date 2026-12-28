@@ -1266,7 +1266,7 @@ cozmo23() { _robot_say "Cozmo 2" "Test 4 5 6."; }
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio|release|capture" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|meal|stop|home|seecube|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|meal|stop|home|seecube|docklook|dockstep|dock|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1357,6 +1357,11 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
     home) echo "Cozmo $1: gohome"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep home" 2>&1)" ;;  # it goes back onto its charger
     seecube) _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep seecube" 2>&1)" ;;  # its camera: is a lit cube in sight (no moving)
     meals) _cozmo_put "$h" 2>/dev/null; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep meals $(_cozmo_meals)" 2>&1)" ;;
+    docklook) _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep docklook" 2>&1)" ;;  # its camera: is its charger's icon in sight (no wheels)
+    dockstep) _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h"; out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep dockstep ${3:-1}" 2>&1)" ;;  # one look and its move, no backing on
+    dock)  # placed in front of its charger, facing it more or less: it lines up, backs on, sleeps
+      _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h"; echo "Cozmo $1: docking - up to 2 minutes"
+      out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep dock ${3:-}" 2>&1)" ;;  # dock aim: no steps aside
     release)
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       for i in 1 2 3 4 5 6 7 8; do

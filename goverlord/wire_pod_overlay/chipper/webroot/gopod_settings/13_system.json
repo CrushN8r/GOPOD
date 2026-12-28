@@ -214,12 +214,12 @@
         "hsv": [
           [
             [
-              100,
-              80,
-              70
+              104,
+              140,
+              90
             ],
             [
-              128,
+              120,
               255,
               255
             ]
@@ -254,18 +254,13 @@
     }
   },
   "vr_stage": {
-    "about": "the virtual stage (gopod_vr_stage.py): a centre spot in the middle of the track's loop; with the cube near it, each Brobot goes to its side, else to either side of the spot with room for the cube between",
-    "centre_mm": [
-      0,
-      0
-    ],
-    "cube_near_mm": 120,
+    "about": "the virtual stage (gopod_vr_stage.py): the Vector cube on the stage is a must; each Brobot's spot is side_mm from it, either side up and down the table - Brobot 2 the far side, Brobot 1 the near side, as their chargers are",
     "side_mm": 75,
     "tween_mm": 60,
     "turn_sign": -1,
     "sides": {
-      "Brobot 2": -1,
-      "Brobot 1": 1
+      "Brobot 2": 1,
+      "Brobot 1": -1
     }
   },
   "app": {

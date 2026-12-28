@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """GOPOD's virtual stage - an app on the VR/AR core (gopod_vr_core.py). Each Brobot is spotted by
 his Lego body (Brobot 1 red, Brobot 2 blue, vr_markers). His spot on stage (vr_stage): either side
-of the cube when it's near the centre spot (the middle of the track's loop), else either
-side of the centre spot with room for the cube between - his own side, no crossing: the one on the
-right-hand charger takes the right spot (not both seen: Brobot 1 right). --go: each in turn, off his charger and driven there, the air hockey's way (short legs,
+of the Vector cube, a must, up and down the table - his own side, no crossing: Brobot 2 the far side,
+Brobot 1 the near side, as their chargers are. --go: each in turn, off his charger and driven there, the air hockey's way (short legs,
 small turns, looking again); his facing is toward his yellow head, else the way his marker moves."""
 import argparse
 import math
@@ -23,37 +22,37 @@ CUBE_MM = (35.0, 75.0)  # the cube as the camera sees it, its sides
 MOVED_MM = 15.0         # his marker moved this far: the way it went is his facing
 
 
-def find_cube(img, bar, centre, near):
-    """The cube: a dark, square piece near the centre spot (mm), or None."""
+def find_cube(img, bar):
+    """The Vector cube: a dark, square piece on the stage (its size CUBE_MM), the one nearest a cube's
+    size; or None."""
     mm_px = core.BAR_MM / bar["w"]
-    r = int(near / mm_px)
-    cx, cy = int(bar["cx"] + centre[0] / mm_px), int(bar["cy"] - centre[1] / mm_px)
-    x0, y0 = max(0, cx - r), max(0, cy - r)
-    grey = cv2.cvtColor(img[y0:cy + r, x0:cx + r], cv2.COLOR_BGR2GRAY)
-    dark = cv2.inRange(grey, 0, int(0.65 * np.median(grey)))
+    stage = core.stage_area(img, bar)
+    grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    dark = cv2.inRange(grey, 0, int(0.65 * np.median(grey[stage])))
+    dark[~stage] = 0
     best = None
     for c in cv2.findContours(dark, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
         (px, py), (w, h), _ = cv2.minAreaRect(c)
         if CUBE_MM[0] <= min(w, h) * mm_px and max(w, h) * mm_px <= CUBE_MM[1] and cv2.contourArea(c) >= 0.6 * w * h:
-            p = core.to_mm(bar, x0 + px, y0 + py)
-            d = math.hypot(p[0] - centre[0], p[1] - centre[1])
-            if d <= near and (best is None or d < best[0]):
-                best = (d, p)
+            off = abs((w + h) / 2 * mm_px - sum(CUBE_MM) / 2)
+            if best is None or off < best[0]:
+                best = (off, core.to_mm(bar, px, py))
     return best[1] if best else None
 
 
 def spots(img, bar, seen):
-    """Each Brobot's spot on stage (mm), and the cube (or None). No crossing: whoever is further
-    right now (on the right-hand charger) takes the right spot; not both seen, vr_stage.sides."""
+    """Each Brobot's spot on stage (mm), and the cube - a must: no cube, no spots. Either side of it, up and
+    down the table (vr_stage.side_mm): no crossing - whoever is further up the table now takes the far side;
+    not both seen, vr_stage.sides."""
     st = core.settings("vr_stage")
-    centre = tuple(st.get("centre_mm", [0, 150]))
-    cube = find_cube(img, bar, centre, st.get("cube_near_mm", 120))
-    mid = cube or centre
+    cube = find_cube(img, bar)
+    if cube is None:
+        return {}, None
     sides = dict(st.get("sides", {}))
     if len(sides) == 2 and all(n in seen for n in sides):
-        left, right = sorted(sides, key=lambda n: seen[n][0])
-        sides = {left: -1, right: 1}
-    return {name: (mid[0] + side * st.get("side_mm", 75), mid[1]) for name, side in sides.items()}, cube
+        near, far = sorted(sides, key=lambda n: seen[n][1])
+        sides = {near: -1, far: 1}
+    return {name: (cube[0], cube[1] + side * st.get("side_mm", 75)) for name, side in sides.items()}, cube
 
 
 def tween(a, b):
@@ -164,7 +163,10 @@ def main():
         return 1
     seen = core.find_markers(img, bar)
     places, cube = spots(img, bar, seen)
-    print("the cube: %s" % ("%.0f, %.0f mm" % cube if cube else "not near the centre spot - room left for it"))
+    if cube is None:
+        print("no Vector cube on the stage - set it centre stage")
+        return 1
+    print("the cube: %.0f, %.0f mm" % cube)
     for name, p in places.items():
         at = seen.get(name)
         print("%s: %s -> his spot %.0f, %.0f mm" % (name, "%.0f, %.0f mm" % at if at else "not seen", p[0], p[1]))

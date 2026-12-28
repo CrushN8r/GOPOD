@@ -27,6 +27,10 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py seecube      its cubes lit cyan, its camera on 3 s: is a lit cube in sight, and how near
                                      (no wheels, no head); the picture: seecube.jpg here. Feeding uses the same: it
                                      turns until it sees the charging cube, then drives up to it (SEE)
+  python3 cozmo_keep.py docklook     no wheels: is its charger's icon in sight, how far, square on or slanted (dock.jpg here)
+  python3 cozmo_keep.py dockstep [N] one look and its move (N of them), no backing on: what it saw and did
+  python3 cozmo_keep.py dock         placed in front of its charger, facing it more or less: it finds the icon, lines up
+                                     square in short legs, turns round and backs on (missed: out and again), then sleeps
   python3 cozmo_keep.py meals [H B]  "COZMO_MEALS_OK 1 of 3 today, hungry, 2 bites of 3" (meals.json here)
   python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
                                      blink C or spin C (one corner going round); finds its cubes first
@@ -139,8 +143,9 @@ SEE = {"near": 0.45, "last": 40.0, "turn": 0.25, "most": 0.5, "speed": 40.0, "ac
 CAMERA = {"picture": None, "at": 0.0}
 
 
-def camera(cli, on=True):
-    """its camera (black and white unless SEE colour): the newest picture kept in CAMERA."""
+def camera(cli, on=True, fixed=True):
+    """its camera (black and white unless SEE colour): the newest picture kept in CAMERA; fixed: SEE's
+    exposure and gain (a blink's two pictures alike), else its own."""
     import pycozmo
 
     def picture(c, image):
@@ -150,8 +155,9 @@ def camera(cli, on=True):
         cli.add_handler(pycozmo.event.EvtNewRawCameraImage, picture)
         CAMERA["handler"] = picture
         cli.enable_camera(enable=True, color=SEE["colour"])  # black and white: PyCozmo puts colour pictures together wrong
-        from pycozmo import protocol_encoder as p  # fixed exposure and gain: a blink's two pictures alike
-        cli.conn.send(p.SetCameraParams(gain=SEE["gain"], exposure_ms=SEE["exposure_ms"], auto_exposure_enabled=False))
+        from pycozmo import protocol_encoder as p
+        if fixed:
+            cli.conn.send(p.SetCameraParams(gain=SEE["gain"], exposure_ms=SEE["exposure_ms"], auto_exposure_enabled=False))
     else:
         from pycozmo import protocol_encoder as p
         cli.conn.send(p.SetCameraParams(auto_exposure_enabled=True))
@@ -283,6 +289,300 @@ def see_cube(cli):
         return "COZMO_SEECUBE_OK no lit cube in sight, %d cube(s) blinked" % len(found)
     return "COZMO_SEECUBE_OK a lit cube %s, %.0f%% of the picture wide (close at %.0f%%)" % (
         "ahead" if abs(seen[0]) < 0.1 else ("left" if seen[0] < 0 else "right"), seen[1] * 100, SEE["near"] * 100)
+
+
+DOCK = {"going": False, "head": -0.15, "head_low": -0.35, "low_at": 0.9, "icon_mm": 18.0, "fov": 1.0,
+        "near_mm": 85.0, "room_mm": 30.0, "centred": 0.05, "square": 0.03, "leg_mm": (10.0, 60.0), "side_mm": (10.0, 60.0),
+        "read_w": 0.14, "lean": 0.2, "stripe_mm": 25.0, "speed": 40.0, "scan": (0.25, -0.25, 0.5, -0.5, 0.75, -0.75), "back_s": 9.0, "settle_s": 0.5, "tries": 3, "steps": 40, "most_s": 120.0}
+# the dock: its head a little down for the icon (lower once the icon is near the picture's bottom); the icon's
+# width (mm) and the picture's width (radians), for how far the charger is; it drives up this near the icon (on
+# the charger's back wall: its ramp in front stays clear) and squares up there, backs up this much for room, turns round and backs on. The slant is read once the icon is
+# this wide (further off: closer first) - from the ramp's stripe when it's seen (square on, it runs straight down;
+# leaning more than this, a step aside of its lean times this, mm), else from the icon's sides. On the charger, it
+# backs on this much longer (s), to sit fully on the ramp. Lined up: the icon within this of the middle, its two sides within this of
+# each other's height (square on). A forward leg and a step to the side (mm), at this speed (mm/s); the icon not
+# seen, it looks these small swivels from where it faced (no wide turns); backing on, at most these seconds;
+# this many tries, each so many looks; all of it within so many seconds.
+
+
+def charger_icon(grey):
+    """the charger's icon in a black-and-white picture (a numpy array), near (big) or far (small): a thick
+    dark frame round a light middle with the dark battery in it - (across, -0.5 left to 0.5 right; its width
+    of the picture's; its tilt, -1 to 1: its left side's height against its right's, + its left side nearer;
+    its bottom, of the picture's height; the ramp's stripe's lean, or None), or None."""
+    import cv2
+    for picture in (grey, cv2.resize(grey, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)):  # far: enlarged
+        for block in (31, 15, 9):
+            found = icon_at(picture, block)
+            if found:
+                return found[:4] + (stripe_lean(picture, found[4]),)
+    return None
+
+
+def stripe_lean(picture, box):
+    """the ramp's stripe, from just under the icon (box: its pixels) down the ramp: how far it leans, across
+    for each pixel down (+ down to the right: the Cozmo is left of the charger's middle line), or None."""
+    import cv2
+    import numpy as np
+    h, w = picture.shape
+    x, y, bw, bh = box
+    cx = x + bw / 2
+    x0, x1, y0, y1 = int(max(0, cx - 3 * bw)), int(min(w, cx + 3 * bw)), int(y + bh), int(min(h, y + bh + 3.5 * bh))
+    if y1 - y0 < bh:
+        return None
+    k = max(5, int(bw / 3) | 1)
+    near = picture[y0:y1, x0:x1]
+    bright = cv2.morphologyEx(near, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (k, k)))
+    mask = (bright > max(12, np.percentile(bright, 93))).astype(np.uint8) * 255
+    lines = cv2.HoughLinesP(mask, 1, np.pi / 180, 15, minLineLength=int(0.8 * bh), maxLineGap=int(bh / 3))
+    best = None
+    for xa, ya, xb, yb in (lines.reshape(-1, 4) if lines is not None else []):  # either OpenCV's shape
+        if ya > yb:
+            xa, ya, xb, yb = xb, yb, xa, ya
+        lean = (xb - xa) / max(1.0, yb - ya)
+        if abs(xa + x0 - cx) > 0.6 * bw or ya > 0.6 * bh or abs(lean) > 4:
+            continue  # its top just under the icon's middle; not lying flat
+        if best is None or yb - ya > best[0]:
+            best = (yb - ya, lean)
+    return best[1] if best else None
+
+
+def icon_at(grey, block):
+    """the icon at one fineness. Wider than tall, a solid frame; its light middle holds the battery, about
+    half the frame's width - a wide solid rectangle with its end (the small bar) to its right. A cube's
+    mark isn't that; the charger's black round its white sticker has the whole icon inside: too big."""
+    import cv2
+    import numpy as np
+    h, w = grey.shape
+    dark = cv2.adaptiveThreshold(cv2.GaussianBlur(grey, (3, 3), 0), 255, cv2.ADAPTIVE_THRESH_MEAN_C,
+                                 cv2.THRESH_BINARY_INV, block, 10)
+    cs, tree = cv2.findContours(dark, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)[-2:]
+    if tree is None:
+        return None
+    tops = [i for i in range(len(cs)) if tree[0][i][3] == -1]
+    boxes = {i: cv2.boundingRect(cs[i]) for i in tops}
+    best = None
+    for i in tops:
+        x, y, bw, bh = boxes[i]
+        if bw < 0.06 * w or bh < 0.06 * h or not 0.9 <= bw / bh <= 2.0:  # wider than tall, less so seen slanted
+            continue
+        area = cv2.contourArea(cs[i])
+        if area < 0.6 * bw * bh:
+            continue
+        k, hole = tree[0][i][2], None
+        while k != -1:
+            if hole is None or cv2.contourArea(cs[k]) > cv2.contourArea(cs[hole]):
+                hole = k
+            k = tree[0][k][0]
+        if hole is None:
+            continue
+        hx, hy, hw, hh = cv2.boundingRect(cs[hole])
+        if not 0.25 <= cv2.contourArea(cs[hole]) / area <= 0.8 or hw < 0.5 * bw or hh < 0.5 * bh:
+            continue
+        inner = [j for j in tops if j != i and boxes[j][0] >= hx and boxes[j][1] >= hy
+                 and boxes[j][0] + boxes[j][2] <= hx + hw and boxes[j][1] + boxes[j][3] <= hy + hh]
+        if not inner:
+            continue
+        j = max(inner, key=lambda j: boxes[j][2] * boxes[j][3])
+        bx, by, bbw, bbh = boxes[j]
+        if not 0.4 <= bbw / bw <= 0.62 or not 0.25 <= bbh / bh <= 0.5:
+            continue
+        if not 1.15 <= bbw / bbh <= 2.8 or cv2.contourArea(cs[j]) < 0.75 * bbw * bbh:
+            continue
+        if bw >= 0.2 * w and not any(boxes[t][0] >= bx + bbw - 2 and boxes[t][2] <= 0.4 * bbh
+                                     and 0.3 * bbh <= boxes[t][3] <= 0.95 * bbh
+                                     and abs(boxes[t][1] + boxes[t][3] / 2 - (by + bbh / 2)) < 0.25 * bbh for t in inner):
+            continue  # its end, the small bar, too small to see from far away
+        pts = cs[i][:, 0, :]  # its outline: the height of its left side against its right side's
+        left, right = pts[pts[:, 0] <= x + 0.1 * bw], pts[pts[:, 0] >= x + 0.9 * bw]
+        hl, hr = float(np.ptp(left[:, 1])), float(np.ptp(right[:, 1]))
+        if best is None or bw * bh > best[0]:
+            best = (bw * bh, ((x + bw / 2) / w - 0.5, bw / w, (hl - hr) / max(1.0, hl + hr), (y + bh) / h, (x, y, bw, bh)))
+    return best[1] if best else None
+
+
+def dock_look(cli, tries=3):
+    """the icon in its camera now (its head where it is): the steadiest of a few pictures, or None."""
+    import numpy as np
+    seen = []
+    for _ in range(tries):
+        picture = newest_picture(time.time(), 1.5)
+        if picture is not None:
+            found = charger_icon(np.array(picture.convert("L")))
+            if found:
+                seen.append(found)
+    if not seen:
+        return None
+    seen.sort(key=lambda s: s[1])
+    return seen[len(seen) // 2]
+
+
+def dock(cli, steps=0, aim=False):
+    """placed in front of its charger, facing it, more or less: it finds the charger's icon with its camera
+    (small swivels either way, none wider than DOCK scan), drives up in front of it in short legs - turning to
+    centre it, stepping to the side when it sees the charger slanted - and squares up there; then it backs up a
+    bit for room, turns round, lifts its lift out of the way and backs on until it's on the charger. Missed: it drives out and tries again.
+    On: its lift down, and asleep. steps: only that many looks, each with its move (no backing on) - what it saw
+    and did, step by step. aim: no steps aside - the icon centred, it turns exactly round, so it backs straight
+    at the middle of the charger's back wall."""
+    import math
+    import pycozmo
+    from pycozmo.robot import RobotStatusFlag as flag
+    if cli.robot_status & flag.IS_ON_CHARGER:
+        return "COZMO_DOCK_OK already on the charger, battery %.2f V" % cli.battery_voltage
+    end = time.time() + DOCK["most_s"]
+    start = [cli.pose.rotation.angle_z.radians]  # where it faced: the small swivels go either way from here
+    head = [DOCK["head"]]
+
+    def heading():
+        return cli.pose.rotation.angle_z.radians
+
+    def turn_to(want, secs=5.0, near=0.04):  # on the spot, by its own sense of where it faces, to within near
+        t = time.time() + secs
+        while time.time() < t:
+            off = (want - heading() + math.pi) % (2 * math.pi) - math.pi
+            if abs(off) < near:
+                break
+            v = max(10.0 if near < 0.04 else 15.0, min(50.0, abs(off) * 60.0))
+            cli.drive_wheels(-v if off > 0 else v, v if off > 0 else -v)
+            time.sleep(0.03)
+        cli.stop_all_motors()
+        time.sleep(0.3)
+
+    def drive(mm, want=None):  # straight, holding its heading; - backs
+        want = heading() if want is None else want
+        v = DOCK["speed"] if mm > 0 else -DOCK["speed"]
+        t = time.time() + abs(mm) / DOCK["speed"]
+        while time.time() < t:
+            off = (want - heading() + math.pi) % (2 * math.pi) - math.pi
+            cli.drive_wheels(v - off * 40.0, v + off * 40.0)
+            time.sleep(0.03)
+        cli.stop_all_motors()
+        time.sleep(0.3)
+
+    def look():
+        cli.set_head_angle(head[0])
+        time.sleep(0.4)
+        found = dock_look(cli)
+        if found and found[3] > DOCK["low_at"] and head[0] != DOCK["head_low"]:
+            head[0] = DOCK["head_low"]  # near the picture's bottom: its head down a little
+            return look()
+        return found
+
+    def find():  # where it faces, then small swivels either way
+        found = look()
+        for swing in DOCK["scan"]:
+            if found or time.time() > end:
+                break
+            turn_to(start[0] + swing)
+            found = look()
+        return found
+
+    def far_mm(width):
+        return DOCK["icon_mm"] / max(0.02, width * DOCK["fov"])
+
+    said = []  # what it saw and did, look by look
+
+    def line_up(steps=DOCK["steps"]):  # square in front of the charger, DOCK near_mm away ("" when it is)
+        last = None
+        for _ in range(steps):
+            if time.time() > end:
+                return "out of time"
+            found = look()
+            if found is None and last is not None and last[1] > 0.35:
+                drive(-20)  # too near to see it whole: back a little
+                last = None
+                continue
+            if found is None:
+                start[0] = heading()
+                found = find()
+                if found is None:
+                    return "the charger's icon isn't in sight - place it facing its charger, a hand's length away"
+            last = found
+            across, width, tilt, _, lean = found
+            far = far_mm(width)
+            seen = "icon %+.0f%% across, about %.0f mm away, %s" % (across * 100, far, "stripe lean %+.2f" % lean if lean is not None else "no stripe, sides %+.2f" % tilt)
+            if abs(across) > DOCK["centred"]:
+                said.append(seen + ": turned to centre it")
+                turn_to(heading() - 0.8 * across * DOCK["fov"], near=0.015)  # most of the way: a slip doesn't swing it past
+                continue
+            if width < DOCK["read_w"] and far > DOCK["near_mm"] * 1.4:
+                said.append(seen + ": closer first, to read the slant")
+                drive(max(DOCK["leg_mm"][0], min(DOCK["leg_mm"][1], far - DOCK["near_mm"])))
+                continue
+            if aim:
+                off, slant, side = 0.0, False, 0.0
+            elif lean is not None:  # the stripe: + it's left of the middle line
+                off, slant, side = lean, abs(lean) > DOCK["lean"], abs(lean) * DOCK["stripe_mm"]
+            else:  # the icon's sides: + its left side nearer, it's left of the middle line
+                off, slant, side = tilt, abs(tilt) > DOCK["square"], abs(tilt) * far * far / (DOCK["icon_mm"] / 2)
+            if slant and far <= 0.8 * DOCK["near_mm"]:
+                said.append(seen + ": near and slanted, backed off for room")
+                drive(-40)
+                continue
+            if slant:
+                side = max(DOCK["side_mm"][0], min(DOCK["side_mm"][1], side))
+                facing = heading()
+                way = -1 if off > 0 else 1  # left of the charger's middle line: a step right
+                said.append(seen + ": stepped %.0f mm %s" % (side, "right" if way < 0 else "left"))
+                turn_to(facing + way * math.pi / 2)
+                drive(side)
+                turn_to(facing)
+                continue
+            if far > DOCK["near_mm"] * 1.4:
+                said.append(seen + ": drove closer")
+                drive(max(DOCK["leg_mm"][0], min(DOCK["leg_mm"][1], far - DOCK["near_mm"])))
+                continue
+            if far < DOCK["near_mm"] * 0.6:
+                said.append(seen + ": too near, backed a little")
+                drive(-20)
+                continue
+            said.append(seen + ": lined up")
+            return ""
+        if last is not None and abs(last[0]) < 2 * DOCK["centred"] and 0.5 * DOCK["near_mm"] < far_mm(last[1]) < 2 * DOCK["near_mm"]:
+            said.append("good enough: roughly lined up")
+            return ""  # roughly there after all its looks: it goes in anyway
+        return "couldn't line up in %d looks" % steps
+
+    DOCK["going"] = True
+    camera(cli, fixed=False)
+    why = ""
+    try:
+        cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
+        if steps:
+            why = line_up(steps)
+            return "COZMO_DOCKSTEP_OK %s%s, battery %.2f V" % ("; ".join(said) or "nothing seen", " - " + why if why else "", cli.battery_voltage)
+        for attempt in range(1, DOCK["tries"] + 1):
+            why = line_up()
+            if why:
+                break
+            drive(-DOCK["room_mm"])  # a little room to turn in
+            turn_to(heading() + math.pi)
+            cli.set_lift_height(pycozmo.MAX_LIFT_HEIGHT.mm)  # out of the charger's way
+            time.sleep(0.5)
+            want, t = heading(), time.time() + DOCK["back_s"]
+            while time.time() < t and not (cli.robot_status & flag.IS_ON_CHARGER):
+                off = (want - heading() + math.pi) % (2 * math.pi) - math.pi
+                cli.drive_wheels(-DOCK["speed"] - off * 40.0, -DOCK["speed"] + off * 40.0)
+                time.sleep(0.03)
+            if cli.robot_status & flag.IS_ON_CHARGER:
+                time.sleep(DOCK["settle_s"])  # on: a little further, fully on the ramp
+            cli.drive_wheels(0, 0)
+            time.sleep(0.5)
+            cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
+            time.sleep(1.5)  # its lift all the way down before anything else
+            if cli.robot_status & flag.IS_ON_CHARGER:
+                cli.set_head_angle(NAP["sleep"], max_speed=NAP["speed"])
+                return "COZMO_DOCK_OK on the charger (try %d), asleep, battery %.2f V" % (attempt, cli.battery_voltage)
+            drive(DOCK["near_mm"] + DOCK["room_mm"] + 30)  # missed: out again, round, and look again
+            turn_to(heading() + math.pi)
+            start[0] = heading()
+            why = "missed the charger %d times" % attempt
+    finally:
+        cli.drive_wheels(0, 0)  # its wheels only: its lift and head finish their moves
+        camera(cli, False)
+        DOCK["going"] = False
+    return "COZMO_DOCK_FAIL %s, battery %.2f V; its last looks: %s" % (why, cli.battery_voltage, "; ".join(said[-6:]))
 
 
 def explore(cli, seconds, hours=MEAL_HOURS, bites=BITES, feast=0):
@@ -733,6 +1033,29 @@ def do(cli, what, arg=()):
         picture.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snap.jpg"))
     elif what == "seecube":
         return see_cube(cli)
+    elif what == "docklook":  # no wheels: its head down a little, is the charger's icon in sight (dock.jpg here)
+        import numpy as np
+        cli.set_head_angle(DOCK["head"])
+        camera(cli, fixed=False)
+        try:
+            time.sleep(1.0)
+            found, picture = dock_look(cli), newest_picture(time.time(), 2.0)
+        finally:
+            camera(cli, False)
+        if picture is not None:
+            picture.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dock.jpg"))
+        if found is None:
+            return "COZMO_DOCKLOOK_OK no charger icon in sight, battery %.2f V" % cli.battery_voltage
+        return "COZMO_DOCKLOOK_OK icon %s of the middle, %.0f%% of the picture wide (about %.0f mm away), %s, battery %.2f V" % (
+            "%.0f%% %s" % (abs(found[0]) * 100, "left" if found[0] < 0 else "right"), found[1] * 100,
+            DOCK["icon_mm"] / max(0.02, found[1] * DOCK["fov"]),
+            ("the ramp's stripe %s" % ("straight: square on" if abs(found[4]) <= DOCK["lean"] else "leaning: it's %s of the charger's middle line" % ("left" if found[4] > 0 else "right"))) if found[4] is not None else
+            "no stripe seen, " + ("square on" if abs(found[2]) <= DOCK["square"] else "seen slanted, its %s side nearer" % ("left" if found[2] > 0 else "right")),
+            cli.battery_voltage)
+    elif what == "dock":  # placed in front of its charger: it lines up, backs on, and goes to sleep; dock aim: no steps aside
+        return dock(cli, aim=bool(arg) and arg[0] == "aim")
+    elif what == "dockstep":  # one look and its move (dockstep N: N of them), no backing on - what it saw and did
+        return dock(cli, int(arg[0]) if arg else 1)
     elif what == "cube":  # cube N on|off: its cube N (by factory id, 1 first) solid cyan, or dark; cube count - how many
         from pycozmo import protocol_encoder as p
         found = sorted(find_cubes(cli, 12.0), key=lambda n: cli.connected_objects[n].get("factory_id", 0))
@@ -1099,7 +1422,7 @@ def serve():
                     ASLEEP["shut"] = True  # and shut again as it goes back down
 
     def busy(cli):  # a command lately, exploring, or speaking
-        going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive()
+        going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive() or DOCK["going"]
         return going or bool(SPEECH) or time.time() - state["last"] < NAP["quiet"]
 
     look_again = threading.Event()

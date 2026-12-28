@@ -38,7 +38,12 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
     It gets hungry 3 meals a day (7, 12 and 17 o'clock): hungry, each cube it finds comes in dark, energizes on its
     own, it turns until its camera sees the cube's cyan and drives up to it, and it eats it, with the Cozmo app's own
     feeding clips; 3 cubes are a meal. “cozmo1 seecube” - is a lit cube in its camera's sight (it doesn't move). Full, its cubes stay dark, so
-    none is left on to drain. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
+    none is left on to drain. “cozmo1 dock” - set Cozmo 1 down in front of its charger, facing it, roughly a hand's length
+    away (a little off to the side or slanted is fine): its camera finds the charger's icon, it lines itself up square in
+    short legs, turns round and backs on, then goes to sleep; missed, it drives out and tries again. “cozmo1 dock aim” - no steps aside: it centres the
+    icon, turns exactly round and backs straight at the middle of the charger's back wall. “cozmo1 docklook” -
+    is the charger's icon in its sight, how far, square on or slanted (it doesn't move). “cozmo1 dockstep” - one look and
+    its move, then it stops and says what it saw and did (no backing on): the dock, a step at a time. “cozmos meals” - how many each has eaten today. “cozmos feed” - hungry now: Cozmo 1
     eats all 4 cubes, a line per cube, goes home, then Cozmo 2. Each speaks as the intern who wears it (Cozmo 1 GIT REPO, Cozmo 2 CACHE PYC), in their own voice from GOPOD:
     "I'm hungry!", "Looking for food.", "I see food!", "Yum yum! Out my Bum!". The same as a song: “system-play cozmo-feed”. `feedwords` - Cozmo 1, then Cozmo 2, says all four, without moving.
     “mealtime” - a meal time now, Cozmo 1 then Cozmo 2: "Ding! Its 7am, breakfast meal time", then its meal - I'm
