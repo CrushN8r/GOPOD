@@ -250,18 +250,17 @@
       ],
       "near_mm": 40,
       "min_px": 30,
-      "max_px": 400
+      "max_px": 1000
     }
   },
   "vr_stage": {
-    "about": "the virtual stage (gopod_vr_stage.py): the Vector cube on the stage is a must; each Brobot's spot is side_mm from it, either side up and down the table - Brobot 2 the far side, Brobot 1 the near side, as their chargers are",
+    "about": "the virtual stage (gopod_vr_stage.py): the Vector cube on the stage is a must; each Brobot's spot is side_mm from it, either side up and down the table - whoever is further up the table takes the far side; all face face_deg on stage (0: along the table, away from the chargers); the cube moved, they go to their spots again",
     "side_mm": 75,
-    "tween_mm": 60,
-    "turn_sign": -1,
     "sides": {
       "Brobot 2": 1,
       "Brobot 1": -1
-    }
+    },
+    "face_deg": 0
   },
   "app": {
     "https_port": 8443,

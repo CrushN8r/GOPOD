@@ -18,6 +18,7 @@ import numpy as np
 import gopod_vr_core as core
 import gopod_vr_air_hockey as hockey
 
+CUBE_ICON_MM = (18.0, 32.0)  # the light square symbol on its top
 CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
 FUZZY_MM = 30.0         # this near his spot: there
 FACE_DEG = 15.0         # facing within this of the way he should: fine
@@ -29,6 +30,7 @@ REAL_START = 0.75       # how much of LEG_SPEED he really gets, to start with (t
 TURN_SPEED = 60.0       # wheel speed of a turn on the spot
 TURN_MOST = math.radians(80.0)  # the most of one turn before a look
 TURN_RATE_START = math.radians(35.0)  # how fast that turns him, to start with (then from what he did)
+CUBE_LOOK_S = 0.7       # keeping the stage: a look at the cube this often
 BODY_BACK_MM = 30.0     # his marker sits on his back, this far behind his middle
 
 
@@ -47,47 +49,48 @@ def find_cube(img, bar):
             off = abs((w + h) / 2 * mm_px - sum(CUBE_MM) / 2)
             if best is None or off < best[0]:
                 best = (off, core.to_mm(bar, px, py))
-    return best[1] if best else None
+    if best:
+        return best[1]
+    # touching something dark (a Brobot), the cube's own outline is lost: its light square symbol on top,
+    # CUBE_ICON_MM, nearly square and filled, in the dark
+    cs, hier = cv2.findContours(dark, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    for i, c in enumerate(cs):
+        if hier[0][i][3] < 0:
+            continue
+        (px, py), (w, h), _ = cv2.minAreaRect(c)
+        a, b = sorted((w * mm_px, h * mm_px))
+        if CUBE_ICON_MM[0] <= a and b <= CUBE_ICON_MM[1] and b / a < 1.25 and cv2.contourArea(c) >= 0.8 * w * h:
+            return core.to_mm(bar, px, py)
+    return None
+
+
+def sides(seen):
+    """Each Brobot's side of the cube, up and down the table: +1 the far side, -1 the near side. No
+    crossing - whoever is further up the table now takes the far side; not both seen, vr_stage.sides."""
+    out = dict(core.settings("vr_stage").get("sides", {}))
+    if len(out) == 2 and all(n in seen for n in out):
+        near, far = sorted(out, key=lambda n: seen[n][1])
+        out = {near: -1, far: 1}
+    return out
+
+
+def spot_by(cube, side):
+    """His spot (mm) on his side of the cube, vr_stage.side_mm from it (his marker sits on his back)."""
+    return (cube[0] - BODY_BACK_MM, cube[1] + side * core.settings("vr_stage").get("side_mm", 75))
 
 
 def spots(img, bar, seen):
-    """Each Brobot's spot on stage (mm), and the cube - a must: no cube, no spots. Either side of it, up and
-    down the table (vr_stage.side_mm): no crossing - whoever is further up the table now takes the far side;
-    not both seen, vr_stage.sides."""
-    st = core.settings("vr_stage")
+    """Each Brobot's spot on stage (mm), and the cube - a must: no cube, no spots."""
     cube = find_cube(img, bar)
     if cube is None:
         return {}, None
-    sides = dict(st.get("sides", {}))
-    if len(sides) == 2 and all(n in seen for n in sides):
-        near, far = sorted(sides, key=lambda n: seen[n][1])
-        sides = {near: -1, far: 1}
-    return {name: (cube[0] - BODY_BACK_MM, cube[1] + side * st.get("side_mm", 75)) for name, side in sides.items()}, cube
-
-
-class Camera:
-    """The newest frame, read all the time in the background."""
-
-    def __init__(self):
-        self.cap, self.img, self.on = core.open_camera(), None, True
-        self.img = core.one_frame(self.cap)
-        threading.Thread(target=self.run, daemon=True).start()
-
-    def run(self):
-        while self.on:
-            ok, img = self.cap.read()
-            if ok:
-                self.img = img
-
-    def close(self):
-        self.on = False
-        time.sleep(0.2)
-        self.cap.release()
+    return {name: spot_by(cube, side) for name, side in sides(seen).items()}, cube
 
 
 def where(cam, bar, name, looks=8):
     """Where he is (mm) and his facing (radians, toward his yellow head), from the newest pictures -
-    the first that shows both; None, None when none do."""
+    the first that shows both; his facing None when no picture shows his head, both None when none
+    shows him."""
     for _ in range(looks):
         img = cam.img
         p = core.find_markers(img, bar).get(name)
@@ -95,7 +98,7 @@ def where(cam, bar, name, looks=8):
         if f is not None:
             return p, f
         time.sleep(0.1)
-    return None, None
+    return p, None
 
 
 class StageRobot(hockey.Robot):
@@ -104,7 +107,17 @@ class StageRobot(hockey.Robot):
     else, first straight to a point behind his spot. Another look after each move: close enough
     (FUZZY_MM), done; else on from there, what his wheels and turns really did folded in."""
 
-    sign, real, rate = 1, REAL_START, TURN_RATE_START
+    sign, real, rate, guess = 1, REAL_START, TURN_RATE_START, None
+
+    def look(self, cam, bar):
+        """Where he is and his facing; a look that misses his head keeps the facing he last had (with
+        his turns since); None, None when he isn't seen, or never has a facing."""
+        pos, facing = where(cam, bar, self.name)
+        if pos is not None and facing is None:
+            facing = self.guess
+        if facing is not None:
+            self.guess = facing
+        return (pos, facing) if pos is not None and facing is not None else (None, None)
 
     def sleep(self):
         """Wheels stopped, then asleep where he is (GOPOD's sleep intent) - he stays put."""
@@ -122,6 +135,7 @@ class StageRobot(hockey.Robot):
         time.sleep(secs)
         self.wheels(0)
         time.sleep(0.4)
+        self.guess = facing + err
         _, after = where(cam, bar, self.name)
         if after is not None:
             went = (after - facing + math.pi) % (2 * math.pi) - math.pi
@@ -152,7 +166,7 @@ class StageRobot(hockey.Robot):
     def drive_to(self, cam, bar, point):
         """Straight to a point (mm): turned to face it, then one straight run."""
         for _ in range(5):
-            pos, facing = where(cam, bar, self.name)
+            pos, facing = self.look(cam, bar)
             if pos is None:
                 return
             err = (math.atan2(point[1] - pos[1], point[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
@@ -171,16 +185,18 @@ class StageRobot(hockey.Robot):
             went = math.hypot(after[0] - pos[0], after[1] - pos[1])
             self.real = max(0.4, min(1.3, self.real * went / dist))
 
-    def park(self, cam, bar, spot, want):
+    def park(self, cam, bar, spot_now, want):
         """Onto his spot (mm) facing want (radians), from anywhere on the stage: True when within FUZZY_MM
         and FACE_DEG. In line behind his spot: the glide in. Anywhere else: first straight to a point
-        STAGE_MM behind his spot, then the glide."""
+        STAGE_MM behind his spot, then the glide. spot_now() gives his spot afresh at each look (the cube
+        may be moved)."""
         c, s = math.cos(want), math.sin(want)
         for _ in range(PARK_TRIES):
-            pos, facing = where(cam, bar, self.name)
+            pos, facing = self.look(cam, bar)
             if pos is None:
                 print("%s: lost sight of him - stopped" % self.name)
                 return False
+            spot = spot_now()
             ahead = (spot[0] - pos[0]) * c + (spot[1] - pos[1]) * s
             aside = -(spot[0] - pos[0]) * s + (spot[1] - pos[1]) * c
             off = (want - facing + math.pi) % (2 * math.pi) - math.pi
@@ -205,7 +221,8 @@ class StageRobot(hockey.Robot):
                 went = (after[0] - pos[0]) * c + (after[1] - pos[1]) * s
                 if went > 20:
                     self.real = max(0.4, min(1.3, self.real * went / ahead))
-        pos, facing = where(cam, bar, self.name)
+        pos, facing = self.look(cam, bar)
+        spot = spot_now()
         return pos is not None and math.hypot(spot[0] - pos[0], spot[1] - pos[1]) < FUZZY_MM
 
 
@@ -278,20 +295,45 @@ def main():
         signal.signal(sig, stop_now)
     try:
         if args.go and cam:
-            for name, place in places.items():
-                if args.only and name != args.only:
-                    continue
-                if name not in seen:
-                    print("%s: not seen - skipped" % name)
-                    continue
-                robot = StageRobot(name)
-                robot.hold()
-                _, start = where(cam, bar, name)
-                robot.charger("off")  # on his charger he drives off it; off it, nothing happens
-                ok = robot.park(cam, bar, place, start if start is not None else 0.0)  # facing as on his charger
-                robot.sleep()  # he stays on his spot, asleep - awake and let go, his own personality would roam
-                robot = None
-                print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
+            side = sides(seen)
+            want = math.radians(core.settings("vr_stage").get("face_deg", 0))  # all face the same way on stage
+            names = [n for n in side if (not args.only or n == args.only) and n in seen]
+            for n in side:
+                if n not in names and (not args.only or n == args.only):
+                    print("%s: not seen - skipped" % n)
+            last = [cube]
+
+            def cube_now():
+                c = find_cube(cam.img, bar)
+                if c is not None:
+                    last[0] = c
+                return last[0]
+
+            def place_all():
+                nonlocal robot
+                for name in names:
+                    robot = StageRobot(name)
+                    robot.hold()
+                    robot.charger("off")  # on his charger he drives off it; off it, nothing happens
+                    ok = robot.park(cam, bar, lambda: spot_by(cube_now(), side[name]), want)
+                    robot.sleep()  # he stays on his spot, asleep - awake and let go, his own personality would roam
+                    robot = None
+                    print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
+
+            place_all()
+            parked_by = cube_now()
+            print("keeping the stage: the cube moved, they go to their spots again - Ctrl-C ends")
+            settled = []
+            while names:
+                time.sleep(CUBE_LOOK_S)
+                c = find_cube(cam.img, bar)
+                settled = (settled + [c])[-3:] if c is not None else []
+                still = len(settled) == 3 and max(math.hypot(a[0] - c[0], a[1] - c[1]) for a in settled) < 10
+                if still and math.hypot(c[0] - parked_by[0], c[1] - parked_by[1]) > FUZZY_MM:
+                    print("the cube moved - back to their spots")
+                    last[0] = c
+                    place_all()
+                    parked_by = cube_now()
     except KeyboardInterrupt:
         print("stopped")
     finally:
