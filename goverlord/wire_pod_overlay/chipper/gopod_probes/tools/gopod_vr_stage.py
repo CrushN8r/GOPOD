@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """GOPOD's virtual stage - an app on the VR/AR core (gopod_vr_core.py). Each Brobot is spotted by
 his Lego body (Brobot 1 red, Brobot 2 blue, vr_markers), and the Vector cube on the stage, a must.
---go: each in turn, off his charger and straight ahead about a foot (vr_stage.ahead_mm), the way he
-faces - no turning; the RunCam checks how far he got, one top-up if short."""
+--go: each in turn, off his charger to his place, about a foot out from it (vr_stage.ahead_mm) - beside
+the cube when it's there: he looks via the RunCam, nudges, looks again, until he's there."""
 import argparse
 import math
 import os
@@ -19,11 +19,13 @@ import gopod_vr_air_hockey as hockey
 
 CUBE_ICON_MM = (18.0, 32.0)  # the light square symbol on its top
 CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
-FUZZY_MM = 30.0         # this near a foot ahead: there
-LEG_SPEED = 60.0        # wheel speed of his moves, mm/s
-REAL_START = 0.75       # how much of LEG_SPEED he really gets
-CLEAR_MM = 65.0         # passing the cube: his middle at least this far from its middle
-SLIP_GAP_MM = 140.0     # his treads slip: in an ease he turns as if they were this far apart
+FUZZY_MM = 30.0         # this near his place: there
+CLEAR_MM = 65.0         # beside the cube: his middle at least this far from its middle
+NUDGES = 60             # looks and nudges at most
+NUDGE_S = 0.4           # each nudge this long, then a look
+NUDGE_SPEED = 50.0      # wheel speed of a nudge
+TURN_PART = 40.0        # wheel speed a full steer adds and takes
+STEER = 1.5             # steer per radian he's off
 
 
 def find_cube(img, bar):
@@ -91,7 +93,12 @@ def where(cam, bar, name, looks=8):
 
 
 class StageRobot(hockey.Robot):
-    """A Brobot moved straight ahead, the way he faces - no turning."""
+    """A Brobot that looks and nudges: each round the RunCam shows where he is, which way he faces and
+    where the cube is; his place is worked out from that look; a short best-guess nudge toward it; look
+    again - rinse and repeat until he's there. Nothing about his wheels is assumed: which way a steer
+    turns him is seen too."""
+
+    sign, flips = 1, 0
 
     def sleep(self):
         """Wheels stopped, then asleep where he is (GOPOD's sleep intent) - he stays put."""
@@ -99,38 +106,32 @@ class StageRobot(hockey.Robot):
         self.send("/api-sdk/release_behavior_control", {})
         self.send("/api-sdk/cloud_intent", {"intent": "intent_system_sleep"})
 
-    def ahead(self, cam, bar, start, facing, cube, mm):
-        """About mm straight ahead of start, the way he faces. The cube in his way: he eases aside just
-        enough to pass beside it (CLEAR_MM from its middle) - a gentle S, so he ends facing ahead. One
-        top-up when the RunCam sees him short. How far he got."""
-        c, s = math.cos(facing), math.sin(facing)
-        along = (cube[0] - start[0]) * c + (cube[1] - start[1]) * s
-        side = -(cube[0] - start[0]) * s + (cube[1] - start[1]) * c  # + the cube is to his left
-        shift = 0.0
-        if 0 < along < mm + 80 and abs(side) < CLEAR_MM:
-            shift = -(CLEAR_MM - side) if side >= 0 else CLEAR_MM + side
-        secs = mm / (LEG_SPEED * REAL_START)
-        k = 0.0
-        if abs(shift) > 3:
-            theta = 2 * math.atan2(abs(shift), mm)
-            k = min(0.5, SLIP_GAP_MM * math.sin(theta) / mm) * (1 if shift > 0 else -1)
-        for turn in (k, -k):  # left wheel slower for a left ease
-            self.wheels(LEG_SPEED * (1 - turn), LEG_SPEED * (1 + turn))
-            time.sleep(secs / 2)
-        self.wheels(0)
-        time.sleep(0.4)
-        pos, _ = where(cam, bar, self.name)
-        if pos is None:
-            return 0.0
-        got = math.hypot(pos[0] - start[0], pos[1] - start[1])
-        if mm - got > FUZZY_MM:
-            self.wheels(LEG_SPEED)
-            time.sleep((mm - got) / (LEG_SPEED * REAL_START))
+    def go(self, cam, bar, place_now):
+        """Nudged onto place_now() (mm, asked afresh each look): True when within FUZZY_MM."""
+        last = None
+        for _ in range(NUDGES):
+            pos, facing = where(cam, bar, self.name)
+            if pos is None or facing is None:
+                print("%s: not in sight - stopped" % self.name)
+                return False
+            place = place_now()
+            dist = math.hypot(place[0] - pos[0], place[1] - pos[1])
+            if dist < FUZZY_MM:
+                return True
+            err = (math.atan2(place[1] - pos[1], place[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
+            if last is not None and abs(last[1]) > 0.2:  # did the last steer turn him the way asked?
+                went = (facing - last[0] + math.pi) % (2 * math.pi) - math.pi
+                self.flips = self.flips + 1 if went * last[1] < 0 and abs(went) > math.radians(4) else 0
+                if self.flips >= 2:
+                    self.sign, self.flips = -self.sign, 0
+            steer = max(-1.0, min(1.0, STEER * err)) * self.sign
+            speed = 0.0 if abs(err) > math.radians(60) else NUDGE_SPEED  # well off: turn where he stands
+            self.wheels(speed - steer * TURN_PART, speed + steer * TURN_PART)
+            time.sleep(NUDGE_S)
             self.wheels(0)
-            time.sleep(0.4)
-            pos, _ = where(cam, bar, self.name)
-            got = math.hypot(pos[0] - start[0], pos[1] - start[1]) if pos else got
-        return got
+            time.sleep(0.15)
+            last = (facing, steer * self.sign)
+        return False
 
 
 def draw(img, bar, seen, cube):
@@ -200,7 +201,23 @@ def main():
         signal.signal(sig, stop_now)
     try:
         if args.go and cam:
-            mm = core.settings("vr_stage").get("ahead_mm", 305)  # about a foot
+            mm = core.settings("vr_stage").get("ahead_mm", 305)  # about a foot out from his charger
+            last = [cube]
+
+            def place_now(start, facing):
+                """About mm out from where he started, the way he faced; the cube there, beside it."""
+                c = find_cube(cam.img, bar)
+                if c is not None:
+                    last[0] = c
+                c = last[0]
+                px, py = start[0] + mm * math.cos(facing), start[1] + mm * math.sin(facing)
+                side = -(c[0] - px) * math.sin(facing) + (c[1] - py) * math.cos(facing)  # + the cube to his left
+                along = (c[0] - px) * math.cos(facing) + (c[1] - py) * math.sin(facing)
+                if abs(along) < CLEAR_MM and abs(side) < CLEAR_MM:
+                    push = -(CLEAR_MM - side) if side >= 0 else CLEAR_MM + side
+                    px, py = px - push * math.sin(facing), py + push * math.cos(facing)
+                return px, py
+
             for name in [n for n in ("Brobot 1", "Brobot 2") if not args.only or n == args.only]:
                 start, facing = where(cam, bar, name)
                 if start is None or facing is None:
@@ -209,10 +226,10 @@ def main():
                 robot = StageRobot(name)
                 robot.hold()
                 robot.charger("off")  # on his charger he drives off it; off it, nothing happens
-                got = robot.ahead(cam, bar, start, facing, cube, mm)
+                ok = robot.go(cam, bar, lambda: place_now(start, facing))
                 robot.sleep()  # he stays there, asleep - awake and let go, his own personality would roam
                 robot = None
-                print("%s: %.0f mm ahead" % (name, got))
+                print("%s: %s" % (name, "there" if ok else "near"))
     except KeyboardInterrupt:
         print("stopped")
     finally:
