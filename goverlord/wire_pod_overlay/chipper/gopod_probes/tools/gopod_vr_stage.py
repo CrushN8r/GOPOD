@@ -87,6 +87,26 @@ def spots(img, bar, seen):
     return {name: spot_by(cube, side) for name, side in sides(seen).items()}, cube
 
 
+class Camera:
+    """The newest frame, read all the time in the background."""
+
+    def __init__(self):
+        self.cap, self.img, self.on = core.open_camera(), None, True
+        self.img = core.one_frame(self.cap)
+        threading.Thread(target=self.run, daemon=True).start()
+
+    def run(self):
+        while self.on:
+            ok, img = self.cap.read()
+            if ok:
+                self.img = img
+
+    def close(self):
+        self.on = False
+        time.sleep(0.2)
+        self.cap.release()
+
+
 def where(cam, bar, name, looks=8):
     """Where he is (mm) and his facing (radians, toward his yellow head), from the newest pictures -
     the first that shows both; his facing None when no picture shows his head, both None when none
