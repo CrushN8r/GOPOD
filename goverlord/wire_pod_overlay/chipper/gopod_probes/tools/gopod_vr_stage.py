@@ -19,15 +19,14 @@ import gopod_vr_core as core
 import gopod_vr_air_hockey as hockey
 
 CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
-ON_SPOT_MM = 25.0       # this near his spot: there
-FACE_DEG = 12.0         # facing his spot within this: drive, else turn
-TAP_SPEED = 60.0        # wheel speed of a turning tap
-TAP_RATE = math.radians(35.0)  # about how fast a tap turns him (the next look corrects it)
-TAP_LEAST_S, TAP_MOST_S = 0.15, 0.8
-LEG_SPEED = 60.0        # wheel speed of a straight leg
-LEG_MM_S = 45.0         # about how far a leg gets him each second
-LEG_LEAST_S, LEG_MOST_S = 0.3, 1.0
-GO_MOST_S = 60.0        # the whole drive at most
+FUZZY_MM = 30.0         # this near his spot: there
+FACE_DEG = 15.0         # facing within this of the way he should: fine
+PARK_TRIES = 4          # looks and moves at most
+LEG_SPEED = 60.0        # wheel speed of his moves, mm/s
+REAL_START = 0.75       # how much of LEG_SPEED he really gets, to start with (then from what he did)
+WHEEL_GAP_MM = 46.0     # between his treads
+TURN_SPEED = 60.0       # wheel speed of a turn on the spot
+TURN_RATE_START = math.radians(35.0)  # how fast that turns him, to start with (then from what he did)
 BODY_BACK_MM = 30.0     # his marker sits on his back, this far behind his middle
 
 
@@ -98,10 +97,12 @@ def where(cam, bar, name, looks=8):
 
 
 class StageRobot(hockey.Robot):
-    """A Brobot driven by what the RunCam sees: turns in short taps until he faces his spot, then short
-    straight legs, looking again after each. Which way a tap turns him is seen, not assumed."""
+    """A Brobot parked by one look from above: from where he is and his facing, one smooth move - a
+    turn only if he's well off the way he should end up facing, then an S-curve, like parallel
+    parking, that ends on his spot facing that way. Another look: close enough (FUZZY_MM), done; else
+    the same again from there, what he really did last time folded in."""
 
-    sign = 1
+    sign, real, rate = 1, REAL_START, TURN_RATE_START
 
     def sleep(self):
         """Wheels stopped, then asleep where he is (GOPOD's sleep intent) - he stays put."""
@@ -109,55 +110,72 @@ class StageRobot(hockey.Robot):
         self.send("/api-sdk/release_behavior_control", {})
         self.send("/api-sdk/cloud_intent", {"intent": "intent_system_sleep"})
 
-    def tap(self, left, secs):
-        """A short turn on the spot, left (counter-clockwise from above) or right."""
-        sgn = self.sign if left else -self.sign
-        self.wheels(-sgn * TAP_SPEED, sgn * TAP_SPEED)
+    def turn_by(self, cam, bar, err, facing):
+        """One turn on the spot by err (radians, counter-clockwise from above when positive); which way
+        and how fast he really turned, from the look after, is used from then on."""
+        sgn = self.sign if err > 0 else -self.sign
+        secs = abs(err) / self.rate
+        self.wheels(-sgn * TURN_SPEED, sgn * TURN_SPEED)
         time.sleep(secs)
         self.wheels(0)
-        time.sleep(0.35)
+        time.sleep(0.4)
+        _, after = where(cam, bar, self.name)
+        if after is not None:
+            went = (after - facing + math.pi) % (2 * math.pi) - math.pi
+            if went * err < 0 and abs(went) > math.radians(5):
+                self.sign = -self.sign
+            elif abs(went) > math.radians(5):
+                self.rate = max(math.radians(15), min(math.radians(120), abs(went) / secs))
 
-    def face(self, cam, bar, want):
-        """Turned on the spot to face want (radians), in taps, looking after each."""
-        for _ in range(12):
-            _, facing = where(cam, bar, self.name)
-            if facing is None:
-                return
-            err = (want - facing + math.pi) % (2 * math.pi) - math.pi
-            if abs(err) <= math.radians(FACE_DEG):
-                return
-            self.tap(err > 0, min(TAP_MOST_S, max(TAP_LEAST_S, abs(err) / TAP_RATE)))
-            _, after = where(cam, bar, self.name)
-            if after is not None:
-                went = (after - facing + math.pi) % (2 * math.pi) - math.pi
-                if went * err < 0 and abs(went) > math.radians(4):
-                    self.sign = -self.sign
+    def s_curve(self, ahead, aside):
+        """ahead mm forward and aside mm to his left (negative: right), ending facing as he started: two
+        equal arcs, the first toward the side, the second back - a parallel park's move."""
+        if abs(aside) < 5:
+            self.wheels(LEG_SPEED)
+            time.sleep(ahead / (LEG_SPEED * self.real))
+            self.wheels(0)
+            return
+        theta = 2 * math.atan2(abs(aside), ahead)
+        r = ahead / (2 * math.sin(theta))
+        k = min(0.9, WHEEL_GAP_MM / (2 * r))
+        secs = r * theta / (LEG_SPEED * self.real)
+        side = 1 if aside > 0 else -1
+        for turn in (side, -side):  # left wheel slower for a left arc
+            self.wheels(LEG_SPEED * (1 - turn * k), LEG_SPEED * (1 + turn * k))
+            time.sleep(secs)
+        self.wheels(0)
 
-    def go_to(self, cam, bar, spot):
-        """Onto his spot (mm): True when within ON_SPOT_MM."""
-        t0 = time.time()
-        while time.time() - t0 < GO_MOST_S:
+    def park(self, cam, bar, spot, want):
+        """Onto his spot (mm) facing want (radians): True when within FUZZY_MM and FACE_DEG."""
+        for _ in range(PARK_TRIES):
             pos, facing = where(cam, bar, self.name)
             if pos is None:
                 print("%s: lost sight of him - stopped" % self.name)
                 return False
-            dist = math.hypot(spot[0] - pos[0], spot[1] - pos[1])
-            if dist < ON_SPOT_MM:
+            c, s = math.cos(want), math.sin(want)
+            ahead = (spot[0] - pos[0]) * c + (spot[1] - pos[1]) * s
+            aside = -(spot[0] - pos[0]) * s + (spot[1] - pos[1]) * c
+            off = (want - facing + math.pi) % (2 * math.pi) - math.pi
+            if math.hypot(ahead, aside) < FUZZY_MM and abs(off) < math.radians(FACE_DEG):
                 return True
-            err = (math.atan2(spot[1] - pos[1], spot[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
-            if abs(err) > math.radians(FACE_DEG):
-                self.tap(err > 0, min(TAP_MOST_S, max(TAP_LEAST_S, abs(err) / TAP_RATE)))
-                _, after = where(cam, bar, self.name)
-                if after is not None:
-                    went = (after - facing + math.pi) % (2 * math.pi) - math.pi
-                    if went * err < 0 and abs(went) > math.radians(4):
-                        self.sign = -self.sign  # he went the other way round: the other way from now on
+            if abs(off) > math.radians(FACE_DEG):
+                self.turn_by(cam, bar, off, facing)
                 continue
-            self.wheels(LEG_SPEED)
-            time.sleep(min(LEG_MOST_S, max(LEG_LEAST_S, dist / LEG_MM_S)))
-            self.wheels(0)
-            time.sleep(0.35)
-        return False
+            if ahead < 2 * abs(aside) or ahead < 30:  # too tight for the S: back up and come in again
+                self.wheels(-LEG_SPEED)
+                time.sleep(max(0.6, (2 * abs(aside) - ahead) / (LEG_SPEED * self.real)))
+                self.wheels(0)
+                time.sleep(0.3)
+                continue
+            self.s_curve(ahead, aside)
+            time.sleep(0.4)
+            after, _ = where(cam, bar, self.name)
+            if after is not None:
+                went = (after[0] - pos[0]) * c + (after[1] - pos[1]) * s
+                if went > 20:
+                    self.real = max(0.4, min(1.3, self.real * went / ahead))
+        pos, facing = where(cam, bar, self.name)
+        return pos is not None and math.hypot(spot[0] - pos[0], spot[1] - pos[1]) < FUZZY_MM
 
 
 def draw(img, bar, seen, places, cube):
@@ -239,9 +257,7 @@ def main():
                 robot.hold()
                 _, start = where(cam, bar, name)
                 robot.charger("off")  # on his charger he drives off it; off it, nothing happens
-                ok = robot.go_to(cam, bar, place)
-                if ok and start is not None:
-                    robot.face(cam, bar, start)  # side by side with the cube, facing as he did on his charger
+                ok = robot.park(cam, bar, place, start if start is not None else 0.0)  # facing as on his charger
                 robot.sleep()  # he stays on his spot, asleep - awake and let go, his own personality would roam
                 robot = None
                 print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
