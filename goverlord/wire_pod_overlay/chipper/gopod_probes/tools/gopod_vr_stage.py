@@ -22,10 +22,12 @@ CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 m
 FUZZY_MM = 30.0         # this near his place: there
 CLEAR_MM = 65.0         # beside the cube: his middle at least this far from its middle
 STAGE_LOG = "~/.gopod_stage_last.log"  # each look and nudge, to read back after a run
-NUDGES = 60             # looks and nudges at most
-NUDGE_S = 0.4           # each nudge this long, then a look
-NUDGE_SPEED = 50.0      # wheel speed of a nudge
-TURN_PART = 40.0        # wheel speed a full steer adds and takes
+MOVES = 2               # moves at most: each a turn toward his place, then one steered drive
+TURNED_DEG = 25.0       # facing his place within this: drive (the steering does the rest)
+TURN_WHEELS = 60.0      # wheel speed turning where he stands
+TURN_LOOK_S = 0.4       # turning: a look this often
+DRIVE_WHEELS = 60.0     # wheel speed of the drive
+TURN_PART = 30.0        # wheel speed a full steer adds and takes
 STEER = 1.5             # steer per radian he's off
 
 
@@ -94,12 +96,11 @@ def where(cam, bar, name, looks=8):
 
 
 class StageRobot(hockey.Robot):
-    """A Brobot that looks and nudges: each round the RunCam shows where he is, which way he faces and
-    where the cube is; his place is worked out from that look; a short best-guess nudge toward it; look
-    again - rinse and repeat until he's there. Nothing about his wheels is assumed: which way a steer
-    turns him is seen too."""
+    """A Brobot moved by what the RunCam sees: where he is, which way he faces and where the cube is - his
+    place worked out from each look. Two moves at most. Nothing about his wheels is assumed: when to
+    stop and which way a turn goes are seen."""
 
-    sign, flips = 1, 0
+    sign = 1
 
     def sleep(self):
         """Wheels stopped, then asleep where he is (GOPOD's sleep intent) - he stays put."""
@@ -108,41 +109,69 @@ class StageRobot(hockey.Robot):
         self.send("/api-sdk/cloud_intent", {"intent": "intent_system_sleep"})
 
     def go(self, cam, bar, place_now):
-        """Nudged onto place_now() (mm, asked afresh each look): True when within FUZZY_MM."""
-        last, log = None, open(os.path.expanduser(STAGE_LOG), "a")
+        """Onto place_now() (mm, asked afresh each look) in MOVES moves at most: each move turns him toward
+        it where he stands, then one drive, steered by the RunCam as he rolls, stopped when it sees him
+        there (or passing it). True when within FUZZY_MM."""
+        log = open(os.path.expanduser(STAGE_LOG), "a")
         log.write("# %s %s\n" % (time.strftime("%H:%M:%S"), self.name))
-        for _ in range(NUDGES):
-            pos, facing = where(cam, bar, self.name)
+
+        def look():
+            pos, facing = where(cam, bar, self.name, looks=3)
             if pos is None or facing is None:
-                log.write("%.1f  not in sight (marker %s)\n" % (time.time(), "seen" if pos else "not seen"))
-                log.close()
-                print("%s: not in sight - stopped" % self.name)
-                return False
+                return None
             place = place_now()
             dist = math.hypot(place[0] - pos[0], place[1] - pos[1])
-            if dist < FUZZY_MM:
-                log.write("there\n")
-                log.close()
-                return True
             err = (math.atan2(place[1] - pos[1], place[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
-            if last is not None and abs(last[1]) > 0.2:  # did the last steer turn him the way asked?
-                went = (facing - last[0] + math.pi) % (2 * math.pi) - math.pi
-                self.flips = self.flips + 1 if went * last[1] < 0 and abs(went) > math.radians(4) else 0
-                if self.flips >= 2:
-                    self.sign, self.flips = -self.sign, 0
-            steer = max(-1.0, min(1.0, STEER * err)) * self.sign
-            speed = 0.0 if abs(err) > math.radians(60) else NUDGE_SPEED  # well off: turn where he stands
-            log.write("%.1f  at %.0f,%.0f facing %.0f  place %.0f,%.0f  off %.0f deg  wheels %.0f,%.0f\n" % (
-                time.time(), pos[0], pos[1], math.degrees(facing), place[0], place[1], math.degrees(err),
-                speed - steer * TURN_PART, speed + steer * TURN_PART))
+            log.write("%.1f  at %.0f,%.0f facing %.0f  place %.0f,%.0f  %.0f mm  off %.0f deg\n" % (
+                time.time(), pos[0], pos[1], math.degrees(facing), place[0], place[1], dist, math.degrees(err)))
             log.flush()
-            self.wheels(speed - steer * TURN_PART, speed + steer * TURN_PART)
-            time.sleep(NUDGE_S)
+            return dist, err, facing
+
+        try:
+            for move in range(MOVES):
+                seen = look()
+                if seen is None:
+                    log.write("not in sight\n")
+                    return False
+                if seen[0] < FUZZY_MM:
+                    log.write("there\n")
+                    return True
+                for _ in range(24):  # the turn toward it, where he stands; which way a turn goes is seen
+                    dist, err, facing = seen
+                    if abs(err) < math.radians(TURNED_DEG):
+                        break
+                    sgn = self.sign if err > 0 else -self.sign
+                    self.wheels(-sgn * TURN_WHEELS, sgn * TURN_WHEELS)
+                    time.sleep(TURN_LOOK_S)
+                    self.wheels(0)
+                    time.sleep(0.15)
+                    seen = look()
+                    if seen is None:
+                        return False
+                    went = (seen[2] - facing + math.pi) % (2 * math.pi) - math.pi
+                    if went * err < 0 and abs(went) > math.radians(8):
+                        self.sign = -self.sign
+                closest, rising = seen[0], 0
+                while True:  # the drive, steered as he rolls
+                    dist, err, _ = seen
+                    if dist < FUZZY_MM or rising >= 2:
+                        break
+                    steer = max(-1.0, min(1.0, STEER * err)) * self.sign * TURN_PART
+                    self.wheels(DRIVE_WHEELS - steer, DRIVE_WHEELS + steer)
+                    seen = look()
+                    if seen is None:
+                        break
+                    rising = rising + 1 if seen[0] > closest + 5 else 0
+                    closest = min(closest, seen[0])
+                self.wheels(0)
+                time.sleep(0.3)
+            seen = look()
+            ok = seen is not None and seen[0] < FUZZY_MM
+            log.write("there\n" if ok else "near\n")
+            return ok
+        finally:
             self.wheels(0)
-            time.sleep(0.15)
-            last = (facing, steer * self.sign)
-        log.close()
-        return False
+            log.close()
 
 
 def draw(img, bar, seen, cube):
