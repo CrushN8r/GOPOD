@@ -404,53 +404,61 @@ sys.exit(0 if d.get('touch_interrupt_off') else 1)
   fi
 }
 
+# _pha0b_menu_key - a folder number as typed or as on disk, its leading zeros dropped (07 and 7 alike), lower case
+_pha0b_menu_key() {
+  local k="${1,,}"
+  k="${k#"${k%%[!0]*}"}"
+  [ -z "$k" ] && [ -n "$1" ] && k="0"
+  printf '%s' "$k"
+}
+
 # pha0b_menu - the song menu pha0b opens
 pha0b_menu() {
   local songs_dir="/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs"
 
   while true; do
-  local -a dir_array
-  local i=1
-  echo "PHA0B_MENU songs on disk:"
+  local -A dir_by_key=()
+  echo "PHA0B_MENU songs on disk, each by its folder number:"
   for d in "$songs_dir"/*/; do
-    local name
+    local name key
     name="$(basename "$d")"
     [ "$name" = "zzz_archives" ] && continue
     [ "$name" = "tools" ] && continue
-    dir_array[$i]="$name"
-    echo "  $i. $name"
-    i=$((i + 1))
+    key="${name%%_*}"
+    [ -z "$key" ] && key="new"
+    dir_by_key[$(_pha0b_menu_key "$key")]="$name"
+    echo "  $key. ${name#"${name%%_*}"_}"
   done
-  local dir_count=$((i - 1))
-  if [ "$dir_count" -eq 0 ]; then
+  if [ "${#dir_by_key[@]}" -eq 0 ]; then
     echo "PHA0B_MENU_BLOCKED no_songs_found dir=$songs_dir"
     return 1
   fi
-
-  local phcal_slot=$((dir_count + 1))
-  echo "  $phcal_slot. PLAYHEAD Calibrations (PHCAL.md)"
-
-  local notation_slot=$((dir_count + 2))
-  echo "  $notation_slot. Song Notation / Score"
+  echo "  p. PLAYHEAD Calibrations (PHCAL.md)"
+  echo "  n. Song Notation / Score"
 
   echo "Please note:"
   echo "  see songs/tools/README.md for the song-tools - run via their own aliases, not from here"
 
   echo "** anything entered outside selection range will exit **"
   local dir_choice
-  dir_choice="$(_pha0b_prompt_range_choice "Pick a song [1-$notation_slot, 0 to exit]: " "$notation_slot" "PHA0B_MENU_BLOCKED")" || return 1
+  read -r -p "Pick a song by its folder number (7 or 07; p, n; Enter to exit): " dir_choice
+  dir_choice="$(_pha0b_menu_key "$dir_choice")"
 
-  if [ "$dir_choice" -eq "$phcal_slot" ]; then
+  if [ "$dir_choice" = "p" ]; then
     ( cd "$(dirname "${BASH_SOURCE[0]}")" && python3 phcal_isolate_001.py )
     continue
   fi
 
-  if [ "$dir_choice" -eq "$notation_slot" ]; then
+  if [ "$dir_choice" = "n" ]; then
     _pha0b_notation_flow
     continue
   fi
 
-  local chosen_dir="${dir_array[$dir_choice]}"
+  if [ -z "$dir_choice" ] || [ -z "${dir_by_key[$dir_choice]}" ]; then
+    echo "PHA0B_MENU_BLOCKED no song numbered '$dir_choice' - exit"
+    return 1
+  fi
+  local chosen_dir="${dir_by_key[$dir_choice]}"
 
   local song=""
   case "$(_song_id_of_dir "$songs_dir/$chosen_dir")" in
