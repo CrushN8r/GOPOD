@@ -21,7 +21,8 @@ import gopod_vr_air_hockey as hockey
 CUBE_ICON_MM = (18.0, 32.0)  # the light square symbol on its top
 CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
 FUZZY_MM = 30.0         # this near his spot: there
-FACE_DEG = 15.0         # facing within this of the way he should: fine
+FACE_DEG = 15.0         # on the way: facing within this of where he heads, no turn first
+DONE_FACE_DEG = 60.0    # on his spot: facing within this of his way, done - no turning on the spot
 PARK_TRIES = 8          # looks and moves at most
 NEAR_MM = 80.0          # this near but not there: straight onto it
 STAGE_MM = 110.0        # not in line with his spot: he first goes this far behind it
@@ -30,6 +31,7 @@ REAL_START = 0.75       # how much of LEG_SPEED he really gets, to start with (t
 TURN_SPEED = 60.0       # wheel speed of a turn on the spot
 TURN_MOST = math.radians(80.0)  # the most of one turn before a look
 TURN_RATE_START = math.radians(35.0)  # how fast that turns him, to start with (then from what he did)
+CUBE_MOVED_MM = 50.0    # keeping the stage: the cube moved this far - not a shaky look - they park again
 CUBE_LOOK_S = 0.7       # keeping the stage: a look at the cube this often
 BODY_BACK_MM = 30.0     # his marker sits on his back, this far behind his middle
 
@@ -159,8 +161,8 @@ class StageRobot(hockey.Robot):
         _, after = where(cam, bar, self.name)
         if after is not None:
             went = (after - facing + math.pi) % (2 * math.pi) - math.pi
-            if went * err < 0 and abs(went) > math.radians(5):
-                self.sign = -self.sign
+            if went * err < 0 and abs(went) > max(math.radians(15), 0.5 * abs(err)):
+                self.sign = -self.sign  # clearly the other way round, not a shaky look
             elif abs(went) > math.radians(5):
                 self.rate = max(math.radians(15), min(math.radians(120), abs(went) / secs))
 
@@ -221,7 +223,7 @@ class StageRobot(hockey.Robot):
             aside = -(spot[0] - pos[0]) * s + (spot[1] - pos[1]) * c
             off = (want - facing + math.pi) % (2 * math.pi) - math.pi
             if math.hypot(ahead, aside) < FUZZY_MM:
-                if abs(off) < math.radians(FACE_DEG):
+                if abs(off) < math.radians(DONE_FACE_DEG):  # there, roughly his way: done, no fussing
                     return True
                 self.turn_by(cam, bar, off, facing)
                 continue
@@ -349,7 +351,7 @@ def main():
                 c = find_cube(cam.img, bar)
                 settled = (settled + [c])[-3:] if c is not None else []
                 still = len(settled) == 3 and max(math.hypot(a[0] - c[0], a[1] - c[1]) for a in settled) < 10
-                if still and math.hypot(c[0] - parked_by[0], c[1] - parked_by[1]) > FUZZY_MM:
+                if still and math.hypot(c[0] - parked_by[0], c[1] - parked_by[1]) > CUBE_MOVED_MM:
                     print("the cube moved - back to their spots")
                     last[0] = c
                     place_all()
