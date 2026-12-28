@@ -21,6 +21,7 @@ CUBE_ICON_MM = (18.0, 32.0)  # the light square symbol on its top
 CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
 FUZZY_MM = 30.0         # this near his place: there
 CLEAR_MM = 65.0         # beside the cube: his middle at least this far from its middle
+STAGE_LOG = "~/.gopod_stage_last.log"  # each look and nudge, to read back after a run
 NUDGES = 60             # looks and nudges at most
 NUDGE_S = 0.4           # each nudge this long, then a look
 NUDGE_SPEED = 50.0      # wheel speed of a nudge
@@ -108,15 +109,20 @@ class StageRobot(hockey.Robot):
 
     def go(self, cam, bar, place_now):
         """Nudged onto place_now() (mm, asked afresh each look): True when within FUZZY_MM."""
-        last = None
+        last, log = None, open(os.path.expanduser(STAGE_LOG), "a")
+        log.write("# %s %s\n" % (time.strftime("%H:%M:%S"), self.name))
         for _ in range(NUDGES):
             pos, facing = where(cam, bar, self.name)
             if pos is None or facing is None:
+                log.write("%.1f  not in sight (marker %s)\n" % (time.time(), "seen" if pos else "not seen"))
+                log.close()
                 print("%s: not in sight - stopped" % self.name)
                 return False
             place = place_now()
             dist = math.hypot(place[0] - pos[0], place[1] - pos[1])
             if dist < FUZZY_MM:
+                log.write("there\n")
+                log.close()
                 return True
             err = (math.atan2(place[1] - pos[1], place[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
             if last is not None and abs(last[1]) > 0.2:  # did the last steer turn him the way asked?
@@ -126,11 +132,16 @@ class StageRobot(hockey.Robot):
                     self.sign, self.flips = -self.sign, 0
             steer = max(-1.0, min(1.0, STEER * err)) * self.sign
             speed = 0.0 if abs(err) > math.radians(60) else NUDGE_SPEED  # well off: turn where he stands
+            log.write("%.1f  at %.0f,%.0f facing %.0f  place %.0f,%.0f  off %.0f deg  wheels %.0f,%.0f\n" % (
+                time.time(), pos[0], pos[1], math.degrees(facing), place[0], place[1], math.degrees(err),
+                speed - steer * TURN_PART, speed + steer * TURN_PART))
+            log.flush()
             self.wheels(speed - steer * TURN_PART, speed + steer * TURN_PART)
             time.sleep(NUDGE_S)
             self.wheels(0)
             time.sleep(0.15)
             last = (facing, steer * self.sign)
+        log.close()
         return False
 
 
