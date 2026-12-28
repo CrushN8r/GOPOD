@@ -74,49 +74,27 @@ def find_bar(img):
     return {"x": int(x), "y": int(y), "w": int(bw), "h": int(bh), "cx": int(x + bw / 2), "cy": int(y + bh / 2)}
 
 
-def find_bar_edge(img, near):
-    """The ruler's bar where it was last saved (near), moved a little: its long top edge - the light
-    table above, its dark bar below - found column by column, so something dark against it (the
-    speaker) doesn't hide it and the lens's curve doesn't break it."""
-    g = cv2.GaussianBlur(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), (5, 5), 0).astype(np.int16)
-    x0, x1 = max(0, near["x"] - 80), min(g.shape[1], near["x"] + near["w"] + 80)
-    y0, y1 = max(0, near["y"] - 80), min(g.shape[0] - 8, near["y"] + 40)
-    drop = g[y0 + 8:y1 + 8, x0:x1] - g[y0:y1, x0:x1]
-    drop[g[y0:y1, x0:x1] <= 140] = 0  # the edge's top is the light table
-    rows = np.argmin(drop, axis=0).astype(np.uint8)
-    ok = cv2.medianBlur((drop.min(axis=0) < -25).astype(np.uint8).reshape(1, -1) * 255, 21).ravel() > 0
-    rows = y0 + cv2.medianBlur(rows.reshape(1, -1), 21).ravel().astype(int)  # a stray column doesn't break it
-    best, a = None, None
-    for x in range(len(rows) + 1):
-        good = x < len(rows) and ok[x] and (a is None or abs(int(rows[x]) - int(rows[x - 1])) <= 3)
-        if good and a is None:
-            a = x
-        elif not good and a is not None:
-            if best is None or x - a > best[1] - best[0]:
-                best = (a, x)
-            a = x if x < len(rows) and ok[x] else None
-    if best is None or best[1] - best[0] < 0.8 * near["w"]:
-        return None
-    a, b = best
-    y = int(np.median(rows[a:b]))
-    return {"x": int(x0 + a), "y": y + 6, "w": int(b - a), "h": near["h"], "cx": int(x0 + (a + b) / 2), "cy": int(y + 6 + near["h"] / 2)}
+def track_wall(img):
+    """The track's long runs of orange and red (not a red piece): a mask."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    wall = (sum(cv2.inRange(hsv, np.array(lo), np.array(hi)) for lo, hi in TRACK_HSV) > 0).astype(np.uint8)
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(wall)
+    return np.isin(labels, [k for k in range(1, n) if stats[k, cv2.CC_STAT_AREA] > 3000])
 
 
 def arena(img, recalibrate=False):
-    """The arena: always the ruler, found in this very frame - the one stable reference. Only when it
-    can't be seen: the saved arena (its edge searched near where it was)."""
-    live = find_bar(img)
-    if live is not None:
-        return live
-    anchor = os.path.expanduser(ANCHOR_FILE)
-    saved = json.load(open(anchor)) if os.path.exists(anchor) and not recalibrate else {}
-    if not saved:
+    """The arena: its middle is the middle of the track's loop, found in this very frame, wherever the
+    desk has it; its size (mm a pixel) from the ruler when it's seen flat, else the saved one."""
+    scale = find_bar(img)
+    if scale is None:
+        anchor = os.path.expanduser(ANCHOR_FILE)
+        scale = json.load(open(anchor)) if os.path.exists(anchor) and not recalibrate else None
+    ys, xs = np.nonzero(track_wall(img))
+    if scale is None or not len(xs):
         return None
-    edge = find_bar_edge(img, saved)
-    bar = dict(saved)
-    if edge:
-        bar["y"], bar["cy"] = edge["y"], edge["y"] + saved["h"] // 2
-    return bar
+    cx, cy = int((xs.min() + xs.max()) / 2), int((ys.min() + ys.max()) / 2)
+    return {"w": scale["w"], "h": scale["h"], "cx": cx, "cy": cy, "x": cx - scale["w"] // 2, "y": cy,
+            "loop": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]}
 
 
 def to_mm(bar, px, py):
@@ -135,23 +113,14 @@ def track_near(img):
 
 
 def stage_area(img, bar):
-    """The stage: row by row, between the track's left and right sides (carried down to the ruler,
-    where the track stops) - a mask."""
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    wall = (sum(cv2.inRange(hsv, np.array(lo), np.array(hi)) for lo, hi in TRACK_HSV) > 0).astype(np.uint8)
-    n, labels, stats, _ = cv2.connectedComponentsWithStats(wall)
-    wall = np.isin(labels, [k for k in range(1, n) if stats[k, cv2.CC_STAT_AREA] > 3000])  # the track's long runs, not a red piece
-    h, w = wall.shape
-    area = np.zeros((h, w), bool)
-    left, right = None, None
-    for y in range(h):
-        xs = np.nonzero(wall[y])[0]
-        l, r = xs[xs < bar["cx"]], xs[xs > bar["cx"]]
-        if len(l) and len(r):
-            left, right = l.max(), r.min()
-        if left is not None and y > 0:
-            area[y, left:right] = True
-    return area
+    """The stage: inside the track's loop (its outline, so a charger over the track stays in) - a
+    mask. The track is the boundary."""
+    wall = track_wall(img)
+    area = np.zeros(wall.shape, np.uint8)
+    pts = cv2.findNonZero(wall.astype(np.uint8))
+    if pts is not None:
+        cv2.fillConvexPoly(area, cv2.convexHull(pts), 1)
+    return area > 0
 
 
 def find_markers(img, bar, markers=None):
@@ -181,10 +150,6 @@ def find_markers(img, bar, markers=None):
                 continue  # outside the track's two sides: off the stage
             if track[int(cy), int(cx)]:
                 continue  # part of the track (its red corners are his red)
-            if "top_mm" in bar and to_mm(bar, cx, cy)[1] > bar["top_mm"] + cfg.get("past_top_mm", 40.0):
-                continue  # beyond the table's far edge: the room
-            if to_mm(bar, cx, cy)[1] < -cfg.get("below_ruler_mm", 80.0):
-                continue  # below the chargers (beside the ruler): off the stage
             if best is None or cv2.contourArea(c) > best[0]:
                 best = (cv2.contourArea(c), cx, cy)
         if best:
@@ -194,7 +159,7 @@ def find_markers(img, bar, markers=None):
 
 def find_facing(img, bar, marker, cfg=None):
     """His facing (radians, 0 along x, pi/2 up the table) from the small piece next to his marker
-    (vr_markers.facing: its hsv, how near; his front is away from it), or None when it isn't seen."""
+    (vr_markers.facing: its hsv, how near; his front is toward it), or None when it isn't seen."""
     f = (cfg if cfg is not None else settings("vr_markers")).get("facing", {})
     if not f or marker is None:
         return None
@@ -215,7 +180,7 @@ def find_facing(img, bar, marker, cfg=None):
     if best is None:
         return None
     bx, by = to_mm(bar, best[1], best[2])
-    return math.atan2(marker[1] - by, marker[0] - bx)  # from the small piece through his marker
+    return math.atan2(by - marker[1], bx - marker[0])  # from his marker through the small piece
 
 
 # ## EOF

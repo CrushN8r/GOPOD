@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """GOPOD's virtual stage - an app on the VR/AR core (gopod_vr_core.py). Each Brobot is spotted by
-his marker (Brobot 1 red, Brobot 2 yellow, vr_markers). His spot on stage (vr_stage): either side
-of the cube when it's near the centre spot (from the ruler, the one fixed reference), else either
+his Lego body (Brobot 1 red, Brobot 2 blue, vr_markers). His spot on stage (vr_stage): either side
+of the cube when it's near the centre spot (the middle of the track's loop), else either
 side of the centre spot with room for the cube between - his own side, no crossing: the one on the
 right-hand charger takes the right spot (not both seen: Brobot 1 right). --go: each in turn, off his charger and driven there, the air hockey's way (short legs,
-small turns, looking again); his facing is the way his marker moves."""
+small turns, looking again); his facing is toward his yellow head, else the way his marker moves."""
 import argparse
 import math
 import os
@@ -86,7 +86,7 @@ class Camera:
 
 def follower(cam, bar, name):
     """frame_pos for the air hockey's drive_path: his marker's spot from the newest frame; his facing
-    (seen["heading"]) from his blue piece, else the way his marker last moved (up the table to start:
+    (seen["heading"]) from his yellow head, else the way his marker last moved (up the table to start:
     on his charger he faces up)."""
     seen = {"heading": math.pi / 2, "pos": None}
 
@@ -96,7 +96,7 @@ def follower(cam, bar, name):
         if p is None:
             return seen["pos"]
         facing = core.find_facing(img, bar, p)
-        if facing is not None:  # his blue piece: his facing, standing still too
+        if facing is not None:  # his yellow head: his facing, standing still too
             seen["heading"], seen["pos"] = facing, p
         elif seen["pos"] is None:
             seen["pos"] = p
@@ -160,7 +160,7 @@ def main():
         return 1
     bar = core.arena(img)
     if bar is None:
-        print("no ruler bar in view - clear anything dark off it")
+        print("no track loop in view, or no saved ruler size - is the track in the picture?")
         return 1
     seen = core.find_markers(img, bar)
     places, cube = spots(img, bar, seen)
