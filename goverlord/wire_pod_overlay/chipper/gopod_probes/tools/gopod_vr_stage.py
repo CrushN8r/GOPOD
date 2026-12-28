@@ -23,6 +23,7 @@ FUZZY_MM = 30.0         # this near his place: there
 CLEAR_MM = 65.0         # beside the cube: his middle at least this far from its middle
 STAGE_LOG = "~/.gopod_stage_last.log"  # each look and nudge, to read back after a run
 MOVES = 2               # moves at most: each a turn toward his place, then one steered drive
+STRAIGHT_DEG = 15.0     # there: facing within this of his charger's way, no straightening
 TURNED_DEG = 25.0       # facing his place within this: drive (the steering does the rest)
 TURN_WHEELS = 60.0      # wheel speed turning where he stands
 TURN_LOOK_S = 0.4       # turning: a look this often
@@ -108,6 +109,33 @@ class StageRobot(hockey.Robot):
         self.send("/api-sdk/release_behavior_control", {})
         self.send("/api-sdk/cloud_intent", {"intent": "intent_system_sleep"})
 
+    def straighten(self, cam, bar, want):
+        """Turned where he stands to face want (radians, as he faced on his charger), when more than
+        STRAIGHT_DEG off; looked at after each bit of turning."""
+        log = open(os.path.expanduser(STAGE_LOG), "a")
+        try:
+            for _ in range(24):
+                pos, facing = where(cam, bar, self.name, looks=3)
+                if facing is None:
+                    return
+                err = (want - facing + math.pi) % (2 * math.pi) - math.pi
+                log.write("%.1f  straighten: facing %.0f  off %.0f deg\n" % (time.time(), math.degrees(facing), math.degrees(err)))
+                if abs(err) < math.radians(STRAIGHT_DEG):
+                    return
+                sgn = self.sign if err > 0 else -self.sign
+                self.wheels(-sgn * TURN_WHEELS, sgn * TURN_WHEELS)
+                time.sleep(min(TURN_LOOK_S, abs(err) / math.radians(60)))
+                self.wheels(0)
+                time.sleep(0.15)
+                _, after = where(cam, bar, self.name, looks=3)
+                if after is not None:
+                    went = (after - facing + math.pi) % (2 * math.pi) - math.pi
+                    if went * err < 0 and abs(went) > math.radians(8):
+                        self.sign = -self.sign
+        finally:
+            self.wheels(0)
+            log.close()
+
     def go(self, cam, bar, place_now):
         """Onto place_now() (mm, asked afresh each look) in MOVES moves at most: each move turns him toward
         it where he stands, then one drive, steered by the RunCam as he rolls, stopped when it sees him
@@ -190,7 +218,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--photo", default="", help="a saved overhead picture instead of the camera (tests)")
     ap.add_argument("--out", default="", help="save the marked picture here")
-    ap.add_argument("--go", action="store_true", help="each Brobot off his charger and straight ahead about a foot - drives the robots")
+    ap.add_argument("--go", action="store_true", help="each Brobot off his charger to his place beside the cube - drives the robots")
     ap.add_argument("--only", default="", choices=["", "Brobot 1", "Brobot 2"], help="drive this Brobot alone")
     args = ap.parse_args()
     cam = None
@@ -229,12 +257,13 @@ def main():
     if args.out:
         cv2.imwrite(args.out, draw(img, bar, seen, cube))
         print("marked: " + args.out)
-    robot = None
+    held = []  # every Brobot GOPOD holds: none roams off while another drives
 
     def stop_now(signum=None, frame=None):
         """Any stop (Ctrl-C, the window closed, killed): his wheels stopped and let go first."""
-        if robot:
-            robot.sleep()  # stopped and asleep: awake and let go, his own personality would roam
+        for r in held:
+            r.sleep()  # stopped and asleep: awake and let go, his own personality would roam
+        held.clear()
         raise KeyboardInterrupt
 
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -265,16 +294,18 @@ def main():
                     continue
                 robot = StageRobot(name)
                 robot.hold()
+                held.append(robot)
                 robot.charger("off")  # on his charger he drives off it; off it, nothing happens
                 ok = robot.go(cam, bar, lambda: place_now(start, facing))
-                robot.sleep()  # he stays there, asleep - awake and let go, his own personality would roam
-                robot = None
+                if ok:
+                    robot.straighten(cam, bar, facing)  # squared up, back to his charger
+                robot.wheels(0)  # held where he is - not let go while the other drives
                 print("%s: %s" % (name, "there" if ok else "near"))
     except KeyboardInterrupt:
         print("stopped")
     finally:
-        if robot:
-            robot.sleep()  # Ctrl-C: stopped and asleep
+        for r in held:
+            r.sleep()  # all done or stopped: each asleep where he is, together
         if cam:
             cam.close()
     return 0
