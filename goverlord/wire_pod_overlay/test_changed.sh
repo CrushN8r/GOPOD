@@ -4,6 +4,8 @@
 #   Go code changed (or never passed here)  -> every test.
 #   Only scripts, sounds or other non-card files changed -> the tests that run scripts, the tests that
 #     name a changed file, and the real-serial check.
+#   A song's own files changed (runtime/songs: its knobs, its story) -> as scripts, plus the tests that
+#     read songs: only the song engine and those read them.
 #   Cards, pages or settings changed         -> every test (they are read all over).
 #   Nothing changed                          -> nothing to run.
 #
@@ -38,8 +40,13 @@ if [ -z "$changed" ]; then
 fi
 
 run=""  # empty: every test
-if [ "$changed" != ALL ] && ! grep -q -E '\.(go|md|txt|json)$|overlay_map\.sh$|build_with_overlay\.sh$' <<< "$changed"; then
+songs_re='^goverlord/runtime/songs/|^goverlord/wire_pod_overlay/chipper/gopod_probes/locks/'  # a song's own files and the locks: read by the song engine and the tests that read songs or name the file
+if [ "$changed" != ALL ] && ! grep -v -E "$songs_re" <<< "$changed" | grep -q -E '\.(go|md|txt|json)$|overlay_map\.sh$|build_with_overlay\.sh$'; then
   names="TestNoRealESNInRepo"
+  # a song's files changed: the tests that read songs
+  if grep -q -E "$songs_re" <<< "$changed"; then
+    names="$names $(awk '/^func Test/ {t=$2; sub(/\(.*/, "", t)} /runtime\/songs|"songs"/ && t {print t}' "$TESTS"/*_test.go)"
+  fi
   # tests that run a script
   names="$names $(awk '/^func Test/ {t=$2; sub(/\(.*/, "", t)} /"python3"|"bash"/ && t {print t}' "$TESTS"/*_test.go)"
   # tests that name a changed file

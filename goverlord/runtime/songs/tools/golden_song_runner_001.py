@@ -1078,6 +1078,11 @@ def play_song_sound(mod, live, song_dir, name, volume, robots=None, tag="GOLDEN"
         print(f"{prefix}{tag}_SOUND {name} seconds={seconds:.2f} sung by {sang} Cozmo(s)", flush=True)
         return {"ok": sang > 0, "mode": "cozmos", "seconds": seconds, "sang": sang}
     settings = load_brobots_settings()
+    if on == "scouts":  # played by both Scouts at once, no echo - not the page
+        played = scouts_play(mod, settings, path, volume_share(volume), {})
+        time.sleep(seconds)
+        print(f"{prefix}{tag}_SOUND {name} seconds={seconds:.2f} played by {played} Scout(s) together", flush=True)
+        return {"ok": played > 0, "mode": "scouts", "seconds": seconds, "played": played}
     rv = settings["reporter_voices"]
     share = volume_share(volume)
     scouts = scouts_echo(mod, settings, name, path, share)
@@ -1095,13 +1100,19 @@ def scouts_echo(mod, settings, name, path, share=1.0):
     sc = settings.get("scouts", {})
     if not mod or name not in sc.get("echo_sounds", []):
         return 0
-    found = scouts_found(settings)
+    return scouts_play(mod, settings, path, share, SONG_EXTRAS.get("scouts_echo_seconds") or sc.get("echo_seconds", {}))  # the song's own, else the settings'
+
+
+def scouts_play(mod, settings, path, share, echo):
+    """Each Scout found plays the sound, its echo seconds (by guard; none - all at once) after the Scout's
+    own lead-in; this waits the lead-in, so a line said now lands with it. Returns how many Scouts play it."""
+    sc = settings.get("scouts", {})
+    found = scouts_found(settings) if mod else []
     if not found:
         return 0
     tool = mod.GOPOD_CHIPPER_ROOT / sc["tool"]
     lead = float(sc.get("lead_in_seconds", 0))
     for guard, addr in found:
-        echo = SONG_EXTRAS.get("scouts_echo_seconds") or sc.get("echo_seconds", {})  # the song's own, else the settings'
         delay = lead + float(echo.get(guard, 0))
         subprocess.Popen(["python3", str(tool), addr, str(path), f"{share:g}", f"{delay:g}"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
