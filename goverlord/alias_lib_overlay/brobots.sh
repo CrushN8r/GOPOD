@@ -1142,7 +1142,7 @@ gostage() {
   esac
 }
 
-# gostage-see - each Brobot by his marker (Brobot 1 red, Brobot 2 yellow), and his spot on stage - no robot touched
+# gostage-see - each Brobot by his marker (Brobot 1 red, Brobot 2 blue), and his spot on stage - no robot touched
 gostage-see() {
   mkdir -p "$_GOPOD_STAGE_DIR"
   "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --out "$_GOPOD_STAGE_DIR/see_$(date +%Y%m%d_%H%M%S).jpg"

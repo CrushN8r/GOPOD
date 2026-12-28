@@ -18,8 +18,17 @@ import numpy as np
 import gopod_vr_core as core
 import gopod_vr_air_hockey as hockey
 
-CUBE_MM = (35.0, 75.0)  # the cube as the camera sees it, its sides
-MOVED_MM = 15.0         # his marker moved this far: the way it went is his facing
+CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
+ON_SPOT_MM = 25.0       # this near his spot: there
+FACE_DEG = 12.0         # facing his spot within this: drive, else turn
+TAP_SPEED = 60.0        # wheel speed of a turning tap
+TAP_RATE = math.radians(35.0)  # about how fast a tap turns him (the next look corrects it)
+TAP_LEAST_S, TAP_MOST_S = 0.15, 0.8
+LEG_SPEED = 60.0        # wheel speed of a straight leg
+LEG_MM_S = 45.0         # about how far a leg gets him each second
+LEG_LEAST_S, LEG_MOST_S = 0.3, 1.0
+GO_MOST_S = 60.0        # the whole drive at most
+BODY_BACK_MM = 30.0     # his marker sits on his back, this far behind his middle
 
 
 def find_cube(img, bar):
@@ -52,15 +61,7 @@ def spots(img, bar, seen):
     if len(sides) == 2 and all(n in seen for n in sides):
         near, far = sorted(sides, key=lambda n: seen[n][1])
         sides = {near: -1, far: 1}
-    return {name: (cube[0], cube[1] + side * st.get("side_mm", 75)) for name, side in sides.items()}, cube
-
-
-def tween(a, b):
-    """The path from A (where he is now) to B (his spot): points between them, one every
-    vr_stage.tween_mm, B last."""
-    step = core.settings("vr_stage").get("tween_mm", 60.0)
-    n = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / step)))
-    return [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(1, n + 1)]
+    return {name: (cube[0] - BODY_BACK_MM, cube[1] + side * st.get("side_mm", 75)) for name, side in sides.items()}, cube
 
 
 class Camera:
@@ -83,35 +84,22 @@ class Camera:
         self.cap.release()
 
 
-def follower(cam, bar, name):
-    """frame_pos for the air hockey's drive_path: his marker's spot from the newest frame; his facing
-    (seen["heading"]) from his yellow head, else the way his marker last moved (up the table to start:
-    on his charger he faces up)."""
-    seen = {"heading": math.pi / 2, "pos": None}
-
-    def frame_pos():
+def where(cam, bar, name, looks=8):
+    """Where he is (mm) and his facing (radians, toward his yellow head), from the newest pictures -
+    the first that shows both; None, None when none do."""
+    for _ in range(looks):
         img = cam.img
         p = core.find_markers(img, bar).get(name)
-        if p is None:
-            return seen["pos"]
-        facing = core.find_facing(img, bar, p)
-        if facing is not None:  # his yellow head: his facing, standing still too
-            seen["heading"], seen["pos"] = facing, p
-        elif seen["pos"] is None:
-            seen["pos"] = p
-        elif math.hypot(p[0] - seen["pos"][0], p[1] - seen["pos"][1]) >= MOVED_MM:
-            going = math.atan2(p[1] - seen["pos"][1], p[0] - seen["pos"][0])
-            seen["heading"] = going + (math.pi if frame_pos.backing else 0.0)
-            seen["pos"] = p
-        return p
-
-    frame_pos.seen, frame_pos.backing = seen, False
-    return frame_pos
+        f = core.find_facing(img, bar, p) if p else None
+        if f is not None:
+            return p, f
+        time.sleep(0.1)
+    return None, None
 
 
 class StageRobot(hockey.Robot):
-    """The air hockey's Brobot; a turn goes the way the camera sees it (sign, measured off his
-    charger), and also turns the facing he's followed by until it's read again."""
+    """A Brobot driven by what the RunCam sees: turns in short taps until he faces his spot, then short
+    straight legs, looking again after each. Which way a tap turns him is seen, not assumed."""
 
     sign = 1
 
@@ -121,9 +109,55 @@ class StageRobot(hockey.Robot):
         self.send("/api-sdk/release_behavior_control", {})
         self.send("/api-sdk/cloud_intent", {"intent": "intent_system_sleep"})
 
-    def turn(self, err):
-        super().turn(self.sign * err)
-        self.frame_pos.seen["heading"] += (err + math.pi) % (2 * math.pi) - math.pi
+    def tap(self, left, secs):
+        """A short turn on the spot, left (counter-clockwise from above) or right."""
+        sgn = self.sign if left else -self.sign
+        self.wheels(-sgn * TAP_SPEED, sgn * TAP_SPEED)
+        time.sleep(secs)
+        self.wheels(0)
+        time.sleep(0.35)
+
+    def face(self, cam, bar, want):
+        """Turned on the spot to face want (radians), in taps, looking after each."""
+        for _ in range(12):
+            _, facing = where(cam, bar, self.name)
+            if facing is None:
+                return
+            err = (want - facing + math.pi) % (2 * math.pi) - math.pi
+            if abs(err) <= math.radians(FACE_DEG):
+                return
+            self.tap(err > 0, min(TAP_MOST_S, max(TAP_LEAST_S, abs(err) / TAP_RATE)))
+            _, after = where(cam, bar, self.name)
+            if after is not None:
+                went = (after - facing + math.pi) % (2 * math.pi) - math.pi
+                if went * err < 0 and abs(went) > math.radians(4):
+                    self.sign = -self.sign
+
+    def go_to(self, cam, bar, spot):
+        """Onto his spot (mm): True when within ON_SPOT_MM."""
+        t0 = time.time()
+        while time.time() - t0 < GO_MOST_S:
+            pos, facing = where(cam, bar, self.name)
+            if pos is None:
+                print("%s: lost sight of him - stopped" % self.name)
+                return False
+            dist = math.hypot(spot[0] - pos[0], spot[1] - pos[1])
+            if dist < ON_SPOT_MM:
+                return True
+            err = (math.atan2(spot[1] - pos[1], spot[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
+            if abs(err) > math.radians(FACE_DEG):
+                self.tap(err > 0, min(TAP_MOST_S, max(TAP_LEAST_S, abs(err) / TAP_RATE)))
+                _, after = where(cam, bar, self.name)
+                if after is not None:
+                    went = (after - facing + math.pi) % (2 * math.pi) - math.pi
+                    if went * err < 0 and abs(went) > math.radians(4):
+                        self.sign = -self.sign  # he went the other way round: the other way from now on
+                continue
+            self.wheels(LEG_SPEED)
+            time.sleep(min(LEG_MOST_S, max(LEG_LEAST_S, dist / LEG_MM_S)))
+            self.wheels(0)
+            time.sleep(0.35)
+        return False
 
 
 def draw(img, bar, seen, places, cube):
@@ -154,17 +188,27 @@ def main():
         os.dup2(os.open(os.devnull, os.O_WRONLY), 2)  # the camera's "Corrupt JPEG data" notes are harmless
         cam = Camera()
         img = cam.img
-    if img is None:
-        print("no picture - is the RunCam plugged in?")
-        return 1
-    bar = core.arena(img)
-    if bar is None:
-        print("no track loop in view, or no saved ruler size - is the track in the picture?")
-        return 1
-    seen = core.find_markers(img, bar)
-    places, cube = spots(img, bar, seen)
-    if cube is None:
-        print("no Vector cube on the stage - set it centre stage")
+    bar = seen = places = cube = None
+    for look in range(1 if args.photo else 6):  # the camera's first pictures can be poor: a few looks
+        if look:
+            time.sleep(0.5)
+            img = cam.img
+        if img is None:
+            continue
+        bar = core.arena(img)
+        if bar is None:
+            continue
+        seen = core.find_markers(img, bar)
+        places, cube = spots(img, bar, seen)
+        if cube is not None:
+            break
+    problem = ("no picture - is the RunCam plugged in?" if img is None else
+               "no track loop in view, or no saved ruler size - is the track in the picture?" if bar is None else
+               "no Vector cube on the stage - set it centre stage" if cube is None else "")
+    if problem:
+        print(problem)
+        if cam:
+            cam.close()
         return 1
     print("the cube: %.0f, %.0f mm" % cube)
     for name, p in places.items():
@@ -192,16 +236,12 @@ def main():
                     print("%s: not seen - skipped" % name)
                     continue
                 robot = StageRobot(name)
-                robot.frame_pos = follower(cam, bar, name)
                 robot.hold()
-                robot.charger("off")  # wherever he is: on his charger he drives off it, off it nothing happens
-                robot.wheels(-hockey.PATH_SPEED)  # back up first (the air hockey's live-proven start): off a wall, a turn takes
-                time.sleep(0.8)
-                robot.wheels(0)
-                time.sleep(0.3)
-                now = core.find_markers(cam.img, bar).get(name) or seen[name]
-                robot.sign = core.settings("vr_stage").get("turn_sign", 1)  # which way his turns go, seen from the camera
-                ok = robot.drive_path(robot.frame_pos, tween(robot.frame_pos() or now, place))
+                _, start = where(cam, bar, name)
+                robot.charger("off")  # on his charger he drives off it; off it, nothing happens
+                ok = robot.go_to(cam, bar, place)
+                if ok and start is not None:
+                    robot.face(cam, bar, start)  # side by side with the cube, facing as he did on his charger
                 robot.sleep()  # he stays on his spot, asleep - awake and let go, his own personality would roam
                 robot = None
                 print("%s: %s" % (name, "on his spot" if ok else "near his spot"))
