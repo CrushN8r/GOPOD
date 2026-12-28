@@ -23,6 +23,7 @@ FUZZY_MM = 30.0         # this near his place: there
 CLEAR_MM = 65.0         # beside the cube: his middle at least this far from its middle
 STAGE_LOG = "~/.gopod_stage_last.log"  # each look and nudge, to read back after a run
 MOVES = 2               # moves at most: each a turn toward his place, then one steered drive
+STAY_LOOK_S = 1.0       # staying: a look at each this often
 STRAIGHT_DEG = 15.0     # there: facing within this of his charger's way, no straightening
 TURNED_DEG = 25.0       # facing his place within this: drive (the steering does the rest)
 TURN_WHEELS = 60.0      # wheel speed turning where he stands
@@ -219,6 +220,7 @@ def main():
     ap.add_argument("--photo", default="", help="a saved overhead picture instead of the camera (tests)")
     ap.add_argument("--out", default="", help="save the marked picture here")
     ap.add_argument("--go", action="store_true", help="each Brobot off his charger to his place beside the cube - drives the robots")
+    ap.add_argument("--stay", action="store_true", help="no driving: held where they are, kept facing forward")
     ap.add_argument("--only", default="", choices=["", "Brobot 1", "Brobot 2"], help="drive this Brobot alone")
     args = ap.parse_args()
     cam = None
@@ -269,6 +271,17 @@ def main():
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, stop_now)
     try:
+        wants = {}
+        if args.stay and cam:
+            forward = math.radians(core.settings("vr_stage").get("face_deg", 0))
+            for name in [n for n in ("Brobot 1", "Brobot 2") if not args.only or n == args.only]:
+                if name not in seen:
+                    print("%s: not seen - skipped" % name)
+                    continue
+                robot = StageRobot(name)
+                robot.hold()
+                held.append(robot)
+                wants[robot] = forward
         if args.go and cam:
             mm = core.settings("vr_stage").get("ahead_mm", 305)  # about a foot out from his charger
             last = [cube]
@@ -300,7 +313,15 @@ def main():
                 if ok:
                     robot.straighten(cam, bar, facing)  # squared up, back to his charger
                 robot.wheels(0)  # held where he is - not let go while the other drives
+                wants[robot] = facing
                 print("%s: %s" % (name, "there" if ok else "near"))
+        if wants:  # they stay: held where they are, squared up again when one turns
+            print("staying, facing forward - Ctrl-C ends")
+            while True:
+                for robot, want in wants.items():
+                    robot.straighten(cam, bar, want)
+                    robot.send("/api-sdk/assume_behavior_control", {"priority": "high"})  # still held
+                time.sleep(STAY_LOOK_S)
     except KeyboardInterrupt:
         print("stopped")
     finally:

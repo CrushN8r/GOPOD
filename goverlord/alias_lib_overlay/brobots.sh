@@ -1133,11 +1133,12 @@ gostage-cam() {
   ffplay -loglevel quiet -window_title "GOPOD stage camera" -f v4l2 -input_format mjpeg -video_size 1920x1080 -vf scale=960:540 "$cam"
 }
 
-# gostage - each Brobot off his charger and onto his spot on stage (either side of the cube, or of the centre spot): [1|2] one alone - drives the robots
+# gostage - each Brobot off his charger to his place beside the cube, then they stay there facing forward (Ctrl-C ends): [1|2] one alone; stay - no driving, held where they are, kept facing forward - drives the robots
 gostage() {
   case "$1" in
     1) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --go --only "Brobot 1" ;;
     2) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --go --only "Brobot 2" ;;
+    stay) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --stay ;;
     *) "$_GOPOD_HOCKEY_PY" "$_GOPOD_VR_STAGE" --go ;;
   esac
 }
