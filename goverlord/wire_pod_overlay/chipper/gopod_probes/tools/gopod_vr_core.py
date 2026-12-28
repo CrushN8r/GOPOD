@@ -123,14 +123,26 @@ def stage_area(img, bar):
     return area > 0
 
 
+def balanced(img, bar):
+    """The picture white-balanced on the stage's own grey table (the brighter half of the stage): the
+    table comes out with no colour, so the room's light doesn't tint the markers."""
+    stage = stage_area(img, bar)
+    grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    if not stage.any():
+        return img
+    table = stage & (grey > np.percentile(grey[stage], 50))
+    ref = np.median(img[table], axis=0).astype(np.float32)
+    return np.clip(img.astype(np.float32) * (ref.mean() / np.maximum(ref, 1.0)), 0, 255).astype(np.uint8)
+
+
 def find_markers(img, bar, markers=None):
-    """Each Brobot's marker (vr_markers: his colour's hsv ranges, a compact piece of size_mm):
+    """Each Brobot's marker (vr_markers: his colour's hsv ranges in the balanced picture, a compact piece of size_mm):
     {name: (x_mm, y_mm)} for each one seen."""
     cfg = markers if markers is not None else settings("vr_markers")
     lo_mm, hi_mm = cfg.get("size_mm", [10, 60])
     fill_min = cfg.get("fill_min", 0.45)
     mm_px = BAR_MM / bar["w"]
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    hsv = cv2.cvtColor(balanced(img, bar), cv2.COLOR_BGR2HSV)
     seen = {}
     track = track_near(img)
     stage = stage_area(img, bar)
@@ -167,7 +179,7 @@ def find_facing(img, bar, marker, cfg=None):
     r = int(f.get("near_mm", 40.0) / mm_px)
     mx, my = int(bar["cx"] + marker[0] / mm_px), int(bar["cy"] - marker[1] / mm_px)
     x0, y0 = max(0, mx - r), max(0, my - r)
-    hsv = cv2.cvtColor(img[y0:my + r, x0:mx + r], cv2.COLOR_BGR2HSV)
+    hsv = cv2.cvtColor(balanced(img, bar)[y0:my + r, x0:mx + r], cv2.COLOR_BGR2HSV)
     mask = np.zeros(hsv.shape[:2], np.uint8)
     for lo, hi in f["hsv"]:
         mask |= cv2.inRange(hsv, np.array(lo), np.array(hi))
