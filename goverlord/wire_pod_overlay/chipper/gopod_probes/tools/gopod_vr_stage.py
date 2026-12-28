@@ -21,11 +21,13 @@ import gopod_vr_air_hockey as hockey
 CUBE_MM = (36.0, 58.0)  # the Vector cube as the camera sees it, its sides (44 mm, 1.75 in)
 FUZZY_MM = 30.0         # this near his spot: there
 FACE_DEG = 15.0         # facing within this of the way he should: fine
-PARK_TRIES = 4          # looks and moves at most
+PARK_TRIES = 8          # looks and moves at most
+NEAR_MM = 80.0          # this near but not there: straight onto it
+STAGE_MM = 110.0        # not in line with his spot: he first goes this far behind it
 LEG_SPEED = 60.0        # wheel speed of his moves, mm/s
 REAL_START = 0.75       # how much of LEG_SPEED he really gets, to start with (then from what he did)
-WHEEL_GAP_MM = 46.0     # between his treads
 TURN_SPEED = 60.0       # wheel speed of a turn on the spot
+TURN_MOST = math.radians(80.0)  # the most of one turn before a look
 TURN_RATE_START = math.radians(35.0)  # how fast that turns him, to start with (then from what he did)
 BODY_BACK_MM = 30.0     # his marker sits on his back, this far behind his middle
 
@@ -97,10 +99,10 @@ def where(cam, bar, name, looks=8):
 
 
 class StageRobot(hockey.Robot):
-    """A Brobot parked by one look from above: from where he is and his facing, one smooth move - a
-    turn only if he's well off the way he should end up facing, then an S-curve, like parallel
-    parking, that ends on his spot facing that way. Another look: close enough (FUZZY_MM), done; else
-    the same again from there, what he really did last time folded in."""
+    """A Brobot parked by a look from above, from wherever he is on the stage: in line behind his spot,
+    one smooth S-curve, like parallel parking, that ends on his spot facing the way he should; anywhere
+    else, first straight to a point behind his spot. Another look after each move: close enough
+    (FUZZY_MM), done; else on from there, what his wheels and turns really did folded in."""
 
     sign, real, rate = 1, REAL_START, TURN_RATE_START
 
@@ -113,6 +115,7 @@ class StageRobot(hockey.Robot):
     def turn_by(self, cam, bar, err, facing):
         """One turn on the spot by err (radians, counter-clockwise from above when positive); which way
         and how fast he really turned, from the look after, is used from then on."""
+        err = max(-TURN_MOST, min(TURN_MOST, err))  # a big turn in pieces: a look between, so none is misread
         sgn = self.sign if err > 0 else -self.sign
         secs = abs(err) / self.rate
         self.wheels(-sgn * TURN_SPEED, sgn * TURN_SPEED)
@@ -137,7 +140,8 @@ class StageRobot(hockey.Robot):
             return
         theta = 2 * math.atan2(abs(aside), ahead)
         r = ahead / (2 * math.sin(theta))
-        k = min(0.9, WHEEL_GAP_MM / (2 * r))
+        gap = 2 * TURN_SPEED * self.real / self.rate  # his treads slip: the gap his turns really show
+        k = min(0.9, gap / (2 * r))
         secs = r * theta / (LEG_SPEED * self.real)
         side = 1 if aside > 0 else -1
         for turn in (side, -side):  # left wheel slower for a left arc
@@ -145,27 +149,54 @@ class StageRobot(hockey.Robot):
             time.sleep(secs)
         self.wheels(0)
 
+    def drive_to(self, cam, bar, point):
+        """Straight to a point (mm): turned to face it, then one straight run."""
+        for _ in range(5):
+            pos, facing = where(cam, bar, self.name)
+            if pos is None:
+                return
+            err = (math.atan2(point[1] - pos[1], point[0] - pos[0]) - facing + math.pi) % (2 * math.pi) - math.pi
+            if abs(err) <= math.radians(FACE_DEG):
+                break
+            self.turn_by(cam, bar, err, facing)
+        else:
+            return
+        dist = math.hypot(point[0] - pos[0], point[1] - pos[1])
+        self.wheels(LEG_SPEED)
+        time.sleep(dist / (LEG_SPEED * self.real))
+        self.wheels(0)
+        time.sleep(0.4)
+        after, _ = where(cam, bar, self.name)
+        if after is not None and dist > 40:
+            went = math.hypot(after[0] - pos[0], after[1] - pos[1])
+            self.real = max(0.4, min(1.3, self.real * went / dist))
+
     def park(self, cam, bar, spot, want):
-        """Onto his spot (mm) facing want (radians): True when within FUZZY_MM and FACE_DEG."""
+        """Onto his spot (mm) facing want (radians), from anywhere on the stage: True when within FUZZY_MM
+        and FACE_DEG. In line behind his spot: the glide in. Anywhere else: first straight to a point
+        STAGE_MM behind his spot, then the glide."""
+        c, s = math.cos(want), math.sin(want)
         for _ in range(PARK_TRIES):
             pos, facing = where(cam, bar, self.name)
             if pos is None:
                 print("%s: lost sight of him - stopped" % self.name)
                 return False
-            c, s = math.cos(want), math.sin(want)
             ahead = (spot[0] - pos[0]) * c + (spot[1] - pos[1]) * s
             aside = -(spot[0] - pos[0]) * s + (spot[1] - pos[1]) * c
             off = (want - facing + math.pi) % (2 * math.pi) - math.pi
-            if math.hypot(ahead, aside) < FUZZY_MM and abs(off) < math.radians(FACE_DEG):
-                return True
-            if abs(off) > math.radians(FACE_DEG):
+            if math.hypot(ahead, aside) < FUZZY_MM:
+                if abs(off) < math.radians(FACE_DEG):
+                    return True
                 self.turn_by(cam, bar, off, facing)
                 continue
-            if ahead < 2 * abs(aside) or ahead < 30:  # too tight for the S: back up and come in again
-                self.wheels(-LEG_SPEED)
-                time.sleep(max(0.6, (2 * abs(aside) - ahead) / (LEG_SPEED * self.real)))
-                self.wheels(0)
-                time.sleep(0.3)
+            if math.hypot(ahead, aside) < NEAR_MM:  # just off: straight onto it, then turned
+                self.drive_to(cam, bar, spot)
+                continue
+            if ahead < 2 * abs(aside) or ahead < 30:  # not in line behind his spot: get there first
+                self.drive_to(cam, bar, (spot[0] - STAGE_MM * c, spot[1] - STAGE_MM * s))
+                continue
+            if abs(off) > math.radians(FACE_DEG):
+                self.turn_by(cam, bar, off, facing)
                 continue
             self.s_curve(ahead, aside)
             time.sleep(0.4)
