@@ -1484,6 +1484,14 @@ _stamped() {
   return "${PIPESTATUS[0]}"
 }
 
+# wavecall [line-up] - the wave call (07_wave_call), live: the six robots nod 1 2 3 4 5 6 5 4 3 2 1, then lift
+# their arms the same way; a Scout flashes its IR light on its beats. Line-up: robot then position, left to right
+# (default 112233445566). The same run as "system-start wave-call" in the chat; "system-stop-runs" stops it.
+wavecall() {
+  GOPOD_LINEUP="${1:-112233445566}" bash "$HOME/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/start_wave_call_from_wirepod_intent_001.sh"
+  echo "wave call started - its log: /tmp/wave_call_live.log"
+}
+
 # cubewave [rounds] - the 4 Cozmo cubes, a wave: each lit solid cyan in turn 1, 2, 3, 4; a pause; each off in
 # turn; a pause; again (global_knobs.json moves.cubewave). Cozmo 1's cubes are first, then Cozmo 2's.
 cubewave() { _stamped _cubewave "$@"; }

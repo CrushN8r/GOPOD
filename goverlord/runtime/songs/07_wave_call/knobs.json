@@ -12,14 +12,16 @@
   "lineup_ask_seconds": 60,
   "lineup_about": "The runner asks which robot stands where, left to right: [robot 1-6][position 1-6] pairs. Robots: 1 Brobot 1, 2 Brobot 2, 3 Cozmo 1 (Git Repo), 4 Cozmo 2 (Cache PYC), 5 Scout 1 (Intel 404 PNFH), 6 Scout 2 (Intel 404 PNFT). Each digit is clamped to 1-6 and the typed digits replace 112233445566 from the left, so the wave is always full. Started from the chat (start wave call), KEYS asks; no answer in lineup_ask_seconds - 112233445566.",
   "wave_about": "One cycle 1 2 3 4 5 6 5 4 3 2 1, twice: nods (a beat of 0.4 s), then arm lifts (a beat of 1.3 s) - each move starts with the next (with_next), so the moves overlap down the line; a beat is at least half a move, so a spot's next move never starts before its last one ends. The move values are phcal's golden nod and arm (moves): a nod of 0.18 s each way at speed 4, an arm lift of 0.5 s each way at speed 3.",
-  "bypass_about": "A spot whose robot can't do the move (a Scout has no head or arm) says the bypass line in its persona's voice instead, sent early_seconds before its beat (the Scout's speaker starts 1.5 s late, plus the voice).",
+  "bypass_about": "A spot whose robot can't do the move (a Scout has no head or arm) flashes its light instead - a Scout's IR (night vision) on for flash_seconds, then off, sent flash_early_seconds before its beat; each Scout's light is off at the run's start. A robot with no light says the bypass line in its persona's voice, sent early_seconds before its beat.",
   "bypass": {
     "line": "{call} bypassed.",
     "calls": {
       "nod": "head-nod",
       "arm_cue": "arm-lift"
     },
-    "early_seconds": 2.0
+    "early_seconds": 2.0,
+    "flash_seconds": 1.0,
+    "flash_early_seconds": 0.2
   },
   "moves": {"nod": {"hold_seconds": 0.18, "speed": 4}, "arm_cue": {"cycles": 1, "hold_seconds": 0.5, "speed": 3}},
   "steps": [

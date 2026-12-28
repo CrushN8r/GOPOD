@@ -507,11 +507,14 @@ def plan_bypass_lines(song):
     """A spot's move its robot can't do (a Scout has no head or arm): its persona says the song's
     bypass line instead ("head-nod bypassed."), sent bypass.early_seconds before its beat - a Scout's
     speaker starts late - from the step in the same section that many seconds before it (pauses are
-    the beats). Returns {anchor step_id: [(delay seconds, bypassed step_id, who, text)]} and the
-    bypassed step_ids."""
+    the beats). A robot with a light (night vision: a Scout's IR) flashes it instead when the song says
+    bypass.flash_seconds, sent bypass.flash_early_seconds before its beat. Returns {anchor step_id:
+    [(delay seconds, bypassed step_id, who, text, light)]} - light: the robot's key, its flash; else
+    None, its line - and the bypassed step_ids."""
     by = song.get("bypass") or {}
     line, calls, early = by.get("line", ""), by.get("calls", {}), float(by.get("early_seconds", 0))
-    if not line:
+    flash = float(by.get("flash_seconds", 0))
+    if not line and not flash:
         return {}, set()
     plan, skipped = {}, set()
     sections = {}
@@ -529,14 +532,55 @@ def plan_bypass_lines(song):
             if not command or note not in calls or not speaker.startswith("spot_"):
                 continue
             bot = robot_commands.robot((song.get("lineup") or {}).get(speaker, ""))
-            if not bot or command in bot["can"] or "say" not in bot["can"]:
+            if not bot or command in bot["can"]:
                 continue
-            want = at[i] - early
+            light = flash and "night vision" in bot["can"]
+            if not light and (not line or "say" not in bot["can"]):
+                continue
+            want = at[i] - (float(by.get("flash_early_seconds", 0)) if light else early)
             j = max([k for k in range(i + 1) if at[k] <= want] or [0])
             plan.setdefault(steps[j]["step_id"], []).append(
-                (max(0.0, want - at[j]), step["step_id"], bot["who"], line.replace("{call}", calls[note])))
+                (max(0.0, want - at[j]), step["step_id"], bot["who"], line.replace("{call}", calls[note]),
+                 bot["key"] if light else None))
             skipped.add(step["step_id"])
     return plan, skipped
+
+
+_LIGHTS = {}  # a robot's key -> when its flashing light goes off; a flash on a lit light keeps it lit longer
+_LIGHTS_LOCK = threading.Lock()
+
+
+def lights_off(song, live):
+    """before the first step: each light the song flashes (a Scout's IR, night vision) starts off."""
+    if not live or not float((song.get("bypass") or {}).get("flash_seconds", 0)):
+        return
+    for key in sorted(set((song.get("lineup") or {}).values())):
+        bot = robot_commands.robot(key)
+        if bot and "night vision" in bot["can"]:
+            done = robot_commands._scout(bot, "night_vision", "off")
+            print(f"LIGHT {bot['name']}: off at the start - {'done' if done.get('ok') else done.get('error')}", flush=True)
+
+
+def flash_light(live, key, seconds):
+    """a robot's light (night vision: a Scout's IR) on for seconds, then off; a flash while it's lit keeps
+    it on until the later end."""
+    bot = robot_commands.robot(key)
+    if not live or not bot:
+        return
+    with _LIGHTS_LOCK:
+        lit = key in _LIGHTS
+        _LIGHTS[key] = max(_LIGHTS.get(key, 0.0), time.time() + seconds)
+    if lit:
+        return
+    robot_commands._scout(bot, "night_vision", "on")
+    while True:
+        with _LIGHTS_LOCK:
+            left = _LIGHTS[key] - time.time()
+            if left <= 0:
+                del _LIGHTS[key]
+                break
+        time.sleep(left)
+    robot_commands._scout(bot, "night_vision", "off")
 
 
 def _serial_and_name(mod, speaker):
@@ -2175,9 +2219,15 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
     cube_light = None  # a wake_sleepy's "cube_ready" (start_cube_light)
     open_cozmo_links(song, live)
     bypass_plan, bypassed = plan_bypass_lines(song)
+    lights_off(song, live)
+    flash_s = float((song.get("bypass") or {}).get("flash_seconds", 0))
     for step in song["steps"]:
         step_id = step["step_id"]
-        for delay, for_step, who, text in bypass_plan.get(step_id, ()):  # said early, to land on its beat
+        for delay, for_step, who, text, light in bypass_plan.get(step_id, ()):  # sent early, to land on its beat
+            if light:
+                print(f"BYPASS {for_step}: {who} flashes its light {flash_s:g} s in {delay:.2f} s", flush=True)
+                threading.Timer(delay, lambda k=light: flash_light(live, k, flash_s)).start()
+                continue
             print(f"BYPASS {for_step}: {who} says {text!r} in {delay:.2f} s", flush=True)
             threading.Timer(delay, lambda w=who, t=text: run_persona_line(mod, live, w, t)).start()
         if step_id in bypassed:

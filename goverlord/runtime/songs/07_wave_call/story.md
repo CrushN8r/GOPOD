@@ -7,7 +7,7 @@
 ---
 
 The robots stand side by side, spots 1 to 6 left to right; who stands where is the `lineup` in
-[knobs.json](knobs.json). One wave cycle runs 1 2 3 4 5 6 5 4 3 2 1. A Scout has no head or arm: on its beat its guard says the move is bypassed ("head-nod bypassed."). A spot with no robot keeps its beat
+[knobs.json](knobs.json). One wave cycle runs 1 2 3 4 5 6 5 4 3 2 1. A Scout has no head or arm: on its beat it flashes its IR light (night vision) on for 1 s, then off; both Scouts' lights are off at the start. A spot with no robot keeps its beat
 empty - the wave goes on.
 
 ---
