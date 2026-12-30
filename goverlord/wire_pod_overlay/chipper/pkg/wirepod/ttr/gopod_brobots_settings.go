@@ -233,6 +233,7 @@ type gopodBrobotsSettingsFile struct {
 		Chapters []struct {
 			Title   string   `json:"title"`
 			Summary string   `json:"summary"`
+			DropIn  bool     `json:"drop_in"` // an outside business: not on the reminders' tour of GOPOD
 			Topics  []string `json:"topics"`
 		} `json:"chapters"`
 		TopicLabels map[string]string `json:"topic_labels"`

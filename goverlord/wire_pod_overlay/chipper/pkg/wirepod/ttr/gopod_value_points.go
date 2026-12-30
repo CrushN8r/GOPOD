@@ -562,7 +562,14 @@ func gopodReminderLineFor(esn, userMessage string) string {
 	var order []string
 	chapterAt := map[string]int{}
 	lastOfChapter := map[string]bool{}
+	outside := map[string]bool{}
 	for ci, c := range ic.Chapters {
+		if c.DropIn { // the tour is GOPOD's own: an outside business is reached by asking about it
+			for _, t := range c.Topics {
+				outside[t] = true
+			}
+			continue
+		}
 		order = append(order, c.Topics...)
 		for _, t := range c.Topics {
 			chapterAt[t] = ci
@@ -616,7 +623,7 @@ func gopodReminderLineFor(esn, userMessage string) string {
 		var next, named []string
 		for ci := chapterAt[current] + 1; ci < len(ic.Chapters) && len(next) < 2; ci++ {
 			c := ic.Chapters[ci]
-			if gopodReminded("chapter:" + c.Title) {
+			if c.DropIn || gopodReminded("chapter:"+c.Title) {
 				continue
 			}
 			for _, t := range c.Topics {
@@ -652,7 +659,7 @@ func gopodReminderLineFor(esn, userMessage string) string {
 		}
 	}
 	seat := func(t string) bool {
-		return !used[t] && !skip[t] && open(t) && ic.TopicLabels[t] != "" && !gopodReminded(t)
+		return !used[t] && !skip[t] && !outside[t] && open(t) && ic.TopicLabels[t] != "" && !gopodReminded(t)
 	}
 	lead := gopodReminderLead(userMessage, seat)
 	for from := current; len(chain) < want; {

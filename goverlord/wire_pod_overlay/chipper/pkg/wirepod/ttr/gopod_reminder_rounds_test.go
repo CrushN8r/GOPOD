@@ -94,3 +94,36 @@ func TestRemindersRideInOrder(t *testing.T) {
 		t.Errorf("more than one turn back in a short ride: %v", list)
 	}
 }
+
+// TestRemindersStayInGOPOD: the reminders tour GOPOD's own chapters - an outside business (a drop-in
+// chapter) is never named, even asked about one, and never offered as the next chapter.
+func TestRemindersStayInGOPOD(t *testing.T) {
+	gopodGameReset("test")
+	defer gopodGameReset("test")
+	ic := gopodBrobotsSettings.Chapters
+	var outside []string
+	for _, c := range ic.Chapters {
+		if !c.DropIn {
+			continue
+		}
+		outside = append(outside, c.Title)
+		for _, topic := range c.Topics {
+			if l := ic.TopicLabels[topic]; l != "" {
+				outside = append(outside, l)
+			}
+		}
+	}
+	if len(outside) == 0 {
+		t.Skip("no drop-in chapters")
+	}
+	for _, q := range []string{"Tell me about the contest", "Tell me about the rig", "What is the Windsor Family Health Team?"} {
+		for i := 0; i < 40; i++ {
+			line := gopodReminderLine(q)
+			for _, o := range outside {
+				if strings.Contains(line, o) {
+					t.Fatalf("asked %q, reminder %d names %q, not GOPOD's own: %q", q, i+1, o, line)
+				}
+			}
+		}
+	}
+}

@@ -105,6 +105,7 @@ type gopodTopicFile struct {
 type gopodChapterFolder struct {
 	Title   string
 	Summary string
+	DropIn  bool // "folder: drop-in" on its chapter card: an outside business, not GOPOD's own
 	Topics  []gopodTopicFile
 }
 
@@ -156,6 +157,8 @@ func gopodReadChaptersFolderFresh() (chapters []gopodChapterFolder, always []gop
 					c.Title = kv[1]
 				case "summary":
 					c.Summary = kv[1]
+				case "folder":
+					c.DropIn = kv[1] == "drop-in"
 				}
 			}
 		}
@@ -493,6 +496,7 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 	type chapterJSON struct {
 		Title   string   `json:"title"`
 		Summary string   `json:"summary"`
+		DropIn  bool     `json:"drop_in"`
 		Topics  []string `json:"topics"`
 	}
 	type snippetJSON struct {
@@ -541,7 +545,7 @@ func gopodApplyChaptersFolder(s *gopodBrobotsSettingsFile) {
 	}
 	var questions []gopodGameQuestion
 	for _, c := range chapters {
-		cj := chapterJSON{Title: c.Title, Summary: c.Summary}
+		cj := chapterJSON{Title: c.Title, Summary: c.Summary, DropIn: c.DropIn}
 		for _, t := range c.Topics {
 			topic(t)
 			topicNames[t.Name] = true
