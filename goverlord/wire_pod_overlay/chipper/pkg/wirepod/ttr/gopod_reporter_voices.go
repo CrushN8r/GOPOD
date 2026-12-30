@@ -963,6 +963,7 @@ func gopodReporterAllLines() []gopodHostLine {
 			}
 		}
 	}
+	add(gopodBrobotsSettings.SignOff.SystemRole, gopodBrobotsSettings.StartRun.Run) // said after LLM Ready
 	if rv.OperatorVoice != "" {
 		for _, text := range gopodRunCommandLines() {
 			add(gopodOperatorVoiceHost, text)
