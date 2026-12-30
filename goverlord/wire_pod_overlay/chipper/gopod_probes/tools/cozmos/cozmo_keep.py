@@ -1240,6 +1240,7 @@ def face_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0, speech=None)
 # how far an eye opens or shuts in one frame, at most (1.0 = all the way): a blink, and the slower
 # falling asleep, waking and sleepy peeks
 EYE_EASE = {"blink": 0.3, "sleepy": 0.08}
+FACE_RESEND = 10  # frames: an unchanged face is sent again after this many (a third of a second)
 
 
 def eyes():
@@ -1298,7 +1299,12 @@ def face():
     """one picture per frame sent, or None to keep the last one: the eyes, and the mouth with the voice;
     a ball shown (show) in their place while it lasts."""
     import random
-    shown, lids, sleepy = None, (1.0, 1.0), False
+    shown, lids, sleepy, since = None, (1.0, 1.0), False, 0
+
+    def fresh(now):  # unchanged pictures are sent again now and then: an animation's end blanks the screen
+        nonlocal since
+        since = 0 if now != shown or since >= FACE_RESEND else since + 1
+        return since == 0
 
     def eased(want, step):  # each eye moves toward how open it should be by step a frame at most: no snaps
         want = want if isinstance(want, tuple) else (want, want)
@@ -1311,7 +1317,7 @@ def face():
             now += (None,)
         if time.time() < SHOW["until"]:
             now = ("show", SHOW["text"])
-            yield show_picture(SHOW["text"]) if now != shown else None
+            yield show_picture(SHOW["text"]) if fresh(now) else None
             shown = now
             continue
         asleep = ASLEEP["shut"] and now[4] is None
@@ -1321,7 +1327,7 @@ def face():
         lids = eased(now[3], EYE_EASE["sleepy" if asleep or sleepy else "blink"])
         sleepy = asleep or (sleepy and lids != before)  # waking: slow until the eyes are open
         now = now[:3] + (lids, now[4])
-        yield face_picture(*now) if now != shown else None
+        yield face_picture(*now) if fresh(now) else None
         shown = now
 
 

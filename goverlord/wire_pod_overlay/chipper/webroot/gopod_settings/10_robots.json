@@ -700,10 +700,6 @@
     "lead_in_seconds": 1.5,
     "volume": 1.5,
     "echo_sounds": [
-      "rattle.wav",
-      "fart1.wav",
-      "fart2.wav",
-      "fart3.wav",
       "danger-will-robinson.wav"
     ],
     "echo_seconds": {
