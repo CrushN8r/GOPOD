@@ -9,6 +9,7 @@
   "sentence_split": "scripted",
   "touch_interrupt_off": true,
   "rattle_on": "page",
+  "rattle_volume": "0%",
   "scouts_echo_seconds": {"Scout 1": 0.25, "Scout 2": 0.5},
   "ball_on_interns": {"cozmo_1": "letter", "cozmo_2": "number", "seconds": 12},
   "llm_warmup": true,

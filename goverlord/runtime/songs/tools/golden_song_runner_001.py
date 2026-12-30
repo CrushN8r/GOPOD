@@ -349,7 +349,7 @@ def load_golden_song(song_dir, control_mod, _seen=None):
     if knobs.get("compose_moves"):
         steps = compose_move_lines(steps)
     SONG_EXTRAS.clear()  # this song's own: its Scouts' echo timing, its ball on the interns
-    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns") if k in knobs})
+    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns", "rattle_volume") if k in knobs})
     return {
         "song_id": knobs.get("song_id", ""),
         "global_tempo": knobs.get("global_tempo", 0.0),
@@ -1168,10 +1168,10 @@ def play_rattle_on_page(mod, live, robots=None, tag="GOLDEN"):
     settings = load_brobots_settings()
     rv = settings["reporter_voices"]
     try:
-        seconds = rattle_wav_seconds()
-        scouts_echo(mod, settings, RATTLE_WAV_PATH.name, RATTLE_WAV_PATH)
+        seconds, share = rattle_wav_seconds(), volume_share(SONG_EXTRAS.get("rattle_volume", ""))  # the song's own rattle volume
+        scouts_echo(mod, settings, RATTLE_WAV_PATH.name, RATTLE_WAV_PATH, share)
         post_countdown(mod, live, seconds, robots)
-        posted = post_chat_line(mod, live, rv["role"], "/gopod_reporter_audio/rattle.wav", robots)
+        posted = post_chat_line(mod, live, rv["role"], "/gopod_reporter_audio/rattle.wav" + (f"#vol={share:g}" if share != 1 else ""), robots)
         time.sleep(seconds + float(rv.get("page_lag_seconds", 0)))
         ok, detail = posted.get("ok", False), ""
     except Exception as exc:  # noqa: BLE001 - a sound, never stops the song
