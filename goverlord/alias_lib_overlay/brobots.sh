@@ -1586,20 +1586,33 @@ gohome() {
   [ "$move" = on ] && [ "$which" = "1 2" ] && robots-all-sleep  # gohome (all): home, then every robot to sleep
 }
 
-# robots-all-sleep [hours] - every robot to sleep: the Brobots asleep on their chargers (Vector's own sleep,
-# held until system-wake-all, or the hours - 3.5 if none - run out), the Cozmos head down, eyes shut.
-# The Scouts have no sleep of their own; they stay as they are.
+# robots-all-sleep [hours] - every robot to sleep: the Brobots in Vector's own sleep on their chargers (his
+# sleepy eyes peeking), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
+# the Cozmos head down, eyes shut. The Scouts have no sleep of their own; they stay as they are.
 _GOPOD_SLEEP_BIN="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
 _GOPOD_SLEEP_DIR="/tmp/gopod_sleep_all"
+_gopod_sleep_tool() {  # the sleep tool, built again when its source is newer
+  [ "$_GOPOD_SLEEP_BIN" -nt "$_GOPOD_SLEEP_BIN.go" ] || bash "${_GOPOD_SLEEP_BIN%/chipper/*}/build_direct_sdk_tool.sh" direct_sdk_robot_sleep_001 >/dev/null || return 1
+  WIREPOD_HOME="$HOME/wire-pod" "$_GOPOD_SLEEP_BIN" "$1" "Brobot1:$(_gopod_robot_serial ESN01)" "Brobot2:$(_gopod_robot_serial ESN02)"
+}
+_gopod_sleep_timer_off() {  # the wake timer of an earlier robots-all-sleep, and any old hold, stopped
+  [ -s "$_GOPOD_SLEEP_DIR/timer" ] && kill "$(cat "$_GOPOD_SLEEP_DIR/timer")" 2>/dev/null
+  rm -f "$_GOPOD_SLEEP_DIR/timer" "$_GOPOD_SLEEP_DIR/signal"
+  pkill -f "^$_GOPOD_SLEEP_BIN sleep"
+}
 robots-all-sleep() {
-  local hours="${1:-3.5}" sig n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i
+  local hours="${1:-3.5}" n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i
   [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "robots-all-sleep [hours]"; return 1; }
-  [ -s "$_GOPOD_SLEEP_DIR/signal" ] && { touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; sleep 3; }  # a sleep already held: its hold ends first
-  pkill -f "^$_GOPOD_SLEEP_BIN sleep" && sleep 2  # a hold that woke them but didn't end lets go, or the new one can't put them to sleep
-  mkdir -p "$_GOPOD_SLEEP_DIR"; sig="$_GOPOD_SLEEP_DIR/wake.$(date +%s%N)"; echo "$sig" > "$_GOPOD_SLEEP_DIR/signal"
-  WIREPOD_HOME="$HOME/wire-pod" setsid nohup "$_GOPOD_SLEEP_BIN" sleep --wait-signal "$sig" --max-wait "$(awk "BEGIN{print $hours*3600}")" \
-    "Brobot1:$(_gopod_robot_serial ESN01)" "Brobot2:$(_gopod_robot_serial ESN02)" > "$_GOPOD_SLEEP_DIR/brobots.log" 2>&1 < /dev/null &
-  echo "Brobots: going to sleep, for up to $hours hours - system-wake-all wakes them"
+  mkdir -p "$_GOPOD_SLEEP_DIR"; _gopod_sleep_timer_off
+  out="$(_gopod_sleep_tool own 2>&1)"
+  for n in 1 2; do
+    case "$out" in
+      *"label=Brobot$n "*status=OK*) echo "Brobot $n: asleep - Vector's own sleep" ;;
+      *) echo "Brobot $n: not asleep ($(grep "label=Brobot$n " <<< "$out" | sed 's/.*status=//'))" ;;
+    esac
+  done
+  ( setsid nohup bash -c "sleep $(awk "BEGIN{print $hours*3600}"); rm -f '$_GOPOD_SLEEP_DIR/timer'; source '$HOME/.gopod_alias_lib/brobots.sh' >/dev/null 2>&1; system-wake-all" > "$_GOPOD_SLEEP_DIR/timer.log" 2>&1 < /dev/null & echo $! > "$_GOPOD_SLEEP_DIR/timer" )
+  echo "Brobots: they wake in $hours hours, or on system-wake-all"
   for n in 1 2; do
     h="$(_cozmo_host "$n")"
     _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $n: its bridge isn't reached"; continue; }
@@ -1614,10 +1627,9 @@ robots-all-sleep() {
 }
 # system-wake-all - the Brobots out of robots-all-sleep's sleep (Vector's own wake); a Cozmo wakes on its next move
 system-wake-all() {
-  [ -s "$_GOPOD_SLEEP_DIR/signal" ] || { echo "nobody is held asleep"; return 0; }
-  touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; rm -f "$_GOPOD_SLEEP_DIR/signal"
+  _gopod_sleep_timer_off
   echo "Brobots: waking up"
-  sleep 3; pkill -f "^$_GOPOD_SLEEP_BIN sleep"  # a hold that woke them but didn't end lets go
+  _gopod_sleep_tool wake | sed 's/^ROBOT_SLEEP_DIRECT /  /'
 }
 # robots-all capture | release - every robot on the persona cards (its "robot: Vector 1" line), each by its body
 # type's profile, _robot_profile_<body> <capture|release> <N>; robots-vectors, robots-cozmos, robots-scouts - one

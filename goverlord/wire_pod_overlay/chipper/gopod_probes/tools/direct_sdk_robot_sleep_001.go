@@ -379,10 +379,32 @@ func assumeControlAndAct(
 	return res
 }
 
+// ownSleep puts each robot into Vector's own sleep (its sleeping behavior, with the sleepy-eye
+// peeks), nothing held: he stays asleep until something wakes him.
+func ownSleep(specs []string) int {
+	code := 0
+	for _, spec := range specs {
+		label, serial, _ := strings.Cut(spec, ":")
+		status := "OK"
+		robot, err := vector.NewWP(serial)
+		if err == nil {
+			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+			_, err = robot.Conn.AppIntent(ctx, &vectorpb.AppIntentRequest{Intent: "intent_system_sleep"})
+			cancel()
+		}
+		if err != nil {
+			status, code = "FAIL:"+err.Error(), 1
+		}
+		fmt.Printf("ROBOT_SLEEP_DIRECT label=%s serial=%s action=own status=%s\n", label, serial, status)
+	}
+	return code
+}
+
 func main() {
 	if len(os.Args) < 3 {
 		fmt.Fprintln(os.Stderr, "usage: direct_sdk_robot_sleep_001 <sleep|wake> [--hold N | --wait-signal PATH [--max-wait N]] [--wake-clip NAME] <label1>:<serial1> [<label2>:<serial2> ...]")
 		fmt.Fprintln(os.Stderr, "       direct_sdk_robot_sleep_001 play [--hold N] [--clip] <name> <label1>:<serial1> [<label2>:<serial2> ...]")
+		fmt.Fprintln(os.Stderr, "       direct_sdk_robot_sleep_001 own <label1>:<serial1> [<label2>:<serial2> ...]")
 		os.Exit(2)
 	}
 	action := os.Args[1]
@@ -470,6 +492,9 @@ specsDone:
 	if len(specs) == 0 {
 		fmt.Fprintln(os.Stderr, "no robots given, want at least one label:serial")
 		os.Exit(2)
+	}
+	if action == "own" {
+		os.Exit(ownSleep(specs))
 	}
 
 	// 2026-08-08 (gopoddirect refactor, PHCAL_SLEEP_HOLD_BARRIER_FIX_001.md's
