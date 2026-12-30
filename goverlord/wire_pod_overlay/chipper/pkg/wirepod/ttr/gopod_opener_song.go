@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"testing"
+	"time"
 
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
@@ -218,7 +220,21 @@ func gopodPlayOpener(steps []gopodOpenerStep, warmed <-chan struct{}) {
 		}
 	}
 	gopodMicCheck()
+	gopodStartRun()
 	gopodTourLoopStart()
+}
+
+// gopodStartRun: the start run (start_run.run) after LLM Ready - the system voice says it, then it runs as if
+// typed (never in a test).
+func gopodStartRun() {
+	run := strings.TrimSpace(gopodBrobotsSettings.StartRun.Run)
+	if run == "" || testing.Testing() {
+		return
+	}
+	GopodSystemSayHeard(run, time.Minute)
+	if !gopodRunTypedCommand(gopodBrobotESN("Brobot 1"), run) {
+		logger.Println("GOPOD_START_RUN no run for: " + run)
+	}
 }
 
 // gopodVolumePercent: a volume knob as a share of the master (chat_audio.volume) - 1 for "" or

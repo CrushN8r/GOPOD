@@ -709,7 +709,11 @@ func gopodReporterReadsOperator(text, how, to string) {
 	if gopodReporterVoice(gopodOperatorVoiceHost) != "" {
 		host = gopodOperatorVoiceHost
 	}
-	for _, from := range rv.ReadLinesFrom {
+	lines := rv.ReadLinesFrom
+	if visitor := strings.TrimPrefix(how, gopodVisitorHowPrefix); visitor != how && gopodReporterVoice(visitor) != "" {
+		host, lines = visitor, []string{how} // a visitor with a voice reads his own line
+	}
+	for _, from := range lines {
 		if from == how {
 			if gopodMicVoiceSay(host, text) {
 				return

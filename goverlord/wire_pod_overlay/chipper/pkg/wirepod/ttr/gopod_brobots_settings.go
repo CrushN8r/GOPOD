@@ -434,16 +434,18 @@ type gopodBrobotsSettingsFile struct {
 		WorseText   string `json:"worse_text"`
 	} `json:"startup_audit"`
 	TourLoop struct {
-		On               bool     `json:"on"`
-		WaitSeconds      float64  `json:"wait_seconds"`
-		Start            string   `json:"start"`
-		StartWaitSeconds float64  `json:"start_wait_seconds"`
-		IntroText        string   `json:"intro_text"`
-		Asker            string   `json:"asker"`
-		To               string   `json:"to"`
-		StopWords        []string `json:"stop_words"`
-		StoppedText      string   `json:"stopped_text"`
+		On          bool     `json:"on"`
+		WaitSeconds float64  `json:"wait_seconds"`
+		IntroText   string   `json:"intro_text"`
+		Asker       string   `json:"asker"`
+		To          string   `json:"to"`
+		StopWords   []string `json:"stop_words"`
+		StoppedText string   `json:"stopped_text"`
 	} `json:"tour_loop"`
+	// StartRun (start_run): the run after the opener's LLM Ready - the system voice says it, then it runs.
+	StartRun struct {
+		Run string `json:"run"`
+	} `json:"start_run"`
 	Game struct {
 		Rules      string         `json:"rules"`
 		WinText    string         `json:"win_text"`

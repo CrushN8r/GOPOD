@@ -16,10 +16,12 @@
 2. summary_text: {found} of {total} game questions find their card first; {misses} miss, {ties} tied, {no_words} cards with no words line
 3. worse_text: {who}'s start-up check: {more} more game questions miss their card than before - the list is in the session folder
 
+## Start run (start_run)
+1. run: robots-all-sleep
+
 ## Tour loop (tour_loop)
-1. start: robots-all-sleep
-2. intro_text: Now that you're here, you can GOPOD Yourself! Lol
-3. stopped_text: Tour stopped.
+1. intro_text: Now that you're here, you can GOPOD Yourself! Lol
+2. stopped_text: Tour stopped.
 
 ## Value points (value_points)
 1. score_text: Topics {topics} of {topics_total} · Value Points {points} of {points_total} · Easter Eggs {eggs} of {eggs_total}

@@ -12,8 +12,8 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
-// The tour loop (tour_loop in 09_the_game.json): after the opener's LLM Ready, the game leads the
-// visitor through GOPOD by itself. A quiet wait, then the start run (Brobots Ready); then Brobot 1's
+// The tour loop (tour_loop in 09_the_game.json), when on: after the opener's LLM Ready and its start
+// run, the game leads the visitor through GOPOD by itself. A quiet wait, then Brobot 1's
 // intro and his first reminder; then, after every quiet wait, the asker (GEMMA) asks Brobot 1 the next
 // stop of the tour - its card's own first ask - until every stop is reached (gopodGameAllRevealed).
 // A visitor's line is answered first and the wait starts over; stop run ends the loop.
@@ -41,21 +41,8 @@ func gopodTourLoop() {
 	}
 	esn := gopodBrobotESN(to)
 	logger.Println("GOPOD_TOUR_LOOP starts")
-	runs := gopodRunsStarted.Load()
 	if !gopodTourLoopQuiet(wait) {
 		return
-	}
-	if gopodRunsStarted.Load() != runs { // a song played meanwhile (duo-reboot's Brobots Ready): that was the start
-		logger.Println("GOPOD_TOUR_LOOP a run already played - no start run")
-	} else if start := strings.TrimSpace(tl.Start); start != "" {
-		if gopodRunTypedCommand(esn, start) {
-			gopodTourLoopRunDone(gopodSecondsToDuration(tl.StartWaitSeconds))
-		} else {
-			logger.Println("GOPOD_TOUR_LOOP no run for: " + start)
-		}
-		if gopodTourLoopStop.Load() {
-			return
-		}
 	}
 	intro := strings.TrimSpace(tl.IntroText)
 	if rem := gopodReminderLineFor(esn, ""); rem != "" {
@@ -152,17 +139,6 @@ func gopodTourLoopQuiet(wait time.Duration) bool {
 		} else if time.Since(since) >= wait {
 			return true
 		}
-		time.Sleep(300 * time.Millisecond)
-	}
-}
-
-// gopodTourLoopRunDone: waits for the start run to begin (up to most) and then to end.
-func gopodTourLoopRunDone(most time.Duration) {
-	end := time.Now().Add(most)
-	for !gopodRunActive() && time.Now().Before(end) && !gopodTourLoopStop.Load() {
-		time.Sleep(300 * time.Millisecond)
-	}
-	for gopodRunActive() && !gopodTourLoopStop.Load() {
 		time.Sleep(300 * time.Millisecond)
 	}
 }
