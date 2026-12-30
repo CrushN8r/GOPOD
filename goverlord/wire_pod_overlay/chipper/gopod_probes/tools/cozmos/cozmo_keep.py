@@ -940,6 +940,44 @@ NAP.update({"sleep_after": 60.0, "sleep": -0.4})
 ASLEEP = {"shut": False, "eyes": (0.1, 0.1), "at": None}  # shut: asleep, nothing else going on; eyes: how far each is open; at: where a peek looks
 
 
+SOUND = {"pcm": None}  # the samples of what it is playing, so a second sound mixes in instead of waiting
+
+
+def sound_samples(path):
+    """a sound file's samples at the rate a Cozmo plays (pycozmo's own loading, kept as samples)."""
+    import wave
+    import numpy as np
+    from pycozmo import audio
+    with wave.open(path) as w:
+        raw = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+        mixed = raw.reshape(-1, w.getnchannels()).mean(axis=1)
+        return audio._resample(mixed, w.getframerate()).astype(np.float32)
+
+
+def mix_play(cli, pcm):
+    """the sound added to what it is playing now, sample by sample (both heard at once); returns its seconds."""
+    import numpy as np
+    import pycozmo
+    from pycozmo import audio
+    per = round(audio.SAMPLE_RATE / pycozmo.robot.FRAME_RATE)  # samples a frame sends
+    q = cli.anim_controller.queue
+    with q.lock:
+        left = sum(1 for x in q.audio_queue if x is not None)
+    old = SOUND["pcm"]
+    tail = old[len(old) - left * per:] if old is not None and left else np.zeros(0, np.float32)
+    mix = np.zeros(max(len(tail), len(pcm)), np.float32)
+    mix[:len(tail)] += tail
+    mix[:len(pcm)] += pcm
+    mix = np.clip(np.rint(mix), -32768, 32767)
+    pkts = audio.encode_pcm(mix.astype(np.int16))
+    with q.lock:
+        gone = left - sum(1 for x in q.audio_queue if x is not None)  # sent while this was mixed
+        q.audio_queue.clear()
+        q.audio_queue.extend(pkts[max(0, gone):])
+    SOUND["pcm"] = mix[max(0, gone) * per:]
+    return len(pcm) / audio.SAMPLE_RATE
+
+
 def head_up(cli):
     """The head raised to at least level, when it is lower."""
     angle = getattr(cli, "head_angle", None)
@@ -954,11 +992,14 @@ def do(cli, what, arg=()):
         head_up(cli)
     if what == "play":
         cli.set_volume(VOLUME)
-        sound, speech = pycozmo.audio.load_wav(arg[0]), mouth_frames(*arg)
+        speech = mouth_frames(*arg)
         SPEECH.extend(speech)  # with the sound: each frame sends one slice of it and one picture
-        cli.anim_controller.play_audio(sound)
-        try:
-            cli.wait_for(pycozmo.event.EvtAudioCompleted, timeout=120)
+        seconds = mix_play(cli, sound_samples(arg[0]))
+        try:  # its own length: a longer sound it was mixed into goes on after it
+            end = time.time() + seconds
+            time.sleep(0.3)  # the first frame out
+            while time.time() < end and cli.anim_controller.playing_audio:
+                time.sleep(0.05)
         finally:
             SPEECH.clear()
     elif what == "mouth":  # the eight shapes, to look at
@@ -1087,6 +1128,10 @@ def do(cli, what, arg=()):
         if frames is None:
             return "COZMO_NO_ANIM " + arg[0]
         if what == "anim":
+            track = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anims", arg[1] + ".wav")
+            if os.path.exists(track):  # the clip's own sounds (cozmo_clip_sound.py), mixed with any playing
+                cli.set_volume(VOLUME)
+                mix_play(cli, sound_samples(track))
             play_animation(cli, frames)
     else:
         raise ValueError("no such move: " + what)

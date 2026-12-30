@@ -109,6 +109,11 @@ def ready_animation(bot, token):
     clip, cz, bridge = cozmo_clip(token), settings()["cozmos"], address(bot)
     if not clip or not bridge:
         return None
+    track = Path(os.path.expanduser(cz["anims"])) / f"{clip[-1]}.wav"  # the clip's own sounds (cozmo_clip_sound.py)
+    if track.is_file():
+        there = shlex.quote(f"{cz['remote_dir']}/anims/{track.name}")
+        subprocess.run(cozmo_ssh(bridge) + [f"mkdir -p {cz['remote_dir']}/anims; test -s {there} || cat > {there}"],
+                       input=track.read_bytes(), capture_output=True, timeout=30)
     done = _cozmo(bot, "anim_ready", *clip)
     if "COZMO_NO_ANIM" in done.get("error", ""):
         try:
