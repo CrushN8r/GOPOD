@@ -381,8 +381,14 @@ func assumeControlAndAct(
 
 // ownSleep puts each robot into Vector's own sleep (its sleeping behavior, with the sleepy-eye
 // peeks), nothing held: he stays asleep until something wakes him.
+// ownReleaseSettle: a Brobot just let go (robots-all-sleep's release) still runs GOPOD's control for a
+// moment, and drops a sleep asked for in it ("pending for 3 ticks, forcing a clear") - the ask waits
+// for the let-go to finish.
+const ownReleaseSettle = 2 * time.Second
+
 func ownSleep(specs []string) int {
 	code := 0
+	time.Sleep(ownReleaseSettle)
 	for _, spec := range specs {
 		label, serial, _ := strings.Cut(spec, ":")
 		status := "OK"

@@ -24,9 +24,10 @@ func TestExperienceRunLines(t *testing.T) {
 	gopodChatFeed.Lock()
 	gopodChatFeed.events = []gopodChatFeedEvent{
 		{Who: "Brobot 1", Text: "Before the run.", TimeMS: at(0)},
-		{Who: "Goverlord", Text: "generating:lit:/x.wav|We here, are " + b.RunMarker + " Ready", TimeMS: at(100)},
-		{Who: gopodBrobotsSettings.BingoBall.Role, Text: "B-1", TimeMS: at(105)},
-		{Who: "Brobot 2", Text: "B-1?" + gopodBrobotsSettings.ScriptedSplit.SegmentMarker + "That's true! I be, the one!", TimeMS: at(106)},
+		{Who: "Brobot 1", Text: "The " + b.RunMarker + " was never played - outside any run.", TimeMS: at(20)},
+		{Who: "Goverlord", Text: "generating:lit:/x.wav|We here, are " + b.RunMarker + " Ready", TimeMS: at(100), Run: "Bingo Test Live"},
+		{Who: gopodBrobotsSettings.BingoBall.Role, Text: "B-1", TimeMS: at(105), Run: "Bingo Test Live"},
+		{Who: "Brobot 2", Text: "B-1?" + gopodBrobotsSettings.ScriptedSplit.SegmentMarker + "That's true! I be, the one!", TimeMS: at(106), Run: "Bingo Test Live"},
 		{Who: "Operator", Text: "system-start bingo-test", TimeMS: at(107)},
 		{Who: "Brobot 1", Text: "Long after the run.", TimeMS: at(100 + 10*int(b.RunGapSeconds+5))},
 	}
@@ -40,7 +41,7 @@ func TestExperienceRunLines(t *testing.T) {
 			t.Errorf("missing %q in:\n%s", want, got)
 		}
 	}
-	for _, not := range []string{"Before the run", "Long after", "system-start bingo-test", ".wav"} {
+	for _, not := range []string{"Before the run", "never played", "Long after", "system-start bingo-test", ".wav"} {
 		if strings.Contains(got, not) {
 			t.Errorf("%q should be left out:\n%s", not, got)
 		}

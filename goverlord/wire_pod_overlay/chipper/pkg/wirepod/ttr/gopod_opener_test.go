@@ -18,7 +18,10 @@ func TestOpenerPlaysOffTheSongBefore(t *testing.T) {
 		gopodExperiencePlayedAt.Delete("fart_joke")
 	}()
 	var prompts []string
-	gopodOllamaAsk = func(prompt string, _ int, _ float64) string { prompts = append(prompts, prompt); return "\"Payback time, bro.\"" }
+	gopodOllamaAsk = func(prompt string, _ int, _ float64) string {
+		prompts = append(prompts, prompt)
+		return "\"Payback time, bro.\""
+	}
 	var said []string
 	gopodOpenerSayLine = func(who, line string) { said = append(said, who+": "+line) }
 	find := func(name string) *gopodExperience {

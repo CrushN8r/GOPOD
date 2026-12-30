@@ -29,11 +29,15 @@ func TestNapExperienceChain(t *testing.T) {
 	if gopodExperienceInMemory(nap) == false && (len(no) == 0 || !strings.Contains(no[0], "not played")) {
 		t.Errorf("before the nap: %q", no)
 	}
-	gopodExperienceMarkPlayed("Operator", nap.RunMarker)
+	gopodExperienceMarkPlayed("Operator", nap.RunMarker, "Start Baby Brobots")
 	if flag.Load() {
 		t.Error("the operator's line counted as the nap")
 	}
-	gopodExperienceMarkPlayed("Narrator", "Cupped in my hands,|are a pair of sleepy robots.")
+	gopodExperienceMarkPlayed("Narrator", "Cupped in my hands,|are a pair of sleepy robots.", "")
+	if flag.Load() {
+		t.Error("the nap's words outside its run counted as the nap")
+	}
+	gopodExperienceMarkPlayed("Narrator", "Cupped in my hands,|are a pair of sleepy robots.", "Start Baby Brobots")
 	yes := gopodExperienceFacts(gopodBrobot1ESN, q)
 	if !flag.Load() || len(yes) < 2 || !strings.Contains(yes[0], "you played it") || yes[1] != strings.TrimSpace(nap.Takes["Brobot 1"]) {
 		t.Errorf("after the nap: played, then his take %q", yes)

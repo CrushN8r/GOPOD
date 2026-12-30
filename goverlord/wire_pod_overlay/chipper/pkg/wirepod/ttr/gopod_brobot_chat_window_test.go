@@ -94,9 +94,9 @@ func TestSharedBrobotChatSnapshotsBingoRuns(t *testing.T) {
 	savedEvents := gopodChatFeed.events
 	gopodChatFeed.events = []gopodChatFeedEvent{
 		{ID: 1, Who: "Brobot 1", Text: "go search: GOPOD is a stage", TimeMS: now.Add(-6 * time.Minute).UnixMilli()},
-		{ID: 2, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-5 * time.Minute).UnixMilli()},
-		{ID: 3, Who: "Brobot 1", Text: "Bingo ball captured. Number B-1!", TimeMS: now.Add(-5*time.Minute + 10*time.Second).UnixMilli()},
-		{ID: 4, Who: "Brobot 2", Text: "Wait!", TimeMS: now.Add(-5*time.Minute + 20*time.Second).UnixMilli()},
+		{ID: 2, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-5 * time.Minute).UnixMilli(), Run: "Bingo Test Live"},
+		{ID: 3, Who: "Brobot 1", Text: "Bingo ball captured. Number B-1!", TimeMS: now.Add(-5*time.Minute + 10*time.Second).UnixMilli(), Run: "Bingo Test Live"},
+		{ID: 4, Who: "Brobot 2", Text: "Wait!", TimeMS: now.Add(-5*time.Minute + 20*time.Second).UnixMilli(), Run: "Bingo Test Live"},
 	}
 	gopodChatFeed.Unlock()
 	defer func() { gopodChatFeed.Lock(); gopodChatFeed.events = savedEvents; gopodChatFeed.Unlock() }()
@@ -136,8 +136,8 @@ func TestSharedBrobotChatKeepsMaxQuestionsAndTheBingoSnapshot(t *testing.T) {
 	gopodChatFeed.Lock()
 	savedEvents := gopodChatFeed.events
 	gopodChatFeed.events = []gopodChatFeedEvent{
-		{ID: 1, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-90 * time.Minute).UnixMilli()},
-		{ID: 2, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-70 * time.Minute).UnixMilli()},
+		{ID: 1, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-90 * time.Minute).UnixMilli(), Run: "Bingo Test Live"},
+		{ID: 2, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-70 * time.Minute).UnixMilli(), Run: "Bingo Test Live"},
 	}
 	gopodChatFeed.Unlock()
 	defer func() { gopodChatFeed.Lock(); gopodChatFeed.events = savedEvents; gopodChatFeed.Unlock() }()
@@ -185,8 +185,8 @@ func TestBingoExperienceOneLine(t *testing.T) {
 	}
 	gopodChatFeed.Lock()
 	gopodChatFeed.events = []gopodChatFeedEvent{
-		{ID: 1, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-5 * time.Minute).UnixMilli()},
-		{ID: 2, Who: "Brobot 1", Text: "Bingo ball captured. Number B-1!", TimeMS: now.Add(-5*time.Minute + 10*time.Second).UnixMilli()},
+		{ID: 1, Who: "Operator", Text: "Bingo Test Live", TimeMS: now.Add(-5 * time.Minute).UnixMilli(), Run: "Bingo Test Live"},
+		{ID: 2, Who: "Brobot 1", Text: "Bingo ball captured. Number B-1!", TimeMS: now.Add(-5*time.Minute + 10*time.Second).UnixMilli(), Run: "Bingo Test Live"},
 	}
 	gopodChatFeed.Unlock()
 	yes := gopodExperienceFacts(gopodBrobot1ESN, q)
@@ -237,6 +237,14 @@ func TestBingoPlayedFlag(t *testing.T) {
 	if gopodBingoPlayed.Load() {
 		t.Fatal("the operator's own words set the flag")
 	}
+	GopodChatFeedAdd("Brobot 1", "The Bingo Test was never played.")
+	if gopodBingoPlayed.Load() {
+		t.Fatal("a Brobot's answer outside the song set the flag")
+	}
+	gopodSession.Lock()
+	gopodSession.run = &gopodRun{Name: "Bingo Test Live", Kind: "song"}
+	gopodSession.Unlock()
+	defer func() { gopodSession.Lock(); gopodSession.run = nil; gopodSession.Unlock() }()
 	GopodChatFeedAdd("Brobot 1", "Bingo Test Begins. Round 1!")
 	if !gopodBingoPlayed.Load() {
 		t.Fatal("the song's line did not set the flag")

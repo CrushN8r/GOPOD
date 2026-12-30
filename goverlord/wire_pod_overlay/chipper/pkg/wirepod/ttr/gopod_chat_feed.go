@@ -34,6 +34,7 @@ type gopodChatFeedEvent struct {
 	Text   string `json:"text"`
 	TimeMS int64  `json:"time_ms"`
 	Turn   int64  `json:"turn,omitempty"`
+	Run    string `json:"run,omitempty"` // the song run it was said in (its check-in name), "" outside a song
 }
 
 var gopodChatFeed = struct {
@@ -258,13 +259,17 @@ func gopodChatFeedAddEventAs(who, to, toAs, by, via, text string, turn int64) {
 		return
 	}
 	text = gopodStrikeExpletives(text)
-	gopodExperienceMarkPlayed(who, text)
+	run := ""
+	if r, ok := gopodRunNow(); ok && r.Kind == "song" {
+		run = r.Name
+	}
+	gopodExperienceMarkPlayed(who, text, run)
 	if strings.HasPrefix(text, "/gopod_reporter_audio/") && strings.HasSuffix(text, ".wav") {
 		go gopodVoiceUsed(strings.TrimPrefix(text, "/gopod_reporter_audio/"))
 	}
 	gopodChatFeed.Lock()
 	gopodChatFeed.next++
-	event := gopodChatFeedEvent{ID: gopodChatFeed.next, Who: who, To: to, By: by, Via: via, Text: text, TimeMS: time.Now().UnixMilli(), Turn: turn}
+	event := gopodChatFeedEvent{ID: gopodChatFeed.next, Who: who, To: to, By: by, Via: via, Text: text, TimeMS: time.Now().UnixMilli(), Turn: turn, Run: run}
 	if toAs == "" {
 		toAs = gopodPersonaShown(to)
 	}

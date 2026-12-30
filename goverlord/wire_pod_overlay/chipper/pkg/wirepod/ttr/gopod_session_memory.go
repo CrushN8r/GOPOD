@@ -362,7 +362,7 @@ func gopodSharedBrobotChatFor(ask string, saidBy bool) []openai.ChatCompletionMe
 		prev = at
 		if inRun < 0 {
 			for x, exp := range exps {
-				if exp.RunMarker != "" && exp.SnapshotNote != "" && strings.Contains(e.Text, exp.RunMarker) {
+				if exp.SnapshotNote != "" && gopodExperienceMarkerLine(exp, e.Text, e.Run) {
 					inRun, saw[x], last[x] = x, true, at
 					break
 				}

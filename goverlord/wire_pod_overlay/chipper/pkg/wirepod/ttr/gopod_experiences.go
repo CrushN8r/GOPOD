@@ -73,14 +73,15 @@ func gopodIsBingoQuestion(userMessage string) bool {
 	return gopodIsExperienceQuestion(&gopodBrobotsSettings.Bingo, userMessage)
 }
 
-// gopodExperienceMarkPlayed: a performed line holding an experience's run_marker means it has been
-// played (gopod_chat_feed.go).
-func gopodExperienceMarkPlayed(who, text string) {
+// gopodExperienceMarkPlayed: the session's record of the songs played - a line said in a song's own
+// run (run: its check-in name) holding its run_marker means it has been played; the same words said
+// anywhere else (a Brobot's answer, a reminder) never count (gopod_chat_feed.go).
+func gopodExperienceMarkPlayed(who, text, run string) {
 	if who == "Operator" {
 		return
 	}
 	for _, e := range gopodExperienceList() {
-		if e.RunMarker != "" && strings.Contains(text, e.RunMarker) {
+		if gopodExperienceMarkerLine(e, text, run) {
 			gopodExperiencePlayed(e).Store(true)
 			gopodExperiencePlayedAt.Store(e.Name, time.Now())
 		}
@@ -224,7 +225,7 @@ func gopodExperienceRunLines(e *gopodExperience) []string {
 			in, run = false, cur
 		}
 		prev = at
-		if !in && strings.Contains(ev.Text, e.RunMarker) {
+		if !in && gopodExperienceMarkerLine(e, ev.Text, ev.Run) {
 			in, cur = true, nil
 		}
 		if !in || ev.Who == "Operator" || (gopodPageOnlyRole(ev.Who) && ev.Who != s.BingoBall.Role) {
@@ -283,6 +284,12 @@ func gopodIsRunPack(pack string) bool {
 		}
 	}
 	return false
+}
+
+// gopodExperienceMarkerLine: the line starts the experience's run - its run_marker, said in its own
+// song run.
+func gopodExperienceMarkerLine(e *gopodExperience, text, run string) bool {
+	return e.RunMarker != "" && strings.Contains(text, e.RunMarker) && gopodExperienceBySession(run) == e
 }
 
 // gopodExperienceBySession: the experience of the run checked in under this name (its run card's
