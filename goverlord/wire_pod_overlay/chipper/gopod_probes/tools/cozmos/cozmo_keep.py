@@ -919,7 +919,7 @@ SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is see
 # is going on, it peeks for a moment (peek_for): one eye opens mid-way as the head tilts up to level,
 # or both open with the head at rest and then it tilts up; the eye(s) shut mid-way back down.
 NAP = {"down": -0.25, "level": 0.0, "quiet": 30.0, "speed": 1.2}
-NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0)})
+NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0), "open_s": 0.4})
 # quiet that long (sleep_after, seconds), it puts its own head down (sleep, radians) and goes to sleep
 NAP.update({"sleep_after": 60.0, "sleep": -0.4})
 ASLEEP = {"shut": False, "eyes": (0.1, 0.1)}  # shut: asleep, nothing else going on; eyes: how far each is open
@@ -1381,6 +1381,12 @@ def serve():
             look_again.clear()
 
     def nap():  # head down, quiet: now and then up to level, one eye or both peek, shut, back down
+        def ease(to):  # the eyes open (or shut) a little each frame over NAP["open_s"], not all at once
+            start, steps = ASLEEP["eyes"], 10
+            for i in range(1, steps + 1):
+                ASLEEP["eyes"] = tuple(f + (t - f) * i / steps for f, t in zip(start, to))
+                time.sleep(NAP["open_s"] / steps)
+
         import random
         nxt = time.time() + random.uniform(*NAP["peek"])
         while True:
@@ -1402,23 +1408,28 @@ def serve():
                 down = getattr(getattr(cli, "head_angle", None), "radians", 1.0)
                 if down > NAP["down"]:
                     continue
-                eyes = random.choice(((1.0, 0.1), (0.1, 1.0), (1.0, 1.0)))  # one eye, the other, or both
-                mid = abs(NAP["level"] - down) / NAP["speed"] / 2  # half the head's tilt
-                if eyes == (1.0, 1.0):  # both: open with the head at rest, then it tilts up
-                    ASLEEP["eyes"] = eyes
-                    time.sleep(0.4)
+            eyes = random.choice(((1.0, 0.1), (0.1, 1.0), (1.0, 1.0)))  # one eye, the other, or both
+            both = eyes == (1.0, 1.0)
+            mid = abs(NAP["level"] - down) / NAP["speed"] / 2  # half the head's tilt
+            if both:  # both: they open with the head at rest, then it tilts up
+                ease(eyes)
+            with lock:
+                cli = state["cli"]
+                if cli is None or busy(cli):
+                    ease((0.1, 0.1))
+                    continue
                 cli.set_head_angle(NAP["level"], max_speed=NAP["speed"])
                 up_at = time.time()
-            if eyes != (1.0, 1.0):  # one: it opens mid-way up the tilt
+            if not both:  # one: it opens mid-way up the tilt
                 time.sleep(mid)
-                ASLEEP["eyes"] = eyes
+                ease(eyes)
             time.sleep(random.uniform(*NAP["peek_for"]))
             with lock:
                 cli = state["cli"]
                 if cli is not None and state["last"] < up_at and not busy(cli):  # nobody moved it meanwhile
                     cli.set_head_angle(down, max_speed=NAP["speed"])  # back down to sleep
             time.sleep(mid)  # the eye(s) close mid-way down the tilt
-            ASLEEP["eyes"] = (0.1, 0.1)
+            ease((0.1, 0.1))
 
     def busy(cli):  # a command lately, exploring, or speaking
         going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive() or DOCK["going"]

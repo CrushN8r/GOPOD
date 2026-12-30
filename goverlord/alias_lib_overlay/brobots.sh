@@ -1427,8 +1427,8 @@ _cozmo_join() {  # <bridge> - joins the Cozmo's Wi-Fi if it dropped off (a bridg
   ssh -n $_cozmo_ssh_opts "$1" "nmcli -t -f NAME,AUTOCONNECT,ACTIVE con show | sed -n 's/^\\([Cc]ozmo.*\\):yes:no\$/\\1/p' | while read -r c; do nmcli dev wifi rescan; sleep 2; nmcli -w 15 con up \"\$c\"; done" >/dev/null 2>&1
 }
 
-_cozmo_fresh() {  # <bridge> - its running helper is the file there, else started again from it
-  ssh -n $_cozmo_ssh_opts "$1" "cd .gopod_cozmo && now=\$(md5sum < cozmo_keep.py) && if ! pgrep -f '[c]ozmo_keep.py serve' >/dev/null || [ \"\$now\" != \"\$(cat running.md5 2>/dev/null)\" ]; then pkill -f '[c]ozmo_keep.py serve'; echo \"\$now\" > running.md5; m=serve; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null & fi" 2>/dev/null
+_cozmo_fresh() {  # <bridge> - its running helper is the file there, else started again from it - once it has finished what it's doing (a line it's saying, say)
+  ssh -n $_cozmo_ssh_opts "$1" "cd .gopod_cozmo && now=\$(md5sum < cozmo_keep.py) && if ! pgrep -f '[c]ozmo_keep.py serve' >/dev/null || [ \"\$now\" != \"\$(cat running.md5 2>/dev/null)\" ]; then pgrep -f '[c]ozmo_keep.py serve' >/dev/null && timeout 130 python3 cozmo_keep.py status >/dev/null 2>&1; pkill -f '[c]ozmo_keep.py serve'; echo \"\$now\" > running.md5; m=serve; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null & fi" 2>/dev/null
 }
 
 _cozmo_meals() {  # its meal hours and bites to a meal (global_knobs.json, moves.explore); feed: seconds first, cubes last
