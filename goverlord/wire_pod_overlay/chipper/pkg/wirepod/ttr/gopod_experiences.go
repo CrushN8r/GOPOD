@@ -8,6 +8,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
 // gopodExperienceList: Bingo, then the settings' experiences, in order.
@@ -282,5 +284,80 @@ func gopodIsRunPack(pack string) bool {
 	}
 	return false
 }
+
+// gopodExperienceBySession: the experience of the run checked in under this name (its run card's
+// session), nil for none.
+func gopodExperienceBySession(run string) *gopodExperience {
+	for _, r := range gopodBrobotsSettings.Game.Runs {
+		if r.Session == "" || r.Session != run {
+			continue
+		}
+		for _, e := range gopodExperienceList() {
+			if e.Name == r.Name {
+				return e
+			}
+		}
+	}
+	return nil
+}
+
+const gopodOpenerKeyPrefix = "opener:"
+
+// gopodOpenerAhead: a run has just played - each experience that opens after it (its card's opener:
+// <this run>: <Brobot>) has its opener asked for now: that Brobot's own take on its after note, in
+// his attitude from the run just played (session.riff's prompt).
+func gopodOpenerAhead(played *gopodExperience) {
+	prompt := strings.TrimSpace(gopodBrobotsSettings.Session.Riff.Prompt)
+	if played == nil || prompt == "" {
+		return
+	}
+	for _, e := range gopodExperienceList() {
+		who, note := strings.TrimSpace(e.Opener[played.Name]), strings.TrimSpace(e.After[played.Name])
+		if e == played || who == "" || note == "" {
+			continue
+		}
+		persona := strings.TrimSpace(who + ". " + strings.TrimSpace(played.PostAttitude[who]))
+		gopodAskAhead(gopodOpenerKeyPrefix+e.Name, strings.NewReplacer("{persona}", persona, "{line}", note).Replace(prompt), 80)
+	}
+}
+
+// gopodOpenerSay: the run starting opens with its Brobot's take when the run it answers (its after
+// runs) is the one that played last - after this run's own last play, this session. Nothing is said
+// without the take (the language model off or not back in session.riff.wait_seconds).
+func gopodOpenerSay(e *gopodExperience) {
+	if e == nil {
+		return
+	}
+	var mine time.Time
+	if v, ok := gopodExperiencePlayedAt.Load(e.Name); ok {
+		mine = v.(time.Time)
+	}
+	last, best := "", time.Time{}
+	for other := range e.Opener {
+		if v, ok := gopodExperiencePlayedAt.Load(other); ok {
+			if t := v.(time.Time); t.After(mine) && t.After(best) {
+				last, best = other, t
+			}
+		}
+	}
+	if last == "" {
+		return
+	}
+	for _, p := range gopodExperienceList() {
+		if p.Name == last {
+			gopodOpenerAhead(p) // asked for at its end already; asked now if not
+		}
+	}
+	wait := time.Duration(gopodBrobotsSettings.Session.Riff.WaitSeconds * float64(time.Second))
+	line := strings.Trim(strings.Join(strings.Fields(gopodAskAheadGet(gopodOpenerKeyPrefix+e.Name, wait)), " "), "\"'“”‘’ ")
+	if line == "" {
+		return
+	}
+	logger.Println("GOPOD_OPENER " + e.Name + " after " + last + ": " + e.Opener[last])
+	gopodOpenerSayLine(strings.TrimSpace(e.Opener[last]), line)
+}
+
+// gopodOpenerSayLine: who says the opener (a variable, so a test can stand in for the robots).
+var gopodOpenerSayLine = gopodAnySay
 
 // ## EOF

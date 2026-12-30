@@ -60,6 +60,9 @@
 ## Run 1: Bingo Test - experience - after another run (game.runs.0.experience.after)
 1. fart_joke: The Fart Joke came first - Brobot 2 pranked Brobot 1 with a fart, so Brobot 1 rigged the Bingo test as revenge: O-0, and Brobot 2 scored zero. Brobot 1 had the last laugh.
 
+## Run 1: Bingo Test - experience - opener (game.runs.0.experience.opener)
+1. fart_joke: Brobot 1
+
 ## Run 1: Bingo Test - experience - closing (game.runs.0.experience.closing)
 1. Brobot 1: "I Won!" Lol!
 2. Brobot 2: That's ok tho. Brobot ZERO is my HERO! Lol!
@@ -148,6 +151,9 @@
 
 ## Run 3: Fart Joke - experience - after another run (game.runs.2.experience.after)
 1. bingo: The Bingo test came first - Brobot 1 rigged it (O-0, Brobot 2 scored zero), so Brobot 2 got his revenge with the fart prank.
+
+## Run 3: Fart Joke - experience - opener (game.runs.2.experience.opener)
+1. bingo: Brobot 2
 
 ## Run 3: Fart Joke - experience - post_attitude (game.runs.2.experience.post_attitude)
 1. Brobot 1: Your attitude: party-bro victim - not happy about being fart-hotboxed.

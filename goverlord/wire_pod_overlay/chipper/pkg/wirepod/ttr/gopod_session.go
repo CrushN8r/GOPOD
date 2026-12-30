@@ -124,6 +124,9 @@ func GopodRunStart(name, kind string, pid int) (bool, string) {
 		}
 		gopodRiffAhead("complete_text", gopodRunText(gopodBrobotsSettings.Session.CompleteText, name))
 	}
+	if kind == "song" {
+		gopodOpenerSay(gopodExperienceBySession(name))
+	}
 	return true, ""
 }
 
@@ -153,6 +156,9 @@ func GopodRunEndThen(name, reason string, then func()) {
 		gopodCozmoLook("stopped_run")
 	}
 	go gopodSessionLogRunEnd(r.Started)
+	if e := gopodExperienceBySession(r.Name); e != nil && gopodExperienceRan(e) {
+		gopodOpenerAhead(e)
+	}
 	resume := func() { GopodChatFeedAdd(gopodBrobotsSettings.ReporterVoices.Role, gopodLoopResumeMark) }
 	if _, named := gopodBrobotsSettings.Session.RunNames[r.Name]; named && reason == "done" {
 		text := gopodRunText(gopodBrobotsSettings.Session.CompleteText, r.Name)
