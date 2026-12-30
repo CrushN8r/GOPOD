@@ -1595,6 +1595,7 @@ robots-all-sleep() {
   local hours="${1:-3.5}" sig n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i
   [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "robots-all-sleep [hours]"; return 1; }
   [ -s "$_GOPOD_SLEEP_DIR/signal" ] && { touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; sleep 3; }  # a sleep already held: its hold ends first
+  pkill -f "^$_GOPOD_SLEEP_BIN sleep" && sleep 2  # a hold that woke them but didn't end lets go, or the new one can't put them to sleep
   mkdir -p "$_GOPOD_SLEEP_DIR"; sig="$_GOPOD_SLEEP_DIR/wake.$(date +%s%N)"; echo "$sig" > "$_GOPOD_SLEEP_DIR/signal"
   WIREPOD_HOME="$HOME/wire-pod" setsid nohup "$_GOPOD_SLEEP_BIN" sleep --wait-signal "$sig" --max-wait "$(awk "BEGIN{print $hours*3600}")" \
     "Brobot1:$(_gopod_robot_serial ESN01)" "Brobot2:$(_gopod_robot_serial ESN02)" > "$_GOPOD_SLEEP_DIR/brobots.log" 2>&1 < /dev/null &
@@ -1616,6 +1617,7 @@ system-wake-all() {
   [ -s "$_GOPOD_SLEEP_DIR/signal" ] || { echo "nobody is held asleep"; return 0; }
   touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; rm -f "$_GOPOD_SLEEP_DIR/signal"
   echo "Brobots: waking up"
+  sleep 3; pkill -f "^$_GOPOD_SLEEP_BIN sleep"  # a hold that woke them but didn't end lets go
 }
 # robots-all capture | release - every robot on the persona cards (its "robot: Vector 1" line), each by its body
 # type's profile, _robot_profile_<body> <capture|release> <N>; robots-vectors, robots-cozmos, robots-scouts - one
