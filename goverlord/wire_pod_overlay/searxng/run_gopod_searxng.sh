@@ -6,12 +6,12 @@
 # settings - with a secret key made once here - live outside the repo, in
 # ~/gopod_searxng/settings.yml; settings.example.yml beside this script is the
 # public copy (JSON results on, the engines that answer from the Jetson).
-#   bash run_gopod_searxng.sh          start (or re-create) it
+#   bash run_gopod_searxng.sh          start (or re-create) it (GOPOD_SEARXNG_IMAGE: another image)
 #   docker logs gopod-searxng          its log
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 private="$HOME/gopod_searxng"
-image="searxng/searxng:2026.5.31-7159b8aed"
+image="${GOPOD_SEARXNG_IMAGE:-searxng/searxng:2026.5.31-7159b8aed}"  # goupdates gives a newer one
 mkdir -p "$private/data"
 if [ ! -f "$private/settings.yml" ]; then
   secret="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"

@@ -1484,6 +1484,13 @@ _stamped() {
   return "${PIPESTATUS[0]}"
 }
 
+# goupdates [look] - every part of GOPOD checked for updates (each git copy in the home folder, GOPOD, pycozmo on
+# the Cozmos, Blockly, Kokoro, Ollama and its models, SearXNG, the Edge TPU, WireOS on the Brobots), all reported,
+# then each update asked y/n and put on; look: report only.
+goupdates() {
+  python3 "$HOME/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/updates_check_001.py" $([ "$1" = look ] && echo --look)
+}
+
 # wavecall [line-up] - the wave call (07_wave_call), live: the six robots nod 1 2 3 4 5 6 5 4 3 2 1, then lift
 # their arms the same way; a Scout flashes its IR light on its beats. Line-up: robot then position, left to right
 # (default 112233445566). The same run as "system-start wave-call" in the chat; "system-stop-runs" stops it.
@@ -1612,6 +1619,36 @@ system-wake-all() {
   touch "$(cat "$_GOPOD_SLEEP_DIR/signal")"; rm -f "$_GOPOD_SLEEP_DIR/signal"
   echo "Brobots: waking up"
 }
+# robots-all capture | release - every robot on the persona cards (its "robot: Vector 1" line), each by its body
+# type's profile, _robot_profile_<body> <capture|release> <N>. A new robot is in by its card; a new kind of robot
+# needs its profile (two words: capture, release) here.
+robots-all() {
+  local act="${1/back/capture}" body n
+  case "$act" in capture|release) ;; *) echo "robots-all capture | release"; return 1 ;; esac
+  while read -r body n; do
+    if declare -F "_robot_profile_${body,,}" >/dev/null; then "_robot_profile_${body,,}" "$act" "$n"
+    else echo "$body $n: no profile for a $body yet - left"; fi
+  done < <(cd "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/tools" && python3 -c '
+import robot_commands_001 as rc
+for b in rc.robots(): print(b["body"], b["robot"].split()[-1])')
+}
+_robot_profile_cozmo() { _robot_run cozmo "$2" "$1"; }   # let go for the phone's Cozmo app, or taken back
+_robot_profile_scout() { _robot_run scout "$2" "$1"; }   # let go for its phone mode, or taken back
+_robot_profile_vector() {  # capture: GOPOD's wake, holding him; release: let go - his own self, the Vector app free
+  local serial web="$GOPOD_WIREPOD_BASE_URL/api-sdk"
+  serial="$(_gopod_robot_serial "ESN0$2")"
+  [ -n "$serial" ] || { echo "Brobot $2: no serial in ~/.gopod_esns.json"; return 1; }
+  if [ "$1" = release ]; then
+    curl -s -m 10 -X POST "$web/release_behavior_control?serial=$serial" >/dev/null && echo "Brobot $2: released - his own self, the Vector app free" || { echo "Brobot $2: Wire-Pod not reached"; return 1; }
+    return
+  fi
+  curl -s -m 10 -X POST "$web/conn_test?serial=$serial" >/dev/null
+  curl -s -m 10 -X POST "$web/assume_behavior_control?serial=$serial&priority=high" >/dev/null
+  curl -s -m 10 -X POST "$web/release_behavior_control?serial=$serial" >/dev/null
+  sleep "$_BROBOTS_WHEEL_WAKE_RELEASE_SETTLE_SECONDS"
+  curl -s -m 10 -X POST "$web/assume_behavior_control?serial=$serial&priority=high" >/dev/null && echo "Brobot $2: captured - GOPOD holds him" || { echo "Brobot $2: Wire-Pod not reached"; return 1; }
+}
+
 vcube1() { _vcube 1 "$@"; }
 vcube2() { _vcube 2 "$@"; }
 vcubes() { vcube1 "$@"; vcube2 "$@"; }   # one after the other

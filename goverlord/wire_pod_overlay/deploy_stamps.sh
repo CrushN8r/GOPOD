@@ -30,12 +30,13 @@ sums() { cd "$REPO" && git ls-files -z | { xargs -0 -r sha256sum 2>/dev/null || 
 
 fingerprint() { # $1: tests|code
   cd "$REPO"
-  if [ "$1" = code ]; then
-    git ls-files -z -- 'goverlord/wire_pod_overlay/*.go' 'goverlord/wire_pod_overlay/overlay_map.sh' \
-      'goverlord/wire_pod_overlay/build_with_overlay.sh'
-  else
-    git ls-files -z
-  fi | { xargs -0 -r sha256sum 2>/dev/null || true; } | in_order | sha256sum | cut -d' ' -f1
+  if [ "$1" = code ]; then  # GOPOD's code and build scripts, and Wire-Pod's own version
+    { git ls-files -z -- 'goverlord/wire_pod_overlay/*.go' 'goverlord/wire_pod_overlay/overlay_map.sh' \
+        'goverlord/wire_pod_overlay/build_with_overlay.sh' | { xargs -0 -r sha256sum 2>/dev/null || true; } | in_order
+      git -C "${WIREPOD_DIR:-$HOME/wire-pod}" rev-parse HEAD 2>/dev/null || true; } | sha256sum | cut -d' ' -f1
+    return
+  fi
+  git ls-files -z | { xargs -0 -r sha256sum 2>/dev/null || true; } | in_order | sha256sum | cut -d' ' -f1
 }
 
 CARDS=goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/
