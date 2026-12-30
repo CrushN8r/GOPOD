@@ -30,6 +30,8 @@
     {"step_id": "host_say_0207", "note": "say_turn", "speaker": "brobot_1", "buffer_after": 0.0, "section": "ELEVATOR", "tempo_factor": 0.0},
     {"step_id": "brat_say_0208", "note": "say_turn", "speaker": "brobot_2", "buffer_after": 0.0, "section": "ELEVATOR", "tempo_factor": 0.0},
     {"step_id": "brat_fart3_0208", "note": "sound", "speaker": "brobot_2", "sound": "fart3.wav", "volume": "81%", "buffer_after": 0.0, "section": "ELEVATOR", "tempo_factor": 0.0},
+    {"step_id": "spot3_firetruck_0209", "note": "animation", "speaker": "cozmo_1", "animation_token": "firetruck", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ELEVATOR"},
+    {"step_id": "spot4_firetruck_0209", "note": "animation", "speaker": "cozmo_2", "animation_token": "firetruck", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ELEVATOR"},
     {"step_id": "host_danger_0209", "note": "sound", "speaker": "brobot_1", "sound": "danger-will-robinson.wav", "on": "cozmos", "volume": "81%", "buffer_after": 0.0, "section": "ELEVATOR", "tempo_factor": 0.0, "with_next": true},
     {"step_id": "host_beat_angry_0209", "note": "emotion_beat", "speaker": "brobot_1", "animation_token": "angry", "hold_seconds": 0.0, "buffer_after": 0.0, "section": "ELEVATOR", "tempo_factor": 0.0, "start_after": 1.0},
     {"step_id": "host_say_0209", "note": "say_turn", "speaker": "brobot_1", "buffer_after": 0.0, "section": "ELEVATOR", "tempo_factor": 0.0},

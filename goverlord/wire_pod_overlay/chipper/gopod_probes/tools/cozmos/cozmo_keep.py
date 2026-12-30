@@ -86,15 +86,28 @@ def animation(name, clip):
     return READY[(name, clip)]
 
 
+WHEELS = ("AnimBody", "DriveWheels", "RecordHeading", "TurnToRecordedHeading")  # a clip's drives and turns
+
+
 def play_animation(cli, frames):
-    """the frames on their own times (PyCozmo's player waits twice between them: half speed)."""
+    """the frames on their own times (PyCozmo's player waits twice between them: half speed). Only the
+    face and moves are queued, never the sound: a sound it is playing goes on with the clip. On its
+    charger the clip's wheel moves are left out, so it stays on; head, lift and face still play."""
     from pycozmo import protocol_encoder as p
+    from pycozmo.robot import RobotStatusFlag as flag
+    docked = bool(cli.robot_status & flag.IS_ON_CHARGER)
+    q = cli.anim_controller.queue
+    with q.lock:
+        q.image_queue.clear()  # a clip still playing ends here; its sound queue is left alone
+        q.pkt_queue.clear()
+        q.image_queue.append(None)
+        q.pkt_queue.append((p.StartAnimation(anim_id=1),))
+        for picture, moves in frames:
+            q.image_queue.append(picture)
+            q.pkt_queue.append([m for m in moves if not (docked and type(m).__name__ in WHEELS)])
+        q.image_queue.append(None)
+        q.pkt_queue.append((p.EndAnimation(),))
     show = cli.anim_controller
-    cli.cancel_anim()
-    show.play_anim_frame(None, None, (p.StartAnimation(anim_id=1),))
-    for picture, moves in frames:
-        show.play_anim_frame(None, picture, moves)
-    show.play_anim_frame(None, None, (p.EndAnimation(),))
     time.sleep((len(frames) + 2) * FRAME / 1000)
     show.playing_animation = False  # its own eyes again, even if the Cozmo never said it was done
 

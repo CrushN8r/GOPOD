@@ -1929,6 +1929,8 @@ def step_name_problem(step_id, plays):
             want.append(("sound", w[4:])); i += 1
         elif w.startswith("img-") and len(w) > 4:
             want.append(("picture", w[4:])); i += 1
+        elif w in {t.lower() for t in robot_commands._animations()}:  # any animation on GOPOD's one list
+            want.append(("animation", w)); i += 1
         elif w in STEP_NAME_SOUNDS:
             want.append(("sound", STEP_NAME_SOUNDS[w])); i += 1
         elif w in STEP_NAME_NOTES:

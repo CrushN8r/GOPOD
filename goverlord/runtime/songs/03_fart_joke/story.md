@@ -47,6 +47,8 @@ goes frustrated, then angry, then leaves. `system-start fart-joke` to KEYS. Gove
 > TEXT: Wait! One more!
 ## STEP brat_fart3_0208
 
+## STEP spot3_firetruck_0209
+## STEP spot4_firetruck_0209
 ## STEP host_danger_0209
 ## STEP host_beat_angry_0209
 ## STEP host_say_0209
