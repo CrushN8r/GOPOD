@@ -1235,6 +1235,11 @@ def face_picture(name="neutral", at=(0.0, 0.0), drift=0, open_=1.0, speech=None)
     return im
 
 
+# how far an eye opens or shuts in one frame, at most (1.0 = all the way): a blink, and the slower
+# falling asleep, waking and sleepy peeks
+EYE_EASE = {"blink": 0.3, "sleepy": 0.08}
+
+
 def eyes():
     """what the eyes do, frame by frame: glance, pause, sometimes blink - in the look now."""
     import random
@@ -1291,7 +1296,12 @@ def face():
     """one picture per frame sent, or None to keep the last one: the eyes, and the mouth with the voice;
     a ball shown (show) in their place while it lasts."""
     import random
-    shown = None
+    shown, lids, sleepy = None, (1.0, 1.0), False
+
+    def eased(want, step):  # each eye moves toward how open it should be by step a frame at most: no snaps
+        want = want if isinstance(want, tuple) else (want, want)
+        return tuple(round(c + max(-step, min(step, w - c)), 3) for c, w in zip(lids, want))
+
     for now in eyes():
         try:
             now += (SPEECH.popleft(),)
@@ -1300,11 +1310,16 @@ def face():
         if time.time() < SHOW["until"]:
             now = ("show", SHOW["text"])
             yield show_picture(SHOW["text"]) if now != shown else None
-        elif ASLEEP["shut"] and now[4] is None:  # asleep: the eyes where they were, shut or peeking
+            shown = now
+            continue
+        asleep = ASLEEP["shut"] and now[4] is None
+        if asleep:  # asleep: the eyes where they were, shut or peeking
             now = now[:3] + (ASLEEP["eyes"], None)
-            yield face_picture(*now) if now != shown else None
-        else:
-            yield face_picture(*now) if now != shown else None
+        before = lids
+        lids = eased(now[3], EYE_EASE["sleepy" if asleep or sleepy else "blink"])
+        sleepy = asleep or (sleepy and lids != before)  # waking: slow until the eyes are open
+        now = now[:3] + (lids, now[4])
+        yield face_picture(*now) if now != shown else None
         shown = now
 
 
