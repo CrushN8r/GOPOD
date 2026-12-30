@@ -230,7 +230,7 @@ func gopodScoutFile(page string) string {
 
 // gopodScoutSay plays a voice file on his Scout so it's heard at "at" (when the page plays it):
 // the tool starts its lead-in of silence (the Scout's speaker wakes in it) that much earlier.
-func gopodScoutSay(guard, addr, file string, at time.Time) {
+func gopodScoutSay(guard, addr, file string, at time.Time) bool {
 	sc := gopodBrobotsSettings.Scouts
 	lead := gopodSecondsToDuration(sc.LeadInSeconds)
 	if wait := time.Until(at.Add(-lead)); wait > 0 {
@@ -256,7 +256,8 @@ func gopodScoutSay(guard, addr, file string, at time.Time) {
 		strconv.FormatFloat(sc.LeadInSeconds, 'f', -1, 64))).CombinedOutput()
 	if err != nil {
 		logger.Println("GOPOD_SCOUT " + guard + ": not played (" + err.Error() + ") " + strings.TrimSpace(string(out)))
-		return
+		return false
 	}
 	logger.Println("GOPOD_SCOUT " + guard + ": " + strings.TrimSpace(string(out)))
+	return true
 }

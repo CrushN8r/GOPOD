@@ -229,12 +229,12 @@ func gopodCozmoVoice(file string) ([]byte, error) {
 
 // gopodCozmoSay plays a voice file on his Cozmo so it's heard at "at" (when the page plays it): the
 // Cozmo effect on the page's voice, then the helper plays it.
-func gopodCozmoSay(intern, bridge, file string, at time.Time) {
+func gopodCozmoSay(intern, bridge, file string, at time.Time) bool {
 	cz := gopodBrobotsSettings.Cozmos
 	wav, err := gopodCozmoVoice(file)
 	if err != nil {
 		logger.Println("GOPOD_COZMO " + intern + ": no Cozmo voice (" + err.Error() + ")")
-		return
+		return false
 	}
 	if wait := time.Until(at.Add(-gopodSecondsToDuration(cz.LeadInSeconds))); wait > 0 {
 		time.Sleep(wait)
@@ -251,7 +251,8 @@ func gopodCozmoSay(intern, bridge, file string, at time.Time) {
 	out, err := gopodCozmoRun(bridge, "python3 "+strings.TrimSpace(cz.RemoteDir)+"/"+filepath.Base(cz.Tool)+" play "+gopodCozmoMouth(file), wav, 3*time.Minute)
 	if err != nil {
 		logger.Println("GOPOD_COZMO " + intern + ": not played (" + err.Error() + ") " + out)
-		return
+		return false
 	}
 	logger.Println("GOPOD_COZMO " + intern + ": " + out)
+	return true
 }

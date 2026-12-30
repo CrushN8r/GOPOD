@@ -578,16 +578,33 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 		}
 	}
 	ends := gopodVoiceQueueAdd(seconds + rv.GapSeconds)
+	robotDone := make(chan bool, 1) // a robot's own line: its robot played it (true) or couldn't (false)
 	if scout != "" {
 		at := ends.Add(-gopodSecondsToDuration(seconds+rv.GapSeconds) + gopodSecondsToDuration(rv.PageLagSeconds))
-		go gopodScoutSay(scout, scoutAddr, gopodScoutFile(page), at)
+		go func() { robotDone <- gopodScoutSay(scout, scoutAddr, gopodScoutFile(page), at) }()
 	}
 	if cozmo != "" {
 		at := ends.Add(-gopodSecondsToDuration(seconds+rv.GapSeconds) + gopodSecondsToDuration(rv.PageLagSeconds))
-		go gopodCozmoSay(cozmo, cozmoBridge, gopodScoutFile(page), at)
+		go func() { robotDone <- gopodCozmoSay(cozmo, cozmoBridge, gopodScoutFile(page), at) }()
 	}
 	if !wait {
 		return true
+	}
+	if scout != "" || cozmo != "" { // the robot says it, not the page: the run goes on when it's done, said or not
+		limit := gopodHeardLimit(ends)
+		select {
+		case played := <-robotDone:
+			if !played {
+				logger.Println("GOPOD_HEARD " + host + ": his robot couldn't play it (going on): " + gopodHeardShort(text))
+				gopodVoiceQueueCaughtUp(gopodVoiceQueueSeq())
+			} else {
+				logger.Println("GOPOD_HEARD " + host + ": heard on his robot: " + gopodHeardShort(text))
+			}
+			return played
+		case <-time.After(limit):
+			logger.Println("GOPOD_HEARD " + host + ": his robot not done after " + limit.Round(time.Second).String() + " (going on): " + gopodHeardShort(text))
+			return false
+		}
 	}
 	limit := gopodHeardLimit(ends)
 	if gopodWaitHeard(limit) {
@@ -645,8 +662,26 @@ func gopodHeardLimit(ends time.Time) time.Duration {
 // have played.
 var gopodVoiceQueue = struct {
 	sync.Mutex
-	ends time.Time
+	ends  time.Time
+	added uint64 // lines added so far
 }{}
+
+// gopodVoiceQueueSeq: how many lines the voice queue has had so far.
+func gopodVoiceQueueSeq() uint64 {
+	gopodVoiceQueue.Lock()
+	defer gopodVoiceQueue.Unlock()
+	return gopodVoiceQueue.added
+}
+
+// gopodVoiceQueueCaughtUp: the page has played (or dropped) everything up to seq - nothing added
+// since: the queue ends now, not at its guess (lines dropped or done early don't hold the robots back).
+func gopodVoiceQueueCaughtUp(seq uint64) {
+	gopodVoiceQueue.Lock()
+	defer gopodVoiceQueue.Unlock()
+	if gopodVoiceQueue.added == seq && gopodVoiceQueue.ends.After(time.Now()) {
+		gopodVoiceQueue.ends = time.Now()
+	}
+}
 
 // gopodVoiceQueueAdd adds a line this long to the queue; it returns when that line will have
 // played.
@@ -658,6 +693,7 @@ func gopodVoiceQueueAdd(seconds float64) time.Time {
 		start = gopodVoiceQueue.ends
 	}
 	gopodVoiceQueue.ends = start.Add(gopodSecondsToDuration(seconds))
+	gopodVoiceQueue.added++
 	return gopodVoiceQueue.ends
 }
 

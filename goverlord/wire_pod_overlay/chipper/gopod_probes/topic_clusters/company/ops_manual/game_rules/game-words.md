@@ -17,7 +17,7 @@
 3. worse_text: {who}'s start-up check: {more} more game questions miss their card than before - the list is in the session folder
 
 ## Tour loop (tour_loop)
-1. start: system-start brobots-ready
+1. start: robots-all-sleep
 2. intro_text: Now that you're here, you can GOPOD Yourself! Lol
 3. stopped_text: Tour stopped.
 

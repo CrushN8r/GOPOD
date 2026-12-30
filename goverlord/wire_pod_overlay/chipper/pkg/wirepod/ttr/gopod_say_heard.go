@@ -15,7 +15,8 @@ import (
 var gopodSayHeard = struct {
 	sync.Mutex
 	waiting map[string]chan struct{}
-}{waiting: map[string]chan struct{}{}}
+	seq     map[string]uint64 // the voice queue's count when the marker went out
+}{waiting: map[string]chan struct{}{}, seq: map[string]uint64{}}
 
 // gopodWaitHeard waits up to most for the page to have played every voice line queued before now
 // (the heard marker); true once heard.
@@ -31,10 +32,12 @@ func gopodWaitHeard(most time.Duration) bool {
 	heard := make(chan struct{})
 	gopodSayHeard.Lock()
 	gopodSayHeard.waiting[token] = heard
+	gopodSayHeard.seq[token] = gopodVoiceQueueSeq()
 	gopodSayHeard.Unlock()
 	defer func() {
 		gopodSayHeard.Lock()
 		delete(gopodSayHeard.waiting, token)
+		delete(gopodSayHeard.seq, token)
 		gopodSayHeard.Unlock()
 	}()
 	GopodChatFeedAdd(rv.Role, rv.HeardMarker+token)
@@ -104,10 +107,14 @@ func GopodSystemSayHeard(text string, most time.Duration) bool {
 	if limit := gopodHeardLimit(ends); limit < most {
 		most = limit
 	}
+	gopodSayHeard.Lock()
+	gopodSayHeard.seq[token] = gopodVoiceQueueSeq()
+	gopodSayHeard.Unlock()
 	GopodChatFeedAdd(rv.Role, rv.HeardMarker+token)
 	defer func() {
 		gopodSayHeard.Lock()
 		delete(gopodSayHeard.waiting, token)
+		delete(gopodSayHeard.seq, token)
 		gopodSayHeard.Unlock()
 	}()
 	select {
@@ -132,6 +139,10 @@ func GopodVoiceHeard(token string) {
 	if ch, ok := gopodSayHeard.waiting[token]; ok {
 		close(ch)
 		delete(gopodSayHeard.waiting, token)
+	}
+	if seq, ok := gopodSayHeard.seq[token]; ok {
+		delete(gopodSayHeard.seq, token)
+		gopodVoiceQueueCaughtUp(seq)
 	}
 }
 
