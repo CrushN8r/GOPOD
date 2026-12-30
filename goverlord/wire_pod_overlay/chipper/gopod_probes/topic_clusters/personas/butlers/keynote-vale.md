@@ -52,6 +52,11 @@
 10. awaits_text: Goverlord awaits your return...
 11. start_list_text: Runs to start: {runs}.
 
+## My riffs: these run lines said in my own words, live, each time - the line is the idea (session.riff)
+1. lines: complete_text | no_run_text
+2. prompt: {persona} Say this line in your own words: the same idea, a fresh take, one or two short sentences. Only the line, nothing else: {line}
+3. wait_seconds: 6
+
 ## Language model lines (llm)
 1. ready_text: Language Model Loaded, Master CrushN8r. Your move. (music)
 2. run_ready_text: Language Model Loaded, Master CrushN8r.

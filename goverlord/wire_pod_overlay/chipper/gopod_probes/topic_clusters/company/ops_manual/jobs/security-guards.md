@@ -14,7 +14,7 @@
 1. sweep_clear: Security sweep {n}: {brobot} detected, {volts} volts. Clear to proceed.
 2. sweep_missing: Security sweep {n}: {brobot} not detected. Run on hold.
 3. sweep_low: Security sweep {n}: {brobot} is low, {volts} volts. Not enough power to proceed.
-4. sweep_full: Security sweep {n}: {brobot} at {volts} volts, resting full on his charger - a full Brobot reads about 3.6 volts there and stops charging. Clear to proceed.
+4. sweep_full: Security sweep {n}: {brobot}, {volts} volts, full on his charger. Clear to proceed.
 5. sweep_stop: Thank you, security. {who} can't go on yet, so I'm stopping the run. Charge up, then start it again.
 
 ## Not detected: any robot body's guard switches its persona to the page voice, and back (battery_watch)

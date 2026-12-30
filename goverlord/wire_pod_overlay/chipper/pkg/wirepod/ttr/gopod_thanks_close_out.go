@@ -110,7 +110,7 @@ func gopodStopRunCommand(text string) bool {
 			if !gopodStopRuns("stop run") {
 				logger.Println("GOPOD_STOP_RUN nothing running")
 				gopodChatFeedAddTurn(0, gopodBrobotsSettings.ReporterVoices.Role, gopodSkipMarker+"stop run")
-				gopodSessionSay(gopodBrobotsSettings.Session.NoRunText)
+				go func() { gopodSessionSay(gopodRiffLine("no_run_text", gopodBrobotsSettings.Session.NoRunText)) }()
 			}
 			return true
 		}

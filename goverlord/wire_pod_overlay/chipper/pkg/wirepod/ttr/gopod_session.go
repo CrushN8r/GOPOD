@@ -122,6 +122,7 @@ func GopodRunStart(name, kind string, pid int) (bool, string) {
 		if text := gopodRunText(gopodBrobotsSettings.Session.StartedText, name); strings.TrimSpace(text) != "" {
 			GopodSystemSayHeard(text, 0)
 		}
+		gopodRiffAhead("complete_text", gopodRunText(gopodBrobotsSettings.Session.CompleteText, name))
 	}
 	return true, ""
 }
@@ -156,6 +157,7 @@ func GopodRunEndThen(name, reason string, then func()) {
 	if _, named := gopodBrobotsSettings.Session.RunNames[r.Name]; named && reason == "done" {
 		text := gopodRunText(gopodBrobotsSettings.Session.CompleteText, r.Name)
 		go func() {
+			text := gopodRiffLine("complete_text", text)
 			if then == nil {
 				GopodSystemSayHeard(text, 0)
 			} else {

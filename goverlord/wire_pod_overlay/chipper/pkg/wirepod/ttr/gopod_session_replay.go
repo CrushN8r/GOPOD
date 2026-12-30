@@ -51,7 +51,7 @@ func gopodStopSessionMatch(text string) bool {
 func gopodStopSessionCommand() {
 	if !gopodReplayPlaying.Load() {
 		logger.Println("GOPOD_REPLAY stop session: nothing playing")
-		gopodSessionSay(gopodBrobotsSettings.Session.NoRunText)
+		go func() { gopodSessionSay(gopodRiffLine("no_run_text", gopodBrobotsSettings.Session.NoRunText)) }()
 		return
 	}
 	gopodReplayStop.Store(true)

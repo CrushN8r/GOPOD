@@ -964,6 +964,11 @@ type gopodBrobotsSettingsFile struct {
 		AwaitsText         string            `json:"awaits_text"`
 		PagePresentSeconds float64           `json:"page_present_seconds"`
 		RunNames           map[string]string `json:"run_names"`
+		Riff               struct {
+			Prompt      string   `json:"prompt"`
+			Lines       []string `json:"lines"`
+			WaitSeconds float64  `json:"wait_seconds"`
+		} `json:"riff"`
 	} `json:"session"`
 	NativeCube struct {
 		Intents []struct {
