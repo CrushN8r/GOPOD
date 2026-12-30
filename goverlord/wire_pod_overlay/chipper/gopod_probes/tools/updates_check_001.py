@@ -44,6 +44,14 @@ def ok(cmd, timeout=900):
         return False
 
 
+def shown(cmd, timeout=1800):
+    """True when the command worked; its progress shows as it goes."""
+    try:
+        return subprocess.run(cmd, timeout=timeout).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def gh(path):
     text = sh(["gh", "api", path], timeout=60)
     try:
@@ -129,7 +137,7 @@ def check_git(d):
         return add(f"{gh_name} ({name})", date, release, news, None, f"on your own branch ({on}) - left; bringing GitHub's in is a Claude job")
     if dirty:
         return add(f"{gh_name} ({name})", date, release, news, None, "it has changes of its own - left")
-    return add(f"{gh_name} ({name})", date, release, news, lambda: say_done(ok(["git", "-C", str(d), "pull", "--ff-only", "-q"], 300)))
+    return add(f"{gh_name} ({name})", date, release, news, lambda: say_done(shown(["git", "-C", str(d), "pull", "--ff-only", "--progress"])))
 
 
 def say_done(ok):
@@ -138,7 +146,7 @@ def say_done(ok):
 
 def update_wirepod(old, branch):
     """Wire-Pod from GitHub, then GOPOD built and tested on it (gofinish's deploy); if that fails, put back."""
-    if not ok(["git", "-C", str(WIREPOD), "pull", "--ff-only", "-q", "origin", branch], 300) or sh(["git", "-C", str(WIREPOD), "rev-parse", "HEAD"]) == old:
+    if not shown(["git", "-C", str(WIREPOD), "pull", "--ff-only", "--progress", "origin", branch]) or sh(["git", "-C", str(WIREPOD), "rev-parse", "HEAD"]) == old:
         return print("  not pulled")
     print("  pulled - GOPOD is built and tested on it now (this takes a while)...")
     built = subprocess.run(["bash", str(GOPOD_DIR / "goverlord/wire_pod_overlay/deploy_overlay_build.sh")], cwd=GOPOD_DIR).returncode == 0
@@ -155,6 +163,42 @@ def check_gopod():
         add("GOPOD", "this Jetson", "GitHub", f"{behind} new commit(s) waiting", lambda: subprocess.run(["bash", str(HOME / ".gopod_alias_lib/gofinish.sh")]))
     else:
         add("GOPOD", "this Jetson", "GitHub", "nothing new")
+
+
+def ssh_machines():
+    """The other machines in ~/.ssh/config (its Host names, GitHub's left out)."""
+    try:
+        lines = (HOME / ".ssh/config").read_text().splitlines()
+    except OSError:
+        return []
+    return [w for l in lines if l.strip().lower().startswith("host ") for w in l.split()[1:]
+            if "*" not in w and "github" not in w.lower()]
+
+
+# On another machine: its GOPOD copy (~/GOPOD or ~/crushn8r_git/GOPOD), how far behind GitHub, and whether its
+# own changes are only gopod_paths.sh's folder names (then an update puts them back after the pull).
+OTHER_LOOK = r"""for d in ~/GOPOD ~/crushn8r_git/GOPOD; do [ -f $d/goverlord/gopod_paths.sh ] && break; d=; done
+[ -n "$d" ] || { echo none; exit; }
+cd $d; git fetch -q 2>/dev/null; b=$(git rev-list --count HEAD..@{u} 2>/dev/null)
+other=$(git diff | grep '^[-+]' | grep -v '^[-+][-+]' | grep -vc "$HOME\|/home/goverlord\|GOPOD")
+echo "$d ${b:-?} $other" """
+OTHER_UPDATE = "cd {d} && git checkout -- . && git pull -q --ff-only && bash goverlord/gopod_paths.sh --apply | tail -1"
+
+
+def check_other_machines():
+    for m in ssh_machines():
+        out = sh(["ssh", "-n", "-o", "ConnectTimeout=6", "-o", "BatchMode=yes", m, OTHER_LOOK], timeout=90)
+        if not out or out == "none":
+            continue  # not reached, or no GOPOD copy there (a Cozmo box)
+        d, behind, other = (out.split() + ["", "", ""])[:3]
+        part = f"GOPOD on {m}"
+        if behind in ("0", ""):
+            add(part, "its copy", "GitHub", "nothing new")
+        elif other != "0":
+            add(part, "its copy", "GitHub", f"{behind} new commit(s) - it has changes of its own besides the folder names, left")
+        else:
+            add(part, "its copy", "GitHub", f"{behind} new commit(s) waiting",
+                lambda m=m, d=d: say_done(shown(["ssh", "-n", m, OTHER_UPDATE.format(d=d)])))
 
 
 def check_pycozmo():
@@ -283,7 +327,7 @@ def check_wireos():
 def main():
     look = "--look" in sys.argv
     print("Checking every part of GOPOD for updates...")
-    for step in (check_gopod, lambda: [check_git(d) for d in git_copies()], check_pycozmo, check_blockly,
+    for step in (check_gopod, check_other_machines, lambda: [check_git(d) for d in git_copies()], check_pycozmo, check_blockly,
                  check_kokoro, check_ollama, check_searxng, check_edgetpu, check_wireos):
         step()
     width = max(len(f["part"]) for f in found)
