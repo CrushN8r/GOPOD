@@ -25,6 +25,11 @@
 1. f: female
 2. m: male
 
+## Pronouns, by gender: he | him | his (here_now.pronouns)
+1. female: she | her | her
+2. male: he | him | his
+3. other: they | them | their
+
 ## The cast, in order (here_now.cast)
 1. Brobot 0: whoever is talking to you ({gender}, Brobot 0)
 2. Brobot 1: Brobot 1 ({gender}, {Brobot 1.nickname}, a GOPOD rep Brobot)

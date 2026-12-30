@@ -33,3 +33,7 @@
 ## intent_play_fistbump (native_cube.intents.6)
 1. intent: intent_play_fistbump
 2. phrases: fistbump | fist bump | fist-bump
+
+## intent_system_sleep (native_cube.intents.7)
+1. intent: intent_system_sleep
+2. phrases: go to sleep | sleep

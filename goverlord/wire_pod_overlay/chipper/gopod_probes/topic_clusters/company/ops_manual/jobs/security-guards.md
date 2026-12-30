@@ -18,8 +18,8 @@
 5. sweep_stop: Thank you, security. {who} can't go on yet, so I'm stopping the run. Charge up, then start it again.
 
 ## Not detected: any robot body's guard switches its persona to the page voice, and back (battery_watch)
-1. guard_down: Security alert: {brobot} not detected. Switching him to his page voice.
-2. guard_back: Security: {brobot} detected. His own voice is back.
+1. guard_down: Security alert: {brobot} not detected. Switching {him} to {his} page voice.
+2. guard_back: Security: {brobot} detected. {His} own voice is back.
 
 ## The guards' folder check, every few seconds: a folder added, changed or removed is in the game at once (battery_watch)
 1. folder_new: Security: {cards} new card(s) found in {folder}. They're in the game now.

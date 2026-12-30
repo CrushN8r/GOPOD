@@ -60,7 +60,25 @@ func gopodGuardBuzz(esn, line string) {
 
 // gopodGuardLine: a guard's not-detected or detected line for whoever wears the robot.
 func gopodGuardLine(line, who string) string {
-	return strings.TrimSpace(strings.ReplaceAll(line, "{brobot}", who))
+	return strings.TrimSpace(gopodPronounsFor(strings.ReplaceAll(line, "{brobot}", who), who))
+}
+
+// gopodPronounsFor: {he} {him} {his} (and {He} {Him} {His}) in line, by who's gender (here_now.pronouns).
+func gopodPronounsFor(line, who string) string {
+	p := gopodBrobotsSettings.HereNow.Pronouns
+	words := p[gopodHereNowGender(who)]
+	if len(words) < 3 {
+		words = p["other"]
+	}
+	if len(words) < 3 {
+		return line
+	}
+	for i, key := range []string{"he", "him", "his"} {
+		w := words[i]
+		line = strings.ReplaceAll(line, "{"+key+"}", w)
+		line = strings.ReplaceAll(line, "{"+strings.ToUpper(key[:1])+key[1:]+"}", strings.ToUpper(w[:1])+w[1:])
+	}
+	return line
 }
 
 // gopodNetworkUp: the Brobot isn't known to be off the network.

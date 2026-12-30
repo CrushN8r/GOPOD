@@ -1048,6 +1048,8 @@ type gopodBrobotsSettingsFile struct {
 		Genders     map[string]string `json:"genders"`
 
 		VoiceGenders map[string]string `json:"voice_genders"`
+		// Pronouns: per gender, he | him | his (other: anyone without one) - {he} {him} {his} in a line
+		Pronouns map[string][]string `json:"pronouns"`
 	} `json:"here_now"`
 	TopicClusters struct {
 		Folder    string   `json:"folder"`
