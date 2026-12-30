@@ -1270,13 +1270,12 @@ cozmo23() { _robot_say "Cozmo 2" "Test 4 5 6."; }
 # Steps: wake | nods | arms (arm lifts) | sleeps (seconds) | audio ("Hello! I am <persona name>!"). Nothing typed = the full run.
 # A Cozmo's eyes: any look the helper has - "cozmo1 happy", "cozmos 5 sleepy" (N seconds, 10 if none), then neutral. Its wake
 # call looks excited; a full run ends happy. "cozmos mouth" shows the mouth's eight shapes.
-# "cozmo1 release" - GOPOD lets go of the Cozmo so a phone's Cozmo app can connect; "cozmo1 capture" (or back) - GOPOD takes it back, eyes on.
-# Both at once: "cozmos release", "cozmos capture".
+# Letting go of the robots for their phone apps, and taking them back: robots-all / robots-cozmos / ... capture | release.
 # The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
-  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio|release|capture" full="wake 1 sleep 1 audio" looks="" count="" w i
+  local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|release|capture|explore|feed|meal|stop|home|seecube|docklook|dockstep|dock|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|explore|feed|meal|stop|home|seecube|docklook|dockstep|dock|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1285,7 +1284,6 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
       lift|lifts|call|play) continue ;;  # "arm lift", "wake call", "audio play"
       nods|arms|sleeps|audios) w="${w%s}" ;;
       second|seconds) w=sleep ;;
-      back) w=capture ;;
     esac
     if [[ "$w" =~ ^[0-9]+([.][0-9]+)?$ ]]; then count="$w"; continue; fi
     if [[ " $looks " == *" $w "* ]]; then todo+=("${count:-10} $w"); count=""; continue; fi
@@ -1320,7 +1318,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       for i in 1 2 3 4 5 6; do
         out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)"
         case "$out" in
-          *released*) echo "Cozmo $1: released to your phone - \"cozmo$1 capture\" takes it back"; return 1 ;;
+          *released*) echo "Cozmo $1: released to your phone - \"robots-cozmos capture\" takes it back"; return 1 ;;
           COZMO_UP*) echo "Cozmo $1: awake, ${out#COZMO_UP }"; _cozmo_look "$1" excitement 10; return 0 ;;
           COZMO_NO_HELPER*) ssh -n $_cozmo_ssh_opts "$h" "pgrep -f '[c]ozmo_keep.py serve' >/dev/null || (m=serve; cd .gopod_cozmo; setsid nohup python3 cozmo_keep.py \$m > keep.log 2>&1 < /dev/null &)" ;;
         esac
@@ -1376,7 +1374,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       for i in 1 2 3 4 5 6 7 8; do
         sleep 1
-        [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]] && { echo "Cozmo $1: released - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then cozmo$1 capture"; return 0; }
+        [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]] && { echo "Cozmo $1: released - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then robots-cozmos capture"; return 0; }
       done
       echo "Cozmo $1: not released (${out:-no answer})"; return 1 ;;
     capture)  # back with GOPOD: the helper running, the Cozmo's Wi-Fi joined again, the Cozmo connected, its eyes on
@@ -1390,7 +1388,7 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
         _cozmo_join "$h"
         sleep 4
       done
-      echo "Cozmo $1: not found - set it on its charger to wake it, lift its arm up and down until its face shows the network screen, and close the phone's Cozmo app. Then cozmo$1 capture again"; return 1 ;;
+      echo "Cozmo $1: not found - set it on its charger to wake it, lift its arm up and down until its face shows the network screen, and close the phone's Cozmo app. Then robots-cozmos capture again"; return 1 ;;
     audio) if _robot_say "Cozmo $1" "Hello, I am {me}." >/dev/null; then echo "Cozmo $1: audio"; return 0; fi; out="not said" ;;
   esac
   case "$out" in
@@ -1457,7 +1455,7 @@ _scout_step() {  # <1|2> <wake|audio|release|capture>
   if [ "$2" = release ] || [ "$2" = capture ]; then  # GOPOD lets go of it for its phone mode, or takes it back
     out="$(curl -s -m 20 --data-urlencode "robot=Scout $1" --data-urlencode "do=$2" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_robot_hold")"
     case "$out" in
-      released) echo "Scout $1: released - put it in phone mode and use its app; \"scout$1 capture\" takes it back" ;;
+      released) echo "Scout $1: released - put it in phone mode and use its app; \"robots-scouts capture\" takes it back" ;;
       captured) echo "Scout $1: captured - GOPOD speaks on it again" ;;
       "captured - not found yet") echo "Scout $1: captured - not on home Wi-Fi yet; GOPOD finds it when it's back" ;;
       *) echo "Scout $1: not done - ${out:-GOPOD not reached}"; return 1 ;;
@@ -1620,20 +1618,22 @@ system-wake-all() {
   echo "Brobots: waking up"
 }
 # robots-all capture | release - every robot on the persona cards (its "robot: Vector 1" line), each by its body
-# type's profile, _robot_profile_<body> <capture|release> <N>. A new robot is in by its card; a new kind of robot
-# needs its profile (two words: capture, release) here.
-robots-all() {
-  local act="${1/back/capture}" body n
-  case "$act" in capture|release) ;; *) echo "robots-all capture | release"; return 1 ;; esac
+# type's profile, _robot_profile_<body> <capture|release> <N>; robots-vectors, robots-cozmos, robots-scouts - one
+# type's. A new robot is in by its card; a new kind of robot needs its profile here (and gets its robots-<kind>s).
+_robots() {  # <body|all> <capture|release>
+  local only="$1" act="${2/back/capture}" body n
+  case "$act" in capture|release) ;; *) echo "robots-${only}${only:+s} capture | release" | sed 's/robots-alls/robots-all/'; return 1 ;; esac
   while read -r body n; do
+    [ "$only" = all ] || [ "${body,,}" = "$only" ] || continue
     if declare -F "_robot_profile_${body,,}" >/dev/null; then "_robot_profile_${body,,}" "$act" "$n"
     else echo "$body $n: no profile for a $body yet - left"; fi
   done < <(cd "$HOME/crushn8r_git/GOPOD/goverlord/runtime/songs/tools" && python3 -c '
 import robot_commands_001 as rc
 for b in rc.robots(): print(b["body"], b["robot"].split()[-1])')
 }
-_robot_profile_cozmo() { _robot_run cozmo "$2" "$1"; }   # let go for the phone's Cozmo app, or taken back
-_robot_profile_scout() { _robot_run scout "$2" "$1"; }   # let go for its phone mode, or taken back
+robots-all() { _robots all "$@"; }
+_robot_profile_cozmo() { _cozmo_step "$2" "$1"; }   # let go for the phone's Cozmo app, or taken back
+_robot_profile_scout() { _scout_step "$2" "$1"; }   # let go for its phone mode, or taken back
 _robot_profile_vector() {  # capture: GOPOD's wake, holding him; release: let go - his own self, the Vector app free
   local serial web="$GOPOD_WIREPOD_BASE_URL/api-sdk"
   serial="$(_gopod_robot_serial "ESN0$2")"
@@ -1648,6 +1648,10 @@ _robot_profile_vector() {  # capture: GOPOD's wake, holding him; release: let go
   sleep "$_BROBOTS_WHEEL_WAKE_RELEASE_SETTLE_SECONDS"
   curl -s -m 10 -X POST "$web/assume_behavior_control?serial=$serial&priority=high" >/dev/null && echo "Brobot $2: captured - GOPOD holds him" || { echo "Brobot $2: Wire-Pod not reached"; return 1; }
 }
+for _kind in $(declare -F | sed -n 's/^declare -f _robot_profile_//p'); do  # robots-vectors, robots-cozmos, robots-scouts
+  eval "robots-${_kind}s() { _robots $_kind \"\$@\"; }"
+done
+unset _kind
 
 vcube1() { _vcube 1 "$@"; }
 vcube2() { _vcube 2 "$@"; }

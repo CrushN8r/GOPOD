@@ -14,7 +14,7 @@ import (
 func TestCozmoDizzy(t *testing.T) {
 	bw := gopodBrobotsSettings.BatteryWatch
 	for _, v := range []string{bw.CozmoDown, bw.CozmoReleased, bw.AskStates["cozmo_missing"]} {
-		if !strings.Contains(v, "ift its arm, then cozmos capture") {
+		if !strings.Contains(v, "ift its arm, then robots-cozmos capture") {
 			t.Fatalf("dizzy-brobots.md doesn't say what to do: %q", v)
 		}
 	}
@@ -49,7 +49,7 @@ func TestCozmoDizzy(t *testing.T) {
 		read("COZMO_DOWN starting", "", "") // never seen here: nobody's worried
 		read("COZMO_DOWN starting", "", "")
 		read("COZMO_DOWN starting", "", "")
-		ask("cozmos capture")
+		ask("robots-cozmos capture")
 		read(good, "", "")
 		ask(fmt.Sprintf("%.2f volts", bw.RecoverVolts+0.1))
 		read(low, "", "") // one dip

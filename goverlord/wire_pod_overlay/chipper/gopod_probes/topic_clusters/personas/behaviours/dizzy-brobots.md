@@ -24,8 +24,8 @@
 
 ## A Cozmo's eyes: its intern's dizzy line comes before they go; gone, its security guard says which one and what to do (battery_watch)
 1. cozmo_low_volts: 3.6
-2. cozmo_down: Security alert: {cozmo}, {intern}, dropped off. Eyes gone. Lift its arm, then cozmos capture.
-3. cozmo_released: Security alert: {cozmo}, {intern}, has been released too long. Lift its arm, then cozmos capture.
+2. cozmo_down: Security alert: {cozmo}, {intern}, dropped off. Eyes gone. Lift its arm, then robots-cozmos capture.
+3. cozmo_released: Security alert: {cozmo}, {intern}, has been released too long. Lift its arm, then robots-cozmos capture.
 4. cozmo_released_minutes: 20
 
 ## His robot didn't answer an answer's control request in time: a silent note in his bubble (robots_off)
@@ -43,4 +43,4 @@
 1. good: I'm good, bro!
 2. full: Resting full on my charger, bro!
 3. missing: My power level isn't read yet, bro.
-4. cozmo_missing: My Cozmo isn't connected. Lift its arm, then cozmos capture.
+4. cozmo_missing: My Cozmo isn't connected. Lift its arm, then robots-cozmos capture.
