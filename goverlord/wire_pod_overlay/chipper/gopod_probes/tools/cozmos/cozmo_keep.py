@@ -572,7 +572,7 @@ def dock(cli, steps=0, aim=False):
             cli.set_lift_height(pycozmo.MIN_LIFT_HEIGHT.mm)
             time.sleep(1.5)  # its lift all the way down before anything else
             if cli.robot_status & flag.IS_ON_CHARGER:
-                cli.set_head_angle(NAP["sleep"], max_speed=NAP["speed"])
+                cli.set_head_angle(NAP["sleep"], **NAP_HEAD)
                 return "COZMO_DOCK_OK on the charger (try %d), asleep, battery %.2f V" % (attempt, cli.battery_voltage)
             drive(DOCK["near_mm"] + DOCK["room_mm"] + 30)  # missed: out again, round, and look again
             turn_to(heading() + math.pi)
@@ -919,7 +919,9 @@ SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is see
 # is going on, it peeks for a moment (peek_for): one eye opens mid-way as the head tilts up to level,
 # or both open with the head at rest and then it tilts up; the eye(s) shut mid-way back down.
 NAP = {"down": -0.25, "level": 0.0, "quiet": 30.0, "speed": 1.2}
-NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0), "open_s": 0.4})
+NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0), "open_s": 0.4, "head_s": 0.6, "accel": 3.0})
+# a sleepy head move: gentle start and stop, the whole tilt taking head_s (Vector's peek tilt is 0.6 s)
+NAP_HEAD = {"accel": NAP["accel"], "max_speed": NAP["speed"], "duration": NAP["head_s"]}
 # quiet that long (sleep_after, seconds), it puts its own head down (sleep, radians) and goes to sleep
 NAP.update({"sleep_after": 60.0, "sleep": -0.4})
 ASLEEP = {"shut": False, "eyes": (0.1, 0.1)}  # shut: asleep, nothing else going on; eyes: how far each is open
@@ -1001,7 +1003,7 @@ def do(cli, what, arg=()):
         if EXPLORE["thread"] is not None:
             EXPLORE["thread"].join(5)
     elif what == "sleep":  # to sleep now: its head down, its eyes shut (the nap's own sleep, not waiting for the quiet)
-        cli.set_head_angle(NAP["sleep"], max_speed=NAP["speed"])
+        cli.set_head_angle(NAP["sleep"], **NAP_HEAD)
         return "COZMO_SLEEP_OK battery %.2f V" % cli.battery_voltage
     elif what == "cubes":
         return cubes(cli, *(arg[:2] or ["food"]))
@@ -1410,7 +1412,7 @@ def serve():
                 cli = state["cli"]
                 down = getattr(getattr(cli, "head_angle", None), "radians", 1.0) if cli is not None else 1.0
                 if cli is not None and down > NAP["down"] and not busy(cli) and time.time() - state["last"] > NAP["sleep_after"]:
-                    cli.set_head_angle(NAP["sleep"], max_speed=NAP["speed"])  # quiet a while: head down, to sleep
+                    cli.set_head_angle(NAP["sleep"], **NAP_HEAD)  # quiet a while: head down, to sleep
                     down = NAP["sleep"]
                 ASLEEP["shut"] = cli is not None and down <= NAP["down"] and not busy(cli)
             if time.time() < nxt:
@@ -1425,7 +1427,7 @@ def serve():
                     continue
             eyes = random.choice(((1.0, 0.1), (0.1, 1.0), (1.0, 1.0)))  # one eye, the other, or both
             both = eyes == (1.0, 1.0)
-            mid = abs(NAP["level"] - down) / NAP["speed"] / 2  # half the head's tilt
+            mid = max(0.0, (NAP["head_s"] - NAP["open_s"]) / 2)  # the eyes' change centred on the head's tilt
             if both:  # both: they open with the head at rest, then it tilts up
                 ease(eyes)
             with lock:
@@ -1433,7 +1435,7 @@ def serve():
                 if cli is None or busy(cli):
                     ease((0.1, 0.1))
                     continue
-                cli.set_head_angle(NAP["level"], max_speed=NAP["speed"])
+                cli.set_head_angle(NAP["level"], **NAP_HEAD)
                 up_at = time.time()
             if not both:  # one: it opens mid-way up the tilt
                 time.sleep(mid)
@@ -1442,7 +1444,7 @@ def serve():
             with lock:
                 cli = state["cli"]
                 if cli is not None and state["last"] < up_at and not busy(cli):  # nobody moved it meanwhile
-                    cli.set_head_angle(down, max_speed=NAP["speed"])  # back down to sleep
+                    cli.set_head_angle(down, **NAP_HEAD)  # back down to sleep
             time.sleep(mid)  # the eye(s) close mid-way down the tilt
             ease((0.1, 0.1))
 

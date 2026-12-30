@@ -1586,7 +1586,7 @@ gohome() {
   [ "$move" = on ] && [ "$which" = "1 2" ] && robots-all-sleep  # gohome (all): home, then every robot to sleep
 }
 
-# robots-all-sleep [hours] - every robot to sleep: the Brobots in Vector's own sleep on their chargers (his
+# robots-all-sleep [hours] - every robot captured first (robots-all capture), then to sleep: the Brobots in Vector's own sleep on their chargers (his
 # sleepy eyes peeking), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
 # the Cozmos head down, eyes shut. The Scouts have no sleep of their own; they stay as they are.
 _GOPOD_SLEEP_BIN="/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
@@ -1604,6 +1604,8 @@ robots-all-sleep() {
   local hours="${1:-3.5}" n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i
   [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "robots-all-sleep [hours]"; return 1; }
   mkdir -p "$_GOPOD_SLEEP_DIR"; _gopod_sleep_timer_off
+  robots-all capture  # every robot taken back first - from a phone app, or back on the network - then to sleep
+  for n in 1 2; do _robot_profile_vector release "$n" >/dev/null; done  # GOPOD's hold let go: Vector's own sleep runs
   out="$(_gopod_sleep_tool own 2>&1)"
   for n in 1 2; do
     case "$out" in
