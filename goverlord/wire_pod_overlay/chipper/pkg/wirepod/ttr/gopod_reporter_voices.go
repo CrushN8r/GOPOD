@@ -532,24 +532,36 @@ func gopodReporterSayTo(host, to, text string, show, wait bool) bool {
 	var page string
 	var seconds float64
 	var ok bool
+	gopodSayPair.Lock() // the line's bubble and its voice go to the page together (gopodSayPair)
 	if show {
 		page, seconds, ok = gopodSayShown(host, to, text)
 	} else {
 		page, seconds, ok = gopodSayForShownLine(host, text)
 	}
 	if !ok {
+		gopodSayPair.Unlock()
 		if gopodDryVoice != nil {
 			gopodDryVoice(host, text, show)
 		}
 		logger.Println("GOPOD_HEARD " + host + ": no voice file - not said: " + gopodHeardShort(text))
 		return false
 	}
-	return gopodVoicePlay(host, text, page, seconds, wait)
+	return gopodVoicePlayThen(host, text, page, seconds, wait, gopodSayPair.Unlock)
 }
+
+// gopodSayPair: held from a line's bubble to its voice going to the page, so two voices speaking
+// at once (both guards, say) never cross - the page plays in order, and a bubble whose voice came
+// after another's would wait on it.
+var gopodSayPair sync.Mutex
 
 // gopodVoicePlay: a voice file to the page, a system line's djent around it, in the voice queue,
 // and - wait - on until the page has played it.
 func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
+	return gopodVoicePlayThen(host, text, page, seconds, wait, nil)
+}
+
+// gopodVoicePlayThen: gopodVoicePlay, posted called once the voice is on the page's list.
+func gopodVoicePlayThen(host, text, page string, seconds float64, wait bool, posted func()) bool {
 	rv := gopodBrobotsSettings.ReporterVoices
 	system := host == gopodBrobotsSettings.SignOff.SystemRole && host != ""
 	musicFirst, musicLast := gopodMusicMarks(text)
@@ -576,6 +588,9 @@ func gopodVoicePlay(host, text, page string, seconds float64, wait bool) bool {
 			seconds += djentSeconds + rv.GapSeconds
 			gopodMusicPlayed.Store(true)
 		}
+	}
+	if posted != nil {
+		posted()
 	}
 	ends := gopodVoiceQueueAdd(seconds + rv.GapSeconds)
 	robotDone := make(chan bool, 1) // a robot's own line: its robot played it (true) or couldn't (false)

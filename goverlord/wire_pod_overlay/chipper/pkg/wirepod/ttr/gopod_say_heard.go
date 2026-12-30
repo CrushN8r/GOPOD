@@ -69,8 +69,10 @@ func GopodSystemSayHeard(text string, most time.Duration) bool {
 	if role == "" || text == "" {
 		return false
 	}
+	gopodSayPair.Lock()
 	page, seconds, ok := gopodSayShown(role, "", text)
 	if !ok {
+		gopodSayPair.Unlock()
 		if gopodDryVoice != nil {
 			gopodDryVoice(role, text, true)
 			return true
@@ -100,6 +102,7 @@ func GopodSystemSayHeard(text string, most time.Duration) bool {
 			seconds += djentSeconds + rv.GapSeconds
 		}
 	}
+	gopodSayPair.Unlock()
 	ends := gopodVoiceQueueAdd(seconds + rv.GapSeconds)
 	if most <= 0 || rv.HeardMarker == "" {
 		return true
