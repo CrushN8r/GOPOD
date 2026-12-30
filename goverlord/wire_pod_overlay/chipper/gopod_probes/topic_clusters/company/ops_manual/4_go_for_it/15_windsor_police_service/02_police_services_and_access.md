@@ -16,7 +16,7 @@ Services and access:
 Asked about it, wide then deep - wide first: the services you can reach (online reporting, record checks, the Collision Reporting Centre) - then deep: the one they need.
 1. Windsor Police takes online crime reporting - what you can report, and how.
 2. Windsor Police does police record checks and clearances - the process and turnaround.
-3. Non-emergency or emergency: 519-258-6111 for non-emergency, 9-1-1 for an emergency.
+3. Non-emergency or emergency: the non-emergency line (on their website) for non-emergency, 9-1-1 for an emergency.
 4. There's a Collision Reporting Centre, and related services.
 5. Windsor Police has victim and survivor support resources.
 6. Headquarters has updated public access hours.

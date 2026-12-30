@@ -14,7 +14,7 @@
 
 Paradise Gaming Centre, Windsor: grand opening preview and visitor guide.
 Asked about it, wide then deep - wide first: what it is and where (bingo and a Vegas-style games room on Dougall Avenue) - then deep: the one thing they ask about.
-1. Paradise Gaming Centre is at 2340 Dougall Avenue in Windsor. Phone 519-977-6100, or paradisegamingcentre.com.
+1. Paradise Gaming Centre is at 2340 Dougall Avenue in Windsor. More at paradisegamingcentre.com.
 2. CGEG - Community Gaming and Entertainment Group - runs it, and play there supports Windsor-Essex charities.
 3. It's bingo plus a Vegas-style games room - not a full Caesars-scale casino.
 4. Hours: late-night, and 24-hour options on peak days.

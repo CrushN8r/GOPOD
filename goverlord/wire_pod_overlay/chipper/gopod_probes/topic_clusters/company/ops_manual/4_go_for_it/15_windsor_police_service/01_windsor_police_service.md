@@ -2,7 +2,7 @@
 
 - **words:** windsor police service, windsor police, wps, goyeau street, windsorpolice.ca, police non-emergency, police headquarters, windsor police core values, their core values, core values, windsor police daily service, their daily service, daily service
 - **ask:** Tell me about the Windsor Police Service
-- **summary:** Windsor Police Service | 150 Goyeau Street, Windsor | non-emergency 519-258-6111, emergency 9-1-1 | serves Windsor and Amherstburg
+- **summary:** Windsor Police Service | 150 Goyeau Street, Windsor | non-emergency line on their website, emergency 9-1-1 | serves Windsor and Amherstburg
 - **ask 1:** Brobot 1, what is the Windsor Police Service?
 - **ask 2:** Brobot 2, what is the Windsor Police non-emergency number?
 - **ask 3:** Brobot 1, does Windsor Police serve Amherstburg?
@@ -13,9 +13,9 @@
 ---
 
 Windsor Police Service: community guide.
-Asked about it, wide then deep - wide first: who they are and how to reach them (Goyeau Street, non-emergency 519-258-6111, 9-1-1) - then deep: the one thing they ask about.
+Asked about it, wide then deep - wide first: who they are and how to reach them (Goyeau Street, the non-emergency line, 9-1-1) - then deep: the one thing they ask about.
 1. The Windsor Police Service is at 150 Goyeau Street, Windsor - windsorpolice.ca.
-2. Windsor Police non-emergency: 519-258-6111. Emergency: 9-1-1.
+2. Windsor Police non-emergency: the number is on the Windsor Police website. Emergency: 9-1-1.
 3. Windsor Police serves the City of Windsor and the Town of Amherstburg.
 4. Who they are: their authorized strength, mission, vision and core values.
 5. Thanks to the Windsor Police for their daily service to the community.
