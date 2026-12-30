@@ -201,6 +201,43 @@ def check_other_machines():
                 lambda m=m, d=d: say_done(shown(["ssh", "-n", m, OTHER_UPDATE.format(d=d)])))
 
 
+def uses(pattern, files):
+    """Every dotted name GOPOD's own code uses from a library (Blockly.X.Y, pycozmo.X.Y) - read from the files."""
+    found = set()
+    for f in files:
+        found |= set(re.findall(pattern, f.read_text(errors="replace")))
+    return sorted(found)
+
+
+COZMO_CODE = Path(__file__).resolve().parent / "cozmos"
+PYCOZMO_CHECK = ("import importlib, sys, pycozmo\nmissing = []\nfor name in sys.argv[1:]:\n"
+                 "    o = pycozmo\n    for part in name.split('.')[1:]:\n"
+                 "        try: o = getattr(o, part)\n"
+                 "        except AttributeError:\n"
+                 "            try: o = importlib.import_module(o.__name__ + '.' + part)\n"
+                 "            except Exception: missing.append(name); break\n"
+                 "print(' '.join(missing) or 'ALL_THERE')")
+
+
+def pycozmo_fits(ssh):
+    """GOPOD's Cozmo code still finds everything it uses in the pycozmo on the box."""
+    names = uses(r"pycozmo(?:\.[A-Za-z_]\w*)+", COZMO_CODE.glob("*.py"))
+    answer = sh(ssh + ["python3 -c " + shlex.quote(PYCOZMO_CHECK) + " " + " ".join(names)], timeout=60)
+    if answer != "ALL_THERE":
+        print("  GOPOD's Cozmo code misses in it: " + (answer or "pycozmo didn't load"))
+    return answer == "ALL_THERE"
+
+
+def update_pycozmo(ssh, mine, latest):
+    """The newer pycozmo, kept only if GOPOD's Cozmo code still finds all it uses; else back to the old one."""
+    pip = "python3 -m pip install -q --break-system-packages pycozmo=="
+    if not ok(ssh + [pip + latest], 600):
+        return say_done(False)
+    if pycozmo_fits(ssh):
+        return say_done(True)
+    print("  put back pycozmo " + mine + (" - done" if ok(ssh + [pip + mine], 600) else " - didn't work, ask Claude"))
+
+
 def check_pycozmo():
     latest = (web_json("https://pypi.org/pypi/pycozmo/json") or {}).get("info", {}).get("version", "")
     for n in (1, 2):
@@ -215,9 +252,36 @@ def check_pycozmo():
             add(f"pycozmo on Cozmo {n}", "-", latest, "the Cozmo box didn't answer - not checked")
         elif newer(mine, latest):
             add(f"pycozmo on Cozmo {n}", mine, latest, "newer pycozmo out - try the Cozmos after",
-                lambda s=ssh, v=latest: say_done(ok(s + [f"python3 -m pip install -q --break-system-packages pycozmo=={v}"], 600)))
+                lambda s=ssh, m=mine, v=latest: update_pycozmo(s, m, v))
         else:
             add(f"pycozmo on Cozmo {n}", mine, latest, "up to date")
+
+
+BLOCKLY_CHECK = """
+const vm = require("vm"), fs = require("fs");
+const c = {}; c.window = c; c.self = c; c.globalThis = c; c.document = {}; c.navigator = {userAgent: ""};
+vm.createContext(c);
+vm.runInContext(fs.readFileSync(process.argv[1], "utf8"), c);
+const missing = process.argv.slice(2).filter(n => {
+  let o = c; for (const p of n.split(".")) { if (o == null || !(p in Object(o))) return true; o = o[p]; } return false; });
+console.log(missing.join(" ") || "ALL_THERE");
+"""
+
+
+def blockly_fits(data):
+    """The new Blockly still has everything the blocks page uses (its own .js files and page), loaded headless in node."""
+    page = BLOCKLY.parents[1]
+    names = [n for n in uses(r"Blockly(?:\.[A-Za-z_]\w*)+", [*page.glob("*.js"), *page.glob("*.html")])
+             if n.split(".")[1] not in ("Blocks",) or n.count(".") == 1]  # the page's own blocks are its, not Blockly's
+    tmp = Path(os.environ.get("TMPDIR", "/tmp")) / "gopod_blockly_new.min.js"
+    tmp.write_bytes(data)
+    try:
+        answer = sh(["node", "-e", BLOCKLY_CHECK, str(tmp), *names], timeout=60)
+    finally:
+        tmp.unlink(missing_ok=True)
+    if answer != "ALL_THERE":
+        print("  the blocks page misses in it: " + (answer or "it didn't load"))
+    return answer == "ALL_THERE"
 
 
 def check_blockly():
@@ -235,6 +299,8 @@ def check_blockly():
             return print("  not downloaded")
         if f'VERSION="{latest}"'.encode() not in data:
             return print("  the download isn't Blockly " + latest + " - left")
+        if not blockly_fits(data):
+            return print("  the blocks page uses something Blockly " + latest + " doesn't have - left as it is")
         BLOCKLY.write_bytes(data)
         rel = str(BLOCKLY.relative_to(GOPOD_DIR))
         ok = all(subprocess.run(c, cwd=GOPOD_DIR).returncode == 0 for c in (["git", "add", rel], ["git", "commit", "-q", "-m", f"Blockly {latest} for the blocks page"], ["git", "push", "-q"]))

@@ -916,8 +916,8 @@ def cubes(cli, pattern="food", colour="blue"):
 
 SPEAK_HEAD = 0.1  # radians: at least level while it speaks, so its mouth is seen
 # Asleep like a Vector: its head down, its eyes shut; now and then (peek, seconds), while nothing else
-# is going on, the head comes up to level, one eye or both open a moment (peek_for), shut, and the
-# head goes back down.
+# is going on, it peeks for a moment (peek_for): one eye opens mid-way as the head tilts up to level,
+# or both open with the head at rest and then it tilts up; the eye(s) shut mid-way back down.
 NAP = {"down": -0.25, "level": 0.0, "quiet": 30.0, "speed": 1.2}
 NAP.update({"peek": (20.0, 60.0), "peek_for": (1.5, 3.0)})
 # quiet that long (sleep_after, seconds), it puts its own head down (sleep, radians) and goes to sleep
@@ -1402,17 +1402,23 @@ def serve():
                 down = getattr(getattr(cli, "head_angle", None), "radians", 1.0)
                 if down > NAP["down"]:
                     continue
-                cli.set_head_angle(NAP["level"], max_speed=NAP["speed"])  # eyes still shut as the head comes up
+                eyes = random.choice(((1.0, 0.1), (0.1, 1.0), (1.0, 1.0)))  # one eye, the other, or both
+                mid = abs(NAP["level"] - down) / NAP["speed"] / 2  # half the head's tilt
+                if eyes == (1.0, 1.0):  # both: open with the head at rest, then it tilts up
+                    ASLEEP["eyes"] = eyes
+                    time.sleep(0.4)
+                cli.set_head_angle(NAP["level"], max_speed=NAP["speed"])
                 up_at = time.time()
-            time.sleep(1.0)
-            ASLEEP["eyes"] = random.choice(((1.0, 0.1), (0.1, 1.0), (1.0, 1.0)))  # one eye, the other, or both
+            if eyes != (1.0, 1.0):  # one: it opens mid-way up the tilt
+                time.sleep(mid)
+                ASLEEP["eyes"] = eyes
             time.sleep(random.uniform(*NAP["peek_for"]))
-            ASLEEP["eyes"] = (0.1, 0.1)
-            time.sleep(1.0)
             with lock:
                 cli = state["cli"]
                 if cli is not None and state["last"] < up_at and not busy(cli):  # nobody moved it meanwhile
                     cli.set_head_angle(down, max_speed=NAP["speed"])  # back down to sleep
+            time.sleep(mid)  # the eye(s) close mid-way down the tilt
+            ASLEEP["eyes"] = (0.1, 0.1)
 
     def busy(cli):  # a command lately, exploring, or speaking
         going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive() or DOCK["going"]
