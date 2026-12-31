@@ -47,7 +47,7 @@
 1. comeback: Nice try, {title} {nickname}!
 
 ## Persona profiles (persona_profiles)
-1. sections: Our roles | House rules | Our group | Self | Who I answer to | Who works with me | Our history | Voice | Banter
+1. sections: Our roles | House rules | Our group | Self | Who I answer to | Who works with me | Our history | Voice | My roast shapes | Banter
 2. intro_sections: Voice | My intro guide
 3. text: Your profile: {lines}
 4. spellings: PYC | PNFH | PNFT | LLM | Elle-Elle | GOPOD
