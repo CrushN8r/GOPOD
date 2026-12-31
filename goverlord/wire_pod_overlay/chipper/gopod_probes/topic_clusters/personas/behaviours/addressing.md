@@ -10,6 +10,17 @@
 1. redirect_text: {brother}, what say you on this, gear brain?
 2. follow_up_note: {brother} just answered this. Follow up on his answer - your TO ADD line says what is yours: the next point in full, or a riff.
 
+## Addressing - lead words (addressing.lead_words[])
+<!-- The words that may come before a name: "so hey <name>, ..." - the line is about what follows. Add a word here and it's handled everywhere. -->
+1. hey
+2. hi
+3. hello
+4. yo
+5. ok
+6. okay
+7. so
+8. and
+
 ## Addressing - names - Brobot 1 (addressing.names.Brobot 1)
 1. brobot: brobot one | brobot 1 | brobot won | bro bot one | bro bot 1 | bro bot won | bro bought one | bro bought won | bro but one | girl bought one
 2. robot: robot one | robot 1 | robot won

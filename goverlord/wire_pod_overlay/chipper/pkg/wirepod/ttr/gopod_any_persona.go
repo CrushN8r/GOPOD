@@ -16,6 +16,22 @@ const gopodNumpadAnyKey = "KPdot"
 // gopodTypedAny: the "." key's target - any persona.
 const gopodTypedAny = "any"
 
+// gopodLeadWordsRE: addressing.lead_words, the words that may lead a call ("so hey <name>, ..."), as
+// one regexp group - the longest first; a group that matches nothing when there are none.
+func gopodLeadWordsRE() string {
+	var alts []string
+	for _, w := range gopodBrobotsSettings.Addressing.LeadWords {
+		if w = strings.TrimSpace(w); w != "" {
+			alts = append(alts, regexp.QuoteMeta(w))
+		}
+	}
+	if len(alts) == 0 {
+		return `[^\s\S]`
+	}
+	sort.SliceStable(alts, func(i, j int) bool { return len(alts[i]) > len(alts[j]) })
+	return "(?:" + strings.Join(alts, "|") + ")"
+}
+
 // gopodDropCallName: text without its call to who at the start or the end ("Hey DOC, ...",
 // "..., PIP?") - the name a line calls a persona by isn't what the line is about.
 func gopodDropCallName(who, text string) string {
@@ -34,7 +50,7 @@ func gopodDropCallName(who, text string) string {
 	}
 	sort.SliceStable(alts, func(i, j int) bool { return len(alts[i]) > len(alts[j]) })
 	names := "(?:" + strings.Join(alts, "|") + ")"
-	lead := regexp.MustCompile(`(?i)^\s*(?:(?:hey|hi|hello|yo|ok|okay|so|and)\s*,?\s+)?` + names + `(?:\s*[,!:.?-]+\s*|\s+|$)`)
+	lead := regexp.MustCompile(`(?i)^\s*(?:\b` + gopodLeadWordsRE() + `\s*,?\s+)*` + names + `(?:\s*[,!:.?-]+\s*|\s+|$)`)
 	trail := regexp.MustCompile(`(?i)\s*,\s*` + names + `\s*([?!.]*)\s*$`)
 	return strings.TrimSpace(trail.ReplaceAllString(lead.ReplaceAllString(text, ""), "$1"))
 }

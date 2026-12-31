@@ -116,6 +116,7 @@ type gopodBrobotsSettingsFile struct {
 		ChimeGapSeconds    float64                        `json:"chime_gap_seconds"`
 		ChimeWaitSeconds   float64                        `json:"chime_wait_seconds"`
 		Names              map[string]map[string][]string `json:"names"`
+		LeadWords          []string                       `json:"lead_words"`
 	} `json:"addressing"`
 	ChatHold struct {
 		IdleMinutes   float64  `json:"idle_minutes"`
@@ -924,6 +925,7 @@ type gopodBrobotsSettingsFile struct {
 	} `json:"word_animations"`
 	GOPODYourself struct {
 		Phrases       []string          `json:"phrases"`
+		LeadWords     []string          `json:"lead_words"`
 		Lines         map[string]string `json:"lines"`
 		RepeatSeconds float64           `json:"repeat_seconds"`
 	} `json:"gopod_yourself"`
@@ -1075,8 +1077,7 @@ type gopodBrobotsSettingsFile struct {
 	NumpadMap     json.RawMessage            `json:"numpad_map"`
 	NumpadMaps    map[string]json.RawMessage `json:"numpad_maps"`
 	BrobotsPrompt struct {
-		Blocks    [][]string `json:"blocks"`
-		OwnBlocks []string   `json:"own_blocks"`
+		Blocks [][]string `json:"blocks"`
 	} `json:"brobots_prompt"`
 	SpeakerVolume struct {
 		Vectors int `json:"vectors"` // each Vector's speaker, 0-5, set once when GOPOD first reaches it (0: left as it is)

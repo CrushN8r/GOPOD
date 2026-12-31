@@ -46,8 +46,14 @@ var gopodSelfNamePattern = regexp.MustCompile(`(?i)\b((?:i['\x{2019}]?m|i am|my 
 
 // (Also with a curly apostrophe and *emphasis*: "So *I’m* **Brobot 2**", live 14:17.) "It's
 // Brobot 2." at the start of a sentence (live 12:21 from Brobot 1: "Yo, bro? It's Brobot 2.").
-var gopodSelfItsPattern = regexp.MustCompile(`(?i)((?:^|[.!?]\s+|\b(?:yo|hey|hi|hello)(?:\s+bro)?[,!?]?\s+)(?:it'?s|it\x{2019}s|it is)\s+\**)brobot\s*(?:0|1|2|zero|one|two)\b([^'\x{2019}]|$)`)
-var gopodSelfHerePattern = regexp.MustCompile(`(?i)((?:^|[.!?]\s+|\b(?:yo|hey|hi|hello)(?:\s+bro)?[,!]?\s+)\**)brobot\s*(?:0|1|2|zero|one|two)((?:'s|\s+is)?\**\s+(?:over\s+here|here|in\s+the\s+house)\b)`)
+// (the words before it: addressing.lead_words)
+func gopodSelfItsPattern() *regexp.Regexp {
+	return regexp.MustCompile(`(?i)((?:^|[.!?]\s+|\b` + gopodLeadWordsRE() + `(?:\s+bro)?[,!?]?\s+)(?:it'?s|it\x{2019}s|it is)\s+\**)brobot\s*(?:0|1|2|zero|one|two)\b([^'\x{2019}]|$)`)
+}
+
+func gopodSelfHerePattern() *regexp.Regexp {
+	return regexp.MustCompile(`(?i)((?:^|[.!?]\s+|\b` + gopodLeadWordsRE() + `(?:\s+bro)?[,!]?\s+)\**)brobot\s*(?:0|1|2|zero|one|two)((?:'s|\s+is)?\**\s+(?:over\s+here|here|in\s+the\s+house)\b)`)
+}
 
 // 12, Brobot 2: "Brobot 0 here again!"): Brobot 0 said as a Brobot's own name is fixed the same
 // way.
@@ -57,8 +63,8 @@ func gopodFixSelfName(esn, text string) string {
 		return text
 	}
 	text = gopodSelfNamePattern.ReplaceAllString(text, "${1}"+self)
-	text = gopodSelfItsPattern.ReplaceAllString(text, "${1}"+self+"${2}")
-	return gopodSelfHerePattern.ReplaceAllString(text, "${1}"+self+"${2}")
+	text = gopodSelfItsPattern().ReplaceAllString(text, "${1}"+self+"${2}")
+	return gopodSelfHerePattern().ReplaceAllString(text, "${1}"+self+"${2}")
 }
 
 // ## EOF

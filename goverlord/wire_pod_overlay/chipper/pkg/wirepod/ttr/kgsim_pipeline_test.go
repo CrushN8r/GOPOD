@@ -142,7 +142,7 @@ func TestCreateAIReqPromptOrderGeneralToSpecific(t *testing.T) {
 
 	req := CreateAIReq("Tell me all about bingo", gopodBrobot1ESN, false, true)
 	systemPrompt := req.Messages[0].Content
-	brobotIndex := strings.Index(systemPrompt, gopodBrobotsPersonaFor(string(brobotBytes)))
+	brobotIndex := strings.Index(systemPrompt, strings.TrimSpace(string(brobotBytes)))
 	coreIndex := strings.Index(systemPrompt, string(coreBytes))
 	_ = bingoPacket
 	last := req.Messages[len(req.Messages)-1].Content

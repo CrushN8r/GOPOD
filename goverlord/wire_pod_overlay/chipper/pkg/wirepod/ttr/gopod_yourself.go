@@ -9,10 +9,16 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
-// gopodYourselfLeadWords may come before the phrase: the wake word and a Brobot's name.
-var gopodYourselfLeadWords = map[string]bool{"hey": true, "vector": true, "brobot": true,
-	"brobots": true, "bro": true, "bot": true, "bots": true, "1": true, "2": true,
-	"one": true, "two": true, "won": true, "to": true, "too": true}
+// gopodYourselfLeadWord: a word that may come before the phrase - addressing.lead_words, and
+// gopod_yourself.lead_words (the wake word and a Brobot's name).
+func gopodYourselfLeadWord(w string) bool {
+	for _, l := range append(append([]string{}, gopodBrobotsSettings.Addressing.LeadWords...), gopodBrobotsSettings.GOPODYourself.LeadWords...) {
+		if strings.EqualFold(strings.TrimSpace(l), w) {
+			return true
+		}
+	}
+	return false
+}
 
 var gopodYourselfLast = struct {
 	sync.Mutex
@@ -22,7 +28,7 @@ var gopodYourselfLast = struct {
 // gopodIsYourself: the line is gopod_yourself.phrases, maybe after the lead words.
 func gopodIsYourself(text string) bool {
 	words := gopodAddressWords(gopodSpellNames(text))
-	for len(words) > 0 && gopodYourselfLeadWords[words[0]] {
+	for len(words) > 0 && gopodYourselfLeadWord(words[0]) {
 		words = words[1:]
 	}
 	said := strings.Join(words, " ")

@@ -54,6 +54,3 @@
 
 ## The send-off (brobots_prompt.blocks.7[])
 1. Now be the best GOPOD Bro! Bot rep ever. Remember to GOPOD Yourself — that’s when the fun starts. Lol
-
-## The Brobots' own persona, only when a Brobot answers as himself (brobots_prompt)
-1. own_blocks: 0 | 1 | 2 | 7

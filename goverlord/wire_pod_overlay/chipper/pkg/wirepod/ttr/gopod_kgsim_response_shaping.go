@@ -7,7 +7,6 @@ import (
 	"os"
 	"regexp"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"unicode"
@@ -594,9 +593,8 @@ func gopodFillPromptTokens(prompt string) string {
 	).Replace(prompt)
 }
 
-// gopodReplyShapeSection is the reply shape (wire-pod_response_prompt.txt) for one brother: the
-// marker filled in, and $REPLY_EXAMPLE his own example lines (reply_examples in
-// gopod_brobots_settings.json).
+// gopodReplyShapeSection is the reply shape (wire-pod_response_prompt.txt) for who answers: the
+// marker filled in, and $REPLY_EXAMPLE his own example lines (reply_examples; none for a persona on a body).
 func gopodReplyShapeSection(brobot string) string {
 	data, err := os.ReadFile(canonicalBrobotResponsePromptPath)
 	if err != nil {
@@ -1076,20 +1074,4 @@ func gopodHelpLookup(text string) string {
 		lines = append(lines, strings.NewReplacer("{cmd}", b.it.cmd, "{about}", b.it.about).Replace(hl.Item))
 	}
 	return strings.Join(lines, "\n")
-}
-
-// gopodBrobotsPersonaFor: the shared Brobots prompt without the Brobots' own persona blocks
-// (brobots_prompt.own_blocks, by number) - for DOC and PIP.
-func gopodBrobotsPersonaFor(prompt string) string {
-	bp := gopodBrobotsSettings.BrobotsPrompt
-	for _, n := range bp.OwnBlocks {
-		i, err := strconv.Atoi(strings.TrimSpace(n))
-		if err != nil || i < 0 || i >= len(bp.Blocks) {
-			continue
-		}
-		if block := strings.Join(bp.Blocks[i], "\n"); block != "" {
-			prompt = strings.Replace(prompt, block, "", 1)
-		}
-	}
-	return strings.TrimSpace(regexp.MustCompile(`\n{3,}`).ReplaceAllString(prompt, "\n\n"))
 }

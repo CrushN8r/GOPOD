@@ -138,6 +138,21 @@
     "phrases": [
       "GOPOD Yourself"
     ],
+    "lead_words": [
+      "vector",
+      "brobot",
+      "brobots",
+      "bro",
+      "bot",
+      "bots",
+      "1",
+      "2",
+      "one",
+      "two",
+      "won",
+      "to",
+      "too"
+    ],
     "repeat_seconds": 10
   },
   "gopod_yourself_qr": {}

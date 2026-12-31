@@ -211,8 +211,8 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 		if line, ok := gopodBrobotPersonaLines[gopodAnswerer(gopodBrobotName(esn))]; ok {
 			whoIAm = line
 		}
-		if !gopodAsHimself(gopodBrobotName(esn)) {
-			smsg.Content = gopodBrobotsPersonaFor(smsg.Content)
+		himself := gopodAsHimself(gopodBrobotName(esn))
+		if !himself {
 			if card := gopodPersonaProfileText(gopodAnswerer(gopodBrobotName(esn))); card != "" {
 				whoIAm += "\n\n" + card
 			}
@@ -223,6 +223,9 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 			if c := strings.TrimSpace(string(core)); c != "" && strings.Contains(shared, c) {
 				shared, company = strings.TrimSpace(strings.Replace(shared, c, "", 1)), c
 			}
+		}
+		if !himself {
+			shared = "" // a persona on a body: its own card only - none of the Brobots' shared persona
 		}
 		intro := gopodIntroRecipe(gopodBrobotName(esn), transcribedText)
 		gopodAskingStart(gopodCallName(gopodBrobotName(esn)), transcribedText)
@@ -264,7 +267,7 @@ func CreateAIReq(transcribedText, esn string, gpt3tryagain, isKG bool) openai.Ch
 			}
 		}
 		smsg.Content = strings.Join(built, "\n\n")
-		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodReplyShapeSection(gopodBrobotName(esn)))))
+		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodReplyShapeSection(gopodAnswerer(gopodBrobotName(esn))))))
 		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard())))
 	} else {
 		smsg.Content = string(appendPromptSection([]byte(smsg.Content), []byte(gopodFinalOutputGuard())))

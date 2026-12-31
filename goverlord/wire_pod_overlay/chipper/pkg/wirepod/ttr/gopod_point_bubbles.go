@@ -133,7 +133,7 @@ func gopodPointBubbles(esn, question, raw string) string {
 					say = gopodCapFirst(title) + "."
 				}
 				line = strings.NewReplacer("{title}", title, "{say}", say).Replace(pb.Fallback.Title)
-				if hype := pb.Hype[gopodBrobotName(esn)]; len(hype) > 0 {
+				if hype := pb.Hype[gopodAnswerer(gopodBrobotName(esn))]; len(hype) > 0 {
 					line = hype[rand.Intn(len(hype))] + " " + line // the hype, then the point with its context
 				}
 			} else {
