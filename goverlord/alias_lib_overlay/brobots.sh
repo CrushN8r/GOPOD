@@ -1017,6 +1017,59 @@ gofps() {
 # mouth1, mouth2, mouths - a Brobot's mouth, under its own eyes while it speaks (its WireOS build): on | off, or the
 # words for it to say; nothing typed: a test line. Off lasts until the Brobot restarts. mouths: Brobot 1, then Brobot 2.
 mouth1() { _brobot_mouth 1 "$@"; }
+
+# leds1, leds2 - a Brobot's backpack lights at rest show his eye colour (his WireOS build): a colour -
+# red, orange, yellow, green, teal, blue, purple, pink, white - for 10 s, or "cycle" for each in turn,
+# 3 s apart. First his saved eye colour is snapshot (~/.gopod_alias_lib/leds_snapshot_N.json); after the
+# test it is put back from that file, and the file goes. A snapshot left behind (a test cut short) is put
+# back first. Vector's own lights (charging, listening, low battery) show over it - look with him off
+# the charger.
+_brobot_leds_snapshot() {  # _brobot_leds_snapshot <esn> <file>: his saved eye colour from Wire-Pod
+    python3 - "$1" "$2" <<'PYEOF'
+import json, os, sys
+d = json.load(open(os.path.expanduser("~/wire-pod/chipper/jdocs/jdocs.json")))
+for r in (d if isinstance(d, list) else d.values()):
+    if r.get("thing") == "vic:" + sys.argv[1] and "RobotSettings" in r.get("name", ""):
+        c = json.loads(r["jdoc"]["json_doc"]).get("custom_eye_color") or {}
+        if "hue" in c and "saturation" in c:
+            json.dump({"hue": c["hue"], "sat": c["saturation"]}, open(sys.argv[2], "w")); sys.exit(0)
+sys.exit(1)
+PYEOF
+}
+_brobot_leds_set() {  # _brobot_leds_set <esn> <hue> <sat>
+    curl -s -m 10 "$GOPOD_WIREPOD_BASE_URL/api-sdk/custom_eye_color?serial=$1&hue=$2&sat=$3" >/dev/null
+}
+_brobot_leds_restore() {  # _brobot_leds_restore <n> <esn> <file>
+    local h s
+    h="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hue"])' "$3")" &&
+    s="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sat"])' "$3")" &&
+    _brobot_leds_set "$2" "$h" "$s" && rm -f "$3" && echo "Brobot $1 lights: his own colour back" ||
+    { echo "Brobot $1 lights: his colour NOT put back - the snapshot stays in $3"; return 1; }
+}
+_brobot_leds() {
+    local n="$1" c="${2:-}" esn snap h s list
+    esn="$(_gopod_robot_serial "ESN0$n")"; snap="$HOME/.gopod_alias_lib/leds_snapshot_$n.json"
+    case "$c" in
+        cycle) list="red orange yellow green teal blue purple pink white" ;;
+        red|orange|yellow|green|teal|blue|purple|pink|white) list="$c" ;;
+        *) echo "Brobot $n lights: red, orange, yellow, green, teal, blue, purple, pink, white, or cycle"; return 1 ;;
+    esac
+    if [ -f "$snap" ]; then
+        _brobot_leds_restore "$n" "$esn" "$snap" || return 1
+    fi
+    _brobot_leds_snapshot "$esn" "$snap" || { echo "Brobot $n lights: no saved colour found - nothing changed"; return 1; }
+    for c in $list; do
+        case "$c" in
+            red) h=0 s=1 ;; orange) h=0.08 s=1 ;; yellow) h=0.16 s=1 ;; green) h=0.33 s=1 ;; teal) h=0.5 s=1 ;;
+            blue) h=0.6 s=1 ;; purple) h=0.78 s=1 ;; pink) h=0.9 s=1 ;; white) h=0 s=0 ;;
+        esac
+        _brobot_leds_set "$esn" "$h" "$s" && echo "Brobot $n lights: $c" || echo "Brobot $n lights: $c - no answer from Wire-Pod"
+        if [ "$list" = "$c" ]; then sleep 10; else sleep 3; fi
+    done
+    _brobot_leds_restore "$n" "$esn" "$snap"
+}
+leds1() { _brobot_leds 1 "$@"; }
+leds2() { _brobot_leds 2 "$@"; }
 mouth2() { _brobot_mouth 2 "$@"; }
 mouths() { mouth1 "$@"; mouth2 "$@"; }
 _brobot_mouth() {  # <1|2> [on|off|words]
