@@ -35,5 +35,5 @@ How it's made:
 At rest a Brobot's backpack shows his eye colour, so it changes with whoever answers from him. Vector's own lights (charging, listening, low battery, behaviour lights) show over it.
 - In the animation program (`animBackpackLightComponent.cpp`): the eye colour is the lowest light source, set whenever the face's colour is set. The engine's "lights off" clears the engine's lights, so the eye colour shows under it.
 - Each of the 3 lights can take its own colour: the robot's web page (port 8889) takes `consolefunccall?func=GopodBackpack&args=RRGGBB,RRGGBB,RRGGBB`, a source just above the eye colour, his eyes untouched; `args=clear` hands back to the eye colour.
-- Aliases: `backpack1` / `backpack2` - backpack only, one colour or a cycle; `leds1` / `leds2` - eyes and backpack, his saved eye colour snapshot first and put back after.
+- Aliases: `backpack1` / `backpack2` - backpack only, one colour or a cycle, `off` (dark until `on`); `leds1` / `leds2` - eyes and backpack, his saved eye colour snapshot first and put back after.
 - On a Brobot: `/anki/bin/vic-anim`. A full WireOS update takes it off; put it back after one.

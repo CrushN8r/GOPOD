@@ -19,7 +19,7 @@
 3. mouth1 / mouth2, Brobot 1's / Brobot 2's mouth while it speaks: on | off | shapes (the eight, 1.5 s each), or the words to say; alone: a test line. Off lasts until it restarts
 4. mouths, the same on Brobot 1, then Brobot 2
 5. leds1 / leds2, Brobot 1's / Brobot 2's eye colour, and his backpack with it: red | orange | yellow | green | teal | blue | purple | pink | white (10 s) | cycle (each, 3 s); his saved eye colour is snapshot first and put back after
-6. backpack1 / backpack2, Brobot 1's / Brobot 2's backpack lights only, his eyes stay as they are: the same colours (10 s) | cycle; then back to his eye colour. Vector's own lights (charging, listening, low battery) show over it
+6. backpack1 / backpack2, Brobot 1's / Brobot 2's backpack lights only, his eyes stay as they are: the same colours (10 s) | cycle; then back to his eye colour; off - dark until on gives it back to his eye colour. Vector's own lights (charging, listening, low battery) show over it
 7. vcube1 / vcube2, Brobot 1's Vector cube 1 / Brobot 2's Vector cube 2: blip (alone: connects it, red then green) | flash | off | connect
 8. vcubes, the same on Vector cube 1, then Vector cube 2
 9. allcubes off, every cube's lights off: the Cozmos' cubes (four, up to three on a Cozmo at once), then the one Vector cube

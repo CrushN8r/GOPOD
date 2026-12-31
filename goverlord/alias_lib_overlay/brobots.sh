@@ -1073,8 +1073,9 @@ leds2() { _brobot_leds 2 "$@"; }
 
 # backpack1, backpack2 - a Brobot's backpack lights only, his eyes stay as they are (his WireOS build):
 # a colour - red, orange, yellow, green, teal, blue, purple, pink, white - for 10 s, or "cycle" for
-# each in turn, 3 s apart; then the backpack goes back to his eye colour. Vector's own lights
-# (charging, listening, low battery) show over it.
+# each in turn, 3 s apart; then the backpack goes back to his eye colour. "off" keeps it dark until
+# "on" gives it back to his eye colour. Vector's own lights (charging, listening, low battery) show
+# over it.
 _brobot_backpack_call() {  # _brobot_backpack_call <esn> <colours | clear>: his anim web page
     local ip
     ip="$(python3 -c '
@@ -1087,9 +1088,13 @@ _brobot_backpack() {
     local n="$1" c="${2:-}" esn x list
     esn="$(_gopod_robot_serial "ESN0$n")"
     case "$c" in
+        off) _brobot_backpack_call "$esn" "000000,000000,000000" && echo "Brobot $n backpack: off - on gives it back" ||
+             { echo "Brobot $n backpack: no answer - is his WireOS build on him?"; return 1; }; return 0 ;;
+        on) _brobot_backpack_call "$esn" clear && echo "Brobot $n backpack: his eye colour back" ||
+             { echo "Brobot $n backpack: no answer - is his WireOS build on him?"; return 1; }; return 0 ;;
         cycle) list="red orange yellow green teal blue purple pink white" ;;
         red|orange|yellow|green|teal|blue|purple|pink|white) list="$c" ;;
-        *) echo "Brobot $n backpack: red, orange, yellow, green, teal, blue, purple, pink, white, or cycle"; return 1 ;;
+        *) echo "Brobot $n backpack: red, orange, yellow, green, teal, blue, purple, pink, white, cycle, off, on"; return 1 ;;
     esac
     for c in $list; do
         case "$c" in
