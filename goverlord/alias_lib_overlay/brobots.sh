@@ -1070,6 +1070,40 @@ _brobot_leds() {
 }
 leds1() { _brobot_leds 1 "$@"; }
 leds2() { _brobot_leds 2 "$@"; }
+
+# backpack1, backpack2 - a Brobot's backpack lights only, his eyes stay as they are (his WireOS build):
+# a colour - red, orange, yellow, green, teal, blue, purple, pink, white - for 10 s, or "cycle" for
+# each in turn, 3 s apart; then the backpack goes back to his eye colour. Vector's own lights
+# (charging, listening, low battery) show over it.
+_brobot_backpack_call() {  # _brobot_backpack_call <esn> <colours | clear>: his anim web page
+    local ip
+    ip="$(python3 -c '
+import json, os, sys
+for r in json.load(open(os.path.expanduser("~/wire-pod/chipper/jdocs/botSdkInfo.json")))["robots"]:
+    if r["esn"] == sys.argv[1]: print(r["ip_address"].split(":")[0])' "$1")"
+    [ -n "$ip" ] && curl -s -m 8 "http://$ip:8889/consolefunccall?func=GopodBackpack&args=$2" | grep -q GOPOD_BACKPACK
+}
+_brobot_backpack() {
+    local n="$1" c="${2:-}" esn x list
+    esn="$(_gopod_robot_serial "ESN0$n")"
+    case "$c" in
+        cycle) list="red orange yellow green teal blue purple pink white" ;;
+        red|orange|yellow|green|teal|blue|purple|pink|white) list="$c" ;;
+        *) echo "Brobot $n backpack: red, orange, yellow, green, teal, blue, purple, pink, white, or cycle"; return 1 ;;
+    esac
+    for c in $list; do
+        case "$c" in
+            red) x=ff0000 ;; orange) x=ff8000 ;; yellow) x=ffff00 ;; green) x=00ff00 ;; teal) x=00ffff ;;
+            blue) x=0040ff ;; purple) x=8000ff ;; pink) x=ff00a0 ;; white) x=ffffff ;;
+        esac
+        if _brobot_backpack_call "$esn" "$x,$x,$x"; then echo "Brobot $n backpack: $c"
+        else echo "Brobot $n backpack: no answer - is his WireOS build on him?"; return 1; fi
+        if [ "$list" = "$c" ]; then sleep 10; else sleep 3; fi
+    done
+    _brobot_backpack_call "$esn" clear && echo "Brobot $n backpack: his eye colour back"
+}
+backpack1() { _brobot_backpack 1 "$@"; }
+backpack2() { _brobot_backpack 2 "$@"; }
 mouth2() { _brobot_mouth 2 "$@"; }
 mouths() { mouth1 "$@"; mouth2 "$@"; }
 _brobot_mouth() {  # <1|2> [on|off|words]
