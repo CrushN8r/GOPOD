@@ -929,6 +929,9 @@ type gopodBrobotsSettingsFile struct {
 		Lines         map[string]string `json:"lines"`
 		RepeatSeconds float64           `json:"repeat_seconds"`
 	} `json:"gopod_yourself"`
+	BrobotSleep struct {
+		Script string `json:"script"`
+	} `json:"brobot_sleep"`
 	SongStop struct {
 		StopWords   []string `json:"stop_words"`
 		SafeScript  string   `json:"safe_script"`

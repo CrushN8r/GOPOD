@@ -757,6 +757,9 @@
     "keep_minutes": 10,
     "safeguard": false
   },
+  "brobot_sleep": {
+    "script": "gopod_probes/tools/robots_all_sleep_from_wirepod_intent_001.sh"
+  },
   "song_stop": {
     "request_file": "gopod_song_stop_request",
     "wait_seconds": 45,

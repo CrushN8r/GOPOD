@@ -107,26 +107,27 @@ topics: {names}
 8. system_robots.played: played {arg}
 9. system_robots.played_2: played {name}
 10. system_robots.said: said ({value})
-11. system_robots.set_to: {what} set to {arg}
-12. system_robots.system_anim_text_with_1: system-anim <text with {{playAnimationWI||token}}> [1|2|both] - system-anim list for the tokens
-13. system_robots.system_brobot_anim_name_1: system-brobot anim <name> [1|2|both] - system-robot anims <word> finds names (anims sleep).
-14. system_robots.system_brobot_beat_alias_1: system-brobot beat <alias> [1|2|both]\n{out2}
+11. system_robots.sleep_started: every robot to sleep - GOPOD's sleepy sleep (robots-all-sleep): they wake in 3.5 hours, or on system-wake-all
+12. system_robots.set_to: {what} set to {arg}
+13. system_robots.system_anim_text_with_1: system-anim <text with {{playAnimationWI||token}}> [1|2|both] - system-anim list for the tokens
+14. system_robots.system_brobot_anim_name_1: system-brobot anim <name> [1|2|both] - system-robot anims <word> finds names (anims sleep).
+15. system_robots.system_brobot_beat_alias_1: system-brobot beat <alias> [1|2|both]\n{out2}
 {out2}
-15. system_robots.system_brobot_beat_alias_1_2: system-brobot beat <alias> [1|2|both] - system-brobot beats lists them.
-16. system_robots.system_brobot_cube_1_2: system-brobot cube <{names}> [1|2|both]
-17. system_robots.system_brobot_eyes_1_2: system-brobot eyes <{eye_colors}> [1|2|both]
-18. system_robots.system_brobot_head_lift_speed: system-brobot head|lift <speed, e.g. 3 or -3> | wheels <left> <right> [1|2|both]
-19. system_robots.system_brobot_numbers_only: system-brobot {what}: numbers only.
-20. system_robots.system_brobot_say_text_1: system-brobot say <text> [1|2|both]
-21. system_robots.system_brobot_stats_anims_word: system-brobot stats | anims <word> | anim <name> | cube <name> | volume <0-5> | eyes <{eye_colors}> | locale <en-US> | units c|f | location <place> | timezone <zone> | say <text> | wake | head|lift <speed> | wheels <left> <right> | camera   [1|2|both]
-22. system_robots.system_brobot_units_c_f: system-brobot units c|f [1|2|both]
-23. system_robots.system_brobot_volume_0_5: system-brobot volume <0-5> [1|2|both]
-24. system_robots.system_faces_add_name_1: system-faces add <name> [1|2] - then look at {brobot}
-25. system_robots.system_faces_delete_name_1: system-faces delete <name> [1|2]
-26. system_robots.system_faces_done: system-faces {what}: done
-27. system_robots.system_faces_list_rename_old: system-faces [list | rename <old> <new> | delete <name> | add <name>] [1|2]
-28. system_robots.system_faces_rename_old_new: system-faces rename <old> <new> [1|2]
-29. system_robots.system_robot_system_brobot_alone: system-robot: "{what}"? - system-brobot alone lists them.
+16. system_robots.system_brobot_beat_alias_1_2: system-brobot beat <alias> [1|2|both] - system-brobot beats lists them.
+17. system_robots.system_brobot_cube_1_2: system-brobot cube <{names}> [1|2|both]
+18. system_robots.system_brobot_eyes_1_2: system-brobot eyes <{eye_colors}> [1|2|both]
+19. system_robots.system_brobot_head_lift_speed: system-brobot head|lift <speed, e.g. 3 or -3> | wheels <left> <right> [1|2|both]
+20. system_robots.system_brobot_numbers_only: system-brobot {what}: numbers only.
+21. system_robots.system_brobot_say_text_1: system-brobot say <text> [1|2|both]
+22. system_robots.system_brobot_stats_anims_word: system-brobot stats | anims <word> | anim <name> | cube <name> | volume <0-5> | eyes <{eye_colors}> | locale <en-US> | units c|f | location <place> | timezone <zone> | say <text> | wake | sleep | head|lift <speed> | wheels <left> <right> | camera   [1|2|both]
+23. system_robots.system_brobot_units_c_f: system-brobot units c|f [1|2|both]
+24. system_robots.system_brobot_volume_0_5: system-brobot volume <0-5> [1|2|both]
+25. system_robots.system_faces_add_name_1: system-faces add <name> [1|2] - then look at {brobot}
+26. system_robots.system_faces_delete_name_1: system-faces delete <name> [1|2]
+27. system_robots.system_faces_done: system-faces {what}: done
+28. system_robots.system_faces_list_rename_old: system-faces [list | rename <old> <new> | delete <name> | add <name>] [1|2]
+29. system_robots.system_faces_rename_old_new: system-faces rename <old> <new> [1|2]
+30. system_robots.system_robot_system_brobot_alone: system-robot: "{what}"? - system-brobot alone lists them.
 
 ## System search (system_text)
 1. system_search.system_search_no_answer_from: system-search "{q}": no answer from the search ({error}) - is gopod-searxng running?

@@ -1,5 +1,5 @@
 # Scripture 7, Brobots
-- **words:** scripture 7 brobots, scripture 7, brobots, system-visual next, system-visual prev, system-cams, system-tpu, system-tpu restart, system-usb, system-brobot stats, system-version, system-brobot volume, system-brobot eyes, system-brobot locale, system-brobot units, system-brobot location, system-brobot timezone, system-faces, system-photos, system-brobot cube, system-brobot beats, system-brobot beat, system-brobot anims sleep, system-brobot anim, system-brobot say, system-brobot wake, system-brobot head, system-brobot lift, system-brobot wheels, system-brobot camera, system-alias
+- **words:** scripture 7 brobots, scripture 7, brobots, system-visual next, system-visual prev, system-cams, system-tpu, system-tpu restart, system-usb, system-brobot stats, system-version, system-brobot volume, system-brobot eyes, system-brobot locale, system-brobot units, system-brobot location, system-brobot timezone, system-faces, system-photos, system-brobot cube, system-brobot beats, system-brobot beat, system-brobot anims sleep, system-brobot anim, system-brobot say, system-brobot wake, system-brobot sleep, system-brobot head, system-brobot lift, system-brobot wheels, system-brobot camera, system-alias
 - **ask:** What's in Scripture 7, Brobots?
 - **summary:** Scripture 7, Brobots: Wire-Pod's bot page, here: add 1 or 2 at the end for one Brobot (both when left out).
 - **about:** written by GOPOD from the system window (system-menu.md) - system-scrolls writes it again; system-tour reads it from here
@@ -7,7 +7,7 @@
 
 ## Tour
 1. Wire-Pod's bot page, right here. Add 1 or 2 at the end for one Brobot, or leave it out for both. “system-visual” steps through the camera feeds and what the Edge TPU sees, “system-cams” shows every feed at once, and “system-usb” lists what's plugged in.
-2. “system-brobot” does everything else: their stats, volume, eye colour, units, place and time zone, their cube tricks, sleep beats and animations, a line said, a wake, or a small nudge of the head, lift or wheels. “system-faces” and “system-photos” show the faces they know and the photos they took. Done? Close the window with the speaker icon.
+2. “system-brobot” does everything else: their stats, volume, eye colour, units, place and time zone, their cube tricks, sleep beats and animations, a line said, a wake, every robot to sleep, or a small nudge of the head, lift or wheels. “system-faces” and “system-photos” show the faces they know and the photos they took. Done? Close the window with the speaker icon.
 
 ## Commandments
 1. system-visual next, the TPU +/- rotation: next feed, photo, enhancement, TPU boxes and "I see..." (KP+)
@@ -33,11 +33,12 @@
 21. system-brobot anim, <name> - plays one (names from anims)
 22. system-brobot say, <text> - said by the Brobot
 23. system-brobot wake, "Hey Vector" without the words
-24. system-brobot head, <speed, e.g. 3 or -3> - a short nudge
-25. system-brobot lift, <speed>
-26. system-brobot wheels, <left> <right>
-27. system-brobot camera, live video from the Brobot's camera
-28. system-alias, the terminal's aliases from their cards; ✓ ones run here (system-alias gofps 30)
+24. system-brobot sleep, every robot to sleep - GOPOD's sleepy sleep (robots-all-sleep); a backpack press and "sleep" is Vector's own
+25. system-brobot head, <speed, e.g. 3 or -3> - a short nudge
+26. system-brobot lift, <speed>
+27. system-brobot wheels, <left> <right>
+28. system-brobot camera, live video from the Brobot's camera
+29. system-alias, the terminal's aliases from their cards; ✓ ones run here (system-alias gofps 30)
 
 ## Next
 1. Done? Close the menu with the speaker icon.

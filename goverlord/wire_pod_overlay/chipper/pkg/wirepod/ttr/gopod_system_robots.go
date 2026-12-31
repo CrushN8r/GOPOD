@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"os/exec"
+	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -18,6 +19,7 @@ import (
 	"github.com/fforchino/vector-go-sdk/pkg/vector"
 	"github.com/fforchino/vector-go-sdk/pkg/vectorpb"
 
+	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 	"github.com/kercre123/wire-pod/chipper/pkg/vars"
 )
 
@@ -258,6 +260,13 @@ func gopodSystemRobot(text string) string {
 		})
 	case "wake":
 		each(call("trigger_wake_word", nil))
+	case "sleep": // every robot, GOPOD's sleepy sleep (robots-all-sleep); a backpack press and "sleep" is Vector's own
+		script := filepath.Join(gopodChipperRoot(), gopodBrobotsSettings.BrobotSleep.Script)
+		if err := gopodAsOperator(exec.Command(script)).Run(); err != nil {
+			return "not done - " + err.Error()
+		}
+		logger.Println("GOPOD_BROBOT_SLEEP robots-all-sleep started")
+		return gopodSystemText("system_robots.sleep_started")
 	case "head", "lift", "wheels":
 		g := strings.Fields(arg)
 		if (what == "wheels" && len(g) != 2) || (what != "wheels" && len(g) != 1) {
