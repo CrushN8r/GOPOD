@@ -109,6 +109,24 @@ piece() {  # piece <names file> <log>: one copy of the test program, capped
   fi
   [ $? -eq 137 ] && echo "GOPOD_TEST_PIECE $(basename "$1"): stopped - it went over $PIECE_MEM" >> "$2"
 }
+# Failed first: the last run's failed tests (STAMP_DIR/.test_failed) go first, by themselves - a
+# fail still there stops here, in a minute; all passing, the whole run goes on (a fix can break
+# another test, so the full set passes before a stamp).
+FAILED_LIST="$STAMP_DIR/.test_failed"
+if [ -s "$FAILED_LIST" ]; then
+  grep -x -F -f "$FAILED_LIST" "$work/all" > "$work/first" || true
+  if [ -s "$work/first" ]; then
+    echo "TESTS_STEP failed first: $(wc -l < "$work/first") from the last run"
+    piece "$work/first" "$work/first.log" || true
+    if grep -q '^--- FAIL\|^FAIL\|GOPOD_TEST_PIECE' "$work/first.log"; then
+      cp "$work/first.log" "$LOG"
+      sed -n 's/^--- FAIL: \(Test[^ ]*\) .*/\1/p' "$work/first.log" | sort -u > "$FAILED_LIST"
+      grep -h -E '^--- FAIL' -A3 "$work/first.log" | head -12
+      echo "TESTS_FAILED still failing, the rest not run (log: $LOG)"; exit 1
+    fi
+    echo "TESTS_STEP failed first: all pass now - the whole run"
+  fi
+fi
 started=$(date +%s); n=0
 for f in $order; do
   while [ "$(jobs -rp | wc -l)" -ge "$PARALLEL" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(free_mb)" -lt "$MIN_FREE_MB" ]; }; do
@@ -142,6 +160,8 @@ fi
 { cat "$TIMES" 2>/dev/null; sed -n 's/^--- \(PASS\|FAIL\): \(Test[^ ]*\) (\([0-9.]*\)s)$/\2 \3/p' "$LOG"; } |
   awk '{t[$1]=$2} END {for (n in t) print n, t[n]}' | sort > "$work/times" && cp "$work/times" "$TIMES"
 echo "TESTS_STEP $(wc -l < "$work/picked") tests in $n pieces, $PARALLEL at a time, $(wc -l < "$work/alone") alone - $(( $(date +%s) - started )) s"
+sed -n 's/^--- FAIL: \(Test[^ ]*\) .*/\1/p' "$work/again.log" "$work"/alone_*.log 2>/dev/null | sort -u > "$FAILED_LIST"
+[ -s "$FAILED_LIST" ] || rm -f "$FAILED_LIST"
 if [ -z "$failed" ]; then
   bash "$STAMPS" stamp-tests
   echo "TESTS_OK"
