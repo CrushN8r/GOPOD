@@ -231,6 +231,11 @@ robot programs can also be deployed on their own later. What GOPOD adds:
 - **GOPOD by name:** his settings page is "GOPOD Mods", his debug page "GOPOD Webservices", and his
   info screen (double-press his backpack button) reads "OS: GOPOD WireOS" with the CrushN8r mark in
   its corner (`gopod/make_info_mark.py`). His eyes stay his own; the version number stays plain.
+- **Backpack lights:** at rest his backpack shows his eye colour; Vector's own lights (charging,
+  listening, low battery) show over it. His robot web page (port 8889) takes
+  `consolefunccall?func=GopodBackpack&args=RRGGBB,RRGGBB,RRGGBB` - each of the 3 lights its own
+  colour, his eyes untouched - and `args=clear` back to the eye colour; `backpack1` / `backpack2`
+  use it.
 
 Build: `./build/build.sh -nd -bt dev -v 101` on the Jetson (bare metal, about 100 GB free, a few
 hours; `/bin/sh` pointed at bash for the build, back to dash after) gives
