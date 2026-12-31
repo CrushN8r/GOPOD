@@ -4,7 +4,6 @@ package wirepod_ttr
 import (
 	"context"
 	"fmt"
-	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -171,23 +170,17 @@ func gopodAnswerer(name string) string {
 // gopodIsBrobotBody: the name is one of the two robot bodies.
 func gopodIsBrobotBody(name string) bool { return name == "Brobot 1" || name == "Brobot 2" }
 
-// gopodHostedPersona: the persona a body hosts - the persona (not the Brobot
-// himself) whose card says "body: <this body>" ("DOC"); "" for none.
-func gopodHostedPersona(body string) string {
-	var found []string
-	for who, hp := range gopodBrobotsSettings.HostPersonas {
-		if hp.Body == body && who != body {
-			found = append(found, who)
-		}
-	}
-	if len(found) == 0 {
+// gopodPersonaBodyESN: the robot a persona with a body speaks from (DOC, PIP - their card's body;
+// Brobot 2's falls to Brobot 1's when solo); "" for a Brobot himself or a voice-only persona.
+func gopodPersonaBodyESN(who string) string {
+	body := strings.TrimSpace(gopodBrobotsSettings.HostPersonas[who].Body)
+	if body == "" || gopodIsBrobotBody(who) {
 		return ""
 	}
-	sort.Strings(found)
-	if len(found) > 1 {
-		logger.Println("GOPOD_CHECK more than one persona on " + body + ": " + strings.Join(found, ", ") + " - " + found[0] + " answers")
+	if body == "Brobot 2" && gopodSolo() {
+		body = "Brobot 1"
 	}
-	return found[0]
+	return gopodBrobotESN(body)
 }
 
 func gopodIsFollowingUp(esn string) bool {

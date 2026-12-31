@@ -1,6 +1,6 @@
 # Behaviours
 
-- **summary:** How the personas are: addressing, the Brobots' shared persona, dizzy lines, partners and nicknames, spice, the roast dial, the photo and the dials - the company's rules are in the Ops manual.
+- **summary:** How the personas are: addressing, the Brobots' shared persona, dizzy lines, partners and nicknames, spice, the roast dial, the photo - the company's rules are in the Ops manual.
 
 ---
 
@@ -19,5 +19,3 @@
 12. [Spice](spice.md)
 13. [Vector at heart](vector-at-heart.md)
 
-## Folders
-1. [PipTA - Pip's brain wiring](pipta/README.md)

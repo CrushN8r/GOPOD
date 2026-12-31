@@ -48,7 +48,7 @@
 
 ## 3. Edit words and settings - tour (system_menu.groups.2.tour[])
 1. This is where you change what's said and how. “system-topic” edits a chapter topic: its words, points and pictures. “system-lingo” changes how a word is said, and “system-lingo-improver” opens the lingo improver: pick a voice, type a line, hear it, and keep the spelling that sounds right. “system-set” changes any setting by its path, or a song step's words, volume or timing, and “system-add” and “system-remove” put items into a list or take them out.
-2. The show's character lives here too: the roast level and the Jekyll and Hyde switch, how often Brobot 1 goes full Doc BS, his Doc BS lines with “system-docbs”, the parts of a live answer chain, the run cards, one question at a time, and which robot is Brobot 1. “system-voices” picks a voice for each numpad key, and this window's own look and theme can change as well.
+2. The show's character lives here too: the roast level and the Jekyll and Hyde switch, the parts of a live answer chain, the run cards, one question at a time, and which robot is Brobot 1. “system-voices” picks a voice for each numpad key, and this window's own look and theme can change as well.
 3. Made a mistake? “system-undo” puts back the last edit. Don't know a name or path? Go to Scripture 4. Done editing? Go to Scripture 5.
 
 ## 3. Edit words and settings - commandments (system_menu.groups.2.items[])
@@ -68,12 +68,11 @@
 14. system-undo, puts back the last edit · run: true
 15. system-set roast_dial.level, the roast level: 0 clean (never punches down), 1 roast, 2 public 18+, 3 paid 18+ afterburner - then system-restart · fill: `system-set roast_dial.level `
 16. system-set roast_dial.jekyll_hyde, Jekyll/Hyde: true lets the roast through on sensitive topics too - then system-restart · fill: `system-set roast_dial.jekyll_hyde `
-17. system-docbs, DocBS's lines: the pools, one pool's lines (system-docbs openers_clean), or add / remove one · run: true
-18. system-set answer_chains.brobots.parts, a live answer's chain - its parts in order (system-add / system-remove one part) · fill: `system-set answer_chains.brobots.parts `
-19. system-set game.runs, a run card - its words, song, lines and pre/post chat (system-set game.runs.1.experience.closing ...) · fill: system-set game.runs.
-20. system-set line_queue.on, one question at a time: true / false - then system-restart · fill: `system-set line_queue.on `
-21. system-set brobots_setup.brobot_1, which robot is Brobot 1 (an ESN; empty: Wire-Pod's robots decide) - then system-restart · fill: `system-set brobots_setup.brobot_1 `
-22. system-lingo-improver, the lingo improver: pick a voice, type a line, hear it, keep the spelling that sounds right
+17. system-set answer_chains.brobots.parts, a live answer's chain - its parts in order (system-add / system-remove one part) · fill: `system-set answer_chains.brobots.parts `
+18. system-set game.runs, a run card - its words, song, lines and pre/post chat (system-set game.runs.1.experience.closing ...) · fill: system-set game.runs.
+19. system-set line_queue.on, one question at a time: true / false - then system-restart · fill: `system-set line_queue.on `
+20. system-set brobots_setup.brobot_1, which robot is Brobot 1 (an ESN; empty: Wire-Pod's robots decide) - then system-restart · fill: `system-set brobots_setup.brobot_1 `
+21. system-lingo-improver, the lingo improver: pick a voice, type a line, hear it, keep the spelling that sounds right
 
 ## 4. Find (system_menu.groups.3)
 1. title: 4. Find

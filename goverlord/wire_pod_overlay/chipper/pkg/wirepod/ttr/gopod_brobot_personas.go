@@ -141,7 +141,6 @@ func gopodPrebuildContext(esn, question string) string {
 	} else {
 		fill["solo"] = ""
 	}
-	gopodDocBSAskAhead(esn, question)
 	fill["roast"] = gopodRoastLine(question)
 	fill["spice"] = gopodSpiceLine(question)
 	out := []string{strings.TrimSpace(pc.Header)}

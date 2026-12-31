@@ -560,15 +560,6 @@ type gopodBrobotsSettingsFile struct {
 		MaxWaiting       int     `json:"max_waiting"`
 		WaitingText      string  `json:"waiting_text"`
 	} `json:"line_queue"`
-	DocBS struct {
-		Folder         string            `json:"folder"`
-		SlotPrompt     string            `json:"slot_prompt"`
-		Fallback       string            `json:"fallback"`
-		NumPredict     int               `json:"num_predict"`
-		ColourPrompt   string            `json:"colour_prompt"`
-		ColourPrompt18 string            `json:"colour_prompt_18"`
-		Chains         []gopodDocBSChain `json:"chains"`
-	} `json:"docbs"`
 	GopodYourselfQr struct {
 		KeepUpWords string `json:"keep_up_words"`
 		KeepUpLine  string `json:"keep_up_line"`

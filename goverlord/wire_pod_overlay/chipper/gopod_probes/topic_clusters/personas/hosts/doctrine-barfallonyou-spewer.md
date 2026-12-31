@@ -1,6 +1,6 @@
 - nickname: Doc
 - nickname history: I barf doctrine at problems until nonsense surrenders
-- people call me: doc or doctrine or barfallonyou or spewer or docbs
+- people call me: doc or doctrine or barfallonyou or spewer
 - job: GOPOD host
 - robot: Vector 1
 - key: KP1
@@ -72,14 +72,6 @@
 2. BARFY = Barfy
 3. BARFALLONYOU = Barf-all-on-you
 4. SPEWER = Spew-er
-
-## DocBS (docbs)
-1. share: 0
-2. slot_prompt: `Turn this line into a pompous fake equation that mocks it. Reply with ONE line only, exactly this form, six parts split by |: Equation Name | ACRONYM | first thing | second thing | third thing | Professor nickname for the speaker. Example: Thought Quality | TQ | Confidence Level | Volume of the Claim | Brain Cells Used | Professor Overclock. The line: {question}`
-3. fallback: `Thought Quality | TQ | Your Confidence | Volume of the Claim | Brain Cells Used | Professor Know-It-All`
-4. num_predict: 60
-5. colour_prompt: In ONE short punchy sentence, roast this line with an over-the-top metaphor that makes it bigger and dumber than it is. No swearing, no emojis, no quotes, no labels. The line: {question}
-6. colour_prompt_18: In ONE short punchy sentence, roast this line with an over-the-top, crude adult metaphor that makes it bigger and dumber than it is. No emojis, no quotes, no labels. The line: {question}
 
 ## My intro guide
 <!-- The operator's own intro, word for word - the flow to follow: said my own way each time, close to it, its pieces in a fresh order; never recited. -->

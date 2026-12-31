@@ -30,19 +30,6 @@ func gopodPreshowLine() (bool, string) {
 	if len(keys) < 9 {
 		problems = append(problems, fmt.Sprintf("the numpad reaches %d of 9 keys", len(keys)))
 	}
-	saved := gopodBrobotsSettings.DocBS
-	gopodBrobotsSettings.DocBS.SlotPrompt = "" // no model: the fallback slots
-	q, raw := "Tell me about the rig", "thinking___ One dolly, two crates, bro."
-	asDoc := gopodAnswerAs(gopodBrobot1ESN, "DOC") // Doc answering: DocBS
-	got := gopodShapeBrobotAnswer(gopodBrobot1ESN, q, raw)
-	asDoc()
-	plain := gopodShapeBrobotAnswer(gopodBrobot1ESN, q, raw) // Brobot 1 himself: never DocBS
-	gopodBrobotsSettings.DocBS = saved
-	if !strings.Contains(got, "One dolly") || len(got) <= len(plain)+40 {
-		problems = append(problems, "Doc's BS: the beats aren't all there, in order")
-	} else {
-		parts = append(parts, "Doc's BS: beats in order")
-	}
 	if lines := gopodBrobotsSettings.BatteryWatch.Lines["Brobot 2"]; len(lines) == 0 {
 		problems = append(problems, "battery: Brobot 2 has no dizzy line")
 	} else {

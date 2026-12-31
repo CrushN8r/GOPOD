@@ -6,9 +6,8 @@
 
 ---
 
-**Naming note:** the Bingo Game is DOC and PIP's; the Bingo Test is the Brobots'. The one
-difference between them is the dials: the DocBS dial and the PipTA dial at 100% are DOC and PIP, at
-0% the Brobots. DOC speaks from Brobot 1's robot, PIP from Brobot 2's.
+**Naming note:** the Bingo Game is DOC and PIP's; the Bingo Test is the Brobots'. DOC speaks from
+Brobot 1's robot, PIP from Brobot 2's.
 
 This folder is a `pha0b` launcher entry, not a note-sequence song. Picking it plays no scored
 steps — it launches `gobingo`, the real, live, voice/touch-triggered Bingo game

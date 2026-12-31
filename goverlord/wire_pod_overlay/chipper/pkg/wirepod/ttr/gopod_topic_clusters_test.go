@@ -209,7 +209,7 @@ func TestClusterFormatNestedAndTyped(t *testing.T) {
 	}
 }
 
-// the run cards, the topics' map, DocBS, the roast dial, addressing and the brand words come from
+// the run cards, the topics' map, the roast dial, addressing and the brand words come from
 // their files - an empty list or group ("[]", "{}") stays one.
 func TestNestedGroupsFromClusters(t *testing.T) {
 	merged, _ := gopodSettingsFull()
@@ -237,8 +237,8 @@ func TestNestedGroupsFromClusters(t *testing.T) {
 		t.Errorf("an empty group was lost: %v", exp)
 	}
 	bs := *gopodBrobotsSettings
-	if len(bs.DocBS.Chains) == 0 || len(bs.RoastDial.Levels) != 4 || len(bs.Addressing.Names["Brobot 1"]) == 0 || len(bs.ReplyTighten.BrandWords) != 4 {
-		t.Error("DocBS, the roast dial, addressing or the brand words not read from their files")
+	if len(bs.RoastDial.Levels) != 4 || len(bs.Addressing.Names["Brobot 1"]) == 0 || len(bs.ReplyTighten.BrandWords) != 4 {
+		t.Error("the roast dial, addressing or the brand words not read from their files")
 	}
 }
 

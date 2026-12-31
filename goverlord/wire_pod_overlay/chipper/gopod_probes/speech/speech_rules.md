@@ -216,8 +216,6 @@
     {"from": "Bro! Bot", "to": "brobot"},
     {"from": "Bro! Bots", "to": "brobot"},
     {"from": "GTA", "to": "jee-tee-ay"},
-    {"from": "DocBS", "to": "Doc-B-S"},
-    {"from": "PipTA", "to": "Pip-T-A"},
     {"from": "C1000", "to": "see-one-thousand"},
     {"from": "Pinterest", "to": "pin-trest"},
     {"from": "CRUSHN8R", "to": "Crush-Ehnaydir"},

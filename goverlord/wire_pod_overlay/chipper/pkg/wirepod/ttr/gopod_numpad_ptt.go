@@ -306,6 +306,9 @@ func gopodNumpadBrobotIn(layout, key string) (string, string, error) {
 	if host := gopodPersonaFor(entry.Persona); host != "" {
 		return host, gopodPersonaMark + host, nil
 	}
+	if who := gopodAnyNamed(entry.Persona); who != "" && gopodPersonaBodyESN(who) != "" {
+		return who, gopodCalledMark + who, nil // a persona on a robot body (KP1 DOC): his own persona
+	}
 	brobot := gopodBrobotsSettings.NumpadPTT.BodyToBrobot[entry.Body]
 	if brobot == "Brobot 2" && gopodSolo() {
 		brobot = "Brobot 1"
@@ -314,16 +317,13 @@ func gopodNumpadBrobotIn(layout, key string) (string, string, error) {
 	if esn == "" {
 		return "", "", errors.New(key + "'s body " + entry.Body + " is no Brobot")
 	}
-	if hosted := gopodHostedPersona(brobot); hosted != "" && gopodAnyNamed(entry.Persona) == hosted {
-		return hosted, gopodCalledMark + esn, nil // the key names his hosted persona (KP1 Doc): it's called
-	}
 	return brobot, esn, nil
 }
 
 // gopodPersonaMark: a numpad "ESN" that is a voice-only persona's host.
 const gopodPersonaMark = "persona:"
 
-// gopodCalledMark: a numpad "ESN" that is a robot with his hosted persona called (DOC, PIP).
+// gopodCalledMark: a numpad target that is a persona on a robot body (DOC, PIP) - "called:DOC".
 const gopodCalledMark = "called:"
 
 // gopodHimselfMark: a numpad "ESN" that is a robot as himself.
@@ -338,26 +338,19 @@ func gopodNumpadKeyLabelIn(layout, key string) (string, bool) {
 	case target == gopodTypedAll, target == gopodTypedSystem, target == gopodTypedAny:
 		return label, true
 	case strings.HasPrefix(target, gopodHimselfMark):
-		return gopodPersonaNickname(gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark)), false), true
+		return gopodPersonaNickname(gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark))), true
 	case strings.HasPrefix(target, gopodCalledMark):
-		return gopodPersonaNickname(gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark)), true), true
+		return gopodPersonaNickname(strings.TrimPrefix(target, gopodCalledMark)), true
 	case strings.HasPrefix(target, gopodPersonaReporterMark):
-		return gopodPersonaNickname(strings.TrimPrefix(target, gopodPersonaReporterMark), false), true
+		return gopodPersonaNickname(strings.TrimPrefix(target, gopodPersonaReporterMark)), true
 	case strings.HasPrefix(target, gopodPersonaMark):
-		return gopodPersonaNickname(strings.TrimPrefix(target, gopodPersonaMark), false), true
+		return gopodPersonaNickname(strings.TrimPrefix(target, gopodPersonaMark)), true
 	}
-	return gopodPersonaNickname(gopodBrobotName(target), false), true
+	return gopodPersonaNickname(gopodBrobotName(target)), true
 }
 
-// gopodPersonaNickname: the nickname on who's own card; hosted, the persona the body hosts (Brobot
-// 1 -> DOC).
-func gopodPersonaNickname(who string, hosted bool) string {
-	if hosted {
-		if n := strings.TrimSpace(gopodBrobotsSettings.HostPersonas[gopodHostedPersona(who)].Nickname); n != "" {
-			return n
-		}
-		return gopodCallName(who)
-	}
+// gopodPersonaNickname: the nickname on who's own card.
+func gopodPersonaNickname(who string) string {
 	if head, _ := gopodPersonaProfileReadOne(gopodPersonaProfileFileIn(gopodBrobotsSettings.PersonaProfiles.Folder, who)); head != nil {
 		if n := strings.TrimSpace(head["nickname"]); n != "" {
 			return n
@@ -404,9 +397,7 @@ func gopodKeyReaches(target string) string {
 	case strings.HasPrefix(target, gopodHimselfMark):
 		return gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark))
 	case strings.HasPrefix(target, gopodCalledMark):
-		if p := gopodHostedPersona(gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark))); p != "" {
-			return p
-		}
+		return strings.TrimPrefix(target, gopodCalledMark)
 	case target == gopodTypedSystem:
 		return gopodBrobotsSettings.SignOff.SystemRole
 	}
@@ -418,7 +409,7 @@ func gopodKeyReaches(target string) string {
 
 // gopodKeyLine: one path for a key's line, typed or held - to wherever the map's target says: a
 // voice-only persona, a persona in its reporter suit, a robot as himself (for this
-// line only), or a robot's hosted persona.
+// line only), or a persona on a robot body (DOC, PIP).
 func gopodKeyLine(target, text, how string) error {
 	if gopodNeverIn(text, how) {
 		return nil
@@ -464,8 +455,8 @@ func gopodKeyLine(target, text, how string) error {
 			return nil
 		})
 	case strings.HasPrefix(target, gopodCalledMark):
-		esn := strings.TrimPrefix(target, gopodCalledMark)
-		return gopodOperatorLineAs(esn, gopodHostedPersona(gopodBrobotName(esn)), text, how)
+		who := strings.TrimPrefix(target, gopodCalledMark)
+		return gopodOperatorLineAs(gopodPersonaBodyESN(who), who, text, how)
 	case strings.HasPrefix(target, gopodHimselfMark):
 		esn := strings.TrimPrefix(target, gopodHimselfMark)
 		return gopodOperatorLineAs(esn, gopodBrobotName(esn), text, how)
@@ -654,7 +645,7 @@ func gopodTargetName(target string) string {
 	case strings.HasPrefix(target, gopodHimselfMark):
 		return gopodBrobotName(strings.TrimPrefix(target, gopodHimselfMark))
 	case strings.HasPrefix(target, gopodCalledMark):
-		return gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark))
+		return strings.TrimPrefix(target, gopodCalledMark)
 	}
 	return gopodBrobotName(target)
 }

@@ -16,7 +16,7 @@ func TestGopodNumpadBrobot(t *testing.T) {
 		"KP2": {"persona": "Pip", "body": "Vector 2", "status": "live"},
 		"KP3": {"persona": "Git Repo", "body": "Cozmo", "status": "assigned"}}}`)}
 	defer func() { *gopodBrobotsSettings = old }()
-	for key, want := range map[string]string{"KP1": gopodCalledMark + gopodBrobot1ESN, "KP2": gopodCalledMark + gopodBrobot2ESN} {
+	for key, want := range map[string]string{"KP1": gopodCalledMark + "DOC", "KP2": gopodCalledMark + "PIP"} {
 		if _, esn, err := gopodNumpadBrobot(key); err != nil || esn != want {
 			t.Errorf("%s -> %q, %v; want %q", key, esn, err, want)
 		}
@@ -34,7 +34,7 @@ func TestGopodNumpadRealMap(t *testing.T) {
 	if len(gopodBrobotsSettings.NumpadMaps[gopodNumpadLayout()]) <= 2 {
 		t.Fatal("no numpad_map in the settings (clusters/system/numpad-mapper.md)")
 	}
-	if _, esn, err := gopodNumpadBrobot("KP1"); err != nil || esn != gopodCalledMark+gopodBrobot1ESN {
+	if _, esn, err := gopodNumpadBrobot("KP1"); err != nil || esn != gopodCalledMark+"DOC" {
 		t.Fatalf("KP1 -> %q, %v", esn, err)
 	}
 }
@@ -117,13 +117,13 @@ func TestPickerIsTheMap(t *testing.T) {
 // four personas, two bodies.
 func TestFourPersonasTwoBodies(t *testing.T) {
 	for key, want := range map[string][2]string{
-		"KP1":    {"DOC", gopodCalledMark + gopodBrobot1ESN},
-		"KP2":    {"PIP", gopodCalledMark + gopodBrobot2ESN},
+		"KP1":    {"DOC", gopodCalledMark + "DOC"},
+		"KP2":    {"PIP", gopodCalledMark + "PIP"},
 		"KP1off": {"Brobot 1", gopodHimselfMark + gopodBrobot1ESN},
 		"KP2off": {"Brobot 2", gopodHimselfMark + gopodBrobot2ESN},
 	} {
 		label, target, err := gopodNumpadBrobot(key)
-		if err != nil || target != want[1] || (strings.HasSuffix(key, "off") && label != want[0]) {
+		if err != nil || target != want[1] || label != want[0] {
 			t.Errorf("%s: %q %q %v", key, label, target, err)
 		}
 	}

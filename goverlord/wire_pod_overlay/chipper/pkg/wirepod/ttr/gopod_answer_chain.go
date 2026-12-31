@@ -196,13 +196,6 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 			logger.Println("BROBOT_COLOUR_SLOT value_point: " + line)
 			return gopodStitchSnippet(line, raw)
 		}
-	case "docbs":
-		if gopodDocBSOn(esn, question) {
-			if frame := gopodDocBSFrame(question); frame != "" {
-				logger.Println("BROBOT_DOCBS frame " + gopodBrobotName(esn))
-				return gopodStitchSnippet(frame, raw)
-			}
-		}
 	case "persona_chain":
 		line := gopodPersonaChainFor2(esn, question)[0]
 		gopodPersonaChainFor.Delete(esn + "\x00" + question)
@@ -212,12 +205,6 @@ func gopodChainStitch(part, esn, question, raw string, before bool) string {
 	case "persona_chain_close":
 		if line := gopodPersonaChainFor2(esn, question)[1]; line != "" {
 			return gopodStitchEndSnippet(line, raw)
-		}
-	case "docbs_close":
-		if gopodDocBSOn(esn, question) {
-			if line := gopodDocBSClose(); line != "" {
-				return gopodStitchEndSnippet(line, raw)
-			}
 		}
 	case "greeting":
 		return gopodGreetingStitch(gopodBrobotName(esn), esn, question, raw)

@@ -211,9 +211,6 @@
     "brobot_1": "",
     "brobot_2": ""
   },
-  "docbs": {
-    "folder": "gopod_probes/topic_clusters/personas/behaviours/docbs"
-  },
   "roast_dial": {
     "level": 0,
     "jekyll_hyde": false

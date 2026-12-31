@@ -512,7 +512,6 @@ func TestNo420TopicAndTrimmedCutWords(t *testing.T) {
 	}
 	for in, want := range map[string]string{
 		"Go to crushn8r.ca now.":          "Go to Crush-Ehnaydir-dotseeay now.",
-		"DocBS and PipTA.":                "Doc-B-S and Pip-T-A.",
 		"An Anker Solix C1000 powers it.": "An Anker Solix see-one-thousand powers it.",
 	} {
 		if got := gopodReplaceWholeWords(in, loadedGOPODPronunciations); got != want {
@@ -793,12 +792,12 @@ func TestSpokenSymbols(t *testing.T) {
 	}
 }
 
-// a piece whose words are all said differently still gets its own highlight ("PipTA" said
-// "Pip-T-A", "crushn8r.ca" said "Crush-Ehnaydir-dotseeay").
+// a piece whose words are all said differently still gets its own highlight ("GTA" said
+// "jee-tee-ay", "crushn8r.ca" said "Crush-Ehnaydir-dotseeay").
 func TestHighlightRenamedWords(t *testing.T) {
 	for text, spoken := range map[string][]string{
-		"Pip is Pippen Stall — pip install, PipTA, the teacher's assistant.": {"Pip is Pippen Stall,", "pip install,", "Pip-T-A,", "the teacher's assistant."},
-		"crushn8r.ca. The CREW'd newsletter — you're joining the crew.":      {"Crush-Ehnaydir-dotseeay.", "The crewd newsletter,", "you're joining the crew."},
+		"Pip is Pippen Stall — pip install, GTA, the teacher's assistant.": {"Pip is Pippen Stall,", "pip install,", "jee-tee-ay,", "the teacher's assistant."},
+		"crushn8r.ca. The CREW'd newsletter — you're joining the crew.":    {"Crush-Ehnaydir-dotseeay.", "The crewd newsletter,", "you're joining the crew."},
 	} {
 		_, seg := gopodSegmentDisplay(text, spoken)
 		for i, s := range seg {

@@ -13,15 +13,15 @@ import (
 // (gopodAnswerAs). Nothing is kept per body between lines.
 
 // gopodLineAddressee: the persona a line to this body is for - the one asked for (a key's persona;
-// "" for none), else the persona he hosts when the line names it ("DOC, ..."), else the body
-// himself (Brobot 1 or 2, the default persona).
+// "" for none), else a persona on this body the line names ("DOC, ..."), else the body himself
+// (Brobot 1 or 2, the default persona).
 func gopodLineAddressee(esn, asked, text string) string {
 	if asked = strings.TrimSpace(asked); asked != "" {
 		return asked
 	}
 	body := gopodBrobotName(esn)
-	if hosted := gopodHostedPersona(body); hosted != "" && gopodAnyNamed(text) == hosted {
-		return hosted
+	if who := gopodAnyNamed(text); who != "" && who != body && gopodPersonaBodyESN(who) == esn {
+		return who
 	}
 	return body
 }

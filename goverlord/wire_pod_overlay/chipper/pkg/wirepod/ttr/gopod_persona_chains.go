@@ -13,9 +13,15 @@ import (
 	"github.com/kercre123/wire-pod/chipper/pkg/logger"
 )
 
+// gopodChain: one chain - its beats before a reply.
+type gopodChain struct {
+	Name  string   `json:"name"`
+	Beats []string `json:"beats"`
+}
+
 type gopodPersonaChains struct {
-	Share  int               `json:"share"`
-	Chains []gopodDocBSChain `json:"chains"`
+	Share  int          `json:"share"`
+	Chains []gopodChain `json:"chains"`
 }
 
 var gopodPersonaChainSlugRE = regexp.MustCompile(`[^a-z0-9]+`)
@@ -77,29 +83,29 @@ func gopodPoolPick(dir, pool string) string {
 
 var gopodPersonaChainDecks = struct {
 	sync.Mutex
-	left map[string][]gopodDocBSChain
-}{left: map[string][]gopodDocBSChain{}}
+	left map[string][]gopodChain
+}{left: map[string][]gopodChain{}}
 
 // gopodPersonaChainPick: who's next chain, from its deck.
-func gopodPersonaChainPick(who string) (gopodDocBSChain, bool) {
+func gopodPersonaChainPick(who string) (gopodChain, bool) {
 	pc, ok := gopodBrobotsSettings.PersonaChains.Personas[who]
 	if !ok {
-		return gopodDocBSChain{}, false
+		return gopodChain{}, false
 	}
-	var allowed []gopodDocBSChain
+	var allowed []gopodChain
 	for _, c := range pc.Chains {
 		if len(c.Beats) > 0 {
 			allowed = append(allowed, c)
 		}
 	}
 	if len(allowed) == 0 {
-		return gopodDocBSChain{}, false
+		return gopodChain{}, false
 	}
 	gopodPersonaChainDecks.Lock()
 	defer gopodPersonaChainDecks.Unlock()
 	deck := gopodPersonaChainDecks.left[who]
 	if len(deck) == 0 {
-		deck = append([]gopodDocBSChain(nil), allowed...)
+		deck = append([]gopodChain(nil), allowed...)
 		rand.Shuffle(len(deck), func(i, j int) { deck[i], deck[j] = deck[j], deck[i] })
 	}
 	gopodPersonaChainDecks.left[who] = deck[1:]
@@ -136,8 +142,7 @@ func gopodPersonaChainLines(who string) (before, after string) {
 	return strings.Join(pre, gopodThoughtGap()), strings.Join(post, gopodThoughtGap())
 }
 
-// One answer's chain, decided once (the before part picks it, the close part uses it), the same way
-// DocBS's decision is kept.
+// One answer's chain, decided once (the before part picks it, the close part uses it).
 var gopodPersonaChainFor sync.Map // esn + question -> [2]string
 
 func gopodPersonaChainFor2(esn, question string) [2]string {
@@ -146,9 +151,7 @@ func gopodPersonaChainFor2(esn, question string) [2]string {
 		return v.([2]string)
 	}
 	var lines [2]string
-	if !gopodDocBSOn(esn, question) {
-		lines[0], lines[1] = gopodPersonaChainLines(gopodBrobotName(esn))
-	}
+	lines[0], lines[1] = gopodPersonaChainLines(gopodBrobotName(esn))
 	v, loaded := gopodPersonaChainFor.LoadOrStore(key, lines)
 	if !loaded {
 		time.AfterFunc(2*time.Minute, func() { gopodPersonaChainFor.Delete(key) })

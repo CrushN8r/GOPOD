@@ -176,12 +176,8 @@ topics: {names}
 4. system_voices.rebuild_ready: Backed up {moved} voices. Ready for a restart: wpr 2, then F5 and click Log - every voice is made again at the start.
 
 ## System window more (system_text)
-1. system_window_more.docbs_pools_system_docbs_pool: DocBS pools: {out} - system-docbs <pool> shows one; add|remove <line> edits it.
-2. system_window_more.lines_now: {pool}: {arg2} "{line}" - {value} lines now.
-3. system_window_more.record_session: Record Session {arg1}.
-4. system_window_more.system_docbs_no_pool: system-docbs: no pool {pool}
-5. system_window_more.system_docbs_no_pool_system: system-docbs: no pool {pool} (system-docbs lists them)
-6. system_window_more.system_record_on_off_record: system-record on|off - Record Session (the page's Record? box)
+1. system_window_more.record_session: Record Session {arg1}.
+2. system_window_more.system_record_on_off_record: system-record on|off - Record Session (the page's Record? box)
 
 ## Thinking line (system_text)
 1. thinking_line.thinking_please_wait: Thinking, please wait.

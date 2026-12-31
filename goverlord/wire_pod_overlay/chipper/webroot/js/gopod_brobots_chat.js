@@ -154,8 +154,31 @@
       var allFirstSelect = null;
       var numpadLayoutSelect = null, NUMPAD_LAYOUT_KEY = "gopod_numpad_layout", numpadMapLoad = null;
       function numpadLayoutNow() { return numpadLayoutSelect && numpadLayoutSelect.dataset.picked === "1" ? numpadLayoutSelect.value : ""; }
-      var PICKER_KEYS = ["+*", "+.", "+0", "+1", "+2", "+3", "+4", "+5", "+6", "+7", "+8", "+9",
-        "-*", "-0", "-1", "-2", "-3", "-4", "-5", "-6", "-7", "-8", "-9"];
+      // the menu's keys: the key map's own (its targets) - NumLock on first, then off.
+      function pickerKeysFrom(targets) {
+        var on = [], off = [];
+        if ("KPmul" in targets) { on.push("+*"); off.push("-*"); }
+        if ("KPdot" in targets) { on.push("+."); }
+        for (var n = 0; n <= 9; n++) {
+          if (("KP" + n) in targets) { on.push("+" + n); }
+          if (("KP" + n + "off") in targets) { off.push("-" + n); }
+        }
+        return on.concat(off);
+      }
+      function pickerOption(select, value, text) {
+        var o = document.createElement("option");
+        o.value = value;
+        o.textContent = text;
+        if (value === "-0") { o.className = "gopod-brain"; o.hidden = true; o.disabled = true; }
+        select.appendChild(o);
+      }
+      function pickerFill(select, values, label) {
+        var kept = select.value, have = Array.prototype.map.call(select.options, function (o) { return o.value; });
+        if (have.join("|") === values.map(function (v) { return Array.isArray(v) ? v[0] : v; }).join("|")) { return; }
+        while (select.firstChild) { select.removeChild(select.firstChild); }
+        values.forEach(function (v, i) { if (Array.isArray(v)) { pickerOption(select, v[0], v[1]); } else { pickerOption(select, v, label ? label(v, i) : v); } });
+        if (Array.prototype.some.call(select.options, function (o) { return o.value === kept; })) { select.value = kept; }
+      }
       function pickerKey(v) {
         var n = String(v).slice(1), off = String(v).charAt(0) === "-";
         if (n === ".") { return "KPdot"; }
@@ -165,6 +188,7 @@
       function relabelPicker() {
         if (!allFirstSelect) { return; }
         var targets = (typeof numpad !== "undefined" && numpad.targets) || {};
+        pickerFill(allFirstSelect, pickerKeysFrom(targets));
         var map = (typeof numpad !== "undefined" && numpad.map) || {}, w = pickerWords();
         Array.prototype.forEach.call(allFirstSelect.options, function (o) {
           var n = o.value.slice(1), off = o.value.charAt(0) === "-";
@@ -185,26 +209,14 @@
         allFirstSelect = document.createElement("select");
         allFirstSelect.className = "gopod-all-first";
         allFirstSelect.title = "";
-        PICKER_KEYS.forEach(function (n) {
-          var o = document.createElement("option");
-          o.value = n;
-          o.textContent = n;
-          if (n === "-0") { o.className = "gopod-brain"; o.hidden = true; o.disabled = true; }
-          allFirstSelect.appendChild(o);
-        });
+        pickerOption(allFirstSelect, savedRobot === "all" ? "+*" : "+1", savedRobot === "all" ? "+*" : "+1"); // the key map fills the rest
         allFirstSelect.value = savedRobot === "all" ? "+*" : "+1";
         label.appendChild(allFirstSelect);
         typedRow.appendChild(label);
         numpadLayoutSelect = document.createElement("select");
         numpadLayoutSelect.className = "gopod-all-first gopod-numpad-layout";
         numpadLayoutSelect.title = "";
-        [["1", "pc"], ["2", "usb"]].forEach(function (p) {
-          var o = document.createElement("option");
-          o.value = p[1];
-          o.textContent = p[0];
-          numpadLayoutSelect.appendChild(o);
-        });
-        try { var keptLayout = window.localStorage.getItem(NUMPAD_LAYOUT_KEY); if (keptLayout) { numpadLayoutSelect.value = keptLayout; numpadLayoutSelect.dataset.picked = "1"; } } catch (e) { /* no storage */ }
+        try { var keptLayout = window.localStorage.getItem(NUMPAD_LAYOUT_KEY); if (keptLayout) { pickerOption(numpadLayoutSelect, keptLayout, "1"); numpadLayoutSelect.value = keptLayout; numpadLayoutSelect.dataset.picked = "1"; } } catch (e) { /* no storage */ }
         numpadLayoutSelect.addEventListener("change", function () {
           numpadLayoutSelect.dataset.picked = "1";
           try { window.localStorage.setItem(NUMPAD_LAYOUT_KEY, numpadLayoutSelect.value); } catch (e) { /* no storage */ }
@@ -4472,6 +4484,7 @@
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (data) {
             if (data && data.map) { numpad.map = data.map; numpad.targets = data.targets || {}; numpad.personaReporters = data.persona_reporters || {}; relabelPicker(); }
+            if (data && data.layouts && numpadLayoutSelect) { pickerFill(numpadLayoutSelect, data.layouts.map(function (l, i) { return [l, String(i + 1)]; })); } // the key map's layouts, numbered
             if (data && data.layout && numpadLayoutSelect && !numpadLayoutNow()) { numpadLayoutSelect.value = data.layout; }
           }).catch(function () { /* no map - push-to-talk stays quiet */ });
       };

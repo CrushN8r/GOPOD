@@ -59,10 +59,12 @@ func gopodReadmeCastTable() string {
 		case strings.HasPrefix(target, gopodPersonaMark):
 			host := strings.TrimPrefix(target, gopodPersonaMark)
 			row(shown, named(nick, gopodPersona(host).Name), what(gopodCallName(host), host))
+		case strings.HasPrefix(target, gopodCalledMark):
+			who := strings.TrimPrefix(target, gopodCalledMark)
+			body := gopodBrobotName(gopodPersonaBodyESN(who))
+			row(shown, fill(rc.OnBody, "{who}", named(nick, gopodBrobotsSettings.HostPersonas[who].Name), "{body}", body), what(gopodCallName(who), who))
 		default:
-			body := gopodBrobotName(strings.TrimPrefix(target, gopodCalledMark))
-			hosted := gopodHostedPersona(body)
-			row(shown, fill(rc.OnBody, "{who}", named(nick, gopodBrobotsSettings.HostPersonas[hosted].Name), "{body}", body), what(gopodCallName(hosted), hosted))
+			row(shown, "**"+nick+"** - "+label, what(label))
 		}
 	}
 	row("*", rc.AllWho, rc.AllWhat)

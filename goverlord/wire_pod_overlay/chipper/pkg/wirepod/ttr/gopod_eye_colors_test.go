@@ -94,8 +94,8 @@ func TestBrobotsDecoupledFromDocAndPip(t *testing.T) {
 	if hp["DOC"].Body != "Brobot 1" || hp["Brobot 1"].Body != "Brobot 1" || hp["PIP"].Body != "Brobot 2" || hp["BUTLER"].Body != "" || hp["CHALK"].Body != "" {
 		t.Errorf("bodies: DOC %q, Brobot 1 %q, PIP %q, KEYNOTE %q, CHALK %q", hp["DOC"].Body, hp["Brobot 1"].Body, hp["PIP"].Body, hp["BUTLER"].Body, hp["CHALK"].Body)
 	}
-	if gopodHostedPersona("Brobot 1") != "DOC" || gopodHostedPersona("Brobot 2") != "PIP" {
-		t.Errorf("hosts: %q %q", gopodHostedPersona("Brobot 1"), gopodHostedPersona("Brobot 2"))
+	if gopodPersonaBodyESN("DOC") != gopodBrobot1ESN || gopodPersonaBodyESN("PIP") != gopodBrobot2ESN || gopodPersonaBodyESN("Brobot 1") != "" {
+		t.Errorf("bodies' robots: DOC %q, PIP %q, Brobot 1 %q", gopodPersonaBodyESN("DOC"), gopodPersonaBodyESN("PIP"), gopodPersonaBodyESN("Brobot 1"))
 	}
 	esn := gopodBrobot1ESN
 	end := gopodAnswerAs(esn, "Brobot 1")

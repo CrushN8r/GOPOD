@@ -62,10 +62,9 @@
 54.   system-brain                      the brain chain: every answer's record (who asked, who answered, the line, its kind), and the session so far
 55.   system-robots-off on|off          robots off: nothing reaches the Brobots; their says play on the page in their numpad voices, says and animations captured for a replay
 56.   system-run-check off|on|replay    run check: off = sound off (robots off, page muted, the chat drawn as ever); on = sound back, its chat lines saved; replay plays them at normal volume
-57.   system-docbs [<pool> [add|remove <line>]]   DocBS's lines - the pools, one pool's lines, or add / remove one
-58.   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
-59.   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
-60.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
-61.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
-62.   system-reload                     the cards read again now - a card change is live without a restart
-63.   system-help                       this list
+57.   system-tour                       the system window tour: Goverlord goes through the Scrolls, scripture by scripture; safe commandments run (again: stop)
+58.   system-scrolls                      the GOPOD System Scrolls (GOPOD_SYSTEM_SCROLLS.md, the system's master reference) written again from the system as it is now
+59.   system-test-admin-run             the 100% admin run self-check: every line in order - points not revealed, eggs not found, prizes not given, dry reminders
+60.   system-test-replay                the chat page plays every egg kind, both prizes and the Operator voices (no robots)
+61.   system-reload                     the cards read again now - a card change is live without a restart
+62.   system-help                       this list

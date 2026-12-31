@@ -117,12 +117,8 @@ are eggs, their names and cards: `easter_eggs.md` (in [behaviours](../goverlord/
 - **Off-topic lines** get wordplay on their own words, then a bridge back to GOPOD.
 - **Greetings** are checked against GOPOD's clock: "Good evening? It's morning here!"
 
-## DocBS, roasts and spice
-- **DocBS:** at the dial's 100%, Doc's answer is a chain of beats - roasts, riddles, the fake
-  equation, the gut-shot - around his reply, each beat a shuffled pool line, never repeated until
-  the deck runs out; the dial decides how long a chain he gets. Recipes and pools:
-  [`docbs/`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/docbs/).
-- **Persona chains:** the same template for every participant, their own pools.
+## Roasts and spice
+- **Persona chains:** every participant's own pools, the same template.
 - **The roast dial** - clean to 18+ afterburner, the room decides: `roast-dial.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md));
   **spice** (swears and exclamations): `spice.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **18+ in public, starred:** expletives are starred in the repo (f\*ck); the uncensored copies are

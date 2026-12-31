@@ -98,8 +98,8 @@ func gopodAnyTarget(who string) string {
 	if gopodIsBrobotBody(who) {
 		return gopodHimselfMark + gopodBrobotESN(who)
 	}
-	if hp := gopodBrobotsSettings.HostPersonas[who]; hp.Body != "" {
-		return gopodBrobotESN(hp.Body)
+	if esn := gopodPersonaBodyESN(who); esn != "" {
+		return esn
 	}
 	return gopodPersonaMark + who
 }

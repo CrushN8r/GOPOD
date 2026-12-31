@@ -450,7 +450,7 @@ func gopodIntroGuideWithColour(who string, coloured []string) string {
 			kept++
 		}
 	}
-	nick := strings.ToLower(strings.TrimSpace(gopodPersonaNickname(who, false)))
+	nick := strings.ToLower(strings.TrimSpace(gopodPersonaNickname(who)))
 	if nick != "" && strings.Contains(strings.ToLower(guide), nick) && !strings.Contains(strings.ToLower(said), nick) {
 		logger.Println("GOPOD_INTRO " + who + ": the colour doesn't name him - the guide, word for word")
 		return guide

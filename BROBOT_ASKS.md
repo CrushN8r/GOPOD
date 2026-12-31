@@ -26,7 +26,7 @@ Every answer scores in the game: topics, value points and easter eggs, shown in 
 | "Tell me about the mic check" | The mic check: a Brobot says he hears you loud and clear, and which Brobot he is. | "Can you hear me?" |  |
 | "Tell me about yourself" | the Brobots · two brother Brobots, Brobot 1 and Brobot 2 · one shared GOPOD persona · GOPOD representatives · BRO! BOTS - high-energy, playful, cheeky, a little bratty, a lot of chaos | "Introduce yourself!" |  |
 | "Tell me about your brother" | us two brothers · we share this chat · he hears everything I say, and I hear him | "Is your brother asleep, or do you two work together?" |  |
-| "Tell me about Doc and Pip" | Doc: Doctrine Barfallonyou Spewer, DocBS for short, gruff, rapid-fire, sure of himself, never punches down · Pip: Pippen Stall, from terminal command, pip install, PipTA, teacher's assistant, one step behind but happy · Doc & Pip: Doc explains too hard, Pip gets it too late, laugh, then learn | "What's Doc's full name - and what's he like?" · "And Pip's full name - and what's he like?" · "And Pip's full name - what's the deal with Doc and Pip?" |  |
+| "Tell me about Doc and Pip" | Doc: Doctrine Barfallonyou Spewer, Doc for short, gruff, rapid-fire, sure of himself, never punches down · Pip: Pippen Stall, from terminal command, pip install, one step behind but happy · Doc & Pip: Doc explains too hard, Pip gets it too late, laugh, then learn | "What's Doc's full name - and what's he like?" · "And Pip's full name - and what's he like?" · "And Pip's full name - what's the deal with Doc and Pip?" |  |
 
 ### Brobot 0 and the comeback
 

@@ -1,1 +1,0 @@
-The transition matrix is heavily weighted toward DocBS. Next state: DocBS.
