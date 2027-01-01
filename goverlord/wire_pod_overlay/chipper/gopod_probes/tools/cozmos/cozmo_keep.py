@@ -11,7 +11,10 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py nod1 S H     a song's nod (speed, hold); arm1 S H - a song's arm cue
   python3 cozmo_keep.py swivel V S   turns on the spot: the left track's mm/s, seconds
   python3 cozmo_keep.py anim F C     the Cozmo app's own animation C, from anims/F.bin, played fully;
-                                     anim_ready F C - made ready, not played
+                                     anim F C CUT LEN [DEG] - only up to its head move at CUT ms, all
+                                     timed evenly to last LEN ms, that move ending on DEG;
+                                     a last - : a sound on stdin starts with it;
+                                     anim_ready F C [CUT LEN [DEG]] - made ready, not played
   python3 cozmo_keep.py explore S [H B]  explores for S seconds, on its own: looks around, short drives and
                                      swivels, backs away from an edge; lets go of the cubes it holds first, so every
                                      cube shows up. Hungry (a meal is due: H, its meal hours, "7,12,17"), the Cozmo
@@ -42,6 +45,7 @@ play, nod and arm go through the helper when it's running, else connect on their
 import array
 import collections
 import os
+import re
 import socket
 import sys
 import tempfile
@@ -65,15 +69,27 @@ FRAME = 1000 / 30  # a Cozmo's frame, ms
 READY = {}  # animations made ready to play: (file, clip) -> its frames, each (picture or None, [moves])
 
 
-def animation(name, clip):
-    """a clip from anims/, frame by frame, as it is."""
-    if (name, clip) not in READY:
+def animation(name, clip, cut=None, length=None, end=None):
+    """a clip from anims/, frame by frame, as it is - or only up to its head move at cut ms (played to its end), every
+    time and move stretched or squeezed evenly so it lasts length ms; end: the angle that last head move goes to."""
+    if (name, clip, cut, length, end) not in READY:
         from pycozmo import anim, anim_encoder
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anims", os.path.basename(name) + ".bin")
         if not os.path.exists(path):
             return None
         found = next(c for c in anim_encoder.AnimClips.from_fb_file(path).clips if c.name == clip)
         moments = anim.PreprocessedClip.from_anim_clip(found).keyframes
+        if cut:
+            last = [m for m in moments.get(cut, []) if type(m).__name__ == "AnimHead"]
+            upto = cut + (last[0].duration_ms if last else 0)
+            if last and end is not None:
+                last[0].angle_deg = end
+            even = length / upto
+            moments = {at * even: moves for at, moves in moments.items() if at <= cut or at < upto}
+            for moves in moments.values():
+                for m in moves:
+                    if hasattr(m, "duration_ms"):
+                        m.duration_ms = round(m.duration_ms * even)
         frames = [[None, []] for _ in range(round(max(moments) / FRAME) + 1)]
         for at in sorted(moments):
             frame = frames[round(at / FRAME)]
@@ -82,8 +98,8 @@ def animation(name, clip):
                     frame[0] = move
                 else:
                     frame[1].append(move)
-        READY[(name, clip)] = frames
-    return READY[(name, clip)]
+        READY[(name, clip, cut, length, end)] = frames
+    return READY[(name, clip, cut, length, end)]
 
 
 WHEELS = ("AnimBody", "DriveWheels", "RecordHeading", "TurnToRecordedHeading")  # a clip's drives and turns
@@ -1124,7 +1140,9 @@ def do(cli, what, arg=()):
         cli.conn.send(p.CubeId(object_id=found[n]))
         cli.conn.send(p.CubeLights(states=(p.LightState(on_color=cyan, off_color=cyan),) * 4))
     elif what in ("anim", "anim_ready"):
-        frames = animation(*arg[:2])
+        timing = [int(a) for a in arg[2:5] if re.fullmatch(r"-?\d+", a)] if len(arg) >= 4 and arg[2].isdigit() and arg[3].isdigit() else []
+        sound = arg[2 + len(timing):]
+        frames = animation(*arg[:2], *timing)
         if frames is None:
             return "COZMO_NO_ANIM " + arg[0]
         if what == "anim":
@@ -1132,9 +1150,9 @@ def do(cli, what, arg=()):
             if os.path.exists(track):  # the clip's own sounds (cozmo_clip_sound.py), mixed with any playing
                 cli.set_volume(VOLUME)
                 mix_play(cli, sound_samples(track))
-            if arg[2:]:  # a sound sent with it (anim <file> <clip> -, on stdin): starts with the clip, both heard
+            if sound:  # a sound sent with it (anim <file> <clip> [cut length] -, on stdin): starts with the clip, both heard
                 cli.set_volume(VOLUME)
-                mix_play(cli, sound_samples(arg[2]))
+                mix_play(cli, sound_samples(sound[0]))
             play_animation(cli, frames)
     else:
         raise ValueError("no such move: " + what)
@@ -1597,11 +1615,11 @@ def main():
         sys.exit(1)
     wav = None
     arg = sys.argv[2:]
-    if what == "play" or (what == "anim" and arg[2:3] == ["-"]):  # the sound on stdin
+    if what == "play" or (what == "anim" and len(arg) > 2 and arg[-1] == "-"):  # the sound on stdin
         fd, wav = tempfile.mkstemp(suffix=".wav", prefix="gopod_cozmo_")
         with os.fdopen(fd, "wb") as f:
             f.write(sys.stdin.buffer.read())
-        arg = [wav] + arg[:1] if what == "play" else arg[:2] + [wav]
+        arg = [wav] + arg[:1] if what == "play" else arg[:-1] + [wav]
     try:
         try:
             reply = ask(" ".join([what] + arg))

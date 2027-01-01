@@ -1567,9 +1567,9 @@ _scout_step() {  # <1|2> <wake|audio|release|capture>
 cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
 cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
 cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
-# cozmos-rattle [dizzy|sound] - both Cozmos at once: the dizzy animation with the Bingo Test's rattle through
-# their own speakers, started together (one helper command, anim <file> <clip> -, the rattle on stdin; the song's
-# own rattle file and dizzy clip); dizzy or sound - that one alone. Each bridge gets the helper first.
+# cozmos-rattle [dizzy|sound] - both Cozmos at once: GOPOD-dizzy with the Bingo Test's rattle through their own
+# speakers, started together (one helper command, anim <file> <clip> <cut> <length> -, the rattle on stdin; the
+# song's own rattle file; GOPOD-dizzy's clip, cut and length from animation_vocab.json); dizzy or sound - that one alone. Each bridge gets the helper first.
 cozmos-rattle() {
   case "${1:-both}" in both|dizzy|sound) ;; *) echo "cozmos-rattle [dizzy|sound]"; return 1 ;; esac
   local n h
@@ -1580,19 +1580,19 @@ sys.path.insert(0, os.getcwd())
 import robot_commands_001 as rc
 what = sys.argv[1]
 wav = re.search(r'RATTLE_WAV_PATH = Path\(\s*"([^"]+)"', open("golden_song_runner_001.py").read()).group(1)
-clip, cz = rc.cozmo_clip("dizzy"), rc.settings()["cozmos"]
+clip, cz = rc.cozmo_clip("GOPOD-dizzy"), rc.settings()["cozmos"]
 tool = os.path.join(cz["remote_dir"], os.path.basename(cz["tool"]))
 made = subprocess.run(["sox", wav, "-r", "22050", "-c", "1", "-b", "16", "-t", "wav", "-"], capture_output=True, timeout=60).stdout
 said, start = [], time.time()
 def dizzy(bot):
     done = rc._cozmo(bot, "anim", *clip)
-    said.append(f"{bot['name']}: dizzy {'done' if done['ok'] else 'not done - ' + done.get('error', '')} at {time.time() - start:.1f} s")
+    said.append(f"{bot['name']}: GOPOD-dizzy {'done' if done['ok'] else 'not done - ' + done.get('error', '')} at {time.time() - start:.1f} s")
 def both(bot):
     bridge = rc.address(bot)
     if not bridge:
         said.append(f"{bot['name']}: not played - no bridge in local_config"); return
-    out = subprocess.run(rc.cozmo_ssh(bridge) + [f"python3 {tool} anim {clip[0]} {clip[1]} -"], input=made, capture_output=True, timeout=120)
-    said.append(f"{bot['name']}: dizzy with the rattle {'done' if out.returncode == 0 else 'not done - ' + (out.stdout + out.stderr).decode(errors='replace').strip()[-120:]} at {time.time() - start:.1f} s")
+    out = subprocess.run(rc.cozmo_ssh(bridge) + [f"python3 {tool} anim {' '.join(clip)} -"], input=made, capture_output=True, timeout=120)
+    said.append(f"{bot['name']}: GOPOD-dizzy with the rattle {'done' if out.returncode == 0 else 'not done - ' + (out.stdout + out.stderr).decode(errors='replace').strip()[-120:]} at {time.time() - start:.1f} s")
 def rattle(bot):
     bridge = rc.address(bot)
     if not bridge:

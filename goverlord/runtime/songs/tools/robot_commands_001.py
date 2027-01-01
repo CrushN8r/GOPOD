@@ -99,8 +99,14 @@ def _animations():
 
 
 def cozmo_clip(token):
-    """a Cozmo's own clip for an animation: its file and its name - [] when Cozmos have none."""
-    return _animations().get(token, {}).get("cozmo_clip", "").split()
+    """a Cozmo's own clip for an animation: its file and its name, then - when it has them - where it is cut and how
+    long it lasts, in ms (cozmo_cut_ms, cozmo_length_ms), and the head angle its last head move ends on
+    (cozmo_end_head_deg) - [] when Cozmos have none."""
+    t = _animations().get(token, {})
+    clip = t.get("cozmo_clip", "").split()
+    if clip and "cozmo_cut_ms" in t and "cozmo_length_ms" in t:
+        clip += [str(t["cozmo_cut_ms"]), str(t["cozmo_length_ms"])] + ([str(t["cozmo_end_head_deg"])] if "cozmo_end_head_deg" in t else [])
+    return clip
 
 
 def ready_animation(bot, token):
@@ -109,7 +115,7 @@ def ready_animation(bot, token):
     clip, cz, bridge = cozmo_clip(token), settings()["cozmos"], address(bot)
     if not clip or not bridge:
         return None
-    track = Path(os.path.expanduser(cz["anims"])) / f"{clip[-1]}.wav"  # the clip's own sounds (cozmo_clip_sound.py)
+    track = Path(os.path.expanduser(cz["anims"])) / f"{clip[1]}.wav"  # the clip's own sounds (cozmo_clip_sound.py)
     if track.is_file():
         there = shlex.quote(f"{cz['remote_dir']}/anims/{track.name}")
         subprocess.run(cozmo_ssh(bridge) + [f"mkdir -p {cz['remote_dir']}/anims; test -s {there} || cat > {there}"],

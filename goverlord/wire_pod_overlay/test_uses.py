@@ -15,7 +15,7 @@ import hashlib, os, re, subprocess, sys
 CALL = re.compile(r'^\d+ (?:openat|open|newfstatat|statx|execve)\((?:(?:AT_FDCWD|\d+)<([^>]*)>, )?"((?:[^"\\]|\\.)*)"')
 
 
-class Repo:
+class Tracked:
     def __init__(self, root):
         self.root = os.path.realpath(root)
         out = subprocess.run(["git", "-C", self.root, "ls-files", "-z"], capture_output=True, check=True).stdout
@@ -51,7 +51,7 @@ class Repo:
 
 
 def record(trace, out, code, root):
-    repo = Repo(root)
+    repo = Tracked(root)
     rels, missing = set(), set()
     with open(trace, errors="replace") as f:
         for line in f:
@@ -83,7 +83,7 @@ def fresh(rec, code):
         return False
     if len(got) < 2 or got[0] != "CODE " + code or not got[1].startswith("ROOT "):
         return False
-    repo = Repo(got[1][5:])
+    repo = Tracked(got[1][5:])
     return repo.lines(l.split(" ", 2)[2] for l in got[2:]) == got[2:]
 
 
