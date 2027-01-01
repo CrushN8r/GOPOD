@@ -764,7 +764,7 @@ func gopodRunTypedCommand(esn, text string) bool {
 			}
 			logger.Println("Bot " + esn + " Custom Intent Matched (typed): " + c.Name)
 			logger.Println("Bot " + esn + " Executing: " + c.Exec + " " + strings.Join(args, " "))
-			cmd := gopodAsOperator(exec.Command(c.Exec, args...))
+			cmd := gopodAsOperator(exec.Command(vars.GopodExecPath(c.Exec), args...))
 			var out bytes.Buffer
 			cmd.Stdout, cmd.Stderr = &out, &out
 			go func() {
