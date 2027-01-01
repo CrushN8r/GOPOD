@@ -1170,29 +1170,35 @@ gopower() {
 # Cozmos sing the 2001 opening, the cubes wave 2 rounds), Brobots
 # Ready once both are back (it starts with the wake); then the duo weather (the weather asked of both
 # Brobots), once; then nothing - auto-play starts the game. The song not played: no weather.
-duo-reboot() { _stamped _duo_reboot "$@"; }
-_duo_reboot() {
-    local i phase log=/tmp/duo_reboot_live.log
+duo-reboot() { _stamped _duo_reboot; }
+# brobots-reboot-ready - the same wait, then Brobots Reboot Ready (14_brobots_reboot_ready): the sweep, both Brobots
+# rebooted from 0 together (their GOPOD WireOS boot), Brobots Ready once both are back; no Cozmos, no weather.
+brobots-reboot-ready() { _stamped _duo_reboot brobots_reboot_ready "Brobots Reboot Ready"; }
+_duo_reboot() {  # [song id] [its name] - Duo Reboot, then the duo weather, when none is given
+    local song="${1:-duo_reboot}" name="${2:-Duo Reboot}" i phase
+    local log="/tmp/${song}_live.log"
     for i in $(seq 1 120); do  # up to 10 minutes: just restarted, it warms up first
         phase="$(curl -s -m 10 --data "action=status" "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_run" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("phase",""))' 2>/dev/null)"
         [ "$phase" = ready ] && break
         [ "$i" = 1 ] && echo "GOPOD: ${phase:-not reached} - waiting until it's ready"
         sleep 5
     done
-    [ "$phase" = ready ] || { echo "duo-reboot: GOPOD not ready after 10 minutes (${phase:-not reached})"; return 1; }
-    echo "Duo Reboot: playing (security sweep, both Brobots rebooted while the Cozmos sing, Brobots Ready)"
+    [ "$phase" = ready ] || { echo "$name: GOPOD not ready after 10 minutes (${phase:-not reached})"; return 1; }
+    if [ "$song" = duo_reboot ]; then echo "$name: playing (security sweep, both Brobots rebooted while the Cozmos sing, Brobots Ready)"
+    else echo "$name: playing (security sweep, both Brobots rebooted, Brobots Ready)"; fi
     ( [ -f "$HOME/.gopod_alias_lib/local_config.sh" ] && source "$HOME/.gopod_alias_lib/local_config.sh"
       cd $GOPOD_ROOT/goverlord/runtime/songs/tools &&
-      GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 GOPOD_CHAT_INTRO_SPOKEN=1 GOPOD_GOLDEN_SONG_ID=duo_reboot \
+      GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 GOPOD_CHAT_INTRO_SPOKEN=1 GOPOD_GOLDEN_SONG_ID="$song" \
         python3 -u golden_song_runner_001.py < /dev/null > "$log" 2>&1 )
     local rc=$?
     grep -o 'GOLDEN_REBOOT .*' "$log"
     if [ "$rc" != 0 ] || ! grep -q '"stopped_early": false' "$log"; then  # played to its end, or no weather
-        [ "$rc" -gt 128 ] && echo "Duo Reboot: the song was stopped from outside (signal $((rc - 128)))"
-        echo "Duo Reboot: didn't play to its end - $(grep -m1 -o 'GOLDEN_REFUSED.*\|GOLDEN_STOP.*' "$log" | cut -c1-160)"
+        [ "$rc" -gt 128 ] && echo "$name: the song was stopped from outside (signal $((rc - 128)))"
+        echo "$name: didn't play to its end - $(grep -m1 -o 'GOLDEN_REFUSED.*\|GOLDEN_STOP.*' "$log" | cut -c1-160)"
         echo "  the log: $log"; return 1
     fi
-    echo "Duo Reboot: done"
+    echo "$name: done"
+    [ "$song" = duo_reboot ] || return 0
     curl -s -m 20 -o /dev/null --data-urlencode "serial=all" --data-urlencode "text=What's the weather?" \
         "$GOPOD_WIREPOD_BASE_URL/api-sdk/gopod_typed_input" && echo "duo weather: asked of both Brobots" ||
         { echo "duo weather: GOPOD not reached"; return 1; }
@@ -1755,7 +1761,8 @@ gohome() {
 }
 
 # robots-all-sleep [hours] - every robot captured first (robots-all capture), then to sleep: the Brobots in Vector's own sleep on their chargers (his
-# sleepy eyes peeking), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
+# sleepy eyes peeking, snoring: his own snores come every 45 to 90 minutes, so the wait between is set to brobot_sleep.snore_wait_seconds
+# in 10_robots.json first, on his engine page, until his next reboot), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
 # the Cozmos head down, eyes shut, snoring (GOPOD-snore's sound, over and over, until their next move). The Scouts have no
 # sleep of their own; they stay as they are.
 _GOPOD_SLEEP_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
@@ -1763,6 +1770,21 @@ _GOPOD_SLEEP_DIR="/tmp/gopod_sleep_all"
 _gopod_sleep_tool() {  # the sleep tool, built again when its source is newer
   [ "$_GOPOD_SLEEP_BIN" -nt "$_GOPOD_SLEEP_BIN.go" ] || bash "${_GOPOD_SLEEP_BIN%/chipper/*}/build_direct_sdk_tool.sh" direct_sdk_robot_sleep_001 >/dev/null || return 1
   WIREPOD_HOME="$HOME/wire-pod" "$_GOPOD_SLEEP_BIN" "$1" "Brobot1:$(_gopod_robot_serial ESN01)" "Brobot2:$(_gopod_robot_serial ESN02)"
+}
+_brobots_snore_wait() {  # the wait between a sleeping Brobot's snores (brobot_sleep.snore_wait_seconds), set before he sleeps
+  local wait n ip k v
+  wait="$(python3 -c 'import json, sys; print(*json.load(open(sys.argv[1]))["brobot_sleep"]["snore_wait_seconds"])' \
+    "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/10_robots.json" 2>/dev/null)"
+  [ -n "$wait" ] || return 0
+  for n in 1 2; do
+    ip="$(_gopod_robot_ip "$n")"; ip="${ip%%:*}"
+    for k in min max; do
+      v="$(set -- $wait; [ "$k" = min ] && echo "$1" || echo "$2")"
+      [[ "$(curl -s -m 6 "http://$ip:8888/consolevarset?key=SleepingStirSpacing_${k}_s&value=$v")" == "$v"* ]] ||
+        { echo "Brobot $n: his snore wait not set (not reached)"; continue 2; }
+    done
+    echo "Brobot $n: snores every ${wait// / to } s"
+  done
 }
 _gopod_sleep_timer_off() {  # the wake timer of an earlier robots-all-sleep, and any old hold, stopped
   [ -s "$_GOPOD_SLEEP_DIR/timer" ] && kill "$(cat "$_GOPOD_SLEEP_DIR/timer")" 2>/dev/null
@@ -1778,6 +1800,7 @@ robots-all-sleep() {
   mkdir -p "$_GOPOD_SLEEP_DIR"; _gopod_sleep_timer_off
   robots-all capture  # every robot taken back first - from a phone app, or back on the network - then to sleep
   for n in 1 2; do _robot_profile_vector release "$n" >/dev/null; done  # GOPOD's hold let go: Vector's own sleep runs
+  _brobots_snore_wait
   out="$(_gopod_sleep_tool own 2>&1)"
   for n in 1 2; do
     case "$out" in

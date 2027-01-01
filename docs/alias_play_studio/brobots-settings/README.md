@@ -1,5 +1,5 @@
 # Brobots settings
-- **words:** backpack1, backpack2, backpack lights, leds1, leds2, duo-reboot, robots-all-sleep, sleep all, every robot to sleep, system-wake-all, wake all, reboot both, allcubes, all cubes off, every cube off, gohome, go home, back to the charger, return to charger, dock, gofps, vcube1, vcube2, vcubes, vector cube, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper, mouth1, mouth2, mouths, brobot mouth, mouth on, mouth off, mouth shapes
+- **words:** backpack1, backpack2, backpack lights, leds1, leds2, duo-reboot, brobots-reboot-ready, reboot ready, robots-all-sleep, sleep all, every robot to sleep, system-wake-all, wake all, reboot both, allcubes, all cubes off, every cube off, gohome, go home, back to the charger, return to charger, dock, gofps, vcube1, vcube2, vcubes, vector cube, gopower, frame rate, 30 fps, 60 fps, performance profile, balanced, normal, high, brobots hot, brobots hyper, mouth1, mouth2, mouths, brobot mouth, mouth on, mouth off, mouth shapes
 - **ask:** What are the Brobots settings aliases?
 - **about:** the terminal's 1.6-rebuild switches for the Brobots (~/.gopod_alias_lib/brobots.sh), set over the network - both Brobots, or one (1|2); a Brobot on WireOS says so and is skipped; and the Brobots' mouths, from their own WireOS build
 - **summary:** The Brobots settings aliases: gofps sets the face's frame rate (30 or 60, after a reboot), gopower sets the performance profile (normal, balanced, high), mouth1, mouth2 and mouths turn a Brobot's mouth on or off and have it talk, backpack1 and backpack2 light his backpack only, leds1 and leds2 his eyes and backpack.
@@ -25,8 +25,9 @@
 9. allcubes off, every cube's lights off: the Cozmos' cubes (four, up to three on a Cozmo at once), then the one Vector cube
 10. gohome, the Brobots back to their chargers by themselves (Vector's own dock move, best with the charger in sight): [1|2]; gohome off [1|2] drives off it. gohome alone (both): home, then robots-all-sleep
 11. duo-reboot, the first few minutes: it waits until GOPOD is ready, then the Duo Reboot song - the guards' security sweep, both Brobots rebooted from 0 together while both Cozmos sing the 2001 opening and the cubes wave 2 rounds, Brobots Ready once both are back (it starts with the wake); then the duo weather, once; then nothing - auto-play starts the game. Each line with its time
-12. robots-all-sleep [hours], every robot to sleep: the Brobots asleep on their chargers (held until system-wake-all, or the hours - 3.5 if none - run out), the Cozmos head down, eyes shut, snoring until their next move; the Scouts have no sleep of their own
+12. robots-all-sleep [hours], every robot to sleep: the Brobots asleep on their chargers, snoring (Vector's own snores, every 60 to 180 s instead of every 45 to 90 minutes: brobot_sleep.snore_wait_seconds in 10_robots.json, set on each Brobot until his next reboot; held until system-wake-all, or the hours - 3.5 if none - run out), the Cozmos head down, eyes shut, snoring until their next move; the Scouts have no sleep of their own
 13. system-wake-all, the Brobots out of that sleep; a Cozmo wakes on its next move
+14. brobots-reboot-ready, Brobots Ready with a reboot: it waits until GOPOD is ready, then the guards' security sweep, both Brobots rebooted from 0 together (their GOPOD WireOS boot), Brobots Ready once both are back; no Cozmos, no weather (the song 14_brobots_reboot_ready)
 
 ## From the chat
 1. gofps, typed as “system-alias gofps ...”

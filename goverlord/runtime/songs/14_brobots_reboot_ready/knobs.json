@@ -1,0 +1,29 @@
+{
+  "song_id": "brobots_reboot_ready",
+  "song_type": "bingo_capture",
+  "story_ref": "story.md",
+  "global_tempo": 0.1,
+  "chat_intro": "Brobots Reboot Ready Live",
+  "touch_interrupt_off": true,
+  "llm_warmup": true,
+  "llm_ready_text": "We here, are Brobots Ready Ready",
+  "warmup_after": "brobots_wake_0101",
+  "about": "Brobots Ready with a reboot: the guards' security sweep (as every run starts); both Brobots rebooted from 0 together - their GOPOD WireOS boot - and once Wire-Pod reaches both again, Brobots Ready (it starts with the wake). The alias brobots-reboot-ready plays it.",
+  "steps": [
+    {
+      "step_id": "brobots_reboot_0101",
+      "note": "reboot_both",
+      "speaker": "brobot_1",
+      "wait_seconds": 300.0,
+      "buffer_after": 0.0,
+      "section": "REBOOT",
+      "tempo_factor": 0.0
+    },
+    {
+      "step_id": "song_0201",
+      "note": "sequence",
+      "song_id": "brobots_ready",
+      "section": "READY"
+    }
+  ]
+}

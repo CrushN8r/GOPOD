@@ -127,6 +127,7 @@ SONG_REGISTRY["cozmo-mealtime"] = dict(SONG_REGISTRY["brobots_bingo"])
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 # the first few minutes: both Brobots rebooted from 0, then Brobots Ready - not back, the run stops
 SONG_REGISTRY["duo_reboot"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes={"wake_both", "reboot_both", "emotion_beat"})
+SONG_REGISTRY["brobots_reboot_ready"] = dict(SONG_REGISTRY["duo_reboot"])  # the same, no Cozmos: the reboot, then Brobots Ready
 
 # the wave call: any robot may be missing or drop out - nothing stops the wave (a missing spot keeps its beat empty)
 SONG_REGISTRY["wave_call"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes=set())
