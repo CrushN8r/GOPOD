@@ -6,7 +6,7 @@
 - **notes 1:** the contest | wordplay is thrown at the hosts | hosts fire back
 - **notes 2:** winners | funniest, clearest, best analogy | written up on Math Aftermath
 - **summary:** the contest: wordplay is thrown at the hosts, hosts fire back | winners: funniest, clearest, best analogy, written up on Math Aftermath | the wheel: a new theme each stretch, nine themes
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 2, what's the contest?
 - **ask 2:** Brobot 1, how do you win the contest - and where do winners show up?
 - **ask 3:** Brobot 2, how does the contest wheel work?

@@ -109,7 +109,7 @@ is the starting gate, not the finish line. Two Shorts and one long cut a week.
 ## The game knows it
 
 The Brobots answer about all of this in the chat - "Tell me about the contest", "the nine themes?"
-- see [BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Livestream](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/) and [Websites](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/).
+- see [BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Livestream](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/09_livestream/) and [Websites](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/08_websites/).
 
 ---
 
@@ -120,4 +120,4 @@ The Brobots answer about all of this in the chat - "Tell me about the contest", 
 
 ---
 
-GOPOD — [README](README.md) · [asks](BROBOT_ASKS.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)
+GOPOD — [README](../README.md) · [asks](BROBOT_ASKS.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)

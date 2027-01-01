@@ -7,7 +7,7 @@
 - **notes 2:** BBQ cars | burger trucks, hot-dog cars, a diner food truck | ready to roll
 - **notes 3:** the LEGO crew | hot-dog and pizza-slice minifigures
 - **summary:** BBQs: GOPOD can do BBQ's too | BBQ cars: burger trucks, hot-dog cars, a diner food truck, ready to roll | the LEGO crew: hot-dog and pizza-slice minifigures
-- **source:** BOOKING.md
+- **source:** docs/BOOKING.md
 - **ask 1:** Brobot 1, can GOPOD do a BBQ?
 - **ask 2:** Brobot 2, any burgers and hot dogs for the cookout?
 - **ask 3:** Brobot 1, who else comes to the barbecue?

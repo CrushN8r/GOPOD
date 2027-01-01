@@ -16,7 +16,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 - **words:** gopod system, the system, system menu, system commands, system command
 - **ask:** Tell me about the GOPOD system menu
 - **summary:** system commands, typed in the chat | the system menu, a tour guide | every write goes to system-undo
-- **source:** alias_play_studio/07_SYSTEM.md
+- **source:** docs/alias_play_studio/07_SYSTEM.md
 - **ask 1:** Brobot 2, tell me about the GOPOD system menu
 - **ask 2:** Brobot 1, how does the system menu lead you, like a tour guide?
 - **ask 3:** Brobot 2, what happens to every write in the GOPOD system - is there an undo?
@@ -33,7 +33,7 @@ The GOPOD system:
 ## The system commands
 - **Every command, its group and its tour:** the Scrolls, [GOPOD_SYSTEM_SCROLLS.md](../GOPOD_SYSTEM_SCROLLS.md)
   and its folders in [`system_scrolls/`](../system_scrolls/). GOPOD writes them from the system
-  menu card, `system-menu.md` (in [99_system](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md)) (`system-scrolls`); `system-check` says when
+  menu card, `system-menu.md` (in [99_system](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md)) (`system-scrolls`); `system-check` says when
   they're behind.
 - In the chat: `system-help` lists them all, `system-tour` reads the Scrolls aloud, and the speaker
   icon opens the system menu.
@@ -56,7 +56,7 @@ The GOPOD system:
 - **Every robot call goes through `gopodRobotCall`:** one call at a time per Brobot, control
   taken, settled, run, given back.
 - **The Edge TPU:** its models in `goverlord/runtime/models/edge_tpu/`; turning it on after a
-  replug: [models/README.md](../goverlord/runtime/models/README.md).
+  replug: [models/README.md](../../goverlord/runtime/models/README.md).
 
 ## Your stuff, no code
 

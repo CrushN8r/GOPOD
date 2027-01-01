@@ -4,7 +4,7 @@
 - **notes 1:** a birthday video from Doc & Pip | one name, one fresh take, never a reused clip | a scripted robot performance, and it says so | contact@crushn8r.ca
 - **notes 2:** video ads | a scripted ad for the room that books us | or for your business
 - **summary:** a birthday video from Doc & Pip: one name, one fresh take, never a reused clip, contact@crushn8r.ca | video ads: a scripted ad for the room that books us, or for your business
-- **source:** BOOKING.md
+- **source:** docs/BOOKING.md
 - **ask 1:** Brobot 2, could you two make a birthday video for my sister?
 - **ask 2:** Brobot 1, could you make a video ad for my bar?
 

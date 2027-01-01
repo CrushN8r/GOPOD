@@ -7,7 +7,7 @@
 ---
 
 Copy this folder to `<number>_<name>/` to start a song. The standard is
-[ALIAS-PLAY-STUDIO.md](../../../../ALIAS-PLAY-STUDIO.md): the notes, the fields, the golden rules.
+[ALIAS-PLAY-STUDIO.md](../../../../docs/ALIAS-PLAY-STUDIO.md): the notes, the fields, the golden rules.
 
 - **The lines** live here (`## STEP` / `> TEXT:`), **the steps and timing** in
   [knobs.json](knobs.json). Both files name the same steps.

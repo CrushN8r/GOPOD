@@ -6,7 +6,7 @@
 - **notes 2:** access built in | speak, type or press a key | every line lit word by word as it's said, read aloud
 - **notes 3:** maths for anyone | told they were bad at it | no internet needed
 - **summary:** accessmath.crushn8r.net: the GOPOD app's home, the Brobots chat on your phone | access built in: speak, type or press a key, every line lit word by word as it's said | maths for anyone: told they were bad at it, no internet needed
-- **source:** ACCESSMATH.md
+- **source:** docs/ACCESSMATH.md
 - **ask 1:** Brobot 1, what's on accessmath - the app?
 - **ask 2:** Brobot 2, how is accessibility built into the app?
 - **ask 3:** Brobot 1, is accessmath for people who were told they were bad at it?

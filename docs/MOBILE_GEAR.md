@@ -38,30 +38,30 @@ Upper Crate 2 — GOPOD Compute
 ```
 
 **Proof — the full kit, out and running.**
-![Full GOPOD stack laid out — Brobots 1 & 2 on chargers, Cozmos, USB mic, Coral Edge TPU, Seeed Studio mini-PC, networking gear](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/crate_2_display.jpg)
+![Full GOPOD stack laid out — Brobots 1 & 2 on chargers, Cozmos, USB mic, Coral Edge TPU, Seeed Studio mini-PC, networking gear](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/crate_2_display.jpg)
 
 **Photo:** inside one crate, packed — fan, USB hub, power bar.
-![Crate interior, top-down — fan, powered USB hub, power bar packed in foam](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_crate_power.jpg)
+![Crate interior, top-down — fan, powered USB hub, power bar packed in foam](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_crate_power.jpg)
 
 **Crate 2, stage 2 — scaffolding, then the harness.** Interior build-out first: Lego
 baseplates scaffold the crate, 7-port USB hub, fan, cabling, Inseego hotspot tucked in the
 corner.
-![Crate 2 interior, top-down — Lego baseplate scaffolding, 7-port USB hub, fan, cabling, Inseego hotspot](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_crate_inside.jpg)
+![Crate 2 interior, top-down — Lego baseplate scaffolding, 7-port USB hub, fan, cabling, Inseego hotspot](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_crate_inside.jpg)
 
 Then the brobots' own Lego mobile-GOPOD harness sets on top of that scaffolding — Doc
 (green eyes) and Pip (blue eyes) seated in place.
-![Doc and Pip seated in the Lego mobile-GOPOD harness, riding on the crate-2 scaffolding tile](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_brobots_in_harness.jpg)
+![Doc and Pip seated in the Lego mobile-GOPOD harness, riding on the crate-2 scaffolding tile](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_brobots_in_harness.jpg)
 
 **On the dolly.** Both crates stacked on the dolly - the bottom crate holds the
 Anker Solix C1000, the top crate the rest - cables out the side, ready to roll.
-![Both crates stacked on the dolly, side view, cables running out the side](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_side.jpg)
+![Both crates stacked on the dolly, side view, cables running out the side](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_side.jpg)
 
 Handle up: the top crate from above - USB hub, hotspot, the Jetson Orin NX, the numpad.
-![The dolly with its red handle up, looking down into the top crate](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_top.jpg)
+![The dolly with its red handle up, looking down into the top crate](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_top.jpg)
 
 Inside the top crate, straight down: the 7-port USB hub (blue lights), the Inseego hotspot, a
 charging hub, the power bar, the Jetson Orin NX, the Coral Edge TPU, the numpad, and the mic.
-![Top crate from straight above - USB hub, hotspot, charging hub, power bar, Jetson, Edge TPU, numpad, mic](goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_crate_2.jpg)
+![Top crate from straight above - USB hub, hotspot, charging hub, power bar, Jetson, Edge TPU, numpad, mic](../goverlord/wire_pod_overlay/chipper/webroot/pictures/gear/rig_dolly_crate_2.jpg)
 
 Roll in. Open lids. Power on. Session starts. *(GOPOD layer — not built yet.)*
 
@@ -215,4 +215,4 @@ Field deployment: in active use. *(GOPOD layer — not built yet; the rig's port
 
 ## GOPOD YAHMM (You Are Here Mall Map)
 
-Part of GOPOD — see the [README](README.md) for the rest of GOPOD, [WIRED-POD.md](WIRED-POD.md) to take it home.
+Part of GOPOD — see the [README](../README.md) for the rest of GOPOD, [WIRED-POD.md](WIRED-POD.md) to take it home.

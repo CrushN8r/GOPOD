@@ -6,7 +6,7 @@
 - **notes 2:** subscriber goals | 500 first, then 1,000 | no flops
 - **notes 3:** Doc's Take | 1k subs for 2027 | the starting gate
 - **summary:** real Vector Brobots: in a feed full of AI slop, stops the scroll | subscriber goals: 500 first, then 1,000, no flops | Doc's Take: 1k subs for 2027, the starting gate
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 1, what's on the channel that stops a scroll?
 - **ask 2:** Brobot 2, how many subscribers are you going for on the channel?
 - **ask 3:** Brobot 1, what's the channel goal for 2027?

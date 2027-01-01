@@ -13,7 +13,7 @@ anyone who was told they were bad at it.
 
 ## The app, access built in
 
-<p align="center"><img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/app/llm_ready_01.jpg" width="100%" alt="The Brobots chat on a big screen and the same chat in the app on a phone, above two Vector robots on their chargers"></p>
+<p align="center"><img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/app/llm_ready_01.jpg" width="100%" alt="The Brobots chat on a big screen and the same chat in the app on a phone, above two Vector robots on their chargers"></p>
 
 <p align="center"><em>LLM Ready. The chat on the big screen, the same chat in the app on a phone.</em></p>
 
@@ -79,7 +79,7 @@ part of it - their idea, their joke, their next wordplay round.
 ## The game knows it
 
 Ask the Brobots - "Tell me about accessmath", "Tell me where you teach" - see
-[BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Accessmath](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/).
+[BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Accessmath](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/11_accessmath/).
 
 ---
 
@@ -90,4 +90,4 @@ Ask the Brobots - "Tell me about accessmath", "Tell me where you teach" - see
 
 ---
 
-GOPOD — [README](README.md) · [asks](BROBOT_ASKS.md) · [livestream](LIVESTREAM.md) · [social media](SOCIAL_MEDIA.md) · [booking](BOOKING.md) · [mobile gear](MOBILE_GEAR.md)
+GOPOD — [README](../README.md) · [asks](BROBOT_ASKS.md) · [livestream](LIVESTREAM.md) · [social media](SOCIAL_MEDIA.md) · [booking](BOOKING.md) · [mobile gear](MOBILE_GEAR.md)

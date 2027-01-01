@@ -148,4 +148,4 @@ The system window's looks (`system-menu-theme <name>`, then F5): blue, dark, gre
 
 ---
 
-GOPOD - [README](README.md) · [asks](BROBOT_ASKS.md) · [the studio](ALIAS-PLAY-STUDIO.md)
+GOPOD - [README](../README.md) · [asks](BROBOT_ASKS.md) · [the studio](ALIAS-PLAY-STUDIO.md)

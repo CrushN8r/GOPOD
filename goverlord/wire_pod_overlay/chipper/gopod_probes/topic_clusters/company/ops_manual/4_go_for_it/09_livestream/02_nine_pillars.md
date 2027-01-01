@@ -6,7 +6,7 @@
 - **notes 2:** everyday maths | hiding in ordinary moments | not a maths class
 - **notes 3:** Access | maths for anyone told they were bad at it
 - **summary:** nine pillars: food, money, sport, fashion, language, personality, survival, access, aftermath | everyday maths: hiding in ordinary moments, not a maths class | Access: maths for anyone told they were bad at it
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 1, what are the nine themes?
 - **ask 2:** Brobot 2, what kinds of math are the themes?
 - **ask 3:** Brobot 1, what's access math in the themes?

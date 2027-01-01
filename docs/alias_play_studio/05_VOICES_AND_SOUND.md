@@ -16,7 +16,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 - **words:** voices and sound, the voices, who speaks, master volume
 - **ask:** Tell me about the voices and sound
 - **summary:** each persona its own voice | one master volume | speech 0.4 s after an animation
-- **source:** alias_play_studio/05_VOICES_AND_SOUND.md
+- **source:** docs/alias_play_studio/05_VOICES_AND_SOUND.md
 - **ask 1:** Brobot 2, tell me about the voices and sound
 - **ask 2:** Brobot 1, is there one master volume for every sound?
 - **ask 3:** Brobot 2, voices and sound - how soon does speech start after an animation?
@@ -31,7 +31,7 @@ Voices and sound:
 </details>
 
 ## Who speaks with which voice
-- Each persona's voice, pitch and robot effect: the settings, `11_voices_and_weather.json` (in [gopod_settings](../goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md))
+- Each persona's voice, pitch and robot effect: the settings, `11_voices_and_weather.json` (in [gopod_settings](../../goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/README.md))
   (`reporter_voices.hosts`, `voice_tweaks`, `robot_fx_presets`); which key reaches which persona:
   the numpad map.
 - The Brobots speak with Vector's own voice, on the robots. Every other voice is made by Kokoro on

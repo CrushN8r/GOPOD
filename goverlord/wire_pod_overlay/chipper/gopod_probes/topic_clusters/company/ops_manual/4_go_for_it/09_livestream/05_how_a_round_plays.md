@@ -7,7 +7,7 @@
 - **notes 2:** the round | Doc the host takes it live | Pip the sidekick, the silent pied piper | the room votes
 - **notes 3:** seven ways to win | funniest, clearest, smartest | most surprising, best analogy, best visual, best AI collaboration
 - **summary:** the ask: the room sends Doc its submissions, SuperChat-style, "Explain my math", "Explain this graph" | the round: Doc the host takes it live, Pip the sidekick, the silent pied piper, the room votes | seven ways to win: funniest, clearest, smartest, most surprising, best analogy, best visual, best AI collaboration
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 1, in a round, what does the room send Doc - SuperChat-style submissions?
 - **ask 2:** Brobot 2, in a round, who's the host and who's the sidekick?
 - **ask 3:** Brobot 1, how many ways are there to win a round, and what are they?

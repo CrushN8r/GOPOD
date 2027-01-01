@@ -14,7 +14,7 @@
 - **words:** concepts and terms, the three words, golden note, who is who
 - **ask:** Tell me about the concepts and terms
 - **summary:** the cast, who is who | a golden note, the smallest move | bubble types, input and output
-- **source:** alias_play_studio/concepts/README.md
+- **source:** docs/alias_play_studio/concepts/README.md
 - **ask 1:** Brobot 2, tell me about the concepts and terms
 - **ask 2:** Brobot 1, in the concepts and terms, what is a golden note?
 - **ask 3:** Brobot 2, concepts and terms - which bubble types are input and output?

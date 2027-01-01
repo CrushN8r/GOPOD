@@ -7,7 +7,7 @@
 
 The master opener LLM warm template. Copy this folder to `<number>_<name>/` and give its
 knobs.json its own `song_id`. The standard is
-[ALIAS-PLAY-STUDIO.md](../../../../../ALIAS-PLAY-STUDIO.md).
+[ALIAS-PLAY-STUDIO.md](../../../../../docs/ALIAS-PLAY-STUDIO.md).
 
 - **The lines** live here (`## STEP` / `> TEXT:`), **the steps** in [knobs.json](knobs.json).
   Both files name the same steps.

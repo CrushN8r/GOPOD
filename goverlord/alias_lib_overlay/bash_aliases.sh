@@ -1,4 +1,4 @@
-# GOPOD's terminal aliases load from here. Each one's card: alias_play_studio/ in the GOPOD repo.
+# GOPOD's terminal aliases load from here. Each one's card: docs/alias_play_studio/ in the GOPOD repo.
 for f in \
   "$HOME/.gopod_alias_lib/brobots.sh"
 do
@@ -93,5 +93,5 @@ wpu() {
   sudo systemctl start wire-pod
 }
 
-alias gorepo='cd ~/crushn8r_git/GOPOD'
+alias gorepo='cd "${GOPOD_REPO_ROOT:-$HOME/crushn8r_git/GOPOD}"'
 

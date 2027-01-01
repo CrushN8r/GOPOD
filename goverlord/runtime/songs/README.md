@@ -17,7 +17,7 @@ folder can be dropped in or pulled out without editing anything else.
 - `global_knobs.json` - the move values and waits every song starts from; a song's own
   `knobs.json` overrides them, a step's own value over that.
 - `tools/` - the song engine and its helpers.
-- How a song is made, played and edited: [song making](../../../alias_play_studio/02_SONGS.md).
+- How a song is made, played and edited: [song making](../../../docs/alias_play_studio/02_SONGS.md).
 
 Not in the repo: `zKnobs.json`, `runs/`, `notation/` (each song's private working files).
 

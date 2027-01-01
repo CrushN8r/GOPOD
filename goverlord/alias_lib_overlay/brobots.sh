@@ -1,4 +1,4 @@
-# brobots.sh - GOPOD's terminal aliases. Each one's card: alias_play_studio/ in the GOPOD repo.
+# brobots.sh - GOPOD's terminal aliases. Each one's card: docs/alias_play_studio/ in the GOPOD repo.
 
 GOPOD_LOCAL_CONFIG_PATH="${GOPOD_LOCAL_CONFIG_PATH:-$HOME/.gopod_alias_lib/local_config.sh}"
 [ -f "$GOPOD_LOCAL_CONFIG_PATH" ] && . "$GOPOD_LOCAL_CONFIG_PATH"

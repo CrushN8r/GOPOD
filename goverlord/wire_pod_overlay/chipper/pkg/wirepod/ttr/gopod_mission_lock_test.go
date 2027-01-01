@@ -32,7 +32,7 @@ func TestMissionLock(t *testing.T) {
 	for _, f := range []string{
 		"goverlord/wire_pod_overlay/chipper/gopod_probes/foundation_packs/gopod_core.txt",
 		"goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/README.md",
-		"ACCESSMATH.md",
+		"docs/ACCESSMATH.md",
 	} {
 		data, err := os.ReadFile(filepath.Join(repo, f))
 		if err != nil {

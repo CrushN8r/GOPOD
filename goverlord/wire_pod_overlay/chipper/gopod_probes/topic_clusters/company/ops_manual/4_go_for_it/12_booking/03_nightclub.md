@@ -7,7 +7,7 @@
 - **notes 4:** perfect for the City of Windsor's | Bars and Comedy Clubs | Bingo Games & Casinos | Chocolate Bingo with Seniors | Hospital Care Facilities | and for those in need of a healthy distraction from daily mental stress | Remember to GOPOD Yourself — that’s when the fun really starts. Lol!
 - **ask:** What rooms are perfect for GOPOD?
 - **summary:** comedy rooms: comedy clubs, bars, banquet halls, weddings | bingo rooms: seniors' bingo, bingo halls and casinos | hospitals and schools: a healthy distraction, a lesson with laughs | perfect for the City of Windsor's: Bars and Comedy Clubs, Bingo Games & Casinos, Chocolate Bingo with Seniors, Hospital Care Facilities, and for those in need of a healthy distraction from daily mental stress, Remember to GOPOD Yourself — that’s when the fun really starts. Lol!
-- **source:** BOOKING.md
+- **source:** docs/BOOKING.md
 - **ask 1:** Brobot 2, what about comedy clubs and bars in Windsor?
 - **ask 2:** Brobot 1, do you play bingo halls and casinos too?
 - **ask 3:** Brobot 2, and hospitals or school visits?

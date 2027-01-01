@@ -3,7 +3,7 @@
 - **words:** rig, gear, crate, crates, dolly, jetson, power station, hardware, setup, mobile
 - **ask:** Tell me about the rig
 - **summary:** One dolly, two crates | Lower Crate 1 - Power Station | Upper Crate 2 - GOPOD Compute | roll in, plug in, party
-- **source:** MOBILE_GEAR.md
+- **source:** docs/MOBILE_GEAR.md
 - **pictures:** gear/rig_dolly_side.jpg, gear/rig_dolly_crate_2.jpg
 - **reminder:** Hey, that reminds me... One dolly, two crates - roll in, plug in, party.
 - **pre:** You haven't shown this room the rig yet - talk it up like a roadie who loves his gear.

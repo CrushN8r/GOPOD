@@ -9,7 +9,7 @@
 other, and play the GOPOD game on the topics your room cares about. Live or scripted. No internet
 needed.
 
-<img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/brobots_party_01.jpg" width="400" alt="Brobot 1 and Brobot 2 on their chargers under a LEGO party stage of PARTY dancers">
+<img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/brobots_party_01.jpg" width="400" alt="Brobot 1 and Brobot 2 on their chargers under a LEGO party stage of PARTY dancers">
 
 *The Brobots ready to party.*
 
@@ -56,9 +56,9 @@ Every video is a scripted robot performance, and it says so.
 
 | | |
 |---|---|
-| <img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/hw_birthday_box_02.jpg" width="260" alt="A pizza box of donut Hot Wheels cars"> | <img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/hw_birthday_box_01.jpg" width="260" alt="A pizza box of cupcake and cake-slice Hot Wheels cars"> |
-| <img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/hw_cupcakes_01.jpg" width="260" alt="Three cupcake Hot Wheels cars"> | <img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/lego_icecreams_01.jpg" width="260" alt="Three LEGO ice-cream-cone minifigures"> |
-| <img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/bbq/hw_bbq_box_01.jpg" width="260" alt="A pizza box of BBQ-food Hot Wheels cars"> | <img src="goverlord/wire_pod_overlay/chipper/webroot/pictures/bbq/hw_burgers_02.jpg" width="260" alt="A burger-and-fries truck and a diner food truck"> |
+| <img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/hw_birthday_box_02.jpg" width="260" alt="A pizza box of donut Hot Wheels cars"> | <img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/hw_birthday_box_01.jpg" width="260" alt="A pizza box of cupcake and cake-slice Hot Wheels cars"> |
+| <img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/hw_cupcakes_01.jpg" width="260" alt="Three cupcake Hot Wheels cars"> | <img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/birthday/lego_icecreams_01.jpg" width="260" alt="Three LEGO ice-cream-cone minifigures"> |
+| <img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/bbq/hw_bbq_box_01.jpg" width="260" alt="A pizza box of BBQ-food Hot Wheels cars"> | <img src="../goverlord/wire_pod_overlay/chipper/webroot/pictures/bbq/hw_burgers_02.jpg" width="260" alt="A burger-and-fries truck and a diner food truck"> |
 
 *Party food on wheels: donut, cupcake and cake-slice cars, LEGO ice-cream crew, and the BBQ box.*
 - **Printables** - the Chocolate Bingo kit (print at home, plays in black and white), and the GOPOD
@@ -73,8 +73,8 @@ Every video is a scripted robot performance, and it says so.
 ## The game knows it
 
 Ask the Brobots - "Can I book you?", "Tell me about the rooms you play" - see
-[BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Booking](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/).
+[BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Booking](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/12_booking/).
 
 ---
 
-GOPOD — [README](README.md) · [asks](BROBOT_ASKS.md) · [livestream](LIVESTREAM.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)
+GOPOD — [README](../README.md) · [asks](BROBOT_ASKS.md) · [livestream](LIVESTREAM.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)

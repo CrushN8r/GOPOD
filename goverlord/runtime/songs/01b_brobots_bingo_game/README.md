@@ -25,7 +25,7 @@ Chocolate Bingo, hosted live by DOC, with PIP. Not the Brobots' scripted Bingo t
   show while the game runs silent.
 
 Based on [vectorx](https://github.com/fforchino/vectorx) by Filippo Forchino, MIT licensed:
-see `LICENSE` here and [THIRD_PARTY_LICENSES.md](../../../../THIRD_PARTY_LICENSES.md).
+see `LICENSE` here and [THIRD_PARTY_LICENSES.md](../../../../docs/THIRD_PARTY_LICENSES.md).
 
 ## Folders
 1. [Bingo game binary](bin/README.md)

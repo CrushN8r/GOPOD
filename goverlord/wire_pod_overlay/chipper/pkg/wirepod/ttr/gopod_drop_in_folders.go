@@ -14,7 +14,7 @@ import (
 var gopodDropInAnchors = []string{
 	"goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it",
 	"goverlord/runtime/songs",
-	"alias_play_studio",
+	"docs/alias_play_studio",
 }
 
 var gopodFolderFlagRE = regexp.MustCompile(`(?m)^- \*\*folder:\*\* (required|drop-in)\s*$`)

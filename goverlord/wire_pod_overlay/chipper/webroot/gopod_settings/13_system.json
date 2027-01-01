@@ -336,9 +336,9 @@
       "The company": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company",
       "The crew's cards": "goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas",
       "The songs": "goverlord/runtime/songs",
-      "Scrolls": "system_scrolls",
-      "Studio": "alias_play_studio",
-      "Projects": "gopod_projects"
+      "Scrolls": "docs/system_scrolls",
+      "Studio": "docs/alias_play_studio",
+      "Projects": "docs/gopod_projects"
     },
     "folders_deep": 1,
     "folders_hidden": [

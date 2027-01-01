@@ -7,7 +7,7 @@
 - **notes 3:** you only see the chat | the host lets you in | dropped off? your name comes back with you
 - **notes 4:** safe | the certificate is only for the local network | the brain, the voices and the ears run on the rig | only the live weather goes online
 - **summary:** four steps: join the gig's Wi-Fi, open the chat, ask for a username, you're approved | the quick way or the app way: in your browser, or on your home screen | the host lets you in: your name comes back with you | safe: it all runs on the rig, in the room
-- **source:** ACCESSMATH.md
+- **source:** docs/ACCESSMATH.md
 - **ask 1:** Brobot 1, how do I join the chat?
 - **ask 2:** Brobot 2, how do I add to home screen - do I need a certificate?
 - **ask 3:** Brobot 1, what happens to my username if I'm waiting for approval or drop off?

@@ -16,7 +16,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 - **words:** make a song, making a song, song folder, knobs json, song engine
 - **ask:** How do I make a song?
 - **summary:** a song is a folder | each step names its note | a note is a piano key, proven live first
-- **source:** alias_play_studio/02_SONGS.md
+- **source:** docs/alias_play_studio/02_SONGS.md
 - **ask 1:** Brobot 1, tell me about making a song
 - **ask 2:** Brobot 2, making a song - what goes in each step of knobs json?
 - **ask 3:** Brobot 1, making a song, what is a note - a piano key?
@@ -31,7 +31,7 @@ Making a song:
 </details>
 
 ## A song is a folder
-- The songs are the folders in [`goverlord/runtime/songs/`](../goverlord/runtime/songs/). Copy
+- The songs are the folders in [`goverlord/runtime/songs/`](../../goverlord/runtime/songs/). Copy
   `_new_song/` to start one; a folder starting with `_` is a template, never a song.
 - `story.md` holds the words, `knobs.json` what each step plays and when. The two files always name
   the same steps.
@@ -39,17 +39,17 @@ Making a song:
   reshuffle folders freely.
 - The status line under the title: `**Status:** GOLDEN` (live-confirmed, ready to record) or
   `**Status:** WIP`.
-- What every song must have: `_new_song/song-schema.md` (in [songs](../goverlord/runtime/songs/README.md)).
+- What every song must have: `_new_song/song-schema.md` (in [songs](../../goverlord/runtime/songs/README.md)).
 
 ## Where the words for each part live
 - **What a step can play (the notes):** the known notes are listed in the standard's check,
-  `gopod_song_standard_test.go` (in [ttr](../goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md));
+  `gopod_song_standard_test.go` (in [ttr](../../goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/README.md));
   what each one does, its fields and the top keys, in the song engine,
-  `golden_song_runner_001.py` (in [songs](../goverlord/runtime/songs/README.md)). The template
-  `_new_song/knobs.json` (in [songs](../goverlord/runtime/songs/README.md)) shows the shape.
+  `golden_song_runner_001.py` (in [songs](../../goverlord/runtime/songs/README.md)). The template
+  `_new_song/knobs.json` (in [songs](../../goverlord/runtime/songs/README.md)) shows the shape.
 - **Step names:** `<who>_<part>_<part>..._<SSNN>` - who, each part as it plays, section `SS`, step
   `NN`. The parts' master list is the name check,
-  `test_golden_song_step_names_001.py` (in [songs](../goverlord/runtime/songs/README.md));
+  `test_golden_song_step_names_001.py` (in [songs](../../goverlord/runtime/songs/README.md));
   every run warns (`STEP_NAME_WARNING`) on a name that doesn't read as its knobs. A step name is a
   label for people: the engine plays the knobs.
 - **Animations:** `goverlord/wire_pod_overlay/chipper/animation_vocab.json`. **Sounds:**
@@ -58,7 +58,7 @@ Making a song:
 
 ## The blocks page
 - `http://<your Wire-Pod>:8080/gopod_blocks/` - a song put together by dragging blocks (Google's Blockly,
-  kept in [`webroot/gopod_blocks/`](../goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/), no internet
+  kept in [`webroot/gopod_blocks/`](../../goverlord/wire_pod_overlay/chipper/webroot/gopod_blocks/), no internet
   needed). The personas and the Cozmos' looks come from their own cards and helper each time it opens.
 - **Run** plays what's on the page with the song engine, live; the chat page has to be showing, the voices
   play there. **Stop** ends it at its next safe spot. **Save** and **Open** keep a song in a file.

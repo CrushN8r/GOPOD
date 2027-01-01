@@ -7,7 +7,7 @@
 
 ---
 
-What's going on in GOPOD, one card per project. Questions or ideas? See [CONTRIBUTING.md](../CONTRIBUTING.md).
+What's going on in GOPOD, one card per project. Questions or ideas? See [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## The plan
 1. **GOPOD v1:** everything finished with the two Vector Brobots - the game's look-ups, the chat, the songs, GOPOD on more machines.

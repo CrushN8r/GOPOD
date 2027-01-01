@@ -6,7 +6,7 @@
 - **notes 2:** the path | funny, interesting, joining in | learning, then confidence
 - **notes 3:** low shame | a wrong answer is part of the show
 - **summary:** the invite: not learn algebra, look what happened on tonight's livestream | the path: funny, interesting, joining in, learning, then confidence | low shame: a wrong answer is part of the show
-- **source:** ACCESSMATH.md
+- **source:** docs/ACCESSMATH.md
 - **ask 1:** Brobot 1, does the livestream say 'learn algebra', or something else?
 - **ask 2:** Brobot 2, laugh first, learn after - what's the path to confidence?
 - **ask 3:** Brobot 1, is a wrong answer a red mark, or part of the show? Low shame?

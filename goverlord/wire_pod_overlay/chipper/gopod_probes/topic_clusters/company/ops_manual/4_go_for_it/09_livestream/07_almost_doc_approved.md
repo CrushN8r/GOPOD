@@ -7,7 +7,7 @@
 - **notes 2:** the line | you were almost right | that's good enough
 - **notes 3:** planned keepsakes | a sticker, a badge, a certificate | one day a trophy, none made yet
 - **summary:** Doc's award: for a near miss, clever, useful or funny | the line: you were almost right, that's good enough | planned keepsakes: a sticker, a badge, a certificate, one day a trophy, none made yet
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 1, what's the Almost Doc Approved award for?
 - **ask 2:** Brobot 2, what does Doc say when it's Almost Doc Approved?
 - **ask 3:** Brobot 1, what Almost Doc Approved keepsakes are planned - a trophy?

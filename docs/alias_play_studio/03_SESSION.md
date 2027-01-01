@@ -16,7 +16,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 - **words:** the session, a session, replay a session, record session, the thanks ending, system-stop-runs
 - **ask:** Tell me about the session
 - **summary:** one Wire-Pod start to the next | runs start from the chat, system-stop-runs stops one | thanks guys ends it
-- **source:** alias_play_studio/03_SESSION.md
+- **source:** docs/alias_play_studio/03_SESSION.md
 - **ask 1:** Brobot 2, tell me about the session
 - **ask 2:** Brobot 1, in a session, how do I stop a run?
 - **ask 3:** Brobot 2, how does the session end - the thanks ending?
@@ -44,13 +44,13 @@ session log keeps everything.
 
 ## Runs
 - The runs, their start words and their pre/post chat: the run cards,
-  `game-runs.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)). Each song is its folder in
-  [`goverlord/runtime/songs/`](../goverlord/runtime/songs/).
+  `game-runs.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)). Each song is its folder in
+  [`goverlord/runtime/songs/`](../../goverlord/runtime/songs/).
 - **One at a time.** A run checks in with Goverlord when it starts and out when it ends; a second
   start is refused; a run whose process is gone is cleared.
 - **The run owns the Brobots:** no live answers, no native Wire-Pod answers while it goes.
 - **Before it starts,** the guards' security sweep: both Brobots found and powered, or KEYS stops
-  it (`dizzy-brobots.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
+  it (`dizzy-brobots.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
 - **A dry run** touches nothing and doesn't check in.
 
 ## Wire-Pod start and the opener
@@ -58,7 +58,7 @@ At every start: a new chat feed (the page clears and reloads once), every script
 the speaker starts **off** until clicked, then the opener plays once the page is here. When its
 ready line is said, the chat opens. Then the mic check.
 
-**The opener is a song:** `00_llm_warming/` (in [songs](../goverlord/runtime/songs/README.md)) (from the
+**The opener is a song:** `00_llm_warming/` (in [songs](../../goverlord/runtime/songs/README.md)) (from the
 template `_new_song/_llm_warm/`, named by `llm.opener_song_id`). Its words are its `story.md`:
 edit, then `wpr 2`. One System llm bubble, a message at a time, each line its own voice;
 "(music)" shows where the djent plays and isn't said.
@@ -106,7 +106,7 @@ question, "You're welcome." (`gopodThanksEnding`).
   or the numpad goes missing or comes back. A missing mic turns numpad keys into dry runs.
 - **Battery and network:** every 15 s each Brobot's battery is read; low or a dip, his guard warns
   and hands over, and he says he's dizzy; dropping off the network and coming back is logged too.
-  Lines and thresholds: `dizzy-brobots.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
+  Lines and thresholds: `dizzy-brobots.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **"Are you (feeling) dizzy?":** the catchphrase, one call for anyone asked. A Brobot says his
   power level and how he is (good, full on his charger, or his dizzy line - with help getting home
   off the charger); his guard gives his security sweep words for him; anyone else hands it to the

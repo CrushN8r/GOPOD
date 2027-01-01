@@ -7,7 +7,7 @@
 - **notes 3:** internet is a bonus | never the engine
 - **notes 4:** power | big battery, car, any outlet | runs all day
 - **summary:** boring works: no internet, all local, basement, car, park | internet is a bonus: never the engine | power: big battery, car, any outlet, runs all day
-- **source:** MOBILE_GEAR.md
+- **source:** docs/MOBILE_GEAR.md
 - **ask 1:** Brobot 2, can you run offline?
 - **ask 2:** Brobot 1, where can you run without internet?
 - **ask 3:** Brobot 2, offline at a venue - do you even need their wifi?

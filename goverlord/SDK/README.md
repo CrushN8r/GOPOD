@@ -16,4 +16,4 @@ this repo: clone each one into `~/crushn8r_git/SDK/sources/<name>/`, where GOPOD
 | `cozmo-python-sdk` | Cozmo, the next robot pair (not wired yet) | [anki/cozmo-python-sdk](https://github.com/anki/cozmo-python-sdk) |
 | `Scout-open-source` | Moorebot Scout, the next robot pair (not wired yet) | [Pilot-Labs-Dev/Scout-open-source](https://github.com/Pilot-Labs-Dev/Scout-open-source) |
 
-Their licences: [THIRD_PARTY_LICENSES.md](../../THIRD_PARTY_LICENSES.md).
+Their licences: [THIRD_PARTY_LICENSES.md](../../docs/THIRD_PARTY_LICENSES.md).

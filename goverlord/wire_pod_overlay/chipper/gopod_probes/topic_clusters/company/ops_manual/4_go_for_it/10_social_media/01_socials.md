@@ -6,7 +6,7 @@
 - **notes 3:** every post leads home | a real page, never the post itself | crushn8r.com
 - **ask:** Tell me about your socials
 - **summary:** the channel: CrushN8r - "Crazy Off-Course Crash-Courses!" | one platform, one job: TikTok clips, Instagram reels, Pinterest search | every post leads home: crushn8r.com
-- **source:** SOCIAL_MEDIA.md
+- **source:** docs/SOCIAL_MEDIA.md
 - **ask 1:** Brobot 1, what are your socials - what's the channel called?
 - **ask 2:** Brobot 2, which social media platform does what?
 - **ask 3:** Brobot 1, where does every post on your socials lead?

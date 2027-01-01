@@ -46,9 +46,9 @@ contact@crushn8r.ca.
 ## The game knows it
 
 Ask the Brobots - "Tell me about your socials", "Is Brobot 0 looking for help?" - see
-[BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Social media](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/). Where topics overlap - YouTube is both the channel's goals (livestream) and a social
+[BROBOT_ASKS.md](BROBOT_ASKS.md). The cards the Brobots read live in the ops manual's chapter: [Social media](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/4_go_for_it/10_social_media/). Where topics overlap - YouTube is both the channel's goals (livestream) and a social
 account - each topic keeps its own words, and a question that opens several gets a point from each.
 
 ---
 
-GOPOD — [README](README.md) · [asks](BROBOT_ASKS.md) · [livestream](LIVESTREAM.md) · [booking](BOOKING.md) · [mobile gear](MOBILE_GEAR.md)
+GOPOD — [README](../README.md) · [asks](BROBOT_ASKS.md) · [livestream](LIVESTREAM.md) · [booking](BOOKING.md) · [mobile gear](MOBILE_GEAR.md)

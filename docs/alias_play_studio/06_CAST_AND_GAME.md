@@ -16,7 +16,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 - **words:** gopod game, game engine, the game, value points, grand prize
 - **ask:** Tell me about the GOPOD game
 - **summary:** AI Wordplay! Explain the MAth! is a game | one session score: topics, value points, eggs | eggs are prizes that pop up | grand prize: every value point revealed
-- **source:** alias_play_studio/06_CAST_AND_GAME.md
+- **source:** docs/alias_play_studio/06_CAST_AND_GAME.md
 - **ask 1:** Brobot 1, tell me about the GOPOD game
 - **ask 2:** Brobot 2, in the GOPOD game, what is an egg?
 - **ask 3:** Brobot 1, what's the grand prize in the GOPOD game?
@@ -31,8 +31,8 @@ The GOPOD game:
 </details>
 
 ## The cast
-- **Who's who:** the numpad map (`numpad-mapper.md` (in [99_system](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md))) and
-  each persona's own card in [`company/`](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/) - the folders are the chain of
+- **Who's who:** the numpad map (`numpad-mapper.md` (in [99_system](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/99_system/README.md))) and
+  each persona's own card in [`company/`](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/) - the folders are the chain of
   command: Goverlord, KEYS the Butler, the Gomads and interns, the Gominions.
 - **Four personas, two robots:** Brobot 1 and Brobot 2 are party-bro GOPOD reps at the dial's 0%;
   DOC and PIP are the host and sidekick at 100%, answering from the same two robots.
@@ -64,7 +64,7 @@ The GOPOD game:
   answers only when called, and hands the trivial down.
 - **Staff refer the room to the GOPOD reps:** a staff answer that ends on an open question ends on
   "For more, ask our GOPOD rep, Brobot 1!" instead; one "What do you think?" a session stays
-  (`managers.staff_refer`, `manager-takes.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
+  (`managers.staff_refer`, `manager-takes.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
 - **Looked up by:** a card can name who looks it up (`- **looked up by:**`); the Brobots' dizzy
   lines are looked up by the Brobots and their guards only.
 - **Two suits:** CHALK and PLAYHEAD are indoor anchors (NumLock on) and outdoor reporters (NumLock
@@ -76,7 +76,7 @@ The GOPOD game:
 
 ## Eggs
 An **egg** is a prize - pictures or a card - that pops up when a line's words find it. Which topics
-are eggs, their names and cards: `easter_eggs.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
+are eggs, their names and cards: `easter_eggs.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 
 - **Chapter eggs** are the game's chapters, found by their topics' words, named in the reminders
   until found. **Surprise eggs** pop up but are never named.
@@ -93,7 +93,7 @@ are eggs, their names and cards: `easter_eggs.md` (in [behaviours](../goverlord/
   `value_points_golden.json`; `system-value-points` shows them, `system-value-points lock` locks a
   change on purpose.
 - **Which topics count, the score and the grand prizes:** the game cards and the settings
-  (`value_points`, `game`); the topic map and funnels: `topics-map.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
+  (`value_points`, `game`); the topic map and funnels: `topics-map.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **The lightning:** a question pulls every point that shares its words, rarer words harder; of a
   topic's points not said yet, the one sharing the most words is given.
 - **The gravitational pull:** however far it's pushed, every answer steers back to the points still
@@ -105,22 +105,22 @@ are eggs, their names and cards: `easter_eggs.md` (in [behaviours](../goverlord/
 ## Answers
 - **Answer shapes:** one shape per answer type (weather, topic, free, math, thanks); every answer is
   checked as it's made (`BROBOT_SHAPE ... ok` or `DRIFT`), and every shape at every place runs at
-  deploy. The shapes and chains: `brobot-answers.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
+  deploy. The shapes and chains: `brobot-answers.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **Response chains:** a line to one Brobot is one answer; to both, A then B - A ends handing over
   with a nickname, B opens with a comeback. A Brobot who can't be reached drops out: the other
-  answers on his own, and the duo closes. Nicknames: `nicknames.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
+  answers on his own, and the duo closes. Nicknames: `nicknames.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **Golden answers:** a golden question gets its line word for word first
-  (`golden_answers.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
+  (`golden_answers.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md))).
 - **Experiences:** each run's before-and-after chat - whether it has played, its takes, its closing
-  riffs, its own value points: the run cards, `game-runs.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)). A new run is one
+  riffs, its own value points: the run cards, `game-runs.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)). A new run is one
   new card.
 - **Off-topic lines** get wordplay on their own words, then a bridge back to GOPOD.
 - **Greetings** are checked against GOPOD's clock: "Good evening? It's morning here!"
 
 ## Roasts and spice
 - **Persona chains:** every participant's own pools, the same template.
-- **The roast dial** - clean to 18+ afterburner, the room decides: `roast-dial.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md));
-  **spice** (swears and exclamations): `spice.md` (in [behaviours](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
+- **The roast dial** - clean to 18+ afterburner, the room decides: `roast-dial.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md));
+  **spice** (swears and exclamations): `spice.md` (in [behaviours](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/behaviours/README.md)).
 - **18+ in public, starred:** expletives are starred in the repo (f\*ck); the uncensored copies are
   private and used when there. A starred word still matches the word said.
 

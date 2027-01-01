@@ -50,4 +50,4 @@ page is `webroot/js/gopod_brobots_chat.js` with `gopod_chat_bubbles.css`. Songs 
 
 ---
 
-GOPOD — [README](README.md) · [WIRED-POD](WIRED-POD.md) · [asks](BROBOT_ASKS.md) · [mobile gear](MOBILE_GEAR.md) · [livestream](LIVESTREAM.md)
+GOPOD — [README](../README.md) · [WIRED-POD](WIRED-POD.md) · [asks](BROBOT_ASKS.md) · [mobile gear](MOBILE_GEAR.md) · [livestream](LIVESTREAM.md)

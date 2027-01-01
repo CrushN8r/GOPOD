@@ -200,7 +200,7 @@ topics: {names}
 14. office_building.open: The GOPOD office buildings: [open them](/gopod_office_building.html) - each part of GOPOD as an office tower, the tip up top, one level deeper per floor down.
 
 ## Scrolls (system_text)
-1. torah.the_gopod_torah_is_written: The GOPOD System Scrolls are written again: GOPOD_SYSTEM_SCROLLS.md and its scriptures (system_scrolls/) match the system as it is now.
+1. torah.the_gopod_torah_is_written: The GOPOD System Scrolls are written again: GOPOD_SYSTEM_SCROLLS.md and its scriptures (docs/system_scrolls/) match the system as it is now.
 
 ## Value points golden (system_text)
 1. value_points_golden.no_topic_system_topic_lists: no topic {arg1} (system-topic lists them)

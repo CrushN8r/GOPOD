@@ -44,9 +44,9 @@ Now that you're here, you can GOPOD Yourself! Lol
 
 | Pick one | Where it goes |
 |---|---|
-| **Watch it** | The livestream and its contest, *AI Wordplay! Explain the MAth!* - and the clips. [LIVESTREAM.md](LIVESTREAM.md) · [SOCIAL_MEDIA.md](SOCIAL_MEDIA.md) |
-| **Book it** | Two real robots at your bingo night, birthday, classroom, bar or BBQ - live or scripted. [BOOKING.md](BOOKING.md) |
-| **Build it** | Your own Brobots on your own Wire-Pod - one Vector or a whole shelf of them. [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) |
+| **Watch it** | The livestream and its contest, *AI Wordplay! Explain the MAth!* - and the clips. [LIVESTREAM.md](docs/LIVESTREAM.md) · [SOCIAL_MEDIA.md](docs/SOCIAL_MEDIA.md) |
+| **Book it** | Two real robots at your bingo night, birthday, classroom, bar or BBQ - live or scripted. [BOOKING.md](docs/BOOKING.md) |
+| **Build it** | Your own Brobots on your own Wire-Pod - one Vector or a whole shelf of them. [GOPOD_YOURSELF.md](docs/GOPOD_YOURSELF.md) |
 
 ## I want this!
 
@@ -104,7 +104,7 @@ The one-Vector column is how it's built, not live-tested yet.
 
 > 📷 **Photo placeholder:** the chat page with a first question and both answers. Coming.
 
-What to ask, topic by topic: [BROBOT_ASKS.md](BROBOT_ASKS.md).
+What to ask, topic by topic: [BROBOT_ASKS.md](docs/BROBOT_ASKS.md).
 
 ## Meet the cast
 
@@ -150,7 +150,7 @@ Two crates on one dolly. Roll in, plug in, party.
 
 About $3K USD when this rig was built; up to about $5.5K USD at today's prices. Owning the Vectors,
 a laptop or a power station already brings it down. The crates, power and networking, with more
-photos: [MOBILE_GEAR.md](MOBILE_GEAR.md).
+photos: [MOBILE_GEAR.md](docs/MOBILE_GEAR.md).
 
 ## Build it with me
 
@@ -160,31 +160,31 @@ the Wire-Pod community comes in. Open lanes, ready for you:
 | Build | Start from |
 |---|---|
 | **Your own game** - your chapters, your topics, your scoring | the topic template, [`gopod_probes/topic_clusters/_topic_cluster/`](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/_topic_cluster/README.md) |
-| **Your own songs and scripted shows** | `goverlord/runtime/songs/_new_song/`, and [ALIAS-PLAY-STUDIO.md](ALIAS-PLAY-STUDIO.md) |
+| **Your own songs and scripted shows** | `goverlord/runtime/songs/_new_song/`, and [ALIAS-PLAY-STUDIO.md](docs/ALIAS-PLAY-STUDIO.md) |
 | **Your own cast** - new personas, new voices | [`gopod_probes/topic_clusters/personas/`](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md) |
-| **More for the Cozmo interns and the Scout guards to do** - their bodies work: new moves, new scenes | [Scouts and Cozmos](alias_play_studio/scouts-and-cozmos/README.md) |
-| **More robots on stage** - GOPOD casts two Vectors today | [GOPOD_YOURSELF.md, how many robots](GOPOD_YOURSELF.md#how-many-robots) |
+| **More for the Cozmo interns and the Scout guards to do** - their bodies work: new moves, new scenes | [Scouts and Cozmos](docs/alias_play_studio/scouts-and-cozmos/README.md) |
+| **More robots on stage** - GOPOD casts two Vectors today | [GOPOD_YOURSELF.md, how many robots](docs/GOPOD_YOURSELF.md#how-many-robots) |
 | **Other machines** - a PC, a Pi, a TV box | not tested yet: tell us what works |
-| **Bugs and template tweaks** | the list in [WIRED-POD.md, "Where this stands"](WIRED-POD.md#7-where-this-stands) |
+| **Bugs and template tweaks** | the list in [WIRED-POD.md, "Where this stands"](docs/WIRED-POD.md#7-where-this-stands) |
 
 Made something? Fork it, send a pull request, or tell me about it: contact@crushn8r.ca. Where to
 start, easy to advanced: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **One Vector works too.** Most Wire-Pod owners have one robot: he's Brobot 1, solo, and the show
 adapts. Three or more? Pick two to be the Brobots; the rest stay ordinary Wire-Pod Vectors.
-How: [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md#how-many-robots).
+How: [GOPOD_YOURSELF.md](docs/GOPOD_YOURSELF.md#how-many-robots).
 
 ## Where it leads
 
 GOPOD can be built into a lot of things. These are the ones I'm chasing - the same build works
 for yours:
 
-- **Local gigs** - birthdays and BBQs to start, paid and volunteer: [BOOKING.md](BOOKING.md).
+- **Local gigs** - birthdays and BBQs to start, paid and volunteer: [BOOKING.md](docs/BOOKING.md).
 - **The livestream and its contest** - "AI Wordplay! Explain the MAth!", the benchmark to reach for:
-  [LIVESTREAM.md](LIVESTREAM.md).
+  [LIVESTREAM.md](docs/LIVESTREAM.md).
 - **The niche pillar sites** - foodmath, accessmath, mathaftermath and more, each a pillar waiting
-  to be grown, Pinterest first: [where it lands](LIVESTREAM.md#where-it-lands).
-- **GOPOD for everyone** - the app, access built in, a healthy distraction: [ACCESSMATH.md](ACCESSMATH.md).
+  to be grown, Pinterest first: [where it lands](docs/LIVESTREAM.md#where-it-lands).
+- **GOPOD for everyone** - the app, access built in, a healthy distraction: [ACCESSMATH.md](docs/ACCESSMATH.md).
 
 ## Privacy and safety
 
@@ -200,20 +200,20 @@ for yours:
 ## Where it stands
 
 The table at the top says what works today. The details, said plainly: "Where this stands" in
-[WIRED-POD.md](WIRED-POD.md#7-where-this-stands).
+[WIRED-POD.md](docs/WIRED-POD.md#7-where-this-stands).
 
 **GOPOD isn't tested on other devices or set-ups. Back up your stuff and try it at your own risk.**
 
 ## For builders
 
-- [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) - the whole set-up, start to finish, one check per step.
+- [GOPOD_YOURSELF.md](docs/GOPOD_YOURSELF.md) - the whole set-up, start to finish, one check per step.
   Written so you can hand it to your AI helper too.
-- [BOOT_AND_STARTUP.md](BOOT_AND_STARTUP.md) - power-on to "CrushN8r is Ready", step by step, and
+- [BOOT_AND_STARTUP.md](docs/BOOT_AND_STARTUP.md) - power-on to "CrushN8r is Ready", step by step, and
   how to check each one.
-- [WIRED-POD.md](WIRED-POD.md) - the Take Out: what GOPOD adds on top of Wire-Pod, in three parts
+- [WIRED-POD.md](docs/WIRED-POD.md) - the Take Out: what GOPOD adds on top of Wire-Pod, in three parts
   (the alias play studio, the chat page, the offline AI), and how to take it home.
-- [ALIAS-PLAY-STUDIO.md](ALIAS-PLAY-STUDIO.md) - how songs are built, note by note, and every rule.
-- [GOPOD_SYSTEM_SCROLLS.md](GOPOD_SYSTEM_SCROLLS.md) - the master reference for the system window, written by GOPOD
+- [ALIAS-PLAY-STUDIO.md](docs/ALIAS-PLAY-STUDIO.md) - how songs are built, note by note, and every rule.
+- [GOPOD_SYSTEM_SCROLLS.md](docs/GOPOD_SYSTEM_SCROLLS.md) - the master reference for the system window, written by GOPOD
   itself so it always matches.
 
 ![Hey feelin' lucky? Call me!! Let's clip some cash!!](goverlord/wire_pod_overlay/chipper/webroot/pictures/promo/lucky-call-cash.jpg)
@@ -224,7 +224,7 @@ The table at the top says what works today. The details, said plainly: "Where th
 
 Built on [Wire-Pod](https://github.com/kercre123/wire-pod) by kercre123 and its contributors,
 the community that kept Vector alive. MIT license, see [LICENSE](LICENSE). Third-party
-licenses: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+licenses: [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
 
 GOPOD also stands on, with thanks:
 1. Anki and Digital Dream Labs - Vector and Cozmo, the robots themselves.
@@ -242,6 +242,6 @@ GOPOD also stands on, with thanks:
 13. Claude, by Anthropic - co-wrote GOPOD's code with Master CrushN8r.
 
 ## Folders
-1. [Alias play studio](alias_play_studio/README.md)
-2. [GOPOD Projects](gopod_projects/README.md)
+1. [Alias play studio](docs/alias_play_studio/README.md)
+2. [GOPOD Projects](docs/gopod_projects/README.md)
 3. [goverlord](goverlord/README.md)

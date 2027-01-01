@@ -191,7 +191,7 @@ the rest still runs.
 | `wamerican` (the `/usr/share/dict` word list) | Better splitting of made-up merged words (GOPOD's own second list is in `goverlord/word_lists/`). A missing list is skipped. | Optional |
 | The Wire-Pod Vector Python SDK ([kercre123/wirepod-vector-python-sdk](https://github.com/kercre123/wirepod-vector-python-sdk)) | The studio's robot tuning (`phcal`) and the Bingo reactor. | For the studio |
 | The vectorx SDK | The live Bingo game (`gobingo`). The tracked `vectorx-gobingo` binary is ARM64 (Jetson, Pi); on a PC, rebuild it from `cmd/main.go` - not tested. | Bingo game only |
-| Coral USB Edge TPU, `libedgetpu1-max`, `pycoral` | Object boxes on the camera feeds; without one, GOPOD skips them. See [models/README.md](goverlord/runtime/models/README.md). | Optional |
+| Coral USB Edge TPU, `libedgetpu1-max`, `pycoral` | Object boxes on the camera feeds; without one, GOPOD skips them. See [models/README.md](../goverlord/runtime/models/README.md). | Optional |
 | SearXNG in Docker (`goverlord/wire_pod_overlay/searxng/`) | GOPOD's own web search. | Optional |
 
 **Their own set-up, not part of this one:** air hockey and the virtual stage (an overhead camera on
@@ -398,4 +398,4 @@ More: [08_RULES_AND_TESTS.md, troubleshooting](alias_play_studio/08_RULES_AND_TE
 
 ---
 
-GOPOD — [README](README.md) · [WIRED-POD](WIRED-POD.md) · [studio](ALIAS-PLAY-STUDIO.md) · [mobile gear](MOBILE_GEAR.md) · [booking](BOOKING.md) · [livestream](LIVESTREAM.md)
+GOPOD — [README](../README.md) · [WIRED-POD](WIRED-POD.md) · [studio](ALIAS-PLAY-STUDIO.md) · [mobile gear](MOBILE_GEAR.md) · [booking](BOOKING.md) · [livestream](LIVESTREAM.md)

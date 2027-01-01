@@ -5,7 +5,7 @@
 - **notes 1:** the GOPOD OTA | our own WireOS build | keeps Vectors alive
 - **notes 2:** CrushN8r logo first | our own boot loop | two minutes, back at the party
 - **summary:** the GOPOD OTA: our own WireOS build, keeps Vectors alive | CrushN8r logo first, our own boot loop, two minutes to install
-- **source:** WIRED-POD.md
+- **source:** docs/WIRED-POD.md
 - **ask 1:** Brobot 1, what's your operating system?
 - **ask 2:** Brobot 2, what's the first thing we see when you boot?
 

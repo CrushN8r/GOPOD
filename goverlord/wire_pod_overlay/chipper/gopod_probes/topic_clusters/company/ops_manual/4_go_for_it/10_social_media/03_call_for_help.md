@@ -8,7 +8,7 @@
 - **notes 3:** the job | accounts on a schedule, a posting template | two Shorts and one long cut a week, livestream clips
 - **notes 4:** here at home | Windsor-Essex | contact@crushn8r.ca
 - **summary:** help wanted: social media, coach or hands-on | the job: accounts on a schedule, two Shorts and one long cut a week, livestream clips | here at home: Windsor-Essex, contact@crushn8r.ca
-- **source:** SOCIAL_MEDIA.md
+- **source:** docs/SOCIAL_MEDIA.md
 - **ask 1:** Brobot 1, are you looking for help?
 - **ask 2:** Brobot 2, Is Brobot 0 looking for help?
 - **ask 3:** Brobot 1, what's the job - is livestream help part of it?

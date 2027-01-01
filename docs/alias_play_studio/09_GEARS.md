@@ -16,7 +16,7 @@ Part of [ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md) - [Concepts](concepts/READM
 - **words:** the gears, run chain, derailleurs, geared bicycle
 - **ask:** Tell me about the gears
 - **summary:** built like a geared bicycle | the chain binds the gears, derailleurs shift it live | a locked gear, only its teeth tuned
-- **source:** alias_play_studio/09_GEARS.md
+- **source:** docs/alias_play_studio/09_GEARS.md
 - **ask 1:** Brobot 2, tell me about the gears
 - **ask 2:** Brobot 1, the run chain - what do the derailleurs do?
 - **ask 3:** Brobot 2, the gears - once one is locked, what gets tuned?
@@ -151,9 +151,9 @@ style. Every participant answers from the same clean, code-made memory:
 | **Flow** | one or two helper lines for what comes next | the chain: an intro or an answer, then the first to speak or "Does recent chat help me answer this question asked by: Master CrushN8r?" | every prompt; the brain bubble's "Guided Task Flow:" line |
 
 - **One brain template** for every participant's brain bubble and prompt: Goverlord's card,
-  `goverlord.md` (in [goverlord](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md)).
+  `goverlord.md` (in [goverlord](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/goverlord/README.md)).
 - **The crew roster:** the company card,
-  `math-aftermath-news-channel.md` (in [ops_manual](../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md)); "In the chat" reads it.
+  `math-aftermath-news-channel.md` (in [ops_manual](../../goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/company/ops_manual/README.md)); "In the chat" reads it.
 - **Cards fill the settings:** a card section naming a settings place in brackets
   (`## Run lines (session)`) is that place's one source; Wire-Pod lays it over at start.
 - **Clean:** a record is made by code, never by the model. Every prompt's brain is logged

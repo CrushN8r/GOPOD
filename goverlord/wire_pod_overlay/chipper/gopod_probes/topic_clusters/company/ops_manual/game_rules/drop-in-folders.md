@@ -5,7 +5,7 @@
 
 ---
 
-1. The anchors - the places a folder drops in or out, picked up from what's there, no list to change: the chapters (company/ops_manual/4_go_for_it/), the songs (goverlord/runtime/songs/) and the studio's pages (alias_play_studio/).
+1. The anchors - the places a folder drops in or out, picked up from what's there, no list to change: the chapters (company/ops_manual/4_go_for_it/), the songs (goverlord/runtime/songs/) and the studio's pages (docs/alias_play_studio/).
 2. Every folder in an anchor says what it is on its head card (a chapter's chapter.md, a song's story.md, any other folder's README.md), right under its summary: `- **folder:** required` - GOPOD's own, the game needs it - or `- **folder:** drop-in` - it can come and go.
 3. Required: chapters 01 to 13 (GOPOD's own story), the always-in-play cards (_always), the song runner (tools), the studio's folders and the anchors themselves.
 4. Drop-in: chapters 14 and up (the local businesses), every song, and the new-song template (_new_song) - a song copied from it starts as a drop-in.

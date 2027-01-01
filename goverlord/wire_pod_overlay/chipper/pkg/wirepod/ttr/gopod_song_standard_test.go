@@ -117,7 +117,7 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 		ok  *regexp.Regexp
 	}{
 		{"goverlord/runtime/songs", regexp.MustCompile(`^(README\.md)?$`)},
-		{"alias_play_studio", regexp.MustCompile(`^([^/]+\.md|[^/]+/(README\.md)?)?$`)},
+		{"docs/alias_play_studio", regexp.MustCompile(`^([^/]+\.md|[^/]+/(README\.md)?)?$`)},
 		{"goverlord/wire_pod_overlay", regexp.MustCompile(`^(.*/)?(README\.md)?$`)},
 	}
 	link := regexp.MustCompile(`(!?)\[[^\]]*\]\(([^)#\s]+)`)
@@ -145,7 +145,7 @@ func TestCardsLinkOnlyToAnchors(t *testing.T) {
 		if tracked != nil && !tracked[filepath.ToSlash(rel)] {
 			return nil
 		}
-		if rel == "BROBOT_ASKS.md" { // the generated card index: it lists every card
+		if rel == "docs/BROBOT_ASKS.md" { // the generated card index: it lists every card
 			return nil
 		}
 		data, _ := os.ReadFile(p)

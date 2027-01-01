@@ -205,7 +205,15 @@ func gopodTopicSourceProblems() []string {
 	return out
 }
 
-// gopodAsksPage: BROBOT_ASKS.md at the repo root, made from the chapters' topics - the three kinds
+// gopodFromDocs: a repo file as a page in docs/ links to it.
+func gopodFromDocs(rel string) string {
+	if in, ok := strings.CutPrefix(rel, "docs/"); ok {
+		return in
+	}
+	return "../" + rel
+}
+
+// gopodAsksPage: docs/BROBOT_ASKS.md, made from the chapters' topics - the three kinds
 // of ask, then each topic's ask, its summary and the repo file it tells.
 func gopodAsksPage() string {
 	chapters, _, _ := gopodReadChaptersFolder()
@@ -248,7 +256,7 @@ func gopodAsksPage() string {
 			}
 			var docs []string
 			for _, src := range t.Sources {
-				docs = append(docs, "["+filepath.Base(src)+"]("+src+")")
+				docs = append(docs, "["+filepath.Base(src)+"]("+gopodFromDocs(src)+")")
 			}
 			rows = append(rows, "| \""+ask+"\" | "+strings.ReplaceAll(t.Summary, " | ", " · ")+" | "+strings.Join(asked[t.Name], " · ")+" | "+strings.Join(docs, " ")+" |")
 		}
@@ -258,7 +266,7 @@ func gopodAsksPage() string {
 		b.WriteString("\n### " + c.Title + "\n\n| Ask | What you get | Also ask | More in |\n|---|---|---|---|\n")
 		b.WriteString(strings.Join(rows, "\n") + "\n")
 	}
-	b.WriteString("\n---\n\nGOPOD — [README](README.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)\n")
+	b.WriteString("\n---\n\nGOPOD — [README](../README.md) · [mobile gear](MOBILE_GEAR.md) · [WIRED-POD](WIRED-POD.md)\n")
 	return b.String()
 }
 

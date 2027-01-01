@@ -17,12 +17,12 @@ var gopodTorahTests = func() []gopodSystemTest { return nil }
 func init() { gopodTorahTests = func() []gopodSystemTest { return gopodSystemTests } }
 
 // gopodTorahDir: the scriptures' own scrolls, one file each.
-const gopodTorahDir = "system_scrolls"
+const gopodTorahDir = "docs/system_scrolls"
 
 // gopodTorahFiles: every scroll GOPOD writes - the main scroll and each scripture's own file - by
 // its path from the repo's root.
 func gopodTorahFiles() map[string]string {
-	files := map[string]string{"GOPOD_SYSTEM_SCROLLS.md": gopodTorahPage()}
+	files := map[string]string{"docs/GOPOD_SYSTEM_SCROLLS.md": gopodTorahPage()}
 	all := append([]gopodTorahScripture{gopodTorahIntro()}, gopodTorahScriptures()...)
 	for i, sc := range all {
 		files[sc.File] = gopodTorahScripturePage(all, i)
@@ -166,7 +166,7 @@ func gopodTorahPage() string {
 		if len(sc.Tour) > 0 {
 			about = " - " + gopodTorahFirstSentence(sc.Tour[0])
 		}
-		w("- [" + sc.Title + "](" + sc.File + ")" + about)
+		w("- [" + sc.Title + "](" + strings.TrimPrefix(sc.File, "docs/") + ")" + about)
 	}
 	w("")
 	w("## The Commandments", "", "Every system commandment, as `system-help` gives it:", "", "```")
@@ -194,7 +194,7 @@ func gopodTorahPage() string {
 	}
 	sort.Strings(themes)
 	w("", "## The Looks", "", "The system window's looks (`system-menu-theme <name>`, then F5): "+strings.Join(themes, ", ")+".", "",
-		"---", "", "GOPOD - [README](README.md) · [asks](BROBOT_ASKS.md) · [the studio](ALIAS-PLAY-STUDIO.md)")
+		"---", "", "GOPOD - [README](../README.md) · [asks](BROBOT_ASKS.md) · [the studio](ALIAS-PLAY-STUDIO.md)")
 	return b.String()
 }
 

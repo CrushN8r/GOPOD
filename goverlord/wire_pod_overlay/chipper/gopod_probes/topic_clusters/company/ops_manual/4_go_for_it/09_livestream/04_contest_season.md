@@ -7,7 +7,7 @@
 - **notes 2:** every week | a livestream challenge | Doc takes them live, the room votes | a badge or a shout-out
 - **notes 3:** the long game | a monthly best-of | a quarterly face-off | a year-end championship
 - **summary:** the season: a year opener, the theme, the rules, the prize ladder | every week: a livestream challenge, Doc takes them live, the room votes, a badge or a shout-out | the long game: a monthly best-of, a quarterly face-off, a year-end championship
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 2, is the contest season a one-off stream, or more like a sports league?
 - **ask 2:** Brobot 1, what happens every week in the contest season?
 - **ask 3:** Brobot 2, how does the contest season end - monthly, quarterly, year-end?

@@ -8,7 +8,7 @@
 - **notes 2:** the CRUSHN8R sites | crushn8r.ca the contact hub | crushn8r.com the communication hub | crushn8r.net the network hub
 - **notes 3:** the content sites | mathaftermath the news channel | foodmath, Pinterest content unique in a pool of AI slop | accessmath, the GOPOD app's home
 - **summary:** the CRUSHN8R sites: crushn8r.ca the contact hub, crushn8r.com the communication hub, crushn8r.net the network hub | mathaftermath: the news channel | foodmath: Pinterest content, unique in a pool of AI slop | accessmath: the GOPOD app's home
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 2, do you have websites?
 - **ask 2:** Brobot 1, where can people see more - your websites?
 - **ask 3:** Brobot 2, and what are mathaftermath and foodmath for?

@@ -58,7 +58,7 @@ func TestTopicSourcesInRepo(t *testing.T) {
 
 // BROBOT_ASKS.md is the game's topics, as they are now (GOPOD_WRITE_ASKS=1 writes it again).
 func TestBrobotAsksPageMatches(t *testing.T) {
-	path := filepath.Join(gopodRepoRoot(), "BROBOT_ASKS.md")
+	path := filepath.Join(gopodRepoRoot(), "docs", "BROBOT_ASKS.md")
 	if _, err := os.Stat(filepath.Join(gopodRepoRoot(), "README.md")); err != nil {
 		t.Skip("not in the repo here")
 	}

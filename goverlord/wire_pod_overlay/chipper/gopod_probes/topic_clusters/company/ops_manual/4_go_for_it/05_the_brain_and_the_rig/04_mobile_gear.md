@@ -6,7 +6,7 @@
 - **notes 1:** our rig | one dolly, two crates | power below, brains on top
 - **notes 2:** Ron's rig | one dolly, two crates | gear on top of battery | upon arrival, party
 - **summary:** One dolly, two crates | Lower Crate 1 - Power Station | Upper Crate 2 - GOPOD Compute | roll in, plug in, party
-- **source:** MOBILE_GEAR.md
+- **source:** docs/MOBILE_GEAR.md
 - **ask 1:** Brobot 1, what's the rig?
 - **ask 2:** Brobot 2, what's in your rig?
 

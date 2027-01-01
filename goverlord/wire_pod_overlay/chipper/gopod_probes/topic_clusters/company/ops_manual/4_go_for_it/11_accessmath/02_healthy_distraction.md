@@ -5,7 +5,7 @@
 - **notes 1:** Clarity through Confusion | Focus through Distraction | Bravery through Fear | Success through Failure
 - **notes 2:** a funny break | something more interesting takes over | it makes space
 - **notes 3:** borrowing a stage | anyone can stand in the light for a minute
-- **source:** ACCESSMATH.md
+- **source:** docs/ACCESSMATH.md
 - **summary:** Clarity through Confusion, Focus through Distraction, Bravery through Fear, Success through Failure | a funny break: something more interesting takes over, it makes space | borrowing a stage: anyone can stand in the light for a minute
 - **ask 1:** Brobot 1, how is GOPOD a healthy distraction?
 - **ask 2:** Brobot 2, I had a bad day - cheer me up?

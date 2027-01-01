@@ -5,7 +5,7 @@
 - **notes 2:** gig merch, ordered locally | bingo cards, signs, winner photos, posters | bakeries, print shops, party supply stores
 - **notes 3:** affiliates | foodmath recipe links | planned
 - **summary:** printables: the Chocolate Bingo kit, the GOPOD word search and sudoku | gig merch, ordered locally: bingo cards, signs, winner photos, posters, bakeries, print shops, party supply stores | affiliates: foodmath recipe links, planned
-- **source:** BOOKING.md
+- **source:** docs/BOOKING.md
 - **ask 1:** Brobot 2, anything printable, like a word search?
 - **ask 2:** Brobot 1, do you do print shop merch, like signs and posters?
 - **ask 3:** Brobot 2, any affiliate links?

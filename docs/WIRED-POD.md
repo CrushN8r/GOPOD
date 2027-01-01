@@ -300,4 +300,4 @@ spoken line, the numpad's voice personas, and Record Session's untick path.
 
 ---
 
-GOPOD — [README](README.md) · [asks](BROBOT_ASKS.md) · [mobile gear](MOBILE_GEAR.md) · [livestream](LIVESTREAM.md)
+GOPOD — [README](../README.md) · [asks](BROBOT_ASKS.md) · [mobile gear](MOBILE_GEAR.md) · [livestream](LIVESTREAM.md)

@@ -455,7 +455,7 @@ func gopodSchemaCheckCards() ([]string, int) {
 			}
 		}
 		r := rel(c.Path)
-		playable := (strings.Contains(r, "/topic_clusters/company/") || strings.HasPrefix(r, "alias_play_studio/") || strings.HasPrefix(r, "gopod_projects/")) && path.Base(r) != "chapter.md"
+		playable := (strings.Contains(r, "/topic_clusters/company/") || strings.HasPrefix(r, "docs/alias_play_studio/") || strings.HasPrefix(r, "docs/gopod_projects/")) && path.Base(r) != "chapter.md"
 		for _, k := range playReq {
 			if !playable {
 				break

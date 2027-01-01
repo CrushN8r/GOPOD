@@ -7,7 +7,7 @@
 - **notes 2:** anything with a number | headlines, graphs, memes | sports stats, prices, surveys, viral charts
 - **notes 3:** comedy without cruelty | laugh at bad logic | never at people
 - **summary:** the math: not your opinion, not who's right | anything with a number: headlines, graphs, memes, sports stats, prices, surveys, viral charts | comedy without cruelty: laugh at bad logic, never at people
-- **source:** LIVESTREAM.md
+- **source:** docs/LIVESTREAM.md
 - **ask 1:** Brobot 2, in the contest, do you explain opinions or who's right?
 - **ask 2:** Brobot 1, what kinds of things get explained - headlines, graphs, memes?
 - **ask 3:** Brobot 2, in the contest, who do you laugh at - bad logic or people?

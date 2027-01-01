@@ -11,7 +11,7 @@ import (
 // TestSystemAliasReadsTheCards: system-alias lists the cards' aliases, marks the chat ones, and
 // refuses one its card keeps in the terminal - all from the cards, no list in code.
 func TestSystemAliasReadsTheCards(t *testing.T) {
-	if _, err := os.Stat(filepath.Join(gopodRepoRoot(), "alias_play_studio")); err != nil {
+	if _, err := os.Stat(filepath.Join(gopodRepoRoot(), "docs/alias_play_studio")); err != nil {
 		t.Skip("not in the repo here")
 	}
 	list := gopodSystemAlias("system-alias")
