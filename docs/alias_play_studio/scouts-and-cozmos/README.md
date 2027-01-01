@@ -30,7 +30,9 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
     and the Scout app finds it (the volume and the rest). Back on home Wi-Fi: “robots-scouts capture” - GOPOD finds
     them and speaks on them again. A GOPOD restart captures every Scout. “robots-vectors release” / “capture” - the
     Brobots let go (their own selves, the Vector app free) or held by GOPOD. “robots-all release” / “capture” - all six.
-13. The T95 boxes: “t95find” - where each one is. A copy of a T95 card: power the box off, its card in the
+13. The T95 boxes: “t95find” - where each one is. Each is on the home Wi-Fi by its own chip (CRUSHN8R_2.4G, no cable)
+    and on its Cozmo's Wi-Fi by its USB stick; the Wi-Fi driver and how to put it back:
+    ~/.gopod_alias_lib/t95/wifi/README.md. A copy of a T95 card: power the box off, its card in the
     Jetson's reader, “t95make”. On a new card: that card alone in the reader, “t95write”, then boot a T95 with it
     and run “sh /root/gopod_t95_role.sh 2” on it (box 2, Cozmo 2).
 14. “cubewave” - the 4 Cozmo cubes, a wave: each lit solid cyan in turn 1, 2, 3, 4, a pause, each off in turn, a

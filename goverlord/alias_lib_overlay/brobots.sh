@@ -1923,7 +1923,7 @@ gonet() (  # in its own shell: the terminal shows no job lines for the checks ru
       if [ -n "$w" ]; then s=online; elif [ -n "$ip" ] && timeout 3 bash -c "</dev/tcp/$ip/443" 2>/dev/null; then s="online (no login)"; else s="no answer"; fi
       _gonet_row "Brobot $n" "$ip" "$w" "$s" > "$d/3$n" ) &
     ( h=$(_cozmo_host "$n")
-      out=$(timeout 20 ssh -n $_cozmo_ssh_opts "$h" 'hostname -I | cut -d" " -f1; nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev' 2>/dev/null)
+      out=$(timeout 20 ssh -n $_cozmo_ssh_opts "$h" 'ip -4 route get 1.1.1.1 | grep -o "src [0-9.]*" | cut -d" " -f2; nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev' 2>/dev/null)  # its home address, not its Cozmo side
       if [ -n "$out" ]; then
         _gonet_row "T95-$n" "$(echo "$out" | head -1)" "$(echo "$out" | tail -n +2 | grep -v -i ':cozmo' | _gonet_wifi)" "online"
         c=$(echo "$out" | awk -F: 'tolower($4) ~ /^cozmo/ && $3=="connected" {print $4; exit}')
