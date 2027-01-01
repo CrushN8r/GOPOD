@@ -85,7 +85,10 @@ Play it with `system-start bingo-test` to KEYS, or with
   the end) with the rattle through their own speakers, both from 0.0 (`"with_sound": "rattle"` on their
   dizzy steps in `knobs.json`); the page's own rattle stays at `"rattle_volume"`, with its countdown.
 - 😂 **The laugh on the interns** — each "Lol!", from either Brobot, both Cozmos giggle with it
-  (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound).
+  (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound), starting as the "Lol!" goes out
+  (`"with_line": true` on their laugh steps in `knobs.json`).
+- 💡 **The backpacks** — both Brobots' backpack lights come on at the start and go dark at the end,
+  a stop included (`"backpack": {"start": "on", "end": "off"}` in `knobs.json`).
 - 🔁 **The rattle's echo** — the guards' Scouts echo each rattle: PNFH (Scout 1) 0.25 s after
   the page, PNFT (Scout 2) 0.25 s after PNFH, 0.5 s after the page (`"scouts_echo_seconds"` in
   `knobs.json`; other songs keep `scouts.echo_seconds` in the settings).

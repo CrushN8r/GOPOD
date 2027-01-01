@@ -473,6 +473,36 @@ def _chat_ask(text, seconds):
         return ""
 
 
+def set_backpacks(mod, song, when, live):
+    """a song's "backpack" setting, {"start": "on", "end": "off"}: both Brobots' backpack lights, through
+    each one's own anim page, as backpack1/backpack2 do - on gives them his eye colour, off turns them dark."""
+    word = (song.get("backpack") or {}).get(when)
+    if not live or not word:
+        return
+    arg = {"on": "clear", "off": "000000,000000,000000"}[word]
+    try:
+        robots = json.loads(BROBOT_SDK_INFO.read_text(encoding="utf-8")).get("robots", [])
+    except (OSError, ValueError) as exc:
+        print(f"BACKPACK {when} {word}: no robot list ({exc!r})", flush=True)
+        return
+    ips = {r.get("esn"): (r.get("ip_address") or "").split(":")[0] for r in robots}
+
+    def one(name, serial):
+        url = f"http://{ips.get(serial)}:8889/consolefunccall?func=GopodBackpack&args={arg}"
+        try:
+            with urllib.request.urlopen(url, timeout=8) as reply:
+                ok = "GOPOD_BACKPACK" in reply.read().decode("utf-8", "replace")
+        except (OSError, ValueError):
+            ok = False
+        print(f"BACKPACK {when} {name}: {word if ok else 'no answer'}", flush=True)
+    threads = [threading.Thread(target=one, args=pair, daemon=True)
+               for pair in (("Brobot 1", mod.BROBOT_1_SERIAL), ("Brobot 2", mod.BROBOT_2_SERIAL))]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+
 def open_cozmo_links(song, live):
     """before the first step: open each of the song's Cozmos' shared connection and make its animations ready, so every move is on the beat."""
     if not live:
@@ -1775,6 +1805,8 @@ def run_emotion_beat(mod, serial, name, text, animation_token, hold_seconds, liv
         if re.search(r"[A-Za-z0-9]", text or ""):
             _cue, words = mod.split_robot_safe_line(spoken, robots.scaffold)
             form["text"] = f"{load_animation_lead_in()} {words}"
+            if getattr(robots, "on_line", None):
+                robots.on_line()  # "with_line" steps start with this line
             said = mod.wirepod_web_send_form("/api-sdk/say_text", form, timeout=90)
             entry["line_dispatch"] = said
             anim = anim if said.get("status") == 200 else said
@@ -2031,6 +2063,7 @@ def run_golden_song(song_dir, live, voice_destination="robot"):
 
     touch_off_file = None
     run_name, checked_in, log = None, None, None
+    backpack_song = None
     try:
         if live and os.getenv("GOPOD_GOLDEN_TOUCH_INTERRUPT_OFF", "1") == "0":
             print("TOUCH_INTERRUPT left on for this run (pha0b: n)", flush=True)
@@ -2054,8 +2087,12 @@ def run_golden_song(song_dir, live, voice_destination="robot"):
         if live and song.get("llm_warmup") and not song.get("warmup_after"):
             song_llm_warmup(_load_runner_module(), song.get("llm_ready_text", ""), song.get("warmup_lines", []),
                             song.get("voices_required", True), song.get("llm_required", True))
+        backpack_song = song
+        set_backpacks(_load_runner_module(), song, "start", live)
         log = _run_golden_song_steps(song_dir, live, voice_destination, _finalize)
     finally:
+        if backpack_song is not None:
+            set_backpacks(_load_runner_module(), backpack_song, "end", live)
         global _SLEEPY
         if _SLEEPY is not None:
             _SLEEPY.wake_all()
@@ -2222,6 +2259,20 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
         with_next_jobs.append((thread, job, entry))
         entry["ok"] = True
         entry["with_next"] = True
+
+    at_line_jobs = []  # steps started with the next step's line ("with_line")
+
+    def start_with_line(run, entry):
+        """a "with_line" step waits for the next step's line and starts as it goes out (a laugh on its "Lol!");
+        if no line goes out, it starts once that step is done."""
+        at_line_jobs.append((run, entry))
+        entry["ok"] = True
+        entry["with_line"] = True
+
+    def fire_with_line():
+        while at_line_jobs:
+            start_with_next(*at_line_jobs.pop(0))
+    robots.on_line = fire_with_line
     needs_control_retake = set()
     stop_request = song_stop_request_path(mod)
     if live:
@@ -2520,7 +2571,9 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                     return {"ok": True, "mode": "empty spot"}
                 return robot_commands.run_command(note, who, s, robot_commands.Go(mod, control_mod, manage_control), live)
             run = (lambda command=command: run_move_with_line(command, lambda: say_step_line(name, step["text"]))) if step.get("text") else command
-            if step.get("with_next"):
+            if step.get("with_line"):
+                start_with_line(run, entry)
+            elif step.get("with_next"):
                 start_with_next(run, entry)
             else:
                 result = run()
@@ -2643,7 +2696,9 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
         if unconditional_text_speak and not entry.get("ok") and step.get("fail"):
             run_say_turn(mod, robots, name, step["fail"], suppress_assume_release=suppress_assume_release)
 
-        if not step.get("with_next") and with_next_jobs:
+        if not (step.get("with_next") or step.get("with_line")):
+            fire_with_line()
+        if not (step.get("with_next") or step.get("with_line")) and with_next_jobs:
             for thread, job, together_entry in with_next_jobs:
                 thread.join()
                 together_entry["ok"] = job.get("ok", False)

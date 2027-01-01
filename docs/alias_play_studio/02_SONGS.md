@@ -116,7 +116,11 @@ A change to a golden sequence changes every run that calls it.
    (`buffer_after` 0, `tempo_factor` 0).
 2. A move with a line holds 0 s; a hold belongs only to a move with no line.
 3. A sound plays after its line, in full; an offset is written in (`with_next`, `start_after`).
-4. Locked when it plays right: `songs_soft_lock.json`.
+   A move that goes with the next step's line (a laugh on its "Lol!") starts as that line goes out
+   (`with_line`).
+4. A song's `"backpack": {"start": "on", "end": "off"}` sets both Brobots' backpack lights at its
+   start and its end (a stop included), as `backpack1`/`backpack2` do.
+5. Locked when it plays right: `songs_soft_lock.json`.
 
 ## The check
 `TestSongFoldersFollowTheStandard`, before every deploy: every song folder has a status line, the
