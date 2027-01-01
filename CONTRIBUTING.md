@@ -31,7 +31,7 @@ contact@crushn8r.ca.
 | Do this | Where |
 |---|---|
 | Run GOPOD on another machine (a PC, a Pi) | [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) |
-| Bodies for the voice-only cast (Cozmo, Moorebot Scout) | not wired yet: wide open |
+| New moves and scenes for the Cozmos and the Moorebot Scouts (their bodies work) | [Scouts and Cozmos](alias_play_studio/scouts-and-cozmos/README.md) |
 | Wire-Pod overlay, the chat page, the tests | [WIRED-POD.md](WIRED-POD.md) |
 
 ## Before a pull request

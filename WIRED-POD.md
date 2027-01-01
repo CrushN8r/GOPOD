@@ -280,8 +280,8 @@ spoken line, the numpad's voice personas, and Record Session's untick path.
   run, not yet.
 - "GOPOD Yourself" is the wake phrase for the GOPOD layer, which isn't built yet. Until then,
   each Brobot answers it with his own call to action.
-- The Cozmo and Moorebot Scout personas are voice-only scaffolds: no robot bodies wired yet,
-  and their persona lines are first drafts.
+- The Cozmo interns and the Moorebot Scout guards have working robot bodies: both speak in their
+  own voices, the Cozmos play their part in the Bingo test. Their part in the other shows is next.
 - The voice report's month and year fill in over time: plays are counted from when the report
   was added.
 - Known stubs, kept on purpose: the DAG anchor check (`verifyGOPODDAGAnchor`) is a no-op;

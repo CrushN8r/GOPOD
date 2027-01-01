@@ -32,8 +32,10 @@ Now that you're here, you can GOPOD Yourself! Lol
 | Working today | In progress | Planned |
 |---|---|---|
 | Two Vectors in one live chat with a local AI, offline | The virtual stage: each Brobot drives off his charger to his spot on stage | Two-Brobot air hockey |
-| Scripted runs: Bingo test, Baby Brobots, fart joke | Air hockey: one Brobot plays, the other keeps score | Robot bodies for the voice-only cast (Cozmo, Moorebot Scout) |
+| Scripted runs: Bingo test, Baby Brobots, fart joke | Air hockey: one Brobot plays, the other keeps score | The Cozmos and Scouts in every show |
 | The numpad cast: a dozen voices, push-to-talk | The livestream and its contest | The GOPOD app for everyone |
+| Two Cozmos, the interns: they move, talk in their own voices, and shake and laugh along in the Bingo test | | |
+| Two Moorebot Scouts, the security guards: their own voices, mics and cameras | | |
 | The crowd chatting from their phones | The websites | |
 | The system window, the system audit | | |
 | Two Vectors | One Vector: built, not live-tested yet | |
@@ -160,7 +162,7 @@ the Wire-Pod community comes in. Open lanes, ready for you:
 | **Your own game** - your chapters, your topics, your scoring | the topic template, [`gopod_probes/topic_clusters/_topic_cluster/`](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/_topic_cluster/README.md) |
 | **Your own songs and scripted shows** | `goverlord/runtime/songs/_new_song/`, and [ALIAS-PLAY-STUDIO.md](ALIAS-PLAY-STUDIO.md) |
 | **Your own cast** - new personas, new voices | [`gopod_probes/topic_clusters/personas/`](goverlord/wire_pod_overlay/chipper/gopod_probes/topic_clusters/personas/README.md) |
-| **Bodies for the voice-only cast** - the Cozmo interns, the Moorebot Scout guards | not wired yet: wide open |
+| **More for the Cozmo interns and the Scout guards to do** - their bodies work: new moves, new scenes | [Scouts and Cozmos](alias_play_studio/scouts-and-cozmos/README.md) |
 | **More robots on stage** - GOPOD casts two Vectors today | [GOPOD_YOURSELF.md, how many robots](GOPOD_YOURSELF.md#how-many-robots) |
 | **Other machines** - a PC, a Pi, a TV box | not tested yet: tell us what works |
 | **Bugs and template tweaks** | the list in [WIRED-POD.md, "Where this stands"](WIRED-POD.md#7-where-this-stands) |
