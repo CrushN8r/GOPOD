@@ -70,6 +70,8 @@ Voices and sound:
 - **Cozmo voices:** `cozmos.loudness` lifts speech for the Cozmo's small speaker, and leaves the
   quiet sounds as they are (below -28 dB) - a voice's breath after a word stays a breath, not an
   "s" ("Bum", not "Bums").
+- **Cozmo sounds:** sent at the Cozmo's own rate, `cozmos.sound_rate` (22320), so its bridge plays them
+  at once; at another rate it converts them first (1.2 s for the Bingo Test's rattle).
 - **Scout voices:** `scouts.volume`, with a limiter so loud lines don't clip.
 
 [Back to ALIAS-PLAY-STUDIO](../ALIAS-PLAY-STUDIO.md)
