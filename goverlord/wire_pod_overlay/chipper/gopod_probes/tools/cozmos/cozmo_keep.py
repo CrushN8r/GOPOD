@@ -37,7 +37,8 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py meals [H B]  "COZMO_MEALS_OK 1 of 3 today, hungry, 2 bites of 3" (meals.json here)
   python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
                                      blink C or spin C (one corner going round); finds its cubes first
-  python3 cozmo_keep.py sleep [C]    to sleep now: head down, eyes shut; C: it snores (anims/C.wav) until its next command
+  python3 cozmo_keep.py sleep [C [S]]  to sleep now: head down, eyes shut; C: it snores (anims/C.wav) in a sleeping
+                                     Vector's bouts (S: JSON volume/wait/bout/gap), not while it peeks, until its next command
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
   python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
   python3 cozmo_keep.py back         connects to it again
@@ -955,8 +956,12 @@ NAP_HEAD = {"accel": NAP["accel"], "max_speed": NAP["speed"], "duration": NAP["h
 # quiet that long (sleep_after, seconds), it puts its own head down (sleep, radians) and goes to sleep
 NAP.update({"sleep_after": 60.0, "sleep": -0.4})
 ASLEEP = {"shut": False, "eyes": (0.1, 0.1), "at": None}  # shut: asleep, nothing else going on; eyes: how far each is open; at: where a peek looks
-# put to sleep (sleep C), it snores while asleep: anims/C.wav (a clip's own sounds) over and over, until its next command
-ASLEEP.update({"snore": None, "snore_at": 0.0})
+# put to sleep (sleep C [S]), it snores while asleep the way a sleeping Vector does: one snore (anims/C.wav, a clip's
+# own sounds) as it drops off, then quiet for wait seconds, then a bout of bout snores gap seconds apart, quiet again...
+# S: those, as JSON from the settings (10_robots.json cozmos.snore, brobot_sleep.snore_wait_seconds); volume: 1.0 is the
+# clip as made. Quiet while a peek has its head up and eyes open; stopped by its next command (a look too).
+SNORE = {"volume": 0.3, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
+ASLEEP.update({"snore": None, "snore_at": 0.0, "snore_left": 0, "snore_how": dict(SNORE)})
 
 
 SOUND = {"pcm": None}  # the samples of what it is playing, so a second sound mixes in instead of waiting
@@ -995,6 +1000,13 @@ def mix_play(cli, pcm):
         q.audio_queue.extend(pkts[max(0, gone):])
     SOUND["pcm"] = mix[max(0, gone) * per:]
     return len(pcm) / audio.SAMPLE_RATE
+
+
+def hush(cli):
+    """what it is playing stops now."""
+    with cli.anim_controller.queue.lock:
+        cli.anim_controller.queue.audio_queue.clear()
+    SOUND["pcm"] = None
 
 
 def head_up(cli):
@@ -1078,7 +1090,12 @@ def do(cli, what, arg=()):
     elif what == "sleep":  # to sleep now: its head down, its eyes shut (the nap's own sleep, not waiting for the quiet); sleep C: snoring
         cli.set_head_angle(NAP["sleep"], **NAP_HEAD)
         snore = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anims", arg[0] + ".wav") if arg else ""
-        ASLEEP.update({"snore": snore if os.path.exists(snore) else None, "snore_at": time.time() + NAP["head_s"]})
+        how = dict(SNORE)
+        if len(arg) > 1:
+            import json
+            how.update({k: v for k, v in json.loads(arg[1]).items() if k in SNORE})
+        ASLEEP.update({"snore": snore if os.path.exists(snore) else None, "snore_at": time.time() + NAP["head_s"],
+                       "snore_left": 1, "snore_how": how})  # the one as it drops off
         return "COZMO_SLEEP_OK battery %.2f V" % cli.battery_voltage
     elif what == "cubes":
         return cubes(cli, *(arg[:2] or ["food"]))
@@ -1512,8 +1529,15 @@ def serve():
                     down = NAP["sleep"]
                 ASLEEP["shut"] = cli is not None and down <= NAP["down"] and not busy(cli)
                 if ASLEEP["shut"] and ASLEEP["snore"] and time.time() >= ASLEEP["snore_at"]:  # asleep: the next snore
-                    cli.set_volume(VOLUME)
-                    ASLEEP["snore_at"] = time.time() + mix_play(cli, sound_samples(ASLEEP["snore"]))
+                    how = ASLEEP["snore_how"]
+                    if ASLEEP["snore_left"] > 0:  # in a bout: one snore, then the gap
+                        cli.set_volume(VOLUME)
+                        secs = mix_play(cli, sound_samples(ASLEEP["snore"]) * float(how["volume"]))
+                        ASLEEP["snore_left"] -= 1
+                        ASLEEP["snore_at"] = time.time() + secs + (random.uniform(*how["gap"]) if ASLEEP["snore_left"] else 0)
+                    else:  # the bout done: quiet a while, then the next bout
+                        ASLEEP["snore_left"] = random.randint(*[int(b) for b in how["bout"]])
+                        ASLEEP["snore_at"] = time.time() + random.uniform(*how["wait"])
             if time.time() < nxt:
                 continue
             nxt = time.time() + random.uniform(*NAP["peek"])
@@ -1530,6 +1554,10 @@ def serve():
                 cli = state["cli"]
                 if cli is None or busy(cli):
                     continue
+                resume = ASLEEP["snore_at"]
+                if ASLEEP["snore"]:  # no snoring with its head up and eyes open
+                    hush(cli)
+                    ASLEEP["snore_at"] = float("inf")
                 cli.set_head_angle(NAP["level"], **NAP_HEAD)
                 up_at = time.time()
             time.sleep(mid)  # the eye(s) open mid-way up the tilt
@@ -1545,6 +1573,7 @@ def serve():
             time.sleep(mid)  # the eye(s) close mid-way down the tilt
             ease((0.1, 0.1))
             ASLEEP["at"] = None
+            ASLEEP["snore_at"] = max(resume, time.time() + NAP["head_s"])  # eyes shut, head down: its snoring goes on where it was
 
     def busy(cli):  # a command lately, exploring, or speaking
         going = EXPLORE["thread"] is not None and EXPLORE["thread"].is_alive() or DOCK["going"]
@@ -1572,11 +1601,9 @@ def serve():
                 cli = state["cli"]
                 if what not in ("status", "look"):
                     state["last"] = time.time() - (NAP["sleep_after"] + 1 if what == "sleep" else 0)  # sleep: quiet already
-                    if ASLEEP["snore"] and cli is not None:  # woken: the snoring stops now
-                        ASLEEP["snore"] = None
-                        with cli.anim_controller.queue.lock:
-                            cli.anim_controller.queue.audio_queue.clear()
-                        SOUND["pcm"] = None
+                if what != "status" and ASLEEP["snore"] and cli is not None:  # woken (a look too): the snoring stops now
+                    ASLEEP["snore"] = None
+                    hush(cli)
                 if what == "look":
                     reply = set_look(arg)
                 elif what == "show":

@@ -1763,7 +1763,8 @@ gohome() {
 # robots-all-sleep [hours] - every robot captured first (robots-all capture), then to sleep: the Brobots in Vector's own sleep on their chargers (his
 # sleepy eyes peeking, snoring: his own snores come every 45 to 90 minutes, so the wait between is set to brobot_sleep.snore_wait_seconds
 # in 10_robots.json first, on his engine page, until his next reboot), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
-# the Cozmos head down, eyes shut, snoring (GOPOD-snore's sound, over and over, until their next move). The Scouts have no
+# the Cozmos head down, eyes shut, snoring like the Brobots (GOPOD-snore's sound in a sleeping Vector's bouts:
+# cozmos.snore and brobot_sleep.snore_wait_seconds in 10_robots.json) until their next move or look. The Scouts have no
 # sleep of their own; they stay as they are.
 _GOPOD_SLEEP_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
 _GOPOD_SLEEP_DIR="/tmp/gopod_sleep_all"
@@ -1796,6 +1797,9 @@ robots-all-sleep() {
   snore="$(python3 -c 'import json, sys; print(next(t["cozmo_clip"].split()[1] for t in json.load(open(sys.argv[1]))["tokens"] if t["name"] == "GOPOD-snore"))' \
     "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/animation_vocab.json" 2>/dev/null)"
   [ -s "$HOME/.gopod_alias_lib/cozmos/anims/$snore.wav" ] || snore=""
+  local how  # how a Cozmo snores, a sleeping Vector's way: cozmos.snore, and the Brobots' wait between bouts
+  how="$(python3 -c 'import json, sys; d = json.load(open(sys.argv[1])); print(json.dumps(dict(d["cozmos"]["snore"], wait=d["brobot_sleep"]["snore_wait_seconds"]), separators=(",", ":")))' \
+    "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/10_robots.json" 2>/dev/null)"
   [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "robots-all-sleep [hours]"; return 1; }
   mkdir -p "$_GOPOD_SLEEP_DIR"; _gopod_sleep_timer_off
   robots-all capture  # every robot taken back first - from a phone app, or back on the network - then to sleep
@@ -1816,7 +1820,7 @@ robots-all-sleep() {
     for i in 1 2 3 4 5 6 7 8; do [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == COZMO_UP* ]] && break; sleep 4; done
     [ -n "$snore" ] && ssh $_cozmo_ssh_opts "$h" "mkdir -p .gopod_cozmo/anims && { test -s .gopod_cozmo/anims/$snore.wav || cat > .gopod_cozmo/anims/$snore.wav; }" \
       < "$HOME/.gopod_alias_lib/cozmos/anims/$snore.wav"
-    out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep sleep $snore" 2>&1)"
+    out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep sleep $snore${snore:+${how:+ '$how'}}" 2>&1)"
     case "$out" in
       *SLEEP_OK*) echo "Cozmo $n: asleep${snore:+, snoring}, ${out#*_OK }" ;;
       *) echo "Cozmo $n: not asleep (${out:-no answer})" ;;
