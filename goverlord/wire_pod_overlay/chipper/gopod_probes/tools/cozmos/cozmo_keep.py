@@ -1124,7 +1124,7 @@ def do(cli, what, arg=()):
         cli.conn.send(p.CubeId(object_id=found[n]))
         cli.conn.send(p.CubeLights(states=(p.LightState(on_color=cyan, off_color=cyan),) * 4))
     elif what in ("anim", "anim_ready"):
-        frames = animation(*arg)
+        frames = animation(*arg[:2])
         if frames is None:
             return "COZMO_NO_ANIM " + arg[0]
         if what == "anim":
@@ -1132,6 +1132,9 @@ def do(cli, what, arg=()):
             if os.path.exists(track):  # the clip's own sounds (cozmo_clip_sound.py), mixed with any playing
                 cli.set_volume(VOLUME)
                 mix_play(cli, sound_samples(track))
+            if arg[2:]:  # a sound sent with it (anim <file> <clip> -, on stdin): starts with the clip, both heard
+                cli.set_volume(VOLUME)
+                mix_play(cli, sound_samples(arg[2]))
             play_animation(cli, frames)
     else:
         raise ValueError("no such move: " + what)
@@ -1594,11 +1597,11 @@ def main():
         sys.exit(1)
     wav = None
     arg = sys.argv[2:]
-    if what == "play":
+    if what == "play" or (what == "anim" and arg[2:3] == ["-"]):  # the sound on stdin
         fd, wav = tempfile.mkstemp(suffix=".wav", prefix="gopod_cozmo_")
         with os.fdopen(fd, "wb") as f:
             f.write(sys.stdin.buffer.read())
-        arg = [wav] + arg[:1]
+        arg = [wav] + arg[:1] if what == "play" else arg[:2] + [wav]
     try:
         try:
             reply = ask(" ".join([what] + arg))
