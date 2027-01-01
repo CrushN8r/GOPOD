@@ -8,6 +8,10 @@
 #     read songs: only the song engine and those read them.
 #   Cards, pages or settings changed         -> every test (they are read all over).
 #   Nothing changed                          -> nothing to run.
+#   A slow test (GOPOD_TEST_SLOW_S, 10 s, by its last time) runs only when the code or a file it used
+#     changed: with the code as it last passed, a slow test that runs is traced and the files it
+#     opened are kept (test_uses.py, by strace). With new code they run as the rest, untraced (a trace
+#     slows a test; a skip needs the code unchanged anyway). Without strace, slow tests run as the rest.
 #
 # The test program is built once per code version and kept (chipper_backups, gitignored): with the
 # code unchanged it is used again, not built again. The tests run in small pieces (below).
@@ -85,6 +89,24 @@ work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 cd "$WIREPOD_DIR/chipper/pkg/wirepod/ttr" || exit 1
 "$bin" -test.list '.*' | grep '^Test' > "$work/all"
 [ -n "$run" ] && grep -E "$run" "$work/all" > "$work/picked" || cp "$work/all" "$work/picked"
+# Slow tests: skipped while the code and every file they used last pass are the same; with the code
+# as it last passed, the rest run traced, one a piece, and keep what they used when they pass.
+SLOW_S="${GOPOD_TEST_SLOW_S:-10}"
+USES="$STAMP_DIR/.test_uses"; mkdir -p "$USES"
+code_fp="$(bash "$STAMPS" code)"
+: > "$work/slow"
+if command -v strace >/dev/null && [ "$code_fp" = "$(cat "$STAMP_DIR/.tests_passed_code" 2>/dev/null)" ]; then
+  awk -v s="$SLOW_S" '$2 >= s {print $1}' "$TIMES" 2>/dev/null | sort | join - <(sort "$work/picked") > "$work/slow" || true
+fi
+: > "$work/slow_skip"
+while read -r t; do
+  python3 -I "$HERE/test_uses.py" fresh "$USES/$t" "$code_fp" && echo "$t" >> "$work/slow_skip"
+done < "$work/slow"
+if [ -s "$work/slow_skip" ]; then
+  grep -v -x -F -f "$work/slow_skip" "$work/picked" > "$work/picked.left" || true; mv "$work/picked.left" "$work/picked"
+  grep -v -x -F -f "$work/slow_skip" "$work/slow" > "$work/slow.left" || true; mv "$work/slow.left" "$work/slow"
+  echo "TESTS_STEP slow, nothing they use changed: $(wc -l < "$work/slow_skip") skipped ($(paste -sd ' ' "$work/slow_skip"))"
+fi
 alone_re="$(awk '/^func Test/ {t=$2; sub(/\(.*/, "", t)} /^\tgopodTestChangesRepoFiles\(t\)/ && t {print t}' "$TESTS"/*_test.go | paste -sd '|')"
 [ -n "$alone_re" ] || alone_re='^$'
 grep -x -E "$alone_re" "$work/picked" > "$work/alone" || true
@@ -94,18 +116,20 @@ awk 'FNR==1 {f=FILENAME; sub(/.*\//, "", f); sub(/_test\.go$/, "", f)} /^func Te
   sort > "$work/files"
 grep -v -x -E "$alone_re" "$work/picked" | sort | join - "$work/files" > "$work/side" || true
 cut -d' ' -f1 "$work/side" | sort | comm -23 <(grep -v -x -E "$alone_re" "$work/picked" | sort) - | sed 's/$/ other/' >> "$work/side"
-while read -r t f; do echo "$t" >> "$work/p/$f"; done < "$work/side"
+while read -r t f; do grep -q -x -F "$t" "$work/slow" && f="slow_$t"; echo "$t" >> "$work/p/$f"; done < "$work/side"
 order="$(for f in "$work"/p/*; do [ -s "$f" ] || continue
   awk -v T="$TIMES" 'BEGIN {while ((getline l < T) > 0) {split(l, a, " "); s[a[1]]=a[2]}} {x += ($1 in s) ? s[$1] : 1} END {printf "%.1f %s\n", x, FILENAME}' "$f"
 done | sort -n | cut -d' ' -f2)"
 regex() { [ -s "$1" ] && echo "^($(paste -sd '|' "$1"))\$"; }
 free_mb() { awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo; }
-piece() {  # piece <names file> <log>: one copy of the test program, capped
+piece() {  # piece <names file> <log>: one copy of the test program, capped; a slow test's piece traced
+  local trace=()
+  case "$(basename "$1")" in slow_*) trace=(strace -f -qq -y --seccomp-bpf -e trace=openat,open,newfstatat,statx,execve -e signal=none -o "$1.trace") ;; esac
   if command -v systemd-run >/dev/null && systemd-run --user --scope -q true 2>/dev/null; then
     systemd-run --user --scope -q -p MemoryMax="$PIECE_MEM" -p MemorySwapMax=0 \
-      env GOMEMLIMIT=1500MiB "$bin" -test.v -test.count=1 -test.timeout=30m -test.run="$(regex "$1")" > "$2" 2>&1
+      env GOMEMLIMIT=1500MiB "${trace[@]}" "$bin" -test.v -test.count=1 -test.timeout=30m -test.run="$(regex "$1")" > "$2" 2>&1
   else
-    GOMEMLIMIT=1500MiB "$bin" -test.v -test.count=1 -test.timeout=30m -test.run="$(regex "$1")" > "$2" 2>&1
+    GOMEMLIMIT=1500MiB "${trace[@]}" "$bin" -test.v -test.count=1 -test.timeout=30m -test.run="$(regex "$1")" > "$2" 2>&1
   fi
   [ $? -eq 137 ] && echo "GOPOD_TEST_PIECE $(basename "$1"): stopped - it went over $PIECE_MEM" >> "$2"
 }
@@ -156,6 +180,16 @@ if [ -s "$work/again" ]; then
   done < "$work/again"
   cat "$work/again.log" >> "$LOG"
 fi
+# a slow test that passed in its own piece: keep the files it used
+for f in "$work"/p/slow_*; do
+  [ -f "$f.trace" ] || continue
+  t="${f##*/slow_}"
+  if grep -q "^--- PASS: $t " "$f.log" && ! grep -q '^--- FAIL\|GOPOD_TEST_PIECE' "$f.log"; then
+    python3 -I "$HERE/test_uses.py" record "$f.trace" "$USES/$t" "$code_fp" "$REPO" > /dev/null || rm -f "$USES/$t"
+  else
+    rm -f "$USES/$t"
+  fi
+done
 # each test's time, for the next balance
 { cat "$TIMES" 2>/dev/null; sed -n 's/^--- \(PASS\|FAIL\): \(Test[^ ]*\) (\([0-9.]*\)s)$/\2 \3/p' "$LOG"; } |
   awk '{t[$1]=$2} END {for (n in t) print n, t[n]}' | sort > "$work/times" && cp "$work/times" "$TIMES"
