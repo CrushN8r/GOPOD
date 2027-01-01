@@ -4,6 +4,7 @@ package wirepod_ttr
 import (
 	"encoding/json"
 	"fmt"
+	"math/rand"
 	"strings"
 	"time"
 )
@@ -1105,10 +1106,11 @@ type gopodBrobotsSettingsFile struct {
 		AskNoteOthers    string              `json:"ask_note_others"`
 		GuardWarning     string              `json:"guard_warning"`
 		GuardHandover    string              `json:"guard_handover"`
-		SweepClear       string              `json:"sweep_clear"`
-		SweepMissing     string              `json:"sweep_missing"`
-		SweepLow         string              `json:"sweep_low"`
-		SweepFull        string              `json:"sweep_full"`
+		SweepClear       gopodLineSet        `json:"sweep_clear"`
+		SweepMissing     gopodLineSet        `json:"sweep_missing"`
+		SweepLow         gopodLineSet        `json:"sweep_low"`
+		SweepFull        gopodLineSet        `json:"sweep_full"`
+		SweepWaitSeconds float64             `json:"sweep_wait_seconds"`
 		SSHKey           string              `json:"ssh_key"`
 		TempEverySeconds float64             `json:"temp_every_seconds"`
 		TempChangeC      float64             `json:"temp_change_c"`
@@ -1336,6 +1338,37 @@ type gopodSnippetLine struct {
 	At     string   `json:"at"`
 	Lines  []string `json:"lines"`
 	Chance float64  `json:"chance"`
+}
+
+// gopodLineSet: a card point that is one line or several ("a | b | c"); a line is picked from it.
+type gopodLineSet []string
+
+func (l *gopodLineSet) UnmarshalJSON(b []byte) error {
+	var one string
+	if json.Unmarshal(b, &one) == nil {
+		*l = gopodLineSet{one}
+		return nil
+	}
+	var many []string
+	if err := json.Unmarshal(b, &many); err != nil {
+		return err
+	}
+	*l = many
+	return nil
+}
+
+// pick: one of its lines, any one; "" when it has none.
+func (l gopodLineSet) pick() string {
+	var keep []string
+	for _, s := range l {
+		if s = strings.TrimSpace(s); s != "" {
+			keep = append(keep, s)
+		}
+	}
+	if len(keep) == 0 {
+		return ""
+	}
+	return keep[rand.Intn(len(keep))]
 }
 
 // ## EOF

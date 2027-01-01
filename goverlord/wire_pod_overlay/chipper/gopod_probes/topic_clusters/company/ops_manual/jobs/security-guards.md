@@ -11,11 +11,12 @@
 3. reply: Yeah... {line}
 
 ## Before every run: the guards' security sweep (battery_watch)
-1. sweep_clear: Security sweep {n}: {brobot} detected, {volts} volts. Clear to proceed.
-2. sweep_missing: Security sweep {n}: {brobot} not detected. Run on hold.
-3. sweep_low: Security sweep {n}: {brobot} is low, {volts} volts. Not enough power to proceed.
-4. sweep_full: Security sweep {n}: {brobot}, {volts} volts, full on his charger. Clear to proceed.
-5. sweep_stop: Thank you, security. {who} can't go on yet, so I'm stopping the run. Charge up, then start it again.
+1. sweep_clear: {brobot} is charged and ready. | {brobot}, {volts} volts. Good to go! | {brobot} checks out at {volts} volts. Clear to proceed.
+2. sweep_missing: {brobot} isn't showing up. Holding the run. | No sign of {brobot}. Not good to go. | {brobot} isn't here yet. Holding the run.
+3. sweep_low: {brobot} is low, {volts} volts. Not good to go yet. | {brobot} needs a charge, only {volts} volts. Holding here. | {brobot}, {volts} volts. Not enough power to go on.
+4. sweep_full: {brobot} is full on {his} charger and ready. | {brobot}, {volts} volts, full on {his} charger. Good to go! | {brobot} is topped up on {his} charger. Clear to proceed.
+5. sweep_wait_seconds: 20
+6. sweep_stop: Thank you, security. {who} can't go on yet, so I'm stopping the run. Charge up, then start it again.
 
 ## Not detected: any robot body's guard switches its persona to the page voice, and back (battery_watch)
 1. guard_down: Security alert: {brobot} not detected. Switching {him} to {his} page voice.

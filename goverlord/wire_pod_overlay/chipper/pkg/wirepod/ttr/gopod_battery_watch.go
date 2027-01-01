@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/fforchino/vector-go-sdk/pkg/vector"
@@ -244,13 +245,24 @@ func gopodNotDuringRun(what string) bool {
 		logger.Println("GOPOD_BATTERY_WATCH " + what + " during the run " + r.Name + " - not said")
 		return false
 	}
+	if gopodSweepGoing.Load() {
+		logger.Println("GOPOD_BATTERY_WATCH " + what + " during the security sweep - the sweep says how he is")
+		return false
+	}
 	return true
 }
+
+// gopodSweepRecheck: reads a Brobot not detected again, during the sweep's wait for him.
+var gopodSweepRecheck = gopodBatteryCheck
+
+// gopodSweepGoing: a security sweep is going; gopodSweepDone: when the last one ended (unix ms).
+var gopodSweepGoing atomic.Bool
+var gopodSweepDone atomic.Int64
 
 // gopodBatterySafeSpot: live chat only, between replies - never while a reply, a run or a draft is
 // going.
 func gopodBatterySafeSpot() func() {
-	for gopodReplyBusy() || gopodRunActive() {
+	for gopodReplyBusy() || gopodRunActive() || gopodSweepGoing.Load() {
 		time.Sleep(2 * time.Second)
 	}
 	return gopodTurnBeginOwn("battery", false)
@@ -281,7 +293,7 @@ func gopodBatteryLines(name string, volts float64, line string) (guard, warning,
 // - found, and above low_volts.
 func gopodSecuritySweep() bool {
 	bw := gopodBrobotsSettings.BatteryWatch
-	if GopodRobotsOff() || bw.SweepClear == "" {
+	if GopodRobotsOff() || bw.SweepClear.pick() == "" {
 		return true
 	}
 	gopodBatteryLast.Lock()
@@ -302,6 +314,9 @@ func gopodSecuritySweep() bool {
 		}
 	}
 	wg.Wait()
+	gopodSweepGoing.Store(true)
+	defer func() { gopodSweepDone.Store(time.Now().UnixMilli()); gopodSweepGoing.Store(false) }()
+	gopodSweepWaitBack(gopodSecondsToDuration(bw.SweepWaitSeconds))
 	ok := true
 	var notReady []string
 	for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
@@ -322,6 +337,27 @@ func gopodSecuritySweep() bool {
 		}
 	}
 	return ok
+}
+
+// gopodSweepWaitBack: a Brobot not detected gets up to wait to come back (one just reconnecting),
+// read again each second.
+func gopodSweepWaitBack(wait time.Duration) {
+	until := time.Now().Add(wait)
+	for {
+		var missing []string
+		for _, esn := range []string{gopodBrobot1ESN, gopodBrobot2ESN} {
+			if _, state, _ := gopodBatteryHow(esn); state == "missing" {
+				missing = append(missing, esn)
+			}
+		}
+		if len(missing) == 0 || time.Now().After(until) {
+			return
+		}
+		time.Sleep(time.Second)
+		for _, esn := range missing {
+			gopodSweepRecheck(esn)
+		}
+	}
 }
 
 // gopodBatteryHow: how he is, from his last reading - its volts; "missing" (not read, or off the
@@ -372,18 +408,19 @@ func gopodSweepLine(esn string) (string, bool) {
 		n = 2
 	}
 	volts, state, _ := gopodBatteryHow(esn)
-	line, ok := bw.SweepClear, true
+	line, ok := bw.SweepClear.pick(), true
 	switch state {
 	case "missing":
-		line, ok = bw.SweepMissing, false
+		line, ok = bw.SweepMissing.pick(), false
 	case "full":
-		if bw.SweepFull != "" {
-			line = bw.SweepFull
+		if full := bw.SweepFull.pick(); full != "" {
+			line = full
 		}
 	case "low":
-		line, ok = bw.SweepLow, false
+		line, ok = bw.SweepLow.pick(), false
 	}
-	return strings.NewReplacer("{n}", fmt.Sprint(n), "{brobot}", gopodBrobotName(esn), "{volts}", fmt.Sprintf("%.2f", volts)).Replace(gopodTemplatePieces(line)), ok
+	name := gopodBrobotName(esn)
+	return gopodPronounsFor(strings.NewReplacer("{n}", fmt.Sprint(n), "{brobot}", name, "{volts}", fmt.Sprintf("%.2f", volts)).Replace(gopodTemplatePieces(line)), name), ok
 }
 
 // gopodVectorVolumeSet: the Vectors whose speaker volume (speaker_volume.vectors) is set this run.

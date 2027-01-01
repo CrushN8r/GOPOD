@@ -88,6 +88,9 @@ func TestSecuritySweepHoldsTheRun(t *testing.T) {
 		gopodBatteryLow.prev[esn] = volts
 		gopodBatteryLow.Unlock()
 	}
+	wait := gopodBrobotsSettings.BatteryWatch.SweepWaitSeconds
+	gopodBrobotsSettings.BatteryWatch.SweepWaitSeconds = 0
+	t.Cleanup(func() { gopodBrobotsSettings.BatteryWatch.SweepWaitSeconds = wait })
 	set(gopodBrobot1ESN, "unknown: off", 0)
 	set(gopodBrobot2ESN, "4.0 V", low+0.3)
 	if gopodSecuritySweep() {
@@ -114,7 +117,7 @@ func TestSecuritySweepHoldsTheRun(t *testing.T) {
 		t.Error("full on his charger at 3.58 V, the run was held")
 	}
 	bw := gopodBrobotsSettings.BatteryWatch
-	if bw.SweepFull == "" || !strings.Contains(bw.SweepStop, "{who}") || !strings.Contains(bw.GuardWarning, "{volts}") {
+	if bw.SweepFull.pick() == "" || !strings.Contains(bw.SweepStop, "{who}") || !strings.Contains(bw.GuardWarning, "{volts}") {
 		t.Errorf("security-guards.md sweep_full/sweep_stop/guard_warning not laid over: %q %q %q", bw.SweepFull, bw.SweepStop, bw.GuardWarning)
 	}
 }

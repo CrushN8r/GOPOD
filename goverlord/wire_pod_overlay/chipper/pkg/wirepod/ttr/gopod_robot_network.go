@@ -53,8 +53,13 @@ func gopodGuardBuzz(esn, line string) {
 	if guard == "" || line == "" || GopodRobotsOff() || !gopodNotDuringRun(guard+" buzz") {
 		return
 	}
-	logger.Println("GOPOD_NETWORK " + guard + " buzzed: " + line)
+	started := time.Now().UnixMilli()
 	defer gopodBatterySafeSpot()()
+	if gopodSweepDone.Load() >= started { // a security sweep since: it said how he is
+		logger.Println("GOPOD_NETWORK " + guard + " buzz not said - the security sweep since said how " + name + " is: " + line)
+		return
+	}
+	logger.Println("GOPOD_NETWORK " + guard + " buzzed: " + line)
 	gopodReporterSay(guard, line, true, true)
 }
 
