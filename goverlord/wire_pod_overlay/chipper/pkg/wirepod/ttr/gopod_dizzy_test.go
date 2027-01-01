@@ -3,6 +3,7 @@ package wirepod_ttr
 
 import (
 	"errors"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -66,7 +67,10 @@ func TestDizzyAsk(t *testing.T) {
 		t.Errorf("low on the charger needs no help home: %q", l)
 	}
 	if guard := bw.Guards["Brobot 1"]; guard != "" {
-		if l, note := ask(guard, 3.95, false, false, false); !strings.Contains(l, "3.95") || !strings.Contains(note, l) {
+		// one of the card's sweep lines, picked at random: it names him, and its volts, when it has them, are his
+		l, note := ask(guard, 3.95, false, false, false)
+		volts := regexp.MustCompile(`\d\.\d\d`).FindString(l)
+		if !strings.Contains(l, "Brobot 1") || !strings.Contains(note, l) || (volts != "" && volts != "3.95") {
 			t.Errorf("his guard reports him in sweep words: %q / %q", l, note)
 		}
 	}

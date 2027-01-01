@@ -960,7 +960,7 @@ ASLEEP = {"shut": False, "eyes": (0.1, 0.1), "at": None}  # shut: asleep, nothin
 # own sounds) as it drops off, then quiet for wait seconds, then a bout of bout snores gap seconds apart, quiet again...
 # S: those, as JSON from the settings (10_robots.json cozmos.snore, brobot_sleep.snore_wait_seconds); volume: 1.0 is the
 # clip as made. Quiet while a peek has its head up and eyes open; stopped by its next command (a look too).
-SNORE = {"volume": 0.3, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
+SNORE = {"volume": 0.25, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
 ASLEEP.update({"snore": None, "snore_at": 0.0, "snore_left": 0, "snore_how": dict(SNORE)})
 
 
