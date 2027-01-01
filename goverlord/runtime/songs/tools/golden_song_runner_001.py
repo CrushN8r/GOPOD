@@ -2512,6 +2512,9 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                 entry["ok"] = entry["ok"] and reassume["ok"]
 
         elif note in robot_commands.NOTES and not (note == "animation" and serial):  # every robot's moves: the one command pipeline
+            if step.get("with_sound"):  # a robot move's sound, started with it ("with_sound": "rattle")
+                step = {**step, "sound_path": str({"rattle": RATTLE_WAV_PATH}[step["with_sound"]])}
+
             def command(note=note, who=speaker, s=step):
                 if who == "empty_spot":
                     return {"ok": True, "mode": "empty spot"}

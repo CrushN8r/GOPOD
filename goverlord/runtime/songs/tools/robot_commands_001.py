@@ -73,23 +73,30 @@ def cozmo_ssh(bridge):
             "-o", f"ControlPath={path}", "-o", "ControlPersist=600", bridge]
 
 
-def _run(cmd):
+def _run(cmd, sound=None):
     try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        out = subprocess.run(cmd, input=sound, capture_output=True, timeout=60)
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": "no answer"}
-    text = (out.stdout + out.stderr).strip()
+    text = (out.stdout + out.stderr).decode(errors="replace").strip()
     if out.returncode == 0 and "_OK" in text:
         return {"ok": True, "output": text[-200:]}
     return {"ok": False, "error": text.splitlines()[-1][-200:] if text else "no answer"}
 
 
-def _cozmo(bot, *words):
+def _cozmo(bot, *words, sound=None):
+    """one helper command on a Cozmo's bridge; sound: a sound's bytes on its stdin (the command's last word -)."""
     cz, bridge = settings()["cozmos"], address(bot)
     if not bridge:
         return {"ok": False, "error": "no bridge in local_config"}
     tool = os.path.join(cz["remote_dir"], os.path.basename(cz["tool"]))
-    return _run(cozmo_ssh(bridge) + [shlex.join(["python3", tool, *map(str, words)])])
+    return _run(cozmo_ssh(bridge) + [shlex.join(["python3", tool, *map(str, words)])], sound)
+
+
+def cozmo_sound(path):
+    """a sound made for a Cozmo: its own rate (cozmos.sound_rate), mono 16-bit, so its bridge plays it at once."""
+    return subprocess.run(["sox", str(path), "-r", str(settings()["cozmos"]["sound_rate"]), "-c", "1", "-b", "16", "-t", "wav", "-"],
+                          capture_output=True, timeout=60).stdout
 
 
 @functools.lru_cache(maxsize=1)
@@ -176,8 +183,13 @@ def _cozmo_arm(bot, step, go):
 
 
 def _cozmo_animation(bot, step, go):  # plays fully; hold_seconds is the Vectors'
+    """sound_path: a sound that starts with the clip, through the Cozmo's speaker (the step's with_sound)."""
     clip = cozmo_clip(step["animation_token"])
-    return _cozmo(bot, "anim", *clip) if clip else {"ok": True, "no_match": True}
+    if not clip:
+        return {"ok": True, "no_match": True}
+    if step.get("sound_path"):
+        return _cozmo(bot, "anim", *clip, "-", sound=cozmo_sound(step["sound_path"]))
+    return _cozmo(bot, "anim", *clip)
 
 
 def _cozmo_feed_voice(bot):

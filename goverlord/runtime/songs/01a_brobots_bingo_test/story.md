@@ -81,6 +81,9 @@ Play it with `system-start bingo-test` to KEYS, or with
   starts; it stays in the window (only Clear Chat removes it).
   The interns show it too, on their Cozmo faces in a ball for 12 s: GIT REPO (Cozmo 1) the
   letter, CACHE PYC (Cozmo 2) the number (`"ball_on_interns"` in `knobs.json`).
+- 🐭 **The rattle on the interns** — each rattle, both Cozmos shake `GOPOD-dizzy` (4.2 s, head level at
+  the end) with the rattle through their own speakers, both from 0.0 (`"with_sound": "rattle"` on their
+  dizzy steps in `knobs.json`); the page's own rattle stays at `"rattle_volume"`, with its countdown.
 - 🔁 **The rattle's echo** — the guards' Scouts echo each rattle: PNFH (Scout 1) 0.25 s after
   the page, PNFT (Scout 2) 0.25 s after PNFH, 0.5 s after the page (`"scouts_echo_seconds"` in
   `knobs.json`; other songs keep `scouts.echo_seconds` in the settings).
