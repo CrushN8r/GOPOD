@@ -24,5 +24,5 @@ export GOPOD_CHAT_INTRO_SPOKEN=1
 export GOPOD_GOLDEN_SONG_ID=wave_call
 # KEYS asks which robot stands where (the runner's ask_lineup).
 export GOPOD_LINEUP_ASK=1
-cd "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools"
+cd "$GOPOD_ROOT/goverlord/runtime/songs/tools"
 nohup sh -c 'python3 golden_song_runner_001.py < /dev/null > /tmp/wave_call_live.log 2>&1' > /dev/null 2>&1 &

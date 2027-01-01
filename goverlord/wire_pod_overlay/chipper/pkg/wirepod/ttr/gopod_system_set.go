@@ -126,7 +126,7 @@ func gopodSystemSetAnswer(esn, to, text, how string) {
 	} else if cmd == "system-tour" {
 		answer = gopodSystemTour()
 	} else if cmd == "system-scrolls" {
-		answer = gopodSystemTorah()
+		answer = gopodSystemScriptures()
 	} else if cmd == "system-anim" {
 		answer = gopodSystemAnim(text)
 	} else if cmd == "system-usb" {

@@ -245,7 +245,7 @@ type gopodBrobotsSettingsFile struct {
 	} `json:"answer_chains"`
 	SystemMenu struct {
 		Themes map[string]map[string]string `json:"themes"`
-		Intro  string                       `json:"intro"` // scripture 0 (gopodTorahIntro)
+		Intro  string                       `json:"intro"` // scripture 0 (gopodScripturesIntro)
 	} `json:"system_menu"`
 	VisualSources struct {
 		Ring []struct {
@@ -543,7 +543,7 @@ type gopodBrobotsSettingsFile struct {
 		AllWho     string `json:"all_who"`
 		AllWhat    string `json:"all_what"`
 	} `json:"readme_cast"`
-	Torah struct {
+	Scriptures struct {
 		Opening     string   `json:"opening"`
 		IntroTitle  string   `json:"intro_title"` // scripture 0's title
 		Scripture   string   `json:"scripture"`
@@ -552,7 +552,7 @@ type gopodBrobotsSettingsFile struct {
 		NextTo      string   `json:"next_to"`
 		PageWords   string   `json:"page_words"`
 		PageSummary []string `json:"page_summary"`
-	} `json:"torah"`
+	} `json:"scriptures"`
 	LineQueue struct {
 		On               bool    `json:"on"`
 		AnswerMaxSeconds float64 `json:"answer_max_seconds"`

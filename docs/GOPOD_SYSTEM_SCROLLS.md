@@ -144,7 +144,7 @@ One card per run (`game.runs`) - start it, stop it, its song.
 
 ## The Looks
 
-The system window's looks (`system-menu-theme <name>`, then F5): blue, dark, green, light, purple, torah.
+The system window's looks (`system-menu-theme <name>`, then F5): blue, dark, green, light, purple, scriptures.
 
 ---
 

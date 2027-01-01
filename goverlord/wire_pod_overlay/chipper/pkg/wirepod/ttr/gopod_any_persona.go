@@ -102,7 +102,7 @@ func gopodCardOwner(c gopodLookupCard) string {
 			return who
 		}
 	}
-	if strings.Contains(c.Path, "/"+gopodTorahDir+"/") || gopodInFolderHolding(c.Path, "system") {
+	if strings.Contains(c.Path, "/"+gopodScripturesDir+"/") || gopodInFolderHolding(c.Path, "system") {
 		return gopodBrobotsSettings.SystemBubble.VoicePersona
 	}
 	return ""

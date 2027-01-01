@@ -35,9 +35,9 @@ def _base_dir(key, default):
     return Path(_BASE_DIRS.get(key, default))
 
 
-GOPOD_REPO_ROOT = _base_dir("gopod_repo_root", os.getenv("GOPOD_REPO_ROOT", "~/crushn8r_git/GOPOD"))
+GOPOD_ROOT = _base_dir("gopod_repo_root", os.getenv("GOPOD_ROOT", "~/crushn8r_git/GOPOD"))
 WIREPOD_HOME = _base_dir("wirepod_home", "~/wire-pod")
-GOPOD_DIRECT_TOOLS_DIR = GOPOD_REPO_ROOT / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools"
+GOPOD_DIRECT_TOOLS_DIR = GOPOD_ROOT / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools"
 
 
 def _resolve_brobot_serials():
@@ -53,14 +53,14 @@ def _resolve_brobot_serials():
 
 BROBOT_1_SERIAL, BROBOT_2_SERIAL = _resolve_brobot_serials()
 
-RUNNER_PATH = GOPOD_REPO_ROOT / "goverlord/runtime/songs/tools/song_robots_001.py"
+RUNNER_PATH = GOPOD_ROOT / "goverlord/runtime/songs/tools/song_robots_001.py"
 
 TEMPO_SET_PATH = Path(__file__).resolve().parent / "tempo_set_001.py"
-CONTROL_SONG_RUNNER_PATH = GOPOD_REPO_ROOT / "goverlord/runtime/songs/tools/run_robot_control_song_001.py"
-KNOBS_ENVELOPE_PATH = GOPOD_REPO_ROOT / "goverlord/runtime/songs/tools/knobs_envelope_001.py"
-SONGS_DIR = GOPOD_REPO_ROOT / "goverlord/runtime/songs"
+CONTROL_SONG_RUNNER_PATH = GOPOD_ROOT / "goverlord/runtime/songs/tools/run_robot_control_song_001.py"
+KNOBS_ENVELOPE_PATH = GOPOD_ROOT / "goverlord/runtime/songs/tools/knobs_envelope_001.py"
+SONGS_DIR = GOPOD_ROOT / "goverlord/runtime/songs"
 
-GOPOD_AUDIO_DIR = GOPOD_REPO_ROOT / "goverlord/wire_pod_overlay/chipper/sounds"
+GOPOD_AUDIO_DIR = GOPOD_ROOT / "goverlord/wire_pod_overlay/chipper/sounds"
 
 RATTLE_BIN_PATH = GOPOD_DIRECT_TOOLS_DIR / "direct_sdk_bingo_rattle_001"
 RATTLE_WAV_PATH = GOPOD_AUDIO_DIR / "rattle.wav"
@@ -1423,7 +1423,7 @@ def _save_last(which, primitive, values):
     _write_last_raw(raw)
 
 
-PHCAL_PROMOTED_TWEAKS_PATH = GOPOD_REPO_ROOT / "goverlord/alias_lib_overlay/phcal_master_tweaks.json"
+PHCAL_PROMOTED_TWEAKS_PATH = GOPOD_ROOT / "goverlord/alias_lib_overlay/phcal_master_tweaks.json"
 
 
 def _promote_tweaks():

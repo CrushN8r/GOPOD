@@ -17,7 +17,7 @@ WIREPOD_CHIPPER_ROOT = Path(os.getenv("GOPOD_WIREPOD_CHIPPER_ROOT", Path.home() 
 GOPOD_CHIPPER_ROOT = Path(
     os.getenv("GOPOD_OVERLAY_CHIPPER", str(Path(__file__).resolve().parents[3] / "wire_pod_overlay" / "chipper"))
 ).expanduser()
-GOPOD_REPO_ROOT = Path(os.getenv("GOPOD_REPO_ROOT") or Path(__file__).resolve().parents[4]).expanduser()
+GOPOD_ROOT = Path(os.getenv("GOPOD_ROOT") or Path(__file__).resolve().parents[4]).expanduser()
 # The speech rules card: the pronunciation list and the song speech rules.
 SPEECH_RULES_PATH = GOPOD_CHIPPER_ROOT / "gopod_probes/speech/speech_rules.md"
 SPEECH_PRONUNCIATION_REGISTRY_PATH = Path(

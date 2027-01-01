@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-GOPOD = os.path.expanduser(os.getenv("GOPOD_REPO_ROOT", "~/crushn8r_git/GOPOD"))
+GOPOD = os.path.expanduser(os.getenv("GOPOD_ROOT", "~/crushn8r_git/GOPOD"))
 sys.path.insert(0, GOPOD + "/goverlord/runtime/songs/tools")
 from knobs_envelope_001 import load_knobs_envelope, save_knobs_envelope
 

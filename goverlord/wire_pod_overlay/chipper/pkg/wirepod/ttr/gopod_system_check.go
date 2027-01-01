@@ -86,7 +86,7 @@ func gopodSystemCheckProblems() ([]string, int) {
 		problems = append(problems, "topic "+p)
 	}
 	checked++
-	if gopodTorahBehind() {
+	if gopodScripturesBehind() {
 		problems = append(problems, "GOPOD_SYSTEM_SCROLLS.md is behind the system - system-scrolls writes it again")
 	}
 	checked++

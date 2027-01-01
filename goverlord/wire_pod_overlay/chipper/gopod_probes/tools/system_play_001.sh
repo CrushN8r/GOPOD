@@ -21,7 +21,7 @@ export HOME="$GOPOD_OWNER_HOME"
 export GOPOD_WIREPOD_BASE_URL="${GOPOD_WIREPOD_BASE_URL:-http://127.0.0.1:8080}"
 export GOPOD_WIREPOD_BASE_URL
 LOG=/tmp/gopod_system_play.log
-TOOLS="$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools"
+TOOLS="$GOPOD_ROOT/goverlord/runtime/songs/tools"
 if [ "$GOPOD_PLAY_LIVE" = "1" ]; then export GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1; else unset GOPOD_ALLOW_LIVE_ROBOT_SPEECH; fi
 if [ "$1" = "calibrate" ]; then
     cd "$HOME/.gopod_alias_lib" || exit 1
@@ -32,7 +32,7 @@ fi
 if [ "$GOPOD_PLAY_TWEAKS" = "1" ] && [ "$GOPOD_PLAY_LIVE" = "1" ]; then
     python3 - "$GOPOD_GOLDEN_SONG_DIR" "$GOPOD_GOLDEN_PLAYHEAD_FROM" "$GOPOD_GOLDEN_PLAYHEAD_TO" <<'PY' | while IFS= read -r sid; do
 import sys
-sys.path.insert(0, __import__("os").environ["GOPOD_REPO_ROOT"] + "/goverlord/runtime/songs/tools")
+sys.path.insert(0, __import__("os").environ["GOPOD_ROOT"] + "/goverlord/runtime/songs/tools")
 from knobs_envelope_001 import load_knobs_envelope
 _, d = load_knobs_envelope(sys.argv[1])
 steps = d.get("steps", [])

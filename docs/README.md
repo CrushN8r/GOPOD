@@ -1,5 +1,12 @@
 # GOPOD's pages
 
+- **words:** gopod pages, gopod docs, the docs, list of pages, which page
+- **ask:** What pages does GOPOD have?
+- **about:** the way in to every page in docs/, by what you want to do
+- **summary:** GOPOD's pages, by what you want: book the robots, watch the show, see what you can ask them, build your own, take it on the road, run it day to day, see how it's made
+
+---
+
 New here? Start at the [front page](../README.md).
 
 | You want to | Page |

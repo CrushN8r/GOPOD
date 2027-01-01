@@ -184,7 +184,7 @@
 4. Let's gooo! What's {title}, and why should they care about {word}?
 
 ## Help lookup (help_lookup)
-1. about: a line with one of words gets the system menu's best matching commands (system-menu.md, the Torah) in the Brobot's facts - scored by the line's words (skip left out) in each command's cmd and about, and in its scripture's tour; the top max, each as item, under header (gopodHelpLookup, gopod_kgsim_response_shaping.go).
+1. about: a line with one of words gets the system menu's best matching commands (system-menu.md, the Scriptures) in the Brobot's facts - scored by the line's words (skip left out) in each command's cmd and about, and in its scripture's tour; the top max, each as item, under header (gopodHelpLookup, gopod_kgsim_response_shaping.go).
 2. words: how do i | how can i | how to | how would i | help me | where do i
 3. skip: how | the | for | and | can | you | your | with | what | please | brobot | doc | pip | this | that | would | where | help
 4. max: 3

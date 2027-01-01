@@ -110,7 +110,7 @@
         "code_color": "#d2b4ff",
         "results_background": "#1e1729"
       },
-      "torah": {
+      "scriptures": {
         "background": "#15110d",
         "texture": "radial-gradient(ellipse at 30% 20%, rgba(255,240,210,0.05), transparent 60%), repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px), linear-gradient(160deg, #1d1712, #0e0b08)",
         "border": "3px double #c9a24a",
@@ -173,7 +173,7 @@
     }
   },
   "readme_cast": {},
-  "torah": {
+  "scriptures": {
     "commandment": "{cmd}, {about}",
     "next_from": "Go to "
   },

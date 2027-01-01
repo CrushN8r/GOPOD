@@ -254,7 +254,7 @@ func TestWordsLeftOnlyComeDown(t *testing.T) {
 // LOCKED: KEYS can be asked about anything in the system tour - each scripture's own ask finds its
 // own card in system_scrolls/ (the look-up's pool is the whole tracked repo).
 func TestKeysFindsTheTour(t *testing.T) {
-	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodTorahDir, "scripture-*", "README.md"))
+	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodScripturesDir, "scripture-*", "README.md"))
 	if len(dirs) == 0 {
 		t.Fatal("no scriptures")
 	}

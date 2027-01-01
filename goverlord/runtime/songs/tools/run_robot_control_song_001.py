@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 RUNNER_PATH = Path(__file__).resolve().parent / "song_robots_001.py"
-WEATHER_MODULE_PATH = Path(os.getenv("GOPOD_REPO_ROOT") or Path(__file__).resolve().parents[4]).expanduser() / "goverlord" / "runtime" / "songs" / "tools" / "gopod_weather_fetch_001.py"
+WEATHER_MODULE_PATH = Path(os.getenv("GOPOD_ROOT") or Path(__file__).resolve().parents[4]).expanduser() / "goverlord" / "runtime" / "songs" / "tools" / "gopod_weather_fetch_001.py"
 
 
 def _load_runner_module():

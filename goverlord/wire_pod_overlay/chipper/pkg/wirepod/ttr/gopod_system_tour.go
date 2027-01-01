@@ -82,7 +82,7 @@ type gopodTourScroll struct {
 // (system_scrolls/scripture-NN-*/README.md, in order): each its title, then its Tour points - or,
 // with none, its Commandments and its Next.
 func gopodTourScrolls() []gopodTourScroll {
-	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodTorahDir, "scripture-*", gopodHeadCardName()))
+	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodScripturesDir, "scripture-*", gopodHeadCardName()))
 	sort.Strings(dirs)
 	var out []gopodTourScroll
 	for _, f := range dirs {
@@ -93,10 +93,10 @@ func gopodTourScrolls() []gopodTourScroll {
 	if len(out) > 0 {
 		return out
 	}
-	files := gopodTorahFiles()
+	files := gopodScriptureFiles()
 	var keys []string
 	for k := range files {
-		if strings.HasPrefix(k, gopodTorahDir+"/") {
+		if strings.HasPrefix(k, gopodScripturesDir+"/") {
 			keys = append(keys, k)
 		}
 	}

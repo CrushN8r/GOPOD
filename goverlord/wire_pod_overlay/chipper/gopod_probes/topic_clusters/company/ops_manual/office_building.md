@@ -26,7 +26,7 @@ Each building is built live from its folders' cards, so it always matches the re
 ## Building 1: Alias Play Studio (office_building.buildings.0)
 1. name: Alias Play Studio
 2. slug: alias-play-studio
-3. folders: alias_play_studio |
+3. folders: docs/alias_play_studio |
 
 ## Building 2: GOPOD System (office_building.buildings.1)
 1. name: GOPOD System

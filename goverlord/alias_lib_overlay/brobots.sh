@@ -2,10 +2,10 @@
 
 GOPOD_LOCAL_CONFIG_PATH="${GOPOD_LOCAL_CONFIG_PATH:-$HOME/.gopod_alias_lib/local_config.sh}"
 [ -f "$GOPOD_LOCAL_CONFIG_PATH" ] && . "$GOPOD_LOCAL_CONFIG_PATH"
-# where GOPOD is: GOPOD_REPO_ROOT in local_config.sh (gopod_paths.sh writes it), else here
-export GOPOD_REPO_ROOT="${GOPOD_REPO_ROOT:-$HOME/crushn8r_git/GOPOD}"
+# where GOPOD is: GOPOD_ROOT in local_config.sh (gopod_paths.sh writes it), else here
+export GOPOD_ROOT="${GOPOD_ROOT:-$HOME/crushn8r_git/GOPOD}"
 
-_GOPOD_NOTE_RUNNER_PATH="$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools/song_robots_001.py"
+_GOPOD_NOTE_RUNNER_PATH="$GOPOD_ROOT/goverlord/runtime/songs/tools/song_robots_001.py"
 
 _BROBOTS_WHEEL_WAKE_RELEASE_SETTLE_SECONDS=2.5
 _BROBOTS_WHEEL_WAKE_POST_REASSUME_SETTLE_SECONDS=0.5
@@ -188,8 +188,8 @@ pha0b() {
     return 1
   fi
 
-  local tools_dir="$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools"
-  local songs_dir="$GOPOD_REPO_ROOT/goverlord/runtime/songs"
+  local tools_dir="$GOPOD_ROOT/goverlord/runtime/songs/tools"
+  local songs_dir="$GOPOD_ROOT/goverlord/runtime/songs"
   local runner=""
   local env_prefix=""
   local song_dir_export=""
@@ -416,7 +416,7 @@ _pha0b_menu_key() {
 
 # pha0b_menu - the song menu pha0b opens
 pha0b_menu() {
-  local songs_dir="$GOPOD_REPO_ROOT/goverlord/runtime/songs"
+  local songs_dir="$GOPOD_ROOT/goverlord/runtime/songs"
 
   while true; do
   local -A dir_by_key=()
@@ -529,7 +529,7 @@ pha0b_menu() {
     return $pha0b_status
   fi
 
-  local tools_dir="$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools"
+  local tools_dir="$GOPOD_ROOT/goverlord/runtime/songs/tools"
   local song_dir="$songs_dir/$chosen_dir"
   local knobs_path
   knobs_path="$(python3 -c "
@@ -700,7 +700,7 @@ else:
 }
 
 _song_dir_by_id() {
-  python3 $GOPOD_REPO_ROOT/goverlord/runtime/songs/tools/song_folders_001.py "$1"
+  python3 $GOPOD_ROOT/goverlord/runtime/songs/tools/song_folders_001.py "$1"
 }
 _song_id_of_dir() {
   python3 -c 'import json,sys; print(json.load(open(sys.argv[1]+"/knobs.json")).get("song_id",""))' "$1" 2>/dev/null
@@ -708,7 +708,7 @@ _song_id_of_dir() {
 
 _score_song_dir() {
   local song="$1"
-  local songs_dir="$GOPOD_REPO_ROOT/goverlord/runtime/songs"
+  local songs_dir="$GOPOD_ROOT/goverlord/runtime/songs"
   case "$song" in
     bingo)   _song_dir_by_id brobots_bingo ;;
     nap)     _song_dir_by_id brobots_baby_robots_sleep ;;
@@ -727,7 +727,7 @@ score() {
   song_dir="$(_score_song_dir "$song")" || return 1
   local narrative_flag=""
   [ "$mode" = "narrative" ] && narrative_flag="--narrative"
-  ( cd "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools" && \
+  ( cd "$GOPOD_ROOT/goverlord/runtime/songs/tools" && \
     python3 print_song_score_001.py "$song_dir" $narrative_flag )
 }
 
@@ -747,7 +747,7 @@ score-save() {
     name_part="narrative"
   fi
   local out_file="$notation_dir/${song}_${name_part}_${ts}.txt"
-  ( cd "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools" && \
+  ( cd "$GOPOD_ROOT/goverlord/runtime/songs/tools" && \
     python3 print_song_score_001.py "$song_dir" $narrative_flag ) > "$out_file"
   echo "SCORE_SAVED $out_file"
 }
@@ -825,7 +825,7 @@ phcal() {
 
 # tempo-set - a song's tempo, walked through
 tempo-set() {
-  local songs_dir="$GOPOD_REPO_ROOT/goverlord/runtime/songs"
+  local songs_dir="$GOPOD_ROOT/goverlord/runtime/songs"
   local -a dir_array
   local i=1
   echo "TEMPO_SET songs on disk:"
@@ -870,7 +870,7 @@ tempo-set() {
       local step_ids
       step_ids="$(python3 -c "
 import sys
-sys.path.insert(0, __import__('os').environ['GOPOD_REPO_ROOT'] + '/goverlord/runtime/songs/tools')
+sys.path.insert(0, __import__('os').environ['GOPOD_ROOT'] + '/goverlord/runtime/songs/tools')
 from knobs_envelope_001 import load_knobs_envelope
 _, envelope = load_knobs_envelope('$songs_dir/$chosen_dir')
 for s in envelope.get('steps', []):
@@ -915,12 +915,12 @@ for s in envelope.get('steps', []):
   )
 }
 
-_ROBOT_SLEEP_DIRECT_BIN="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
+_ROBOT_SLEEP_DIRECT_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
 
-_ROBOT_INFO_DIRECT_BIN="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_info_001"
+_ROBOT_INFO_DIRECT_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_info_001"
 
-_CUBE_BLIP_DIRECT_BIN="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001"
-_CUBE_BLIP_DIRECT_SRC="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001.go"
+_CUBE_BLIP_DIRECT_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001"
+_CUBE_BLIP_DIRECT_SRC="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001.go"
 
 _GOPOD_SLEEP_FIRST_WAKE_SETTLE_SECONDS="${GOPOD_SLEEP_FIRST_WAKE_SETTLE_SECONDS:-3}"
 
@@ -931,7 +931,7 @@ label = sys.argv[1].upper()
 key = {"ESN01": "brobot_1", "ESN02": "brobot_2"}.get(label)
 out = sys.argv[1]
 if key:
-    for path, k in ((os.environ["GOPOD_REPO_ROOT"] + "/goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json", key), (os.path.expanduser("~/.gopod_esns.json"), label)):
+    for path, k in ((os.environ["GOPOD_ROOT"] + "/goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json", key), (os.path.expanduser("~/.gopod_esns.json"), label)):
         try:
             v = json.load(open(path)).get(k)
             if v and v != "no-brobot-2":
@@ -948,19 +948,19 @@ gobingo() {
     (
         cd $HOME/wire-pod || exit 1
 
-        $GOPOD_REPO_ROOT/goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/.venv/bin/python3 \
-            $GOPOD_REPO_ROOT/goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/bingo_reactor_001.py &
+        $GOPOD_ROOT/goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/.venv/bin/python3 \
+            $GOPOD_ROOT/goverlord/runtime/songs/01b_brobots_bingo_game/bingo_reactor/bingo_reactor_001.py &
         local reactor_pid=$!
         trap 'kill "$reactor_pid" 2>/dev/null' EXIT INT TERM
 
         WIREPOD_EX_TMP_PATH=$HOME/crushn8r_git/SDK/sources/vectorx/vectorfs/tmp \
         WIREPOD_EX_DATA_PATH=$HOME/crushn8r_git/SDK/sources/vectorx/vectorfs/data \
         WIREPOD_EX_NVM_PATH=$HOME/crushn8r_git/SDK/sources/vectorx/vectorfs/nvm \
-        $GOPOD_REPO_ROOT/goverlord/runtime/songs/01b_brobots_bingo_game/bin/vectorx-gobingo \
+        $GOPOD_ROOT/goverlord/runtime/songs/01b_brobots_bingo_game/bin/vectorx-gobingo \
             --serial "$(_gopod_robot_serial ESN01)" \
             --locale en-US \
             --speechText bingo \
-            --chat-file $GOPOD_REPO_ROOT/goverlord/runtime/room_mic/live_chat_messages.json \
+            --chat-file $GOPOD_ROOT/goverlord/runtime/room_mic/live_chat_messages.json \
             "$@"
     )
 }
@@ -969,7 +969,7 @@ gobingo() {
 gohockey() {
   local who="Brobot 1"
   [ "$1" = "2" ] && who="Brobot 2"
-  ~/miniforge3/envs/gopod-coral39/bin/python $GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py --player "$who"
+  ~/miniforge3/envs/gopod-coral39/bin/python $GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py --player "$who"
 }
 
 _gopod_robot_ip() {
@@ -1182,7 +1182,7 @@ _duo_reboot() {
     [ "$phase" = ready ] || { echo "duo-reboot: GOPOD not ready after 10 minutes (${phase:-not reached})"; return 1; }
     echo "Duo Reboot: playing (security sweep, both Brobots rebooted while the Cozmos sing, Brobots Ready)"
     ( [ -f "$HOME/.gopod_alias_lib/local_config.sh" ] && source "$HOME/.gopod_alias_lib/local_config.sh"
-      cd $GOPOD_REPO_ROOT/goverlord/runtime/songs/tools &&
+      cd $GOPOD_ROOT/goverlord/runtime/songs/tools &&
       GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1 GOPOD_CHAT_INTRO_SPOKEN=1 GOPOD_GOLDEN_SONG_ID=duo_reboot \
         python3 -u golden_song_runner_001.py < /dev/null > "$log" 2>&1 )
     local rc=$?
@@ -1207,10 +1207,10 @@ goinit() {
 }
 
 _GOPOD_HOCKEY_PY=~/miniforge3/envs/gopod-coral39/bin/python
-_GOPOD_HOCKEY=$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py
+_GOPOD_HOCKEY=$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_air_hockey.py
 _GOPOD_STAGE_DIR=~/crushn8r_git/gopod_notes/stage
-_GOPOD_VR_CORE=$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_core.py
-_GOPOD_VR_STAGE=$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_stage.py
+_GOPOD_VR_CORE=$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_core.py
+_GOPOD_VR_STAGE=$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/gopod_vr_stage.py
 
 # gosnap - one overhead picture of the stage
 gosnap() {
@@ -1317,11 +1317,11 @@ _robot_say() {
   fi
   [ "$out" = said ] && { unset "$gone"; echo "$1: said \"$2\""; } || { echo "$1: not said - ${out:-GOPOD not reached}"; return 1; }
 }
-_GOPOD_SCOUT_TOOLS="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts"
+_GOPOD_SCOUT_TOOLS="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/scouts"
 
 # Scouts (security guards): danger sound on Scout 1, then Scout 2
 scoutdanger() {
-  local w="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/sounds/danger-will-robinson.wav"
+  local w="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/sounds/danger-will-robinson.wav"
   python3 "$_GOPOD_SCOUT_TOOLS/scout_play.py" "$GOPOD_SCOUT_PNFH_HOST" "$w" && python3 "$_GOPOD_SCOUT_TOOLS/scout_play.py" "$GOPOD_SCOUT_PNFT_HOST" "$w"
 }
 
@@ -1344,7 +1344,7 @@ _cozmo_host() { [ "$1" = 1 ] && echo "$GOPOD_COZMO_GIT_REPO_HOST" || echo "$GOPO
 _cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ControlMaster=auto -o ControlPath=/tmp/gopod_cozmo_ssh_%C -o ControlPersist=600 -o ServerAliveInterval=5"
 # Each Cozmo's bridge keeps its stay-connected helper (cozmo_keep.py, GOPOD's own tool) - the
 # aliases go through it, so they never fight GOPOD for the Cozmo; no helper running, it connects itself.
-_cozmo_tool="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/cozmo_keep.py"
+_cozmo_tool="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/cozmo_keep.py"
 # a bridge that restarted leaves a dead shared connection behind: dropped, and tried once more
 _cozmo_put() { _cozmo_put_once "$1" || { ssh $_cozmo_ssh_opts -O exit "$1" 2>/dev/null; _cozmo_put_once "$1"; }; }
 _cozmo_put_once() { ssh $_cozmo_ssh_opts "$1" "mkdir -p .gopod_cozmo && cat > .gopod_cozmo/cozmo_keep.py.new && (cmp -s .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py && rm .gopod_cozmo/cozmo_keep.py.new || mv .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py)" < "$_cozmo_tool"; }
@@ -1507,7 +1507,7 @@ _cozmo_feed_lines() {
     fi
     rm -f "$hdr"
   done < <(python3 -c 'import json,sys; [print(k, v, sep="\t") for k, v in json.load(open(sys.argv[1]))["moves"]["explore"]["say"].items()]' \
-    "$GOPOD_REPO_ROOT/goverlord/runtime/songs/global_knobs.json")
+    "$GOPOD_ROOT/goverlord/runtime/songs/global_knobs.json")
 }
 # _cozmo_feed_voice <1|2> <bridge> - the hungry words to its bridge: voice/feed_<word>.wav (+ .mouth)
 _cozmo_feed_voice() {
@@ -1533,14 +1533,14 @@ m = json.load(open(sys.argv[1]))["moves"]["explore"]
 if sys.argv[2:]:
     print(m["feed_seconds"], m["meal_hours"], m["bites"], m["bites"] if sys.argv[2] == "meal" else m["feed_cubes"])
 else:
-    print(m["meal_hours"], m["bites"])' "$GOPOD_REPO_ROOT/goverlord/runtime/songs/global_knobs.json" "$@"
+    print(m["meal_hours"], m["bites"])' "$GOPOD_ROOT/goverlord/runtime/songs/global_knobs.json" "$@"
 }
 
 _cozmo_golden() {  # the wave call's "speed hold" for nod or arm
   python3 -c '
 import json, sys
 m = json.load(open(sys.argv[1]))["moves"][{"nod": "nod", "arm": "arm_cue"}[sys.argv[2]]]
-print(m["speed"], m["hold_seconds"])' "$GOPOD_REPO_ROOT/goverlord/runtime/songs/07_wave_call/knobs.json" "$1"
+print(m["speed"], m["hold_seconds"])' "$GOPOD_ROOT/goverlord/runtime/songs/07_wave_call/knobs.json" "$1"
 }
 
 _scout_step() {  # <1|2> <wake|audio|release|capture>
@@ -1576,7 +1576,7 @@ cozmos-rattle() {
   case "${1:-both}" in both|dizzy|sound) ;; *) echo "cozmos-rattle [dizzy|sound]"; return 1 ;; esac
   local n h
   for n in 1 2; do h="$(_cozmo_host "$n")"; _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || echo "Cozmo $n: its bridge isn't reached"; done
-  (cd "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools" && python3 -B - "${1:-both}" <<'COZMOS_RATTLE'
+  (cd "$GOPOD_ROOT/goverlord/runtime/songs/tools" && python3 -B - "${1:-both}" <<'COZMOS_RATTLE'
 import os, re, subprocess, sys, threading, time
 sys.path.insert(0, os.getcwd())
 import robot_commands_001 as rc
@@ -1620,14 +1620,14 @@ _stamped() {
 # the Cozmos, Blockly, Kokoro, Ollama and its models, SearXNG, the Edge TPU, WireOS on the Brobots), all reported,
 # then each update asked y/n and put on; look: report only.
 goupdates() {
-  python3 "$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/updates_check_001.py" $([ "$1" = look ] && echo --look)
+  python3 "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/updates_check_001.py" $([ "$1" = look ] && echo --look)
 }
 
 # wavecall [line-up] - the wave call (07_wave_call), live: the six robots nod 1 2 3 4 5 6 5 4 3 2 1, then lift
 # their arms the same way; a Scout flashes its IR light on its beats. Line-up: robot then position, left to right
 # (default 112233445566). The same run as "system-start wave-call" in the chat; "system-stop-runs" stops it.
 wavecall() {
-  GOPOD_LINEUP="${1:-112233445566}" bash "$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/start_wave_call_from_wirepod_intent_001.sh"
+  GOPOD_LINEUP="${1:-112233445566}" bash "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/start_wave_call_from_wirepod_intent_001.sh"
   echo "wave call started - its log: /tmp/wave_call_live.log"
 }
 
@@ -1636,7 +1636,7 @@ wavecall() {
 cubewave() { _stamped _cubewave "$@"; }
 _cubewave() {
   local knobs step pause rounds h1 h2 n1 n2 i r c on
-  knobs="$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["moves"]["cubewave"]; print(m["step_seconds"], m["pause_seconds"], m["rounds"])' "$GOPOD_REPO_ROOT/goverlord/runtime/songs/global_knobs.json")"
+  knobs="$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1]))["moves"]["cubewave"]; print(m["step_seconds"], m["pause_seconds"], m["rounds"])' "$GOPOD_ROOT/goverlord/runtime/songs/global_knobs.json")"
   read -r step pause rounds <<< "$knobs"; rounds="${1:-$rounds}"
   h1="$(_cozmo_host 1)"; h2="$(_cozmo_host 2)"
   _cozmo_put "$h1" 2>/dev/null && _cozmo_fresh "$h1"; _cozmo_put "$h2" 2>/dev/null && _cozmo_fresh "$h2"
@@ -1675,7 +1675,7 @@ import json, sys
 m = json.load(open(sys.argv[1]))["moves"]["explore"]
 h = int(sys.argv[2])
 print(m["meal_call"].replace("{time}", "%d%s" % (h % 12 or 12, "am" if h < 12 else "pm")).replace("{meal}", m["meal_names"][sys.argv[2]]))' \
-    "$GOPOD_REPO_ROOT/goverlord/runtime/songs/global_knobs.json" "$hour")" || return 1
+    "$GOPOD_ROOT/goverlord/runtime/songs/global_knobs.json" "$hour")" || return 1
   for n in $who; do
     _robot_say "Cozmo $n" "$line"
     "cozmo$n" meal || return 1
@@ -1687,7 +1687,7 @@ feedwords() {
   local n word text
   for n in 1 2; do
     while IFS=$'\t' read -r word text; do _robot_say "Cozmo $n" "$text"; done < <(python3 -c 'import json,sys; [print(k, v, sep="\t") for k, v in json.load(open(sys.argv[1]))["moves"]["explore"]["say"].items()]' \
-      "$GOPOD_REPO_ROOT/goverlord/runtime/songs/global_knobs.json")
+      "$GOPOD_ROOT/goverlord/runtime/songs/global_knobs.json")
   done
 }
 
@@ -1704,7 +1704,7 @@ _vcube() {  # <1|2> [mode]
 }
 # gohome - the Brobots go back to their chargers by themselves (Vector's own dock move; it works best with
 # the charger in sight): gohome [1|2]; "gohome off [1|2]" drives off it.
-_GOPOD_CHARGER_BIN="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_charger_001"
+_GOPOD_CHARGER_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_charger_001"
 gohome() {
   local move=on which="1 2" n out w
   for w in "$@"; do case "$w" in 1|2) which="$w" ;; on|off) move="$w" ;; *) echo "gohome [1|2] - or gohome off [1|2]"; return 1 ;; esac; done
@@ -1723,7 +1723,7 @@ gohome() {
 # robots-all-sleep [hours] - every robot captured first (robots-all capture), then to sleep: the Brobots in Vector's own sleep on their chargers (his
 # sleepy eyes peeking), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
 # the Cozmos head down, eyes shut. The Scouts have no sleep of their own; they stay as they are.
-_GOPOD_SLEEP_BIN="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
+_GOPOD_SLEEP_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
 _GOPOD_SLEEP_DIR="/tmp/gopod_sleep_all"
 _gopod_sleep_tool() {  # the sleep tool, built again when its source is newer
   [ "$_GOPOD_SLEEP_BIN" -nt "$_GOPOD_SLEEP_BIN.go" ] || bash "${_GOPOD_SLEEP_BIN%/chipper/*}/build_direct_sdk_tool.sh" direct_sdk_robot_sleep_001 >/dev/null || return 1
@@ -1777,7 +1777,7 @@ _robots() {  # <body|all> <capture|release>
     [ "$only" = all ] || [ "${body,,}" = "$only" ] || continue
     if declare -F "_robot_profile_${body,,}" >/dev/null; then "_robot_profile_${body,,}" "$act" "$n"
     else echo "$body $n: no profile for a $body yet - left"; fi
-  done < <(cd "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools" && python3 -c '
+  done < <(cd "$GOPOD_ROOT/goverlord/runtime/songs/tools" && python3 -c '
 import robot_commands_001 as rc
 for b in rc.robots(): print(b["body"], b["robot"].split()[-1])')
 }
@@ -1884,7 +1884,7 @@ t95find() { bash "$HOME/.gopod_alias_lib/t95/t95_find.sh"; }
 t95make() { sudo bash "$HOME/.gopod_alias_lib/t95/t95_image.sh" make; }
 t95write() { sudo bash "$HOME/.gopod_alias_lib/t95/t95_image.sh" write "$@"; }
 # robots - who has which robot today; robots "arm lift" - who would do it; robots "arm lift" --live - do it
-robots() { python3 "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools/robot_commands_001.py" "$@"; }
+robots() { python3 "$GOPOD_ROOT/goverlord/runtime/songs/tools/robot_commands_001.py" "$@"; }
 
 # Without Claude: gotodo shows the list; gofinish puts the waiting update on this Jetson ("gofinish check" only looks).
 gotodo() { cat "$(ls "$HOME"/crushn8r_git/gopod_notes/SUBPROJECTS_*.md | sort | tail -1)"; }  # the one list: the newest sub-projects file

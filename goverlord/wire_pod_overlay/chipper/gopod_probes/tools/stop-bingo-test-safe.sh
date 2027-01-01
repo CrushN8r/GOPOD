@@ -15,7 +15,7 @@ if [ "$(id -u)" = "0" ]; then
     exec runuser -u "$GOPOD_OWNER" -- "$0" "$@"
 fi
 export HOME="$GOPOD_OWNER_HOME"
-chipper="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper"
+chipper="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper"
 settings=$chipper/webroot/gopod_settings
 # The settings folder, read as one (gopod_settings_folder.go).
 read -r request wait_s < <(python3 -c "import json,glob,sys; m={}; [m.update(json.load(open(f))) for f in sorted(glob.glob(sys.argv[1]+'/*.json'))]; s=m['song_stop']; print(s['request_file'], s['wait_seconds'])" "$settings")

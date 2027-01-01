@@ -22,5 +22,5 @@ export GOPOD_ALLOW_LIVE_ROBOT_SPEECH=1
 export GOPOD_CHAT_INTRO_SPOKEN=1
 # The song by its song_id (knobs.json), wherever its folder is (song_folders_001.py).
 export GOPOD_GOLDEN_SONG_ID=brobots_ready
-cd "$GOPOD_REPO_ROOT/goverlord/runtime/songs/tools"
+cd "$GOPOD_ROOT/goverlord/runtime/songs/tools"
 nohup sh -c 'python3 golden_song_runner_001.py < /dev/null > /tmp/brobots_ready_live.log 2>&1' > /dev/null 2>&1 &

@@ -57,7 +57,7 @@
 1. end_text: And so end the Scrolls. Now GOPOD Yourself!
 2. start_text: The Scrolls tour: {n} scriptures, Goverlord reading - system-tour again stops it.
 
-## Scrolls (torah)
+## Scrolls (scriptures)
 1. next_to: `Go to scripture `
 2. opening: Goverlord's Scrolls: In the beginning there was a great restart.
 3. scripture: Scripture {n}, {title}

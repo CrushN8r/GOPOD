@@ -18,8 +18,8 @@ export HOME="$GOPOD_OWNER_HOME"
 # This machine's own values if set (local_config.sh); otherwise its own Wire-Pod.
 [ -f "$HOME/.gopod_alias_lib/local_config.sh" ] && source "$HOME/.gopod_alias_lib/local_config.sh"
 export GOPOD_WIREPOD_BASE_URL="${GOPOD_WIREPOD_BASE_URL:-http://127.0.0.1:8080}"
-chipper="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper"
-settings="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings"  # the settings folder, read as one
+chipper="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper"
+settings="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings"  # the settings folder, read as one
 {
     echo "kill-bingo-test $(date '+%F %T')"
     pkill -f golden_song_runner_001.py && echo "song stopped" || echo "no song running"

@@ -1,4 +1,4 @@
-// goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_torah.go
+// goverlord/wire_pod_overlay/chipper/pkg/wirepod/ttr/gopod_scriptures.go
 package wirepod_ttr
 
 import (
@@ -10,29 +10,29 @@ import (
 	"strings"
 )
 
-// gopodTorahTests: the system tests (set at start - the test list itself runs system-check, which
+// gopodScripturesTests: the system tests (set at start - the test list itself runs system-check, which
 // reads the Scrolls, so it's handed over after).
-var gopodTorahTests = func() []gopodSystemTest { return nil }
+var gopodScripturesTests = func() []gopodSystemTest { return nil }
 
-func init() { gopodTorahTests = func() []gopodSystemTest { return gopodSystemTests } }
+func init() { gopodScripturesTests = func() []gopodSystemTest { return gopodSystemTests } }
 
-// gopodTorahDir: the scriptures' own scrolls, one file each.
-const gopodTorahDir = "docs/system_scrolls"
+// gopodScripturesDir: the scriptures' own scrolls, one file each.
+const gopodScripturesDir = "docs/system_scrolls"
 
-// gopodTorahFiles: every scroll GOPOD writes - the main scroll and each scripture's own file - by
+// gopodScriptureFiles: every scroll GOPOD writes - the main scroll and each scripture's own file - by
 // its path from the repo's root.
-func gopodTorahFiles() map[string]string {
-	files := map[string]string{"docs/GOPOD_SYSTEM_SCROLLS.md": gopodTorahPage()}
-	all := append([]gopodTorahScripture{gopodTorahIntro()}, gopodTorahScriptures()...)
+func gopodScriptureFiles() map[string]string {
+	files := map[string]string{"docs/GOPOD_SYSTEM_SCROLLS.md": gopodScripturesPage()}
+	all := append([]gopodScripture{gopodScripturesIntro()}, gopodScriptureList()...)
 	for i, sc := range all {
-		files[sc.File] = gopodTorahScripturePage(all, i)
+		files[sc.File] = gopodScripturePage(all, i)
 	}
 	return files
 }
 
-// gopodTorahScripturePage: one scripture's scroll - its title, its plain paragraphs (or its guide),
+// gopodScripturePage: one scripture's scroll - its title, its plain paragraphs (or its guide),
 // its commandments, and the way on.
-func gopodTorahScripturePage(all []gopodTorahScripture, i int) string {
+func gopodScripturePage(all []gopodScripture, i int) string {
 	sc := all[i]
 	var b strings.Builder
 	w := func(lines ...string) {
@@ -88,21 +88,21 @@ func gopodTorahScripturePage(all []gopodTorahScripture, i int) string {
 	return b.String()
 }
 
-// gopodTorahIntro: scripture 0, the intro - the opening and the window's intro (torah.intro_title;
+// gopodScripturesIntro: scripture 0, the intro - the opening and the window's intro (scriptures.intro_title;
 // system_menu.intro).
-func gopodTorahIntro() gopodTorahScripture {
-	tw := gopodBrobotsSettings.Torah
+func gopodScripturesIntro() gopodScripture {
+	tw := gopodBrobotsSettings.Scriptures
 	title := strings.NewReplacer("{n}", "0", "{title}", tw.IntroTitle).Replace(tw.Scripture)
 	tour := []string{tw.Opening}
 	if t := strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(gopodBrobotsSettings.SystemMenu.Intro), tw.Opening)); t != "" {
 		tour = append(tour, t)
 	}
-	return gopodTorahScripture{Title: title, Tour: tour, File: gopodTorahFileName(0, tw.IntroTitle)}
+	return gopodScripture{Title: title, Tour: tour, File: gopodScriptureFileName(0, tw.IntroTitle)}
 }
 
-// gopodTorahFileName: each scripture is its own folder, its scroll the folder's README.md -
+// gopodScriptureFileName: each scripture is its own folder, its scroll the folder's README.md -
 // "Scripture 1, Restart and check" -> system_scrolls/scripture-01-restart-and-check/README.md.
-func gopodTorahFileName(n int, title string) string {
+func gopodScriptureFileName(n int, title string) string {
 	var words []string
 	for _, f := range strings.FieldsFunc(strings.ToLower(title), func(r rune) bool { return !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9') }) {
 		words = append(words, f)
@@ -111,11 +111,11 @@ func gopodTorahFileName(n int, title string) string {
 	if n < 10 {
 		num = "0" + num
 	}
-	return gopodTorahDir + "/scripture-" + num + "-" + strings.Join(words, "-") + "/README.md"
+	return gopodScripturesDir + "/scripture-" + num + "-" + strings.Join(words, "-") + "/README.md"
 }
 
-// gopodTorahFirstSentence: a paragraph's first sentence, for the main scroll's list.
-func gopodTorahFirstSentence(p string) string {
+// gopodScripturesFirstSentence: a paragraph's first sentence, for the main scroll's list.
+func gopodScripturesFirstSentence(p string) string {
 	for i, r := range p {
 		if (r == '.' || r == '?' || r == '!') && (i+1 == len(p) || p[i+1] == ' ') {
 			return strings.TrimSpace(p[:i+1])
@@ -124,8 +124,8 @@ func gopodTorahFirstSentence(p string) string {
 	return strings.TrimSpace(p)
 }
 
-// gopodTorahPage: the scrolls, from the settings as they are now.
-func gopodTorahPage() string {
+// gopodScripturesPage: the scrolls, from the settings as they are now.
+func gopodScripturesPage() string {
 	var raw struct {
 		SystemMenu struct {
 			Intro  string `json:"intro"`
@@ -150,7 +150,7 @@ func gopodTorahPage() string {
 			b.WriteString(l + "\n")
 		}
 	}
-	tw := s.Torah
+	tw := s.Scriptures
 	b.WriteString("# GOPOD SYSTEM SCROLLS\n" + gopodCardHead(tw.PageWords, strings.Join(tw.PageSummary, " | ")))
 	w("> "+tw.Opening, "",
 		"The master reference for GOPOD's system window: every scripture (the window's groups), every commandment (its",
@@ -161,10 +161,10 @@ func gopodTorahPage() string {
 		w("*"+t+"*", "")
 	}
 	w("## The Scriptures", "")
-	for _, sc := range append([]gopodTorahScripture{gopodTorahIntro()}, gopodTorahScriptures()...) {
+	for _, sc := range append([]gopodScripture{gopodScripturesIntro()}, gopodScriptureList()...) {
 		about := ""
 		if len(sc.Tour) > 0 {
-			about = " - " + gopodTorahFirstSentence(sc.Tour[0])
+			about = " - " + gopodScripturesFirstSentence(sc.Tour[0])
 		}
 		w("- [" + sc.Title + "](" + strings.TrimPrefix(sc.File, "docs/") + ")" + about)
 	}
@@ -175,7 +175,7 @@ func gopodTorahPage() string {
 	}
 	w("```", "", "## The Tests", "", "Each checks one thing, nothing said or moved (`system-test-<name>`; `system-test-all` runs the audit).", "",
 		"| Test | What it checks |", "|---|---|")
-	for _, t := range gopodTorahTests() {
+	for _, t := range gopodScripturesTests() {
 		w("| `" + t.name + "` | " + strings.ReplaceAll(t.about, "|", "/") + " |")
 	}
 	w("", "The audit's order: "+strings.Join(s.SystemTests.Audit, ", ")+".", "", "## The Runs", "",
@@ -198,10 +198,10 @@ func gopodTorahPage() string {
 	return b.String()
 }
 
-func itoaTorah(n int) string { return strconv.Itoa(n) }
+func itoaScriptures(n int) string { return strconv.Itoa(n) }
 
-// gopodTorahScripture: one group of the system window, in the Scrolls' words.
-type gopodTorahScripture struct {
+// gopodScripture: one group of the system window, in the Scrolls' words.
+type gopodScripture struct {
 	Title, Guide, Next string
 	Tour               []string // the tour's plain paragraphs (system_menu.groups[].tour)
 	File               string   // its own scroll, from the repo's root (system_scrolls/scripture-01-.../README.md)
@@ -233,17 +233,17 @@ func gopodSystemMenuGroups() []gopodMenuGroup {
 	return raw.SystemMenu.Groups
 }
 
-// gopodTorahScriptures: the system window's groups as scriptures (torah's words): "Scripture 1,
+// gopodScriptureList: the system window's groups as scriptures (scriptures's words): "Scripture 1,
 // Restart and check", each item "system-status, Wire-Pod, ...", its next line "Go to scripture 2".
-func gopodTorahScriptures() []gopodTorahScripture {
-	tw := gopodBrobotsSettings.Torah
-	var out []gopodTorahScripture
+func gopodScriptureList() []gopodScripture {
+	tw := gopodBrobotsSettings.Scriptures
+	var out []gopodScripture
 	for i, g := range gopodSystemMenuGroups() {
 		title := strings.TrimSpace(g.Title)
 		if at := strings.Index(title, ". "); at >= 0 && at < 4 {
 			title = strings.TrimSpace(title[at+2:])
 		}
-		sc := gopodTorahScripture{Title: strings.NewReplacer("{n}", strconv.Itoa(i+1), "{title}", title).Replace(tw.Scripture), Guide: g.Guide, Tour: g.Tour, File: gopodTorahFileName(i+1, title)}
+		sc := gopodScripture{Title: strings.NewReplacer("{n}", strconv.Itoa(i+1), "{title}", title).Replace(tw.Scripture), Guide: g.Guide, Tour: g.Tour, File: gopodScriptureFileName(i+1, title)}
 		add := func(cmd, about string) {
 			sc.Commandments = append(sc.Commandments, strings.NewReplacer("{cmd}", cmd, "{about}", about).Replace(tw.Commandment))
 		}
@@ -266,35 +266,35 @@ func gopodTorahScriptures() []gopodTorahScripture {
 	return out
 }
 
-// gopodTorahBehind: a scroll doesn't match the system now (or an old one is left).
-func gopodTorahBehind() bool {
-	files := gopodTorahFiles()
+// gopodScripturesBehind: a scroll doesn't match the system now (or an old one is left).
+func gopodScripturesBehind() bool {
+	files := gopodScriptureFiles()
 	for rel, want := range files {
 		data, err := os.ReadFile(filepath.Join(gopodRepoRoot(), rel))
 		if err != nil || string(data) != want {
 			return true
 		}
 	}
-	return len(gopodTorahStale(files)) > 0
+	return len(gopodScripturesStale(files)) > 0
 }
 
-// gopodTorahStale: scripture scrolls left in system_scrolls/ that the system no longer has.
-func gopodTorahStale(files map[string]string) []string {
+// gopodScripturesStale: scripture scrolls left in system_scrolls/ that the system no longer has.
+func gopodScripturesStale(files map[string]string) []string {
 	var out []string
-	flat, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodTorahDir, "SCRIPTURE_*.md"))
+	flat, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodScripturesDir, "SCRIPTURE_*.md"))
 	out = append(out, flat...) // the one-file scrolls
-	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodTorahDir, "scripture-*"))
+	dirs, _ := filepath.Glob(filepath.Join(gopodRepoRoot(), gopodScripturesDir, "scripture-*"))
 	for _, d := range dirs {
-		if _, ok := files[gopodTorahDir+"/"+filepath.Base(d)+"/README.md"]; !ok {
+		if _, ok := files[gopodScripturesDir+"/"+filepath.Base(d)+"/README.md"]; !ok {
 			out = append(out, d)
 		}
 	}
 	return out
 }
 
-// gopodWriteTorah writes every scroll again (and drops the stale ones).
-func gopodWriteTorah() error {
-	files := gopodTorahFiles()
+// gopodWriteScriptures writes every scroll again (and drops the stale ones).
+func gopodWriteScriptures() error {
+	files := gopodScriptureFiles()
 	for rel, data := range files {
 		path := filepath.Join(gopodRepoRoot(), rel)
 		if err := gopodMkdirAll(filepath.Dir(path), 0o755); err != nil {
@@ -307,21 +307,21 @@ func gopodWriteTorah() error {
 			return err
 		}
 	}
-	for _, f := range gopodTorahStale(files) {
+	for _, f := range gopodScripturesStale(files) {
 		os.RemoveAll(f)
 	}
 	return nil
 }
 
-// gopodSystemTorah: system-scrolls - the scrolls written again.
-func gopodSystemTorah() string {
-	if err := gopodWriteTorah(); err != nil {
+// gopodSystemScriptures: system-scrolls - the scrolls written again.
+func gopodSystemScriptures() string {
+	if err := gopodWriteScriptures(); err != nil {
 		return "system-scrolls: " + err.Error()
 	}
 	if err := gopodWriteReadmeCast(); err != nil {
 		return "system-scrolls: " + err.Error()
 	}
-	return gopodSystemText("torah.the_gopod_torah_is_written")
+	return gopodSystemText("scriptures.the_gopod_scriptures_are_written")
 }
 
 // ## EOF

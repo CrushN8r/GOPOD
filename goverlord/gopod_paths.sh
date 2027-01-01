@@ -3,7 +3,7 @@
 #
 # GOPOD works out its own folder and your home folder by itself (gopod_here.sh).
 # This lists the folders outside GOPOD that it looks for, and saves where your
-# GOPOD is for the terminal aliases (GOPOD_REPO_ROOT in
+# GOPOD is for the terminal aliases (GOPOD_ROOT in
 # ~/.gopod_alias_lib/local_config.sh).
 #
 # Usage:
@@ -19,11 +19,11 @@ case "${1:-}" in
   *) echo "gopod_paths: unknown option $1 (try --help)" >&2; exit 2 ;;
 esac
 
-echo "GOPOD folder : $GOPOD_REPO_ROOT"
+echo "GOPOD folder : $GOPOD_ROOT"
 echo "Your home    : $GOPOD_OWNER_HOME"
 echo
 echo "Folders outside GOPOD that it looks for:"
-cd "$GOPOD_REPO_ROOT"
+cd "$GOPOD_ROOT"
 grep -rhoE --include='*.sh' --include='*.json' --include='*.py' '("~|"\$HOME|\$\{HOME\}|Path\.home\(\) / ")/?[A-Za-z0-9._@+-]+(/[A-Za-z0-9._@+-]+){0,4}' goverlord \
   | sed -E 's#^("~|"\$HOME|\$\{HOME\}|Path\.home\(\) / ")/?##; s#^wire-pod/.*#wire-pod#; s#[/.]+$##' \
   | grep -v '^crushn8r_git/GOPOD' | sort -u \
@@ -40,7 +40,7 @@ if [ "$APPLY" -ne 1 ]; then
 fi
 CONF="$GOPOD_OWNER_HOME/.gopod_alias_lib/local_config.sh"
 mkdir -p "$(dirname "$CONF")"; touch "$CONF"
-sed -i '/^\(export \)\?GOPOD_REPO_ROOT=/d' "$CONF"
-printf 'export GOPOD_REPO_ROOT=%q\n' "$GOPOD_REPO_ROOT" >> "$CONF"
-echo "GOPOD_PATHS_DONE the aliases now use $GOPOD_REPO_ROOT"
+sed -i '/^\(export \)\?GOPOD_ROOT=/d' "$CONF"
+printf 'export GOPOD_ROOT=%q\n' "$GOPOD_ROOT" >> "$CONF"
+echo "GOPOD_PATHS_DONE the aliases now use $GOPOD_ROOT"
 echo "Next: GOPOD_YOURSELF.md, step 4."

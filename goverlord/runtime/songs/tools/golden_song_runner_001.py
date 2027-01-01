@@ -23,7 +23,7 @@ import robot_commands_001 as robot_commands
 
 RUNNER_PATH = Path(__file__).resolve().parent / "song_robots_001.py"
 CONTROL_SONG_RUNNER_PATH = Path(__file__).resolve().parent / "run_robot_control_song_001.py"
-SONGS_DIR = Path(os.getenv("GOPOD_REPO_ROOT") or Path(__file__).resolve().parents[4]).expanduser() / "goverlord" / "runtime" / "songs"
+SONGS_DIR = Path(os.getenv("GOPOD_ROOT") or Path(__file__).resolve().parents[4]).expanduser() / "goverlord" / "runtime" / "songs"
 
 GOLDEN_SONG_DIR_ENV = "GOPOD_GOLDEN_SONG_DIR"
 GOLDEN_SONG_ID_ENV = "GOPOD_GOLDEN_SONG_ID"
