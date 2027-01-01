@@ -7,6 +7,7 @@ import (
 	sdk_wrapper "github.com/fforchino/vector-go-sdk/pkg/sdk-wrapper"
 	"github.com/fforchino/vector-go-sdk/pkg/vectorpb"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 	"vectorx/pkg/intents"
@@ -28,7 +29,7 @@ func main() {
 	flag.BoolVar(&silent, "silent", false, "Suppress all robot speech (rattle and screen-display unaffected).")
 	var chatFile string
 	flag.StringVar(&chatFile, "chat-file",
-		"/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/room_mic/live_chat_messages.json",
+		filepath.Join(os.Getenv("GOPOD_REPO_ROOT"), "goverlord/runtime/room_mic/live_chat_messages.json"),
 		"Absolute path to live_chat_messages.json. Default: the room mic's chat file (runtime/room_mic/config/paths.json).")
 	var pauseForTouch bool
 	flag.BoolVar(&pauseForTouch, "pause-for-touch", false, "Wait for a fresh backpack touch before every draw instead of auto-drawing every 3 seconds after the first touch.")

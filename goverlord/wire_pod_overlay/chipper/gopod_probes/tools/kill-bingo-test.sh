@@ -10,14 +10,16 @@
 # 3. hands both Brobots back to Wire-Pod (release behavior control), so neither
 #    stays frozen under the song's hold.
 # Output: /tmp/kill_bingo_test.log
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../../../gopod_here.sh"
 if [ "$(id -u)" = "0" ]; then
-    exec runuser -u goverlord -- "$0" "$@"
+    exec runuser -u "$GOPOD_OWNER" -- "$0" "$@"
 fi
+export HOME="$GOPOD_OWNER_HOME"
 # This machine's own values if set (local_config.sh); otherwise its own Wire-Pod.
-[ -f /home/goverlord/.gopod_alias_lib/local_config.sh ] && source /home/goverlord/.gopod_alias_lib/local_config.sh
+[ -f "$HOME/.gopod_alias_lib/local_config.sh" ] && source "$HOME/.gopod_alias_lib/local_config.sh"
 export GOPOD_WIREPOD_BASE_URL="${GOPOD_WIREPOD_BASE_URL:-http://127.0.0.1:8080}"
-chipper=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper
-settings=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings  # the settings folder, read as one
+chipper="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper"
+settings="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings"  # the settings folder, read as one
 {
     echo "kill-bingo-test $(date '+%F %T')"
     pkill -f golden_song_runner_001.py && echo "song stopped" || echo "no song running"

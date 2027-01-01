@@ -1,7 +1,7 @@
 {
   "reporter_voices": {
     "role": "Reporter Voice",
-    "python": "/home/goverlord/gopod_tts/engines/kokoro_82m_001/venv/bin/python3",
+    "python": "~/gopod_tts/engines/kokoro_82m_001/venv/bin/python3",
     "worker": "gopod_probes/tools/gopod_reporter_voice_worker.py",
     "audio_folder": "gopod_reporter_audio",
     "system_voice": "bm_george",
@@ -18,7 +18,7 @@
       }
     },
     "speed": 0.98,
-    "hf_home": "/home/goverlord/.cache/huggingface",
+    "hf_home": "~/.cache/huggingface",
     "system_say_role": "Goverlord Says",
     "song_audio_role": "Song Audio",
     "narrator_role": "Narrator",

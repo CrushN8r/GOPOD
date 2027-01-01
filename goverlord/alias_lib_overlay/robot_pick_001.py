@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Robot-picker v1 - reassigns a single step's `speaker` field between brobot_1/brobot_2, writing through the same proven load/mutate/write path phcal_apply_001.py uses: the shared knobs_envelope_001.load_knobs_envelope() resolver (dirty zKnobs.json-over-clean knobs.json, whole-file read), then a whole-file json.dump(indent=2) back."""
+import os
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools")
+GOPOD = os.path.expanduser(os.getenv("GOPOD_REPO_ROOT", "~/crushn8r_git/GOPOD"))
+sys.path.insert(0, GOPOD + "/goverlord/runtime/songs/tools")
 from knobs_envelope_001 import load_knobs_envelope, save_knobs_envelope
 
 VALID_SPEAKERS = ("brobot_1", "brobot_2")

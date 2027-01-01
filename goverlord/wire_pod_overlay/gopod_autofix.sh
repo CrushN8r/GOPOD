@@ -9,7 +9,7 @@
 set -u
 R="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 O="$R/goverlord/wire_pod_overlay"; C="$O/chipper"
-W="${GOPOD_WIREPOD_DIR:-/home/goverlord/wire-pod}"; B="$W/chipper/chipper"
+W="${GOPOD_WIREPOD_DIR:-$HOME/wire-pod}"; B="$W/chipper/chipper"
 BR=claude/magical-fermat-2dbhdj
 F=0; FIXED=0
 ok(){ echo "OK   $*"; }; bad(){ echo "FAIL $*"; F=$((F+1)); }

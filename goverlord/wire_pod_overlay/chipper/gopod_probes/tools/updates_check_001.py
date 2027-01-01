@@ -180,7 +180,7 @@ def ssh_machines():
 OTHER_LOOK = r"""for d in ~/GOPOD ~/crushn8r_git/GOPOD; do [ -f $d/goverlord/gopod_paths.sh ] && break; d=; done
 [ -n "$d" ] || { echo none; exit; }
 cd $d; git fetch -q 2>/dev/null; b=$(git rev-list --count HEAD..@{u} 2>/dev/null)
-other=$(git diff | grep '^[-+]' | grep -v '^[-+][-+]' | grep -vc "$HOME\|/home/goverlord\|GOPOD")
+other=$(git diff | grep '^[-+]' | grep -v '^[-+][-+]' | grep -vc "/home/\|$HOME\|GOPOD")
 echo "$d ${b:-?} $other" """
 OTHER_UPDATE = "cd {d} && git checkout -- . && git pull -q --ff-only && bash goverlord/gopod_paths.sh --apply | tail -1"
 

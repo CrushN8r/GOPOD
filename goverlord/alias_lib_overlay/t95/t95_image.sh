@@ -7,7 +7,7 @@
 # make only reads the card: its start-up area (first 16 MB) as-is, and the files of BOOT and ROOTFS.
 # write rebuilds a card with the same names and IDs, ROOTFS filling the card (8 GB or more).
 set -euo pipefail
-DIR=/home/goverlord/t95_images
+ME="${SUDO_USER:-$USER}"; DIR="$(getent passwd "$ME" | cut -d: -f6)/t95_images"
 [ "$(id -u)" = 0 ] || { echo "Run it with sudo."; exit 1; }
 cd /
 
@@ -49,7 +49,7 @@ make)
     echo "p1_size=$(cat /sys/class/block/$(basename "$p1")/size)"
     echo "p2_start=$(cat /sys/class/block/$(basename "$p2")/start)"; } > "$out/card.txt"
   (cd "$out" && sha256sum boot_area.bin boot.tar.zst rootfs.tar.zst > sha256.txt)
-  chown -R goverlord:goverlord "$out"
+  chown -R "$ME:" "$out"
   echo "IMAGE_OK $out ($(du -sh "$out" | cut -f1)) - the card was only read, not changed"
   ;;
 write)

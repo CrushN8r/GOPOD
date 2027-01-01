@@ -8,10 +8,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API_CONFIG_PATH = Path(
-    os.getenv("GOPOD_WIREPOD_CHIPPER_ROOT", "/home/goverlord/wire-pod/chipper")
+    os.getenv("GOPOD_WIREPOD_CHIPPER_ROOT", Path.home() / "wire-pod/chipper")
 ) / "apiConfig.json"
 JDOCS_PATH = Path(
-    os.getenv("GOPOD_WIREPOD_CHIPPER_ROOT", "/home/goverlord/wire-pod/chipper")
+    os.getenv("GOPOD_WIREPOD_CHIPPER_ROOT", Path.home() / "wire-pod/chipper")
 ) / "jdocs" / "jdocs.json"
 LOCATION = "Windsor,ON,CA"  # weather.go's own documented geocode format: city,state code,country code
 EXPECTED_PROVIDER = "openweathermap.org"
@@ -213,7 +213,7 @@ def gopod_robot_serial(label):
     key = {"ESN01": "brobot_1", "ESN02": "brobot_2"}.get(str(label).upper())
     if not key:
         return label
-    now = "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json"
+    now = Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json"
     for path, k in ((now, key), (os.path.expanduser("~/.gopod_esns.json"), str(label).upper())):
         try:
             with open(path) as f:

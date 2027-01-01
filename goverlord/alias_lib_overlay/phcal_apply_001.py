@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """."""
+import os
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools")
+GOPOD = os.path.expanduser(os.getenv("GOPOD_REPO_ROOT", "~/crushn8r_git/GOPOD"))
+sys.path.insert(0, GOPOD + "/goverlord/runtime/songs/tools")
 from knobs_envelope_001 import load_knobs_envelope, save_knobs_envelope
 
-LAST_PATH = Path("/home/goverlord/.gopod_alias_lib/phcal_last.json")
+LAST_PATH = Path.home() / (".gopod_alias_lib/phcal_last.json")
 DEFAULT_KNOBS_PATH = Path(
-    "/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/brobots_bingo/knobs.json"
+    GOPOD + "/goverlord/runtime/songs/brobots_bingo/knobs.json"
 )
 
 NOTE_TO_PRIMITIVE = {

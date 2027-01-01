@@ -139,8 +139,8 @@ stock Wire-Pod.
 git clone https://github.com/CrushN8r/GOPOD ~/GOPOD
 ```
 
-GOPOD's files carry the author's paths (`/home/goverlord/...`). One script swaps them for yours.
-Look first, then apply:
+GOPOD works out its own folder and your home folder. One script checks what's on your machine, and
+tells the terminal aliases where your GOPOD is. Look first, then apply:
 
 ```bash
 bash ~/GOPOD/goverlord/gopod_paths.sh
@@ -153,7 +153,7 @@ bash ~/GOPOD/goverlord/gopod_paths.sh --apply
 The first run also lists every path **outside** GOPOD's folder that GOPOD looks for, marked `ok`
 or `MISSING`. Step 5 tells you which ones you need.
 
-**Done when:** a second run says `no author paths left - already done`.
+**Done when:** the second command says `GOPOD_PATHS_DONE`.
 
 ### Step 4: Name your Brobots
 
@@ -366,7 +366,7 @@ Rules for the AI:
 
 - Don't edit files in `~/wire-pod`. GOPOD changes Wire-Pod only through its overlay build and one
   `source` line (WIRED-POD.md, ["Stay thin"](WIRED-POD.md#2-stay-thin-how-gopod-touches-wire-pod)).
-- Run `goverlord/gopod_paths.sh` instead of hand-editing paths.
+- `goverlord/gopod_paths.sh` shows which outside folders GOPOD finds on your machine.
 - Robot serials go in the settings file or `~/.gopod_esns.json`, never in code.
 - Never commit or share `apiConfig.json`, `jdocs/`, `certs/` or `sessions/`: keys, robot tokens
   and conversations.

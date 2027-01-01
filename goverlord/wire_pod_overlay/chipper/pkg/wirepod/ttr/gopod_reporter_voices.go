@@ -73,9 +73,9 @@ func GopodReporterVoicesStart() {
 		if !filepath.IsAbs(worker) {
 			worker = filepath.Join(gopodChipperRoot(), worker)
 		}
-		cmd := gopodAsOperator(exec.Command(rv.Python, worker))
+		cmd := gopodAsOperator(exec.Command(gopodHomePath(rv.Python), worker))
 		if rv.HFHome != "" {
-			cmd.Env = append(cmd.Env, "HF_HOME="+rv.HFHome)
+			cmd.Env = append(cmd.Env, "HF_HOME="+gopodHomePath(rv.HFHome))
 		}
 		stdin, err1 := cmd.StdinPipe()
 		stdout, err2 := cmd.StdoutPipe()

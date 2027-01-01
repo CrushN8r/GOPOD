@@ -10,10 +10,12 @@
 #    kill-bingo-test.sh.
 # Runs in the background so Wire-Pod returns at once.
 # Output: /tmp/stop_bingo_test_safe.log
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../../../gopod_here.sh"
 if [ "$(id -u)" = "0" ]; then
-    exec runuser -u goverlord -- "$0" "$@"
+    exec runuser -u "$GOPOD_OWNER" -- "$0" "$@"
 fi
-chipper=/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper
+export HOME="$GOPOD_OWNER_HOME"
+chipper="$GOPOD_REPO_ROOT/goverlord/wire_pod_overlay/chipper"
 settings=$chipper/webroot/gopod_settings
 # The settings folder, read as one (gopod_settings_folder.go).
 read -r request wait_s < <(python3 -c "import json,glob,sys; m={}; [m.update(json.load(open(f))) for f in sorted(glob.glob(sys.argv[1]+'/*.json'))]; s=m['song_stop']; print(s['request_file'], s['wait_seconds'])" "$settings")

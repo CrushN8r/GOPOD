@@ -28,6 +28,6 @@ A copy of GOPOD's terminal alias library. The live one is `~/.gopod_alias_lib/`,
 
 ## Take it home
 
-Run `gopod_paths.sh --apply` (it swaps the `/home/goverlord/...` paths for yours, here too), copy this
+Run `gopod_paths.sh --apply` (it saves where your GOPOD is, for the aliases), copy this
 folder to `~/.gopod_alias_lib/`, and put `bash_aliases.sh`'s lines in your
 `~/.bash_aliases`.

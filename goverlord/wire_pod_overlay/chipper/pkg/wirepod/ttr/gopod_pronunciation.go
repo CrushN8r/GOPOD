@@ -191,6 +191,7 @@ func loadGOPODMergedWordLists() (map[string]bool, map[string]bool) {
 	}
 	dict := map[string]bool{}
 	for _, path := range gopodBrobotsSettings.MergedWords.Dictionaries {
+		path = gopodQuickLookPath(path)
 		data, err := os.ReadFile(path)
 		if err != nil {
 			logger.Println("GOPOD merged words: dictionary skipped: " + err.Error())

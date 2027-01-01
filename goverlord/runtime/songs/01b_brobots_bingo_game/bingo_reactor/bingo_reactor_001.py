@@ -16,8 +16,9 @@ from pathlib import Path
 import anki_vector
 
 DEFAULT_BROBOT2_SERIAL = "ESN02"  # Brobot 2's label; gopod_robot_serial() finds the robot
+GOPOD = os.path.abspath(os.path.join(os.path.dirname(__file__), *[".."] * 5))
 DEFAULT_CHAT_FILE = (
-    "/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/room_mic/live_chat_messages.json"
+    GOPOD + "/goverlord/runtime/room_mic/live_chat_messages.json"
 )
 DEFAULT_POLL_INTERVAL = 0.5
 ANGRY_ANIMATION_NAME = "anim_rtpickup_loop_10"
@@ -31,7 +32,7 @@ def gopod_robot_serial(label):
     key = {"ESN01": "brobot_1", "ESN02": "brobot_2"}.get(str(label).upper())
     if not key:
         return label
-    now = "/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json"
+    now = GOPOD + "/goverlord/wire_pod_overlay/chipper/gopod_brobots_now.json"
     for path, k in ((now, key), (os.path.expanduser("~/.gopod_esns.json"), str(label).upper())):
         try:
             with open(path) as f:

@@ -10,7 +10,7 @@
 # Usage: ./build_direct_sdk_tool.sh direct_sdk_cube_blip_001
 set -euo pipefail
 OVERLAY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-WIREPOD_CHIPPER_DIR="/home/goverlord/wire-pod/chipper"
+WIREPOD_CHIPPER_DIR="$HOME/wire-pod/chipper"
 name="${1:?usage: build_direct_sdk_tool.sh direct_sdk_<name>}"
 src_dir="$OVERLAY_DIR/chipper/gopod_probes/tools"
 virt_dir="$WIREPOD_CHIPPER_DIR/gopod_probes/tools"

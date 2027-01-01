@@ -25,7 +25,7 @@ _wpr_force() {
   sudo -k
   sudo systemctl restart wire-pod
   sleep 2
-  echo '{"expanded":false,"run_active":false}' > /home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/webroot/gopod_rich_display_ui_state.json 2>/dev/null
+  echo '{"expanded":false,"run_active":false}' > "${GOPOD_REPO_ROOT:-$HOME/crushn8r_git/GOPOD}"/goverlord/wire_pod_overlay/chipper/webroot/gopod_rich_display_ui_state.json 2>/dev/null
   echo "WPR_RESULT status=FORCED"
   echo "wire-pod restarted $(date '+%F %T')"
 }
@@ -89,7 +89,7 @@ wpq() {
 # wpu - update Wire-Pod from upstream (resets ~/wire-pod to plain Wire-Pod - deploy after)
 wpu() {
   sudo systemctl stop wire-pod
-  ( cd /home/goverlord/wire-pod && sudo ./update.sh && sudo ./setup.sh daemon-enable )
+  ( cd "$HOME/wire-pod" && sudo ./update.sh && sudo ./setup.sh daemon-enable )
   sudo systemctl start wire-pod
 }
 

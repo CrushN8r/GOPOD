@@ -18,7 +18,7 @@ type gopodVoiceRow struct {
 
 // gopodVoiceList: every Kokoro voice on disk (the .pt files), by name.
 func gopodVoiceList() []string {
-	home := gopodBrobotsSettings.ReporterVoices.HFHome
+	home := gopodHomePath(gopodBrobotsSettings.ReporterVoices.HFHome)
 	if home == "" {
 		home = gopodHomePath("~/.cache/huggingface")
 	}

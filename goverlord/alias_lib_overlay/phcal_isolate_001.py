@@ -35,8 +35,8 @@ def _base_dir(key, default):
     return Path(_BASE_DIRS.get(key, default))
 
 
-GOPOD_REPO_ROOT = _base_dir("gopod_repo_root", "/home/goverlord/crushn8r_git/GOPOD")
-WIREPOD_HOME = _base_dir("wirepod_home", "/home/goverlord/wire-pod")
+GOPOD_REPO_ROOT = _base_dir("gopod_repo_root", os.getenv("GOPOD_REPO_ROOT", "~/crushn8r_git/GOPOD"))
+WIREPOD_HOME = _base_dir("wirepod_home", "~/wire-pod")
 GOPOD_DIRECT_TOOLS_DIR = GOPOD_REPO_ROOT / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools"
 
 

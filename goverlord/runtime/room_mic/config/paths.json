@@ -1,6 +1,6 @@
 {
   "vosk_model_path": "goverlord/runtime/models/vosk/vosk-model-small-en-us-0.15",
-  "piper_command": "/home/goverlord/.local/bin/piper",
+  "piper_command": "~/.local/bin/piper",
   "piper_voices": {
     "female_amy": "en_US-amy-medium.onnx",
     "male_lessac": "en_US-lessac-medium.onnx"

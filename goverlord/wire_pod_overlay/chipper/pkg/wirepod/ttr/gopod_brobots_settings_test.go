@@ -101,6 +101,7 @@ func TestScriptedSnippetChoiceAndStitch(t *testing.T) {
 // gopodTestDictionariesHere: every merged_words word list is on this machine.
 func gopodTestDictionariesHere() bool {
 	for _, f := range gopodBrobotsSettings.MergedWords.Dictionaries {
+		f = gopodQuickLookPath(f)
 		if _, err := os.Stat(gopodHomePath(f)); err != nil {
 			return false
 		}

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Tempo Phase 2 - the tool that SETS the tempo knob values Phase 1 already made golden_song_runner_001.py read."""
+import os
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/goverlord/crushn8r_git/GOPOD/goverlord/runtime/songs/tools")
+GOPOD = os.path.expanduser(os.getenv("GOPOD_REPO_ROOT", "~/crushn8r_git/GOPOD"))
+sys.path.insert(0, GOPOD + "/goverlord/runtime/songs/tools")
 from knobs_envelope_001 import load_knobs_envelope, save_knobs_envelope
 
 GLOBAL_TEMPO_MIN = 0.0

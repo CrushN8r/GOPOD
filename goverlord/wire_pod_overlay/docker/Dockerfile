@@ -22,11 +22,10 @@ COPY libvosk /opt/vosk/libvosk
 COPY wire-pod /opt/wire-pod
 RUN cd /opt/wire-pod/chipper && go mod download
 
-# GOPOD, pointed at this container's folders (gopod_paths.sh), then built with its overlay.
+# GOPOD, built with its overlay (it finds its own folder).
 COPY GOPOD /opt/GOPOD
 ARG WIREPOD_COMMIT=dc6ae0c
 RUN find /opt/GOPOD /opt/wire-pod -name '*.sh' -exec sed -i 's/\r$//' {} + \
-    && bash /opt/GOPOD/goverlord/gopod_paths.sh --apply --home /opt >/dev/null \
     && GOPOD_WIREPOD_DIR=/opt/wire-pod GOPOD_WIREPOD_COMMIT="${WIREPOD_COMMIT}" \
        GOPOD_VOSK_LIB=/opt/vosk/libvosk GOPOD_VOSK_INC=/opt/vosk/libvosk GOPOD_GO="$(command -v go)" \
        bash /opt/GOPOD/goverlord/wire_pod_overlay/build_with_overlay.sh /opt/wire-pod/chipper/chipper

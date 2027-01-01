@@ -23,7 +23,7 @@ import robot_commands_001 as robot_commands
 
 RUNNER_PATH = Path(__file__).resolve().parent / "song_robots_001.py"
 CONTROL_SONG_RUNNER_PATH = Path(__file__).resolve().parent / "run_robot_control_song_001.py"
-SONGS_DIR = Path(os.getenv("GOPOD_REPO_ROOT", "/home/goverlord/crushn8r_git/GOPOD")).expanduser() / "goverlord" / "runtime" / "songs"
+SONGS_DIR = Path(os.getenv("GOPOD_REPO_ROOT") or Path(__file__).resolve().parents[4]).expanduser() / "goverlord" / "runtime" / "songs"
 
 GOLDEN_SONG_DIR_ENV = "GOPOD_GOLDEN_SONG_DIR"
 GOLDEN_SONG_ID_ENV = "GOPOD_GOLDEN_SONG_ID"
@@ -58,13 +58,13 @@ POST_ASSUME_SAY_SETTLE_SECONDS = 1.5
 
 SAY_SILENT_SECONDS = 0.5
 
-RATTLE_BIN_PATH = Path("/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_bingo_rattle_001")
-RATTLE_WAV_PATH = Path(
-    "/home/goverlord/crushn8r_git/SDK/sources/vectorx/vectorfs/data/audio/rattle.wav"
+RATTLE_BIN_PATH = (Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_bingo_rattle_001")
+RATTLE_WAV_PATH = (
+    Path.home() / "crushn8r_git/SDK/sources/vectorx/vectorfs/data/audio/rattle.wav"
 )
-TOGETHER_BIN_PATH = Path("/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_brobots_ready_001")
-CUBE_BLIP_BIN_PATH = Path("/home/goverlord/crushn8r_git/GOPOD/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001")
-WIREPOD_HOME_PATH = "/home/goverlord/wire-pod"
+TOGETHER_BIN_PATH = (Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_brobots_ready_001")
+CUBE_BLIP_BIN_PATH = (Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001")
+WIREPOD_HOME_PATH = str(Path.home() / "wire-pod")
 
 SLEEP_BIN_PATH = TOGETHER_BIN_PATH.parent / "direct_sdk_robot_sleep_001"
 SLEEPY_MAX_WAIT_SECONDS = float(global_runner_value("sleepy_max_wait_seconds"))  # songs/global_knobs.json
@@ -829,7 +829,7 @@ def _tag_for(song_id):
     return re.sub(r"[^A-Za-z0-9]+", "_", song_id or "golden").upper()
 
 
-BROBOT_SDK_INFO = Path("/home/goverlord/wire-pod/chipper/jdocs/botSdkInfo.json")
+BROBOT_SDK_INFO = (Path.home() / "wire-pod/chipper/jdocs/botSdkInfo.json")
 BROBOT_SSH_KEY = Path.home() / ".ssh" / "vector_unlock" / "ssh_root_key"
 
 

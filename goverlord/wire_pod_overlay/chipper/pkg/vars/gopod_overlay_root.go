@@ -29,6 +29,14 @@ func init() {
 	}
 }
 
+// GopodExecPath: a custom intent's command; one with no leading "/" is from the overlay chipper folder.
+func GopodExecPath(path string) string {
+	if dir := GOPODOverlayChipper(); dir != "" && strings.Contains(path, "/") && !filepath.IsAbs(path) {
+		return filepath.Join(dir, path)
+	}
+	return path
+}
+
 // GopodRequestGate: set by GOPOD (wirepod_ttr, gopod_visitors.go) - false when a request is refused
 // (a visitor reaching past the Brobots chat).
 var GopodRequestGate func(w http.ResponseWriter, r *http.Request) bool

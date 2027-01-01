@@ -23,7 +23,7 @@
 set -euo pipefail
 
 OVERLAY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-WIREPOD_DIR="${GOPOD_WIREPOD_DIR:-/home/goverlord/wire-pod}"  # yours: GOPOD_YOURSELF.md, step 6
+WIREPOD_DIR="${GOPOD_WIREPOD_DIR:-$HOME/wire-pod}"  # yours: GOPOD_YOURSELF.md, step 6
 LIVE_BIN="${WIREPOD_DIR}/chipper/chipper"
 TS="$(date +%Y%m%d_%H%M%S)"
 TMP_OUT="/tmp/chipper_overlay_deploy_${TS}"

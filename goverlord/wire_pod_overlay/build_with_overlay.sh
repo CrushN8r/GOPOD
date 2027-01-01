@@ -14,13 +14,13 @@ set -euo pipefail
 
 OVERLAY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Your own machine: set these in the shell instead of editing them here
-# (GOPOD_YOURSELF.md, step 6). Unset, they are the author's machine.
-WIREPOD_DIR="${GOPOD_WIREPOD_DIR:-/home/goverlord/wire-pod}"
+# (GOPOD_YOURSELF.md, step 6). Unset, they are in your home folder.
+WIREPOD_DIR="${GOPOD_WIREPOD_DIR:-$HOME/wire-pod}"
 WIREPOD_CHIPPER_DIR="${WIREPOD_DIR}/chipper"
 OUT="${1:-/tmp/chipper_overlay_build}"
 
-VOSK_LIB="${GOPOD_VOSK_LIB:-/home/goverlord/.local/lib/python3.10/site-packages/vosk}"
-VOSK_INC="${GOPOD_VOSK_INC:-/home/goverlord/go/pkg/mod/github.com/kercre123/vosk-api@v1.0.1/src}"
+VOSK_LIB="${GOPOD_VOSK_LIB:-$HOME/.local/lib/python3.10/site-packages/vosk}"
+VOSK_INC="${GOPOD_VOSK_INC:-$HOME/go/pkg/mod/github.com/kercre123/vosk-api@v1.0.1/src}"
 GO_BIN="${GOPOD_GO:-/usr/local/go/bin/go}"
 COMMIT_HASH="${GOPOD_WIREPOD_COMMIT:-$(cd "$WIREPOD_DIR" && git rev-parse --short HEAD)}"
 GOTAGS="nolibopusfile"

@@ -16,8 +16,8 @@ in three parts. The full show standard (songs, the chat page, every rule and com
 - **Brobots Wire-Pod (this document):** two Vectors, Brobot 1 and Brobot 2, talking through
   Wire-Pod with GOPOD on top. Everything runs locally: a small LLM, no cloud.
 
-Paths like `/home/goverlord/...` are the author's machine. `goverlord/gopod_paths.sh` changes them to
-yours in one go. Setting it up for the first time? [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) walks the
+GOPOD works out its own folder and your home folder; `goverlord/gopod_paths.sh` shows what it finds.
+Setting it up for the first time? [GOPOD_YOURSELF.md](GOPOD_YOURSELF.md) walks the
 whole way, in order.
 
 **GOPOD not tested on other devices or set ups. Back up your stuff and attempt at your own risk.**
@@ -182,7 +182,7 @@ Everything in [What's new for Wire-Pod owners](#1-whats-new-for-wire-pod-owners)
   without them. Any Kokoro voice (`.pt`) in its Hugging Face cache shows in `system-voices`; the
   guards' pitch needs `sox`. For numpad push-to-talk and Record Session: a USB mic.
 - **Copy:** clone this repo. The overlay is `goverlord/wire_pod_overlay/`.
-- **Change:** run `goverlord/gopod_paths.sh --apply` (every author path, in every file, at once).
+- **Change:** run `goverlord/gopod_paths.sh --apply` (it tells the aliases where your GOPOD is).
   Pick your Brobots in the settings file (`brobots_setup.brobot_1` / `brobot_2` in
   `03_who_they_are.json`; empty takes Wire-Pod's first two robots) - never in the code. Add the `source`
   line to `~/wire-pod/chipper/source.sh`. Vosk or Wire-Pod somewhere else: `GOPOD_VOSK_LIB`,
