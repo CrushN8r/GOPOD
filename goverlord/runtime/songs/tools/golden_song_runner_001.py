@@ -1019,10 +1019,11 @@ def sound_dir(step, song_dir):
 
 def cozmos_sing(path, prefix="", tag="GOLDEN"):
     """A sound sung by both Cozmos at once, through their own speakers (each Cozmo's helper on its bridge
-    plays it, as it plays its voice): 22050 Hz mono 16-bit, made so by sox. Returns how many sang it."""
-    made = subprocess.run(["sox", str(path), "-r", "22050", "-c", "1", "-b", "16", "-t", "wav", "-"],
-                          capture_output=True, timeout=60).stdout
+    plays it, as it plays its voice): at the Cozmo's own rate (cozmos.sound_rate), mono 16-bit, made so by sox, so
+    its bridge plays it with nothing to get ready. Returns how many sang it."""
     cz = robot_commands.settings()["cozmos"]
+    made = subprocess.run(["sox", str(path), "-r", str(cz["sound_rate"]), "-c", "1", "-b", "16", "-t", "wav", "-"],
+                          capture_output=True, timeout=60).stdout
     tool = os.path.join(cz["remote_dir"], os.path.basename(cz["tool"]))
     bridges = [(bot["name"], robot_commands.address(bot)) for bot in robot_commands.robots() if bot["body"] == "Cozmo"]
     sang = []

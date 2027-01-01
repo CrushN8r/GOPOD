@@ -1582,7 +1582,7 @@ what = sys.argv[1]
 wav = re.search(r'RATTLE_WAV_PATH = Path\(\s*"([^"]+)"', open("golden_song_runner_001.py").read()).group(1)
 clip, cz = rc.cozmo_clip("GOPOD-dizzy"), rc.settings()["cozmos"]
 tool = os.path.join(cz["remote_dir"], os.path.basename(cz["tool"]))
-made = subprocess.run(["sox", wav, "-r", "22050", "-c", "1", "-b", "16", "-t", "wav", "-"], capture_output=True, timeout=60).stdout
+made = subprocess.run(["sox", wav, "-r", str(cz["sound_rate"]), "-c", "1", "-b", "16", "-t", "wav", "-"], capture_output=True, timeout=60).stdout
 said, start = [], time.time()
 def dizzy(bot):
     done = rc._cozmo(bot, "anim", *clip)
