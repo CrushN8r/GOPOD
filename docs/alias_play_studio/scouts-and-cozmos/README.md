@@ -22,9 +22,10 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 9. One step: “cozmo1 2 nods”. Your own run: “cozmo2 wake 1 sleep 3 nods 2 arm lifts 1 audio” - the steps in the order typed.
 10. Their eyes: “cozmos happy” - both Cozmos look happy for 10 s; “cozmo1 5 sleepy” - Cozmo 1 for 5 s. The wake call looks excited; a full run ends happy.
 11. Their mouth: “cozmos mouth” - its eight shapes one after another: rest, MBP, FV, AA, EE, OH, L (tongue up), TH (tongue out).
-12. A robot on your phone, and back: “robots-cozmos release” - GOPOD lets go of both Cozmos and leaves them alone;
-    join a Cozmo's Wi-Fi on the phone, open the Cozmo app. Finished: close the app, then “robots-cozmos capture” -
-    GOPOD takes them back, eyes on. “robots-scouts release” - GOPOD stops checking the Scouts, speaking on them and
+12. A robot on your phone, and back: “robots-cozmos release” (one: “cozmo1 release”, “cozmo2 release”) - GOPOD
+    lets go of the Cozmos and each one's T95 leaves its Wi-Fi, so the phone's Cozmo app is its only controller;
+    join a Cozmo's Wi-Fi on the phone, open the Cozmo app. Finished: close the app, then “robots-cozmos capture”
+    (or “cozmo1 capture”, “cozmo2 capture”) - its T95 joins its Wi-Fi again and GOPOD takes it back, eyes on. “robots-scouts release” - GOPOD stops checking the Scouts, speaking on them and
     warning they're gone; put one in phone mode - it makes its own Wi-Fi (robot-scout-<id>); join that on the phone
     and the Scout app finds it (the volume and the rest). Back on home Wi-Fi: “robots-scouts capture” - GOPOD finds
     them and speaks on them again. A GOPOD restart captures every Scout. “robots-vectors release” / “capture” - the
@@ -67,8 +68,8 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 | [N] sleeps | yes | yes | waits N seconds |
 | [N] [look] | yes | no | the Cozmo's eyes for N seconds (10 if none), then neutral: neutral, happy, excitement, looking, blink, squint, sleepy, bored, skeptical, annoyed, confused, sad, alert |
 | mouth | yes | no | the mouth's eight shapes, 1.5 s each |
-| release | yes | no | GOPOD lets go of the Cozmo, so a phone's Cozmo app can connect; it stays released until back |
-| capture | yes | no | GOPOD takes the Cozmo back, eyes on (back works too); the phone's Cozmo app has to be closed |
+| release | yes | no | GOPOD lets go of the Cozmo and its T95 leaves its Wi-Fi, so a phone's Cozmo app can connect; it stays released until back |
+| capture | yes | no | its T95 joins its Wi-Fi again and GOPOD takes the Cozmo back, eyes on (back works too); the phone's Cozmo app has to be closed |
 | [N] audio | yes | yes | “Hello! I am [persona name]!” in the persona's own voice |
 
 ## Commandments

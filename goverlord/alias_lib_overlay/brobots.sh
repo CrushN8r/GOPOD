@@ -1468,7 +1468,14 @@ _cozmo_step() {  # <1|2> <wake|nod|arm|audio>
       _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" && out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep release" 2>/dev/null)" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
       for i in 1 2 3 4 5 6 7 8; do
         sleep 1
-        [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]] && { echo "Cozmo $1: released - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then robots-cozmos capture"; return 0; }
+        if [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == *released* ]]; then
+          # its bridge leaves the Cozmo's Wi-Fi too (a Cozmo takes one controller: the app waits while a bridge is on it); capture joins it again
+          ssh -n $_cozmo_ssh_opts "$h" "nmcli -t -f NAME,DEVICE con show --active | sed -n 's/^[Cc]ozmo[^:]*:\\(.*\\)\$/\\1/p' | while read -r d; do nmcli dev disconnect \"\$d\"; done" >/dev/null 2>&1
+          if ssh -n $_cozmo_ssh_opts "$h" "nmcli -t -f NAME con show --active | grep -qi '^cozmo'" 2>/dev/null; then
+            echo "Cozmo $1: released, but its bridge is still on its Wi-Fi - the app may not get past Wi-Fi"; return 1
+          fi
+          echo "Cozmo $1: released, its bridge off its Wi-Fi - join its Wi-Fi on your phone and open the Cozmo app. After: close the app, then robots-cozmos capture"; return 0
+        fi
       done
       echo "Cozmo $1: not released (${out:-no answer})"; return 1 ;;
     capture)  # back with GOPOD: the helper running, the Cozmo's Wi-Fi joined again, the Cozmo connected, its eyes on
