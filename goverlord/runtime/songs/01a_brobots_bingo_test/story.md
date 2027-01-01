@@ -84,6 +84,8 @@ Play it with `system-start bingo-test` to KEYS, or with
 - 🐭 **The rattle on the interns** — each rattle, both Cozmos shake `GOPOD-dizzy` (4.2 s, head level at
   the end) with the rattle through their own speakers, both from 0.0 (`"with_sound": "rattle"` on their
   dizzy steps in `knobs.json`); the page's own rattle stays at `"rattle_volume"`, with its countdown.
+- 😂 **The laugh on the interns** — each "Lol!", from either Brobot, both Cozmos giggle with it
+  (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound).
 - 🔁 **The rattle's echo** — the guards' Scouts echo each rattle: PNFH (Scout 1) 0.25 s after
   the page, PNFT (Scout 2) 0.25 s after PNFH, 0.5 s after the page (`"scouts_echo_seconds"` in
   `knobs.json`; other songs keep `scouts.echo_seconds` in the settings).
@@ -153,6 +155,10 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP brat_say_0203
 > TEXT: It's. Wait for it, "I Won"!
+## STEP spot3_laugh_0203
+
+## STEP spot4_laugh_0203
+
 ## STEP brat_kg_success_0203
 ## STEP brat_say_0203
 > TEXT: Lol!
@@ -198,6 +204,10 @@ Play it with `system-start bingo-test` to KEYS, or with
 ## STEP brat_searching_animation_0303
 ## STEP brat_say_0303
 > TEXT: B-1? That's true! I be, the one!
+## STEP spot3_laugh_0303
+
+## STEP spot4_laugh_0303
+
 ## STEP brat_kg_success_0303
 ## STEP brat_say_0303
 > TEXT: Lol!
@@ -247,6 +257,10 @@ Play it with `system-start bingo-test` to KEYS, or with
 ## STEP brat_searching_animation_0403
 ## STEP brat_say_0403
 > TEXT: I-9? In 75-ball bingo, the "I" column, is I-16, to I-30. Are you telling me 9 is your maturity level?
+## STEP spot3_laugh_0403
+
+## STEP spot4_laugh_0403
+
 ## STEP brat_kg_success_0403
 ## STEP brat_say_0403
 > TEXT: Lol!
@@ -315,6 +329,10 @@ Play it with `system-start bingo-test` to KEYS, or with
 ## STEP host_nod_0601
 ## STEP host_say_0601
 > TEXT: I'm the manager and I take all concerns seriously. However the Bingo Test is now over, Mister Big Shiny Bingo Balls!!
+## STEP spot3_laugh_0601
+
+## STEP spot4_laugh_0601
+
 ## STEP host_kg_success_0601
 ## STEP host_say_0601
 > TEXT: Lol!

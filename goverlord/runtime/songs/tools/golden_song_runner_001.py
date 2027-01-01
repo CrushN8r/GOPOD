@@ -1930,7 +1930,7 @@ def step_name_problem(step_id, plays):
             want.append(("sound", w[4:])); i += 1
         elif w.startswith("img-") and len(w) > 4:
             want.append(("picture", w[4:])); i += 1
-        elif w in {t.lower() for t in robot_commands._animations()}:  # any animation on GOPOD's one list
+        elif w in {t.lower().removeprefix("gopod-") for t in robot_commands._animations()}:  # any animation on GOPOD's one list ("dizzy" reads GOPOD-dizzy too)
             want.append(("animation", w)); i += 1
         elif w in STEP_NAME_SOUNDS:
             want.append(("sound", STEP_NAME_SOUNDS[w])); i += 1
@@ -1950,7 +1950,7 @@ def step_name_problem(step_id, plays):
             elif wn in ("sound", "picture"):
                 ok = pn == wn and wd in pd_low
             elif wd:
-                ok = pn == wn and wd == pd_low.replace("_", "")
+                ok = pn == wn and wd == pd_low.replace("_", "").removeprefix("gopod-")
             else:
                 ok = pn == wn
             if not ok:

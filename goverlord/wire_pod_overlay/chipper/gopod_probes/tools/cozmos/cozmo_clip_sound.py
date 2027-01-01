@@ -6,7 +6,7 @@ The Cozmo's helper plays it with the clip, mixed in with any sound it is playing
 
 Its pieces are the Cozmo app's own, kept on this machine (cozmos.anims, cozmos.app_sound), never in the
 repo: the app's sound pack (AudioAssets.zip), a Wwise decoder (vgmstream-cli) and pycozmo to read the
-clip (cozmos.app_sound_python). The sound file is 22050 Hz mono 16-bit, as a Cozmo plays."""
+clip (cozmos.app_sound_python). The sound file is at the Cozmo's own rate (cozmos.sound_rate), mono 16-bit."""
 import json
 import os
 import random
@@ -19,11 +19,13 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS = os.path.join(HERE, "..", "..", "..", "webroot", "gopod_settings", "10_robots.json")
-RATE = 22050
 
 
 def settings():
     return json.load(open(SETTINGS))["cozmos"]
+
+
+RATE = settings()["sound_rate"]
 
 
 def cues(path, clip):

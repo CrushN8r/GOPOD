@@ -158,6 +158,8 @@
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0203", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
+    {"step_id": "spot4_laugh_0203", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
     {
       "step_id": "brat_kg_success_0203",
       "note": "animation",
@@ -281,6 +283,8 @@
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0303", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot4_laugh_0303", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
     {
       "step_id": "brat_kg_success_0303",
       "note": "animation",
@@ -430,6 +434,8 @@
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0403", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_laugh_0403", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "brat_kg_success_0403",
       "note": "animation",
@@ -634,6 +640,8 @@
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0601", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
+    {"step_id": "spot4_laugh_0601", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
     {
       "step_id": "host_kg_success_0601",
       "note": "animation",
