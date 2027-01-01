@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -51,11 +52,26 @@ func gopodNamesCards() []gopodNamesCard {
 }
 
 // gopodNamesFiles: the repo's text files a name could be copied into - not archives, locks, tests,
-// generated pages or private local notes.
+// generated pages or private local notes, and not what git leaves out (session recordings, run logs).
 func gopodNamesFiles() map[string]string {
 	out := map[string]string{}
-	filepath.Walk(gopodRepoRoot(), func(p string, info os.FileInfo, err error) error {
+	root := gopodRepoRoot()
+	left := map[string]bool{} // what git leaves out here: the folder's own files, not the repo's
+	if list, err := exec.Command("git", "-C", root, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory").Output(); err == nil {
+		for _, l := range strings.Split(string(list), "\n") {
+			if l = strings.TrimSuffix(strings.TrimSpace(l), "/"); l != "" {
+				left[filepath.Join(root, l)] = true
+			}
+		}
+	}
+	filepath.Walk(root, func(p string, info os.FileInfo, err error) error {
 		if err != nil {
+			return nil
+		}
+		if left[p] {
+			if info.IsDir() {
+				return filepath.SkipDir
+			}
 			return nil
 		}
 		base := info.Name()
