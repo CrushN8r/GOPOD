@@ -19,6 +19,10 @@
     {"name": "dizzy", "vector_clip": "anim_dizzy_shake_loop_01", "cozmo_clip": "anim_dizzy_shake anim_dizzy_shake_loop_01", "verified": false},
     {"name": "GOPOD-dizzy", "vector_clip": "anim_dizzy_shake_loop_01", "cozmo_clip": "anim_dizzy_shake anim_dizzy_shake_loop_01", "cozmo_cut_ms": 4092, "cozmo_length_ms": 4200, "cozmo_end_head_deg": 0, "verified": false},
     {"name": "GOPOD-laugh", "vector_clip": "anim_onboarding_reacttoface_happy_01", "cozmo_clip": "id_poked_giggle anim_poked_giggle", "verified": false},
+    {"name": "GOPOD-groan", "vector_clip": "anim_feedback_shutup_01", "cozmo_clip": "anim_pyramid_reacttocube_frustrated anim_pyramid_reacttocube_frustrated_low_01", "verified": false},
+    {"name": "GOPOD-happy", "vector_clip": "anim_onboarding_reacttoface_happy_01", "cozmo_clip": "anim_pyramid_reacttocube_happy anim_pyramid_reacttocube_happy_high_01", "verified": false},
+    {"name": "GOPOD-huh", "vector_clip": "anim_meetvictor_lookface_timeout_01", "cozmo_clip": "anim_explorer_huh_01 anim_explorer_huh_01", "verified": false},
+    {"name": "GOPOD-snore", "vector_clip": "anim_gotosleep_sleeping_01", "cozmo_clip": "anim_gotosleep_sleeping_01 anim_gotosleep_sleeping_01", "verified": false},
     {"name": "firetruck", "vector_clip": "anim_petdetection_reaction_dog_02", "cozmo_clip": "anim_petdetection_01 anim_petdetection_dog_02", "verified": false},
     {"name": "sneeze", "vector_clip": "anim_petdetection_reaction_cat_01", "cozmo_clip": "anim_petdetection_03 anim_petdetection_misc_01", "verified": false}
   ],

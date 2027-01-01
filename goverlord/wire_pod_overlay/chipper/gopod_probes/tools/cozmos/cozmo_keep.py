@@ -37,6 +37,7 @@ GOPOD asks, one thing at a time.
   python3 cozmo_keep.py meals [H B]  "COZMO_MEALS_OK 1 of 3 today, hungry, 2 bites of 3" (meals.json here)
   python3 cozmo_keep.py cubes P [C]  its cubes' lights: off, food (solid blue), a colour (CUBE_COLOURS),
                                      blink C or spin C (one corner going round); finds its cubes first
+  python3 cozmo_keep.py sleep [C]    to sleep now: head down, eyes shut; C: it snores (anims/C.wav) until its next command
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
   python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
   python3 cozmo_keep.py back         connects to it again
@@ -954,6 +955,8 @@ NAP_HEAD = {"accel": NAP["accel"], "max_speed": NAP["speed"], "duration": NAP["h
 # quiet that long (sleep_after, seconds), it puts its own head down (sleep, radians) and goes to sleep
 NAP.update({"sleep_after": 60.0, "sleep": -0.4})
 ASLEEP = {"shut": False, "eyes": (0.1, 0.1), "at": None}  # shut: asleep, nothing else going on; eyes: how far each is open; at: where a peek looks
+# put to sleep (sleep C), it snores while asleep: anims/C.wav (a clip's own sounds) over and over, until its next command
+ASLEEP.update({"snore": None, "snore_at": 0.0})
 
 
 SOUND = {"pcm": None}  # the samples of what it is playing, so a second sound mixes in instead of waiting
@@ -1072,8 +1075,10 @@ def do(cli, what, arg=()):
         EXPLORE["stop"].set()
         if EXPLORE["thread"] is not None:
             EXPLORE["thread"].join(5)
-    elif what == "sleep":  # to sleep now: its head down, its eyes shut (the nap's own sleep, not waiting for the quiet)
+    elif what == "sleep":  # to sleep now: its head down, its eyes shut (the nap's own sleep, not waiting for the quiet); sleep C: snoring
         cli.set_head_angle(NAP["sleep"], **NAP_HEAD)
+        snore = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anims", arg[0] + ".wav") if arg else ""
+        ASLEEP.update({"snore": snore if os.path.exists(snore) else None, "snore_at": time.time() + NAP["head_s"]})
         return "COZMO_SLEEP_OK battery %.2f V" % cli.battery_voltage
     elif what == "cubes":
         return cubes(cli, *(arg[:2] or ["food"]))
@@ -1506,6 +1511,9 @@ def serve():
                     cli.set_head_angle(NAP["sleep"], **NAP_HEAD)  # quiet a while: head down, to sleep
                     down = NAP["sleep"]
                 ASLEEP["shut"] = cli is not None and down <= NAP["down"] and not busy(cli)
+                if ASLEEP["shut"] and ASLEEP["snore"] and time.time() >= ASLEEP["snore_at"]:  # asleep: the next snore
+                    cli.set_volume(VOLUME)
+                    ASLEEP["snore_at"] = time.time() + mix_play(cli, sound_samples(ASLEEP["snore"]))
             if time.time() < nxt:
                 continue
             nxt = time.time() + random.uniform(*NAP["peek"])
@@ -1564,6 +1572,11 @@ def serve():
                 cli = state["cli"]
                 if what not in ("status", "look"):
                     state["last"] = time.time() - (NAP["sleep_after"] + 1 if what == "sleep" else 0)  # sleep: quiet already
+                    if ASLEEP["snore"] and cli is not None:  # woken: the snoring stops now
+                        ASLEEP["snore"] = None
+                        with cli.anim_controller.queue.lock:
+                            cli.anim_controller.queue.audio_queue.clear()
+                        SOUND["pcm"] = None
                 if what == "look":
                     reply = set_look(arg)
                 elif what == "show":

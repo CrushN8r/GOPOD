@@ -1364,12 +1364,15 @@ cozmo23() { _robot_say "Cozmo 2" "Test 4 5 6."; }
 # Steps: wake | nods | arms (arm lifts) | sleeps (seconds) | audio ("Hello! I am <persona name>!"). Nothing typed = the full run.
 # A Cozmo's eyes: any look the helper has - "cozmo1 happy", "cozmos 5 sleepy" (N seconds, 10 if none), then neutral. Its wake
 # call looks excited; a full run ends happy. "cozmos mouth" shows the mouth's eight shapes.
+# A Cozmo's GOPOD clips (animation_vocab.json's GOPOD- names): "cozmo1 GOPOD-happy", "cozmos 2 GOPOD-groan" - each the
+# Cozmo app's own clip and its sound; GOPOD-dizzy, GOPOD-laugh, GOPOD-groan, GOPOD-happy, GOPOD-huh, GOPOD-snore.
 # Letting go of the robots for their phone apps, and taking them back: robots-all / robots-cozmos / ... capture | release.
 # The nod and arm values are the wave call's (07_wave_call/knobs.json "moves" - phcal's golden ones).
 _robot_run() {  # <cozmo|scout> <1|2> [steps]
   local kind="$1" n="$2" label="${1^} $2" steps="wake|sleep|audio" full="wake 1 sleep 1 audio" looks="" count="" w i
   shift 2
-  if [ "$kind" = cozmo ]; then looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|explore|feed|meal|stop|home|seecube|docklook|dockstep|dock|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
+  local clips=""
+  if [ "$kind" = cozmo ]; then clips="$(_cozmo_clips)"; looks="$(python3 "$_cozmo_tool" looks 2>/dev/null)"; steps="wake|nod|arm|sleep|audio|mouth|explore|feed|meal|stop|home|seecube|docklook|dockstep|dock|meals${looks:+|${looks// /|}}"; full="wake 1 sleep 2 nods 1 sleep 1 arm 1 sleep 1 audio${looks:+ 10 happy}"; fi
   [ $# -eq 0 ] && set -- $full
   local -a todo=()
   for w in "$@"; do  # every word is checked before anything moves
@@ -1382,8 +1385,9 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
     if [[ "$w" =~ ^[0-9]+([.][0-9]+)?$ ]]; then count="$w"; continue; fi
     if [[ " $looks " == *" $w "* ]]; then todo+=("${count:-10} $w"); count=""; continue; fi
     count="${count:-1}"
+    if [[ " ${clips,,} " == *" $w "* ]] && [[ "$count" =~ ^[0-9]+$ ]]; then todo+=("$count $w"); count=""; continue; fi
     if [[ ! "|$steps|" == *"|$w|"* ]] || { [ "$w" != sleep ] && [[ ! "$count" =~ ^[0-9]+$ ]]; }; then
-      echo "$label: don't know \"$count $w\" - nothing done. Steps: [N] ${steps//|/, }"; return 1
+      echo "$label: don't know \"$count $w\" - nothing done. Steps: [N] ${steps//|/, }${clips:+, ${clips// /, }}"; return 1
     fi
     todo+=("$count $w"); count=""
   done
@@ -1391,11 +1395,34 @@ _robot_run() {  # <cozmo|scout> <1|2> [steps]
     count="${w% *}"; w="${w#* }"
     if [ "$w" = sleep ]; then echo "$label: sleep $count s"; sleep "$count"; continue; fi
     if [[ " $looks " == *" $w "* ]]; then _cozmo_look "$n" "$w" "$count" || return 1; continue; fi
+    if [[ " ${clips,,} " == *" $w "* ]]; then for ((i = 0; i < count; i++)); do _cozmo_clip "$n" "GOPOD-${w#gopod-}" || return 1; done; continue; fi
     if [ "$w" = explore ] || [ "$w" = feed ] || [ "$w" = meal ]; then _cozmo_step "$n" "$w" "$count" || return 1; continue; fi  # its number: seconds
     for ((i = 0; i < count; i++)); do "_${kind}_step" "$n" "$w" || return 1; done
   done
 }
 
+_cozmo_clips() {  # every GOPOD clip a Cozmo has (animation_vocab.json)
+  python3 -c 'import json, sys; print(" ".join(t["name"] for t in json.load(open(sys.argv[1]))["tokens"] if t["name"].startswith("GOPOD-") and t.get("cozmo_clip")))' \
+    "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/animation_vocab.json" 2>/dev/null
+}
+_cozmo_clip() {  # <1|2> <GOPOD-name> - the clip made ready on its bridge (its file and sound sent once), then played fully
+  local h; h="$(_cozmo_host "$1")"
+  _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $1: its bridge isn't reached"; return 1; }
+  (cd "$GOPOD_ROOT/goverlord/runtime/songs/tools" && python3 -B - "$1" "$2" <<'COZMO_CLIP'
+import os, sys, time
+sys.path.insert(0, os.getcwd())
+import robot_commands_001 as rc
+n, name = sys.argv[1:3]
+bot = next((b for b in rc.robots() if b["name"] == f"Cozmo {n}"), None)
+if bot is None:
+    print(f"Cozmo {n}: not on the cards"); sys.exit(1)
+ready, start = rc.ready_animation(bot, name), time.time()
+done = rc._cozmo(bot, "anim", *rc.cozmo_clip(name)) if ready is None or ready.get("ok") else ready
+print(f"Cozmo {n}: {name} " + (f"done, {time.time() - start:.1f} s" if done.get("ok") else "not done - " + done.get("error", "")))
+sys.exit(0 if done.get("ok") else 1)
+COZMO_CLIP
+  )
+}
 _cozmo_look() {  # <1|2> <look> <seconds>
   local out; out="$(ssh -n $_cozmo_ssh_opts "$(_cozmo_host "$1")" "python3 .gopod_cozmo/cozmo_keep.py look $2 $3" 2>&1)"
   case "$out" in
@@ -1729,7 +1756,8 @@ gohome() {
 
 # robots-all-sleep [hours] - every robot captured first (robots-all capture), then to sleep: the Brobots in Vector's own sleep on their chargers (his
 # sleepy eyes peeking), nothing held - system-wake-all, or the hours (3.5 if none) running out, wakes them;
-# the Cozmos head down, eyes shut. The Scouts have no sleep of their own; they stay as they are.
+# the Cozmos head down, eyes shut, snoring (GOPOD-snore's sound, over and over, until their next move). The Scouts have no
+# sleep of their own; they stay as they are.
 _GOPOD_SLEEP_BIN="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_robot_sleep_001"
 _GOPOD_SLEEP_DIR="/tmp/gopod_sleep_all"
 _gopod_sleep_tool() {  # the sleep tool, built again when its source is newer
@@ -1742,7 +1770,10 @@ _gopod_sleep_timer_off() {  # the wake timer of an earlier robots-all-sleep, and
   pkill -f "^$_GOPOD_SLEEP_BIN sleep"
 }
 robots-all-sleep() {
-  local hours="${1:-3.5}" n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i
+  local hours="${1:-3.5}" n h out keep="python3 .gopod_cozmo/cozmo_keep.py" i snore
+  snore="$(python3 -c 'import json, sys; print(next(t["cozmo_clip"].split()[1] for t in json.load(open(sys.argv[1]))["tokens"] if t["name"] == "GOPOD-snore"))' \
+    "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/animation_vocab.json" 2>/dev/null)"
+  [ -s "$HOME/.gopod_alias_lib/cozmos/anims/$snore.wav" ] || snore=""
   [[ "$hours" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "robots-all-sleep [hours]"; return 1; }
   mkdir -p "$_GOPOD_SLEEP_DIR"; _gopod_sleep_timer_off
   robots-all capture  # every robot taken back first - from a phone app, or back on the network - then to sleep
@@ -1760,9 +1791,11 @@ robots-all-sleep() {
     h="$(_cozmo_host "$n")"
     _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || { echo "Cozmo $n: its bridge isn't reached"; continue; }
     for i in 1 2 3 4 5 6 7 8; do [[ "$(ssh -n $_cozmo_ssh_opts "$h" "$keep status" 2>/dev/null)" == COZMO_UP* ]] && break; sleep 4; done
-    out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep sleep" 2>&1)"
+    [ -n "$snore" ] && ssh $_cozmo_ssh_opts "$h" "mkdir -p .gopod_cozmo/anims && { test -s .gopod_cozmo/anims/$snore.wav || cat > .gopod_cozmo/anims/$snore.wav; }" \
+      < "$HOME/.gopod_alias_lib/cozmos/anims/$snore.wav"
+    out="$(ssh -n $_cozmo_ssh_opts "$h" "$keep sleep $snore" 2>&1)"
     case "$out" in
-      *SLEEP_OK*) echo "Cozmo $n: asleep, ${out#*_OK }" ;;
+      *SLEEP_OK*) echo "Cozmo $n: asleep${snore:+, snoring}, ${out#*_OK }" ;;
       *) echo "Cozmo $n: not asleep (${out:-no answer})" ;;
     esac
   done

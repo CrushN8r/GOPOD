@@ -25,7 +25,7 @@
 9. allcubes off, every cube's lights off: the Cozmos' cubes (four, up to three on a Cozmo at once), then the one Vector cube
 10. gohome, the Brobots back to their chargers by themselves (Vector's own dock move, best with the charger in sight): [1|2]; gohome off [1|2] drives off it. gohome alone (both): home, then robots-all-sleep
 11. duo-reboot, the first few minutes: it waits until GOPOD is ready, then the Duo Reboot song - the guards' security sweep, both Brobots rebooted from 0 together while both Cozmos sing the 2001 opening and the cubes wave 2 rounds, Brobots Ready once both are back (it starts with the wake); then the duo weather, once; then nothing - auto-play starts the game. Each line with its time
-12. robots-all-sleep [hours], every robot to sleep: the Brobots asleep on their chargers (held until system-wake-all, or the hours - 3.5 if none - run out), the Cozmos head down, eyes shut; the Scouts have no sleep of their own
+12. robots-all-sleep [hours], every robot to sleep: the Brobots asleep on their chargers (held until system-wake-all, or the hours - 3.5 if none - run out), the Cozmos head down, eyes shut, snoring until their next move; the Scouts have no sleep of their own
 13. system-wake-all, the Brobots out of that sleep; a Cozmo wakes on its next move
 
 ## From the chat
