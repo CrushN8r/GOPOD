@@ -135,6 +135,12 @@ func gopodSessionLogLine(line gopodRecordLine, note, via string, more ...func(*g
 	gopodSessionLogWriteLocked()
 }
 
+// GopodSessionLogRobot: a robot's move (a Cozmo's, from a song) - in chat.jsonl only, and Wire-Pod's log.
+func GopodSessionLogRobot(who, text string) {
+	logger.Println("GOPOD_ROBOT " + who + ": " + text)
+	gopodSessionLogLine(gopodRecordLine{Source: "robot", Who: who, Text: text}, "", "")
+}
+
 // gopodSessionLogFeed: a chat feed line (every bubble Wire-Pod sends the page).
 func gopodSessionLogFeed(e gopodChatFeedEvent) {
 	note := map[string]string{"Operator": "operator_line", "Brobot 1": "say", "Brobot 2": "say", "Goverlord": "system_line",

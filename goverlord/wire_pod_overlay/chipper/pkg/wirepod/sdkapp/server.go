@@ -703,6 +703,7 @@ func BeginServer() {
 	http.HandleFunc("/gopod_brobots_settings.json", wirepod_ttr.GopodSettingsHandler)
 	http.HandleFunc("/api-sdk/gopod_page_played", gopodPagePlayedHandler)
 	http.HandleFunc("/api-sdk/gopod_page_note", gopodPageNoteHandler)
+	http.HandleFunc("/api-sdk/gopod_robot_log", gopodRobotLogHandler)
 	http.HandleFunc("/api-sdk/gopod_lingo", gopodLingoHandler)
 	http.HandleFunc("/api-sdk/gopod_system_say", gopodSystemSayHandler)
 	http.HandleFunc("/api-sdk/gopod_run_ask", gopodRunAskHandler)

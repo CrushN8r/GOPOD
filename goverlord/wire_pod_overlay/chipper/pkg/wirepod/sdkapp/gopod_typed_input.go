@@ -268,6 +268,23 @@ func gopodPageNoteHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("ok"))
 }
 
+// gopodRobotLogHandler: POST who, text - a robot's move from a song (a Cozmo's), into the session's
+// chat log and Wire-Pod's log; no bubble.
+func gopodRobotLogHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "POST only", http.StatusMethodNotAllowed)
+		return
+	}
+	who, text := strings.TrimSpace(r.FormValue("who")), strings.TrimSpace(r.FormValue("text"))
+	if len(text) > 400 {
+		text = text[:400]
+	}
+	if who != "" && text != "" {
+		wirepod_ttr.GopodSessionLogRobot(who, text)
+	}
+	w.Write([]byte("ok"))
+}
+
 // gopodNumpadMapHandler: GET - the golden numpad persona map for the chat page's push-to-talk
 // (wirepod_ttr.GopodNumpadMapJSON).
 func gopodNumpadMapHandler(w http.ResponseWriter, r *http.Request) {

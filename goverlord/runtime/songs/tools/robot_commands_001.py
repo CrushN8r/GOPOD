@@ -279,7 +279,19 @@ def run_command(note, who, step, go, live):
         r = said[bot["key"]]
         state = "no match, next robot" if r.get("no_match") else "would do it" if r.get("mode") == "dry" else "done" if r["ok"] else "not done: " + str(r.get("error", "no answer"))
         print(f"ROBOT_COMMAND {command}: {bot['name']} - {state}", flush=True)
+        if live and bot["body"] == "Cozmo" and command in bot["can"]:
+            log_robot(go, bot["name"], command, step, r)
     return {"ok": all(r["ok"] for r in said.values()), "command": command, "robots": {k: said[k] for k in (b["key"] for b in line)}}
+
+
+def log_robot(go, name, command, step, result):
+    """a Cozmo's move into the session's chat log (chat.jsonl) and Wire-Pod's log, through Wire-Pod - no bubble."""
+    what = " ".join(w for w in (command, step.get("animation_token") or "", "with " + step["with_sound"] if step.get("with_sound") else "") if w)
+    told = ("done, " + re.sub(r"^COZMO_\w+_OK\s*", "", result.get("output") or "")).strip(", ") if result.get("ok") else "not done: " + str(result.get("error", "no answer"))
+    try:
+        go.mod.wirepod_web_send_form("/api-sdk/gopod_robot_log", {"who": name, "text": f"{what} - {told}"}, timeout=5)
+    except Exception:  # noqa: BLE001 - the log never stops a move
+        pass
 
 
 def main(argv):
