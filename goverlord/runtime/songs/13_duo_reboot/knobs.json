@@ -37,6 +37,22 @@
       "tempo_factor": 0.0
     },
     {
+      "step_id": "host_say_0104",
+      "note": "say_turn",
+      "speaker": "brobot_1",
+      "say_from": "battery_watch.back_lines",
+      "buffer_after": 0.3,
+      "section": "REBOOT"
+    },
+    {
+      "step_id": "brat_say_0104",
+      "note": "say_turn",
+      "speaker": "brobot_2",
+      "say_from": "battery_watch.back_lines",
+      "buffer_after": 0.3,
+      "section": "REBOOT"
+    },
+    {
       "step_id": "song_0201",
       "note": "sequence",
       "song_id": "brobots_ready",

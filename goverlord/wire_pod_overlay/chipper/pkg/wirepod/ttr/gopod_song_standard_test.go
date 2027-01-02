@@ -20,7 +20,7 @@ var (
 		"say": true, "animation": true, "emotion_beat": true, "arm_cue": true, "nod": true,
 		"wheel_nudge": true, "countdown": true, "weather": true, "connect": true, "pause": true, "exit": true,
 		"sleep_both": true, "stir": true, "all_asleep": true, "system_line": true, "look": true, "combo": true, "sound": true, "wake_sleepy": true, "picture": true, "thinking": true,
-		"reboot_both": true, "cubewave": true, "sequence": true,
+		"reboot_both": true, "wake_all": true, "cubewave": true, "sequence": true,
 		"swivel": true, "sideways": true, "forward": true, "stop": true, "night_vision": true, "explore": true} // this line: every robot's moves (robot_commands_001.py NOTES)
 )
 

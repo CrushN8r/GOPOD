@@ -11,7 +11,7 @@
 | **`system-start <song>`** | Starts a run: `system-start bingo-test`, `system-start baby-brobots`, `system-start fart-joke`. |
 | **`system-stop-runs`** | Stops the run at its next safe spot ("Run stopped."). |
 | **Thanks** | The thanks ending: closes the run out ("thanks brobots", "thanks guys"). |
-| **Sleep call / wake call** | Both Brobots put to sleep (`sleep_both`) / woken (`wake_both`, or the wake inside `brobots_ready_together`). |
+| **Sleep call / wake call** | Both Brobots put to sleep (`sleep_both`) / woken (`wake_both`, or the wake inside `brobots_ready_together`); every robot woken, the Cozmos too: `wake_all`. |
 | **Cube call** | The cube blip on a Brobot's own cube: red, 2 s, green. Brobot 2 keeps the cube. |
 | **Brobots Ready** | Both Brobots say the line together (`brobots_ready_together`). |
 | **Last words** | The song's last sung or spoken words; the ending is timed from them. |

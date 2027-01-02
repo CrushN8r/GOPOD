@@ -9,7 +9,7 @@
   "moves": {},
   "steps": [
     {"step_id": "reporter_gap_0101", "note": "pause", "speaker": "brobot_1", "pause_seconds": 0, "gap_label": "before_wake", "section": "OPENER"},
-    {"step_id": "brobots_wake_0101", "note": "wake_both", "speaker": "brobot_1", "settle_seconds": 1.5, "buffer_after": 3.0, "section": "OPENER"},
+    {"step_id": "robots_all_wake_0101", "note": "wake_all", "speaker": "brobot_1", "settle_seconds": 1.5, "buffer_after": 3.0, "section": "OPENER"},
     {"step_id": "host_arm_cue_0102", "note": "arm_cue", "speaker": "brobot_1", "cycles": 1, "hold_seconds": 1.2, "speed": 2, "section": "OPENER"},
     {"step_id": "brat_say_0103", "note": "say_turn", "speaker": "brobot_2", "buffer_after": 0.5, "section": "OPENER"},
     {"step_id": "reporter_gap_0201", "note": "pause", "speaker": "brobot_1", "pause_seconds": 0, "gap_label": "before_exit", "section": "CLOSING"},

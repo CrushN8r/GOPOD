@@ -39,6 +39,7 @@ GOPOD asks, one thing at a time.
                                      blink C or spin C (one corner going round); finds its cubes first
   python3 cozmo_keep.py sleep [C [S]]  to sleep now: head down, eyes shut; C: it snores (anims/C.wav) in a sleeping
                                      Vector's bouts (S: JSON volume/wait/bout/gap), not while it peeks, until its next command
+  python3 cozmo_keep.py wake         awake: head up, eyes open, no snoring
   python3 cozmo_keep.py look L [N]   its face's look (for N seconds, then neutral); looks - every look's name
   python3 cozmo_keep.py release      lets go of the Cozmo, for a phone's Cozmo app, until:
   python3 cozmo_keep.py back         connects to it again
@@ -1030,8 +1031,10 @@ def head_up(cli):
 
 def do(cli, what, arg=()):
     import pycozmo
-    if what in ("play", "mouth"):
+    if what in ("play", "mouth", "wake"):
         head_up(cli)
+    if what == "wake":  # awake: head up, eyes open (its snoring stopped with the command)
+        return "COZMO_WAKE_OK battery %.2f V" % cli.battery_voltage
     if what == "play":
         cli.set_volume(VOLUME)
         speech = mouth_frames(*arg)

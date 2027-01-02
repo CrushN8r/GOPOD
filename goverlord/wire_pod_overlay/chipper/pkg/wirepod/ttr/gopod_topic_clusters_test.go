@@ -16,7 +16,7 @@ func TestTopicClusters(t *testing.T) {
 		t.Fatalf("clusters: %d points, problems %v", n, problems)
 	}
 	s := *gopodBrobotsSettings
-	if !strings.HasPrefix(s.Session.StartedText, "{run} started. Right away, sir.") || !strings.Contains(s.Session.CompleteText, "optimal execution") {
+	if !strings.HasPrefix(s.Session.StartedText, "{run} started right away.") || !strings.Contains(s.Session.CompleteText, "optimal execution") {
 		t.Errorf("the Butler's run lines: %q / %q", s.Session.StartedText, s.Session.CompleteText)
 	}
 	if len(s.GoldenAnswers) != 2 || s.GoldenAnswers[0].Queries[0] != "what is ai wordplay" || !strings.HasPrefix(s.GoldenAnswers[0].Line, "AI wordplay: the fun challenges") {
@@ -34,7 +34,7 @@ func TestTopicClusters(t *testing.T) {
 	}
 	data, _ := gopodSettingsMerged()
 	var page map[string]json.RawMessage
-	if json.Unmarshal(gopodClustersOverlay(data), &page) != nil || !strings.Contains(string(page["session"]), "Right away, sir") || !strings.Contains(string(page["golden_answers"]), "AI wordplay") {
+	if json.Unmarshal(gopodClustersOverlay(data), &page) != nil || !strings.Contains(string(page["session"]), "started right away") || !strings.Contains(string(page["golden_answers"]), "AI wordplay") {
 		t.Error("the page's settings don't carry the clusters")
 	}
 	if strings.Contains(string(data), "Executing your commands through Goverlord") || strings.Contains(string(data), "squeaky treads") || strings.Contains(string(data), "\"egg_names\"") {

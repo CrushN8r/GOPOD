@@ -14,7 +14,10 @@ weather); or `system-play duo_reboot` in the Brobots chat; on the blocks page, t
    30 s version, `awakening_theme.wav`, made by `make_awakening_theme.py` - the music is public domain) and
    the cubes wave 2 rounds. The song waits until Wire-Pod reaches both Brobots again (up to 5 minutes) and
    the singing and the wave are done; a Brobot not back, the run stops.
-3. **Brobots Ready:** the whole song - the wake, the arm lifts, the nods, "Brobots ready!" together.
+3. **Back:** Brobot 1, then Brobot 2, say his back line - "Yeah... Whoa, bro... I felt dizzy. Then, Bam!" -
+   read from the Dizzy Brobots card (`battery_watch.back_lines`; `"say_from"` on their steps in `knobs.json`), so
+   the card is the one place to change it.
+4. **Brobots Ready:** the whole song - the wake, the arm lifts, the nods, "Brobots ready!" together.
 
 ## SECTION: REBOOT
 
@@ -27,6 +30,14 @@ weather); or `system-play duo_reboot` in the Brobots chat; on the blocks page, t
 > TEXT:
 
 ## STEP brobots_reboot_0103
+
+> TEXT:
+
+## STEP host_say_0104
+
+> TEXT:
+
+## STEP brat_say_0104
 
 > TEXT:
 

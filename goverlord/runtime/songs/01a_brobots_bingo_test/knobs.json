@@ -13,8 +13,8 @@
   "ball_on_interns": {"cozmo_1": "letter", "cozmo_2": "number", "seconds": 12},
   "llm_warmup": true,
   "warmup_lines": [],
-  "llm_ready_text": "We here, are Bingo Test Ready",
-  "warmup_after": "brobots_wake_0101",
+  "llm_ready_text": "We here, are Bingo Test Ready.",
+  "warmup_after": "robots_all_wake_0101",
   "warmup_after_about": "2026-11-08 (operator: \"go song by song, starting with the Bingo test\" - the fart joke's golden timing lessons, alias_play_studio/02_SONGS.md): every part plays in full, every gap is cut (buffer_after 0, tempo_factor 0; the 0-second reporter gaps untouched); a move with a line holds 0 s after it; the Brobots wake while the ready line and its music play. Before: gopod_notes/BINGO_TEST_KNOBS_BEFORE_TIMING_LESSONS_001.json.",
   "steps": [
     {
@@ -27,8 +27,8 @@
       "buffer_after": 0.3
     },
     {
-      "step_id": "brobots_wake_0101",
-      "note": "wake_both",
+      "step_id": "robots_all_wake_0101",
+      "note": "wake_all",
       "speaker": "brobot_1",
       "settle_seconds": 1.5,
       "buffer_after": 0.3,

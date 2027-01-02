@@ -34,6 +34,7 @@ _DEFAULTS = {
 
 _NOTE_FIELDS = {
     "wake_both": ["settle_seconds"],
+    "wake_all": ["settle_seconds"],
     "brobots_ready_together": [],  # TEXT itself is the field here (phrase override)
     "arm_cue": ["cycles", "hold_seconds", "speed"],
     "nod": ["hold_seconds", "speed"],

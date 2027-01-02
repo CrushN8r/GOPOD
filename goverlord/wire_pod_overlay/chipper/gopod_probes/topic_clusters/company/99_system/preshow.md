@@ -46,7 +46,7 @@
 3. wait_text: ``
 4. no_voices_text: No Voice Generation Required
 5. no_llm_text: No Language Model Required
-6. run_ready_end: Let's Begin. (music)
+6. run_ready_end: Let us begin. (music)
 7. warmup_done_text: ``
 8. voices_engine_text: Voice files generating.
 

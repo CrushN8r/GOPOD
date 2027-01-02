@@ -21,7 +21,7 @@ Copy this folder to `<number>_<name>/` to start a song. The standard is
 
 > TEXT:
 
-## STEP brobots_wake_0101
+## STEP robots_all_wake_0101
 
 > TEXT:
 

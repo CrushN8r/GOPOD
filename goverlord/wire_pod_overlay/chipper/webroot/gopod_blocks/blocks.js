@@ -46,6 +46,7 @@ Blockly.defineBlocksWithJsonArray([
     message7: "sessions: %1", args7: [row("SESSIONS")] },
   { type: "together", message0: "at the same time", message1: "%1", args1: [holds], ...link, colour: 20 },
   { type: "wake", message0: "wake both Brobots", ...link, colour: 45 },
+  { type: "wake_all", message0: "wake all the robots (Brobots and Cozmos)", ...link, colour: 45 },
   { type: "reboot", message0: "reboot both Brobots, wait till both are back", ...link, colour: 45 },
   { type: "cubewave", message0: "the Cozmo cubes wave %1 rounds", args0: [{ type: "field_number", name: "ROUNDS", value: 2, min: 1, max: 10, precision: 1 }], ...link, colour: 45 },
   { type: "arm_cue", message0: "%1 arm lift %2 times", args0: [robot(can("arm lift")), times], ...link, colour: 210 },
@@ -78,7 +79,7 @@ function toSong(workspace) {
   const steps = [], cast = [];
   let section = "SONG";
   const add = (note, speaker, more = {}, text = "") => {
-    const named = { wake_both: "brobots_wake", reboot_both: "brobots_reboot", cubewave: "cozmos_cubewave", pause: "gap", exit: "brobots_exit", brobots_ready_together: "brobots_ready" }[note]
+    const named = { wake_both: "brobots_wake", wake_all: "robots_all_wake", reboot_both: "brobots_reboot", cubewave: "cozmos_cubewave", pause: "gap", exit: "brobots_exit", brobots_ready_together: "brobots_ready" }[note]
       || (note === "system_line" ? `${more.who === "GOVERLORD" ? "goverlord" : "reporter"}_system` : NOT_YET.includes(note) ? `${speaker}_${note}` : `${WHO[speaker]}_${WHAT[note] || note}`);
     const step_id = `${named}_${String(steps.length + 1).padStart(4, "0")}`;
     steps.push({ step_id, note, speaker, buffer_after: 0, tempo_factor: 0, section, text, ...more });
@@ -110,6 +111,7 @@ function toSong(workspace) {
           if (more.with_next) add("pause", "brobot_1", { pause_seconds: beat, ...more });
         });
       } else if (b.type === "wake") add("wake_both", "brobot_1", { settle_seconds: 1.5 });
+      else if (b.type === "wake_all") add("wake_all", "brobot_1", { settle_seconds: 1.5 });
       else if (b.type === "reboot") add("reboot_both", "brobot_1", { wait_seconds: 300 });
       else if (b.type === "cubewave") add("cubewave", "brobot_1", { rounds: Number(b.getFieldValue("ROUNDS")) });
       else if (b.type === "wait") add("pause", "brobot_1", { pause_seconds: b.getFieldValue("S") });

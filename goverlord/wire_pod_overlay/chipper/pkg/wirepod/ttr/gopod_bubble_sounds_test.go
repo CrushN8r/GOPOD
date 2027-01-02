@@ -8,7 +8,7 @@ import (
 // a Goverlord line - a run's started/complete line too - plays no sound of its own while
 // bubble_sounds.Goverlord is muted; a "(music)" still plays djent.
 func TestGoverlordSoundMutedMusicStays(t *testing.T) {
-	if s, _ := gopodSystemDjent("Fart joke started. Right away, sir."); s != "" {
+	if s, _ := gopodSystemDjent("Fart joke started right away."); s != "" {
 		t.Fatalf("a muted Goverlord line plays %q", s)
 	}
 	m, _ := gopodMusicDjent()

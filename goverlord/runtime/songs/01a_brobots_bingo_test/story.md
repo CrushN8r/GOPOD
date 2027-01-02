@@ -88,6 +88,8 @@ Play it with `system-start bingo-test` to KEYS, or with
 - 🐭 **The interns along** — each countdown, both Cozmos shake `GOPOD-dizzy`, the Cozmo's own dizzy
   shake cut to 2 s, head level at the end; at "Huh?" moments they do `GOPOD-huh`, and `GOPOD-happy`
   after "'one'. Ugh." - both at once (`"with_next": true` on Cozmo 1's step in `knobs.json`).
+- ⏰ **All the robots wake** — the first step (`robots_all_wake_0101`, note `wake_all`): both Brobots out of
+  any sleep, both Cozmos head up and eyes open, before anything else.
 - 😀 **The opener** — both Brobots do `GOPOD-happy` with the first ⏳, before "Brobots ready to Bingo!".
 - 😂 **The laugh on the interns** — after each "Lol!", from either Brobot, both Cozmos giggle together
   (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound): "Lol!", 0.8 s, the giggle, 0.8 s.
@@ -111,11 +113,11 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🎬 Stage set · Opener
 > - **Speaker:** 🤖🤖 both, then 🎤 Host solo
 > - **Arc point:** both brobots wake up ready to Bingo; Host starts the test — Round 1, juggling big shiny bingo balls.
-> - **Moves:** 🤖🤖 wake · 😀😀 `GOPOD-happy` with the ⏳ countdown · "Brobots ready" together · 🎤 arm cue · 🐭🐭 `GOPOD-dizzy` with the ⏳ countdown, after "Bingo Test Begins. Round 1! … Please wait."
+> - **Moves:** 🤖🤖🐭🐭 all the robots wake · 😀😀 `GOPOD-happy` with the ⏳ countdown · "Brobots ready" together · 🎤 arm cue · 🐭🐭 `GOPOD-dizzy` with the ⏳ countdown, after "Bingo Test Begins. Round 1! … Please wait."
 
 ## STEP reporter_gap_0101
 
-## STEP brobots_wake_0101
+## STEP robots_all_wake_0101
 ## STEP host_happy_0101
 
 ## STEP brat_happy_0101

@@ -39,7 +39,7 @@ GOLDEN_ROBOT_ENV = "GOPOD_GOLDEN_ROBOT"
 
 GOLDEN_ROBOT_FILTER_ENV = "GOPOD_GOLDEN_ROBOT_FILTER"
 _ROBOT_FILTER_SPEAKER = {"1": "brobot_1", "2": "brobot_2"}
-_FILTER_EXEMPT_NOTES = {"wake_both", "reboot_both", "cubewave", "sleep_both", "all_asleep", "brobots_ready_together", "system_line", "pause", "timer", "exit"}
+_FILTER_EXEMPT_NOTES = {"wake_both", "wake_all", "reboot_both", "cubewave", "sleep_both", "all_asleep", "brobots_ready_together", "system_line", "pause", "timer", "exit"}
 
 ANIMATION_WAIT_LOG_SIGNATURE = "waiting for animation to be done"
 
@@ -77,6 +77,9 @@ _FATAL_STOP_MESSAGES = {
     "wake_both": lambda step_id: (
         f"wake_both {WIREPOD_PAIRING_RECOVERY_MESSAGE}"
     ),
+    "wake_all": lambda step_id: (
+        f"wake_all {WIREPOD_PAIRING_RECOVERY_MESSAGE}"
+    ),
     "emotion_beat": lambda step_id: (
         "emotion_beat failed - stopping run per stop condition, not retrying into a "
         "possibly-wedged robot. release_behavior_control was still attempted above. "
@@ -93,7 +96,7 @@ SONG_REGISTRY = {
     "brobots_baby_robots_sleep": {
         "runner": "golden_song_runner_001.py",
         "golden_ready": True,
-        "fatal_notes": {"wake_both", "emotion_beat"},
+        "fatal_notes": {"wake_both", "wake_all", "emotion_beat"},
         "manage_control": False,
         "note_aliases": {},
         "synthesize_speaker": False,
@@ -102,7 +105,7 @@ SONG_REGISTRY = {
     "brobots_bingo": {
         "runner": "golden_song_runner_001.py",
         "golden_ready": True,
-        "fatal_notes": {"wake_both", "emotion_beat"},
+        "fatal_notes": {"wake_both", "wake_all", "emotion_beat"},
         "manage_control": False,
         "note_aliases": {},
         "synthesize_speaker": False,
@@ -121,7 +124,7 @@ SONG_REGISTRY["cozmo-mealtime"] = dict(SONG_REGISTRY["brobots_bingo"])
 
 SONG_REGISTRY["brobots_ready"] = dict(SONG_REGISTRY["brobots_bingo"])
 # the first few minutes: both Brobots rebooted from 0, then Brobots Ready - not back, the run stops
-SONG_REGISTRY["duo_reboot"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes={"wake_both", "reboot_both", "emotion_beat"})
+SONG_REGISTRY["duo_reboot"] = dict(SONG_REGISTRY["brobots_bingo"], fatal_notes={"wake_both", "wake_all", "reboot_both", "emotion_beat"})
 SONG_REGISTRY["brobots_reboot_ready"] = dict(SONG_REGISTRY["duo_reboot"])  # the same, no Cozmos: the reboot, then Brobots Ready
 
 # the wave call: any robot may be missing or drop out - nothing stops the wave (a missing spot keeps its beat empty)
@@ -135,6 +138,7 @@ DEFAULT_SONG_ID = "brobots_baby_robots_sleep"
 
 _NOTE_TYPE_TAGS = {
     "wake_both": "wake",
+    "wake_all": "wake all",
     "reboot_both": "reboot",
     "brobots_ready_together": "brobots together",
     "arm_cue": "arm cue",
@@ -311,6 +315,19 @@ def _llm_song_lines(song_dir, control_mod, fallback):
     return lines
 
 
+def card_line(step):
+    """a line kept on a card, not in the story: "say_from": "battery_watch.back_lines" - the speaker's line there
+    (Brobot 1's own), read from the settings as the song loads; "" when the card has none for them."""
+    where = step.get("say_from")
+    if not where:
+        return ""
+    bot = robot_commands.robot(step.get("speaker", ""))
+    value = load_brobots_settings()
+    for part in where.split("."):
+        value = value.get(part, {}) if isinstance(value, dict) else {}
+    return str(value.get(bot["name"], "")).strip() if bot and isinstance(value, dict) else ""
+
+
 def load_golden_song(song_dir, control_mod, _seen=None):
     """Same parsing shape as run_songs_runner_001.py's own load_bingo_capture_song(): reuses control_mod.parse_control_story_md() for STEP-heading parsing, merges every knobs.json field through (no whitelist, so animation_token/hold_seconds/ gap_label all survive), plus story.md's own text/fail."""
     song_dir = Path(song_dir)
@@ -330,7 +347,7 @@ def load_golden_song(song_dir, control_mod, _seen=None):
         found = by_name.get(step_id, [])
         content = found[n] if n < len(found) else (found[-1] if found else {"text": "", "fail": ""})
         merged = dict(raw_step)
-        merged["text"] = content["text"]
+        merged["text"] = content["text"] or card_line(raw_step)
         merged["fail"] = content["fail"]
         if knobs.get("robots_speak") is False and raw_step.get("start_seconds") is not None:
             merged["caption"] = merged["text"]
@@ -906,6 +923,28 @@ def run_reboot_both(mod, live, wait_seconds=300.0):
             call.kill()
         call.wait()
     return {"ok": len(ready) == len(serials), "ready_after_seconds": ready}
+
+
+def run_wake_all(mod, live):
+    """every robot awake before the song: both Brobots out of any sleep of their own (Vector's GoToSleepOff - an awake
+    one stays as he is) and every Cozmo on the cards head up, eyes open; the Scouts have no sleep. Then wake_both."""
+    if not live:
+        return {"ok": True, "mode": "dry"}
+    cozmos = [bot for bot in robot_commands.robots() if bot["body"] == "Cozmo"]
+    woke = {}
+    jobs = [threading.Thread(target=lambda b=bot: woke.__setitem__(b["name"], robot_commands._cozmo(b, "wake"))) for bot in cozmos]
+    for job in jobs:
+        job.start()
+    env = dict(os.environ, WIREPOD_HOME=WIREPOD_HOME_PATH)
+    try:
+        out = subprocess.run([str(SLEEP_BIN_PATH), "wake", f"Brobot 1:{mod.BROBOT_1_SERIAL}", f"Brobot 2:{mod.BROBOT_2_SERIAL}"],
+                             capture_output=True, text=True, timeout=60, env=env)
+        brobots = {"ok": out.returncode == 0, "out": (out.stdout + out.stderr).strip()[-400:]}
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        brobots = {"ok": False, "error": repr(exc)}
+    for job in jobs:
+        job.join(timeout=60)
+    return {"brobots": brobots, "cozmos": woke}
 
 
 def run_wake_both(mod, live, settle_seconds):
@@ -1846,6 +1885,8 @@ def step_name_problem(step_id, plays):
             i += 1
         elif w == "arm" and nxt == "cue":
             want.append(("arm_cue", "")); i += 2
+        elif w == "all" and nxt == "wake":  # robots_all_wake: every robot
+            want.append(("wake_all", "")); i += 2
         elif w == "soft" and nxt == "wake":
             want.append(("wake_sleepy", "")); i += 2
         elif w == "llm" and nxt == "song":
@@ -2122,7 +2163,7 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
     log = {"song_id": song_id, "live": live, "voice_destination": voice_destination, "steps": [], "stopped_early": False}
 
     if os.getenv(GOLDEN_PLAYHEAD_WAKE_ENV) == "1":
-        wake_step = next((s for s in full_steps if s["note"] == "wake_both"), None)
+        wake_step = next((s for s in full_steps if s["note"] in ("wake_both", "wake_all")), None)
         wake_settle = wake_step.get("settle_seconds", 1.5) if wake_step else 1.5
         print(f"{robots.timing_prefix()}{tag}_PLAYHEAD_WAKE prep: running wake_both before the chosen range", flush=True)
         wake_result = run_wake_both(mod, live, wake_settle)
@@ -2306,7 +2347,10 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             entry["ok"] = result["ok"]
             entry["result"] = result
 
-        elif note == "wake_both":
+        elif note in ("wake_both", "wake_all"):
+            if note == "wake_all":  # every robot out of its sleep first; a Brobot or Cozmo not woken only prints
+                entry["woke"] = run_wake_all(mod, live)
+                print(f"{robots.timing_prefix()}{tag}_WAKE_ALL {entry['woke']}", flush=True)
             result = run_wake_both(mod, live, step.get("settle_seconds", 1.5))
             entry["ok"] = result["ok"]
             entry["result"] = result
