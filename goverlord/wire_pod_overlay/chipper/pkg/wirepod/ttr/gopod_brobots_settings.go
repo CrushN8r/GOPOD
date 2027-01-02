@@ -1145,6 +1145,23 @@ type gopodBrobotsSettingsFile struct {
 		SenseTool         string             `json:"sense_tool"`          // reads a Scout's senses: distance ahead, what its AI sees
 		SenseWatchSeconds float64            `json:"sense_watch_seconds"` // how long to watch for a sighting
 		SenseFreshSeconds float64            `json:"sense_fresh_seconds"` // a reading older than this is not said
+		Cams              struct {
+			ViewTool    string `json:"view_tool"`   // a Scout's camera pictures, one after another
+			FromVideo   bool   `json:"from_video"`  // from the Scout's video (30 a second), not its pictures (about 6)
+			VideoWidth  int    `json:"video_width"` // the pictures made from the video
+			VideoHeight int    `json:"video_height"`
+			RunCam      struct {
+				Device string `json:"device"` // the RunCam by its name (a pattern: the first found)
+				Width  int    `json:"width"`
+				Height int    `json:"height"`
+				FPS    int    `json:"fps"`
+			} `json:"runcam"` // the third camera on the page
+			LiveFPS         float64 `json:"live_fps"`          // each live feed's pictures a second at the start
+			FPSMin          float64 `json:"fps_min"`           // each camera's fps box, from
+			FPSMax          float64 `json:"fps_max"`           // to
+			TPUEverySeconds float64 `json:"tpu_every_seconds"` // the Vision Chip looks at the selected Scout this often
+			IdleStopSeconds float64 `json:"idle_stop_seconds"` // a camera nobody watches stops after this
+		} `json:"cams"` // scout-cams.html
 	} `json:"scouts"`
 	// Cozmos: the interns' own robot bodies. Each Cozmo's bridge (the machine on its Wi-Fi) lives
 	// in local_config; its stay-connected helper (the tool) keeps the Cozmo awake. Found by the

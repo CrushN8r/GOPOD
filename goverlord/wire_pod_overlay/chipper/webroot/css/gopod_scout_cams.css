@@ -1,0 +1,19 @@
+/* scout-cams.html, from the wdtm demo: four thumbnails, 2 x 2 - Scout 1, Scout 2, the RunCam, the Vision Chip */
+body { background: var(--ink-111); color: var(--white); margin: 0; padding: 16px; font-family: var(--body-font-family, sans-serif); }
+h1 { font-size: 22px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin: 0; }
+.cams-pane { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.cams { display: contents; }
+.cam { background: var(--black); border: 2px solid var(--ink-222); border-radius: 10px; overflow: hidden; cursor: pointer; }
+.cam.is-chip { border-color: var(--white); }
+.cam img, .chip-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--black); }
+.cam p { margin: 0; padding: 6px 10px; font-size: 14px; color: var(--ink-ccc); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cam label { font-size: 13px; white-space: nowrap; }
+.cam input { width: 4em; margin: 0 0 0 4px; padding: 2px 4px; font-size: 14px; }
+.chip { background: var(--black); border: 2px solid var(--ink-222); border-radius: 10px; padding: 10px; }
+.chip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.chip-head span { font-size: 13px; color: var(--ink-bbb); }
+.chip dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 10px 0 0; font-size: 14px; }
+.chip dt { color: var(--ink-bbb); }
+.chip dd { margin: 0; }
+@media (max-width: 900px) { .cams-pane { grid-template-columns: 1fr; } }

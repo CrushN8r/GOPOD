@@ -40,16 +40,7 @@ func gopodScoutAddrs() map[string]string {
 	if len(sc.Hosts) == 0 || strings.TrimSpace(sc.LocalConfig) == "" {
 		return out
 	}
-	b, err := os.ReadFile(gopodHomePath(sc.LocalConfig))
-	if err != nil {
-		return out
-	}
-	vals := map[string]string{}
-	for _, line := range strings.Split(string(b), "\n") {
-		if m := gopodScoutLineRe.FindStringSubmatch(line); m != nil {
-			vals[m[1]] = m[2]
-		}
-	}
+	vals := gopodScoutLocalValues()
 	for robot, key := range sc.Hosts {
 		if gopodScoutReleased(robot) {
 			continue // let go for the phone: not checked, not spoken on
@@ -59,6 +50,21 @@ func gopodScoutAddrs() map[string]string {
 		}
 	}
 	return out
+}
+
+// gopodScoutLocalValues: local_config's NAME=value lines (the Scouts' addresses live there).
+func gopodScoutLocalValues() map[string]string {
+	vals := map[string]string{}
+	b, err := os.ReadFile(gopodHomePath(gopodBrobotsSettings.Scouts.LocalConfig))
+	if err != nil {
+		return vals
+	}
+	for _, line := range strings.Split(string(b), "\n") {
+		if m := gopodScoutLineRe.FindStringSubmatch(line); m != nil {
+			vals[m[1]] = m[2]
+		}
+	}
+	return vals
 }
 
 // gopodScoutCheck: the guards' quiet check of their Scouts - a Scout answering on its robot port

@@ -81,7 +81,11 @@ func jsonNumber(f float64) string {
 }
 
 // gopodQuickLookObjects: the objects in the photo at this path, most sure first.
-var gopodQuickLookObjects = func(photo string) ([]string, error) {
+var gopodQuickLookObjects = func(photo string) ([]string, error) { return gopodQuickLookRun(photo, true) }
+
+// gopodQuickLookRun: the look itself; logged says whether it goes in the log (the scout-cams
+// page's looks, several a second, don't).
+func gopodQuickLookRun(photo string, logged bool) ([]string, error) {
 	q := gopodBrobotsSettings.Photo.QuickLook
 	gopodQuickLook.Lock()
 	defer gopodQuickLook.Unlock()
@@ -124,7 +128,9 @@ var gopodQuickLookObjects = func(photo string) ([]string, error) {
 			}
 			return nil, errors.New(r.Error)
 		}
-		logger.Println("GOPOD_QUICK_LOOK " + filepath.Base(photo) + ": " + strings.Join(r.Objects, ", ") + " (" + jsonNumber(r.Seconds) + " s)")
+		if logged {
+			logger.Println("GOPOD_QUICK_LOOK " + filepath.Base(photo) + ": " + strings.Join(r.Objects, ", ") + " (" + jsonNumber(r.Seconds) + " s)")
+		}
 		return r.Objects, nil
 	case <-time.After(wait):
 		gopodQuickLookRestartLocked()

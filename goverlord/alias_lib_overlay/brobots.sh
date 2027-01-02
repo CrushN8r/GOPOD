@@ -1232,13 +1232,25 @@ print("stage snapshot: " + sys.argv[2] if img is not None and cv2.imwrite(sys.ar
 PYEOF
 }
 
-# gostage-cam - the RunCam's live picture in a window, to aim the camera (q closes it)
-gostage-cam() {
-  local cam
+# runcam [fps] - the RunCam's feed live in a window (q closes it); fps 3 to 30 (alone: 30) - the
+# camera itself sends 15 or 30, the window shows the fps asked
+# gostage-cam - the same, to aim the camera over the stage
+_runcam() {  # <title> [fps]
+  local cam fps="${2:-30}" rate=30 show=""
   cam=$(ls /dev/v4l/by-id/usb-Wasintek_Wasintek_camera_*-video-index0 2>/dev/null | head -1)
   [ -z "$cam" ] && { echo "no RunCam found"; return 1; }
-  ffplay -loglevel quiet -window_title "GOPOD stage camera" -f v4l2 -input_format mjpeg -video_size 1920x1080 -vf scale=960:540 "$cam"
+  case "$fps" in
+    [3-9]|[12][0-9]|30) ;;
+    *) echo "runcam [fps]: 3 to 30"; return 1 ;;
+  esac
+  [ "$fps" -le 15 ] && rate=15
+  [ "$fps" != "$rate" ] && show=",fps=$fps"
+  echo "RunCam: $fps fps - q closes it"
+  ffplay -loglevel quiet -window_title "$1 ($fps fps)" -f v4l2 -input_format mjpeg -video_size 1920x1080 \
+    -framerate "$rate" -vf "scale=960:540$show" "$cam"
 }
+runcam() { _runcam "RunCam" "$@"; }
+gostage-cam() { _runcam "GOPOD stage camera" "$@"; }
 
 # gostage - each Brobot off his charger to his place beside the cube, then they stay there facing forward (Ctrl-C ends): [1|2] one alone; x [1|2] - the X-pass, one Brobot across to beside the cube, pictures at each stop; stay - no driving, held where they are, kept facing forward - drives the robots
 gostage() {

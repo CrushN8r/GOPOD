@@ -199,6 +199,33 @@ topics: {names}
 13. lingo_improver.open: The lingo improver: [open it](/gopod_lingo_improver.html) - pick a voice, type a line, hear it, keep the spelling that sounds right.
 14. office_building.open: The GOPOD office buildings: [open them](/gopod_office_building.html) - each part of GOPOD as an office tower, the tip up top, one level deeper per floor down.
 
+## Scout cams (system_text)
+1. scout_cams.title: Scout cams
+2. scout_cams.cameras: The cameras: the Scouts and the RunCam
+3. scout_cams.camera: {name} camera
+4. scout_cams.runcam: RunCam
+5. scout_cams.fps: fps
+6. scout_cams.chip: Vision Chip
+7. scout_cams.chip_picture: Vision Chip picture with the objects' boxes
+8. scout_cams.source: Source
+9. scout_cams.keys: KP+ / KP-
+10. scout_cams.keys_do: next / previous camera
+11. scout_cams.objects: Objects
+12. scout_cams.updated: Updated
+13. scout_cams.nothing: nothing it knows
+14. scout_cams.starting: starting...
+15. scout_cams.no_answer: Wire-Pod didn't answer.
+16. scout_cams.no_camera: no camera named {camera}
+17. scout_cams.not_plugged_in: the RunCam isn't plugged in
+18. scout_cams.no_address: {camera} has no address in local_config
+19. scout_cams.did_not_start: {camera}'s camera didn't start: {error}
+20. scout_cams.live: live
+21. scout_cams.stopped_sending: {camera}'s camera stopped sending
+22. scout_cams.nobody_watching: stopped - nobody watching
+23. scout_cams.not_saved: picture not saved: {error}
+24. scout_cams.tpu_ok: Edge TPU: ok
+25. scout_cams.tpu_error: Edge TPU: {error}
+
 ## Scrolls (system_text)
 1. scriptures.the_gopod_scriptures_are_written: The GOPOD System Scrolls are written again: GOPOD_SYSTEM_SCROLLS.md and its scriptures (docs/system_scrolls/) match the system as it is now.
 

@@ -1,5 +1,5 @@
 # Scouts and Cozmos
-- **words:** scout1-cam, scout2-cam, scout video, scout camera, scout live view, gonet, network map, which wifi, what's online, cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cubes, cube lights, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots, GOPOD-dizzy, cozmo animations, cozmo clips, GOPOD-laugh, GOPOD-groan, GOPOD-happy, GOPOD-huh, GOPOD-snore, cozmo snore
+- **words:** scout1-cam, scout2-cam, scout-cams, scout cams page, vision chip, runcam, runcam feed, camera fps, scout video, scout camera, scout live view, gonet, network map, which wifi, what's online, cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cubes, cube lights, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots, GOPOD-dizzy, cozmo animations, cozmo clips, GOPOD-laugh, GOPOD-groan, GOPOD-happy, GOPOD-huh, GOPOD-snore, cozmo snore
 - **ask:** What are the Scouts and Cozmos aliases?
 - **about:** the terminal's aliases for the guards' and interns' robot bodies (~/.gopod_alias_lib/brobots.sh); their addresses sit in the private local_config.sh
 - **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (capture); gonet maps every GOPOD device - its address, its Wi-Fi, whether it answers; t95find, t95make and t95write find the T95 bridge boxes, copy a T95 card to an image and put it on another card; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
@@ -97,6 +97,15 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 17. cubes, the Cozmo cubes' lights: off | food | a colour | blink [colour] | spin [colour] - [1|2] one Cozmo's cubes, else both
 18. gonet, the network map: DEVICE, ADDRESS, WI-FI (a Cozmo shows the Wi-Fi it's joined to on its T95), ANSWERS - online or no answer
 19. scout1-cam / scout2-cam, a Scout's camera live in a window (q closes it); nothing on the Scout moves
+   - scout-cams.html (Wire-Pod's page, /scout-cams.html): four thumbnails - Scout 1, Scout 2, the RunCam and the
+     Vision Chip (the Edge TPU's look at the selected camera, with the objects' boxes, what it sees and when).
+     numpad + and - (or a click on a camera) pick the camera, round and round: + 1, 2, 3, 1; - 3, 2, 1, 3.
+     Each camera has its own fps box, 3 to 30, changed on the fly. The Scouts' pictures come from their video
+     (/CoreNode/h264, 30 a second), made 1280x720 here by ffmpeg, only while the page is open (from_video,
+     video_width, video_height); the RunCam is scouts.cams.runcam (device, width, height, fps). It starts at
+     scouts.cams.live_fps (5), and the Vision Chip looks every tpu_every_seconds (1.2) - in 10_robots.json.
+     The page's words are on the system texts card (scout_cams.*); its look is css/gopod_scout_cams.css,
+     its script js/gopod_scout_cams.js. The RunCam can't be in runcam/gostage-cam and on the page at once.
 20. GOPOD-dizzy is the Cozmo's own dizzy shake (a 5.4 s loop) cut at a head move that ends level, at 1.98 s, and
     played about 1% slower so it lasts 2 s, head level (0) at the end; a clip is cut and timed in animation_vocab.json
     (cozmo_cut_ms, cozmo_length_ms, cozmo_end_head_deg), never played faster

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOPOD</title>
+<!-- Its words: the system texts card, scout_cams.* (system-texts.md); its look: css/gopod_scout_cams.css;
+     its working: js/gopod_scout_cams.js; its numbers: scouts.cams (gopod_settings/10_robots.json). -->
+<link rel="stylesheet" href="css/gopod_chat_bubbles.css">
+<link rel="stylesheet" href="css/gopod_scout_cams.css">
+</head>
+<body>
+<h1 id="cams-title"></h1>
+<main class="cams-pane">
+  <section id="cams" class="cams"></section>
+  <section class="chip">
+    <div class="chip-head"><h2 id="chip-title"></h2><span id="chip-status"></span></div>
+    <div class="chip-frame"><img id="chip-frame" alt=""></div>
+    <dl>
+      <dt id="chip-source-label"></dt><dd id="chip-source">-</dd>
+      <dt id="chip-keys-label"></dt><dd id="chip-keys"></dd>
+      <dt id="chip-objects-label"></dt><dd id="chip-objects">-</dd>
+      <dt id="chip-updated-label"></dt><dd id="chip-updated">-</dd>
+    </dl>
+  </section>
+</main>
+<script src="js/gopod_scout_cams.js"></script>
+</body>
+</html>
