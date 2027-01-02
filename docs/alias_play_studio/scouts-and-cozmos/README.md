@@ -106,6 +106,11 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
      scouts.cams.live_fps (5), and the Vision Chip looks every tpu_every_seconds (1.2) - in 10_robots.json.
      The page's words are on the system texts card (scout_cams.*); its look is css/gopod_scout_cams.css,
      its script js/gopod_scout_cams.js. The RunCam can't be in runcam/gostage-cam and on the page at once.
+     A camera that isn't sending shows its placeholder - its name and why (not plugged in, in use, stopped) -
+     and its picture again once it sends (state_every_seconds, live_within_seconds).
+   - The feeds drain the Scouts' power: sending video keeps them working hard, and they run warm. They need
+     better power to keep up the processing, and a way to lose the heat. Until then the Scouts' bodies are
+     offline now and then - the page shows their placeholder while they're down.
 20. GOPOD-dizzy is the Cozmo's own dizzy shake (a 5.4 s loop) cut at a head move that ends level, at 1.98 s, and
     played about 1% slower so it lasts 2 s, head level (0) at the end; a clip is cut and timed in animation_vocab.json
     (cozmo_cut_ms, cozmo_length_ms, cozmo_end_head_deg), never played faster
