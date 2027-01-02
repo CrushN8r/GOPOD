@@ -5,9 +5,13 @@
 ---
 
 The T95 bridge boxes' tools. Each Cozmo talks only on its own Wi-Fi, so each gets a T95 box as a
-bridge: its own Wi-Fi to the home network (wlan1, the box's XR819 chip, 2.4 GHz only - no cable), a USB Wi-Fi
-stick to its Cozmo (wlan0). Each saved network is tied to its radio, so a Cozmo release/capture only touches
-wlan0. The XR819 driver isn't in the boxes' system: the driver built for it, its fixed source and how to put it
+bridge: a USB Wi-Fi stick to the home network (2.4 GHz only - no cable), and its own Wi-Fi, the box's XR819
+chip, to its Cozmo. Each saved network is tied to its radio by the USB stick's address, never by wlan0/wlan1 -
+those names can swap when a box starts: the home network only on the stick (802-11-wireless.mac-address), the
+Cozmo networks on any radio but the stick (802-11-wireless.mac-address-blacklist). The stick's address never
+changes, so the box keeps its home address; the XR819 gets a new address each start. A Cozmo release/capture
+only touches the XR819. The XR819 stuck (no networks seen, "missed interrupt" in dmesg): `ip link set <its name>
+down`, then `up` - the home network stays up. The XR819 driver isn't in the boxes' system: the driver built for it, its fixed source and how to put it
 on a box are kept on this machine, in `~/.gopod_alias_lib/t95/wifi/` (README.md there). The live copies are in
 `~/.gopod_alias_lib/t95/`; the aliases are `t95find`, `t95make` and `t95write`.
 
