@@ -55,6 +55,7 @@ type gopodScoutTPUResult struct {
 func init() {
 	http.HandleFunc("/api-sdk/gopod_scout_cam", gopodScoutCamStream)
 	http.HandleFunc("/api-sdk/gopod_scout_tpu", gopodScoutCamTPU)
+	http.HandleFunc("/api-sdk/gopod_scout_cam_state", gopodScoutCamState)
 	http.HandleFunc("/api-sdk/gopod_scout_cams", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(gopodScoutCamsPage())
@@ -92,7 +93,7 @@ func gopodScoutCamsPage() map[string]any {
 		scouts = append(scouts, map[string]string{"scout": robot, "name": gopodScoutCamName(robot)})
 	}
 	return map[string]any{"scouts": scouts, "live_fps": cams.LiveFPS, "fps_min": cams.FPSMin, "fps_max": cams.FPSMax,
-		"tpu_every_seconds": cams.TPUEverySeconds, "texts": GopodSystemTexts("scout_cams.")}
+		"tpu_every_seconds": cams.TPUEverySeconds, "state_every_seconds": cams.StateEverySeconds, "texts": GopodSystemTexts("scout_cams.")}
 }
 
 // gopodScoutCamAddr: a Scout's address from local_config, "" when it has none.
@@ -331,6 +332,30 @@ func gopodScoutCamStream(w http.ResponseWriter, r *http.Request) {
 			gopodScoutCamFor(c.robot) // still watched: a camera that stopped starts again
 		}
 	}
+}
+
+// gopodScoutCamState: is the camera sending (a picture in the last live_within_seconds), and its
+// status line - the page shows the camera, or its placeholder with that line. It only asks: the
+// camera is started by its stream.
+func gopodScoutCamState(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	robot := r.FormValue("scout")
+	res := map[string]any{"scout": robot, "live": false, "status": gopodSystemText("scout_cams.starting")}
+	defer func() { json.NewEncoder(w).Encode(res) }()
+	gopodScoutCams.Lock()
+	c := gopodScoutCams.cams[robot]
+	gopodScoutCams.Unlock()
+	if c == nil {
+		return
+	}
+	within := gopodSecondsToDuration(gopodBrobotsSettings.Scouts.Cams.LiveWithinSeconds)
+	if within <= 0 {
+		within = 3 * time.Second
+	}
+	c.Lock()
+	res["live"] = c.frame != nil && time.Since(c.at) < within
+	res["status"] = c.status
+	c.Unlock()
 }
 
 // gopodScoutCamTPU: the Scout's latest picture through the Edge TPU - the copy with the objects'

@@ -699,7 +699,7 @@
       "Scout 2": "GOPOD_SCOUT_PNFT_HOST"
     },
     "cams": {
-      "about": "scout-cams.html, from the wdtm demo: four thumbnails - Scout 1, Scout 2, the RunCam (runcam: its device, read at width x height, fps, made video_width x video_height by ffmpeg) and the Vision Chip (the Edge TPU, the one Coral) with the selected camera's picture, its objects' boxes and what it sees. numpad + and - (or a click on a camera) step the camera the Vision Chip looks at, round and round: + 1, 2, 3, 1; - 3, 2, 1, 3. Each camera starts at live_fps (pictures a second), easy on the Scouts and the network, as the Brobots' faces run at 30 fps; each camera's own fps box changes it on the fly, fps_min to fps_max. from_video: each camera comes from the Scout's video (/CoreNode/h264, 30 a second), turned into pictures video_width x video_height here by ffmpeg (about 0.8 of one of the Jetson's cores a Scout, only while the page is open); off, from its pictures (/CoreNode/jpg, about 6 a second). The Vision Chip looks every tpu_every_seconds, as the demo's 1.2 s. A Scout's camera stops idle_stop_seconds after the page closes. Each Scout is named by its guard's card.",
+      "about": "scout-cams.html, from the wdtm demo: four thumbnails - Scout 1, Scout 2, the RunCam (runcam: its device, read at width x height, fps, made video_width x video_height by ffmpeg) and the Vision Chip (the Edge TPU, the one Coral) with the selected camera's picture, its objects' boxes and what it sees. numpad + and - (or a click on a camera) step the camera the Vision Chip looks at, round and round: + 1, 2, 3, 1; - 3, 2, 1, 3. Each camera starts at live_fps (pictures a second), easy on the Scouts and the network, as the Brobots' faces run at 30 fps; each camera's own fps box changes it on the fly, fps_min to fps_max. from_video: each camera comes from the Scout's video (/CoreNode/h264, 30 a second), turned into pictures video_width x video_height here by ffmpeg (about 0.8 of one of the Jetson's cores a Scout, only while the page is open); off, from its pictures (/CoreNode/jpg, about 6 a second). The Vision Chip looks every tpu_every_seconds, as the demo's 1.2 s. A Scout's camera stops idle_stop_seconds after the page closes. A camera with no picture for live_within_seconds shows its placeholder - its name and why - asked every state_every_seconds, and its picture again once it sends. Each Scout is named by its guard's card.",
       "view_tool": "gopod_probes/tools/scouts/scout_view.py",
       "from_video": true,
       "video_width": 1280,
@@ -709,7 +709,9 @@
       "fps_min": 3,
       "fps_max": 30,
       "tpu_every_seconds": 1.2,
-      "idle_stop_seconds": 15
+      "idle_stop_seconds": 15,
+      "state_every_seconds": 2,
+      "live_within_seconds": 3
     },
     "tool": "gopod_probes/tools/scouts/scout_play.py",
     "sense_tool": "gopod_probes/tools/scouts/scout_sense.py",

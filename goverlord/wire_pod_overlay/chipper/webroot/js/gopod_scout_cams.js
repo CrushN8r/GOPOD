@@ -2,7 +2,9 @@
 // (/api-sdk/gopod_scout_cam), and the Vision Chip - the Edge TPU's look at the selected camera,
 // with the objects' boxes (/api-sdk/gopod_scout_tpu), every tpu_every_seconds. numpad + and -
 // (or a click on a camera) pick the camera, round and round: + 1, 2, 3, 1; - 3, 2, 1, 3. Each
-// camera's fps box (fps_min to fps_max) changes its own rate on the fly. The cameras, the Scouts
+// camera's fps box (fps_min to fps_max) changes its own rate on the fly. A camera that isn't
+// sending shows its placeholder - its name and why (/api-sdk/gopod_scout_cam_state, every
+// state_every_seconds) - and its picture again once it sends. The cameras, the Scouts
 // named by their guards' cards, the page's words (scout_cams.* on the system texts card) and the
 // timing (scouts.cams, 10_robots.json): /api-sdk/gopod_scout_cams.
 (function () {
@@ -35,6 +37,7 @@
     var names = {}, scouts = [], cards = {}, selected = 0;
     var low = Number(cams.fps_min) || 3, high = Number(cams.fps_max) || 30;
     var first = Math.max(low, Math.min(high, Number(cams.live_fps) || low));
+    var stateEvery = Math.max(0.5, Number(cams.state_every_seconds) || 2) * 1000;
     (cams.scouts || []).forEach(function (s) { scouts.push(s.scout); names[s.scout] = s.name; });
     function feed(scout, fps) {
       return "/api-sdk/gopod_scout_cam?scout=" + encodeURIComponent(scout) + "&fps=" + fps;
@@ -47,7 +50,11 @@
     }
     scouts.forEach(function (scout, n) {
       var card = el("article", "cam"), img = el("img"), line = el("p"), label = el("label", "", t("fps") + " ");
-      var box = el("input");
+      var box = el("input"), wait = el("div", "cam-wait"), why = el("span", "", t("starting")), broken = false;
+      wait.appendChild(el("strong", "", names[scout]));
+      wait.appendChild(why);
+      card.classList.add("is-waiting");
+      img.addEventListener("error", function () { broken = true; card.classList.add("is-waiting"); });
       img.alt = t("camera", { name: names[scout] });
       img.src = feed(scout, first);
       box.type = "number";
@@ -66,10 +73,23 @@
       line.appendChild(el("span", "", names[scout]));
       line.appendChild(label);
       card.appendChild(img);
+      card.appendChild(wait);
       card.appendChild(line);
       card.addEventListener("click", function () { pick(n); });
       byId("cams").appendChild(card);
       cards[scout] = card;
+      function state() { // the picture, or the placeholder and why
+        fetch("/api-sdk/gopod_scout_cam_state?scout=" + encodeURIComponent(scout), { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (broken) { broken = false; img.src = feed(scout, box.value); } // its stream ended: asked again
+            card.classList.toggle("is-waiting", !res.live);
+            why.textContent = res.status || "";
+          })
+          .catch(function () { card.classList.add("is-waiting"); why.textContent = t("no_answer"); })
+          .then(function () { setTimeout(state, stateEvery); });
+      }
+      state();
     });
     pick(0);
     document.addEventListener("keydown", function (e) {

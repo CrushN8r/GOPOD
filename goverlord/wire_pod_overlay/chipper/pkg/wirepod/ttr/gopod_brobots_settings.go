@@ -1156,11 +1156,13 @@ type gopodBrobotsSettingsFile struct {
 				Height int    `json:"height"`
 				FPS    int    `json:"fps"`
 			} `json:"runcam"` // the third camera on the page
-			LiveFPS         float64 `json:"live_fps"`          // each live feed's pictures a second at the start
-			FPSMin          float64 `json:"fps_min"`           // each camera's fps box, from
-			FPSMax          float64 `json:"fps_max"`           // to
-			TPUEverySeconds float64 `json:"tpu_every_seconds"` // the Vision Chip looks at the selected Scout this often
-			IdleStopSeconds float64 `json:"idle_stop_seconds"` // a camera nobody watches stops after this
+			LiveFPS           float64 `json:"live_fps"`            // each live feed's pictures a second at the start
+			FPSMin            float64 `json:"fps_min"`             // each camera's fps box, from
+			FPSMax            float64 `json:"fps_max"`             // to
+			TPUEverySeconds   float64 `json:"tpu_every_seconds"`   // the Vision Chip looks at the selected Scout this often
+			IdleStopSeconds   float64 `json:"idle_stop_seconds"`   // a camera nobody watches stops after this
+			StateEverySeconds float64 `json:"state_every_seconds"` // the page asks each camera if it is sending this often
+			LiveWithinSeconds float64 `json:"live_within_seconds"` // a camera with no picture for this long shows its placeholder
 		} `json:"cams"` // scout-cams.html
 	} `json:"scouts"`
 	// Cozmos: the interns' own robot bodies. Each Cozmo's bridge (the machine on its Wi-Fi) lives

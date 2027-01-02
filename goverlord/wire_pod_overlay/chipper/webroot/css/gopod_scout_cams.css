@@ -6,6 +6,10 @@ h2 { font-size: 18px; margin: 0; }
 .cams { display: contents; }
 .cam { background: var(--black); border: 2px solid var(--ink-222); border-radius: 10px; overflow: hidden; cursor: pointer; }
 .cam.is-chip { border-color: var(--white); }
+.cam { position: relative; }
+.cam-wait { display: none; position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 16 / 9; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; text-align: center; background: var(--black); color: var(--ink-ccc); font-size: 14px; }
+.cam-wait strong { font-size: 16px; color: var(--white); }
+.cam.is-waiting .cam-wait { display: flex; }
 .cam img, .chip-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--black); }
 .cam p { margin: 0; padding: 6px 10px; font-size: 14px; color: var(--ink-ccc); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .cam label { font-size: 13px; white-space: nowrap; }
