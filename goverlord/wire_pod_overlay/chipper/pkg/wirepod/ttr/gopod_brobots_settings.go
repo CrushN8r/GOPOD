@@ -1087,49 +1087,50 @@ type gopodBrobotsSettingsFile struct {
 		Vectors int `json:"vectors"` // each Vector's speaker, 0-5, set once when GOPOD first reaches it (0: left as it is)
 	} `json:"speaker_volume"`
 	BatteryWatch struct {
-		Enabled          bool                `json:"enabled"`
-		IntervalSeconds  float64             `json:"interval_seconds"`
-		LowVolts         float64             `json:"low_volts"`
-		RecoverVolts     float64             `json:"recover_volts"`
-		DipVolts         float64             `json:"dip_volts"`
-		Lines            map[string][]string `json:"lines"`
-		HomeLines        map[string]string   `json:"home_lines"`
-		GoHomeIntent     string              `json:"go_home_intent"`
-		BackLines        map[string]string   `json:"back_lines"`
-		BackAfterMisses  int                 `json:"back_after_misses"`
-		Guards           map[string]string   `json:"guards"`
-		AskWords         []string            `json:"ask_words"`
-		AskNote          string              `json:"ask_note"`
-		AskLine          string              `json:"ask_line"`
-		AskStates        map[string]string   `json:"ask_states"`
-		AskNoteGuard     string              `json:"ask_note_guard"`
-		AskNoteOthers    string              `json:"ask_note_others"`
-		GuardWarning     string              `json:"guard_warning"`
-		GuardHandover    string              `json:"guard_handover"`
-		SweepClear       gopodLineSet        `json:"sweep_clear"`
-		SweepMissing     gopodLineSet        `json:"sweep_missing"`
-		SweepLow         gopodLineSet        `json:"sweep_low"`
-		SweepFull        gopodLineSet        `json:"sweep_full"`
-		SweepWaitSeconds float64             `json:"sweep_wait_seconds"`
-		SSHKey           string              `json:"ssh_key"`
-		TempEverySeconds float64             `json:"temp_every_seconds"`
-		TempChangeC      float64             `json:"temp_change_c"`
-		SweepStop        string              `json:"sweep_stop"`
-		GuardDown        string              `json:"guard_down"`
-		GuardBack        string              `json:"guard_back"`
-		FolderNew        string              `json:"folder_new"`
-		FolderGap        string              `json:"folder_gap"`
-		FolderKept       string              `json:"folder_kept"`
-		FolderSeconds    float64             `json:"folder_seconds"`
-		Reply            string              `json:"reply"`
-		CozmoLowVolts    float64             `json:"cozmo_low_volts"`
-		CozmoReleasedMin float64             `json:"cozmo_released_minutes"`
-		CozmoDown        string              `json:"cozmo_down"`
-		CozmoReleased    string              `json:"cozmo_released"`
-		T95HotC          float64             `json:"t95_hot_c"`  // a T95 box this hot or hotter: its guard warns once (t95-heat.md)
-		T95CoolC         float64             `json:"t95_cool_c"` // back under this: its guard says so, and it can warn again
-		T95Hot           string              `json:"t95_hot"`
-		T95Cool          string              `json:"t95_cool"`
+		Enabled           bool                `json:"enabled"`
+		IntervalSeconds   float64             `json:"interval_seconds"`
+		LowVolts          float64             `json:"low_volts"`
+		RecoverVolts      float64             `json:"recover_volts"`
+		DipVolts          float64             `json:"dip_volts"`
+		ChargerLogMinutes []float64           `json:"charger_log_minutes"` // after a Brobot goes on or off his charger, his volts are logged at these minutes (GOPOD_CHARGER)
+		Lines             map[string][]string `json:"lines"`
+		HomeLines         map[string]string   `json:"home_lines"`
+		GoHomeIntent      string              `json:"go_home_intent"`
+		BackLines         map[string]string   `json:"back_lines"`
+		BackAfterMisses   int                 `json:"back_after_misses"`
+		Guards            map[string]string   `json:"guards"`
+		AskWords          []string            `json:"ask_words"`
+		AskNote           string              `json:"ask_note"`
+		AskLine           string              `json:"ask_line"`
+		AskStates         map[string]string   `json:"ask_states"`
+		AskNoteGuard      string              `json:"ask_note_guard"`
+		AskNoteOthers     string              `json:"ask_note_others"`
+		GuardWarning      string              `json:"guard_warning"`
+		GuardHandover     string              `json:"guard_handover"`
+		SweepClear        gopodLineSet        `json:"sweep_clear"`
+		SweepMissing      gopodLineSet        `json:"sweep_missing"`
+		SweepLow          gopodLineSet        `json:"sweep_low"`
+		SweepFull         gopodLineSet        `json:"sweep_full"`
+		SweepWaitSeconds  float64             `json:"sweep_wait_seconds"`
+		SSHKey            string              `json:"ssh_key"`
+		TempEverySeconds  float64             `json:"temp_every_seconds"`
+		TempChangeC       float64             `json:"temp_change_c"`
+		SweepStop         string              `json:"sweep_stop"`
+		GuardDown         string              `json:"guard_down"`
+		GuardBack         string              `json:"guard_back"`
+		FolderNew         string              `json:"folder_new"`
+		FolderGap         string              `json:"folder_gap"`
+		FolderKept        string              `json:"folder_kept"`
+		FolderSeconds     float64             `json:"folder_seconds"`
+		Reply             string              `json:"reply"`
+		CozmoLowVolts     float64             `json:"cozmo_low_volts"`
+		CozmoReleasedMin  float64             `json:"cozmo_released_minutes"`
+		CozmoDown         string              `json:"cozmo_down"`
+		CozmoReleased     string              `json:"cozmo_released"`
+		T95HotC           float64             `json:"t95_hot_c"`  // a T95 box this hot or hotter: its guard warns once (t95-heat.md)
+		T95CoolC          float64             `json:"t95_cool_c"` // back under this: its guard says so, and it can warn again
+		T95Hot            string              `json:"t95_hot"`
+		T95Cool           string              `json:"t95_cool"`
 	} `json:"battery_watch"`
 	// Scouts: the guards' own robot bodies (Moorebot Scouts). Each guard's Scout address lives in
 	// local_config (this machine only, never the repo); found by the guards' quiet check, his

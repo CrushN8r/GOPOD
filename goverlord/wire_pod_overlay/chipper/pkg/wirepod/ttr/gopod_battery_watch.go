@@ -172,6 +172,9 @@ func gopodBatteryCheck(esn string) {
 		logger.Println(fmt.Sprintf("GOPOD_BATTERY_WATCH %s volts=%.2f level=%s charging=%t on_charger=%t",
 			name, volts, level, b.GetIsCharging(), b.GetIsOnChargerPlatform()))
 	}
+	if line := gopodChargerLog(esn, name, volts, b.GetIsOnChargerPlatform(), b.GetIsCharging(), time.Now()); line != "" {
+		logger.Println(line)
+	}
 	gopodBatteryLow.Lock()
 	prev := gopodBatteryLow.prev[esn]
 	full := gopodBatteryFull(level, b.GetIsOnChargerPlatform())

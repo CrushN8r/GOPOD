@@ -736,6 +736,7 @@
     "low_volts": 3.7,
     "recover_volts": 3.8,
     "dip_volts": 0.15,
+    "charger_log_minutes": [1, 5, 15, 30, 60, 120, 240],
     "back_after_misses": 2,
     "go_home_intent": "intent_system_charger",
     "guards": {
