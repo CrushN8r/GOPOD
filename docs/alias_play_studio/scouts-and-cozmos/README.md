@@ -106,8 +106,10 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 23. robots-all-sleep puts the Cozmos to sleep snoring like the Brobots: GOPOD-snore's sound the way a sleeping Vector
     snores - one as it drops off, quiet a while (each robot its own: Cozmo 1 50 to 160 s, Cozmo 2 70 to 200 s), then a
     bout of 5 to 10 snores 1.5 to 5 s apart (cozmos.snore and brobot_sleep.snore_wait_seconds in 10_robots.json, both on
-    the blocks page; volume 0.25); not while a peek has the head up and eyes open;
+    the blocks page; volume 0.18); not while a peek has the head up and eyes open;
     until their next move or look (“cozmos nod” wakes them)
+24. How loud a Cozmo's lines and clip sounds play: cozmos.volume in 10_robots.json (0.18, 1 is full), on the
+    blocks page; it goes to the bridge with the helper (the file volume beside it), on the next capture or move
 
 ## Next
 1. The Brobots set for the show? Go to brobots-settings.

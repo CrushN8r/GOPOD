@@ -71,7 +71,8 @@ Play it with `system-start bingo-test` to KEYS, or with
   `knobs.json`).
 - ⏱ **A breath between steps** — every step has 0.3 s after it (`"buffer_after"` in
   `knobs.json`); a step started with the next one (`"with_next"`, `"with_line"`) has its 0.3 s
-  after that next step, so the two stay together.
+  after that next step, so the two stay together. Around each Cozmo moment there's 0.5 s more, before
+  and after (0.8 s), so it's seen.
 - 🧠 **LLM warm-up** — `"llm_warmup": true` in `knobs.json`: a live run opens with the
   "LLM Warming Up" bubble (the LLM power level and hourglass) in the Brobots window for at
   least 5 s, or until the chat's model is loaded if that takes longer, then "LLM Ready",

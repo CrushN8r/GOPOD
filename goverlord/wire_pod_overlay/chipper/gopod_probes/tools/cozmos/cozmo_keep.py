@@ -58,6 +58,16 @@ import wave
 SOCK = os.path.join(tempfile.gettempdir(), "gopod_cozmo_keep.sock")
 RELEASED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "released")  # this file here: the Cozmo is let go
 VOLUME = 65535  # 0..65535, loudest
+LOUDNESS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "volume")  # cozmos.volume, put here with this file
+
+
+def loudness():
+    """how loud its lines and clip sounds play, 0..1 (cozmos.volume in the settings); full when it isn't set."""
+    try:
+        with open(LOUDNESS) as f:
+            return min(1.0, max(0.0, float(f.read().strip())))
+    except (OSError, ValueError):
+        return 1.0
 
 # The Vectors' test moves (run_robot_control_song_001.py), same speeds and holds.
 NOD_SPEED, NOD_LEAD_IN_SPEED, NOD_LEG = 3, 2, 0.36
@@ -960,7 +970,7 @@ ASLEEP = {"shut": False, "eyes": (0.1, 0.1), "at": None}  # shut: asleep, nothin
 # own sounds) as it drops off, then quiet for wait seconds, then a bout of bout snores gap seconds apart, quiet again...
 # S: those, as JSON from the settings (10_robots.json cozmos.snore, brobot_sleep.snore_wait_seconds); volume: 1.0 is the
 # clip as made. Quiet while a peek has its head up and eyes open; stopped by its next command (a look too).
-SNORE = {"volume": 0.25, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
+SNORE = {"volume": 0.18, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
 ASLEEP.update({"snore": None, "snore_at": 0.0, "snore_left": 0, "snore_how": dict(SNORE)})
 
 
@@ -1025,7 +1035,7 @@ def do(cli, what, arg=()):
         cli.set_volume(VOLUME)
         speech = mouth_frames(*arg)
         SPEECH.extend(speech)  # with the sound: each frame sends one slice of it and one picture
-        seconds = mix_play(cli, sound_samples(arg[0]))
+        seconds = mix_play(cli, sound_samples(arg[0]) * loudness())
         try:  # its own length: a longer sound it was mixed into goes on after it
             end = time.time() + seconds
             time.sleep(0.3)  # the first frame out
@@ -1171,10 +1181,10 @@ def do(cli, what, arg=()):
             track = os.path.join(os.path.dirname(os.path.abspath(__file__)), "anims", arg[1] + ".wav")
             if os.path.exists(track):  # the clip's own sounds (cozmo_clip_sound.py), mixed with any playing
                 cli.set_volume(VOLUME)
-                mix_play(cli, sound_samples(track))
+                mix_play(cli, sound_samples(track) * loudness())
             if sound:  # a sound sent with it (anim <file> <clip> [cut length] -, on stdin): starts with the clip, both heard
                 cli.set_volume(VOLUME)
-                mix_play(cli, sound_samples(sound[0]))
+                mix_play(cli, sound_samples(sound[0]) * loudness())
             play_animation(cli, frames)
     else:
         raise ValueError("no such move: " + what)

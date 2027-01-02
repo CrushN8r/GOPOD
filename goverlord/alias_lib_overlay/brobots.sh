@@ -1352,7 +1352,12 @@ _cozmo_ssh_opts="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=n
 _cozmo_tool="$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/gopod_probes/tools/cozmos/cozmo_keep.py"
 # a bridge that restarted leaves a dead shared connection behind: dropped, and tried once more
 _cozmo_put() { _cozmo_put_once "$1" || { ssh $_cozmo_ssh_opts -O exit "$1" 2>/dev/null; _cozmo_put_once "$1"; }; }
-_cozmo_put_once() { ssh $_cozmo_ssh_opts "$1" "mkdir -p .gopod_cozmo && cat > .gopod_cozmo/cozmo_keep.py.new && (cmp -s .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py && rm .gopod_cozmo/cozmo_keep.py.new || mv .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py)" < "$_cozmo_tool"; }
+# with it, how loud its lines and clip sounds play (cozmos.volume in 10_robots.json): the file "volume" beside it
+_cozmo_put_once() {
+  local vol; vol="$(python3 -c 'import json, sys; print(float(json.load(open(sys.argv[1]))["cozmos"]["volume"]))' \
+    "$GOPOD_ROOT/goverlord/wire_pod_overlay/chipper/webroot/gopod_settings/10_robots.json" 2>/dev/null)"
+  ssh $_cozmo_ssh_opts "$1" "mkdir -p .gopod_cozmo && cat > .gopod_cozmo/cozmo_keep.py.new && (cmp -s .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py && rm .gopod_cozmo/cozmo_keep.py.new || mv .gopod_cozmo/cozmo_keep.py.new .gopod_cozmo/cozmo_keep.py)${vol:+ && echo $vol > .gopod_cozmo/volume}" < "$_cozmo_tool"
+}
 _cozmo_move() {
   local h; h="$(_cozmo_host "$1")"
   _cozmo_put "$h" 2>/dev/null && ssh $_cozmo_ssh_opts "$h" "python3 .gopod_cozmo/cozmo_keep.py $2" 2>&1 | grep COZMO_ | sed "s/^/Cozmo $1: /" || echo "Cozmo $1: not reached"
