@@ -2102,7 +2102,9 @@
         placeBubble(bubble, then);
       }
       var voiceLitNext = null, voiceLitWaitMs = 15000;
-      var lineWaits = false, lineVoice = "", voiceWaits = [], voiceWaitFor = {};
+      // lineShown: a line only shown, never said ("generating:shown:" - a Cozmo's move in its intern's bubble) -
+      // it never holds the chat for a voice
+      var lineWaits = false, lineVoice = "", lineShown = false, voiceWaits = [], voiceWaitFor = {};
       function voiceWaitOn(bubble, el, file) {
         var wait = document.createElement("span");
         wait.className = "voice-wait";
@@ -2155,8 +2157,10 @@
         say.className = "brobot-say";
         say.innerHTML = flagPictures(escapeHtml(String(text)));
         line.appendChild(say);
-        var waits = lineWaits, voice = lineVoice;
+        var waits = lineWaits, voice = lineVoice, shownOnly = lineShown;
         lineWaits = false;
+        lineShown = false;
+        if (shownOnly) { lineVoice = ""; say.classList.add("spoken"); return; }
         if (lineVoice) { voiceWaitFor[lineVoice] = say; lineVoice = ""; }
         if (restoringChat) { say.classList.add("spoken"); return; }
         if (skippingReporters) { say.classList.add("spoken"); bubble.classList.add("voice-lit"); return; }
@@ -4094,6 +4098,11 @@
         }
         lineWaits = false;
         lineVoice = "";
+        lineShown = false;
+        if (generatingMarker && String(e.text).indexOf(generatingMarker + "shown:") === 0) {
+          e.text = String(e.text).slice((generatingMarker + "shown:").length);
+          lineShown = true;
+        }
         if (generatingMarker && String(e.text).indexOf(generatingMarker + "lit:") === 0) {
           e.text = String(e.text).slice((generatingMarker + "lit:").length);
           var litBar = e.text.indexOf("|");

@@ -1012,11 +1012,14 @@ SONG_EXTRAS = {}  # the song playing's own scouts_echo_seconds, ball_on_interns 
 
 def cozmo_bubble(mod, live, who, step, robots=None):
     """a Cozmo's move in the chat (the song's cozmo_bubbles): its intern's bubble (GIT REPO, CACHE PYC) shows the move,
-    GOPOD-laugh, as it starts - page only, nothing is said."""
+    GOPOD-laugh, as it starts - page only, nothing is said: marked shown only (the reporter voices' generating_marker
+    + "shown:"), so the page never holds the chat waiting for the intern's voice."""
     bot = robot_commands.robot(who)
     if not SONG_EXTRAS.get("cozmo_bubbles") or not bot or bot["body"] != "Cozmo" or step.get("note") != "animation":
         return {}
-    return post_chat_line(mod, live, bot["who"].upper(), step.get("animation_token", ""), robots)
+    move = step.get("animation_token", "")
+    marker = (load_brobots_settings().get("reporter_voices") or {}).get("generating_marker", "")
+    return post_chat_line(mod, live, bot["who"].upper(), (marker + "shown:" + move) if marker and move else move, robots)
 
 
 def ball_on_interns(live, ball):
