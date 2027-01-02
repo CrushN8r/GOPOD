@@ -33,6 +33,8 @@ Play it with `system-start bingo-test` to KEYS, or with
 |---|---|---|---|
 | 🎤 **Host** | Brobot 1 | `host_` | runs the Bingo test, calls the balls |
 | 😜 **Brat** | Brobot 2 | `brat_` | interrupts, answers every call with a joke |
+| 🐭 **GIT REPO** | Cozmo 1 | `spot3_` | intern: dizzy, huh, happy and laugh along; the ball's letter on its face |
+| 🐭 **CACHE PYC** | Cozmo 2 | `spot4_` | intern: the same moves with GIT REPO; the ball's number on its face |
 
 ## Score map
 
@@ -71,8 +73,8 @@ Play it with `system-start bingo-test` to KEYS, or with
   `knobs.json`).
 - ⏱ **A breath between steps** — every step has 0.3 s after it (`"buffer_after"` in
   `knobs.json`); a step started with the next one (`"with_next"`, `"with_line"`) has its 0.3 s
-  after that next step, so the two stay together. Around each Cozmo moment there's 0.5 s more, before
-  and after (0.8 s), so it's seen.
+  after that next step, so the two stay together. Around each Cozmo moment there's 0.8 s, before
+  and after, so it's seen.
 - 🧠 **LLM warm-up** — `"llm_warmup": true` in `knobs.json`: a live run opens with the
   "LLM Warming Up" bubble (the LLM power level and hourglass) in the Brobots window for at
   least 5 s, or until the chat's model is loaded if that takes longer, then "LLM Ready",
@@ -81,18 +83,21 @@ Play it with `system-start bingo-test` to KEYS, or with
   called number in the Brobots window as a big ball (coloured by its letter) as the step
   starts; it stays in the window (only Clear Chat removes it).
   The interns show it too, on their Cozmo faces in a ball for 12 s: GIT REPO (Cozmo 1) the
-  letter, CACHE PYC (Cozmo 2) the number (`"ball_on_interns"` in `knobs.json`).
+  letter, CACHE PYC (Cozmo 2) the number (`"ball_on_interns"` in `knobs.json`); a move in those 12 s
+  plays, then the ball comes back.
 - 🐭 **The interns along** — each countdown, both Cozmos shake `GOPOD-dizzy`, the Cozmo's own dizzy
-  clip; at "Huh?" moments they do `GOPOD-huh`, and `GOPOD-happy` after "'one'. Ugh." - both at once
-  (`"with_next": true` on Cozmo 1's step in `knobs.json`).
+  shake cut to 2 s, head level at the end; at "Huh?" moments they do `GOPOD-huh`, and `GOPOD-happy`
+  after "'one'. Ugh." - both at once (`"with_next": true` on Cozmo 1's step in `knobs.json`).
 - 😀 **The opener** — both Brobots do `GOPOD-happy` with the first ⏳, before "Brobots ready to Bingo!".
-- 😂 **The laugh on the interns** — each "Lol!", from either Brobot, both Cozmos giggle with it
-  (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound), starting as the "Lol!" goes out
-  (`"with_line": true` on their laugh steps in `knobs.json`).
+- 😂 **The laugh on the interns** — after each "Lol!", from either Brobot, both Cozmos giggle together
+  (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound): "Lol!", 0.8 s, the giggle, 0.8 s.
+- 💬 **The interns in the chat** — each Cozmo move shows in the chat as it starts, in its intern's bubble:
+  GIT REPO (Cozmo 1) and CACHE PYC (Cozmo 2), the move's name (`GOPOD-laugh`) (`"cozmo_bubbles": true` in
+  `knobs.json`).
 - 💡 **The backpacks** — both Brobots' backpack lights come on at the start and go dark at the end,
   a stop included (`"backpack": {"start": "on", "end": "off"}` in `knobs.json`).
 - **Adding, removing or renaming a step** needs the same step, in the same order, in
-  `knobs.json` and `zKnobs.json`; changing a line's words here is enough on its own.
+  `knobs.json` and here; changing a line's words here is enough on its own.
 - ↩️ **Callback** — the next section's first line answers the last joke before it.
 - ⏸ `reporter_gap_*` steps sit between lines for the edit; cards don't list them.
 - Lines are said with `sentence_split: "scripted"`: each line is split at . ! ? and
@@ -165,17 +170,16 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🔁 E2 · "I, Won!" · Q&A
 > - **Speaker → Responder:** 😜 Brat → 🎤 Host
 > - **Arc point:** Brat's punchline, "I Won"! — then "Lol!"; Host searches, calls him Mr Game-Bro Funny Pants, and gets serious.
-> - **Moves:** 😜 `kgSuccess`, with the line · 🎤 `searching`, then the line
+> - **Moves:** 😜 `kgSuccess`, with "Lol!" · 🐭🐭 `GOPOD-laugh` · 🎤 `searching`, then the line
 
 ## STEP brat_say_0203
 > TEXT: It's. Wait for it, "I Won"!
-## STEP spot3_laugh_0203
-
-## STEP spot4_laugh_0203
-
 ## STEP brat_kg_success_0203
 ## STEP brat_say_0203
 > TEXT: Lol!
+## STEP spot3_laugh_0203
+
+## STEP spot4_laugh_0203
 
 ## STEP host_searching_animation_0203
 ## STEP host_say_0203
@@ -207,7 +211,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🔁 E3 · B-1 · Ball call
 > - **Speaker → Responder:** 🎤 Host → 😜 Brat
 > - **Arc point:** Host calls B-1; Brat makes it about himself — "I be, the one!" — then "Lol!"
-> - **Moves:** 🔵 big ball **B-1** on screen · 🎤 `kgSuccess`, with the line · 😜 `searching`, then "B-1? That's true!" · 🐭🐭 `GOPOD-huh` · 😜 `kgSuccess`, with "Lol!"
+> - **Moves:** 🔵 big ball **B-1** on screen · 🎤 `kgSuccess`, with the line · 😜 `searching`, then "B-1? That's true!" · 🐭🐭 `GOPOD-huh` · 😜 `kgSuccess`, with "Lol!" · 🐭🐭 `GOPOD-laugh`
 
 ## STEP host_kg_success_0302
 ## STEP host_say_0302
@@ -224,13 +228,12 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP brat_say_0303
 > TEXT: B-1? I be, the one!
-## STEP spot3_laugh_0303
-
-## STEP spot4_laugh_0303
-
 ## STEP brat_kg_success_0303
 ## STEP brat_say_0303
 > TEXT: Lol!
+## STEP spot3_laugh_0303
+
+## STEP spot4_laugh_0303
 
 ## STEP reporter_gap_0304
 
@@ -272,7 +275,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🔁 E4 · I-9 · Ball call
 > - **Speaker → Responder:** 🎤 Host → 😜 Brat
 > - **Arc point:** Host calls I-9; Brat says I-9 isn't in the I column and asks if 9 is Host's maturity level — then "Lol!"
-> - **Moves:** 🎤 `kgSuccess` · 🔴 big ball **I-9** on screen, with "Bingo ball captured. I-9" · 😜 "Wait!" · 🐭🐭 `GOPOD-huh` · 😜 `searching`, then the line → `kgSuccess`, with "Lol!"
+> - **Moves:** 🎤 `kgSuccess` · 🔴 big ball **I-9** on screen, with "Bingo ball captured. I-9" · 😜 "Wait!" · 🐭🐭 `GOPOD-huh` · 😜 `searching`, then the line → `kgSuccess`, with "Lol!" · 🐭🐭 `GOPOD-laugh`
 
 ## STEP host_kg_success_0402
 ## STEP host_say_0402
@@ -289,13 +292,12 @@ Play it with `system-start bingo-test` to KEYS, or with
 ## STEP brat_searching_animation_0403
 ## STEP brat_say_0403
 > TEXT: I-9? In 75-ball bingo, the "I" column, is I-16, to I-30. Are you telling me 9 is your maturity level?
-## STEP spot3_laugh_0403
-
-## STEP spot4_laugh_0403
-
 ## STEP brat_kg_success_0403
 ## STEP brat_say_0403
 > TEXT: Lol!
+## STEP spot3_laugh_0403
+
+## STEP spot4_laugh_0403
 
 ## STEP reporter_gap_0404
 
@@ -353,7 +355,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🔁 E6 · I'm the manager · Closer · ↩️ E5
 > - **Speaker → Responder:** 🎤 Host → 😜 Brat → 🎤 Host
 > - **Arc point:** Host is the manager and ends the test — "Lol!"; Brat searches — "Hold, on a 'Wait-a-nano-second! Bro!'" — then "What the flux-capacitor, man?"; Host: "Wait what? Now be a good Brobot and GOPOD Yourself! …"
-> - **Moves:** 🎤 arm cue · nod, with the line · `kgSuccess`, with "Lol!" · 😜 `searching`, then the line · arm cue, with "What the flux-capacitor, man?"
+> - **Moves:** 🎤 arm cue · nod, with the line · `kgSuccess`, with "Lol!" · 🐭🐭 `GOPOD-laugh` · 😜 `searching`, then the line · arm cue, with "What the flux-capacitor, man?"
 
 ## STEP reporter_gap_0601
 

@@ -59,7 +59,7 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 17. The Cozmos' dizzy: “cozmos GOPOD-dizzy” - each Cozmo shakes the Cozmo's own dizzy clip, as the Bingo Test's
     countdowns have them.
 18. The Cozmos' GOPOD clips - the Cozmo app's own, each with its own sound: “cozmo1 GOPOD-happy”, “cozmos 2 GOPOD-groan”.
-    GOPOD-dizzy (the Cozmo's own dizzy shake), GOPOD-laugh (the giggle), GOPOD-groan (1.5 s), GOPOD-happy (2.1 s), GOPOD-huh (0.5 s),
+    GOPOD-dizzy (the Cozmo's own dizzy shake, 2 s), GOPOD-laugh (the giggle), GOPOD-groan (1.5 s), GOPOD-happy (2.1 s), GOPOD-huh (0.5 s),
     GOPOD-snore (14.7 s, asleep). On the charger a clip's wheel moves are left out. They're the GOPOD- names in
     animation_vocab.json; the clips and sounds stay on this machine (~/.gopod_alias_lib/cozmos/anims).
 
@@ -97,7 +97,8 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 17. cubes, the Cozmo cubes' lights: off | food | a colour | blink [colour] | spin [colour] - [1|2] one Cozmo's cubes, else both
 18. gonet, the network map: DEVICE, ADDRESS, WI-FI (a Cozmo shows the Wi-Fi it's joined to on its T95), ANSWERS - online or no answer
 19. scout1-cam / scout2-cam, a Scout's camera live in a window (q closes it); nothing on the Scout moves
-20. GOPOD-dizzy is the Cozmo's own dizzy shake, played whole; a clip can be cut and timed in animation_vocab.json
+20. GOPOD-dizzy is the Cozmo's own dizzy shake (a 5.4 s loop) cut at a head move that ends level, at 1.98 s, and
+    played about 1% slower so it lasts 2 s, head level (0) at the end; a clip is cut and timed in animation_vocab.json
     (cozmo_cut_ms, cozmo_length_ms, cozmo_end_head_deg), never played faster
 21. A Cozmo's sounds go at its own rate (cozmos.sound_rate, 22320): sent at any other rate, its bridge converts
     them first
@@ -106,9 +107,9 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 23. robots-all-sleep puts the Cozmos to sleep snoring like the Brobots: GOPOD-snore's sound the way a sleeping Vector
     snores - one as it drops off, quiet a while (each robot its own: Cozmo 1 50 to 160 s, Cozmo 2 70 to 200 s), then a
     bout of 5 to 10 snores 1.5 to 5 s apart (cozmos.snore and brobot_sleep.snore_wait_seconds in 10_robots.json, both on
-    the blocks page; volume 0.18); not while a peek has the head up and eyes open;
+    the blocks page; volume 0.13); not while a peek has the head up and eyes open;
     until their next move or look (“cozmos nod” wakes them)
-24. How loud a Cozmo's lines and clip sounds play: cozmos.volume in 10_robots.json (0.18, 1 is full), on the
+24. How loud a Cozmo's lines and clip sounds play: cozmos.volume in 10_robots.json (0.13, 1 is full), on the
     blocks page; it goes to the bridge with the helper (the file volume beside it), on the next capture or move
 
 ## Next

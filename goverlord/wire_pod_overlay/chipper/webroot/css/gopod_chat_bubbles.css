@@ -737,6 +737,7 @@ html.gopod-own-scrollbar #brobot-chat-bubbles-container.expanded::-webkit-scroll
 
 .brobot-bubble .bubble-link { color: inherit; text-decoration: underline; }
 .brobot-bubble-text.terminal-text { font-size: 50%; white-space: pre-line; }
+.gopod-lines { white-space: pre-line; } /* a text's own line breaks kept */
 .brobot-bubble-text.terminal-text { overflow-wrap: anywhere; }
 .brobot-bubble-head > .brobot-bubble-avatar ~ .brobot-bubble-avatar.to-brobot-1,
 .brobot-bubble-head > .brobot-bubble-avatar ~ .brobot-bubble-avatar.to-brobot-2,

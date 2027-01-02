@@ -138,6 +138,7 @@ def play_animation(cli, frames):
     show = cli.anim_controller
     time.sleep((len(frames) + 2) * FRAME / 1000)
     show.playing_animation = False  # its own eyes again, even if the Cozmo never said it was done
+    SHOW["redraw"] = True  # its face drawn again now: a ball it was showing (show) comes straight back
 
 
 EXPLORE = {"stop": threading.Event(), "thread": None, "eaten": 0, "state": "", "home": False}
@@ -970,7 +971,7 @@ ASLEEP = {"shut": False, "eyes": (0.1, 0.1), "at": None}  # shut: asleep, nothin
 # own sounds) as it drops off, then quiet for wait seconds, then a bout of bout snores gap seconds apart, quiet again...
 # S: those, as JSON from the settings (10_robots.json cozmos.snore, brobot_sleep.snore_wait_seconds); volume: 1.0 is the
 # clip as made. Quiet while a peek has its head up and eyes open; stopped by its next command (a look too).
-SNORE = {"volume": 0.18, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
+SNORE = {"volume": 0.13, "wait": [60.0, 180.0], "bout": [5, 10], "gap": [1.5, 5.0]}  # a sleeping Vector's own bouts and gaps
 ASLEEP.update({"snore": None, "snore_at": 0.0, "snore_left": 0, "snore_how": dict(SNORE)})
 
 
@@ -1422,6 +1423,8 @@ def face():
         return tuple(round(c + max(-step, min(step, w - c)), 3) for c, w in zip(lids, want))
 
     for now in eyes():
+        if SHOW.pop("redraw", False):  # a clip drew over the face
+            shown = None
         try:
             now += (SPEECH.popleft(),)
         except IndexError:

@@ -9,6 +9,7 @@
   "sentence_split": "scripted",
   "touch_interrupt_off": true,
   "backpack": {"start": "on", "end": "off"},
+  "cozmo_bubbles": true,
   "ball_on_interns": {"cozmo_1": "letter", "cozmo_2": "number", "seconds": 12},
   "llm_warmup": true,
   "warmup_lines": [],
@@ -197,12 +198,10 @@
       "step_id": "brat_say_0203",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.8,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0203", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
-    {"step_id": "spot4_laugh_0203", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
     {
       "step_id": "brat_kg_success_0203",
       "note": "animation",
@@ -221,6 +220,8 @@
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0203", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
+    {"step_id": "spot4_laugh_0203", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "buffer_after": 0.8, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
     {
       "step_id": "host_searching_animation_0203",
       "note": "animation",
@@ -336,12 +337,10 @@
       "step_id": "brat_say_0303",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.8,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0303", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
-    {"step_id": "spot4_laugh_0303", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
     {
       "step_id": "brat_kg_success_0303",
       "note": "animation",
@@ -360,6 +359,8 @@
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0303", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot4_laugh_0303", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "buffer_after": 0.8, "tempo_factor": 0.0, "section": "ROUND 1"},
     {
       "step_id": "reporter_gap_0304",
       "note": "pause",
@@ -497,12 +498,10 @@
       "step_id": "brat_say_0403",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.8,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0403", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
-    {"step_id": "spot4_laugh_0403", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "brat_kg_success_0403",
       "note": "animation",
@@ -521,6 +520,8 @@
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_laugh_0403", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_laugh_0403", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "buffer_after": 0.8, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "reporter_gap_0404",
       "note": "pause",
@@ -731,8 +732,8 @@
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0601", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
-    {"step_id": "spot4_laugh_0601", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
+    {"step_id": "spot3_laugh_0601", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
+    {"step_id": "spot4_laugh_0601", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "buffer_after": 0.8, "tempo_factor": 0.0, "section": "CLOSING"},
     {
       "step_id": "brat_searching_animation_0602",
       "note": "animation",
@@ -747,7 +748,7 @@
       "step_id": "brat_say_0602",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.8,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },

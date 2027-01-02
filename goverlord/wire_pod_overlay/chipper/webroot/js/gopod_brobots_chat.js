@@ -1782,7 +1782,7 @@
           });
           voiceTieAhead();
         }
-        labelEl.style.whiteSpace = "pre-line";
+        labelEl.classList.add("gopod-lines");
         var leds = bubble.querySelectorAll(".llm-led");
         for (var i = 0; i < leds.length; i++) { leds[i].classList.toggle("lit", i < lit); }
         bubble.querySelector(".llm-battery").setAttribute("aria-label", label + ", " + lit + " of " + leds.length);
@@ -2269,7 +2269,7 @@
             cardBox.className = "brobot-bubble-text";
             var cardWords = document.createElement("strong");
             cardWords.textContent = src.trim().slice("card:".length);
-            cardWords.style.whiteSpace = "pre-line"; // its own lines (2026-10-16)
+            cardWords.classList.add("gopod-lines"); // its own lines
             cardBox.appendChild(cardWords);
             holder.appendChild(cardBox);
             return;
@@ -2335,7 +2335,7 @@
           line = document.createElement("span");
           line.className = "brobot-bubble-text";
         }
-        line.style.whiteSpace = "pre-line";
+        line.classList.add("gopod-lines");
         holder.appendChild(line);
         lineWaits = true;
         voiceLitLine(b, line, spec.text);

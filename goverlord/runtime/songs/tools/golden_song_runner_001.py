@@ -345,7 +345,7 @@ def load_golden_song(song_dir, control_mod, _seen=None):
     if knobs.get("compose_moves"):
         steps = compose_move_lines(steps)
     SONG_EXTRAS.clear()  # this song's own: its Scouts' echo timing, its ball on the interns
-    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns") if k in knobs})
+    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns", "cozmo_bubbles") if k in knobs})
     return {
         "song_id": knobs.get("song_id", ""),
         "global_tempo": knobs.get("global_tempo", 0.0),
@@ -968,7 +968,16 @@ def post_countdown(mod, live, seconds, robots=None):
     return post_chat_line(mod, live, role, str(max(1, int(round(seconds)))), robots)
 
 
-SONG_EXTRAS = {}  # the song playing's own scouts_echo_seconds and ball_on_interns (its knobs.json)
+SONG_EXTRAS = {}  # the song playing's own scouts_echo_seconds, ball_on_interns and cozmo_bubbles (its knobs.json)
+
+
+def cozmo_bubble(mod, live, who, step, robots=None):
+    """a Cozmo's move in the chat (the song's cozmo_bubbles): its intern's bubble (GIT REPO, CACHE PYC) shows the move,
+    GOPOD-laugh, as it starts - page only, nothing is said."""
+    bot = robot_commands.robot(who)
+    if not SONG_EXTRAS.get("cozmo_bubbles") or not bot or bot["body"] != "Cozmo" or step.get("note") != "animation":
+        return {}
+    return post_chat_line(mod, live, bot["who"].upper(), step.get("animation_token", ""), robots)
 
 
 def ball_on_interns(live, ball):
@@ -2456,6 +2465,7 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             def command(note=note, who=speaker, s=step):
                 if who == "empty_spot":
                     return {"ok": True, "mode": "empty spot"}
+                cozmo_bubble(mod, live, who, s, robots)
                 return robot_commands.run_command(note, who, s, robot_commands.Go(mod, control_mod, manage_control), live)
             run = (lambda command=command: run_move_with_line(command, lambda: say_step_line(name, step["text"]))) if step.get("text") else command
             if step.get("with_line"):
