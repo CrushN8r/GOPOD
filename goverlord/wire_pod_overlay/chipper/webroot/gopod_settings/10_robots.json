@@ -682,8 +682,8 @@
     "fx_chain": "speed 1.07 pitch -117 tempo 0.935 chorus 0.8 0.9 22 0.55 0.4 5 -s contrast 30 lowpass 5800 highpass 180",
     "loudness": "compand 0.005,0.12 -70,-70,-28,-28,-18,-8,0,-3 -2",
     "lead_in_seconds": 0.3,
-    "volume": 0.1,
-    "snore": {"volume": 0.1, "bout": [5, 10], "gap": [1.5, 5.0]},
+    "volume": 0.05,
+    "snore": {"volume": 0.05, "bout": [5, 10], "gap": [1.5, 5.0]},
     "looks": {
       "open": "neutral",
       "wake_call": "excitement",
