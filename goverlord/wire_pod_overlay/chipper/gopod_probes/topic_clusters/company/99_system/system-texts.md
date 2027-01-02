@@ -86,7 +86,7 @@ topics: {names}
 2. system_play.calibrating_its_values_tmp_gopod: Calibrating: {args} ({value}). Its values: /tmp/gopod_system_play.log
 3. system_play.isn_t_a_golden_engine: {dir} isn't a golden-engine song.
 4. system_play.reporter_gap_for_system_play: Reporter gap for system-play: {now} - system-gap <seconds> | off | default
-5. system_play.system_calibrate_arm_nod_rattle: system-calibrate <arm|nod|rattle|danger|cube> <1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N] [dry]
+5. system_play.system_calibrate_usage: system-calibrate <arm|nod|danger|cube> <1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N] [dry]
 6. system_play.system_calibrate_words_numbers_and: system-calibrate: "{w}"? - words, numbers and --options only.
 7. system_play.system_gap_seconds_off_default: system-gap <seconds> | off | default
 8. system_play.system_play_needs_a_step: system-play: {w} needs a step.

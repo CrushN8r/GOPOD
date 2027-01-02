@@ -17,7 +17,7 @@
 | **Manager bubble** | CHALK's chalkboard or PLAYHEAD's tape-brown bubble, or their part inside a Brobot's bubble. | `managers` |
 | **Egg bubble** | A found easter egg, ringed by marquee bulbs. | [eggs](../06_CAST_AND_GAME.md#eggs) |
 | **Warm-up bubble** | "Goverlord: GOPOD Brain", the LEDs and hourglass, then the ready message. | `llm_warmup` |
-| **Countdown** | The ⏳ bubble with juggled balls, under a rattle. | note `rattle` |
+| **Countdown** | The ⏳ bubble with juggled balls. | note `countdown` |
 | **Big ball** | The Bingo ball bubble. | `show_ball` |
 | **Highlight** | The lit piece in a bubble: the words being said or sung now. | [9.5](../04_CHAT.md#95-highlight-and-word-reveal) |
 | **The baton** | The next bubble waits hidden until the one on screen finishes. | [9.3](../04_CHAT.md#93-the-chat-rules) |

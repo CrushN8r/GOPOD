@@ -189,54 +189,28 @@ func TestBingoInputControllerBackpackButtonExits(t *testing.T) {
 }
 
 type fakeBingoOutputOps struct {
-	calls       []string
-	rattleErr   error
-	speechErr   error
-	panicRattle bool
-}
-
-func (f *fakeBingoOutputOps) PlayRattle(context.Context) error {
-	f.calls = append(f.calls, "rattle")
-	if f.panicRattle {
-		panic("rattle panic")
-	}
-	return f.rattleErr
+	calls      []string
+	speechErr  error
+	panicSpeak bool
 }
 
 func (f *fakeBingoOutputOps) SayText(_ context.Context, text string) error {
 	f.calls = append(f.calls, "say:"+text)
+	if f.panicSpeak {
+		panic("speech panic")
+	}
 	return f.speechErr
 }
 
-func TestBingoOutputControllerSerializesRattleThenNativeSpeech(t *testing.T) {
+func TestBingoOutputControllerSaysTheNumber(t *testing.T) {
 	ops := &fakeBingoOutputOps{}
 	controller := newBingoOutputController(ops, time.Second)
 
 	if err := controller.PlayDraw(context.Background(), 42); err != nil {
 		t.Fatalf("PlayDraw returned error: %v", err)
 	}
-
-	want := []string{"rattle", "say:42"}
-	if len(ops.calls) != len(want) {
-		t.Fatalf("calls = %v, want %v", ops.calls, want)
-	}
-	for i := range want {
-		if ops.calls[i] != want[i] {
-			t.Fatalf("calls = %v, want %v", ops.calls, want)
-		}
-	}
-}
-
-func TestBingoOutputControllerStopsSpeechWhenRattleFails(t *testing.T) {
-	rattleErr := errors.New("rattle failed")
-	ops := &fakeBingoOutputOps{rattleErr: rattleErr}
-	controller := newBingoOutputController(ops, time.Second)
-
-	if err := controller.PlayDraw(context.Background(), 42); !errors.Is(err, rattleErr) {
-		t.Fatalf("PlayDraw error = %v, want %v", err, rattleErr)
-	}
-	if len(ops.calls) != 1 || ops.calls[0] != "rattle" {
-		t.Fatalf("calls = %v, want [rattle]", ops.calls)
+	if len(ops.calls) != 1 || ops.calls[0] != "say:42" {
+		t.Fatalf("calls = %v, want [say:42]", ops.calls)
 	}
 }
 
@@ -251,7 +225,7 @@ func TestBingoOutputControllerReportsSpeechFailure(t *testing.T) {
 }
 
 func TestBingoOutputControllerRecoversPanic(t *testing.T) {
-	ops := &fakeBingoOutputOps{panicRattle: true}
+	ops := &fakeBingoOutputOps{panicSpeak: true}
 	controller := newBingoOutputController(ops, time.Second)
 
 	if err := controller.PlayDraw(context.Background(), 42); err == nil {

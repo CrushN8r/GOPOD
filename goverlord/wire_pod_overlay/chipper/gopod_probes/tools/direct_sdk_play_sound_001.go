@@ -1,5 +1,5 @@
-// direct_sdk_bingo_rattle_001.go - standalone, decoupled from Wire-Pod's own
-// running process. Fires the Bingo sidecar's own rattle sound (audio/rattle.wav,
+// direct_sdk_play_sound_001.go - standalone, decoupled from Wire-Pod's own
+// running process. Plays one WAV (the Fart Joke's danger sound, phcal danger),
 // streamed via ExternalAudioStreamPlayback) on one robot, over a direct
 // connection to the vendored fforchino/vector-go-sdk - the same module
 // chipper/go.mod already requires, no new dependency.
@@ -27,10 +27,8 @@
 // sdk_wrapper.InitSDK's own global config bootstrap, never designed to run
 // standalone outside the full sidecar init flow. Volume defaults to 100
 // (the ExternalAudioStreamPrepare field's own documented max) but is now
-// overridable via an optional 3rd CLI arg (2026-07-22, phcal Part C) - see
-// main()'s own usage/parsing below. Existing 2-arg callers (this song's own
-// run_rattle(), run_bingo_capture_song_001.py) are unaffected: omitting the
-// argument still means AudioVolume=100, byte-identical to before.
+// overridable via an optional 3rd CLI arg - see main()'s own usage/parsing
+// below; omitting it means AudioVolume=100.
 package main
 
 import (
@@ -50,7 +48,7 @@ import (
 const audioChunkBytes = 1024
 const audioChunkPause = 30 * time.Millisecond
 
-func loadRattlePCM(ctx context.Context, filename string) ([]byte, func(), error) {
+func loadSoundPCM(ctx context.Context, filename string) ([]byte, func(), error) {
 	if strings.HasSuffix(filename, ".pcm") || strings.HasSuffix(filename, ".raw") {
 		pcm, err := os.ReadFile(filename)
 		if err != nil {
@@ -59,7 +57,7 @@ func loadRattlePCM(ctx context.Context, filename string) ([]byte, func(), error)
 		return pcm, nil, nil
 	}
 
-	tmpFile, err := os.CreateTemp("", "bingo-rattle-*.pcm")
+	tmpFile, err := os.CreateTemp("", "gopod-sound-*.pcm")
 	if err != nil {
 		return nil, nil, fmt.Errorf("create temp pcm: %w", err)
 	}
@@ -72,7 +70,7 @@ func loadRattlePCM(ctx context.Context, filename string) ([]byte, func(), error)
 	cmd := exec.CommandContext(ctx, "ffmpeg", "-y", "-i", filename, "-f", "s16le", "-acodec", "pcm_s16le", "-ar", "16000", "-ac", "1", tmpName)
 	if output, err := cmd.CombinedOutput(); err != nil {
 		cleanup()
-		return nil, nil, fmt.Errorf("convert rattle audio: %w: %s", err, string(output))
+		return nil, nil, fmt.Errorf("convert sound audio: %w: %s", err, string(output))
 	}
 
 	pcm, err := os.ReadFile(tmpName)
@@ -83,8 +81,8 @@ func loadRattlePCM(ctx context.Context, filename string) ([]byte, func(), error)
 	return pcm, cleanup, nil
 }
 
-func playRattleStream(ctx context.Context, robot *vector.Vector, filename string, volume uint32) error {
-	pcm, cleanup, err := loadRattlePCM(ctx, filename)
+func playSoundStream(ctx context.Context, robot *vector.Vector, filename string, volume uint32) error {
+	pcm, cleanup, err := loadSoundPCM(ctx, filename)
 	if cleanup != nil {
 		defer cleanup()
 	}
@@ -142,7 +140,7 @@ func playRattleStream(ctx context.Context, robot *vector.Vector, filename string
 	return nil
 }
 
-func assumeControlAndRattle(serial, rattlePath string, volume uint32) (ok bool, errMsg string, start, end time.Time) {
+func assumeControlAndPlay(serial, soundPath string, volume uint32) (ok bool, errMsg string, start, end time.Time) {
 	ctx := context.Background()
 
 	// 2026-08-08: connect/grant/release now come from the shared gopoddirect
@@ -154,53 +152,51 @@ func assumeControlAndRattle(serial, rattlePath string, volume uint32) (ok bool, 
 		return false, err.Error(), start, end
 	}
 
-	// 2026-09-30: hold the wheels still before the rattle. The robot is free
+	// 2026-09-30: hold the wheels still before the sound. The robot is free
 	// between the song's release and this grant, and can start driving off its
-	// charger (explore) - live, the wheels were heard under the rattle. Same
+	// charger (explore) - live, the wheels were heard under the sound. Same
 	// stop the wheel-nudge alias ends with (move_wheels lw=0 rw=0, brobots.sh).
 	_, _ = robot.Conn.DriveWheels(ctx, &vectorpb.DriveWheelsRequest{})
 
 	start = time.Now()
-	rattleErr := playRattleStream(ctx, robot, rattlePath, volume)
+	playErr := playSoundStream(ctx, robot, soundPath, volume)
 	end = time.Now()
 
 	gopoddirect.Release(stream)
 
-	if rattleErr != nil {
-		return false, fmt.Sprintf("rattle: %v", rattleErr), start, end
+	if playErr != nil {
+		return false, fmt.Sprintf("sound: %v", playErr), start, end
 	}
 	return true, "", start, end
 }
 
 func main() {
 	if len(os.Args) < 3 {
-		fmt.Fprintln(os.Stderr, "usage: direct_sdk_bingo_rattle_001 <serial> <rattle_wav_path> [volume 1-100]")
+		fmt.Fprintln(os.Stderr, "usage: direct_sdk_play_sound_001 <serial> <wav_path> [volume 1-100]")
 		os.Exit(2)
 	}
 	serial := os.Args[1]
-	rattlePath := os.Args[2]
+	soundPath := os.Args[2]
 
-	// Optional 3rd arg, 2026-07-22 (phcal Part C) - defaults to 100 (the
-	// field's own documented max) when omitted, so the existing 2-arg call
-	// site (run_rattle(), run_bingo_capture_song_001.py) is byte-identical
-	// in behavior, unchanged by this addition.
+	// Optional 3rd arg - defaults to 100 (the field's own documented max)
+	// when omitted.
 	volume := uint32(100)
 	if len(os.Args) >= 4 {
 		parsed, err := strconv.Atoi(os.Args[3])
 		if err != nil || parsed < 1 || parsed > 100 {
-			fmt.Fprintln(os.Stderr, "usage: direct_sdk_bingo_rattle_001 <serial> <rattle_wav_path> [volume 1-100] - volume must be an integer 1-100")
+			fmt.Fprintln(os.Stderr, "usage: direct_sdk_play_sound_001 <serial> <wav_path> [volume 1-100] - volume must be an integer 1-100")
 			os.Exit(2)
 		}
 		volume = uint32(parsed)
 	}
 
-	ok, errMsg, start, end := assumeControlAndRattle(serial, rattlePath, volume)
+	ok, errMsg, start, end := assumeControlAndPlay(serial, soundPath, volume)
 	status := "OK"
 	if !ok {
 		status = "FAIL:" + errMsg
 	}
 	fmt.Printf(
-		"BINGO_RATTLE_DIRECT serial=%s start=%.6f end=%.6f elapsed=%.3fs status=%s\n",
+		"PLAY_SOUND_DIRECT serial=%s start=%.6f end=%.6f elapsed=%.3fs status=%s\n",
 		serial,
 		float64(start.UnixNano())/1e9, float64(end.UnixNano())/1e9,
 		end.Sub(start).Seconds(), status,

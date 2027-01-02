@@ -16,7 +16,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 - **Reporter gaps** (`reporter_gap_*`) are 0-second edit marks between exchanges, so a video
   editor knows where the reporters' voiceover goes.
 - **If a step fails:** a failed animation stops the run at that step and says so; a failed
-  arm cue, nod or rattle prints and the run carries on.
+  arm cue, nod or countdown prints and the run carries on.
 
 # 🎱 The score — sections & exchanges
 
@@ -62,16 +62,16 @@ Play it with `system-start bingo-test` to KEYS, or with
     Wire-Pod's default `thinking`).
   - Not used here: value points, thinking window (those are for LLM-generated lines).
 - **One move or one line per step, in the order they happen:** a move step
-  (arm cue, nod, `kgSuccess`, `searching`, angry beat, rattle) has no `> TEXT:`; each line is
+  (arm cue, nod, `kgSuccess`, `searching`, angry beat, countdown) has no `> TEXT:`; each line is
   its own `*_say_*` step, and a line's name can repeat (`brat_say_0203` twice). A move
   followed straight away by the same Brobot's line plays with it, the native Wire-Pod way:
   the arm cue or nod while it's said, `kgSuccess` or the beat as the line starts, `searching`
-  first, then the line. A line before a rattle is said, then the rattle plays under a big
-  ⏳ countdown in the Brobots window (`"compose_moves": true` in `knobs.json`).
-- 🔊 **Where the rattle plays** — `"rattle_on"` in `knobs.json`: `"speaker"` (this song)
-  plays `rattle.wav` on the computer's speaker while the Brobots stay
-  put, and the countdown is just the sound's length; `"robot"` plays it on Brobot 1 (the
-  hand-off, 3 s settle, then the sound). Change it there, no code change.
+  first, then the line. A line before a countdown is said, then a big ⏳ countdown shows in
+  the Brobots window for `countdown.seconds` in the settings (`"compose_moves": true` in
+  `knobs.json`).
+- ⏱ **A breath between steps** — every step has 0.3 s after it (`"buffer_after"` in
+  `knobs.json`); a step started with the next one (`"with_next"`, `"with_line"`) has its 0.3 s
+  after that next step, so the two stay together.
 - 🧠 **LLM warm-up** — `"llm_warmup": true` in `knobs.json`: a live run opens with the
   "LLM Warming Up" bubble (the LLM power level and hourglass) in the Brobots window for at
   least 5 s, or until the chat's model is loaded if that takes longer, then "LLM Ready",
@@ -81,17 +81,15 @@ Play it with `system-start bingo-test` to KEYS, or with
   starts; it stays in the window (only Clear Chat removes it).
   The interns show it too, on their Cozmo faces in a ball for 12 s: GIT REPO (Cozmo 1) the
   letter, CACHE PYC (Cozmo 2) the number (`"ball_on_interns"` in `knobs.json`).
-- 🐭 **The rattle on the interns** — each rattle, both Cozmos shake `GOPOD-dizzy` (4.2 s, head level at
-  the end) with the rattle through their own speakers, both from 0.0 (`"with_sound": "rattle"` on their
-  dizzy steps in `knobs.json`); the page's own rattle stays at `"rattle_volume"`, with its countdown.
+- 🐭 **The interns along** — each countdown, both Cozmos shake `GOPOD-dizzy`, the Cozmo's own dizzy
+  clip; at "Huh?" moments they do `GOPOD-huh`, and `GOPOD-happy` after "'one'. Ugh." - both at once
+  (`"with_next": true` on Cozmo 1's step in `knobs.json`).
+- 😀 **The opener** — both Brobots do `GOPOD-happy` with the first ⏳, before "Brobots ready to Bingo!".
 - 😂 **The laugh on the interns** — each "Lol!", from either Brobot, both Cozmos giggle with it
   (`GOPOD-laugh`, the Cozmo app's own 0.9 s giggle and its sound), starting as the "Lol!" goes out
   (`"with_line": true` on their laugh steps in `knobs.json`).
 - 💡 **The backpacks** — both Brobots' backpack lights come on at the start and go dark at the end,
   a stop included (`"backpack": {"start": "on", "end": "off"}` in `knobs.json`).
-- 🔁 **The rattle's echo** — the guards' Scouts echo each rattle: PNFH (Scout 1) 0.25 s after
-  the page, PNFT (Scout 2) 0.25 s after PNFH, 0.5 s after the page (`"scouts_echo_seconds"` in
-  `knobs.json`; other songs keep `scouts.echo_seconds` in the settings).
 - **Adding, removing or renaming a step** needs the same step, in the same order, in
   `knobs.json` and `zKnobs.json`; changing a line's words here is enough on its own.
 - ↩️ **Callback** — the next section's first line answers the last joke before it.
@@ -107,11 +105,17 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🎬 Stage set · Opener
 > - **Speaker:** 🤖🤖 both, then 🎤 Host solo
 > - **Arc point:** both brobots wake up ready to Bingo; Host starts the test — Round 1, juggling big shiny bingo balls.
-> - **Moves:** 🤖🤖 wake · ⏳ warm-up rattle · "Brobots ready" together · 🎤 arm cue · 🎱 rattle, after "Bingo Test Begins. Round 1! … Please wait." · ⏳ countdown
+> - **Moves:** 🤖🤖 wake · 😀😀 `GOPOD-happy` with the ⏳ countdown · "Brobots ready" together · 🎤 arm cue · 🐭🐭 `GOPOD-dizzy` with the ⏳ countdown, after "Bingo Test Begins. Round 1! … Please wait."
 
 ## STEP reporter_gap_0101
 
 ## STEP brobots_wake_0101
+## STEP host_happy_0101
+
+## STEP brat_happy_0101
+
+## STEP host_countdown_0101
+
 ## STEP brobots_ready_0101
 > TEXT: Brobots ready to Bingo!
 
@@ -124,7 +128,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP spot4_dizzy_0102
 
-## STEP host_rattle_0102
+## STEP host_countdown_0102
 
 ## STEP reporter_gap_0103
 
@@ -135,13 +139,19 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🔁 E1 · Lucky number? · Q&A
 > - **Speaker → Responder:** 😜 Brat → 🎤 Host
 > - **Arc point:** Brat stops the test to ask about his lucky number; Host searches, pushes back, then asks it anyway.
-> - **Moves:** 😜 arm cue, with the line · 🎤 `searching`, then the line
+> - **Moves:** 😜 arm cue, with the line · 🐭🐭 `GOPOD-huh` · 🎤 `searching`, then the line
 
 ## STEP reporter_gap_0201
 
 ## STEP brat_arm_cue_0201
 ## STEP brat_say_0201
-> TEXT: Wait! I have a lucky Bingo number. Want to know what it is?
+> TEXT: Wait! I have a lucky Bingo number.
+## STEP spot3_huh_0201
+
+## STEP spot4_huh_0201
+
+## STEP brat_say_0201
+> TEXT: Want to know what it is?
 
 ## STEP reporter_gap_0202
 
@@ -179,7 +189,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🎬 Round open
 > - **Speaker:** 🎤 Host solo
 > - **Arc point:** Host starts Round 1 again.
-> - **Moves:** 🎱 rattle, after "Bingo Test Begins. Round 1! … Please wait." · ⏳ countdown
+> - **Moves:** 🐭🐭 `GOPOD-dizzy` with the ⏳ countdown, after "Bingo Test Begins. Round 1! … Please wait."
 
 ## STEP reporter_gap_0301
 
@@ -189,14 +199,14 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP spot4_dizzy_0301
 
-## STEP host_rattle_0301
+## STEP host_countdown_0301
 
 ## STEP reporter_gap_0302
 
 > ### 🔁 E3 · B-1 · Ball call
 > - **Speaker → Responder:** 🎤 Host → 😜 Brat
 > - **Arc point:** Host calls B-1; Brat makes it about himself — "I be, the one!" — then "Lol!"
-> - **Moves:** 🔵 big ball **B-1** on screen · 🎤 `kgSuccess`, with the line · 😜 `searching` → `kgSuccess`, with the line
+> - **Moves:** 🔵 big ball **B-1** on screen · 🎤 `kgSuccess`, with the line · 😜 `searching`, then "B-1? That's true!" · 🐭🐭 `GOPOD-huh` · 😜 `kgSuccess`, with "Lol!"
 
 ## STEP host_kg_success_0302
 ## STEP host_say_0302
@@ -206,7 +216,13 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP brat_searching_animation_0303
 ## STEP brat_say_0303
-> TEXT: B-1? That's true! I be, the one!
+> TEXT: B-1? That's true!
+## STEP spot3_huh_0303
+
+## STEP spot4_huh_0303
+
+## STEP brat_say_0303
+> TEXT: B-1? I be, the one!
 ## STEP spot3_laugh_0303
 
 ## STEP spot4_laugh_0303
@@ -224,30 +240,38 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🎬 Round open · ↩️ E3
 > - **Speaker:** 🎤 Host solo
 > - **Arc point:** Host searches, plays along — "Well, you certainly are... 'one'." — and moves on to Round 2.
-> - **Moves:** 🎤 `searching`, then the line · 🎱 rattle, after "Bingo Test Continues. Round 2! … Please wait." · ⏳ countdown
+> - **Moves:** 🎤 `searching`, then the line · 🐭🐭 `GOPOD-huh` · 🎤 `kgSuccess`, with "'one'. Ugh." · 🐭🐭 `GOPOD-happy` · 🐭🐭 `GOPOD-dizzy` with the ⏳ countdown, after "Bingo Test Continues. Round 2! … Please wait."
 
 ## STEP reporter_gap_0401
 
 ## STEP host_searching_animation_0401
 ## STEP host_say_0401
 > TEXT: Well you certainly are...
+## STEP spot3_huh_0401
+
+## STEP spot4_huh_0401
+
 ## STEP host_kg_success_0401
 ## STEP host_say_0401
 > TEXT: 'one'. Ugh.
+## STEP spot3_happy_0401
+
+## STEP spot4_happy_0401
+
 ## STEP host_say_0401
 > TEXT: Bingo Test Continues. Round 2! Juggling big shiny bingo balls. Please wait.
 ## STEP spot3_dizzy_0401
 
 ## STEP spot4_dizzy_0401
 
-## STEP host_rattle_0401
+## STEP host_countdown_0401
 
 ## STEP reporter_gap_0402
 
 > ### 🔁 E4 · I-9 · Ball call
 > - **Speaker → Responder:** 🎤 Host → 😜 Brat
 > - **Arc point:** Host calls I-9; Brat says I-9 isn't in the I column and asks if 9 is Host's maturity level — then "Lol!"
-> - **Moves:** 🎤 `kgSuccess` · 🔴 big ball **I-9** on screen, with "Bingo ball captured. I-9" · 😜 `searching`, then "Wait!" → `kgSuccess`, with the line
+> - **Moves:** 🎤 `kgSuccess` · 🔴 big ball **I-9** on screen, with "Bingo ball captured. I-9" · 😜 "Wait!" · 🐭🐭 `GOPOD-huh` · 😜 `searching`, then the line → `kgSuccess`, with "Lol!"
 
 ## STEP host_kg_success_0402
 ## STEP host_say_0402
@@ -257,6 +281,10 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP brat_say_0403
 > TEXT: Wait!
+## STEP spot3_huh_0403
+
+## STEP spot4_huh_0403
+
 ## STEP brat_searching_animation_0403
 ## STEP brat_say_0403
 > TEXT: I-9? In 75-ball bingo, the "I" column, is I-16, to I-30. Are you telling me 9 is your maturity level?
@@ -277,7 +305,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 > ### 🎬 Round open · ↩️ E4
 > - **Speaker:** 🎤 Host solo
 > - **Arc point:** Host searches, goes angry — "Excuse Me? This Bingo Test must CONTINUE!!!" — and pushes on to Round 3.
-> - **Moves:** 🎤 `searching` → 😠 `angry`, with "Excuse Me?" · then "This Bingo Test must CONTINUE!!!" once "Excuse Me?" is said · 🎱 rattle · ⏳ countdown
+> - **Moves:** 🎤 `searching` → 😠 `angry`, with "Excuse Me?" · then "This Bingo Test must CONTINUE!!!" once "Excuse Me?" is said · 🐭🐭 `GOPOD-dizzy` with the ⏳ countdown
 
 ## STEP reporter_gap_0501
 
@@ -299,7 +327,7 @@ Play it with `system-start bingo-test` to KEYS, or with
 
 ## STEP spot4_dizzy_0502
 
-## STEP host_rattle_0502
+## STEP host_countdown_0502
 ## STEP host_kg_success_0502
 ## STEP host_say_0502
 > TEXT: Bingo ball captured. O-0
@@ -332,13 +360,13 @@ Play it with `system-start bingo-test` to KEYS, or with
 ## STEP host_nod_0601
 ## STEP host_say_0601
 > TEXT: I'm the manager and I take all concerns seriously. However the Bingo Test is now over, Mister Big Shiny Bingo Balls!!
-## STEP spot3_laugh_0601
-
-## STEP spot4_laugh_0601
-
 ## STEP host_kg_success_0601
 ## STEP host_say_0601
 > TEXT: Lol!
+
+## STEP spot3_laugh_0601
+
+## STEP spot4_laugh_0601
 
 ## STEP brat_searching_animation_0602
 ## STEP brat_say_0602

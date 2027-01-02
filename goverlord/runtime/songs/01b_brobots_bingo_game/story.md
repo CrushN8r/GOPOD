@@ -31,11 +31,11 @@ Genuinely different pieces built from the same idea — real, not a duplicate.
 | Numbers | Real Fisher-Yates draws off a real deck, different every run | A fixed, written script — the same three-round bit every time |
 | Who | DOC solo hosts; PIP reacts once, at the end | The Brobots run a full choreographed bit throughout — arm cues, head nods, reaction beats, banter |
 | Naming | Plain — DOC / PIP | Notated `host_`/`brat_` speaker prefixes (`host_arm_cue_0102`, `brat_say_0201`, etc.) — Brobot 1 is the host, Brobot 2 is the brat |
-| Ball call | Bare number, spoken (editable — see below) | A scored flourish (rattle → "Big Shiny Bingo Ball" call → the number → a reaction beat) |
+| Ball call | Bare number, spoken (editable — see below) | A scored flourish ("Big Shiny Bingo Ball" call → the number → a reaction beat) |
 | Editable how | Recompile the Go source (see below) | Edit `knobs.json` directly, no rebuild |
 | Launch | `pha0b` → pick this folder, or `gobingo` directly | `pha0b` → pick `01a_brobots_bingo_test`, or `bingo-test`/`bingo-test-live` |
 
-**What they share:** the same core shape — a deck of numbers, a rattle sound, "BROBOTS!" energy,
+**What they share:** the same core shape — a deck of numbers, "BROBOTS!" energy,
 the same two robots, the same Chocolate Bingo branding when presented publicly. Neither touches
 the other's code.
 

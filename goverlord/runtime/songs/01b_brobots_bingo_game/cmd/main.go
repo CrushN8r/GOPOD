@@ -26,7 +26,7 @@ func main() {
 	var gridSize int
 	flag.IntVar(&gridSize, "grid-size", 75, "Deck size for Bingo. Must be 75 or 90.")
 	var silent bool
-	flag.BoolVar(&silent, "silent", false, "Suppress all robot speech (rattle and screen-display unaffected).")
+	flag.BoolVar(&silent, "silent", false, "Suppress all robot speech (screen display unaffected).")
 	var chatFile string
 	flag.StringVar(&chatFile, "chat-file",
 		filepath.Join(os.Getenv("GOPOD_ROOT"), "goverlord/runtime/room_mic/live_chat_messages.json"),

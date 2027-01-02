@@ -158,7 +158,7 @@ func TestGopodSessionDryRun(t *testing.T) {
 			default:
 				GopodChatFeedAdd(who, s.text)
 			}
-			if s.Note == "rattle" {
+			if s.Note == "countdown" {
 				GopodChatFeedAdd("Countdown", "2")
 				GopodChatFeedAdd("Countdown", "done")
 			}

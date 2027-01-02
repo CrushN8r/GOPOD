@@ -75,7 +75,7 @@ func TestBlocksSaveSetting(t *testing.T) {
 		}
 	}()
 	for _, body := range []string{
-		`{"kind":"setting","name":"countdown","changes":[{"path":["rattle_sound_seconds"],"was":-5,"now":3}]}`,
+		`{"kind":"setting","name":"countdown","changes":[{"path":["seconds"],"was":-5,"now":3}]}`,
 		`{"kind":"setting","name":"countdown","changes":[{"path":["no_such"],"was":1,"now":2}]}`,
 	} {
 		if said, ok := gopodBlocksSave([]byte(body)); ok {

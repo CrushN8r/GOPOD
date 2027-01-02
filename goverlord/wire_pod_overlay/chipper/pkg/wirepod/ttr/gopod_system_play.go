@@ -185,7 +185,7 @@ func gopodSystemTweaks(text string) string {
 func gopodSystemCalibrate(text string) string {
 	f := strings.Fields(text)
 	if len(f) < 3 {
-		return gopodSystemText("system_play.system_calibrate_arm_nod_rattle")
+		return gopodSystemText("system_play.system_calibrate_usage")
 	}
 	if gopodRunActive() {
 		return gopodBrobotsSettings.Session.BusyText

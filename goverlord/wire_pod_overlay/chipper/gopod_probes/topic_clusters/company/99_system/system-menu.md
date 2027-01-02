@@ -178,11 +178,11 @@
 3. next: Play that part: system-play <song> from <step> to <step> (group 2).
 
 ## 8. Tune moves - tour (system_menu.groups.7.tour[])
-1. A move looks off? Try it alone on one Brobot first. “system-calibrate” plays one move, an arm, a nod, the rattle or a cube light, with its speed, hold and cycles. Turn tweaks on in Scripture 6 to keep the tuned values.
+1. A move looks off? Try it alone on one Brobot first. “system-calibrate” plays one move, an arm, a nod, the danger sound or a cube light, with its speed, hold and cycles. Turn tweaks on in Scripture 6 to keep the tuned values.
 2. “system-anim” tests an animation token with words. Then play that part in its song with system-play, from Scripture 2.
 
 ## 8. Tune moves - commandments (system_menu.groups.7.items[])
-1. system-calibrate, <arm|nod|rattle|danger|cube> <1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N] [dry]
+1. system-calibrate, <arm|nod|danger|cube> <1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N] [dry]
 2. system-anim list, the animation tokens · run: true
 3. system-anim, the animationWI tester (WIP): a token and words, e.g. angry with a count · fill: system-anim {{playAnimationWI||angry}} wait 1, 2, 3, 4, 5, 6, 7, 8, 9, 0
 

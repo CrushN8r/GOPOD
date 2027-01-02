@@ -52,16 +52,11 @@ _ANIMATION_NO_GETOUT_SETTLE_SECONDS = 1.0
 
 DIRECT_SDK_RELEASE_SETTLE_SECONDS = 1.0
 BROBOTS_READY_TOGETHER_HANDBACK_SETTLE_SECONDS = 1.0
-RATTLE_SETTLE_SECONDS = 3.0
 
 POST_ASSUME_SAY_SETTLE_SECONDS = 1.5
 
 SAY_SILENT_SECONDS = 0.5
 
-RATTLE_BIN_PATH = (Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_bingo_rattle_001")
-RATTLE_WAV_PATH = (
-    Path.home() / "crushn8r_git/SDK/sources/vectorx/vectorfs/data/audio/rattle.wav"
-)
 TOGETHER_BIN_PATH = (Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_brobots_ready_001")
 CUBE_BLIP_BIN_PATH = (Path(__file__).resolve().parents[4] / "goverlord/wire_pod_overlay/chipper/gopod_probes/tools/direct_sdk_cube_blip_001")
 WIREPOD_HOME_PATH = str(Path.home() / "wire-pod")
@@ -144,7 +139,7 @@ _NOTE_TYPE_TAGS = {
     "brobots_ready_together": "brobots together",
     "arm_cue": "arm cue",
     "nod": "nod",
-    "rattle": "rattle",
+    "countdown": "countdown",
     "exit": "exit",
 }
 
@@ -350,13 +345,12 @@ def load_golden_song(song_dir, control_mod, _seen=None):
     if knobs.get("compose_moves"):
         steps = compose_move_lines(steps)
     SONG_EXTRAS.clear()  # this song's own: its Scouts' echo timing, its ball on the interns
-    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns", "rattle_volume") if k in knobs})
+    SONG_EXTRAS.update({k: knobs[k] for k in ("scouts_echo_seconds", "ball_on_interns") if k in knobs})
     return {
         "song_id": knobs.get("song_id", ""),
         "global_tempo": knobs.get("global_tempo", 0.0),
         "chat_intro": knobs.get("chat_intro", ""),
         "sentence_split": knobs.get("sentence_split"),
-        "rattle_on": knobs.get("rattle_on", "robot"),
         "touch_interrupt_off": bool(knobs.get("touch_interrupt_off")),
         "llm_warmup": bool(knobs.get("llm_warmup", True)),
         "llm_ready_text": knobs.get("llm_ready_text", ""),
@@ -1002,33 +996,6 @@ def post_bingo_ball(mod, live, ball, robots=None):
     return post_chat_line(mod, live, role, str(ball), robots)
 
 
-def rattle_countdown_seconds(extra_before=0.0):
-    """The rattle's settle wait plus its own sound (countdown.rattle_sound_seconds)."""
-    return extra_before + RATTLE_SETTLE_SECONDS + load_brobots_settings()["countdown"]["rattle_sound_seconds"]
-
-
-def rattle_wav_seconds():
-    """The rattle sound's own length, read from the WAV."""
-    with wave.open(str(RATTLE_WAV_PATH)) as w:
-        return w.getnframes() / float(w.getframerate())
-
-
-def play_rattle_on_speaker(robots=None, tag="GOLDEN", mod=None):
-    """the rattle on this machine's speaker (paplay, the default sink - GOPOD's own routing check keeps that the real speaker); the guards' Scouts echo it (scouts_echo)."""
-    try:
-        scouts_echo(mod, load_brobots_settings(), RATTLE_WAV_PATH.name, RATTLE_WAV_PATH)
-        env = dict(os.environ)
-        env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
-        proc = subprocess.run(["paplay", str(RATTLE_WAV_PATH)], capture_output=True, text=True, timeout=15, env=env)
-        ok = proc.returncode == 0
-        detail = (proc.stdout + proc.stderr).strip()
-    except Exception as exc:  # noqa: BLE001 - a sound, never stops the song
-        ok, detail = False, repr(exc)
-    prefix = robots.timing_prefix() if robots else ""
-    print(f"{prefix}{tag}_RATTLE_SPEAKER ok={ok}{(' ' + detail) if detail else ''}", flush=True)
-    return {"ok": ok, "mode": "speaker", "detail": detail}
-
-
 def volume_share(volume):
     """a volume knob as a share of the master (chat_audio.volume) - 1 for "" or "default", 0.3 for "30%"; a bare number is a share (0.3)."""
     if isinstance(volume, (int, float)):
@@ -1195,68 +1162,23 @@ def show_song_picture(mod, live, picture, robots=None, tag="GOLDEN"):
     return {"ok": posted.get("ok", False), "mode": "page"}
 
 
-def play_rattle_on_page(mod, live, robots=None, tag="GOLDEN"):
-    """the rattle is put in the chat feed as a reporter-voice line, so the Brobots chat page plays it where its other voices play, in its queue, with the countdown shown for exactly as long."""
-    settings = load_brobots_settings()
-    rv = settings["reporter_voices"]
-    try:
-        seconds, share = rattle_wav_seconds(), volume_share(SONG_EXTRAS.get("rattle_volume", ""))  # the song's own rattle volume
-        scouts_echo(mod, settings, RATTLE_WAV_PATH.name, RATTLE_WAV_PATH, share)
-        post_countdown(mod, live, seconds, robots)
-        posted = post_chat_line(mod, live, rv["role"], "/gopod_reporter_audio/rattle.wav" + (f"#vol={share:g}" if share != 1 else ""), robots)
-        time.sleep(seconds + float(rv.get("page_lag_seconds", 0)))
-        ok, detail = posted.get("ok", False), ""
-    except Exception as exc:  # noqa: BLE001 - a sound, never stops the song
-        ok, detail = False, repr(exc)
-    prefix = robots.timing_prefix() if robots else ""
-    print(f"{prefix}{tag}_RATTLE_PAGE ok={ok}{(' ' + detail) if detail else ''}", flush=True)
-    return {"ok": ok, "mode": "page", "detail": detail}
-
-
 def post_countdown_end(mod, live, robots=None):
-    """when the rattle has really finished, one more countdown-role line (countdown.end_text) tells the page to remove the timer, so it shows exactly as long as the sound plays."""
+    """when the countdown is done, one more countdown-role line (countdown.end_text) tells the page to remove the timer."""
     countdown = load_brobots_settings()["countdown"]
     return post_chat_line(mod, live, countdown["role"], countdown["end_text"], robots)
 
 
-def run_rattle(mod, serial, live, robots, tag, on="robot"):
-    """The page's timer stays until the rattle has finished (post_countdown_end);
-    see _run_rattle_play."""
+def run_countdown(mod, live, robots=None):
+    """the page's countdown (countdown.seconds in the settings): the timer shown, then taken away."""
+    seconds = float(load_brobots_settings()["countdown"]["seconds"])
     if not live:
-        return {"ok": True, "mode": "dry"}
+        return {"ok": True, "mode": "dry", "seconds": seconds}
+    posted = post_countdown(mod, live, seconds, robots)
     try:
-        return _run_rattle_play(mod, serial, live, robots, tag, on)
+        time.sleep(seconds)
     finally:
         post_countdown_end(mod, live, robots)
-
-
-def _run_rattle_play(mod, serial, live, robots, tag, on="robot"):
-    """on (rattle_on in the song's knobs.json): "page" - the Brobots chat page plays it like a reporter voice; "robot" - Brobot 1 plays it over the direct SDK after handing back control; "speaker" - this machine's speaker plays it while the robots stay under the song's control."""
-    if not live:
-        return {"ok": True, "mode": "dry"}
-    if on == "page":
-        return play_rattle_on_page(mod, live, robots, tag)
-    if on == "speaker":
-        post_countdown(mod, live, rattle_wav_seconds(), robots)
-        return play_rattle_on_speaker(robots, tag, mod)
-    post_countdown(mod, live, rattle_countdown_seconds(), robots)
-    release = mod.wirepod_web_send_form("/api-sdk/release_behavior_control", {"serial": serial}, timeout=10)
-    time.sleep(RATTLE_SETTLE_SECONDS)
-    env = dict(os.environ, WIREPOD_HOME=WIREPOD_HOME_PATH)
-    try:
-        proc = subprocess.run(
-            [str(RATTLE_BIN_PATH), serial, str(RATTLE_WAV_PATH)],
-            capture_output=True, text=True, timeout=30, env=env,
-        )
-    except subprocess.TimeoutExpired:
-        print(f"{robots.timing_prefix()}{tag}_RATTLE_DIRECT serial={serial} TIMED OUT (30s)", flush=True)
-        return {"ok": False, "error": "rattle binary timed out", "release": release}
-    combined = "\n".join(
-        line for line in (proc.stdout + proc.stderr).splitlines() if "guid" not in line.lower()
-    )
-    ok = proc.returncode == 0 and "status=OK" in combined
-    print(f"{robots.timing_prefix()}{combined}", flush=True)
-    return {"ok": ok, "release": release, "returncode": proc.returncode, "output": combined}
+    return {"ok": posted.get("ok", False), "seconds": seconds}
 
 
 def run_wheel_hold(mod, serial, live):
@@ -1362,41 +1284,15 @@ def finish_cube_connect(job, most_seconds=40.0):
             "waited_seconds": round(time.time() - job["started"], 3), "output": combined}
 
 
-def run_brobots_ready_together(mod, live, phrase="Brobots ready!", before_speech=None, rattle_before=False, rattle_on="robot"):
+def run_brobots_ready_together(mod, live, phrase="Brobots ready!", before_speech=None):
     """before_speech: called right before the together line is said, so its chat bubbles show just ahead of the voices."""
     if not live:
         if before_speech:
             before_speech()
         return {"ok": True, "mode": "dry"}
-    if rattle_before and rattle_on == "page":
-        play_rattle_on_page(mod, live, None)
-        post_countdown_end(mod, live, None)
-        rattle_before = False
-    if rattle_before and rattle_on == "speaker":
-        post_countdown(mod, live, rattle_wav_seconds(), None)
-        play_rattle_on_speaker(mod=mod)
-        post_countdown_end(mod, live, None)
-        rattle_before = False
-    if rattle_before:
-        post_countdown(mod, live, rattle_countdown_seconds(RATTLE_SETTLE_SECONDS), None)
     release_1 = mod.wirepod_web_send_form("/api-sdk/release_behavior_control", {"serial": mod.BROBOT_1_SERIAL}, timeout=10)
     release_2 = mod.wirepod_web_send_form("/api-sdk/release_behavior_control", {"serial": mod.BROBOT_2_SERIAL}, timeout=10)
     time.sleep(DIRECT_SDK_RELEASE_SETTLE_SECONDS)
-    warmup = None
-    if rattle_before:
-        time.sleep(max(0.0, RATTLE_SETTLE_SECONDS - DIRECT_SDK_RELEASE_SETTLE_SECONDS))
-        env_w = dict(os.environ, WIREPOD_HOME=WIREPOD_HOME_PATH)
-        try:
-            proc_w = subprocess.run(
-                [str(RATTLE_BIN_PATH), mod.BROBOT_1_SERIAL, str(RATTLE_WAV_PATH)],
-                capture_output=True, text=True, timeout=30, env=env_w,
-            )
-            warmup = {"returncode": proc_w.returncode, "output": "\n".join(
-                line for line in (proc_w.stdout + proc_w.stderr).splitlines() if "guid" not in line.lower())}
-        except subprocess.TimeoutExpired:
-            warmup = {"error": "rattle before timed out"}
-        post_countdown_end(mod, live, None)
-        time.sleep(RATTLE_SETTLE_SECONDS)
     if before_speech:
         before_speech()
     env = dict(os.environ, WIREPOD_HOME=WIREPOD_HOME_PATH)
@@ -1413,7 +1309,7 @@ def run_brobots_ready_together(mod, live, phrase="Brobots ready!", before_speech
     )
     ok = proc.returncode == 0 and combined.count("status=OK") == 2
     time.sleep(BROBOTS_READY_TOGETHER_HANDBACK_SETTLE_SECONDS)
-    return {"ok": ok, "release_1": release_1, "release_2": release_2, "returncode": proc.returncode, "output": combined, "rattle_before": warmup}
+    return {"ok": ok, "release_1": release_1, "release_2": release_2, "returncode": proc.returncode, "output": combined}
 
 
 def run_say_turn(mod, robots, name, text, display_text=None, suppress_assume_release=False):
@@ -1887,7 +1783,7 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
             time.sleep(hold_seconds)
         entry["dispatches"] = dispatches
         entry["ok"] = all(d.get("status") == 200 for d in dispatches)
-    except Exception as exc:  # noqa: BLE001 - print-loudly-and-continue note, same as arm_cue/nod/rattle
+    except Exception as exc:  # noqa: BLE001 - print-loudly-and-continue note, same as arm_cue/nod
         entry["ok"] = False
         entry["error"] = repr(exc)
     finally:
@@ -1897,11 +1793,11 @@ def run_animation_only(mod, serial, animation_token, hold_seconds, live, manage_
     return entry
 
 
-_WARN_ON_FAILURE_NOTES = {"system_line", "look", "rattle", "brobots_ready_together", "arm_cue", "nod", "swivel", "sideways", "forward", "stop", "night_vision", "distance", "sees", "animation", "picture"}
+_WARN_ON_FAILURE_NOTES = {"system_line", "look", "countdown", "brobots_ready_together", "arm_cue", "nod", "swivel", "sideways", "forward", "stop", "night_vision", "distance", "sees", "animation", "picture"}
 
 
 STEP_NAME_WHO = {"host", "brat", "brobots", "reporter", "goverlord", "narrator", "spot1", "spot2", "spot3", "spot4", "spot5", "spot6", "robots", "scout1", "scout2"}  # a spot: the robot standing there (a song's lineup)
-STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "rattle": "rattle", "gap": "pause",
+STEP_NAME_NOTES = {"say": "say_turn", "nod": "nod", "countdown": "countdown", "gap": "pause",
                    "wake": "wake_both", "reboot": "reboot_both", "ready": "brobots_ready_together",
                    "sleep": "sleep_both", "exit": "exit",
                    "timer": "timer", "sequence": "sequence", "lines": "reporter_lines",
@@ -2245,7 +2141,7 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
     def say_step_line(name, text):
         """A step's spoken line: the scripted split and the silent-line heal
         (run_say_turn) - the say_turn note's own path, also used by a move or
-        rattle step that carries a line."""
+        countdown step that carries a line."""
         say_text = scripted_line(text) if song.get("sentence_split") == "scripted" else text
         return run_say_turn(mod, robots, name, say_text, suppress_assume_release=suppress_assume_release)
 
@@ -2520,18 +2416,12 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
             print(f"{robots.timing_prefix()}{tag}_THINKING {name}: the live thinking process", flush=True)
             entry["result"] = result
 
-        elif note == "rattle":
+        elif note == "countdown":
             if step.get("text"):
                 entry["line"] = say_step_line(name, step["text"])
-            result = run_rattle(mod, serial, live, robots, tag, song.get("rattle_on", "robot"))
+            result = run_countdown(mod, live, robots)
             entry["ok"] = result["ok"] and (entry.get("line") or {}).get("ok", True)
             entry["result"] = result
-            if continuous_hold_both and result.get("mode") != "speaker":
-                reassume = run_continuous_hold_assume(mod, live)
-                entry["continuous_hold_reassume"] = reassume
-                entry["ok"] = entry["ok"] and reassume["ok"]
-            if result.get("mode") != "speaker":
-                entry["wheel_hold"] = run_wheel_hold(mod, serial, live)
 
         elif note == "brobots_ready_together":
             ready_phrase = step.get("text") or "Brobots ready!"
@@ -2552,8 +2442,6 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                 chat_lines.extend(post_chat_line(mod, live, who, ready_phrase, robots) for who in ("Brobot 1", "Brobot 2"))
             result = run_brobots_ready_together(
                 mod, live, spoken_phrase, before_speech=post_ready_lines,
-                rattle_before=step.get("rattle_before", False),
-                rattle_on=song.get("rattle_on", "robot"),
             )
             entry["ok"] = result["ok"]
             entry["result"] = result
@@ -2564,8 +2452,6 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                 entry["ok"] = entry["ok"] and reassume["ok"]
 
         elif note in robot_commands.NOTES and not (note == "animation" and serial):  # every robot's moves: the one command pipeline
-            if step.get("with_sound"):  # a robot move's sound, started with it ("with_sound": "rattle")
-                step = {**step, "sound_path": str({"rattle": RATTLE_WAV_PATH}[step["with_sound"]])}
 
             def command(note=note, who=speaker, s=step):
                 if who == "empty_spot":
@@ -2627,6 +2513,9 @@ def _run_golden_song_steps(song_dir, live, voice_destination, _finalize):
                     manage_control=manage_control,
                     scripted_split=song.get("sentence_split") == "scripted",
                 )
+            elif step.get("with_next") and not step.get("text"):  # a Brobot's move started with the next step (both at once)
+                start_with_next(lambda s=step: run_animation_only(mod, serial, token, s["hold_seconds"], live, manage_control=manage_control), entry)
+                result = {"ok": True, "mode": "with next"}
             else:
                 result = run_animation_only(
                     mod, serial, token, step["hold_seconds"], live,

@@ -9,9 +9,6 @@
   "sentence_split": "scripted",
   "touch_interrupt_off": true,
   "backpack": {"start": "on", "end": "off"},
-  "rattle_on": "page",
-  "rattle_volume": "0%",
-  "scouts_echo_seconds": {"Scout 1": 0.25, "Scout 2": 0.5},
   "ball_on_interns": {"cozmo_1": "letter", "cozmo_2": "number", "seconds": 12},
   "llm_warmup": true,
   "warmup_lines": [],
@@ -25,24 +22,54 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_wake",
-      "section": "OPENING SYNC"
+      "section": "OPENING SYNC",
+      "buffer_after": 0.3
     },
     {
       "step_id": "brobots_wake_0101",
       "note": "wake_both",
       "speaker": "brobot_1",
       "settle_seconds": 1.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "OPENING SYNC",
       "tempo_factor": 0.0
+    },
+    {
+      "step_id": "host_happy_0101",
+      "note": "animation",
+      "speaker": "brobot_1",
+      "animation_token": "GOPOD-happy",
+      "hold_seconds": 1.0,
+      "with_next": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "OPENING SYNC"
+    },
+    {
+      "step_id": "brat_happy_0101",
+      "note": "animation",
+      "speaker": "brobot_2",
+      "animation_token": "GOPOD-happy",
+      "hold_seconds": 1.0,
+      "with_next": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "OPENING SYNC"
+    },
+    {
+      "step_id": "host_countdown_0101",
+      "note": "countdown",
+      "speaker": "brobot_1",
+      "buffer_after": 0.3,
+      "tempo_factor": 0.0,
+      "section": "OPENING SYNC"
     },
     {
       "step_id": "brobots_ready_0101",
       "note": "brobots_ready_together",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "OPENING SYNC",
-      "rattle_before": true,
       "tempo_factor": 0.0
     },
     {
@@ -51,7 +78,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_host_arm_cue",
-      "section": "OPENING SYNC"
+      "section": "OPENING SYNC",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_arm_cue_0102",
@@ -59,7 +87,7 @@
       "speaker": "brobot_1",
       "cycles": 2,
       "hold_seconds": 1.2,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "OPENING SYNC",
       "speed": 2,
       "tempo_factor": 0.0
@@ -68,17 +96,17 @@
       "step_id": "host_say_0102",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "OPENING SYNC",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_dizzy_0102", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "OPENING SYNC"},
-    {"step_id": "spot4_dizzy_0102", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "OPENING SYNC"},
+    {"step_id": "spot3_dizzy_0102", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "OPENING SYNC"},
+    {"step_id": "spot4_dizzy_0102", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "OPENING SYNC"},
     {
-      "step_id": "host_rattle_0102",
-      "note": "rattle",
+      "step_id": "host_countdown_0102",
+      "note": "countdown",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "OPENING SYNC",
       "tempo_factor": 0.0
     },
@@ -87,8 +115,9 @@
       "note": "pause",
       "speaker": "brobot_1",
       "pause_seconds": 0,
-      "gap_label": "after_opening_rattle",
-      "section": "OPENING SYNC"
+      "gap_label": "after_opening_countdown",
+      "section": "OPENING SYNC",
+      "buffer_after": 0.3
     },
     {
       "step_id": "reporter_gap_0201",
@@ -96,7 +125,8 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "before_banter",
-      "section": "INTERLEAVED BANTER"
+      "section": "INTERLEAVED BANTER",
+      "buffer_after": 0.3
     },
     {
       "step_id": "brat_arm_cue_0201",
@@ -104,7 +134,7 @@
       "speaker": "brobot_2",
       "cycles": 2,
       "hold_seconds": 0.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "speed": 3,
       "tempo_factor": 0.0
@@ -113,7 +143,17 @@
       "step_id": "brat_say_0201",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
+      "section": "INTERLEAVED BANTER",
+      "tempo_factor": 0.0
+    },
+    {"step_id": "spot3_huh_0201", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-huh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
+    {"step_id": "spot4_huh_0201", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-huh", "buffer_after": 0.3, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
+    {
+      "step_id": "brat_say_0201",
+      "note": "say_turn",
+      "speaker": "brobot_2",
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -123,7 +163,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "after_brat_say_banter_1",
-      "section": "INTERLEAVED BANTER"
+      "section": "INTERLEAVED BANTER",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_searching_animation_0202",
@@ -131,7 +172,7 @@
       "speaker": "brobot_1",
       "animation_token": "searching",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -139,7 +180,7 @@
       "step_id": "host_say_0202",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -149,25 +190,44 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "after_host_say_banter_2",
-      "section": "INTERLEAVED BANTER"
+      "section": "INTERLEAVED BANTER",
+      "buffer_after": 0.3
     },
     {
       "step_id": "brat_say_0203",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0203", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
-    {"step_id": "spot4_laugh_0203", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "INTERLEAVED BANTER"},
+    {
+      "step_id": "spot3_laugh_0203",
+      "note": "animation",
+      "speaker": "cozmo_1",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "INTERLEAVED BANTER"
+    },
+    {
+      "step_id": "spot4_laugh_0203",
+      "note": "animation",
+      "speaker": "cozmo_2",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "INTERLEAVED BANTER"
+    },
     {
       "step_id": "brat_kg_success_0203",
       "note": "animation",
       "speaker": "brobot_2",
       "animation_token": "kgSuccess",
       "hold_seconds": 2.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -175,7 +235,7 @@
       "step_id": "brat_say_0203",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -185,7 +245,7 @@
       "speaker": "brobot_1",
       "animation_token": "searching",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -193,7 +253,7 @@
       "step_id": "host_say_0203",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "INTERLEAVED BANTER",
       "tempo_factor": 0.0
     },
@@ -203,7 +263,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "after_banter",
-      "section": "INTERLEAVED BANTER"
+      "section": "INTERLEAVED BANTER",
+      "buffer_after": 0.3
     },
     {
       "step_id": "reporter_gap_0301",
@@ -211,23 +272,24 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_round_1",
-      "section": "ROUND 1"
+      "section": "ROUND 1",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_say_0301",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_dizzy_0301", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
-    {"step_id": "spot4_dizzy_0301", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot3_dizzy_0301", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot4_dizzy_0301", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
     {
-      "step_id": "host_rattle_0301",
-      "note": "rattle",
+      "step_id": "host_countdown_0301",
+      "note": "countdown",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
@@ -236,8 +298,9 @@
       "note": "pause",
       "speaker": "brobot_1",
       "pause_seconds": 0,
-      "gap_label": "after_round_1_rattle",
-      "section": "ROUND 1"
+      "gap_label": "after_round_1_countdown",
+      "section": "ROUND 1",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_kg_success_0302",
@@ -245,7 +308,7 @@
       "speaker": "brobot_1",
       "animation_token": "kgSuccess",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
@@ -253,7 +316,7 @@
       "step_id": "host_say_0302",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "show_ball": "B-1",
       "tempo_factor": 0.0
@@ -264,7 +327,8 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "before_r1_searching",
-      "section": "ROUND 1"
+      "section": "ROUND 1",
+      "buffer_after": 0.3
     },
     {
       "step_id": "brat_searching_animation_0303",
@@ -272,7 +336,7 @@
       "speaker": "brobot_2",
       "animation_token": "searching",
       "hold_seconds": 1.3,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
@@ -280,19 +344,47 @@
       "step_id": "brat_say_0303",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0303", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
-    {"step_id": "spot4_laugh_0303", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot3_huh_0303", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-huh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {"step_id": "spot4_huh_0303", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-huh", "buffer_after": 0.3, "tempo_factor": 0.0, "section": "ROUND 1"},
+    {
+      "step_id": "brat_say_0303",
+      "note": "say_turn",
+      "speaker": "brobot_2",
+      "buffer_after": 0.3,
+      "section": "ROUND 1",
+      "tempo_factor": 0.0
+    },
+    {
+      "step_id": "spot3_laugh_0303",
+      "note": "animation",
+      "speaker": "cozmo_1",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "ROUND 1"
+    },
+    {
+      "step_id": "spot4_laugh_0303",
+      "note": "animation",
+      "speaker": "cozmo_2",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "ROUND 1"
+    },
     {
       "step_id": "brat_kg_success_0303",
       "note": "animation",
       "speaker": "brobot_2",
       "animation_token": "kgSuccess",
       "hold_seconds": 2.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
@@ -300,7 +392,7 @@
       "step_id": "brat_say_0303",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 1",
       "tempo_factor": 0.0
     },
@@ -310,7 +402,8 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "after_round_1",
-      "section": "ROUND 1"
+      "section": "ROUND 1",
+      "buffer_after": 0.3
     },
     {
       "step_id": "reporter_gap_0401",
@@ -318,7 +411,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_round_2",
-      "section": "ROUND 2"
+      "section": "ROUND 2",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_searching_animation_0401",
@@ -326,7 +420,7 @@
       "speaker": "brobot_1",
       "animation_token": "searching",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -334,17 +428,19 @@
       "step_id": "host_say_0401",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_huh_0401", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-huh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_huh_0401", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-huh", "buffer_after": 0.3, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "host_kg_success_0401",
       "note": "animation",
       "speaker": "brobot_1",
       "animation_token": "kgSuccess",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -352,25 +448,27 @@
       "step_id": "host_say_0401",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_happy_0401", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-happy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_happy_0401", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-happy", "buffer_after": 0.3, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "host_say_0401",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_dizzy_0401", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
-    {"step_id": "spot4_dizzy_0401", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot3_dizzy_0401", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_dizzy_0401", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
-      "step_id": "host_rattle_0401",
-      "note": "rattle",
+      "step_id": "host_countdown_0401",
+      "note": "countdown",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -379,8 +477,9 @@
       "note": "pause",
       "speaker": "brobot_1",
       "pause_seconds": 0,
-      "gap_label": "after_round_2_rattle",
-      "section": "ROUND 2"
+      "gap_label": "after_round_2_countdown",
+      "section": "ROUND 2",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_kg_success_0402",
@@ -388,7 +487,7 @@
       "speaker": "brobot_1",
       "animation_token": "kgSuccess",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -396,7 +495,7 @@
       "step_id": "host_say_0402",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "show_ball": "I-9",
       "tempo_factor": 0.0
@@ -407,23 +506,26 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "before_r2_searching",
-      "section": "ROUND 2"
+      "section": "ROUND 2",
+      "buffer_after": 0.3
     },
     {
       "step_id": "brat_say_0403",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
+    {"step_id": "spot3_huh_0403", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-huh", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {"step_id": "spot4_huh_0403", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-huh", "buffer_after": 0.3, "tempo_factor": 0.0, "section": "ROUND 2"},
     {
       "step_id": "brat_searching_animation_0403",
       "note": "animation",
       "speaker": "brobot_2",
       "animation_token": "searching",
-      "hold_seconds": 1.3,
-      "buffer_after": 0.0,
+      "hold_seconds": 1,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -431,19 +533,37 @@
       "step_id": "brat_say_0403",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0403", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
-    {"step_id": "spot4_laugh_0403", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 2"},
+    {
+      "step_id": "spot3_laugh_0403",
+      "note": "animation",
+      "speaker": "cozmo_1",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "ROUND 2"
+    },
+    {
+      "step_id": "spot4_laugh_0403",
+      "note": "animation",
+      "speaker": "cozmo_2",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "ROUND 2"
+    },
     {
       "step_id": "brat_kg_success_0403",
       "note": "animation",
       "speaker": "brobot_2",
       "animation_token": "kgSuccess",
       "hold_seconds": 2.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -451,7 +571,7 @@
       "step_id": "brat_say_0403",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 2",
       "tempo_factor": 0.0
     },
@@ -461,7 +581,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "after_r2_celebrate",
-      "section": "ROUND 2"
+      "section": "ROUND 2",
+      "buffer_after": 0.3
     },
     {
       "step_id": "reporter_gap_0501",
@@ -469,7 +590,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_round_3",
-      "section": "ROUND 3"
+      "section": "ROUND 3",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_searching_animation_0501",
@@ -477,7 +599,7 @@
       "speaker": "brobot_1",
       "animation_token": "searching",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -487,7 +609,7 @@
       "speaker": "brobot_1",
       "animation_token": "angry",
       "hold_seconds": 0.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -495,7 +617,7 @@
       "step_id": "host_say_0501",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -504,24 +626,25 @@
       "note": "pause",
       "speaker": "brobot_1",
       "pause_seconds": 0,
-      "gap_label": "after_round_3_rattle",
-      "section": "ROUND 3"
+      "gap_label": "after_round_3_countdown",
+      "section": "ROUND 3",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_say_0502",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_dizzy_0502", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 3"},
-    {"step_id": "spot4_dizzy_0502", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_sound": "rattle", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 3"},
+    {"step_id": "spot3_dizzy_0502", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 3"},
+    {"step_id": "spot4_dizzy_0502", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-dizzy", "with_next": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "ROUND 3"},
     {
-      "step_id": "host_rattle_0502",
-      "note": "rattle",
+      "step_id": "host_countdown_0502",
+      "note": "countdown",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -531,7 +654,7 @@
       "speaker": "brobot_1",
       "animation_token": "kgSuccess",
       "hold_seconds": 1.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -539,7 +662,7 @@
       "step_id": "host_say_0502",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "show_ball": "O-0",
       "tempo_factor": 0.0
@@ -550,13 +673,14 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "before_r3_number",
-      "section": "ROUND 3"
+      "section": "ROUND 3",
+      "buffer_after": 0.3
     },
     {
       "step_id": "brat_say_0503",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -566,7 +690,7 @@
       "speaker": "brobot_2",
       "animation_token": "searching",
       "hold_seconds": 1.3,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -574,7 +698,7 @@
       "step_id": "brat_say_0503",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -584,7 +708,7 @@
       "speaker": "brobot_2",
       "animation_token": "angry",
       "hold_seconds": 0.0,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -592,7 +716,7 @@
       "step_id": "brat_say_0503",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "ROUND 3",
       "tempo_factor": 0.0
     },
@@ -602,7 +726,8 @@
       "speaker": "brobot_2",
       "pause_seconds": 0,
       "gap_label": "before_r3_line",
-      "section": "ROUND 3"
+      "section": "ROUND 3",
+      "buffer_after": 0.3
     },
     {
       "step_id": "reporter_gap_0601",
@@ -610,7 +735,8 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_closing",
-      "section": "CLOSING"
+      "section": "CLOSING",
+      "buffer_after": 0.3
     },
     {
       "step_id": "host_arm_cue_0601",
@@ -618,7 +744,7 @@
       "speaker": "brobot_1",
       "cycles": 2,
       "hold_seconds": 1.2,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "speed": 2,
       "tempo_factor": 0.0
@@ -628,7 +754,7 @@
       "note": "nod",
       "speaker": "brobot_1",
       "hold_seconds": 0.18,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "speed": 4,
       "section": "CLOSING",
       "tempo_factor": 0.0
@@ -637,19 +763,17 @@
       "step_id": "host_say_0601",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
-    {"step_id": "spot3_laugh_0601", "note": "animation", "speaker": "cozmo_1", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
-    {"step_id": "spot4_laugh_0601", "note": "animation", "speaker": "cozmo_2", "animation_token": "GOPOD-laugh", "with_line": true, "buffer_after": 0.0, "tempo_factor": 0.0, "section": "CLOSING"},
     {
       "step_id": "host_kg_success_0601",
       "note": "animation",
       "speaker": "brobot_1",
       "animation_token": "kgSuccess",
       "hold_seconds": 2.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
@@ -657,9 +781,29 @@
       "step_id": "host_say_0601",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
+    },
+    {
+      "step_id": "spot3_laugh_0601",
+      "note": "animation",
+      "speaker": "cozmo_1",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "CLOSING"
+    },
+    {
+      "step_id": "spot4_laugh_0601",
+      "note": "animation",
+      "speaker": "cozmo_2",
+      "animation_token": "GOPOD-laugh",
+      "with_line": true,
+      "buffer_after": 0.0,
+      "tempo_factor": 0.0,
+      "section": "CLOSING"
     },
     {
       "step_id": "brat_searching_animation_0602",
@@ -667,7 +811,7 @@
       "speaker": "brobot_2",
       "animation_token": "searching",
       "hold_seconds": 1.3,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
@@ -675,7 +819,7 @@
       "step_id": "brat_say_0602",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
@@ -685,7 +829,7 @@
       "speaker": "brobot_2",
       "cycles": 2,
       "hold_seconds": 0.5,
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "speed": 3,
       "tempo_factor": 0.0
@@ -694,7 +838,7 @@
       "step_id": "brat_say_0602",
       "note": "say_turn",
       "speaker": "brobot_2",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
@@ -702,7 +846,7 @@
       "step_id": "host_say_0602",
       "note": "say_turn",
       "speaker": "brobot_1",
-      "buffer_after": 0.0,
+      "buffer_after": 0.3,
       "section": "CLOSING",
       "tempo_factor": 0.0
     },
@@ -712,13 +856,15 @@
       "speaker": "brobot_1",
       "pause_seconds": 0,
       "gap_label": "before_exit",
-      "section": "CLOSING"
+      "section": "CLOSING",
+      "buffer_after": 0.3
     },
     {
       "step_id": "exit",
       "note": "exit",
       "speaker": "brobot_1",
-      "section": "CLOSING"
+      "section": "CLOSING",
+      "buffer_after": 0.3
     }
   ]
 }

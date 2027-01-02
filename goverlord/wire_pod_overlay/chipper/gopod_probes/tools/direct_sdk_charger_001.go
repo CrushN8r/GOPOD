@@ -1,6 +1,6 @@
 // direct_sdk_charger_001.go - a Brobot's own charger moves, over GOPOD's direct
 // robot connection (gopoddirect - the same connect/grant/release every direct
-// tool here uses: brobots ready, sleep, rattle, cube blip). Wire-Pod's web SDK
+// tool here uses: brobots ready, sleep, play sound, cube blip). Wire-Pod's web SDK
 // page has no charger moves; the robot's own SDK does:
 //
 //	off - DriveOffCharger: he drives off his charger by himself.

@@ -808,10 +808,9 @@ phcal() {
 
   local robot="$2"
   if [ -z "$robot" ]; then
-    echo "PHCAL_USAGE phcal <arm|nod|rattle> <robot 1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N]"
+    echo "PHCAL_USAGE phcal <arm|nod> <robot 1|2> [reps] [--hold S] [--speed N] [--cycles N] [--volume N]"
     echo "  arm:     phcal arm <robot> [--hold S] [--speed N] [--cycles N]  - one or more arm cues (rest->up->rest), reps=cycles, hold=hold between reps"
     echo "  nod:     phcal nod <robot> [reps] [--hold S] [--speed N]       - one or more nods (default 1 rep), hold=hold between reps"
-    echo "  rattle:  phcal rattle <robot> [--volume N]                     - one rattle, volume 1-5 (default 5)"
     echo "  (--cycles is arm-only; nod repeats via the positional [reps] instead)"
     echo "  (bare 'phcal' with no arguments launches the guided prompt flow instead)"
     return 1
@@ -1609,46 +1608,6 @@ _scout_step() {  # <1|2> <wake|audio|release|capture>
 cozmo1() { _robot_run cozmo 1 "$@"; }          # Git Repo
 cozmo2() { _robot_run cozmo 2 "$@"; }          # Cache PYC
 cozmos() { cozmo1 "$@"; cozmo2 "$@"; }         # one after the other
-# cozmos-rattle [dizzy|sound] - both Cozmos at once: GOPOD-dizzy with the Bingo Test's rattle through their own
-# speakers, started together (one helper command, anim <file> <clip> <cut> <length> -, the rattle on stdin; the
-# song's own rattle file; GOPOD-dizzy's clip, cut and length from animation_vocab.json); dizzy or sound - that one alone. Each bridge gets the helper first.
-cozmos-rattle() {
-  case "${1:-both}" in both|dizzy|sound) ;; *) echo "cozmos-rattle [dizzy|sound]"; return 1 ;; esac
-  local n h
-  for n in 1 2; do h="$(_cozmo_host "$n")"; _cozmo_put "$h" 2>/dev/null && _cozmo_fresh "$h" || echo "Cozmo $n: its bridge isn't reached"; done
-  (cd "$GOPOD_ROOT/goverlord/runtime/songs/tools" && python3 -B - "${1:-both}" <<'COZMOS_RATTLE'
-import os, re, subprocess, sys, threading, time
-sys.path.insert(0, os.getcwd())
-import robot_commands_001 as rc
-what = sys.argv[1]
-wav = re.search(r'RATTLE_WAV_PATH = Path\(\s*"([^"]+)"', open("golden_song_runner_001.py").read()).group(1)
-clip, cz = rc.cozmo_clip("GOPOD-dizzy"), rc.settings()["cozmos"]
-tool = os.path.join(cz["remote_dir"], os.path.basename(cz["tool"]))
-made = subprocess.run(["sox", wav, "-r", str(cz["sound_rate"]), "-c", "1", "-b", "16", "-t", "wav", "-"], capture_output=True, timeout=60).stdout
-said, start = [], time.time()
-def dizzy(bot):
-    done = rc._cozmo(bot, "anim", *clip)
-    said.append(f"{bot['name']}: GOPOD-dizzy {'done' if done['ok'] else 'not done - ' + done.get('error', '')} at {time.time() - start:.1f} s")
-def both(bot):
-    bridge = rc.address(bot)
-    if not bridge:
-        said.append(f"{bot['name']}: not played - no bridge in local_config"); return
-    out = subprocess.run(rc.cozmo_ssh(bridge) + [f"python3 {tool} anim {' '.join(clip)} -"], input=made, capture_output=True, timeout=120)
-    said.append(f"{bot['name']}: GOPOD-dizzy with the rattle {'done' if out.returncode == 0 else 'not done - ' + (out.stdout + out.stderr).decode(errors='replace').strip()[-120:]} at {time.time() - start:.1f} s")
-def rattle(bot):
-    bridge = rc.address(bot)
-    if not bridge:
-        said.append(f"{bot['name']}: rattle not played - no bridge in local_config"); return
-    out = subprocess.run(rc.cozmo_ssh(bridge) + [f"python3 {tool} play"], input=made, capture_output=True, timeout=120)
-    said.append(f"{bot['name']}: rattle {'played' if out.returncode == 0 else 'not played - ' + (out.stdout + out.stderr).decode(errors='replace').strip()[-120:]} at {time.time() - start:.1f} s")
-jobs = [threading.Thread(target=f, args=(bot,)) for bot in rc.robots() if bot["body"] == "Cozmo"
-        for f in ((dizzy,) if what == "dizzy" else (rattle,) if what == "sound" else (both,))]
-for job in jobs: job.start()
-for job in jobs: job.join()
-print("\n".join(sorted(said)) or "no Cozmos on the cards")
-COZMOS_RATTLE
-)
-}
 
 # _stamped cmd [args] - runs it, each line it prints with the time it printed (12:34:56)
 _stamped() {

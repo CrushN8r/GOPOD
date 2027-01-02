@@ -100,8 +100,8 @@ type gopodBrobotsSettingsFile struct {
 		SegmentWords  int      `json:"segment_words"`
 	} `json:"live_split"`
 	Countdown struct {
-		Role               string  `json:"role"`
-		RattleSoundSeconds float64 `json:"rattle_sound_seconds"`
+		Role    string  `json:"role"`
+		Seconds float64 `json:"seconds"`
 	} `json:"countdown"`
 	Brothers struct {
 		AsleepNote string `json:"asleep_note"`

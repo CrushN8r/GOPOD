@@ -62,8 +62,7 @@ SONGS_DIR = GOPOD_ROOT / "goverlord/runtime/songs"
 
 GOPOD_AUDIO_DIR = GOPOD_ROOT / "goverlord/wire_pod_overlay/chipper/sounds"
 
-RATTLE_BIN_PATH = GOPOD_DIRECT_TOOLS_DIR / "direct_sdk_bingo_rattle_001"
-RATTLE_WAV_PATH = GOPOD_AUDIO_DIR / "rattle.wav"
+SOUND_BIN_PATH = GOPOD_DIRECT_TOOLS_DIR / "direct_sdk_play_sound_001"
 
 DANGER_WAV_PATH = GOPOD_AUDIO_DIR / "danger-will-robinson.wav"
 CUBE_BLIP_BIN_PATH = GOPOD_DIRECT_TOOLS_DIR / "direct_sdk_cube_blip_001"
@@ -215,7 +214,7 @@ def _finish_sleep_wake(proc, signal_file, clock, mode):
     return _readiness_signal(ok, reason, "direct_sdk_continuous", detail={"mode": mode, "returncode": proc.returncode})
 
 
-PHCAL_RATTLE_SETTLE_SECONDS = 3.0
+PHCAL_SOUND_SETTLE_SECONDS = 3.0
 
 PHCAL_CYCLE_SETTLE_SECONDS = 1.0
 
@@ -514,65 +513,11 @@ def _map_volume_ui_to_real(volume_ui):
     return _VOLUME_UI_TO_REAL[volume_ui]
 
 
-def cmd_rattle(mod, clock, serial, robot, live, volume_ui):
-    """Fires the Bingo sidecar's rattle sound on one robot via the standalone
-    direct-SDK binary (direct_sdk_bingo_rattle_001), ported call-for-call
-    from run_songs_runner_001.py's own run_rattle(): Wire-Pod releases
-    the robot -> settle past Wire-Pod's own release-polling window
-    (DIRECT_SDK_RELEASE_SETTLE_SECONDS) -> the binary connects independently,
-    requests BehaviorControl, plays the rattle WAV, releases, disconnects.
-    Confirmed against the Go source: no separate hold/settle step exists
-    anywhere in that flow - release fires immediately after playback
-    finishes - so there is nothing to add here for "hold." volume_ui is
-    phcal's own 1-5 scale; mapped to the real 1-100 AudioVolume range before
-    being passed as the binary's optional 3rd argument."""
-    volume = _map_volume_ui_to_real(volume_ui)
-    print(
-        f"{clock.prefix()}PHCAL_RATTLE robot={robot} serial={serial} "
-        f"volume_ui={volume_ui} volume={volume}"
-    )
-    release = run_release_control(mod, clock, serial, live)
-    ok = release["ok"]
-
-    if not live:
-        print(
-            f"{clock.prefix()}PHCAL_RATTLE DRY: would settle "
-            f"{PHCAL_RATTLE_SETTLE_SECONDS}s then fire rattle binary "
-            f"serial={serial} wav={RATTLE_WAV_PATH} volume={volume}"
-        )
-        print(f"{clock.prefix()}PHCAL_RATTLE_COMPLETE ok={ok} mode=dry")
-        return 0 if ok else 1
-
-    print(
-        f"{clock.prefix()}PHCAL_RATTLE settle {PHCAL_RATTLE_SETTLE_SECONDS}s "
-        "(rattle's own audio-streaming settle margin, wider than the shared "
-        "DIRECT_SDK_RELEASE_SETTLE_SECONDS SayText uses - see the constant's "
-        "own comment above)"
-    )
-    time.sleep(PHCAL_RATTLE_SETTLE_SECONDS)
-
-    env = dict(os.environ, WIREPOD_HOME=WIREPOD_HOME_PATH)
-    try:
-        proc = subprocess.run(
-            [str(RATTLE_BIN_PATH), serial, str(RATTLE_WAV_PATH), str(volume)],
-            capture_output=True, text=True, timeout=30, env=env,
-        )
-    except subprocess.TimeoutExpired:
-        print(f"{clock.prefix()}PHCAL_RATTLE_DIRECT serial={serial} TIMED OUT (30s)")
-        return 1
-
-    combined = "\n".join(
-        line for line in (proc.stdout + proc.stderr).splitlines() if "guid" not in line.lower()
-    )
-    fired_ok = proc.returncode == 0 and "status=OK" in combined
-    print(f"{clock.prefix()}{combined}")
-    ok = ok and fired_ok
-    print(f"{clock.prefix()}PHCAL_RATTLE_COMPLETE ok={ok}")
-    return 0 if ok else 1
-
-
 def cmd_danger(mod, clock, serial, robot, live, volume_ui):
-    """Fires GOPOD's own playSound sound (danger-will-robinson.wav) on one robot via the SAME standalone direct-SDK binary cmd_rattle uses above (RATTLE_BIN_PATH - never rattle-specific, just always called with rattle's own WAV path until now) - identical mechanism, different WAV path."""
+    """Fires GOPOD's own playSound sound (danger-will-robinson.wav) on one robot via the standalone
+    direct-SDK binary (direct_sdk_play_sound_001): Wire-Pod releases the robot, the settle, then the
+    binary connects on its own, plays the WAV, releases, disconnects. volume_ui is phcal's own 1-5
+    scale, mapped to the real 1-100 AudioVolume range as the binary's 3rd argument."""
     volume = _map_volume_ui_to_real(volume_ui)
     print(
         f"{clock.prefix()}PHCAL_DANGER robot={robot} serial={serial} "
@@ -584,22 +529,26 @@ def cmd_danger(mod, clock, serial, robot, live, volume_ui):
     if not live:
         print(
             f"{clock.prefix()}PHCAL_DANGER DRY: would settle "
-            f"{PHCAL_RATTLE_SETTLE_SECONDS}s then fire danger binary "
+            f"{PHCAL_SOUND_SETTLE_SECONDS}s then fire danger binary "
             f"serial={serial} wav={DANGER_WAV_PATH} volume={volume}"
         )
         print(f"{clock.prefix()}PHCAL_DANGER_COMPLETE ok={ok} mode=dry")
         return 0 if ok else 1
 
     print(
-        f"{clock.prefix()}PHCAL_DANGER settle {PHCAL_RATTLE_SETTLE_SECONDS}s "
-        "(same audio-streaming settle margin rattle uses)"
+        f"{clock.prefix()}PHCAL_DANGER settle {PHCAL_SOUND_SETTLE_SECONDS}s "
+        "(the audio-streaming settle margin)"
     )
-    time.sleep(PHCAL_RATTLE_SETTLE_SECONDS)
+    time.sleep(PHCAL_SOUND_SETTLE_SECONDS)
 
+    source = SOUND_BIN_PATH.with_name(SOUND_BIN_PATH.name + ".go")
+    if not SOUND_BIN_PATH.exists() or SOUND_BIN_PATH.stat().st_mtime < source.stat().st_mtime:  # built on first use
+        subprocess.run(["bash", str(GOPOD_ROOT / "goverlord/wire_pod_overlay/build_direct_sdk_tool.sh"), SOUND_BIN_PATH.name],
+                       capture_output=True, text=True, timeout=300)
     env = dict(os.environ, WIREPOD_HOME=WIREPOD_HOME_PATH)
     try:
         proc = subprocess.run(
-            [str(RATTLE_BIN_PATH), serial, str(DANGER_WAV_PATH), str(volume)],
+            [str(SOUND_BIN_PATH), serial, str(DANGER_WAV_PATH), str(volume)],
             capture_output=True, text=True, timeout=30, env=env,
         )
     except subprocess.TimeoutExpired:
@@ -607,9 +556,8 @@ def cmd_danger(mod, clock, serial, robot, live, volume_ui):
         return 1
     except FileNotFoundError:
         print(
-            f"{clock.prefix()}PHCAL_DANGER_BLOCKED binary not found at {RATTLE_BIN_PATH} - "
-            "build it first: cd $(dirname " + str(RATTLE_BIN_PATH) + ") && go build -o "
-            f"{RATTLE_BIN_PATH.name} {RATTLE_BIN_PATH.name}.go"
+            f"{clock.prefix()}PHCAL_DANGER_BLOCKED binary not found at {SOUND_BIN_PATH} - "
+            f"its build failed: bash goverlord/wire_pod_overlay/build_direct_sdk_tool.sh {SOUND_BIN_PATH.name}"
         )
         return 1
 
@@ -1306,21 +1254,19 @@ def cmd_tempo_calibration():
 _DEFAULTS = {
     "arm": {"hold_seconds": 1.2, "speed": 2, "cycles": 2},
     "nod": {"hold_seconds": 0.35, "speed": 2, "count": 2},
-    "rattle": {"volume": 5},
     "danger": {"volume": 5},
 }
 
 _ALLOWED_FLAGS = {
     "arm": {"--hold", "--speed", "--cycles"},
     "nod": {"--hold", "--speed"},
-    "rattle": {"--volume"},
     "danger": {"--volume"},
     "cube": set(),
 }
 
 
 _LAST_PRIMITIVES = (
-    "arm", "nod", "rattle", "danger",
+    "arm", "nod", "danger",
     "animation", "brobots_stay_in_place", "move_reverse",
     "brobots_announce_in_sync", "brobots_sleep_to_wake_direct_sdk",
 )
@@ -1390,9 +1336,6 @@ def _load_last(which):
             "count": _DEFAULTS["nod"]["count"],
             "hold": _DEFAULTS["nod"]["hold_seconds"],
             "speed": _DEFAULTS["nod"]["speed"],
-        },
-        "rattle": {
-            "volume": _DEFAULTS["rattle"]["volume"],
         },
         "danger": {
             "volume": _DEFAULTS["danger"]["volume"],
@@ -1501,7 +1444,7 @@ def _parse_int_flag(name, raw, min_value=1, max_value=None):
 def main():
     if len(sys.argv) < 3:
         print(
-            "PHCAL_ISOLATE_USAGE phcal_isolate_001.py <arm|nod|rattle|danger|cube> <robot 1|2> "
+            "PHCAL_ISOLATE_USAGE phcal_isolate_001.py <arm|nod|danger|cube> <robot 1|2> "
             "[reps] [--hold S] [--speed N] [--cycles N] [--volume N]"
         )
         print("  (call with zero arguments for the guided prompt flow instead)")
@@ -1512,8 +1455,8 @@ def main():
     if robot not in ("1", "2"):
         print(f"PHCAL_ISOLATE_BLOCKED robot must be 1 or 2, got '{robot}'")
         return 1
-    if primitive not in ("arm", "nod", "rattle", "danger", "cube"):
-        print(f"PHCAL_ISOLATE_BLOCKED unknown primitive '{primitive}' - expected arm, nod, rattle, danger, or cube")
+    if primitive not in ("arm", "nod", "danger", "cube"):
+        print(f"PHCAL_ISOLATE_BLOCKED unknown primitive '{primitive}' - expected arm, nod, danger, or cube")
         return 1
 
     try:
@@ -1533,33 +1476,6 @@ def main():
         return 1
     if not live:
         print(f"{clock.prefix()}DRY: live robot gate is off (GOPOD_ALLOW_LIVE_ROBOT_SPEECH != 1)")
-
-    if primitive == "rattle":
-        if positionals:
-            print(
-                f"PHCAL_ISOLATE_BLOCKED rattle takes no positional argument (got {positionals!r}) "
-                "- use --volume N instead"
-            )
-            return 1
-        try:
-            volume_ui = (
-                _parse_int_flag("--volume", flags["--volume"], min_value=1, max_value=5)
-                if "--volume" in flags
-                else _DEFAULTS["rattle"]["volume"]
-            )
-        except ValueError as exc:
-            print(f"PHCAL_ISOLATE_BLOCKED {exc}")
-            return 1
-        restart_preflight = run_restart_wirepod_preflight(mod, clock, live)
-        if not restart_preflight["ok"]:
-            return 1
-        preflight = run_preflight(mod, clock, serial, live)
-        if not preflight["ok"]:
-            return 1
-        rc = cmd_rattle(mod, clock, serial, robot, live, volume_ui)
-        _save_last(robot, "rattle", {"volume": volume_ui})
-        print(f"{clock.prefix()}PHCAL_LAST_SAVED primitive=rattle path={LAST_PATH}")
-        return rc
 
     if primitive == "danger":
         if positionals:
@@ -2135,7 +2051,6 @@ def _prompt_value(label, last_value, kind="text", min_value=None, max_value=None
 _PRIMITIVE_MENU = {
     "1": "arm",
     "2": "nod",
-    "3": "rattle",
     "4": "weather",
     "5": "animation",
     "6": "move_reverse",
@@ -2167,7 +2082,7 @@ def _brobots_label(text):
 
 _PRIMITIVE_GROUPS = [
     ("Active Brobots", ["robot_info"]),
-    ("Audio Play (rattle/danger)", ["rattle", "danger"]),
+    ("Audio Play (danger)", ["danger"]),
     ("Audio Say (weather/announce)", ["weather", "brobots_announce_in_sync"]),
     ("Animations (kgsuccess/searching/answering)", ["animation"]),
     ("Moves (arm/nod/reverse/stay)", ["arm", "nod", "move_reverse", "brobots_stay_in_place"]),
@@ -2189,7 +2104,6 @@ _PRIMITIVE_REQUIRED_N = {
     "nod": 2,
     "move_reverse": 2,
     "brobots_stay_in_place": 2,
-    "rattle": 2,
     "danger": 2,
     "cube": 2,
     "brobots_session_responsiveness": 2,
@@ -2585,7 +2499,7 @@ def _dispatch_primitive(primitive):
         count = _prompt_value("reps", last["count"], kind="int", min_value=2)
         hold_seconds = _prompt_value("hold between reps", last["hold"], kind="float", min_value=PHCAL_UNBOUNDED_HOLD_MIN_SECONDS, max_value=PHCAL_UNBOUNDED_HOLD_MAX_SECONDS)
         speed = _prompt_value("speed", last["speed"], kind="int", min_value=1)
-    else:  # rattle / danger - both volume-only, same 1-5 scale
+    else:  # danger - volume-only, 1-5 scale
         volume_ui = _prompt_value("volume", last["volume"], kind="int", min_value=1, max_value=5)
 
     if not _row_enabled(primitive):
@@ -2619,7 +2533,7 @@ def _dispatch_primitive(primitive):
         if chain_wake_failed:
             return 1
     else:
-        chain_wake = False  # rattle/danger - not eligible, see _BROBOTS_WAKE_CHAIN_ELIGIBLE's own comment
+        chain_wake = False  # danger - not eligible, see _BROBOTS_WAKE_CHAIN_ELIGIBLE's own comment
 
     if primitive == "arm":
         rc = cmd_arm(mod, clock, serial, robot, live, cycles, hold_seconds, speed, pre_assumed=chain_wake)
@@ -2627,9 +2541,6 @@ def _dispatch_primitive(primitive):
     elif primitive == "nod":
         rc = cmd_nod(mod, clock, serial, robot, live, count, hold_seconds, speed, pre_assumed=chain_wake)
         _save_last(robot, "nod", {"count": count, "hold": hold_seconds, "speed": speed})
-    elif primitive == "rattle":
-        rc = cmd_rattle(mod, clock, serial, robot, live, volume_ui)
-        _save_last(robot, "rattle", {"volume": volume_ui})
     else:  # danger
         rc = cmd_danger(mod, clock, serial, robot, live, volume_ui)
         _save_last(robot, "danger", {"volume": volume_ui})

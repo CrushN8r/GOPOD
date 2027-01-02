@@ -13,7 +13,7 @@ class StepNameTests(unittest.TestCase):
             ("host_arm_cue_0102", [("arm_cue", "")]),
             ("brat_nod_kg_success_0203", [("nod", ""), ("animation", "kgSuccess")]),
             ("brat_searching_animation_0602", [("animation", "searching")]),
-            ("host_beat_angry_host_rattle_0501", [("emotion_beat", "angry"), ("rattle", "")]),
+            ("host_beat_angry_host_countdown_0501", [("emotion_beat", "angry"), ("countdown", "")]),
             ("brat_say_fart2_0204", [("say_turn", ""), ("sound", "fart2.wav")]),
             ("host_wav-danger_beat_frustrated_0205", [("sound", "danger-will-robinson.wav"), ("emotion_beat", "frustrated")]),
             ("host_say_img-granny_0301", [("say_turn", ""), ("picture", "legacy/gangster_granny.jpg")]),
@@ -34,7 +34,7 @@ class StepNameTests(unittest.TestCase):
     def test_names_that_warn(self):
         self.assertIn("isn't on the master list", golden.step_name_problem("host_sya_0301", [("say_turn", "")]))
         self.assertIn("its knobs play nod", golden.step_name_problem("brat_beat_angry_0602", [("nod", "")]))
-        self.assertIn("reads", golden.step_name_problem("host_say_0301", [("say_turn", ""), ("rattle", "")]))
+        self.assertIn("reads", golden.step_name_problem("host_say_0301", [("say_turn", ""), ("countdown", "")]))
 
 
 if __name__ == "__main__":
@@ -206,13 +206,13 @@ class NewStoryFormatTests(unittest.TestCase):
                  "## STEP brat_kg_success_0203\n"
                  "## STEP brat_say_0203\n> TEXT: Lol!\n"
                  "## STEP host_say_0301\n> TEXT: Round 1! Please wait.\n"
-                 "## STEP host_rattle_0301\n")
+                 "## STEP host_countdown_0301\n")
         knobs = {"compose_moves": True, "steps": [
             {"step_id": "brat_say_0203", "note": "say_turn", "speaker": "brobot_2", "buffer_after": 0.9},
             {"step_id": "brat_kg_success_0203", "note": "animation", "speaker": "brobot_2", "animation_token": "kgSuccess", "hold_seconds": 2.5, "buffer_after": 0.9},
             {"step_id": "brat_say_0203", "note": "say_turn", "speaker": "brobot_2", "buffer_after": 1.1},
             {"step_id": "host_say_0301", "note": "say_turn", "speaker": "brobot_1", "buffer_after": 0.0},
-            {"step_id": "host_rattle_0301", "note": "rattle", "speaker": "brobot_1", "buffer_after": 0.0}]}
+            {"step_id": "host_countdown_0301", "note": "countdown", "speaker": "brobot_1", "buffer_after": 0.0}]}
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "story.md").write_text(story)
             Path(tmp, "knobs.json").write_text(json.dumps(knobs))
@@ -228,4 +228,4 @@ class NewStoryFormatTests(unittest.TestCase):
             ("brat_say_0203", "It's. Wait for it!", 0.9),
             ("brat_kg_success_0203", "Lol!", 1.1),
             ("host_say_0301", "Round 1! Please wait.", 0.0),
-            ("host_rattle_0301", "", 0.0)])
+            ("host_countdown_0301", "", 0.0)])

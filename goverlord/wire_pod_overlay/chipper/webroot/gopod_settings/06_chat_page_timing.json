@@ -20,7 +20,7 @@
   },
   "countdown": {
     "role": "Countdown",
-    "rattle_sound_seconds": 2.5,
+    "seconds": 2,
     "end_text": "done"
   },
   "chat_hold": {

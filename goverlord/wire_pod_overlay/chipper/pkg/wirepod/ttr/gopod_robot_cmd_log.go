@@ -317,6 +317,14 @@ func gopodSoundsToPage() {
 			logger.Println("GOPOD_SOUND_PAGE link failed: " + err.Error())
 		}
 	}
+	old, _ := filepath.Glob(filepath.Join(folder, "*.wav"))
+	for _, entry := range old { // a link to a sound that's gone (a retired sound): taken away
+		if _, err := os.Readlink(entry); err == nil {
+			if _, err := os.Stat(entry); os.IsNotExist(err) {
+				_ = os.Remove(entry)
+			}
+		}
+	}
 }
 
 // gopodSoundLink: the page's entry for a sound is a link to its one source file (a song's own

@@ -93,12 +93,6 @@ def _cozmo(bot, *words, sound=None):
     return _run(cozmo_ssh(bridge) + [shlex.join(["python3", tool, *map(str, words)])], sound)
 
 
-def cozmo_sound(path):
-    """a sound made for a Cozmo: its own rate (cozmos.sound_rate), mono 16-bit, so its bridge plays it at once."""
-    return subprocess.run(["sox", str(path), "-r", str(settings()["cozmos"]["sound_rate"]), "-c", "1", "-b", "16", "-t", "wav", "-"],
-                          capture_output=True, timeout=60).stdout
-
-
 @functools.lru_cache(maxsize=1)
 def _animations():
     """every animation by name, with its clip for each body (animation_vocab.json, GOPOD's one list)."""
@@ -183,12 +177,9 @@ def _cozmo_arm(bot, step, go):
 
 
 def _cozmo_animation(bot, step, go):  # plays fully; hold_seconds is the Vectors'
-    """sound_path: a sound that starts with the clip, through the Cozmo's speaker (the step's with_sound)."""
     clip = cozmo_clip(step["animation_token"])
     if not clip:
         return {"ok": True, "no_match": True}
-    if step.get("sound_path"):
-        return _cozmo(bot, "anim", *clip, "-", sound=cozmo_sound(step["sound_path"]))
     return _cozmo(bot, "anim", *clip)
 
 

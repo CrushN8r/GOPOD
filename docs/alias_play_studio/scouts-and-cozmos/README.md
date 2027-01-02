@@ -1,5 +1,5 @@
 # Scouts and Cozmos
-- **words:** scout1-cam, scout2-cam, scout video, scout camera, scout live view, gonet, network map, which wifi, what's online, cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cubes, cube lights, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots, cozmos-rattle, GOPOD-dizzy, dizzy rattle, cozmo animations, cozmo clips, GOPOD-laugh, GOPOD-groan, GOPOD-happy, GOPOD-huh, GOPOD-snore, cozmo snore
+- **words:** scout1-cam, scout2-cam, scout video, scout camera, scout live view, gonet, network map, which wifi, what's online, cozmo1, cozmo2, scout1, scout2, robot test run, cozmo run, scout run, cozmo wake call, scout wake call, scoutdanger, scoutvoices, scoutmic, cubes, cube lights, cozmo11, cozmo12, cozmo13, cozmo21, cozmo22, cozmo23, scouts, cozmos, moorebot scout, cozmo head nod, cozmo arm lift, cozmo eyes, cozmo looks, cozmo expressions, cozmo voices, cozmo mouth, cozmo mouth shapes, cozmo release, cozmo back, cozmo capture, cozmo phone app, t95find, t95make, t95write, t95 image, t95 card copy, guard robots, intern robots, GOPOD-dizzy, cozmo animations, cozmo clips, GOPOD-laugh, GOPOD-groan, GOPOD-happy, GOPOD-huh, GOPOD-snore, cozmo snore
 - **ask:** What are the Scouts and Cozmos aliases?
 - **about:** the terminal's aliases for the guards' and interns' robot bodies (~/.gopod_alias_lib/brobots.sh); their addresses sit in the private local_config.sh
 - **summary:** The Scouts and Cozmos aliases: cozmo1, cozmo2 and cozmos, scout1, scout2 and scouts each play one step or a whole run - wake call, nods, arm lifts, sleeps, audio - or let a Cozmo go to a phone's Cozmo app (release) and take it back (capture); gonet maps every GOPOD device - its address, its Wi-Fi, whether it answers; t95find, t95make and t95write find the T95 bridge boxes, copy a T95 card to an image and put it on another card; scoutdanger, scoutvoices and scoutmic test the two Moorebot Scouts; cozmo11, cozmo12 and cozmo13 nod, lift the arm and talk on Cozmo 1 (Git Repo); cozmo21, cozmo22 and cozmo23 do the same on Cozmo 2 (Cache PYC).
@@ -56,12 +56,10 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
     swivels to find it, no wide turns) and eats (yum yum), cubes 2 and 3 the same, home. “mealtime 2 17” - Cozmo 2, dinner (12 lunch). “cozmo1 meal” - the meal alone, no Ding.
 16. Every device at once: “gonet” - the Jetson, the laptop, both Brobots, both T95s and their Cozmos, both Scouts:
     each one's address, which Wi-Fi it's on, and whether it answers.
-17. The Bingo Test's rattle on the Cozmos: “cozmos-rattle” - both Cozmos shake GOPOD-dizzy (4.2 s) with the
-    rattle through their own speakers, both starting at 0.0; the rattle (1.88 s) ends, then the dizzy ends, head
-    level. “cozmos-rattle dizzy” - the shake alone; “cozmos-rattle sound” - the rattle alone. Each says when it's done
-    (about 4.6 s from the terminal: 0.3 s reaching the Cozmo, then the 4.2 s shake).
+17. The Cozmos' dizzy: “cozmos GOPOD-dizzy” - each Cozmo shakes the Cozmo's own dizzy clip, as the Bingo Test's
+    countdowns have them.
 18. The Cozmos' GOPOD clips - the Cozmo app's own, each with its own sound: “cozmo1 GOPOD-happy”, “cozmos 2 GOPOD-groan”.
-    GOPOD-dizzy (the 4.2 s shake), GOPOD-laugh (the giggle), GOPOD-groan (1.5 s), GOPOD-happy (2.1 s), GOPOD-huh (0.5 s),
+    GOPOD-dizzy (the Cozmo's own dizzy shake), GOPOD-laugh (the giggle), GOPOD-groan (1.5 s), GOPOD-happy (2.1 s), GOPOD-huh (0.5 s),
     GOPOD-snore (14.7 s, asleep). On the charger a clip's wheel moves are left out. They're the GOPOD- names in
     animation_vocab.json; the clips and sounds stay on this machine (~/.gopod_alias_lib/cozmos/anims).
 
@@ -99,12 +97,10 @@ in their own voice, head up so the face shows - so GOPOD runs for the voice alia
 17. cubes, the Cozmo cubes' lights: off | food | a colour | blink [colour] | spin [colour] - [1|2] one Cozmo's cubes, else both
 18. gonet, the network map: DEVICE, ADDRESS, WI-FI (a Cozmo shows the Wi-Fi it's joined to on its T95), ANSWERS - online or no answer
 19. scout1-cam / scout2-cam, a Scout's camera live in a window (q closes it); nothing on the Scout moves
-20. cozmos-rattle, both Cozmos at once: GOPOD-dizzy with the Bingo Test's rattle (both | dizzy | sound); each bridge
-    gets the helper first. GOPOD-dizzy is the Cozmo dizzy shake cut at its last up move (4092 ms), that move ending
-    level, all played evenly about 1% slower so the head is level at 4.2 s - never faster; its cut, length and end
-    angle are in animation_vocab.json (cozmo_cut_ms, cozmo_length_ms, cozmo_end_head_deg)
+20. GOPOD-dizzy is the Cozmo's own dizzy shake, played whole; a clip can be cut and timed in animation_vocab.json
+    (cozmo_cut_ms, cozmo_length_ms, cozmo_end_head_deg), never played faster
 21. A Cozmo's sounds go at its own rate (cozmos.sound_rate, 22320): sent at any other rate, its bridge converts
-    them first - 1.2 s for the rattle before anything starts
+    them first
 22. A GOPOD clip, [N] GOPOD-[clip] in a cozmo1 / cozmo2 / cozmos run: its file and sound go to the Cozmo's bridge
     once, then it plays fully
 23. robots-all-sleep puts the Cozmos to sleep snoring like the Brobots: GOPOD-snore's sound the way a sleeping Vector

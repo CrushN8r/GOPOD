@@ -3,7 +3,7 @@
 // instrument at all. Live-fire confirmed 2026-08-14 (mode "blip", the
 // default): connect to the cube, set all four corner LEDs red (control
 // established, standby), brief hold, set them all green (control confirmed,
-// go), release. Mirrors direct_sdk_bingo_rattle_001.go's own structure
+// go), release. Mirrors direct_sdk_play_sound_001.go's own structure
 // exactly - same package, same connect/grant/release shape, same
 // serial-as-CLI-arg convention, same status-line print shape - over the
 // vendored fforchino/vector-go-sdk chipper/go.mod already requires, no new
@@ -19,7 +19,7 @@
 //
 // Connect/grant/release comes from the shared gopoddirect package
 // (gopoddirect.ConnectAndGrant/Release) - the same primitive
-// direct_sdk_bingo_rattle_001.go itself now uses (refactored there
+// direct_sdk_play_sound_001.go itself now uses (refactored there
 // 2026-08-08, PHCAL_SLEEP_HOLD_BARRIER_FIX_001.md), not a hand-copied
 // skeleton - this tool reuses that shared package directly rather than
 // re-copying connect/grant/release logic a fourth time.

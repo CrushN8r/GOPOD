@@ -8,7 +8,6 @@ import (
 	"github.com/fforchino/vector-go-sdk/pkg/vectorpb"
 	"math/rand"
 	"os"
-	"os/exec"
 	"os/signal"
 	"strconv"
 	"strings"
@@ -78,7 +77,6 @@ type bingoInputController struct {
 }
 
 type bingoOutputOps interface {
-	PlayRattle(context.Context) error
 	SayText(context.Context, string) error
 }
 
@@ -88,9 +86,7 @@ type bingoOutputController struct {
 	mu      sync.Mutex
 }
 
-type vectorBingoOutputOps struct {
-	rattlePath string
-}
+type vectorBingoOutputOps struct{}
 
 func newBingoEngine(seed int64, size int) *bingoEngine {
 	numbers := make([]int, size)
@@ -177,10 +173,6 @@ func (c *bingoOutputController) PlayDraw(ctx context.Context, number int) (err e
 	defer recoverBingoOutput(&err)
 
 	logBingo("BINGO_DRAW_START number=%d", number)
-	if err := c.ops.PlayRattle(ctx); err != nil {
-		return fmt.Errorf("rattle: %w", err)
-	}
-	logBingo("BINGO_RATTLE_DONE number=%d", number)
 	if err := c.ops.SayText(ctx, formatBingoNumber(number)); err != nil {
 		return fmt.Errorf("speech: %w", err)
 	}
@@ -217,11 +209,7 @@ func recoverBingoOutput(err *error) {
 }
 
 func newVectorBingoOutputOps() *vectorBingoOutputOps {
-	return &vectorBingoOutputOps{rattlePath: sdk_wrapper.GetDataPath("audio/rattle.wav")}
-}
-
-func (o *vectorBingoOutputOps) PlayRattle(ctx context.Context) error {
-	return playBingoSound(ctx, o.rattlePath)
+	return &vectorBingoOutputOps{}
 }
 
 func (o *vectorBingoOutputOps) SayText(ctx context.Context, text string) error {
@@ -247,10 +235,6 @@ func newSilentBingoOutputOps(inner bingoOutputOps) *silentBingoOutputOps {
 	return &silentBingoOutputOps{inner: inner}
 }
 
-func (o *silentBingoOutputOps) PlayRattle(ctx context.Context) error {
-	return o.inner.PlayRattle(ctx)
-}
-
 func (o *silentBingoOutputOps) SayText(ctx context.Context, text string) error {
 	logBingo("GOPOD_BINGO_SILENT_SAYTEXT text=%q", text)
 	return nil
@@ -270,111 +254,6 @@ func formatBingoNumber(number int) string {
 
 func logBingo(format string, args ...interface{}) {
 	println(fmt.Sprintf(format, args...))
-}
-
-func playBingoSound(ctx context.Context, filename string) error {
-	if sdk_wrapper.Robot == nil {
-		return errors.New("robot is not initialized")
-	}
-	if _, err := os.Stat(filename); err != nil {
-		return fmt.Errorf("rattle sound unavailable: %w", err)
-	}
-
-	pcm, cleanup, err := loadBingoPCM(ctx, filename)
-	if cleanup != nil {
-		defer cleanup()
-	}
-	if err != nil {
-		return err
-	}
-
-	audioClient, err := sdk_wrapper.Robot.Conn.ExternalAudioStreamPlayback(ctx)
-	if err != nil {
-		return fmt.Errorf("open audio stream: %w", err)
-	}
-	defer func() {
-		if closeErr := audioClient.CloseSend(); closeErr != nil {
-			println("BINGO audio close error:", closeErr.Error())
-		}
-	}()
-
-	if err := audioClient.Send(&vectorpb.ExternalAudioStreamRequest{
-		AudioRequestType: &vectorpb.ExternalAudioStreamRequest_AudioStreamPrepare{
-			AudioStreamPrepare: &vectorpb.ExternalAudioStreamPrepare{
-				AudioFrameRate: 16000,
-				AudioVolume:    uint32(sdk_wrapper.GetAudioVolume()),
-			},
-		},
-	}); err != nil {
-		return fmt.Errorf("prepare audio stream: %w", err)
-	}
-
-	for offset := 0; offset < len(pcm); offset += 1024 {
-		end := offset + 1024
-		if end > len(pcm) {
-			end = len(pcm)
-		}
-		chunk := pcm[offset:end]
-		if err := audioClient.Send(&vectorpb.ExternalAudioStreamRequest{
-			AudioRequestType: &vectorpb.ExternalAudioStreamRequest_AudioStreamChunk{
-				AudioStreamChunk: &vectorpb.ExternalAudioStreamChunk{
-					AudioChunkSizeBytes: uint32(len(chunk)),
-					AudioChunkSamples:   chunk,
-				},
-			},
-		}); err != nil {
-			return fmt.Errorf("send audio chunk: %w", err)
-		}
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		case <-time.After(30 * time.Millisecond):
-		}
-	}
-
-	if err := audioClient.Send(&vectorpb.ExternalAudioStreamRequest{
-		AudioRequestType: &vectorpb.ExternalAudioStreamRequest_AudioStreamComplete{
-			AudioStreamComplete: &vectorpb.ExternalAudioStreamComplete{},
-		},
-	}); err != nil {
-		return fmt.Errorf("complete audio stream: %w", err)
-	}
-	return nil
-}
-
-func loadBingoPCM(ctx context.Context, filename string) ([]byte, func(), error) {
-	if strings.HasSuffix(filename, ".pcm") || strings.HasSuffix(filename, ".raw") {
-		pcm, err := os.ReadFile(filename)
-		if err != nil {
-			return nil, nil, fmt.Errorf("read pcm audio: %w", err)
-		}
-		return pcm, nil, nil
-	}
-
-	tmpFile, err := os.CreateTemp(sdk_wrapper.GetTempPath(), "bingo-sound-*.pcm")
-	if err != nil {
-		return nil, nil, fmt.Errorf("create temp pcm: %w", err)
-	}
-	tmpName := tmpFile.Name()
-	if err := tmpFile.Close(); err != nil {
-		return nil, nil, fmt.Errorf("close temp pcm: %w", err)
-	}
-	cleanup := func() {
-		_ = os.Remove(tmpName)
-	}
-
-	cmd := exec.CommandContext(ctx, "ffmpeg", "-y", "-i", filename, "-f", "s16le", "-acodec", "pcm_s16le", "-ar", "16000", "-ac", "1", tmpName)
-	if output, err := cmd.CombinedOutput(); err != nil {
-		cleanup()
-		return nil, nil, fmt.Errorf("convert rattle audio: %w: %s", err, string(output))
-	}
-
-	pcm, err := os.ReadFile(tmpName)
-	if err != nil {
-		cleanup()
-		return nil, nil, fmt.Errorf("read converted audio: %w", err)
-	}
-	return pcm, cleanup, nil
 }
 
 func Lottery_Register(intentList *[]IntentDef) error {
@@ -619,9 +498,6 @@ func drainBingoInputEvents(events <-chan bingoInputEvent) {
 }
 
 func bingoDrawErrorStage(err error) string {
-	if strings.HasPrefix(err.Error(), "rattle:") {
-		return "rattle"
-	}
 	if strings.HasPrefix(err.Error(), "speech:") {
 		return "speech"
 	}

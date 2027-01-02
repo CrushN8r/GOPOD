@@ -1,10 +1,10 @@
 // Package gopoddirect is the shared low-level per-robot connect/grant/
 // release primitive every direct_sdk_*.go tool in this family (sleep,
-// rattle, brobots_ready) independently hand-rolled until 2026-08-08
+// play sound, brobots_ready) independently hand-rolled until 2026-08-08
 // (PHCAL_SLEEP_HOLD_BARRIER_FIX_001.md's own follow-up: the sleep hold bug
 // was fixed in one file, but the SAME connect/grant/release scaffolding -
 // and two independently-invented sync.WaitGroup barrier patterns - existed
-// three separate times, confirmed by direct_sdk_bingo_rattle_001.go's own
+// three separate times, confirmed by direct_sdk_play_sound_001.go's own
 // comment admitting it was "built by copying" this exact skeleton from
 // direct_sdk_brobots_ready_001.go). Golden per-robot timing correctness now
 // lives in ONE place; every current and future tool in this family imports
@@ -132,7 +132,7 @@ func Release(stream vectorpb.ExternalInterface_BehaviorControlClient) {
 // this instead of re-inventing it - and so a bug fix to the pattern itself
 // (like 2026-08-08's barrier-corrected sleep hold) only ever needs making
 // once, here, not once per tool that happens to have copied the old shape.
-// Single-robot tools (rattle) have no barrier need at all and don't use
+// Single-robot tools (play sound) have no barrier need at all and don't use
 // this type - nothing about it is mandatory plumbing.
 type Barrier struct {
 	wg *sync.WaitGroup

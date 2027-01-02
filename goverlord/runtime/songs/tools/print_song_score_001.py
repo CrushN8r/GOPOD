@@ -41,7 +41,7 @@ _NOTE_FIELDS = {
     "animation": ["animation_token", "hold_seconds"],
     "pause": ["pause_seconds", "gap_label"],
     "say_turn": [],
-    "rattle": [],
+    "countdown": [],
     "exit": [],
 }
 
